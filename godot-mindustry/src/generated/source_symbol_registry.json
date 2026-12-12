@@ -251946,6 +251946,806 @@
         "test_reference_graph_and_actual_c08_sector_info_update_stats"
       ],
       "runtime_proof": "/root/C08SectorInfoUpdateStatsProof"
+    },
+    "source_basic_generator_cliffs_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cliffs_state",
+      "godot_symbol": "source_basic_generator_cliffs_input.width",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cliffs()",
+      "java_expr": "                Tile other = tiles.get(tile.x + Geometry.d8[i].x, tile.y + Geometry.d8[i].y);",
+      "rule": "Grid width; row-major index y*width+x (Tiles array order).",
+      "tests": [
+        "test_c08_basic_generator_cliffs_registration",
+        "test_all_c08_basic_generator_cliffs_input_evidence_is_exact",
+        "test_basic_generator_cliffs_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cliffs"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCliffsProof"
+    },
+    "source_basic_generator_cliffs_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cliffs_state",
+      "godot_symbol": "source_basic_generator_cliffs_input.height",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cliffs()",
+      "java_expr": "                Tile other = tiles.get(tile.x + Geometry.d8[i].x, tile.y + Geometry.d8[i].y);",
+      "rule": "Grid height; out-of-bounds d8 neighbours model tiles.get returning null and set no bit.",
+      "tests": [
+        "test_c08_basic_generator_cliffs_registration",
+        "test_all_c08_basic_generator_cliffs_input_evidence_is_exact",
+        "test_basic_generator_cliffs_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cliffs"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCliffsProof"
+    },
+    "source_basic_generator_cliffs_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cliffs_state",
+      "godot_symbol": "source_basic_generator_cliffs_input.block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cliffs()",
+      "java_expr": "            if(!tile.block().isStatic() || tile.block() == Blocks.cliff) continue;",
+      "rule": "Row-major block tokens; non-static or already-cliff tiles are skipped in pass 1.",
+      "tests": [
+        "test_c08_basic_generator_cliffs_registration",
+        "test_all_c08_basic_generator_cliffs_input_evidence_is_exact",
+        "test_basic_generator_cliffs_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cliffs"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCliffsProof"
+    },
+    "source_basic_generator_cliffs_input.is_static": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cliffs_state",
+      "godot_symbol": "source_basic_generator_cliffs_input.is_static",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cliffs()",
+      "java_expr": "                if(other != null && !other.block().isStatic()){",
+      "rule": "Per-tile block().isStatic() precomputed; a tile converted to cliff was already static, so the frame stays valid live.",
+      "tests": [
+        "test_c08_basic_generator_cliffs_registration",
+        "test_all_c08_basic_generator_cliffs_input_evidence_is_exact",
+        "test_basic_generator_cliffs_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cliffs"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCliffsProof"
+    },
+    "source_basic_generator_cliffs_input.data": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cliffs_state",
+      "godot_symbol": "source_basic_generator_cliffs_input.data",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cliffs()",
+      "java_expr": "            tile.data = (byte)rotation;",
+      "rule": "Row-major tile.data bytes; skipped tiles keep their input data.",
+      "tests": [
+        "test_c08_basic_generator_cliffs_registration",
+        "test_all_c08_basic_generator_cliffs_input_evidence_is_exact",
+        "test_basic_generator_cliffs_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cliffs"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCliffsProof"
+    },
+    "source_basic_generator_cliffs_input.cliff_block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cliffs_state",
+      "godot_symbol": "source_basic_generator_cliffs_input.cliff_block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cliffs()",
+      "java_expr": "                tile.setBlock(Blocks.cliff);",
+      "rule": "Token standing for Blocks.cliff.",
+      "tests": [
+        "test_c08_basic_generator_cliffs_registration",
+        "test_all_c08_basic_generator_cliffs_input_evidence_is_exact",
+        "test_basic_generator_cliffs_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cliffs"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCliffsProof"
+    },
+    "source_basic_generator_cliffs_input.air_block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cliffs_state",
+      "godot_symbol": "source_basic_generator_cliffs_input.air_block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cliffs()",
+      "java_expr": "            if(tile.block() != Blocks.cliff && tile.block().isStatic()){",
+      "rule": "Token standing for Blocks.air written in pass 2.",
+      "tests": [
+        "test_c08_basic_generator_cliffs_registration",
+        "test_all_c08_basic_generator_cliffs_input_evidence_is_exact",
+        "test_basic_generator_cliffs_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cliffs"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCliffsProof"
+    },
+    "source_basic_generator_cliffs_result.block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cliffs_state",
+      "godot_symbol": "source_basic_generator_cliffs_result.block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cliffs()",
+      "java_expr": "                tile.setBlock(Blocks.cliff);",
+      "rule": "New block array: static tiles with a non-static d8 neighbour become cliff in pass 1; remaining static non-cliff become air in pass 2.",
+      "tests": [
+        "test_c08_basic_generator_cliffs_registration",
+        "test_all_c08_basic_generator_cliffs_input_evidence_is_exact",
+        "test_basic_generator_cliffs_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cliffs"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCliffsProof"
+    },
+    "source_basic_generator_cliffs_result.data": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cliffs_state",
+      "godot_symbol": "source_basic_generator_cliffs_result.data",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cliffs()",
+      "java_expr": "            tile.data = (byte)rotation;",
+      "rule": "New data array: processed static tiles get the signed-byte d8 rotation bitmask (255 wraps to -1); skipped tiles pass through.",
+      "tests": [
+        "test_c08_basic_generator_cliffs_registration",
+        "test_all_c08_basic_generator_cliffs_input_evidence_is_exact",
+        "test_basic_generator_cliffs_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cliffs"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCliffsProof"
+    },
+    "source_basic_generator_cells_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cells_state",
+      "godot_symbol": "source_basic_generator_cells_input.width",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cells(int)",
+      "java_expr": "        cells(iterations, 16, 16, 3);",
+      "rule": "Grid width; row-major index y*width+x.",
+      "tests": [
+        "test_c08_basic_generator_cells_registration",
+        "test_all_c08_basic_generator_cells_input_evidence_is_exact",
+        "test_basic_generator_cells_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsProof"
+    },
+    "source_basic_generator_cells_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cells_state",
+      "godot_symbol": "source_basic_generator_cells_input.height",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cells(int)",
+      "java_expr": "        cells(iterations, 16, 16, 3);",
+      "rule": "Grid height.",
+      "tests": [
+        "test_c08_basic_generator_cells_registration",
+        "test_all_c08_basic_generator_cells_input_evidence_is_exact",
+        "test_basic_generator_cells_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsProof"
+    },
+    "source_basic_generator_cells_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cells_state",
+      "godot_symbol": "source_basic_generator_cells_input.block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cells(int)",
+      "java_expr": "        cells(iterations, 16, 16, 3);",
+      "rule": "Row-major block tokens; only is_air is read, final blocks are rewritten.",
+      "tests": [
+        "test_c08_basic_generator_cells_registration",
+        "test_all_c08_basic_generator_cells_input_evidence_is_exact",
+        "test_basic_generator_cells_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsProof"
+    },
+    "source_basic_generator_cells_input.is_air": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cells_state",
+      "godot_symbol": "source_basic_generator_cells_input.is_air",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cells(int)",
+      "java_expr": "        cells(iterations, 16, 16, 3);",
+      "rule": "Per-tile block().isAir() precomputed; read starts as not is_air.",
+      "tests": [
+        "test_c08_basic_generator_cells_registration",
+        "test_all_c08_basic_generator_cells_input_evidence_is_exact",
+        "test_basic_generator_cells_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsProof"
+    },
+    "source_basic_generator_cells_input.wall": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cells_state",
+      "godot_symbol": "source_basic_generator_cells_input.wall",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cells(int)",
+      "java_expr": "        cells(iterations, 16, 16, 3);",
+      "rule": "Per-tile floor().wall token written for live cells.",
+      "tests": [
+        "test_c08_basic_generator_cells_registration",
+        "test_all_c08_basic_generator_cells_input_evidence_is_exact",
+        "test_basic_generator_cells_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsProof"
+    },
+    "source_basic_generator_cells_input.air_block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cells_state",
+      "godot_symbol": "source_basic_generator_cells_input.air_block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cells(int)",
+      "java_expr": "        cells(iterations, 16, 16, 3);",
+      "rule": "Token standing for Blocks.air written for dead cells.",
+      "tests": [
+        "test_c08_basic_generator_cells_registration",
+        "test_all_c08_basic_generator_cells_input_evidence_is_exact",
+        "test_basic_generator_cells_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsProof"
+    },
+    "source_basic_generator_cells_input.iterations": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cells_state",
+      "godot_symbol": "source_basic_generator_cells_input.iterations",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cells(int)",
+      "java_expr": "    public void cells(int iterations){",
+      "rule": "Iteration count; delegate defaults birthLimit 16, deathLimit 16, cradius 3.",
+      "tests": [
+        "test_c08_basic_generator_cells_registration",
+        "test_all_c08_basic_generator_cells_input_evidence_is_exact",
+        "test_basic_generator_cells_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsProof"
+    },
+    "source_basic_generator_cells_result.block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cells_state",
+      "godot_symbol": "source_basic_generator_cells_result.block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cells(int)",
+      "java_expr": "        cells(iterations, 16, 16, 3);",
+      "rule": "New block array after delegating to cells_full with 16/16/3.",
+      "tests": [
+        "test_c08_basic_generator_cells_registration",
+        "test_all_c08_basic_generator_cells_input_evidence_is_exact",
+        "test_basic_generator_cells_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsProof"
+    },
+    "source_basic_generator_cells_full_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cells_full_state",
+      "godot_symbol": "source_basic_generator_cells_full_input.width",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cells(int, int, int, int)",
+      "java_expr": "        GridBits write = new GridBits(tiles.width, tiles.height);",
+      "rule": "Grid width; row-major index y*width+x.",
+      "tests": [
+        "test_c08_basic_generator_cells_full_registration",
+        "test_all_c08_basic_generator_cells_full_input_evidence_is_exact",
+        "test_basic_generator_cells_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsFullProof"
+    },
+    "source_basic_generator_cells_full_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cells_full_state",
+      "godot_symbol": "source_basic_generator_cells_full_input.height",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cells(int, int, int, int)",
+      "java_expr": "        GridBits write = new GridBits(tiles.width, tiles.height);",
+      "rule": "Grid height.",
+      "tests": [
+        "test_c08_basic_generator_cells_full_registration",
+        "test_all_c08_basic_generator_cells_full_input_evidence_is_exact",
+        "test_basic_generator_cells_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsFullProof"
+    },
+    "source_basic_generator_cells_full_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cells_full_state",
+      "godot_symbol": "source_basic_generator_cells_full_input.block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cells(int, int, int, int)",
+      "java_expr": "        tiles.each((x, y) -> read.set(x, y, !tiles.get(x, y).block().isAir()));",
+      "rule": "Row-major block tokens; only is_air is read.",
+      "tests": [
+        "test_c08_basic_generator_cells_full_registration",
+        "test_all_c08_basic_generator_cells_full_input_evidence_is_exact",
+        "test_basic_generator_cells_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsFullProof"
+    },
+    "source_basic_generator_cells_full_input.is_air": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cells_full_state",
+      "godot_symbol": "source_basic_generator_cells_full_input.is_air",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cells(int, int, int, int)",
+      "java_expr": "        tiles.each((x, y) -> read.set(x, y, !tiles.get(x, y).block().isAir()));",
+      "rule": "Per-tile block().isAir() precomputed; read starts as not is_air.",
+      "tests": [
+        "test_c08_basic_generator_cells_full_registration",
+        "test_all_c08_basic_generator_cells_full_input_evidence_is_exact",
+        "test_basic_generator_cells_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsFullProof"
+    },
+    "source_basic_generator_cells_full_input.wall": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cells_full_state",
+      "godot_symbol": "source_basic_generator_cells_full_input.wall",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cells(int, int, int, int)",
+      "java_expr": "            t.setBlock(!read.get(t.x, t.y) ? Blocks.air : t.floor().wall);",
+      "rule": "Per-tile floor().wall token written for live cells.",
+      "tests": [
+        "test_c08_basic_generator_cells_full_registration",
+        "test_all_c08_basic_generator_cells_full_input_evidence_is_exact",
+        "test_basic_generator_cells_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsFullProof"
+    },
+    "source_basic_generator_cells_full_input.air_block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cells_full_state",
+      "godot_symbol": "source_basic_generator_cells_full_input.air_block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cells(int, int, int, int)",
+      "java_expr": "            t.setBlock(!read.get(t.x, t.y) ? Blocks.air : t.floor().wall);",
+      "rule": "Token standing for Blocks.air written for dead cells.",
+      "tests": [
+        "test_c08_basic_generator_cells_full_registration",
+        "test_all_c08_basic_generator_cells_full_input_evidence_is_exact",
+        "test_basic_generator_cells_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsFullProof"
+    },
+    "source_basic_generator_cells_full_input.iterations": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cells_full_state",
+      "godot_symbol": "source_basic_generator_cells_full_input.iterations",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cells(int, int, int, int)",
+      "java_expr": "    public void cells(int iterations, int birthLimit, int deathLimit, int cradius){",
+      "rule": "Iteration count; each pass reads the previous grid only.",
+      "tests": [
+        "test_c08_basic_generator_cells_full_registration",
+        "test_all_c08_basic_generator_cells_full_input_evidence_is_exact",
+        "test_basic_generator_cells_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsFullProof"
+    },
+    "source_basic_generator_cells_full_input.birth_limit": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cells_full_state",
+      "godot_symbol": "source_basic_generator_cells_full_input.birth_limit",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cells(int, int, int, int)",
+      "java_expr": "                    write.set(x, y, alive > birthLimit);",
+      "rule": "Dead cell is born only when alive is strictly greater than birthLimit.",
+      "tests": [
+        "test_c08_basic_generator_cells_full_registration",
+        "test_all_c08_basic_generator_cells_full_input_evidence_is_exact",
+        "test_basic_generator_cells_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsFullProof"
+    },
+    "source_basic_generator_cells_full_input.death_limit": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cells_full_state",
+      "godot_symbol": "source_basic_generator_cells_full_input.death_limit",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cells(int, int, int, int)",
+      "java_expr": "                    write.set(x, y, alive >= deathLimit);",
+      "rule": "Live cell survives when alive is at least deathLimit.",
+      "tests": [
+        "test_c08_basic_generator_cells_full_registration",
+        "test_all_c08_basic_generator_cells_full_input_evidence_is_exact",
+        "test_basic_generator_cells_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsFullProof"
+    },
+    "source_basic_generator_cells_full_input.cradius": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cells_full_state",
+      "godot_symbol": "source_basic_generator_cells_full_input.cradius",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cells(int, int, int, int)",
+      "java_expr": "                        if((cx == 0 && cy == 0) || !Mathf.within(cx, cy, cradius)) continue;",
+      "rule": "Neighbour radius; Mathf.within is STRICT dist2 < cradius*cradius, so axis offsets at exactly cradius never count.",
+      "tests": [
+        "test_c08_basic_generator_cells_full_registration",
+        "test_all_c08_basic_generator_cells_full_input_evidence_is_exact",
+        "test_basic_generator_cells_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsFullProof"
+    },
+    "source_basic_generator_cells_full_result.block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_cells_full_state",
+      "godot_symbol": "source_basic_generator_cells_full_result.block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.cells(int, int, int, int)",
+      "java_expr": "            t.setBlock(!read.get(t.x, t.y) ? Blocks.air : t.floor().wall);",
+      "rule": "New block array: live cells become their wall token, dead cells become air.",
+      "tests": [
+        "test_c08_basic_generator_cells_full_registration",
+        "test_all_c08_basic_generator_cells_full_input_evidence_is_exact",
+        "test_basic_generator_cells_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsFullProof"
+    },
+    "source_basic_generator_blend_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_blend_state",
+      "godot_symbol": "source_basic_generator_blend_input.width",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.blend(Block, Block, float)",
+      "java_expr": "        int max = tiles.width * tiles.height;",
+      "rule": "Grid width; tiles visited in row-major geti order, live.",
+      "tests": [
+        "test_c08_basic_generator_blend_registration",
+        "test_all_c08_basic_generator_blend_input_evidence_is_exact",
+        "test_basic_generator_blend_state",
+        "test_reference_graph_and_actual_c08_basic_generator_blend"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorBlendProof"
+    },
+    "source_basic_generator_blend_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_blend_state",
+      "godot_symbol": "source_basic_generator_blend_input.height",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.blend(Block, Block, float)",
+      "java_expr": "        int max = tiles.width * tiles.height;",
+      "rule": "Grid height.",
+      "tests": [
+        "test_c08_basic_generator_blend_registration",
+        "test_all_c08_basic_generator_blend_input_evidence_is_exact",
+        "test_basic_generator_blend_state",
+        "test_reference_graph_and_actual_c08_basic_generator_blend"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorBlendProof"
+    },
+    "source_basic_generator_blend_input.floor": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_blend_state",
+      "godot_symbol": "source_basic_generator_blend_input.floor",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.blend(Block, Block, float)",
+      "java_expr": "            if(tile.floor() == floor || tile.block() == floor){",
+      "rule": "Row-major floor tokens, mutated live during the scan in Java and modelled live in GD.",
+      "tests": [
+        "test_c08_basic_generator_blend_registration",
+        "test_all_c08_basic_generator_blend_input_evidence_is_exact",
+        "test_basic_generator_blend_state",
+        "test_reference_graph_and_actual_c08_basic_generator_blend"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorBlendProof"
+    },
+    "source_basic_generator_blend_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_blend_state",
+      "godot_symbol": "source_basic_generator_blend_input.block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.blend(Block, Block, float)",
+      "java_expr": "            if(tile.floor() == floor || tile.block() == floor){",
+      "rule": "Row-major block tokens; a tile is also a source when its block equals the floor block.",
+      "tests": [
+        "test_c08_basic_generator_blend_registration",
+        "test_all_c08_basic_generator_blend_input_evidence_is_exact",
+        "test_basic_generator_blend_state",
+        "test_reference_graph_and_actual_c08_basic_generator_blend"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorBlendProof"
+    },
+    "source_basic_generator_blend_input.floor_block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_blend_state",
+      "godot_symbol": "source_basic_generator_blend_input.floor_block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.blend(Block, Block, float)",
+      "java_expr": "    public void blend(Block floor, Block around, float radius){",
+      "rule": "Token standing for the floor Block parameter.",
+      "tests": [
+        "test_c08_basic_generator_blend_registration",
+        "test_all_c08_basic_generator_blend_input_evidence_is_exact",
+        "test_basic_generator_blend_state",
+        "test_reference_graph_and_actual_c08_basic_generator_blend"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorBlendProof"
+    },
+    "source_basic_generator_blend_input.dest_floor": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_blend_state",
+      "godot_symbol": "source_basic_generator_blend_input.dest_floor",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.blend(Block, Block, float)",
+      "java_expr": "        Floor dest = around.asFloor();",
+      "rule": "Token standing for around.asFloor(), written to neighbours whose floor differs.",
+      "tests": [
+        "test_c08_basic_generator_blend_registration",
+        "test_all_c08_basic_generator_blend_input_evidence_is_exact",
+        "test_basic_generator_blend_state",
+        "test_reference_graph_and_actual_c08_basic_generator_blend"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorBlendProof"
+    },
+    "source_basic_generator_blend_input.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_blend_state",
+      "godot_symbol": "source_basic_generator_blend_input.radius",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.blend(Block, Block, float)",
+      "java_expr": "        float r2 = radius*radius;",
+      "rule": "Blend radius; neighbour included when dist2 <= radius*radius in float32, cap is ceil(radius).",
+      "tests": [
+        "test_c08_basic_generator_blend_registration",
+        "test_all_c08_basic_generator_blend_input_evidence_is_exact",
+        "test_basic_generator_blend_state",
+        "test_reference_graph_and_actual_c08_basic_generator_blend"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorBlendProof"
+    },
+    "source_basic_generator_blend_result.floor": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_blend_state",
+      "godot_symbol": "source_basic_generator_blend_result.floor",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.blend(Block, Block, float)",
+      "java_expr": "                                other.setFloor(dest);",
+      "rule": "New floor array after the live row-major scan; input unmutated.",
+      "tests": [
+        "test_c08_basic_generator_blend_registration",
+        "test_all_c08_basic_generator_blend_input_evidence_is_exact",
+        "test_basic_generator_blend_state",
+        "test_reference_graph_and_actual_c08_basic_generator_blend"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorBlendProof"
+    },
+    "source_basic_generator_trim_dark_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_trim_dark_state",
+      "godot_symbol": "source_basic_generator_trim_dark_input.width",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.trimDark()",
+      "java_expr": "            boolean any = world.getDarkness(tile.x, tile.y) > 0;",
+      "rule": "Grid width; row-major index y*width+x.",
+      "tests": [
+        "test_c08_basic_generator_trim_dark_registration",
+        "test_all_c08_basic_generator_trim_dark_input_evidence_is_exact",
+        "test_basic_generator_trim_dark_state",
+        "test_reference_graph_and_actual_c08_basic_generator_trim_dark"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorTrimDarkProof"
+    },
+    "source_basic_generator_trim_dark_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_trim_dark_state",
+      "godot_symbol": "source_basic_generator_trim_dark_input.height",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.trimDark()",
+      "java_expr": "            boolean any = world.getDarkness(tile.x, tile.y) > 0;",
+      "rule": "Grid height.",
+      "tests": [
+        "test_c08_basic_generator_trim_dark_registration",
+        "test_all_c08_basic_generator_trim_dark_input_evidence_is_exact",
+        "test_basic_generator_trim_dark_state",
+        "test_reference_graph_and_actual_c08_basic_generator_trim_dark"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorTrimDarkProof"
+    },
+    "source_basic_generator_trim_dark_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_trim_dark_state",
+      "godot_symbol": "source_basic_generator_trim_dark_input.block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.trimDark()",
+      "java_expr": "                tile.setBlock(tile.floor().wall);",
+      "rule": "Row-major block tokens.",
+      "tests": [
+        "test_c08_basic_generator_trim_dark_registration",
+        "test_all_c08_basic_generator_trim_dark_input_evidence_is_exact",
+        "test_basic_generator_trim_dark_state",
+        "test_reference_graph_and_actual_c08_basic_generator_trim_dark"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorTrimDarkProof"
+    },
+    "source_basic_generator_trim_dark_input.wall": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_trim_dark_state",
+      "godot_symbol": "source_basic_generator_trim_dark_input.wall",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.trimDark()",
+      "java_expr": "                tile.setBlock(tile.floor().wall);",
+      "rule": "Per-tile floor().wall token written when darkness touches the tile.",
+      "tests": [
+        "test_c08_basic_generator_trim_dark_registration",
+        "test_all_c08_basic_generator_trim_dark_input_evidence_is_exact",
+        "test_basic_generator_trim_dark_state",
+        "test_reference_graph_and_actual_c08_basic_generator_trim_dark"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorTrimDarkProof"
+    },
+    "source_basic_generator_trim_dark_input.darkness": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_trim_dark_state",
+      "godot_symbol": "source_basic_generator_trim_dark_input.darkness",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.trimDark()",
+      "java_expr": "                any = world.getDarkness(tile.x + Geometry.d4[i].x, tile.y + Geometry.d4[i].y) > 0;",
+      "rule": "Precomputed world.getDarkness values keyed \"x,y\" including out-of-bounds neighbour coords; missing key means 0. getDarkness itself (border/sector noise) is NOT ported.",
+      "tests": [
+        "test_c08_basic_generator_trim_dark_registration",
+        "test_all_c08_basic_generator_trim_dark_input_evidence_is_exact",
+        "test_basic_generator_trim_dark_state",
+        "test_reference_graph_and_actual_c08_basic_generator_trim_dark"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorTrimDarkProof"
+    },
+    "source_basic_generator_trim_dark_result.block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_trim_dark_state",
+      "godot_symbol": "source_basic_generator_trim_dark_result.block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.trimDark()",
+      "java_expr": "                tile.setBlock(tile.floor().wall);",
+      "rule": "New block array: tiles with own or d4-neighbour darkness > 0 become their wall token.",
+      "tests": [
+        "test_c08_basic_generator_trim_dark_registration",
+        "test_all_c08_basic_generator_trim_dark_input_evidence_is_exact",
+        "test_basic_generator_trim_dark_state",
+        "test_reference_graph_and_actual_c08_basic_generator_trim_dark"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorTrimDarkProof"
+    },
+    "source_basic_generator_inverse_flood_fill_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_inverse_flood_fill_state",
+      "godot_symbol": "source_basic_generator_inverse_flood_fill_input.width",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.inverseFloodFill(Tile)",
+      "java_expr": "        GridBits used = new GridBits(tiles.width, tiles.height);",
+      "rule": "Grid width; row-major index y*width+x.",
+      "tests": [
+        "test_c08_basic_generator_inverse_flood_fill_registration",
+        "test_all_c08_basic_generator_inverse_flood_fill_input_evidence_is_exact",
+        "test_basic_generator_inverse_flood_fill_state",
+        "test_reference_graph_and_actual_c08_basic_generator_inverse_flood_fill"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorInverseFloodFillProof"
+    },
+    "source_basic_generator_inverse_flood_fill_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_inverse_flood_fill_state",
+      "godot_symbol": "source_basic_generator_inverse_flood_fill_input.height",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.inverseFloodFill(Tile)",
+      "java_expr": "        GridBits used = new GridBits(tiles.width, tiles.height);",
+      "rule": "Grid height.",
+      "tests": [
+        "test_c08_basic_generator_inverse_flood_fill_registration",
+        "test_all_c08_basic_generator_inverse_flood_fill_input_evidence_is_exact",
+        "test_basic_generator_inverse_flood_fill_state",
+        "test_reference_graph_and_actual_c08_basic_generator_inverse_flood_fill"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorInverseFloodFillProof"
+    },
+    "source_basic_generator_inverse_flood_fill_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_inverse_flood_fill_state",
+      "godot_symbol": "source_basic_generator_inverse_flood_fill_input.block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.inverseFloodFill(Tile)",
+      "java_expr": "                    if(child.block() == Blocks.air && !used.get(child.x, child.y)){",
+      "rule": "Row-major block tokens; flood spreads only through air tiles.",
+      "tests": [
+        "test_c08_basic_generator_inverse_flood_fill_registration",
+        "test_all_c08_basic_generator_inverse_flood_fill_input_evidence_is_exact",
+        "test_basic_generator_inverse_flood_fill_state",
+        "test_reference_graph_and_actual_c08_basic_generator_inverse_flood_fill"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorInverseFloodFillProof"
+    },
+    "source_basic_generator_inverse_flood_fill_input.wall": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_inverse_flood_fill_state",
+      "godot_symbol": "source_basic_generator_inverse_flood_fill_input.wall",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.inverseFloodFill(Tile)",
+      "java_expr": "                tile.setBlock(tile.floor().wall);",
+      "rule": "Per-tile floor().wall token written to unreached air tiles.",
+      "tests": [
+        "test_c08_basic_generator_inverse_flood_fill_registration",
+        "test_all_c08_basic_generator_inverse_flood_fill_input_evidence_is_exact",
+        "test_basic_generator_inverse_flood_fill_state",
+        "test_reference_graph_and_actual_c08_basic_generator_inverse_flood_fill"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorInverseFloodFillProof"
+    },
+    "source_basic_generator_inverse_flood_fill_input.air_block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_inverse_flood_fill_state",
+      "godot_symbol": "source_basic_generator_inverse_flood_fill_input.air_block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.inverseFloodFill(Tile)",
+      "java_expr": "                    if(child.block() == Blocks.air && !used.get(child.x, child.y)){",
+      "rule": "Token standing for Blocks.air.",
+      "tests": [
+        "test_c08_basic_generator_inverse_flood_fill_registration",
+        "test_all_c08_basic_generator_inverse_flood_fill_input_evidence_is_exact",
+        "test_basic_generator_inverse_flood_fill_state",
+        "test_reference_graph_and_actual_c08_basic_generator_inverse_flood_fill"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorInverseFloodFillProof"
+    },
+    "source_basic_generator_inverse_flood_fill_input.start_x": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_inverse_flood_fill_state",
+      "godot_symbol": "source_basic_generator_inverse_flood_fill_input.start_x",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.inverseFloodFill(Tile)",
+      "java_expr": "        arr.add(start.pos());",
+      "rule": "Start tile x; start is pushed and marked used regardless of its block.",
+      "tests": [
+        "test_c08_basic_generator_inverse_flood_fill_registration",
+        "test_all_c08_basic_generator_inverse_flood_fill_input_evidence_is_exact",
+        "test_basic_generator_inverse_flood_fill_state",
+        "test_reference_graph_and_actual_c08_basic_generator_inverse_flood_fill"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorInverseFloodFillProof"
+    },
+    "source_basic_generator_inverse_flood_fill_input.start_y": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_inverse_flood_fill_state",
+      "godot_symbol": "source_basic_generator_inverse_flood_fill_input.start_y",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.inverseFloodFill(Tile)",
+      "java_expr": "        arr.add(start.pos());",
+      "rule": "Start tile y.",
+      "tests": [
+        "test_c08_basic_generator_inverse_flood_fill_registration",
+        "test_all_c08_basic_generator_inverse_flood_fill_input_evidence_is_exact",
+        "test_basic_generator_inverse_flood_fill_state",
+        "test_reference_graph_and_actual_c08_basic_generator_inverse_flood_fill"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorInverseFloodFillProof"
+    },
+    "source_basic_generator_inverse_flood_fill_result.block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_inverse_flood_fill_state",
+      "godot_symbol": "source_basic_generator_inverse_flood_fill_result.block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.inverseFloodFill(Tile)",
+      "java_expr": "                tile.setBlock(tile.floor().wall);",
+      "rule": "New block array: air tiles not reached by the d4 flood become their wall token; non-air tiles never change.",
+      "tests": [
+        "test_c08_basic_generator_inverse_flood_fill_registration",
+        "test_all_c08_basic_generator_inverse_flood_fill_input_evidence_is_exact",
+        "test_basic_generator_inverse_flood_fill_state",
+        "test_reference_graph_and_actual_c08_basic_generator_inverse_flood_fill"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorInverseFloodFillProof"
     }
   },
   "version": 1

@@ -355,6 +355,72 @@ static func source_tantros_planet_generator_get_height_state() -> Dictionary:
 static func source_tantros_planet_generator_get_size_scl_state() -> Dictionary:
 	return {"size_scl": 2000.0}
 
+# BasicGenerator.cliffs() (N2717, BasicGenerator.java:155-176):
+# row-major grid frame; pass 1 turns static tiles with a
+# non-static d8 neighbour into cliff and writes the signed
+# byte rotation bitmask, skipped tiles keep their data;
+# pass 2 turns remaining static non-cliff into air.
+static func source_basic_generator_cliffs_state(width: int, height: int, block: Array, is_static: Array, data: Array, cliff_block: String, air_block: String) -> Dictionary:
+	var out_block: Array = block.duplicate()
+	var out_data: Array = data.duplicate()
+	var d8: Array = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]]
+	for y in range(height):
+		for x in range(width):
+			var i: int = y * width + x
+			if not is_static[i] or out_block[i] == cliff_block:
+				continue
+			var rotation: int = 0
+			for d in range(8):
+				var nx: int = x + d8[d][0]
+				var ny: int = y + d8[d][1]
+				if nx >= 0 and ny >= 0 and nx < width and ny < height and not is_static[ny * width + nx]:
+					rotation |= (1 << d)
+			if rotation != 0:
+				out_block[i] = cliff_block
+			out_data[i] = wrapi(rotation, -128, 128)
+	for i in range(width * height):
+		if out_block[i] != cliff_block and is_static[i]:
+			out_block[i] = air_block
+	return {"block": out_block, "data": out_data}
+
+# BasicGenerator.cells(int) (N2717, BasicGenerator.java:282-284):
+# delegate with birthLimit 16, deathLimit 16, cradius 3.
+static func source_basic_generator_cells_state(width: int, height: int, block: Array, is_air: Array, wall: Array, air_block: String, iterations: int) -> Dictionary:
+	return source_basic_generator_cells_full_state(width, height, block, is_air, wall, air_block, iterations, 16, 16, 3)
+
+# BasicGenerator.cells(int, int, int, int) (N2717,
+# BasicGenerator.java:286-317): GridBits as bool arrays;
+# out-of-bounds neighbours count alive, centre never
+# counts, within is STRICT dist2 < cradius*cradius, birth
+# is strict >, survival is >=, double-buffered per pass.
+static func source_basic_generator_cells_full_state(width: int, height: int, block: Array, is_air: Array, wall: Array, air_block: String, iterations: int, birth_limit: int, death_limit: int, cradius: int) -> Dictionary:
+	var read: Array = []
+	for i in range(width * height):
+		read.append(not is_air[i])
+	for iteration in range(iterations) if iterations > 0 else []:
+		var write: Array = read.duplicate()
+		for y in range(height):
+			for x in range(width):
+				var alive: int = 0
+				if cradius >= 0:
+					for cx in range(-cradius, cradius + 1):
+						for cy in range(-cradius, cradius + 1):
+							if (cx == 0 and cy == 0) or cx * cx + cy * cy >= cradius * cradius:
+								continue
+							var nx: int = x + cx
+							var ny: int = y + cy
+							if nx < 0 or ny < 0 or nx >= width or ny >= height or read[ny * width + nx]:
+								alive += 1
+				if read[y * width + x]:
+					write[y * width + x] = alive >= death_limit
+				else:
+					write[y * width + x] = alive > birth_limit
+		read = write
+	var out_block: Array = []
+	for i in range(width * height):
+		out_block.append(wall[i] if read[i] else air_block)
+	return {"block": out_block}
+
 # BasicGenerator.nearWall(int, int) (N2689, BasicGenerator.java:343-351):
 # d8 neighbours only, center never checked; a missing
 # frame key models tiles.get returning null and is
@@ -408,6 +474,28 @@ static func source_basic_generator_near_block_state(tiles: Dictionary, width: in
 					return {"near_block": true}
 	return {"near_block": false}
 
+# BasicGenerator.blend(Block, Block, float) (N2717,
+# BasicGenerator.java:407-423): live row-major scan, source
+# when floor or block equals the floor block, neighbours
+# with dist2 <= radius*radius (inclusive) become dest.
+static func source_basic_generator_blend_state(width: int, height: int, floor: Array, block: Array, floor_block: String, dest_floor: String, radius: float) -> Dictionary:
+	var out_floor: Array = floor.duplicate()
+	var r2: float = PackedFloat32Array([radius * radius])[0]
+	var cap: int = ceili(radius)
+	if cap >= 0:
+		for y in range(height):
+			for x in range(width):
+				var i: int = y * width + x
+				if out_floor[i] == floor_block or block[i] == floor_block:
+					for cx in range(-cap, cap + 1):
+						for cy in range(-cap, cap + 1):
+							if cx * cx + cy * cy <= r2:
+								var nx: int = x + cx
+								var ny: int = y + cy
+								if nx >= 0 and ny >= 0 and nx < width and ny < height and out_floor[ny * width + nx] != floor_block:
+									out_floor[ny * width + nx] = dest_floor
+	return {"floor": out_floor}
+
 # BasicGenerator.brush(Seq, int) (N2689, BasicGenerator.java:431-433):
 # threads the same-slice erase over every path entry in
 # order, duplicates included; empty path is a no-op.
@@ -432,3 +520,50 @@ static func source_basic_generator_erase_state(tiles: Dictionary, width: int, he
 				if out.has(key):
 					out[key] = air_block
 	return {"tiles": out}
+
+# BasicGenerator.trimDark() (N2717, BasicGenerator.java:451-459):
+# darkness values precomputed in a dict keyed "x,y" (missing
+# means 0, out-of-bounds neighbours included); own or d4
+# neighbour darkness strictly above 0 makes the tile wall.
+static func source_basic_generator_trim_dark_state(width: int, height: int, block: Array, wall: Array, darkness: Dictionary) -> Dictionary:
+	var out_block: Array = block.duplicate()
+	var d4: Array = [[1, 0], [0, 1], [-1, 0], [0, -1]]
+	for y in range(height):
+		for x in range(width):
+			var any: bool = darkness.get(str(x) + "," + str(y), 0.0) > 0
+			for d in range(4):
+				if any:
+					break
+				any = darkness.get(str(x + d4[d][0]) + "," + str(y + d4[d][1]), 0.0) > 0
+			if any:
+				out_block[y * width + x] = wall[y * width + x]
+	return {"block": out_block}
+
+# BasicGenerator.inverseFloodFill(Tile) (N2717,
+# BasicGenerator.java:464-487): LIFO stack flood through air
+# from the start tile (marked used regardless of its block);
+# unreached air tiles become their wall token.
+static func source_basic_generator_inverse_flood_fill_state(width: int, height: int, block: Array, wall: Array, air_block: String, start_x: int, start_y: int) -> Dictionary:
+	var used: Array = []
+	for i in range(width * height):
+		used.append(false)
+	var stack: Array = [[start_x, start_y]]
+	var d4: Array = [[1, 0], [0, 1], [-1, 0], [0, -1]]
+	while not stack.is_empty():
+		var pos: Array = stack.pop_back()
+		var x: int = pos[0]
+		var y: int = pos[1]
+		used[y * width + x] = true
+		for d in range(4):
+			var nx: int = x + d4[d][0]
+			var ny: int = y + d4[d][1]
+			if nx >= 0 and ny >= 0 and nx < width and ny < height:
+				var child: int = ny * width + nx
+				if block[child] == air_block and not used[child]:
+					used[child] = true
+					stack.append([nx, ny])
+	var out_block: Array = block.duplicate()
+	for i in range(width * height):
+		if not used[i] and out_block[i] == air_block:
+			out_block[i] = wall[i]
+	return {"block": out_block}

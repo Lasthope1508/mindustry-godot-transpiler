@@ -119606,6 +119606,342 @@
       ],
       "runtime_proof": "/root/C08SectorInfoUpdateStatsProof",
       "rule": "Source-backed SectorInfo.updateStats(ObjectMap<Item, ExportStat>) state from SectorInfo.java."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_cliffs_state": {
+      "status": "active",
+      "source_slice": "N2717",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.cliffs()",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_cliffs_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_cliffs_input.height"
+        },
+        {
+          "name": "block",
+          "type": "Array",
+          "schema": "source_basic_generator_cliffs_input.block"
+        },
+        {
+          "name": "is_static",
+          "type": "Array",
+          "schema": "source_basic_generator_cliffs_input.is_static"
+        },
+        {
+          "name": "data",
+          "type": "Array",
+          "schema": "source_basic_generator_cliffs_input.data"
+        },
+        {
+          "name": "cliff_block",
+          "type": "String",
+          "schema": "source_basic_generator_cliffs_input.cliff_block"
+        },
+        {
+          "name": "air_block",
+          "type": "String",
+          "schema": "source_basic_generator_cliffs_input.air_block"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "data"
+      ],
+      "tests": [
+        "test_c08_basic_generator_cliffs_registration",
+        "test_all_c08_basic_generator_cliffs_input_evidence_is_exact",
+        "test_basic_generator_cliffs_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cliffs"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCliffsProof",
+      "rule": "Source-backed BasicGenerator.cliffs() state from BasicGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_cells_state": {
+      "status": "active",
+      "source_slice": "N2717",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.cells(int)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_cells_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_cells_input.height"
+        },
+        {
+          "name": "block",
+          "type": "Array",
+          "schema": "source_basic_generator_cells_input.block"
+        },
+        {
+          "name": "is_air",
+          "type": "Array",
+          "schema": "source_basic_generator_cells_input.is_air"
+        },
+        {
+          "name": "wall",
+          "type": "Array",
+          "schema": "source_basic_generator_cells_input.wall"
+        },
+        {
+          "name": "air_block",
+          "type": "String",
+          "schema": "source_basic_generator_cells_input.air_block"
+        },
+        {
+          "name": "iterations",
+          "type": "int",
+          "schema": "source_basic_generator_cells_input.iterations"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block"
+      ],
+      "tests": [
+        "test_c08_basic_generator_cells_registration",
+        "test_all_c08_basic_generator_cells_input_evidence_is_exact",
+        "test_basic_generator_cells_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsProof",
+      "rule": "Source-backed BasicGenerator.cells(int) state from BasicGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_cells_full_state": {
+      "status": "active",
+      "source_slice": "N2717",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.cells(int, int, int, int)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_cells_full_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_cells_full_input.height"
+        },
+        {
+          "name": "block",
+          "type": "Array",
+          "schema": "source_basic_generator_cells_full_input.block"
+        },
+        {
+          "name": "is_air",
+          "type": "Array",
+          "schema": "source_basic_generator_cells_full_input.is_air"
+        },
+        {
+          "name": "wall",
+          "type": "Array",
+          "schema": "source_basic_generator_cells_full_input.wall"
+        },
+        {
+          "name": "air_block",
+          "type": "String",
+          "schema": "source_basic_generator_cells_full_input.air_block"
+        },
+        {
+          "name": "iterations",
+          "type": "int",
+          "schema": "source_basic_generator_cells_full_input.iterations"
+        },
+        {
+          "name": "birth_limit",
+          "type": "int",
+          "schema": "source_basic_generator_cells_full_input.birth_limit"
+        },
+        {
+          "name": "death_limit",
+          "type": "int",
+          "schema": "source_basic_generator_cells_full_input.death_limit"
+        },
+        {
+          "name": "cradius",
+          "type": "int",
+          "schema": "source_basic_generator_cells_full_input.cradius"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block"
+      ],
+      "tests": [
+        "test_c08_basic_generator_cells_full_registration",
+        "test_all_c08_basic_generator_cells_full_input_evidence_is_exact",
+        "test_basic_generator_cells_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_cells_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorCellsFullProof",
+      "rule": "Source-backed BasicGenerator.cells(int, int, int, int) state from BasicGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_blend_state": {
+      "status": "active",
+      "source_slice": "N2717",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.blend(Block, Block, float)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_blend_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_blend_input.height"
+        },
+        {
+          "name": "floor",
+          "type": "Array",
+          "schema": "source_basic_generator_blend_input.floor"
+        },
+        {
+          "name": "block",
+          "type": "Array",
+          "schema": "source_basic_generator_blend_input.block"
+        },
+        {
+          "name": "floor_block",
+          "type": "String",
+          "schema": "source_basic_generator_blend_input.floor_block"
+        },
+        {
+          "name": "dest_floor",
+          "type": "String",
+          "schema": "source_basic_generator_blend_input.dest_floor"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_basic_generator_blend_input.radius"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "floor"
+      ],
+      "tests": [
+        "test_c08_basic_generator_blend_registration",
+        "test_all_c08_basic_generator_blend_input_evidence_is_exact",
+        "test_basic_generator_blend_state",
+        "test_reference_graph_and_actual_c08_basic_generator_blend"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorBlendProof",
+      "rule": "Source-backed BasicGenerator.blend(Block, Block, float) state from BasicGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_trim_dark_state": {
+      "status": "active",
+      "source_slice": "N2717",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.trimDark()",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_trim_dark_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_trim_dark_input.height"
+        },
+        {
+          "name": "block",
+          "type": "Array",
+          "schema": "source_basic_generator_trim_dark_input.block"
+        },
+        {
+          "name": "wall",
+          "type": "Array",
+          "schema": "source_basic_generator_trim_dark_input.wall"
+        },
+        {
+          "name": "darkness",
+          "type": "Dictionary",
+          "schema": "source_basic_generator_trim_dark_input.darkness"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block"
+      ],
+      "tests": [
+        "test_c08_basic_generator_trim_dark_registration",
+        "test_all_c08_basic_generator_trim_dark_input_evidence_is_exact",
+        "test_basic_generator_trim_dark_state",
+        "test_reference_graph_and_actual_c08_basic_generator_trim_dark"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorTrimDarkProof",
+      "rule": "Source-backed BasicGenerator.trimDark() state from BasicGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_inverse_flood_fill_state": {
+      "status": "active",
+      "source_slice": "N2717",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.inverseFloodFill(Tile)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_inverse_flood_fill_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_inverse_flood_fill_input.height"
+        },
+        {
+          "name": "block",
+          "type": "Array",
+          "schema": "source_basic_generator_inverse_flood_fill_input.block"
+        },
+        {
+          "name": "wall",
+          "type": "Array",
+          "schema": "source_basic_generator_inverse_flood_fill_input.wall"
+        },
+        {
+          "name": "air_block",
+          "type": "String",
+          "schema": "source_basic_generator_inverse_flood_fill_input.air_block"
+        },
+        {
+          "name": "start_x",
+          "type": "int",
+          "schema": "source_basic_generator_inverse_flood_fill_input.start_x"
+        },
+        {
+          "name": "start_y",
+          "type": "int",
+          "schema": "source_basic_generator_inverse_flood_fill_input.start_y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block"
+      ],
+      "tests": [
+        "test_c08_basic_generator_inverse_flood_fill_registration",
+        "test_all_c08_basic_generator_inverse_flood_fill_input_evidence_is_exact",
+        "test_basic_generator_inverse_flood_fill_state",
+        "test_reference_graph_and_actual_c08_basic_generator_inverse_flood_fill"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorInverseFloodFillProof",
+      "rule": "Source-backed BasicGenerator.inverseFloodFill(Tile) state from BasicGenerator.java."
     }
   },
   "policy": {

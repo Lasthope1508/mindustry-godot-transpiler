@@ -318850,6 +318850,614 @@
       },
       "runtime_proof": "/root/C08SectorInfoUpdateStatsProof",
       "rule": "Source-backed SectorInfo.updateStats(ObjectMap<Item, ExportStat>) state from SectorInfo.java."
+    },
+    "source_basic_generator_cliffs_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_cliffs_state",
+      "source_slice": "N2717",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                Tile other = tiles.get(tile.x + Geometry.d8[i].x, tile.y + Geometry.d8[i].y);",
+          "rule": "Grid width; row-major index y*width+x (Tiles array order).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cliffs_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                Tile other = tiles.get(tile.x + Geometry.d8[i].x, tile.y + Geometry.d8[i].y);",
+          "rule": "Grid height; out-of-bounds d8 neighbours model tiles.get returning null and set no bit.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cliffs_state"
+          ]
+        },
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(!tile.block().isStatic() || tile.block() == Blocks.cliff) continue;",
+          "rule": "Row-major block tokens; non-static or already-cliff tiles are skipped in pass 1.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cliffs_state"
+          ]
+        },
+        "is_static": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(other != null && !other.block().isStatic()){",
+          "rule": "Per-tile block().isStatic() precomputed; a tile converted to cliff was already static, so the frame stays valid live.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cliffs_state"
+          ]
+        },
+        "data": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            tile.data = (byte)rotation;",
+          "rule": "Row-major tile.data bytes; skipped tiles keep their input data.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cliffs_state"
+          ]
+        },
+        "cliff_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                tile.setBlock(Blocks.cliff);",
+          "rule": "Token standing for Blocks.cliff.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cliffs_state"
+          ]
+        },
+        "air_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(tile.block() != Blocks.cliff && tile.block().isStatic()){",
+          "rule": "Token standing for Blocks.air written in pass 2.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cliffs_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorCliffsProof",
+      "rule": "Source-backed BasicGenerator.cliffs() state from BasicGenerator.java."
+    },
+    "source_basic_generator_cliffs_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_cliffs_state",
+      "source_slice": "N2717",
+      "keys": {
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                tile.setBlock(Blocks.cliff);",
+          "rule": "New block array: static tiles with a non-static d8 neighbour become cliff in pass 1; remaining static non-cliff become air in pass 2.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cliffs_state"
+          ]
+        },
+        "data": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            tile.data = (byte)rotation;",
+          "rule": "New data array: processed static tiles get the signed-byte d8 rotation bitmask (255 wraps to -1); skipped tiles pass through.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cliffs_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorCliffsProof",
+      "rule": "Source-backed BasicGenerator.cliffs() state from BasicGenerator.java."
+    },
+    "source_basic_generator_cells_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_cells_state",
+      "source_slice": "N2717",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        cells(iterations, 16, 16, 3);",
+          "rule": "Grid width; row-major index y*width+x.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cells_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        cells(iterations, 16, 16, 3);",
+          "rule": "Grid height.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cells_state"
+          ]
+        },
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        cells(iterations, 16, 16, 3);",
+          "rule": "Row-major block tokens; only is_air is read, final blocks are rewritten.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cells_state"
+          ]
+        },
+        "is_air": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        cells(iterations, 16, 16, 3);",
+          "rule": "Per-tile block().isAir() precomputed; read starts as not is_air.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cells_state"
+          ]
+        },
+        "wall": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        cells(iterations, 16, 16, 3);",
+          "rule": "Per-tile floor().wall token written for live cells.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cells_state"
+          ]
+        },
+        "air_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        cells(iterations, 16, 16, 3);",
+          "rule": "Token standing for Blocks.air written for dead cells.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cells_state"
+          ]
+        },
+        "iterations": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void cells(int iterations){",
+          "rule": "Iteration count; delegate defaults birthLimit 16, deathLimit 16, cradius 3.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cells_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorCellsProof",
+      "rule": "Source-backed BasicGenerator.cells(int) state from BasicGenerator.java."
+    },
+    "source_basic_generator_cells_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_cells_state",
+      "source_slice": "N2717",
+      "keys": {
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        cells(iterations, 16, 16, 3);",
+          "rule": "New block array after delegating to cells_full with 16/16/3.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cells_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorCellsProof",
+      "rule": "Source-backed BasicGenerator.cells(int) state from BasicGenerator.java."
+    },
+    "source_basic_generator_cells_full_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_cells_full_state",
+      "source_slice": "N2717",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        GridBits write = new GridBits(tiles.width, tiles.height);",
+          "rule": "Grid width; row-major index y*width+x.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cells_full_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        GridBits write = new GridBits(tiles.width, tiles.height);",
+          "rule": "Grid height.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cells_full_state"
+          ]
+        },
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        tiles.each((x, y) -> read.set(x, y, !tiles.get(x, y).block().isAir()));",
+          "rule": "Row-major block tokens; only is_air is read.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cells_full_state"
+          ]
+        },
+        "is_air": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        tiles.each((x, y) -> read.set(x, y, !tiles.get(x, y).block().isAir()));",
+          "rule": "Per-tile block().isAir() precomputed; read starts as not is_air.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cells_full_state"
+          ]
+        },
+        "wall": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            t.setBlock(!read.get(t.x, t.y) ? Blocks.air : t.floor().wall);",
+          "rule": "Per-tile floor().wall token written for live cells.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cells_full_state"
+          ]
+        },
+        "air_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            t.setBlock(!read.get(t.x, t.y) ? Blocks.air : t.floor().wall);",
+          "rule": "Token standing for Blocks.air written for dead cells.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cells_full_state"
+          ]
+        },
+        "iterations": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void cells(int iterations, int birthLimit, int deathLimit, int cradius){",
+          "rule": "Iteration count; each pass reads the previous grid only.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cells_full_state"
+          ]
+        },
+        "birth_limit": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                    write.set(x, y, alive > birthLimit);",
+          "rule": "Dead cell is born only when alive is strictly greater than birthLimit.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cells_full_state"
+          ]
+        },
+        "death_limit": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                    write.set(x, y, alive >= deathLimit);",
+          "rule": "Live cell survives when alive is at least deathLimit.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cells_full_state"
+          ]
+        },
+        "cradius": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                        if((cx == 0 && cy == 0) || !Mathf.within(cx, cy, cradius)) continue;",
+          "rule": "Neighbour radius; Mathf.within is STRICT dist2 < cradius*cradius, so axis offsets at exactly cradius never count.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cells_full_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorCellsFullProof",
+      "rule": "Source-backed BasicGenerator.cells(int, int, int, int) state from BasicGenerator.java."
+    },
+    "source_basic_generator_cells_full_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_cells_full_state",
+      "source_slice": "N2717",
+      "keys": {
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            t.setBlock(!read.get(t.x, t.y) ? Blocks.air : t.floor().wall);",
+          "rule": "New block array: live cells become their wall token, dead cells become air.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_cells_full_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorCellsFullProof",
+      "rule": "Source-backed BasicGenerator.cells(int, int, int, int) state from BasicGenerator.java."
+    },
+    "source_basic_generator_blend_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_blend_state",
+      "source_slice": "N2717",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        int max = tiles.width * tiles.height;",
+          "rule": "Grid width; tiles visited in row-major geti order, live.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_blend_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        int max = tiles.width * tiles.height;",
+          "rule": "Grid height.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_blend_state"
+          ]
+        },
+        "floor": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(tile.floor() == floor || tile.block() == floor){",
+          "rule": "Row-major floor tokens, mutated live during the scan in Java and modelled live in GD.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_blend_state"
+          ]
+        },
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(tile.floor() == floor || tile.block() == floor){",
+          "rule": "Row-major block tokens; a tile is also a source when its block equals the floor block.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_blend_state"
+          ]
+        },
+        "floor_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void blend(Block floor, Block around, float radius){",
+          "rule": "Token standing for the floor Block parameter.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_blend_state"
+          ]
+        },
+        "dest_floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        Floor dest = around.asFloor();",
+          "rule": "Token standing for around.asFloor(), written to neighbours whose floor differs.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_blend_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        float r2 = radius*radius;",
+          "rule": "Blend radius; neighbour included when dist2 <= radius*radius in float32, cap is ceil(radius).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_blend_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorBlendProof",
+      "rule": "Source-backed BasicGenerator.blend(Block, Block, float) state from BasicGenerator.java."
+    },
+    "source_basic_generator_blend_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_blend_state",
+      "source_slice": "N2717",
+      "keys": {
+        "floor": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                                other.setFloor(dest);",
+          "rule": "New floor array after the live row-major scan; input unmutated.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_blend_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorBlendProof",
+      "rule": "Source-backed BasicGenerator.blend(Block, Block, float) state from BasicGenerator.java."
+    },
+    "source_basic_generator_trim_dark_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_trim_dark_state",
+      "source_slice": "N2717",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            boolean any = world.getDarkness(tile.x, tile.y) > 0;",
+          "rule": "Grid width; row-major index y*width+x.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_trim_dark_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            boolean any = world.getDarkness(tile.x, tile.y) > 0;",
+          "rule": "Grid height.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_trim_dark_state"
+          ]
+        },
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                tile.setBlock(tile.floor().wall);",
+          "rule": "Row-major block tokens.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_trim_dark_state"
+          ]
+        },
+        "wall": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                tile.setBlock(tile.floor().wall);",
+          "rule": "Per-tile floor().wall token written when darkness touches the tile.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_trim_dark_state"
+          ]
+        },
+        "darkness": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                any = world.getDarkness(tile.x + Geometry.d4[i].x, tile.y + Geometry.d4[i].y) > 0;",
+          "rule": "Precomputed world.getDarkness values keyed \"x,y\" including out-of-bounds neighbour coords; missing key means 0. getDarkness itself (border/sector noise) is NOT ported.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_trim_dark_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorTrimDarkProof",
+      "rule": "Source-backed BasicGenerator.trimDark() state from BasicGenerator.java."
+    },
+    "source_basic_generator_trim_dark_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_trim_dark_state",
+      "source_slice": "N2717",
+      "keys": {
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                tile.setBlock(tile.floor().wall);",
+          "rule": "New block array: tiles with own or d4-neighbour darkness > 0 become their wall token.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_trim_dark_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorTrimDarkProof",
+      "rule": "Source-backed BasicGenerator.trimDark() state from BasicGenerator.java."
+    },
+    "source_basic_generator_inverse_flood_fill_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_inverse_flood_fill_state",
+      "source_slice": "N2717",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        GridBits used = new GridBits(tiles.width, tiles.height);",
+          "rule": "Grid width; row-major index y*width+x.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_inverse_flood_fill_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        GridBits used = new GridBits(tiles.width, tiles.height);",
+          "rule": "Grid height.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_inverse_flood_fill_state"
+          ]
+        },
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                    if(child.block() == Blocks.air && !used.get(child.x, child.y)){",
+          "rule": "Row-major block tokens; flood spreads only through air tiles.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_inverse_flood_fill_state"
+          ]
+        },
+        "wall": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                tile.setBlock(tile.floor().wall);",
+          "rule": "Per-tile floor().wall token written to unreached air tiles.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_inverse_flood_fill_state"
+          ]
+        },
+        "air_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                    if(child.block() == Blocks.air && !used.get(child.x, child.y)){",
+          "rule": "Token standing for Blocks.air.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_inverse_flood_fill_state"
+          ]
+        },
+        "start_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        arr.add(start.pos());",
+          "rule": "Start tile x; start is pushed and marked used regardless of its block.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_inverse_flood_fill_state"
+          ]
+        },
+        "start_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        arr.add(start.pos());",
+          "rule": "Start tile y.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_inverse_flood_fill_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorInverseFloodFillProof",
+      "rule": "Source-backed BasicGenerator.inverseFloodFill(Tile) state from BasicGenerator.java."
+    },
+    "source_basic_generator_inverse_flood_fill_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_inverse_flood_fill_state",
+      "source_slice": "N2717",
+      "keys": {
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                tile.setBlock(tile.floor().wall);",
+          "rule": "New block array: air tiles not reached by the d4 flood become their wall token; non-air tiles never change.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_inverse_flood_fill_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorInverseFloodFillProof",
+      "rule": "Source-backed BasicGenerator.inverseFloodFill(Tile) state from BasicGenerator.java."
     }
   },
   "version": 1
