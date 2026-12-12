@@ -24,6 +24,41 @@ class_name SourceTypeIOState
 # supplies their resolved values. Function
 # order follows the Java order (417 -> 1221).
 
+# TypeIO.writeMounts (N2731, TypeIO.java:279-287):
+# public static void writeMounts(Writes writes, WeaponMount[] mounts){
+# writes.b(mounts.length);
+# for(WeaponMount m : mounts){
+# writes.b((m.shoot ? 1 : 0) | (m.rotate ? 2 : 0));
+# writes.f(m.aimX);
+# writes.f(m.aimY); } }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# no null check in Java: a null array throws
+# NullPointerException on mounts.length before
+# any op, modeled as ops=[] plus throws=true.
+# The length byte narrows to signed byte
+# (truncates past 127) while every mount still
+# writes its state byte (shoot bit 1, rotate
+# bit 2) and aim floats narrowed to float32.
+# A null mount element throws mid-stream after
+# the length and earlier mounts: partial ops
+# plus throws=true.
+static func source_type_io_write_mounts_state(is_null: bool, mounts: Array) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	var ops: Array = [["b", wrapi(mounts.size(), -128, 128)]]
+	for mount in mounts:
+		if mount.get("is_null", false):
+			return {"ops": ops, "throws": true}
+		ops.append(["b", (1 if mount.get("shoot", false) else 0) | (2 if mount.get("rotate", false) else 0)])
+		ops.append(["f", PackedFloat32Array([mount.get("aim_x", 0.0)])[0]])
+		ops.append(["f", PackedFloat32Array([mount.get("aim_y", 0.0)])[0]])
+	return {"ops": ops, "throws": false}
+
 # TypeIO.readMounts(Reads, WeaponMount[]) (TypeIO.java:288-304):
 #     public static WeaponMount[] readMounts(Reads read, WeaponMount[] mounts){
 #         byte len = read.b();
@@ -115,6 +150,35 @@ static func source_type_io_read_abilities_array_state(length: int, abilities: Ar
 		for i in range(length):
 			result[i]["data"] = data_values[i]
 	return {"abilities": result}
+
+# TypeIO.writeAbilities (N2731, TypeIO.java:332-337):
+# public static void writeAbilities(Writes write, Ability[] abilities){
+# write.b(abilities.length);
+# for(var a : abilities){
+# write.f(a.data); } }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# no null check in Java: a null array throws
+# NullPointerException on abilities.length
+# before any op, modeled as ops=[] plus
+# throws=true. The length byte narrows to
+# signed byte (truncates past 127) while every
+# ability still writes its data float narrowed
+# to float32. A null ability element throws
+# mid-stream: partial ops plus throws=true.
+static func source_type_io_write_abilities_state(is_null: bool, abilities: Array) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	var ops: Array = [["b", wrapi(abilities.size(), -128, 128)]]
+	for ability in abilities:
+		if ability.get("is_null", false):
+			return {"ops": ops, "throws": true}
+		ops.append(["f", PackedFloat32Array([ability.get("data", 0.0)])[0]])
+	return {"ops": ops, "throws": false}
 
 # TypeIO.readAbilities(Reads) (TypeIO.java:341-344):
 #     public static Ability[] readAbilities(Reads read){
@@ -1540,6 +1604,57 @@ static func source_type_io_write_shorts_state(is_null: bool, shorts: Array) -> D
 static func source_type_io_read_shorts_state(length: int, shorts: Array) -> Dictionary:
 	return {"shorts": shorts}
 
+# TypeIO.writeTraceInfo (N2731, TypeIO.java:1208-1219):
+# public static void writeTraceInfo(Writes write, TraceInfo trace){
+# writeString(write, trace.ip);
+# writeString(write, trace.uuid);
+# writeString(write, trace.locale);
+# write.b(trace.modded ? (byte)1 : 0);
+# write.b(trace.mobile ? (byte)1 : 0);
+# write.i(trace.timesJoined);
+# write.i(trace.timesKicked);
+# writeStrings(write, trace.ips, 12);
+# writeStrings(write, trace.names, 12); }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# no null check in Java: a null trace throws
+# NullPointerException on trace.ip before any
+# op, modeled as ops=[] plus throws=true. The
+# three strings go through writeString (null
+# writes flag byte 0, non-null flag 1 plus the
+# str op), then the modded/mobile bytes, the
+# two counters narrowed to signed 32-bit, and
+# ips/names capped at 12 entries each by the
+# writeStrings maxLen overload of this slice.
+# A null ips or names array throws mid-stream
+# after the earlier ops: partial ops plus
+# throws=true.
+static func source_type_io_write_trace_info_state(is_null: bool, ip: Variant, uuid: Variant, locale: Variant, modded: bool, mobile: bool, times_joined: int, times_kicked: int, ips_is_null: bool, ips: Array, names_is_null: bool, names: Array) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	var ops: Array = []
+	for text in [ip, uuid, locale]:
+		if text == null:
+			ops.append(["b", 0])
+		else:
+			ops.append(["b", 1])
+			ops.append(["str", text])
+	ops.append(["b", 1 if modded else 0])
+	ops.append(["b", 1 if mobile else 0])
+	ops.append(["i", wrapi(times_joined, -2147483648, 2147483648)])
+	ops.append(["i", wrapi(times_kicked, -2147483648, 2147483648)])
+	var ips_result: Dictionary = source_type_io_write_strings_max_len_state(ips_is_null, ips, 12)
+	ops.append_array(ips_result.get("ops"))
+	if ips_result.get("throws"):
+		return {"ops": ops, "throws": true}
+	var names_result: Dictionary = source_type_io_write_strings_max_len_state(names_is_null, names, 12)
+	ops.append_array(names_result.get("ops"))
+	return {"ops": ops, "throws": names_result.get("throws")}
+
 # TypeIO.readTraceInfo(Reads) (TypeIO.java:1221-1222):
 #     public static TraceInfo readTraceInfo(Reads read){
 #         return new TraceInfo(readString(read), readString(read), readString(read), read.b() == 1, read.b() == 1, read.i(), read.i(), readStrings(read), readStrings(read));
@@ -1552,6 +1667,74 @@ static func source_type_io_read_shorts_state(length: int, shorts: Array) -> Dict
 # into real bools by the frame.
 static func source_type_io_read_trace_info_state(ip: String, uuid: String, locale: String, modded: bool, mobile: bool, times_joined: int, times_kicked: int, ips: Array, names: Array) -> Dictionary:
 	return {"ip": ip, "uuid": uuid, "locale": locale, "modded": modded, "mobile": mobile, "times_joined": times_joined, "times_kicked": times_kicked, "ips": ips, "names": names}
+
+# TypeIO.writeStrings maxLen overload (N2731,
+# TypeIO.java:1225-1230):
+# public static void writeStrings(Writes write, String[] strings, int maxLen){
+# write.b(Math.min(strings.length, maxLen));
+# for(int i = 0; i < Math.min(strings.length, maxLen); i++){
+# writeString(write, strings[i]); } }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# no null check in Java: a null array throws
+# NullPointerException on strings.length
+# before any op, modeled as ops=[] plus
+# throws=true. Only the first min(length,
+# maxLen) entries write, each through
+# writeString (a null element writes flag byte
+# 0, it does not throw). The count byte narrows
+# to signed byte, so a cap past 127 truncates
+# while every capped entry still writes; a
+# negative maxLen writes just the negative
+# count byte and no entries.
+static func source_type_io_write_strings_max_len_state(is_null: bool, strings: Array, max_len: int) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	var count: int = mini(strings.size(), max_len)
+	var ops: Array = [["b", wrapi(count, -128, 128)]]
+	for i in range(count):
+		if strings[i] == null:
+			ops.append(["b", 0])
+		else:
+			ops.append(["b", 1])
+			ops.append(["str", strings[i]])
+	return {"ops": ops, "throws": false}
+
+# TypeIO.writeStrings (N2731, TypeIO.java:1232-1237):
+# public static void writeStrings(Writes write, String[] strings){
+# write.b(strings.length);
+# for(String s : strings){
+# writeString(write, s); } }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# no null check in Java: a null array throws
+# NullPointerException on strings.length
+# before any op, modeled as ops=[] plus
+# throws=true. The length byte narrows to
+# signed byte (truncates past 127) while every
+# entry still writes through writeString (a
+# null element writes flag byte 0, it does not
+# throw; an empty string writes flag 1 plus an
+# empty str op).
+static func source_type_io_write_strings_state(is_null: bool, strings: Array) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	var ops: Array = [["b", wrapi(strings.size(), -128, 128)]]
+	for text in strings:
+		if text == null:
+			ops.append(["b", 0])
+		else:
+			ops.append(["b", 1])
+			ops.append(["str", text])
+	return {"ops": ops, "throws": false}
 
 # TypeIO.readStrings(Reads) (TypeIO.java:1239-1246):
 #     public static String[] readStrings(Reads read){
@@ -1570,6 +1753,45 @@ static func source_type_io_read_trace_info_state(ip: String, uuid: String, local
 # slice, so a null cell is a legitimate value.
 static func source_type_io_read_strings_state(length: int, strings: Array) -> Dictionary:
 	return {"strings": strings}
+
+# TypeIO.writeStringArray (N2731, TypeIO.java:1249-1257):
+# public static void writeStringArray(Writes write, String[][] strings){
+# write.b(strings.length);
+# for(String[] string : strings){
+# write.b(string.length);
+# for(String s : string){
+# writeString(write, s); } } }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# no null check in Java: a null outer array
+# throws NullPointerException on strings.length
+# before any op, modeled as ops=[] plus
+# throws=true. Outer and inner length bytes
+# narrow to signed byte (truncate past 127)
+# while every row and entry still writes; a
+# null row throws mid-stream on string.length
+# after the earlier rows: partial ops plus
+# throws=true. A null entry writes flag byte 0
+# through writeString, it does not throw.
+static func source_type_io_write_string_array_state(is_null: bool, strings: Array) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	var ops: Array = [["b", wrapi(strings.size(), -128, 128)]]
+	for row in strings:
+		if row == null:
+			return {"ops": ops, "throws": true}
+		ops.append(["b", wrapi(row.size(), -128, 128)])
+		for text in row:
+			if text == null:
+				ops.append(["b", 0])
+			else:
+				ops.append(["b", 1])
+				ops.append(["str", text])
+	return {"ops": ops, "throws": false}
 
 # TypeIO.readStringArray(Reads) (TypeIO.java:1259-1271):
 #     public static String[][] readStringArray(Reads read){

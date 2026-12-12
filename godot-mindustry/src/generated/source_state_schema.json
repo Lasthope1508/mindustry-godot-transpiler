@@ -325288,6 +325288,464 @@
       },
       "runtime_proof": "/root/C08MapRemoveSteamIdProof",
       "rule": "Source-backed Map.removeSteamID() state from Map.java."
+    },
+    "source_type_io_write_mounts_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_mounts_state",
+      "source_slice": "N2731",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writes.b(mounts.length);",
+          "rule": "Frame input for TypeIO.writeMounts(Writes, WeaponMount[]): precomputed is_null the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_mounts_state"
+          ]
+        },
+        "mounts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writes.b(mounts.length);",
+          "rule": "Frame input for TypeIO.writeMounts(Writes, WeaponMount[]): precomputed mounts the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_mounts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteMountsProof",
+      "rule": "Source-backed TypeIO.writeMounts(Writes, WeaponMount[]) state from TypeIO.java."
+    },
+    "source_type_io_write_mounts_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_mounts_state",
+      "source_slice": "N2731",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writes.b(mounts.length);",
+          "rule": "Result of TypeIO.writeMounts(Writes, WeaponMount[]): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i/f/str/bytes) of the write ops Java performs.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_mounts_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writes.b(mounts.length);",
+          "rule": "Result of TypeIO.writeMounts(Writes, WeaponMount[]): true when Java throws NullPointerException on a null argument before any op.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_mounts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteMountsProof",
+      "rule": "Source-backed TypeIO.writeMounts(Writes, WeaponMount[]) state from TypeIO.java."
+    },
+    "source_type_io_write_abilities_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_abilities_state",
+      "source_slice": "N2731",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(abilities.length);",
+          "rule": "Frame input for TypeIO.writeAbilities(Writes, Ability[]): precomputed is_null the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_abilities_state"
+          ]
+        },
+        "abilities": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(abilities.length);",
+          "rule": "Frame input for TypeIO.writeAbilities(Writes, Ability[]): precomputed abilities the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_abilities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteAbilitiesProof",
+      "rule": "Source-backed TypeIO.writeAbilities(Writes, Ability[]) state from TypeIO.java."
+    },
+    "source_type_io_write_abilities_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_abilities_state",
+      "source_slice": "N2731",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(abilities.length);",
+          "rule": "Result of TypeIO.writeAbilities(Writes, Ability[]): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i/f/str/bytes) of the write ops Java performs.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_abilities_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(abilities.length);",
+          "rule": "Result of TypeIO.writeAbilities(Writes, Ability[]): true when Java throws NullPointerException on a null argument before any op.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_abilities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteAbilitiesProof",
+      "rule": "Source-backed TypeIO.writeAbilities(Writes, Ability[]) state from TypeIO.java."
+    },
+    "source_type_io_write_trace_info_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_trace_info_state",
+      "source_slice": "N2731",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writeString(write, trace.ip);",
+          "rule": "Frame input for TypeIO.writeTraceInfo(Writes, TraceInfo): precomputed is_null the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_trace_info_state"
+          ]
+        },
+        "ip": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writeString(write, trace.ip);",
+          "rule": "Frame input for TypeIO.writeTraceInfo(Writes, TraceInfo): precomputed ip the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_trace_info_state"
+          ]
+        },
+        "uuid": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writeString(write, trace.ip);",
+          "rule": "Frame input for TypeIO.writeTraceInfo(Writes, TraceInfo): precomputed uuid the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_trace_info_state"
+          ]
+        },
+        "locale": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writeString(write, trace.ip);",
+          "rule": "Frame input for TypeIO.writeTraceInfo(Writes, TraceInfo): precomputed locale the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_trace_info_state"
+          ]
+        },
+        "modded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writeString(write, trace.ip);",
+          "rule": "Frame input for TypeIO.writeTraceInfo(Writes, TraceInfo): precomputed modded the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_trace_info_state"
+          ]
+        },
+        "mobile": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writeString(write, trace.ip);",
+          "rule": "Frame input for TypeIO.writeTraceInfo(Writes, TraceInfo): precomputed mobile the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_trace_info_state"
+          ]
+        },
+        "times_joined": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writeString(write, trace.ip);",
+          "rule": "Frame input for TypeIO.writeTraceInfo(Writes, TraceInfo): precomputed times_joined the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_trace_info_state"
+          ]
+        },
+        "times_kicked": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writeString(write, trace.ip);",
+          "rule": "Frame input for TypeIO.writeTraceInfo(Writes, TraceInfo): precomputed times_kicked the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_trace_info_state"
+          ]
+        },
+        "ips_is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writeString(write, trace.ip);",
+          "rule": "Frame input for TypeIO.writeTraceInfo(Writes, TraceInfo): precomputed ips_is_null the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_trace_info_state"
+          ]
+        },
+        "ips": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writeString(write, trace.ip);",
+          "rule": "Frame input for TypeIO.writeTraceInfo(Writes, TraceInfo): precomputed ips the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_trace_info_state"
+          ]
+        },
+        "names_is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writeString(write, trace.ip);",
+          "rule": "Frame input for TypeIO.writeTraceInfo(Writes, TraceInfo): precomputed names_is_null the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_trace_info_state"
+          ]
+        },
+        "names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writeString(write, trace.ip);",
+          "rule": "Frame input for TypeIO.writeTraceInfo(Writes, TraceInfo): precomputed names the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_trace_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteTraceInfoProof",
+      "rule": "Source-backed TypeIO.writeTraceInfo(Writes, TraceInfo) state from TypeIO.java."
+    },
+    "source_type_io_write_trace_info_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_trace_info_state",
+      "source_slice": "N2731",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writeString(write, trace.ip);",
+          "rule": "Result of TypeIO.writeTraceInfo(Writes, TraceInfo): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i/f/str/bytes) of the write ops Java performs.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_trace_info_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writeString(write, trace.ip);",
+          "rule": "Result of TypeIO.writeTraceInfo(Writes, TraceInfo): true when Java throws NullPointerException on a null argument before any op.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_trace_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteTraceInfoProof",
+      "rule": "Source-backed TypeIO.writeTraceInfo(Writes, TraceInfo) state from TypeIO.java."
+    },
+    "source_type_io_write_strings_max_len_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_strings_max_len_state",
+      "source_slice": "N2731",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(Math.min(strings.length, maxLen));",
+          "rule": "Frame input for TypeIO.writeStrings(Writes, String[], int): precomputed is_null the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_strings_max_len_state"
+          ]
+        },
+        "strings": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(Math.min(strings.length, maxLen));",
+          "rule": "Frame input for TypeIO.writeStrings(Writes, String[], int): precomputed strings the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_strings_max_len_state"
+          ]
+        },
+        "max_len": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(Math.min(strings.length, maxLen));",
+          "rule": "Frame input for TypeIO.writeStrings(Writes, String[], int): precomputed max_len the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_strings_max_len_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteStringsMaxLenProof",
+      "rule": "Source-backed TypeIO.writeStrings(Writes, String[], int) state from TypeIO.java."
+    },
+    "source_type_io_write_strings_max_len_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_strings_max_len_state",
+      "source_slice": "N2731",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(Math.min(strings.length, maxLen));",
+          "rule": "Result of TypeIO.writeStrings(Writes, String[], int): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i/f/str/bytes) of the write ops Java performs.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_strings_max_len_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(Math.min(strings.length, maxLen));",
+          "rule": "Result of TypeIO.writeStrings(Writes, String[], int): true when Java throws NullPointerException on a null argument before any op.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_strings_max_len_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteStringsMaxLenProof",
+      "rule": "Source-backed TypeIO.writeStrings(Writes, String[], int) state from TypeIO.java."
+    },
+    "source_type_io_write_strings_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_strings_state",
+      "source_slice": "N2731",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(strings.length);",
+          "rule": "Frame input for TypeIO.writeStrings(Writes, String[]): precomputed is_null the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_strings_state"
+          ]
+        },
+        "strings": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(strings.length);",
+          "rule": "Frame input for TypeIO.writeStrings(Writes, String[]): precomputed strings the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_strings_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteStringsProof",
+      "rule": "Source-backed TypeIO.writeStrings(Writes, String[]) state from TypeIO.java."
+    },
+    "source_type_io_write_strings_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_strings_state",
+      "source_slice": "N2731",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(strings.length);",
+          "rule": "Result of TypeIO.writeStrings(Writes, String[]): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i/f/str/bytes) of the write ops Java performs.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_strings_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(strings.length);",
+          "rule": "Result of TypeIO.writeStrings(Writes, String[]): true when Java throws NullPointerException on a null argument before any op.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_strings_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteStringsProof",
+      "rule": "Source-backed TypeIO.writeStrings(Writes, String[]) state from TypeIO.java."
+    },
+    "source_type_io_write_string_array_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_string_array_state",
+      "source_slice": "N2731",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(strings.length);",
+          "rule": "Frame input for TypeIO.writeStringArray(Writes, String[][]): precomputed is_null the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_string_array_state"
+          ]
+        },
+        "strings": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(strings.length);",
+          "rule": "Frame input for TypeIO.writeStringArray(Writes, String[][]): precomputed strings the Java body reads",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_string_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteStringArrayProof",
+      "rule": "Source-backed TypeIO.writeStringArray(Writes, String[][]) state from TypeIO.java."
+    },
+    "source_type_io_write_string_array_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_string_array_state",
+      "source_slice": "N2731",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(strings.length);",
+          "rule": "Result of TypeIO.writeStringArray(Writes, String[][]): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i/f/str/bytes) of the write ops Java performs.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_string_array_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(strings.length);",
+          "rule": "Result of TypeIO.writeStringArray(Writes, String[][]): true when Java throws NullPointerException on a null argument before any op.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_string_array_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteStringArrayProof",
+      "rule": "Source-backed TypeIO.writeStringArray(Writes, String[][]) state from TypeIO.java."
     }
   },
   "version": 1

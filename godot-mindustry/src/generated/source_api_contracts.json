@@ -123056,6 +123056,247 @@
       ],
       "runtime_proof": "/root/C08MapRemoveSteamIdProof",
       "rule": "Source-backed Map.removeSteamID() state from Map.java."
+    },
+    "SourceTypeIOState.source_type_io_write_mounts_state": {
+      "status": "active",
+      "source_slice": "N2731",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeMounts(Writes, WeaponMount[])",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_mounts_state_input.is_null"
+        },
+        {
+          "name": "mounts",
+          "type": "Array",
+          "schema": "source_type_io_write_mounts_state_input.mounts"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_mounts_registration",
+        "test_all_c08_type_io_write_mounts_input_evidence_is_exact",
+        "test_type_io_write_mounts_state",
+        "test_reference_graph_and_actual_c08_type_io_write_mounts"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteMountsProof",
+      "rule": "Source-backed TypeIO.writeMounts(Writes, WeaponMount[]) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_abilities_state": {
+      "status": "active",
+      "source_slice": "N2731",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeAbilities(Writes, Ability[])",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_abilities_state_input.is_null"
+        },
+        {
+          "name": "abilities",
+          "type": "Array",
+          "schema": "source_type_io_write_abilities_state_input.abilities"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_abilities_registration",
+        "test_all_c08_type_io_write_abilities_input_evidence_is_exact",
+        "test_type_io_write_abilities_state",
+        "test_reference_graph_and_actual_c08_type_io_write_abilities"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteAbilitiesProof",
+      "rule": "Source-backed TypeIO.writeAbilities(Writes, Ability[]) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_trace_info_state": {
+      "status": "active",
+      "source_slice": "N2731",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeTraceInfo(Writes, TraceInfo)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_trace_info_state_input.is_null"
+        },
+        {
+          "name": "ip",
+          "type": "Variant",
+          "schema": "source_type_io_write_trace_info_state_input.ip"
+        },
+        {
+          "name": "uuid",
+          "type": "Variant",
+          "schema": "source_type_io_write_trace_info_state_input.uuid"
+        },
+        {
+          "name": "locale",
+          "type": "Variant",
+          "schema": "source_type_io_write_trace_info_state_input.locale"
+        },
+        {
+          "name": "modded",
+          "type": "bool",
+          "schema": "source_type_io_write_trace_info_state_input.modded"
+        },
+        {
+          "name": "mobile",
+          "type": "bool",
+          "schema": "source_type_io_write_trace_info_state_input.mobile"
+        },
+        {
+          "name": "times_joined",
+          "type": "int",
+          "schema": "source_type_io_write_trace_info_state_input.times_joined"
+        },
+        {
+          "name": "times_kicked",
+          "type": "int",
+          "schema": "source_type_io_write_trace_info_state_input.times_kicked"
+        },
+        {
+          "name": "ips_is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_trace_info_state_input.ips_is_null"
+        },
+        {
+          "name": "ips",
+          "type": "Array",
+          "schema": "source_type_io_write_trace_info_state_input.ips"
+        },
+        {
+          "name": "names_is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_trace_info_state_input.names_is_null"
+        },
+        {
+          "name": "names",
+          "type": "Array",
+          "schema": "source_type_io_write_trace_info_state_input.names"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_trace_info_registration",
+        "test_all_c08_type_io_write_trace_info_input_evidence_is_exact",
+        "test_type_io_write_trace_info_state",
+        "test_reference_graph_and_actual_c08_type_io_write_trace_info"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteTraceInfoProof",
+      "rule": "Source-backed TypeIO.writeTraceInfo(Writes, TraceInfo) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_strings_max_len_state": {
+      "status": "active",
+      "source_slice": "N2731",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeStrings(Writes, String[], int)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_strings_max_len_state_input.is_null"
+        },
+        {
+          "name": "strings",
+          "type": "Array",
+          "schema": "source_type_io_write_strings_max_len_state_input.strings"
+        },
+        {
+          "name": "max_len",
+          "type": "int",
+          "schema": "source_type_io_write_strings_max_len_state_input.max_len"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_strings_max_len_registration",
+        "test_all_c08_type_io_write_strings_max_len_input_evidence_is_exact",
+        "test_type_io_write_strings_max_len_state",
+        "test_reference_graph_and_actual_c08_type_io_write_strings_max_len"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStringsMaxLenProof",
+      "rule": "Source-backed TypeIO.writeStrings(Writes, String[], int) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_strings_state": {
+      "status": "active",
+      "source_slice": "N2731",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeStrings(Writes, String[])",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_strings_state_input.is_null"
+        },
+        {
+          "name": "strings",
+          "type": "Array",
+          "schema": "source_type_io_write_strings_state_input.strings"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_strings_registration",
+        "test_all_c08_type_io_write_strings_input_evidence_is_exact",
+        "test_type_io_write_strings_state",
+        "test_reference_graph_and_actual_c08_type_io_write_strings"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStringsProof",
+      "rule": "Source-backed TypeIO.writeStrings(Writes, String[]) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_string_array_state": {
+      "status": "active",
+      "source_slice": "N2731",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeStringArray(Writes, String[][])",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_string_array_state_input.is_null"
+        },
+        {
+          "name": "strings",
+          "type": "Array",
+          "schema": "source_type_io_write_string_array_state_input.strings"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_string_array_registration",
+        "test_all_c08_type_io_write_string_array_input_evidence_is_exact",
+        "test_type_io_write_string_array_state",
+        "test_reference_graph_and_actual_c08_type_io_write_string_array"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStringArrayProof",
+      "rule": "Source-backed TypeIO.writeStringArray(Writes, String[][]) state from TypeIO.java."
     }
   },
   "policy": {
