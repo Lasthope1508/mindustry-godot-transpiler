@@ -323118,6 +323118,448 @@
       },
       "runtime_proof": "/root/C08BasicGeneratorPassProof",
       "rule": "Source-backed BasicGenerator.pass(Intc2) state from BasicGenerator.java."
+    },
+    "source_sector_info_refresh_import_rates_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_refresh_import_rates_state",
+      "source_slice": "N2726",
+      "keys": {
+        "import_rate_cache": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public @Nullable transient float[] importRateCache;",
+          "rule": "Current importRateCache contents; ignored when cache_present is false.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_refresh_import_rates_state"
+          ]
+        },
+        "cache_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        if(importRateCache == null || importRateCache.length != content.items().size){",
+          "rule": "Whether importRateCache is non-null.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_refresh_import_rates_state"
+          ]
+        },
+        "items_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            importRateCache = new float[content.items().size];",
+          "rule": "content.items().size, the required cache length.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_refresh_import_rates_state"
+          ]
+        },
+        "sectors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        eachImport(planet, sector -> sector.info.export.each((item, stat) -> {",
+          "rule": "Planet sector descriptors {sector,has_base,is_self,destination_present,destination_is_self,any_exports,exports} in planet.sectors order; exports are {item,mean} entries.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_refresh_import_rates_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoRefreshImportRatesProof",
+      "rule": "Source-backed SectorInfo.refreshImportRates(Planet) state from SectorInfo.java."
+    },
+    "source_sector_info_refresh_import_rates_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_refresh_import_rates_state",
+      "source_slice": "N2726",
+      "keys": {
+        "import_rate_cache": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            importRateCache[item.id] += stat.mean;",
+          "rule": "Rebuilt cache: reallocated zeroed when absent/wrong length, else zero-filled, then export means of visited import sectors accumulated float32 by item id.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_refresh_import_rates_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            importRateCache = new float[content.items().size];",
+          "rule": "True on negative allocation size or an out-of-bounds export item id (partial cache returned).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_refresh_import_rates_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoRefreshImportRatesProof",
+      "rule": "Source-backed SectorInfo.refreshImportRates(Planet) state from SectorInfo.java."
+    },
+    "source_sector_info_write_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "source_slice": "N2726",
+      "keys": {
+        "attack": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            attack = true;",
+          "rule": "SectorInfo.attack before write.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "win_wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "                winWave = 0;",
+          "rule": "SectorInfo.winWave before write.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        state.wave = wave;",
+          "rule": "SectorInfo.wave copied into state.wave.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "waves": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        state.rules.waves = waves;",
+          "rule": "SectorInfo.waves copied into rules.waves.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "wave_spacing": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        state.rules.waveSpacing = waveSpacing;",
+          "rule": "SectorInfo.waveSpacing copied float32 into rules.waveSpacing.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "wave_team_core_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        if(state.rules.waveTeam.core() != null){",
+          "rule": "Whether state.rules.waveTeam.core() is non-null, precomputed.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "allow_waves": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            if(!state.rules.sector.planet.allowWaves){",
+          "rule": "state.rules.sector.planet.allowWaves, precomputed.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "sector_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        if(state.rules.sector != null && state.rules.sector.preset != null && state.rules.sector.preset.captureWave > 0 && !state.rules.sector.planet.allowWaves){",
+          "rule": "Whether state.rules.sector is non-null.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "preset_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        if(state.rules.sector != null && state.rules.sector.preset != null && state.rules.sector.preset.captureWave > 0 && !state.rules.sector.planet.allowWaves){",
+          "rule": "Whether state.rules.sector.preset is non-null.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "capture_wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            winWave = state.rules.sector.preset.captureWave;",
+          "rule": "preset.captureWave, precomputed (0 when no preset).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "entity_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        CoreBuild entity = state.rules.defaultTeam.core();",
+          "rule": "Whether state.rules.defaultTeam.core() is non-null, precomputed.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "items": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            entity.items.add(items);",
+          "rule": "SectorInfo.items ItemSeq entries {item,amount}; zero amounts are not visited by ItemSeq.each.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "storage_capacity": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            entity.items.each((i, a) -> entity.items.set(i, Mathf.clamp(a, 0, entity.storageCapacity)));",
+          "rule": "entity.storageCapacity clamp bound, precomputed.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoWriteProof",
+      "rule": "Source-backed SectorInfo.write() state from SectorInfo.java."
+    },
+    "source_sector_info_write_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "source_slice": "N2726",
+      "keys": {
+        "attack": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            attack = true;",
+          "rule": "SectorInfo.attack after write (forced true when wave team has a core).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "win_wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            winWave = 30;",
+          "rule": "SectorInfo.winWave after the three adjustment branches.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "state_wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        state.wave = wave;",
+          "rule": "state.wave descriptor value.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "rules_waves": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        state.rules.waves = waves;",
+          "rule": "rules.waves descriptor value.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "rules_wave_spacing": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        state.rules.waveSpacing = waveSpacing;",
+          "rule": "rules.waveSpacing descriptor value, float32.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "rules_win_wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        state.rules.winWave = winWave;",
+          "rule": "rules.winWave descriptor value (adjusted winWave).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "rules_attack_mode": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        state.rules.attackMode = attack;",
+          "rule": "rules.attackMode descriptor value (adjusted attack).",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "entity_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        if(entity != null){",
+          "rule": "Echo of entity presence; entity items only written when present.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "entity_items": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            entity.items.each((i, a) -> entity.items.set(i, Mathf.clamp(a, 0, entity.storageCapacity)));",
+          "rule": "Entity item entries after clear+add+clamp; empty when no entity.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public void write(){",
+          "rule": "Always false for a valid frame.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoWriteProof",
+      "rule": "Source-backed SectorInfo.write() state from SectorInfo.java."
+    },
+    "source_sector_info_update_delta_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_update_delta_state",
+      "source_slice": "N2726",
+      "keys": {
+        "item_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        ExportStat stat = map.get(item, ExportStat::new);",
+          "rule": "item.id selecting the ExportStat and the delta slot.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_delta_state"
+          ]
+        },
+        "stats": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        ExportStat stat = map.get(item, ExportStat::new);",
+          "rule": "ExportStat entry array {item,counter,mean,loaded,means,added,last} in frame order, as N2726.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_delta_state"
+          ]
+        },
+        "deltas": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        stat.means.add(deltas[item.id]);",
+          "rule": "The int[] deltas array; deltas[item_id] is the sample.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_delta_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoUpdateDeltaProof",
+      "rule": "Source-backed SectorInfo.updateDelta(Item, ObjectMap<Item, ExportStat>, int[]) state from SectorInfo.java."
+    },
+    "source_sector_info_update_delta_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_update_delta_state",
+      "source_slice": "N2726",
+      "keys": {
+        "stats": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        stat.mean = stat.means.rawMean();",
+          "rule": "Updated entries: get-or-new, fill-if-unloaded, add delta, mean = rawMean; counter untouched.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_delta_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        stat.means.add(deltas[item.id]);",
+          "rule": "True when item_id is out of bounds for deltas, after get-or-new/fill mutation.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_delta_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoUpdateDeltaProof",
+      "rule": "Source-backed SectorInfo.updateDelta(Item, ObjectMap<Item, ExportStat>, int[]) state from SectorInfo.java."
+    },
+    "source_sector_info_each_import_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_each_import_state",
+      "source_slice": "N2726",
+      "keys": {
+        "sectors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        for(Sector sector : planet.sectors){",
+          "rule": "Planet sector descriptors {sector,has_base,is_self,destination_present,destination_is_self,any_exports} in planet.sectors order, all precomputed.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_each_import_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoEachImportProof",
+      "rule": "Source-backed SectorInfo.eachImport(Planet, Cons<Sector>) state from SectorInfo.java."
+    },
+    "source_sector_info_each_import_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_each_import_state",
+      "source_slice": "N2726",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "                cons.get(sector);",
+          "rule": "Sector ids passed to cons, in planet.sectors order.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_each_import_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public void eachImport(Planet planet, Cons<Sector> cons){",
+          "rule": "Always false for a valid frame.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_each_import_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoEachImportProof",
+      "rule": "Source-backed SectorInfo.eachImport(Planet, Cons<Sector>) state from SectorInfo.java."
     }
   },
   "version": 1

@@ -168,6 +168,47 @@ static func source_sector_info_get_export_state(mean: float) -> Dictionary:
 static func source_sector_info_has_export_state(present: bool, mean: float) -> Dictionary:
 	return {"has_export": present and mean > 0.0}
 
+# SectorInfo import/write family (N2726, batch C8-50
+# SLOT-B12 -- Tier B). Four SectorInfo methods
+# (SectorInfo.java:141-351), canonical-only.
+# All inputs are precomputed frame values -- no live
+# game object is read. Function order follows
+# the Java order within the family.
+
+# SectorInfo.refreshImportRates(Planet) (SectorInfo.java:141-150):
+#     public void refreshImportRates(Planet planet){
+#         if(importRateCache == null || importRateCache.length != content.items().size){
+#             importRateCache = new float[content.items().size];
+#         }else{
+#             Arrays.fill(importRateCache, 0f);
+#         eachImport(planet, sector -> sector.info.export.each((item, stat) -> {
+#             importRateCache[item.id] += stat.mean;
+# Frame: cache contents/presence and items_size are
+# precomputed; sectors arrive as descriptors in
+# planet.sectors order with the eachImport conditions
+# precomputed plus export entries. GD reallocates or
+# zero-fills like Java, then accumulates export means
+# of visited sectors float32; an out-of-bounds item id
+# yields throws=true with the partial cache.
+static func source_sector_info_refresh_import_rates_state(import_rate_cache: Array, cache_present: bool, items_size: int, sectors: Array) -> Dictionary:
+	var cache: Array = []
+	if not cache_present or import_rate_cache.size() != items_size:
+		if items_size < 0:
+			return {"import_rate_cache": cache, "throws": true}
+		cache.resize(items_size)
+		cache.fill(0.0)
+	else:
+		cache.resize(items_size)
+		cache.fill(0.0)
+	for sector in sectors:
+		if bool(sector["has_base"]) and not bool(sector["is_self"]) and bool(sector["destination_present"]) and bool(sector["destination_is_self"]) and bool(sector["any_exports"]):
+			for entry in sector["exports"]:
+				var item_id := int(entry["item"])
+				if item_id < 0 or item_id >= cache.size():
+					return {"import_rate_cache": cache, "throws": true}
+				cache[item_id] = _sector_info_f32(float(cache[item_id]) + float(entry["mean"]))
+	return {"import_rate_cache": cache, "throws": false}
+
 # SectorInfo.getImportRates(Planet) (SectorInfo.java:152-157):
 #     public float[] getImportRates(Planet planet){
 #         if(importRateCache == null){
@@ -186,6 +227,51 @@ static func source_sector_info_get_import_rates_state(import_rates: Array) -> Di
 static func source_sector_info_get_import_rate_state(import_rates: Array, item_id: int) -> Dictionary:
 	return {"import_rate": import_rates[item_id]}
 
+
+# SectorInfo.write() (SectorInfo.java:165-196):
+#     public void write(){
+#         if(state.rules.waveTeam.core() != null){
+#             attack = true;
+#             if(!state.rules.sector.planet.allowWaves){
+#                 winWave = 0;
+#         if(winWave <= 0 && !attack && state.rules.sector.planet.allowWaves){
+#             winWave = 30;
+#         if(state.rules.sector != null && state.rules.sector.preset != null && state.rules.sector.preset.captureWave > 0 && !state.rules.sector.planet.allowWaves){
+#             winWave = state.rules.sector.preset.captureWave;
+#         state.wave = wave;
+#         state.rules.waves = waves;
+#         state.rules.waveSpacing = waveSpacing;
+#         state.rules.winWave = winWave;
+#         state.rules.attackMode = attack;
+#         CoreBuild entity = state.rules.defaultTeam.core();
+#             entity.items.clear();
+#             entity.items.add(items);
+#             entity.items.each((i, a) -> entity.items.set(i, Mathf.clamp(a, 0, entity.storageCapacity)));
+# Frame: pure state descriptor -- waveTeam core presence,
+# planet allowWaves, sector/preset presence, captureWave,
+# defaultTeam core presence and storageCapacity are
+# precomputed. GD replays the attack/winWave branches in
+# Java order and emits state/rules descriptor values plus
+# the entity item list after clear+add+clamp; ItemSeq.each
+# skips zero amounts. No saveInfo/settings side effects.
+static func source_sector_info_write_state(attack: bool, win_wave: int, wave: int, waves: bool, wave_spacing: float, wave_team_core_present: bool, allow_waves: bool, sector_present: bool, preset_present: bool, capture_wave: int, entity_present: bool, items: Array, storage_capacity: int) -> Dictionary:
+	var result_attack := attack
+	var result_win_wave := win_wave
+	if wave_team_core_present:
+		result_attack = true
+		if not allow_waves:
+			result_win_wave = 0
+	if result_win_wave <= 0 and not result_attack and allow_waves:
+		result_win_wave = 30
+	if sector_present and preset_present and capture_wave > 0 and not allow_waves:
+		result_win_wave = capture_wave
+	var entity_items: Array = []
+	if entity_present:
+		for entry in items:
+			var amount := int(entry["amount"])
+			if amount != 0:
+				entity_items.append({"item": entry["item"], "amount": clampi(amount, 0, storage_capacity)})
+	return {"attack": result_attack, "win_wave": result_win_wave, "state_wave": wave, "rules_waves": waves, "rules_wave_spacing": _sector_info_f32(wave_spacing), "rules_win_wave": result_win_wave, "rules_attack_mode": result_attack, "entity_present": entity_present, "entity_items": entity_items, "throws": false}
 
 # SectorInfo.updateStats(ObjectMap) (SectorInfo.java:297-309):
 #     void updateStats(ObjectMap<Item, ExportStat> map){
@@ -231,6 +317,55 @@ static func source_sector_info_update_stats_state(stats: Array) -> Dictionary:
 		stat["counter"] = 0.0
 		stat["mean"] = _sector_info_windowed_raw_mean(means, added, last)
 		result.append(stat)
+	return {"stats": result, "throws": false}
+
+# SectorInfo.updateDelta(Item, ObjectMap, int[]) (SectorInfo.java:311-321):
+#     void updateDelta(Item item, ObjectMap<Item, ExportStat> map, int[] deltas){
+#         ExportStat stat = map.get(item, ExportStat::new);
+#         if(!stat.loaded){
+#             stat.means.fill(stat.mean);
+#             stat.loaded = true;
+#         stat.means.add(deltas[item.id]);
+#         stat.mean = stat.means.rawMean();
+# Frame: ExportStat descriptors as N2716 plus the deltas
+# array. GD get-or-new appends a fresh stat, fills the
+# WindowedMean(60) when unloaded (added=window, last
+# untouched), adds deltas[item_id] as a float32 sample
+# (negative allowed -- no max clamp, unlike updateStats)
+# and sets mean=rawMean; counter is not reset. An
+# out-of-bounds delta yields throws=true with the
+# get-or-new/fill mutation kept, like Java.
+static func source_sector_info_update_delta_state(item_id: int, stats: Array, deltas: Array) -> Dictionary:
+	var result: Array = []
+	var target: Dictionary = {}
+	var found := false
+	for entry in stats:
+		var copy := _sector_info_copy_stat(entry)
+		if int(copy["item"]) == item_id and not found:
+			target = copy
+			found = true
+		result.append(copy)
+	if not found:
+		target = _sector_info_fresh_stat(item_id)
+		result.append(target)
+	var means: Array = target["means"]
+	if not bool(target["loaded"]):
+		means.fill(_sector_info_f32(float(target["mean"])))
+		target["added"] = means.size()
+		target["loaded"] = true
+	if item_id < 0 or item_id >= deltas.size():
+		return {"stats": result, "throws": true}
+	var added := int(target["added"])
+	var last := int(target["last"])
+	if added < means.size():
+		added += 1
+	means[last] = _sector_info_f32(float(int(deltas[item_id])))
+	last += 1
+	if last > means.size() - 1:
+		last = 0
+	target["added"] = added
+	target["last"] = last
+	target["mean"] = _sector_info_windowed_raw_mean(means, added, last)
 	return {"stats": result, "throws": false}
 
 # SectorInfo + objectives x5 (N2647, batch C8-34
@@ -293,6 +428,25 @@ static func source_sector_info_import_stats_state(sectors: Array) -> Dictionary:
 			var item: String = entry["item"]
 			imports[item] = imports.get(item, 0.0) + entry["mean"]
 	return {"imports": imports}
+
+
+# SectorInfo.eachImport(Planet, Cons) (SectorInfo.java:345-351):
+#     public void eachImport(Planet planet, Cons<Sector> cons){
+#         for(Sector sector : planet.sectors){
+#             Sector dest = sector.info.destination;
+#             if(sector.hasBase() && sector.info != this && dest != null && dest.info == this && sector.info.anyExports()){
+#                 cons.get(sector);
+# Frame: sectors arrive as descriptors in planet.sectors
+# order with has_base, is_self, destination_present,
+# destination_is_self and any_exports precomputed; GD
+# evaluates the five conditions in Java order and returns
+# the visited sector ids.
+static func source_sector_info_each_import_state(sectors: Array) -> Dictionary:
+	var visited: Array = []
+	for sector in sectors:
+		if bool(sector["has_base"]) and not bool(sector["is_self"]) and bool(sector["destination_present"]) and bool(sector["destination_is_self"]) and bool(sector["any_exports"]):
+			visited.append(sector["sector"])
+	return {"visited": visited, "throws": false}
 
 
 # SectorInfo.ExportStat.toString() (SectorInfo.java:362-364):

@@ -257306,6 +257306,598 @@
         "test_reference_graph_and_actual_c08_basic_generator_pass"
       ],
       "runtime_proof": "/root/C08BasicGeneratorPassProof"
+    },
+    "source_sector_info_refresh_import_rates_input.import_rate_cache": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_refresh_import_rates_state",
+      "godot_symbol": "source_sector_info_refresh_import_rates_input.import_rate_cache",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.refreshImportRates(Planet)",
+      "java_expr": "    public @Nullable transient float[] importRateCache;",
+      "rule": "Current importRateCache contents; ignored when cache_present is false.",
+      "tests": [
+        "test_c08_sector_info_refresh_import_rates_registration",
+        "test_all_c08_sector_info_refresh_import_rates_input_evidence_is_exact",
+        "test_sector_info_refresh_import_rates_state",
+        "test_reference_graph_and_actual_c08_sector_info_refresh_import_rates"
+      ],
+      "runtime_proof": "/root/C08SectorInfoRefreshImportRatesProof"
+    },
+    "source_sector_info_refresh_import_rates_input.cache_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_refresh_import_rates_state",
+      "godot_symbol": "source_sector_info_refresh_import_rates_input.cache_present",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.refreshImportRates(Planet)",
+      "java_expr": "        if(importRateCache == null || importRateCache.length != content.items().size){",
+      "rule": "Whether importRateCache is non-null.",
+      "tests": [
+        "test_c08_sector_info_refresh_import_rates_registration",
+        "test_all_c08_sector_info_refresh_import_rates_input_evidence_is_exact",
+        "test_sector_info_refresh_import_rates_state",
+        "test_reference_graph_and_actual_c08_sector_info_refresh_import_rates"
+      ],
+      "runtime_proof": "/root/C08SectorInfoRefreshImportRatesProof"
+    },
+    "source_sector_info_refresh_import_rates_input.items_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_refresh_import_rates_state",
+      "godot_symbol": "source_sector_info_refresh_import_rates_input.items_size",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.refreshImportRates(Planet)",
+      "java_expr": "            importRateCache = new float[content.items().size];",
+      "rule": "content.items().size, the required cache length.",
+      "tests": [
+        "test_c08_sector_info_refresh_import_rates_registration",
+        "test_all_c08_sector_info_refresh_import_rates_input_evidence_is_exact",
+        "test_sector_info_refresh_import_rates_state",
+        "test_reference_graph_and_actual_c08_sector_info_refresh_import_rates"
+      ],
+      "runtime_proof": "/root/C08SectorInfoRefreshImportRatesProof"
+    },
+    "source_sector_info_refresh_import_rates_input.sectors": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_refresh_import_rates_state",
+      "godot_symbol": "source_sector_info_refresh_import_rates_input.sectors",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.refreshImportRates(Planet)",
+      "java_expr": "        eachImport(planet, sector -> sector.info.export.each((item, stat) -> {",
+      "rule": "Planet sector descriptors {sector,has_base,is_self,destination_present,destination_is_self,any_exports,exports} in planet.sectors order; exports are {item,mean} entries.",
+      "tests": [
+        "test_c08_sector_info_refresh_import_rates_registration",
+        "test_all_c08_sector_info_refresh_import_rates_input_evidence_is_exact",
+        "test_sector_info_refresh_import_rates_state",
+        "test_reference_graph_and_actual_c08_sector_info_refresh_import_rates"
+      ],
+      "runtime_proof": "/root/C08SectorInfoRefreshImportRatesProof"
+    },
+    "source_sector_info_refresh_import_rates_result.import_rate_cache": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_refresh_import_rates_state",
+      "godot_symbol": "source_sector_info_refresh_import_rates_result.import_rate_cache",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.refreshImportRates(Planet)",
+      "java_expr": "            importRateCache[item.id] += stat.mean;",
+      "rule": "Rebuilt cache: reallocated zeroed when absent/wrong length, else zero-filled, then export means of visited import sectors accumulated float32 by item id.",
+      "tests": [
+        "test_c08_sector_info_refresh_import_rates_registration",
+        "test_all_c08_sector_info_refresh_import_rates_input_evidence_is_exact",
+        "test_sector_info_refresh_import_rates_state",
+        "test_reference_graph_and_actual_c08_sector_info_refresh_import_rates"
+      ],
+      "runtime_proof": "/root/C08SectorInfoRefreshImportRatesProof"
+    },
+    "source_sector_info_refresh_import_rates_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_refresh_import_rates_state",
+      "godot_symbol": "source_sector_info_refresh_import_rates_result.throws",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.refreshImportRates(Planet)",
+      "java_expr": "            importRateCache = new float[content.items().size];",
+      "rule": "True on negative allocation size or an out-of-bounds export item id (partial cache returned).",
+      "tests": [
+        "test_c08_sector_info_refresh_import_rates_registration",
+        "test_all_c08_sector_info_refresh_import_rates_input_evidence_is_exact",
+        "test_sector_info_refresh_import_rates_state",
+        "test_reference_graph_and_actual_c08_sector_info_refresh_import_rates"
+      ],
+      "runtime_proof": "/root/C08SectorInfoRefreshImportRatesProof"
+    },
+    "source_sector_info_write_input.attack": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_input.attack",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "            attack = true;",
+      "rule": "SectorInfo.attack before write.",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_input.win_wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_input.win_wave",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "                winWave = 0;",
+      "rule": "SectorInfo.winWave before write.",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_input.wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_input.wave",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "        state.wave = wave;",
+      "rule": "SectorInfo.wave copied into state.wave.",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_input.waves": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_input.waves",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "        state.rules.waves = waves;",
+      "rule": "SectorInfo.waves copied into rules.waves.",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_input.wave_spacing": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_input.wave_spacing",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "        state.rules.waveSpacing = waveSpacing;",
+      "rule": "SectorInfo.waveSpacing copied float32 into rules.waveSpacing.",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_input.wave_team_core_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_input.wave_team_core_present",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "        if(state.rules.waveTeam.core() != null){",
+      "rule": "Whether state.rules.waveTeam.core() is non-null, precomputed.",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_input.allow_waves": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_input.allow_waves",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "            if(!state.rules.sector.planet.allowWaves){",
+      "rule": "state.rules.sector.planet.allowWaves, precomputed.",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_input.sector_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_input.sector_present",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "        if(state.rules.sector != null && state.rules.sector.preset != null && state.rules.sector.preset.captureWave > 0 && !state.rules.sector.planet.allowWaves){",
+      "rule": "Whether state.rules.sector is non-null.",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_input.preset_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_input.preset_present",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "        if(state.rules.sector != null && state.rules.sector.preset != null && state.rules.sector.preset.captureWave > 0 && !state.rules.sector.planet.allowWaves){",
+      "rule": "Whether state.rules.sector.preset is non-null.",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_input.capture_wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_input.capture_wave",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "            winWave = state.rules.sector.preset.captureWave;",
+      "rule": "preset.captureWave, precomputed (0 when no preset).",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_input.entity_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_input.entity_present",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "        CoreBuild entity = state.rules.defaultTeam.core();",
+      "rule": "Whether state.rules.defaultTeam.core() is non-null, precomputed.",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_input.items": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_input.items",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "            entity.items.add(items);",
+      "rule": "SectorInfo.items ItemSeq entries {item,amount}; zero amounts are not visited by ItemSeq.each.",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_input.storage_capacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_input.storage_capacity",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "            entity.items.each((i, a) -> entity.items.set(i, Mathf.clamp(a, 0, entity.storageCapacity)));",
+      "rule": "entity.storageCapacity clamp bound, precomputed.",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_result.attack": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_result.attack",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "            attack = true;",
+      "rule": "SectorInfo.attack after write (forced true when wave team has a core).",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_result.win_wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_result.win_wave",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "            winWave = 30;",
+      "rule": "SectorInfo.winWave after the three adjustment branches.",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_result.state_wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_result.state_wave",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "        state.wave = wave;",
+      "rule": "state.wave descriptor value.",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_result.rules_waves": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_result.rules_waves",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "        state.rules.waves = waves;",
+      "rule": "rules.waves descriptor value.",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_result.rules_wave_spacing": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_result.rules_wave_spacing",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "        state.rules.waveSpacing = waveSpacing;",
+      "rule": "rules.waveSpacing descriptor value, float32.",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_result.rules_win_wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_result.rules_win_wave",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "        state.rules.winWave = winWave;",
+      "rule": "rules.winWave descriptor value (adjusted winWave).",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_result.rules_attack_mode": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_result.rules_attack_mode",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "        state.rules.attackMode = attack;",
+      "rule": "rules.attackMode descriptor value (adjusted attack).",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_result.entity_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_result.entity_present",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "        if(entity != null){",
+      "rule": "Echo of entity presence; entity items only written when present.",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_result.entity_items": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_result.entity_items",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "            entity.items.each((i, a) -> entity.items.set(i, Mathf.clamp(a, 0, entity.storageCapacity)));",
+      "rule": "Entity item entries after clear+add+clamp; empty when no entity.",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_write_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_write_state",
+      "godot_symbol": "source_sector_info_write_result.throws",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.write()",
+      "java_expr": "    public void write(){",
+      "rule": "Always false for a valid frame.",
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof"
+    },
+    "source_sector_info_update_delta_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_delta_state",
+      "godot_symbol": "source_sector_info_update_delta_input.item_id",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.updateDelta(Item, ObjectMap<Item, ExportStat>, int[])",
+      "java_expr": "        ExportStat stat = map.get(item, ExportStat::new);",
+      "rule": "item.id selecting the ExportStat and the delta slot.",
+      "tests": [
+        "test_c08_sector_info_update_delta_registration",
+        "test_all_c08_sector_info_update_delta_input_evidence_is_exact",
+        "test_sector_info_update_delta_state",
+        "test_reference_graph_and_actual_c08_sector_info_update_delta"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateDeltaProof"
+    },
+    "source_sector_info_update_delta_input.stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_delta_state",
+      "godot_symbol": "source_sector_info_update_delta_input.stats",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.updateDelta(Item, ObjectMap<Item, ExportStat>, int[])",
+      "java_expr": "        ExportStat stat = map.get(item, ExportStat::new);",
+      "rule": "ExportStat entry array {item,counter,mean,loaded,means,added,last} in frame order, as N2726.",
+      "tests": [
+        "test_c08_sector_info_update_delta_registration",
+        "test_all_c08_sector_info_update_delta_input_evidence_is_exact",
+        "test_sector_info_update_delta_state",
+        "test_reference_graph_and_actual_c08_sector_info_update_delta"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateDeltaProof"
+    },
+    "source_sector_info_update_delta_input.deltas": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_delta_state",
+      "godot_symbol": "source_sector_info_update_delta_input.deltas",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.updateDelta(Item, ObjectMap<Item, ExportStat>, int[])",
+      "java_expr": "        stat.means.add(deltas[item.id]);",
+      "rule": "The int[] deltas array; deltas[item_id] is the sample.",
+      "tests": [
+        "test_c08_sector_info_update_delta_registration",
+        "test_all_c08_sector_info_update_delta_input_evidence_is_exact",
+        "test_sector_info_update_delta_state",
+        "test_reference_graph_and_actual_c08_sector_info_update_delta"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateDeltaProof"
+    },
+    "source_sector_info_update_delta_result.stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_delta_state",
+      "godot_symbol": "source_sector_info_update_delta_result.stats",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.updateDelta(Item, ObjectMap<Item, ExportStat>, int[])",
+      "java_expr": "        stat.mean = stat.means.rawMean();",
+      "rule": "Updated entries: get-or-new, fill-if-unloaded, add delta, mean = rawMean; counter untouched.",
+      "tests": [
+        "test_c08_sector_info_update_delta_registration",
+        "test_all_c08_sector_info_update_delta_input_evidence_is_exact",
+        "test_sector_info_update_delta_state",
+        "test_reference_graph_and_actual_c08_sector_info_update_delta"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateDeltaProof"
+    },
+    "source_sector_info_update_delta_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_delta_state",
+      "godot_symbol": "source_sector_info_update_delta_result.throws",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.updateDelta(Item, ObjectMap<Item, ExportStat>, int[])",
+      "java_expr": "        stat.means.add(deltas[item.id]);",
+      "rule": "True when item_id is out of bounds for deltas, after get-or-new/fill mutation.",
+      "tests": [
+        "test_c08_sector_info_update_delta_registration",
+        "test_all_c08_sector_info_update_delta_input_evidence_is_exact",
+        "test_sector_info_update_delta_state",
+        "test_reference_graph_and_actual_c08_sector_info_update_delta"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateDeltaProof"
+    },
+    "source_sector_info_each_import_input.sectors": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_each_import_state",
+      "godot_symbol": "source_sector_info_each_import_input.sectors",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.eachImport(Planet, Cons<Sector>)",
+      "java_expr": "        for(Sector sector : planet.sectors){",
+      "rule": "Planet sector descriptors {sector,has_base,is_self,destination_present,destination_is_self,any_exports} in planet.sectors order, all precomputed.",
+      "tests": [
+        "test_c08_sector_info_each_import_registration",
+        "test_all_c08_sector_info_each_import_input_evidence_is_exact",
+        "test_sector_info_each_import_state",
+        "test_reference_graph_and_actual_c08_sector_info_each_import"
+      ],
+      "runtime_proof": "/root/C08SectorInfoEachImportProof"
+    },
+    "source_sector_info_each_import_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_each_import_state",
+      "godot_symbol": "source_sector_info_each_import_result.visited",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.eachImport(Planet, Cons<Sector>)",
+      "java_expr": "                cons.get(sector);",
+      "rule": "Sector ids passed to cons, in planet.sectors order.",
+      "tests": [
+        "test_c08_sector_info_each_import_registration",
+        "test_all_c08_sector_info_each_import_input_evidence_is_exact",
+        "test_sector_info_each_import_state",
+        "test_reference_graph_and_actual_c08_sector_info_each_import"
+      ],
+      "runtime_proof": "/root/C08SectorInfoEachImportProof"
+    },
+    "source_sector_info_each_import_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_each_import_state",
+      "godot_symbol": "source_sector_info_each_import_result.throws",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.eachImport(Planet, Cons<Sector>)",
+      "java_expr": "    public void eachImport(Planet planet, Cons<Sector> cons){",
+      "rule": "Always false for a valid frame.",
+      "tests": [
+        "test_c08_sector_info_each_import_registration",
+        "test_all_c08_sector_info_each_import_input_evidence_is_exact",
+        "test_sector_info_each_import_state",
+        "test_reference_graph_and_actual_c08_sector_info_each_import"
+      ],
+      "runtime_proof": "/root/C08SectorInfoEachImportProof"
     }
   },
   "version": 1

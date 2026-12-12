@@ -122053,6 +122053,203 @@
       ],
       "runtime_proof": "/root/C08BasicGeneratorPassProof",
       "rule": "Source-backed BasicGenerator.pass(Intc2) state from BasicGenerator.java."
+    },
+    "SourceSectorInfoState.source_sector_info_refresh_import_rates_state": {
+      "status": "active",
+      "source_slice": "N2726",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.refreshImportRates(Planet)",
+      "params": [
+        {
+          "name": "import_rate_cache",
+          "type": "Array",
+          "schema": "source_sector_info_refresh_import_rates_input.import_rate_cache"
+        },
+        {
+          "name": "cache_present",
+          "type": "bool",
+          "schema": "source_sector_info_refresh_import_rates_input.cache_present"
+        },
+        {
+          "name": "items_size",
+          "type": "int",
+          "schema": "source_sector_info_refresh_import_rates_input.items_size"
+        },
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_sector_info_refresh_import_rates_input.sectors"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "import_rate_cache",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_sector_info_refresh_import_rates_registration",
+        "test_all_c08_sector_info_refresh_import_rates_input_evidence_is_exact",
+        "test_sector_info_refresh_import_rates_state",
+        "test_reference_graph_and_actual_c08_sector_info_refresh_import_rates"
+      ],
+      "runtime_proof": "/root/C08SectorInfoRefreshImportRatesProof",
+      "rule": "Source-backed SectorInfo.refreshImportRates(Planet) state from SectorInfo.java."
+    },
+    "SourceSectorInfoState.source_sector_info_write_state": {
+      "status": "active",
+      "source_slice": "N2726",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.write()",
+      "params": [
+        {
+          "name": "attack",
+          "type": "bool",
+          "schema": "source_sector_info_write_input.attack"
+        },
+        {
+          "name": "win_wave",
+          "type": "int",
+          "schema": "source_sector_info_write_input.win_wave"
+        },
+        {
+          "name": "wave",
+          "type": "int",
+          "schema": "source_sector_info_write_input.wave"
+        },
+        {
+          "name": "waves",
+          "type": "bool",
+          "schema": "source_sector_info_write_input.waves"
+        },
+        {
+          "name": "wave_spacing",
+          "type": "float",
+          "schema": "source_sector_info_write_input.wave_spacing"
+        },
+        {
+          "name": "wave_team_core_present",
+          "type": "bool",
+          "schema": "source_sector_info_write_input.wave_team_core_present"
+        },
+        {
+          "name": "allow_waves",
+          "type": "bool",
+          "schema": "source_sector_info_write_input.allow_waves"
+        },
+        {
+          "name": "sector_present",
+          "type": "bool",
+          "schema": "source_sector_info_write_input.sector_present"
+        },
+        {
+          "name": "preset_present",
+          "type": "bool",
+          "schema": "source_sector_info_write_input.preset_present"
+        },
+        {
+          "name": "capture_wave",
+          "type": "int",
+          "schema": "source_sector_info_write_input.capture_wave"
+        },
+        {
+          "name": "entity_present",
+          "type": "bool",
+          "schema": "source_sector_info_write_input.entity_present"
+        },
+        {
+          "name": "items",
+          "type": "Array",
+          "schema": "source_sector_info_write_input.items"
+        },
+        {
+          "name": "storage_capacity",
+          "type": "int",
+          "schema": "source_sector_info_write_input.storage_capacity"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "attack",
+        "win_wave",
+        "state_wave",
+        "rules_waves",
+        "rules_wave_spacing",
+        "rules_win_wave",
+        "rules_attack_mode",
+        "entity_present",
+        "entity_items",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_sector_info_write_registration",
+        "test_all_c08_sector_info_write_input_evidence_is_exact",
+        "test_sector_info_write_state",
+        "test_reference_graph_and_actual_c08_sector_info_write"
+      ],
+      "runtime_proof": "/root/C08SectorInfoWriteProof",
+      "rule": "Source-backed SectorInfo.write() state from SectorInfo.java."
+    },
+    "SourceSectorInfoState.source_sector_info_update_delta_state": {
+      "status": "active",
+      "source_slice": "N2726",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.updateDelta(Item, ObjectMap<Item, ExportStat>, int[])",
+      "params": [
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_sector_info_update_delta_input.item_id"
+        },
+        {
+          "name": "stats",
+          "type": "Array",
+          "schema": "source_sector_info_update_delta_input.stats"
+        },
+        {
+          "name": "deltas",
+          "type": "Array",
+          "schema": "source_sector_info_update_delta_input.deltas"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "stats",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_sector_info_update_delta_registration",
+        "test_all_c08_sector_info_update_delta_input_evidence_is_exact",
+        "test_sector_info_update_delta_state",
+        "test_reference_graph_and_actual_c08_sector_info_update_delta"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateDeltaProof",
+      "rule": "Source-backed SectorInfo.updateDelta(Item, ObjectMap<Item, ExportStat>, int[]) state from SectorInfo.java."
+    },
+    "SourceSectorInfoState.source_sector_info_each_import_state": {
+      "status": "active",
+      "source_slice": "N2726",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.eachImport(Planet, Cons<Sector>)",
+      "params": [
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_sector_info_each_import_input.sectors"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_sector_info_each_import_registration",
+        "test_all_c08_sector_info_each_import_input_evidence_is_exact",
+        "test_sector_info_each_import_state",
+        "test_reference_graph_and_actual_c08_sector_info_each_import"
+      ],
+      "runtime_proof": "/root/C08SectorInfoEachImportProof",
+      "rule": "Source-backed SectorInfo.eachImport(Planet, Cons<Sector>) state from SectorInfo.java."
     }
   },
   "policy": {
