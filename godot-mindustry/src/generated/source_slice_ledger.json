@@ -143597,6 +143597,62 @@
         "Frame (C8-35 SLOT-C1): state dict + opaque buffer token; begin stores buffer/width/height and leaves every other input field unchanged, input state not mutated.",
         "The other method of the N2728 bundle (GenerateFilter.apply(Tiles, GenerateInput)) is a separate GD function in the same slice, with its own register script -- this script ports ONLY GenerateFilter.GenerateInput.begin(int, int, TileProvider)."
       ]
+    },
+    "N2729": {
+      "status": "done",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java; core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+      "java_class": "mindustry.maps.generators.PlanetGenerator; mindustry.maps.generators.BlankPlanetGenerator",
+      "java_method": "PlanetGenerator.addWeather(Sector, Rules); BlankPlanetGenerator.addWeather(Sector, Rules)",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_add_weather_state; SourcePlanetGeneratorState.source_blank_planet_generator_add_weather_state",
+      "exact_exprs": [
+        "    public void addWeather(Sector sector, Rules rules){",
+        "        rules.weather.clear();",
+        "        ObjectIntMap<Block> floorc = new ObjectIntMap<>();",
+        "            if(world.getDarkness(tile.x, tile.y) >= 3){",
+        "            if(!tile.block().isStatic()){",
+        "        entries.sort(e -> -e.value);",
+        "        entries.removeAll(e -> e.value < 30);",
+        "        boolean hasSnow = floors.length > 0 && (floors[0].name.contains(\"ice\") || floors[0].name.contains(\"snow\"));",
+        "            rules.weather.add(new WeatherEntry(Weathers.snow));",
+        "            rules.weather.add(new WeatherEntry(Weathers.sporestorm));"
+      ],
+      "source_symbols": [
+        "source_planet_generator_add_weather_input.tiles",
+        "source_planet_generator_add_weather_input.current_weather",
+        "source_planet_generator_add_weather_input.air_block",
+        "source_planet_generator_add_weather_input.sand_block",
+        "source_planet_generator_add_weather_input.water_liquid",
+        "source_planet_generator_add_weather_result.weather",
+        "source_planet_generator_add_weather_result.floors",
+        "source_planet_generator_add_weather_result.has_snow",
+        "source_planet_generator_add_weather_result.has_rain",
+        "source_planet_generator_add_weather_result.has_desert",
+        "source_planet_generator_add_weather_result.has_spores",
+        "source_blank_planet_generator_add_weather_input.weather",
+        "source_blank_planet_generator_add_weather_result.weather"
+      ],
+      "tests": [
+        "test_c08_planet_generator_add_weather_registration",
+        "test_all_c08_planet_generator_add_weather_input_evidence_is_exact",
+        "test_planet_generator_add_weather_state",
+        "test_reference_graph_and_actual_c08_planet_generator_add_weather",
+        "test_c08_blank_planet_generator_add_weather_registration",
+        "test_all_c08_blank_planet_generator_add_weather_input_evidence_is_exact",
+        "test_blank_planet_generator_add_weather_state",
+        "test_reference_graph_and_actual_c08_blank_planet_generator_add_weather"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorAddWeatherProof; /root/C08BlankPlanetGeneratorAddWeatherProof",
+      "deferred_exprs": [
+        "PlanetGenerator.addWeather(Sector, Rules) Windows Godot proof -- debt in GOAL.md section 5: the N2729 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "PlanetGenerator.addWeather(Sector, Rules) is CLEAN, verified at HEAD c35fc999: java_method `PlanetGenerator.addWeather(Sector, Rules)` is 0-hit in the ledger (exact, shorthand and raw-type forms) and every distinctive body line is 0-hit as a full exact_expr line, so the decl+body pair is clean. The registry has 0 `source_planet_generator_add_weather` symbols before this slice. No twin-register needed.",
+        "Frame (C8-35 SLOT-C2): tile descriptor list {darkness, floor, floor_item, overlay, overlay_item, liquid, block_is_static} precomputed; floor counter sort descending with first-seen stable tie order (Java ObjectIntMap hash iteration tie order is unspecified), counts below 30 dropped; weather-entry name list result, Weathers.snow content name is \"snowing\". Weather content/frame conditional family is not ported.",
+        "The other method of the N2729 bundle (BlankPlanetGenerator.addWeather(Sector, Rules), empty-body override) is a separate GD function in the same slice, with its own register script -- this script ports ONLY PlanetGenerator.addWeather(Sector, Rules).",
+        "CANONICAL-ONLY bundle (no java_source under /type/): no mirror contract is created in the type JSONs for N2729.",
+        "BlankPlanetGenerator.addWeather(Sector, Rules) Windows Godot proof -- debt in GOAL.md section 5: the N2729 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "BlankPlanetGenerator.addWeather(Sector, Rules) is CLEAN, verified at HEAD c35fc999: java_method `BlankPlanetGenerator.addWeather(Sector, Rules)` is 0-hit in the ledger (exact, shorthand and raw-type forms) and the decl line is 0-hit as a full exact_expr line in earlier slices, so the decl+decl pair is clean. The registry has 0 `source_blank_planet_generator_add_weather` symbols before this slice. No twin-register needed.",
+        "EMPTY-BODY override (BlankPlanetGenerator.java:10-13): no statements between decl and closing brace; weather list passes through untouched with same identity. Decl line shared with base PlanetGenerator.addWeather in this same slice, deduped in exact_exprs.",
+        "The other method of the N2729 bundle (PlanetGenerator.addWeather(Sector, Rules)) is a separate GD function in the same slice, with its own register script -- this script ports ONLY BlankPlanetGenerator.addWeather(Sector, Rules)."
+      ]
     }
   },
   "version": 1

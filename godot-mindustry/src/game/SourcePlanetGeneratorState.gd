@@ -139,6 +139,108 @@ static func source_planet_generator_find_launch_candidate_state(destination: Dic
 static func source_planet_generator_allow_accelerator_landing_state(allow_launch_to_numbered: bool) -> Dictionary:
 	return {"allow_accelerator_landing": allow_launch_to_numbered}
 
+# PlanetGenerator.addWeather(Sector, Rules) (N2729,
+# PlanetGenerator.java:102-159): terrain-driven
+# weather selection. Frame: tile descriptor list
+# {darkness, floor, floor_item, overlay,
+# overlay_item, liquid, block_is_static}
+# precomputed (world.getDarkness and the live
+# Tile/Block/Liquid graph are not ported); floor
+# and overlay carry block names, the item and
+# liquid fields carry content names or null.
+# Tiles with darkness >= 3 are skipped whole;
+# content collects floor/overlay item drops and
+# floor liquid even under a static block, while
+# the floor counter only increments for
+# non-static blocks (overlay counted unless it
+# is the air block). Entries sort by count
+# descending and drop counts below 30; the Java
+# counter is a hash map, so its tie order is
+# unspecified -- the frame pins first-seen order
+# with a stable sort. Only the top surviving
+# floor name drives the flags: ice/snow substring
+# means snow (the Weathers.snow content name is
+# "snowing"), water content without snow and
+# without a sand substring on top means rain
+# plus fog, top floor exactly the sand block
+# means sandstorm, spore/moss/tainted substring
+# means sporestorm. The previous weather list
+# is cleared first, so the result weather list
+# is fresh; the input list is not mutated.
+static func source_planet_generator_add_weather_state(tiles: Array, current_weather: Array, air_block: String, sand_block: String, water_liquid: String) -> Dictionary:
+	var content: Array = []
+	var counted_names: Array = []
+	var counted_values: Array = []
+	for tile in tiles:
+		if int(tile.get("darkness", 0)) >= 3:
+			continue
+		var floor_item: Variant = tile.get("floor_item")
+		if floor_item != null and not content.has(floor_item):
+			content.append(floor_item)
+		var overlay_item: Variant = tile.get("overlay_item")
+		if overlay_item != null and not content.has(overlay_item):
+			content.append(overlay_item)
+		var liquid: Variant = tile.get("liquid")
+		if liquid != null and not content.has(liquid):
+			content.append(liquid)
+		if not bool(tile.get("block_is_static", false)):
+			var floor_name: String = str(tile.get("floor", ""))
+			var floor_index: int = counted_names.find(floor_name)
+			if floor_index < 0:
+				counted_names.append(floor_name)
+				counted_values.append(1)
+			else:
+				counted_values[floor_index] = int(counted_values[floor_index]) + 1
+			var overlay_name: String = str(tile.get("overlay", ""))
+			if overlay_name != air_block:
+				var overlay_index: int = counted_names.find(overlay_name)
+				if overlay_index < 0:
+					counted_names.append(overlay_name)
+					counted_values.append(1)
+				else:
+					counted_values[overlay_index] = int(counted_values[overlay_index]) + 1
+	var order: Array = []
+	for i in range(counted_names.size()):
+		order.append(i)
+	for i in range(1, order.size()):
+		var j: int = i
+		while j > 0 and int(counted_values[order[j - 1]]) < int(counted_values[order[j]]):
+			var swap: Variant = order[j - 1]
+			order[j - 1] = order[j]
+			order[j] = swap
+			j -= 1
+	var floors: Array = []
+	for index in order:
+		if int(counted_values[index]) >= 30:
+			floors.append(counted_names[index])
+	var top: String = str(floors[0]) if not floors.is_empty() else ""
+	var has_snow: bool = not floors.is_empty() and (top.contains("ice") or top.contains("snow"))
+	var has_rain: bool = not floors.is_empty() and not has_snow and content.has(water_liquid) and not top.contains("sand")
+	var has_desert: bool = not floors.is_empty() and not has_snow and not has_rain and top == sand_block
+	var has_spores: bool = not floors.is_empty() and (top.contains("spore") or top.contains("moss") or top.contains("tainted"))
+	var weather: Array = []
+	if has_snow:
+		weather.append("snowing")
+	if has_rain:
+		weather.append("rain")
+		weather.append("fog")
+	if has_desert:
+		weather.append("sandstorm")
+	if has_spores:
+		weather.append("sporestorm")
+	return {"weather": weather, "floors": floors, "has_snow": has_snow, "has_rain": has_rain, "has_desert": has_desert, "has_spores": has_spores}
+
+# BlankPlanetGenerator.addWeather(Sector, Rules)
+# (N2729, BlankPlanetGenerator.java:10-13): the
+# override body is empty, so the rules weather
+# list passes through untouched -- no clear, no
+# entries added, same list identity. Register
+# records the empty body explicitly; the decl
+# line is shared with the base method above in
+# this same slice.
+static func source_blank_planet_generator_add_weather_state(weather: Array) -> Dictionary:
+	return {"weather": weather}
+
 # PlanetGenerator.getSizeScl() (N2593, PlanetGenerator.java:173-175):
 #     public float getSizeScl(){
 #         return 3200;

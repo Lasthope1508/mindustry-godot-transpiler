@@ -122565,6 +122565,81 @@
       ],
       "runtime_proof": "/root/C08GenerateInputBeginProof",
       "rule": "Source-backed GenerateFilter.GenerateInput.begin(int, int, TileProvider) state from GenerateFilter.java."
+    },
+    "SourcePlanetGeneratorState.source_planet_generator_add_weather_state": {
+      "status": "active",
+      "source_slice": "N2729",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "source_method": "PlanetGenerator.addWeather(Sector, Rules)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_planet_generator_add_weather_input.tiles"
+        },
+        {
+          "name": "current_weather",
+          "type": "Array",
+          "schema": "source_planet_generator_add_weather_input.current_weather"
+        },
+        {
+          "name": "air_block",
+          "type": "String",
+          "schema": "source_planet_generator_add_weather_input.air_block"
+        },
+        {
+          "name": "sand_block",
+          "type": "String",
+          "schema": "source_planet_generator_add_weather_input.sand_block"
+        },
+        {
+          "name": "water_liquid",
+          "type": "String",
+          "schema": "source_planet_generator_add_weather_input.water_liquid"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "weather",
+        "floors",
+        "has_snow",
+        "has_rain",
+        "has_desert",
+        "has_spores"
+      ],
+      "tests": [
+        "test_c08_planet_generator_add_weather_registration",
+        "test_all_c08_planet_generator_add_weather_input_evidence_is_exact",
+        "test_planet_generator_add_weather_state",
+        "test_reference_graph_and_actual_c08_planet_generator_add_weather"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorAddWeatherProof",
+      "rule": "Source-backed PlanetGenerator.addWeather(Sector, Rules) state from PlanetGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_blank_planet_generator_add_weather_state": {
+      "status": "active",
+      "source_slice": "N2729",
+      "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+      "source_method": "BlankPlanetGenerator.addWeather(Sector, Rules)",
+      "params": [
+        {
+          "name": "weather",
+          "type": "Array",
+          "schema": "source_blank_planet_generator_add_weather_input.weather"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "weather"
+      ],
+      "tests": [
+        "test_c08_blank_planet_generator_add_weather_registration",
+        "test_all_c08_blank_planet_generator_add_weather_input_evidence_is_exact",
+        "test_blank_planet_generator_add_weather_state",
+        "test_reference_graph_and_actual_c08_blank_planet_generator_add_weather"
+      ],
+      "runtime_proof": "/root/C08BlankPlanetGeneratorAddWeatherProof",
+      "rule": "Source-backed BlankPlanetGenerator.addWeather(Sector, Rules) state from BlankPlanetGenerator.java."
     }
   },
   "policy": {

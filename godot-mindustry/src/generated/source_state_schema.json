@@ -324174,6 +324174,172 @@
       },
       "runtime_proof": "/root/C08GenerateInputBeginProof",
       "rule": "Source-backed GenerateFilter.GenerateInput.begin(int, int, TileProvider) state from GenerateFilter.java."
+    },
+    "source_planet_generator_add_weather_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_planet_generator_add_weather_state",
+      "source_slice": "N2729",
+      "keys": {
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        for(Tile tile : world.tiles){",
+          "rule": "Tile descriptor list {darkness, floor, floor_item, overlay, overlay_item, liquid, block_is_static} precomputed; live Tile graph not ported.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_add_weather_state"
+          ]
+        },
+        "current_weather": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        rules.weather.clear();",
+          "rule": "Previous weather-entry list, cleared before selection; input list not mutated.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_add_weather_state"
+          ]
+        },
+        "air_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "                if(tile.overlay() != Blocks.air){",
+          "rule": "Air block name; overlay equal to it is not counted.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_add_weather_state"
+          ]
+        },
+        "sand_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        boolean hasDesert = floors.length > 0 && !hasSnow && !hasRain && floors[0] == Blocks.sand;",
+          "rule": "Sand block name for the identity check on the top floor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_add_weather_state"
+          ]
+        },
+        "water_liquid": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        boolean hasRain = floors.length > 0 && !hasSnow && content.contains(Liquids.water) && !floors[0].name.contains(\"sand\");",
+          "rule": "Water liquid name checked against collected content.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_add_weather_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGeneratorAddWeatherProof",
+      "rule": "Source-backed PlanetGenerator.addWeather(Sector, Rules) state from PlanetGenerator.java."
+    },
+    "source_planet_generator_add_weather_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_planet_generator_add_weather_state",
+      "source_slice": "N2729",
+      "keys": {
+        "weather": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "            rules.weather.add(new WeatherEntry(Weathers.rain));",
+          "rule": "Weather-entry name list after clear and terrain selection.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_add_weather_state"
+          ]
+        },
+        "floors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        entries.removeAll(e -> e.value < 30);",
+          "rule": "Surviving counted floor/overlay names, count descending, below 30 dropped.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_add_weather_state"
+          ]
+        },
+        "has_snow": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        boolean hasSnow = floors.length > 0 && (floors[0].name.contains(\"ice\") || floors[0].name.contains(\"snow\"));",
+          "rule": "Top floor name contains ice or snow.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_add_weather_state"
+          ]
+        },
+        "has_rain": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        boolean hasRain = floors.length > 0 && !hasSnow && content.contains(Liquids.water) && !floors[0].name.contains(\"sand\");",
+          "rule": "Water content present, no snow, top floor name without sand substring.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_add_weather_state"
+          ]
+        },
+        "has_desert": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        boolean hasDesert = floors.length > 0 && !hasSnow && !hasRain && floors[0] == Blocks.sand;",
+          "rule": "Top floor is exactly the sand block.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_add_weather_state"
+          ]
+        },
+        "has_spores": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        boolean hasSpores = floors.length > 0 && (floors[0].name.contains(\"spore\") || floors[0].name.contains(\"moss\") || floors[0].name.contains(\"tainted\"));",
+          "rule": "Top floor name contains spore, moss or tainted.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_add_weather_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGeneratorAddWeatherProof",
+      "rule": "Source-backed PlanetGenerator.addWeather(Sector, Rules) state from PlanetGenerator.java."
+    },
+    "source_blank_planet_generator_add_weather_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_blank_planet_generator_add_weather_state",
+      "source_slice": "N2729",
+      "keys": {
+        "weather": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+          "java_expr": "    public void addWeather(Sector sector, Rules rules){",
+          "rule": "Rules weather-entry list; empty override body leaves it untouched.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_blank_planet_generator_add_weather_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BlankPlanetGeneratorAddWeatherProof",
+      "rule": "Source-backed BlankPlanetGenerator.addWeather(Sector, Rules) state from BlankPlanetGenerator.java."
+    },
+    "source_blank_planet_generator_add_weather_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_blank_planet_generator_add_weather_state",
+      "source_slice": "N2729",
+      "keys": {
+        "weather": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+          "java_expr": "    public void addWeather(Sector sector, Rules rules){",
+          "rule": "Same weather list identity, no clear and no entries added.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_blank_planet_generator_add_weather_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BlankPlanetGeneratorAddWeatherProof",
+      "rule": "Source-backed BlankPlanetGenerator.addWeather(Sector, Rules) state from BlankPlanetGenerator.java."
     }
   },
   "version": 1
