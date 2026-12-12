@@ -123297,6 +123297,484 @@
       ],
       "runtime_proof": "/root/C08TypeIOWriteStringArrayProof",
       "rule": "Source-backed TypeIO.writeStringArray(Writes, String[][]) state from TypeIO.java."
+    },
+    "SourceNetState.source_net_client_client_binary_packet_reliable_state": {
+      "status": "active",
+      "source_slice": "N2732",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.clientBinaryPacketReliable(String, byte[])",
+      "params": [
+        {
+          "name": "custom_binary_packet_handlers",
+          "type": "Dictionary",
+          "schema": "source_net_client_client_binary_packet_reliable_input.custom_binary_packet_handlers"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_net_client_client_binary_packet_reliable_input.type"
+        },
+        {
+          "name": "contents",
+          "type": "Variant",
+          "schema": "source_net_client_client_binary_packet_reliable_input.contents"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "handlers_found",
+        "contents"
+      ],
+      "tests": [
+        "test_c08_net_client_client_binary_packet_reliable_registration",
+        "test_all_c08_net_client_client_binary_packet_reliable_input_evidence_is_exact",
+        "test_net_client_client_binary_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_binary_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientBinaryPacketReliableProof",
+      "rule": "Source-backed NetClient.clientBinaryPacketReliable(String, byte[]) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_client_binary_packet_unreliable_state": {
+      "status": "active",
+      "source_slice": "N2732",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.clientBinaryPacketUnreliable(String, byte[])",
+      "params": [
+        {
+          "name": "custom_binary_packet_handlers",
+          "type": "Dictionary",
+          "schema": "source_net_client_client_binary_packet_unreliable_input.custom_binary_packet_handlers"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_net_client_client_binary_packet_unreliable_input.type"
+        },
+        {
+          "name": "contents",
+          "type": "Variant",
+          "schema": "source_net_client_client_binary_packet_unreliable_input.contents"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "handlers_found",
+        "contents"
+      ],
+      "tests": [
+        "test_c08_net_client_client_binary_packet_unreliable_registration",
+        "test_all_c08_net_client_client_binary_packet_unreliable_input_evidence_is_exact",
+        "test_net_client_client_binary_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_binary_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientBinaryPacketUnreliableProof",
+      "rule": "Source-backed NetClient.clientBinaryPacketUnreliable(String, byte[]) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_client_packet_reliable_state": {
+      "status": "active",
+      "source_slice": "N2732",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.clientPacketReliable(String, String)",
+      "params": [
+        {
+          "name": "custom_packet_handlers",
+          "type": "Dictionary",
+          "schema": "source_net_client_client_packet_reliable_input.custom_packet_handlers"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_net_client_client_packet_reliable_input.type"
+        },
+        {
+          "name": "contents",
+          "type": "Variant",
+          "schema": "source_net_client_client_packet_reliable_input.contents"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "handlers_found",
+        "contents"
+      ],
+      "tests": [
+        "test_c08_net_client_client_packet_reliable_registration",
+        "test_all_c08_net_client_client_packet_reliable_input_evidence_is_exact",
+        "test_net_client_client_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientPacketReliableProof",
+      "rule": "Source-backed NetClient.clientPacketReliable(String, String) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_client_packet_unreliable_state": {
+      "status": "active",
+      "source_slice": "N2732",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.clientPacketUnreliable(String, String)",
+      "params": [
+        {
+          "name": "custom_packet_handlers",
+          "type": "Dictionary",
+          "schema": "source_net_client_client_packet_unreliable_input.custom_packet_handlers"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_net_client_client_packet_unreliable_input.type"
+        },
+        {
+          "name": "contents",
+          "type": "Variant",
+          "schema": "source_net_client_client_packet_unreliable_input.contents"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "handlers_found",
+        "contents"
+      ],
+      "tests": [
+        "test_c08_net_client_client_packet_unreliable_registration",
+        "test_all_c08_net_client_client_packet_unreliable_input_evidence_is_exact",
+        "test_net_client_client_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientPacketUnreliableProof",
+      "rule": "Source-backed NetClient.clientPacketUnreliable(String, String) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_sound_state": {
+      "status": "active",
+      "source_slice": "N2732",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.sound(Sound, float, float, float)",
+      "params": [
+        {
+          "name": "sound",
+          "type": "Variant",
+          "schema": "source_net_client_sound_input.sound"
+        },
+        {
+          "name": "volume",
+          "type": "float",
+          "schema": "source_net_client_sound_input.volume"
+        },
+        {
+          "name": "pitch",
+          "type": "float",
+          "schema": "source_net_client_sound_input.pitch"
+        },
+        {
+          "name": "pan",
+          "type": "float",
+          "schema": "source_net_client_sound_input.pan"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_net_client_sound_input.headless"
+        },
+        {
+          "name": "sfx_volume",
+          "type": "float",
+          "schema": "source_net_client_sound_input.sfx_volume"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "played",
+        "sound",
+        "volume",
+        "pitch",
+        "pan",
+        "loop",
+        "protect"
+      ],
+      "tests": [
+        "test_c08_net_client_sound_registration",
+        "test_all_c08_net_client_sound_input_evidence_is_exact",
+        "test_net_client_sound_state",
+        "test_reference_graph_and_actual_c08_net_client_sound"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundProof",
+      "rule": "Source-backed NetClient.sound(Sound, float, float, float) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_sound_at_state": {
+      "status": "active",
+      "source_slice": "N2732",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.soundAt(Sound, float, float, float, float)",
+      "params": [
+        {
+          "name": "sound",
+          "type": "Variant",
+          "schema": "source_net_client_sound_at_input.sound"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_net_client_sound_at_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_net_client_sound_at_input.y"
+        },
+        {
+          "name": "volume",
+          "type": "float",
+          "schema": "source_net_client_sound_at_input.volume"
+        },
+        {
+          "name": "pitch",
+          "type": "float",
+          "schema": "source_net_client_sound_at_input.pitch"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_net_client_sound_at_input.headless"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "played",
+        "sound",
+        "x",
+        "y",
+        "pitch",
+        "volume"
+      ],
+      "tests": [
+        "test_c08_net_client_sound_at_registration",
+        "test_all_c08_net_client_sound_at_input_evidence_is_exact",
+        "test_net_client_sound_at_state",
+        "test_reference_graph_and_actual_c08_net_client_sound_at"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundAtProof",
+      "rule": "Source-backed NetClient.soundAt(Sound, float, float, float, float) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_effect_state": {
+      "status": "active",
+      "source_slice": "N2732",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.effect(Effect, float, float, float, Color)",
+      "params": [
+        {
+          "name": "effect",
+          "type": "Variant",
+          "schema": "source_net_client_effect_input.effect"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_net_client_effect_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_net_client_effect_input.y"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_net_client_effect_input.rotation"
+        },
+        {
+          "name": "color",
+          "type": "Variant",
+          "schema": "source_net_client_effect_input.color"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "fired",
+        "effect",
+        "x",
+        "y",
+        "rotation",
+        "color"
+      ],
+      "tests": [
+        "test_c08_net_client_effect_registration",
+        "test_all_c08_net_client_effect_input_evidence_is_exact",
+        "test_net_client_effect_state",
+        "test_reference_graph_and_actual_c08_net_client_effect"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectProof",
+      "rule": "Source-backed NetClient.effect(Effect, float, float, float, Color) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_effect_data_state": {
+      "status": "active",
+      "source_slice": "N2732",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.effect(Effect, float, float, float, Color, Object)",
+      "params": [
+        {
+          "name": "effect",
+          "type": "Variant",
+          "schema": "source_net_client_effect_data_input.effect"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_net_client_effect_data_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_net_client_effect_data_input.y"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_net_client_effect_data_input.rotation"
+        },
+        {
+          "name": "color",
+          "type": "Variant",
+          "schema": "source_net_client_effect_data_input.color"
+        },
+        {
+          "name": "data",
+          "type": "Variant",
+          "schema": "source_net_client_effect_data_input.data"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "fired",
+        "effect",
+        "x",
+        "y",
+        "rotation",
+        "color",
+        "data"
+      ],
+      "tests": [
+        "test_c08_net_client_effect_data_registration",
+        "test_all_c08_net_client_effect_data_input_evidence_is_exact",
+        "test_net_client_effect_data_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_data"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectDataProof",
+      "rule": "Source-backed NetClient.effect(Effect, float, float, float, Color, Object) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_effect_reliable_state": {
+      "status": "active",
+      "source_slice": "N2732",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.effectReliable(Effect, float, float, float, Color)",
+      "params": [
+        {
+          "name": "effect",
+          "type": "Variant",
+          "schema": "source_net_client_effect_reliable_input.effect"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_net_client_effect_reliable_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_net_client_effect_reliable_input.y"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_net_client_effect_reliable_input.rotation"
+        },
+        {
+          "name": "color",
+          "type": "Variant",
+          "schema": "source_net_client_effect_reliable_input.color"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "fired",
+        "effect",
+        "x",
+        "y",
+        "rotation",
+        "color"
+      ],
+      "tests": [
+        "test_c08_net_client_effect_reliable_registration",
+        "test_all_c08_net_client_effect_reliable_input_evidence_is_exact",
+        "test_net_client_effect_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectReliableProof",
+      "rule": "Source-backed NetClient.effectReliable(Effect, float, float, float, Color) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_ping_state": {
+      "status": "active",
+      "source_slice": "N2732",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.ping(Player, long)",
+      "params": [
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_client_ping_input.player"
+        },
+        {
+          "name": "time",
+          "type": "int",
+          "schema": "source_net_client_ping_input.time"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "throws",
+        "connection",
+        "time"
+      ],
+      "tests": [
+        "test_c08_net_client_ping_registration",
+        "test_all_c08_net_client_ping_input_evidence_is_exact",
+        "test_net_client_ping_state",
+        "test_reference_graph_and_actual_c08_net_client_ping"
+      ],
+      "runtime_proof": "/root/C08NetClientPingProof",
+      "rule": "Source-backed NetClient.ping(Player, long) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_ping_response_state": {
+      "status": "active",
+      "source_slice": "N2732",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.pingResponse(long)",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_net_client_ping_response_input.state"
+        },
+        {
+          "name": "elapsed",
+          "type": "int",
+          "schema": "source_net_client_ping_response_input.elapsed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "ping"
+      ],
+      "tests": [
+        "test_c08_net_client_ping_response_registration",
+        "test_all_c08_net_client_ping_response_input_evidence_is_exact",
+        "test_net_client_ping_response_state",
+        "test_reference_graph_and_actual_c08_net_client_ping_response"
+      ],
+      "runtime_proof": "/root/C08NetClientPingResponseProof",
+      "rule": "Source-backed NetClient.pingResponse(long) state from NetClient.java."
     }
   },
   "policy": {

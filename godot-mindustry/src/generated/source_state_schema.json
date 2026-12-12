@@ -325746,6 +325746,1134 @@
       },
       "runtime_proof": "/root/C08TypeIOWriteStringArrayProof",
       "rule": "Source-backed TypeIO.writeStringArray(Writes, String[][]) state from TypeIO.java."
+    },
+    "source_net_client_client_binary_packet_reliable_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_client_binary_packet_reliable_state",
+      "source_slice": "N2732",
+      "keys": {
+        "custom_binary_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        var arr = netClient.customBinaryPacketHandlers.get(type);",
+          "rule": "Binary handler registry frame: type -> Array of handler tokens; read only, never mutated, missing type inserts nothing (get without supplier).",
+          "used_by": [
+            "SourceNetState.source_net_client_client_binary_packet_reliable_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void clientBinaryPacketReliable(String type, byte[] contents){",
+          "rule": "Packet type key looked up in the binary handler registry.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_binary_packet_reliable_state"
+          ]
+        },
+        "contents": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "                c.get(contents);",
+          "rule": "Binary contents token passed to every handler by identity; handlers are descriptors, never invoked.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_binary_packet_reliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientClientBinaryPacketReliableProof",
+      "rule": "Source-backed NetClient.clientBinaryPacketReliable(String, byte[]) state from NetClient.java."
+    },
+    "source_net_client_client_binary_packet_reliable_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_client_binary_packet_reliable_state",
+      "source_slice": "N2732",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            for(var c : arr){",
+          "rule": "Handler tokens in Java iteration (visited) order; empty when the type is absent.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_binary_packet_reliable_state"
+          ]
+        },
+        "handlers_found": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        var arr = netClient.customBinaryPacketHandlers.get(type);",
+          "rule": "True when a handler list exists for the type (even if empty), false when get returned null.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_binary_packet_reliable_state"
+          ]
+        },
+        "contents": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "                c.get(contents);",
+          "rule": "The same contents token each handler receives.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_binary_packet_reliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientClientBinaryPacketReliableProof",
+      "rule": "Source-backed NetClient.clientBinaryPacketReliable(String, byte[]) state from NetClient.java."
+    },
+    "source_net_client_client_binary_packet_unreliable_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_client_binary_packet_unreliable_state",
+      "source_slice": "N2732",
+      "keys": {
+        "custom_binary_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        clientBinaryPacketReliable(type, contents);",
+          "rule": "Binary handler registry frame, forwarded to the reliable sibling unchanged.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_binary_packet_unreliable_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void clientBinaryPacketUnreliable(String type, byte[] contents){",
+          "rule": "Packet type key forwarded to the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_binary_packet_unreliable_state"
+          ]
+        },
+        "contents": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        clientBinaryPacketReliable(type, contents);",
+          "rule": "Binary contents token forwarded by identity.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_binary_packet_unreliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientClientBinaryPacketUnreliableProof",
+      "rule": "Source-backed NetClient.clientBinaryPacketUnreliable(String, byte[]) state from NetClient.java."
+    },
+    "source_net_client_client_binary_packet_unreliable_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_client_binary_packet_unreliable_state",
+      "source_slice": "N2732",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        clientBinaryPacketReliable(type, contents);",
+          "rule": "Handler tokens in visited order, exactly as the reliable sibling returns.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_binary_packet_unreliable_state"
+          ]
+        },
+        "handlers_found": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        clientBinaryPacketReliable(type, contents);",
+          "rule": "True when a handler list exists for the type.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_binary_packet_unreliable_state"
+          ]
+        },
+        "contents": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        clientBinaryPacketReliable(type, contents);",
+          "rule": "The same contents token each handler receives.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_binary_packet_unreliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientClientBinaryPacketUnreliableProof",
+      "rule": "Source-backed NetClient.clientBinaryPacketUnreliable(String, byte[]) state from NetClient.java."
+    },
+    "source_net_client_client_packet_reliable_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_client_packet_reliable_state",
+      "source_slice": "N2732",
+      "keys": {
+        "custom_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        var arr = netClient.customPacketHandlers.get(type);",
+          "rule": "String handler registry frame: type -> Array of handler tokens; read only, never mutated, missing type inserts nothing (get without supplier).",
+          "used_by": [
+            "SourceNetState.source_net_client_client_packet_reliable_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void clientPacketReliable(String type, String contents){",
+          "rule": "Packet type key looked up in the string handler registry.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_packet_reliable_state"
+          ]
+        },
+        "contents": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "                c.get(contents);",
+          "rule": "String contents passed to every handler; null passes through as in Java.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_packet_reliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientClientPacketReliableProof",
+      "rule": "Source-backed NetClient.clientPacketReliable(String, String) state from NetClient.java."
+    },
+    "source_net_client_client_packet_reliable_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_client_packet_reliable_state",
+      "source_slice": "N2732",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            for(Cons<String> c : arr){",
+          "rule": "Handler tokens in Java iteration (visited) order; empty when the type is absent.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_packet_reliable_state"
+          ]
+        },
+        "handlers_found": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        var arr = netClient.customPacketHandlers.get(type);",
+          "rule": "True when a handler list exists for the type (even if empty), false when get returned null.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_packet_reliable_state"
+          ]
+        },
+        "contents": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "                c.get(contents);",
+          "rule": "The same contents each handler receives.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_packet_reliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientClientPacketReliableProof",
+      "rule": "Source-backed NetClient.clientPacketReliable(String, String) state from NetClient.java."
+    },
+    "source_net_client_client_packet_unreliable_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_client_packet_unreliable_state",
+      "source_slice": "N2732",
+      "keys": {
+        "custom_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        clientPacketReliable(type, contents);",
+          "rule": "String handler registry frame, forwarded to the reliable sibling unchanged.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_packet_unreliable_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void clientPacketUnreliable(String type, String contents){",
+          "rule": "Packet type key forwarded to the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_packet_unreliable_state"
+          ]
+        },
+        "contents": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        clientPacketReliable(type, contents);",
+          "rule": "String contents forwarded unchanged; null passes through.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_packet_unreliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientClientPacketUnreliableProof",
+      "rule": "Source-backed NetClient.clientPacketUnreliable(String, String) state from NetClient.java."
+    },
+    "source_net_client_client_packet_unreliable_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_client_packet_unreliable_state",
+      "source_slice": "N2732",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        clientPacketReliable(type, contents);",
+          "rule": "Handler tokens in visited order, exactly as the reliable sibling returns.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_packet_unreliable_state"
+          ]
+        },
+        "handlers_found": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        clientPacketReliable(type, contents);",
+          "rule": "True when a handler list exists for the type.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_packet_unreliable_state"
+          ]
+        },
+        "contents": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        clientPacketReliable(type, contents);",
+          "rule": "The same contents each handler receives.",
+          "used_by": [
+            "SourceNetState.source_net_client_client_packet_unreliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientClientPacketUnreliableProof",
+      "rule": "Source-backed NetClient.clientPacketUnreliable(String, String) state from NetClient.java."
+    },
+    "source_net_client_sound_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_sound_state",
+      "source_slice": "N2732",
+      "keys": {
+        "sound": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(sound == null || headless) return;",
+          "rule": "Sound token, or null for the Java null guard.",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_state"
+          ]
+        },
+        "volume": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        sound.play(Mathf.clamp(volume, 0, 8f) * Core.audio.sfxVolume, Mathf.clamp(pitch, 0f, 20f), pan, false, false);",
+          "rule": "Raw volume, clamped to [0, 8] in GD then scaled by sfx_volume.",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_state"
+          ]
+        },
+        "pitch": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        sound.play(Mathf.clamp(volume, 0, 8f) * Core.audio.sfxVolume, Mathf.clamp(pitch, 0f, 20f), pan, false, false);",
+          "rule": "Raw pitch, clamped to [0, 20] in GD.",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_state"
+          ]
+        },
+        "pan": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        sound.play(Mathf.clamp(volume, 0, 8f) * Core.audio.sfxVolume, Mathf.clamp(pitch, 0f, 20f), pan, false, false);",
+          "rule": "Pan passed through unclamped (float32 narrow only).",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(sound == null || headless) return;",
+          "rule": "Precomputed headless flag (Vars.headless static import).",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_state"
+          ]
+        },
+        "sfx_volume": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        sound.play(Mathf.clamp(volume, 0, 8f) * Core.audio.sfxVolume, Mathf.clamp(pitch, 0f, 20f), pan, false, false);",
+          "rule": "Precomputed Core.audio.sfxVolume multiplier.",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSoundProof",
+      "rule": "Source-backed NetClient.sound(Sound, float, float, float) state from NetClient.java."
+    },
+    "source_net_client_sound_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_sound_state",
+      "source_slice": "N2732",
+      "keys": {
+        "played": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(sound == null || headless) return;",
+          "rule": "False when the null/headless guard returns early, true when play would fire.",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_state"
+          ]
+        },
+        "sound": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void sound(Sound sound, float volume, float pitch, float pan){",
+          "rule": "The sound token the play descriptor targets.",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_state"
+          ]
+        },
+        "volume": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        sound.play(Mathf.clamp(volume, 0, 8f) * Core.audio.sfxVolume, Mathf.clamp(pitch, 0f, 20f), pan, false, false);",
+          "rule": "Clamped volume times sfx_volume, float32; raw value when the guard returns.",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_state"
+          ]
+        },
+        "pitch": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        sound.play(Mathf.clamp(volume, 0, 8f) * Core.audio.sfxVolume, Mathf.clamp(pitch, 0f, 20f), pan, false, false);",
+          "rule": "Clamped pitch, float32; raw value when the guard returns.",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_state"
+          ]
+        },
+        "pan": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        sound.play(Mathf.clamp(volume, 0, 8f) * Core.audio.sfxVolume, Mathf.clamp(pitch, 0f, 20f), pan, false, false);",
+          "rule": "Pan, float32 narrow only.",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_state"
+          ]
+        },
+        "loop": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        sound.play(Mathf.clamp(volume, 0, 8f) * Core.audio.sfxVolume, Mathf.clamp(pitch, 0f, 20f), pan, false, false);",
+          "rule": "Loop argument of Sound.play, always false.",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_state"
+          ]
+        },
+        "protect": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        sound.play(Mathf.clamp(volume, 0, 8f) * Core.audio.sfxVolume, Mathf.clamp(pitch, 0f, 20f), pan, false, false);",
+          "rule": "Protect argument of Sound.play, always false.",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSoundProof",
+      "rule": "Source-backed NetClient.sound(Sound, float, float, float) state from NetClient.java."
+    },
+    "source_net_client_sound_at_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_sound_at_state",
+      "source_slice": "N2732",
+      "keys": {
+        "sound": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(sound == null || headless) return;",
+          "rule": "Sound token, or null for the Java null guard.",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_at_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        sound.at(x, y, Mathf.clamp(pitch, 0f, 20f), Mathf.clamp(volume, 0, 4f));",
+          "rule": "World x passed through (float32 narrow only).",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_at_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        sound.at(x, y, Mathf.clamp(pitch, 0f, 20f), Mathf.clamp(volume, 0, 4f));",
+          "rule": "World y passed through (float32 narrow only).",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_at_state"
+          ]
+        },
+        "volume": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        sound.at(x, y, Mathf.clamp(pitch, 0f, 20f), Mathf.clamp(volume, 0, 4f));",
+          "rule": "Raw volume, clamped to [0, 4] in GD (note: tighter than sound).",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_at_state"
+          ]
+        },
+        "pitch": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        sound.at(x, y, Mathf.clamp(pitch, 0f, 20f), Mathf.clamp(volume, 0, 4f));",
+          "rule": "Raw pitch, clamped to [0, 20] in GD.",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_at_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(sound == null || headless) return;",
+          "rule": "Precomputed headless flag (Vars.headless static import).",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_at_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSoundAtProof",
+      "rule": "Source-backed NetClient.soundAt(Sound, float, float, float, float) state from NetClient.java."
+    },
+    "source_net_client_sound_at_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_sound_at_state",
+      "source_slice": "N2732",
+      "keys": {
+        "played": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(sound == null || headless) return;",
+          "rule": "False when the null/headless guard returns early, true when at would fire.",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_at_state"
+          ]
+        },
+        "sound": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void soundAt(Sound sound, float x, float y, float volume, float pitch){",
+          "rule": "The sound token the at descriptor targets.",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_at_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        sound.at(x, y, Mathf.clamp(pitch, 0f, 20f), Mathf.clamp(volume, 0, 4f));",
+          "rule": "World x, float32 narrow only.",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_at_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        sound.at(x, y, Mathf.clamp(pitch, 0f, 20f), Mathf.clamp(volume, 0, 4f));",
+          "rule": "World y, float32 narrow only.",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_at_state"
+          ]
+        },
+        "pitch": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        sound.at(x, y, Mathf.clamp(pitch, 0f, 20f), Mathf.clamp(volume, 0, 4f));",
+          "rule": "Clamped pitch (third at argument), float32; raw value when the guard returns.",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_at_state"
+          ]
+        },
+        "volume": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        sound.at(x, y, Mathf.clamp(pitch, 0f, 20f), Mathf.clamp(volume, 0, 4f));",
+          "rule": "Clamped volume (fourth at argument), float32; raw value when the guard returns.",
+          "used_by": [
+            "SourceNetState.source_net_client_sound_at_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSoundAtProof",
+      "rule": "Source-backed NetClient.soundAt(Sound, float, float, float, float) state from NetClient.java."
+    },
+    "source_net_client_effect_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_effect_state",
+      "source_slice": "N2732",
+      "keys": {
+        "effect": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(effect == null) return;",
+          "rule": "Effect token, or null for the Java null guard (no headless guard here).",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect.at(x, y, rotation, color);",
+          "rule": "World x passed through (float32 narrow only).",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect.at(x, y, rotation, color);",
+          "rule": "World y passed through (float32 narrow only).",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect.at(x, y, rotation, color);",
+          "rule": "Rotation passed through (float32 narrow only).",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_state"
+          ]
+        },
+        "color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect.at(x, y, rotation, color);",
+          "rule": "Color token passed by identity.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientEffectProof",
+      "rule": "Source-backed NetClient.effect(Effect, float, float, float, Color) state from NetClient.java."
+    },
+    "source_net_client_effect_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_effect_state",
+      "source_slice": "N2732",
+      "keys": {
+        "fired": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(effect == null) return;",
+          "rule": "False when the null guard returns early, true when at would fire.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_state"
+          ]
+        },
+        "effect": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void effect(Effect effect, float x, float y, float rotation, Color color){",
+          "rule": "The effect token the at descriptor targets.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect.at(x, y, rotation, color);",
+          "rule": "World x, float32 narrow only.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect.at(x, y, rotation, color);",
+          "rule": "World y, float32 narrow only.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect.at(x, y, rotation, color);",
+          "rule": "Rotation, float32 narrow only.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_state"
+          ]
+        },
+        "color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect.at(x, y, rotation, color);",
+          "rule": "The same color token.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientEffectProof",
+      "rule": "Source-backed NetClient.effect(Effect, float, float, float, Color) state from NetClient.java."
+    },
+    "source_net_client_effect_data_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_effect_data_state",
+      "source_slice": "N2732",
+      "keys": {
+        "effect": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(effect == null) return;",
+          "rule": "Effect token, or null for the Java null guard (no headless guard here).",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_data_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect.at(x, y, rotation, color, data);",
+          "rule": "World x passed through (float32 narrow only).",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_data_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect.at(x, y, rotation, color, data);",
+          "rule": "World y passed through (float32 narrow only).",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_data_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect.at(x, y, rotation, color, data);",
+          "rule": "Rotation passed through (float32 narrow only).",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_data_state"
+          ]
+        },
+        "color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect.at(x, y, rotation, color, data);",
+          "rule": "Color token passed by identity.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_data_state"
+          ]
+        },
+        "data": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect.at(x, y, rotation, color, data);",
+          "rule": "Data object passed by identity; null data still fires.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientEffectDataProof",
+      "rule": "Source-backed NetClient.effect(Effect, float, float, float, Color, Object) state from NetClient.java."
+    },
+    "source_net_client_effect_data_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_effect_data_state",
+      "source_slice": "N2732",
+      "keys": {
+        "fired": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(effect == null) return;",
+          "rule": "False when the null guard returns early, true when at would fire.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_data_state"
+          ]
+        },
+        "effect": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void effect(Effect effect, float x, float y, float rotation, Color color, Object data){",
+          "rule": "The effect token the at descriptor targets.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_data_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect.at(x, y, rotation, color, data);",
+          "rule": "World x, float32 narrow only.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_data_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect.at(x, y, rotation, color, data);",
+          "rule": "World y, float32 narrow only.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_data_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect.at(x, y, rotation, color, data);",
+          "rule": "Rotation, float32 narrow only.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_data_state"
+          ]
+        },
+        "color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect.at(x, y, rotation, color, data);",
+          "rule": "The same color token.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_data_state"
+          ]
+        },
+        "data": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect.at(x, y, rotation, color, data);",
+          "rule": "The same data token.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientEffectDataProof",
+      "rule": "Source-backed NetClient.effect(Effect, float, float, float, Color, Object) state from NetClient.java."
+    },
+    "source_net_client_effect_reliable_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_effect_reliable_state",
+      "source_slice": "N2732",
+      "keys": {
+        "effect": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect(effect, x, y, rotation, color);",
+          "rule": "Effect token forwarded to the effect sibling, or null for its guard.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_reliable_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect(effect, x, y, rotation, color);",
+          "rule": "World x forwarded unchanged.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_reliable_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect(effect, x, y, rotation, color);",
+          "rule": "World y forwarded unchanged.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_reliable_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect(effect, x, y, rotation, color);",
+          "rule": "Rotation forwarded unchanged.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_reliable_state"
+          ]
+        },
+        "color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect(effect, x, y, rotation, color);",
+          "rule": "Color token forwarded by identity.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_reliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientEffectReliableProof",
+      "rule": "Source-backed NetClient.effectReliable(Effect, float, float, float, Color) state from NetClient.java."
+    },
+    "source_net_client_effect_reliable_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_effect_reliable_state",
+      "source_slice": "N2732",
+      "keys": {
+        "fired": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect(effect, x, y, rotation, color);",
+          "rule": "False when the effect sibling null guard returns, true when at would fire.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_reliable_state"
+          ]
+        },
+        "effect": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void effectReliable(Effect effect, float x, float y, float rotation, Color color){",
+          "rule": "The effect token the at descriptor targets.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_reliable_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect(effect, x, y, rotation, color);",
+          "rule": "World x, float32 narrow only.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_reliable_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect(effect, x, y, rotation, color);",
+          "rule": "World y, float32 narrow only.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_reliable_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect(effect, x, y, rotation, color);",
+          "rule": "Rotation, float32 narrow only.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_reliable_state"
+          ]
+        },
+        "color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        effect(effect, x, y, rotation, color);",
+          "rule": "The same color token.",
+          "used_by": [
+            "SourceNetState.source_net_client_effect_reliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientEffectReliableProof",
+      "rule": "Source-backed NetClient.effectReliable(Effect, float, float, float, Color) state from NetClient.java."
+    },
+    "source_net_client_ping_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_ping_state",
+      "source_slice": "N2732",
+      "keys": {
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        Call.pingResponse(player.con, time);",
+          "rule": "Player descriptor Dictionary with a con token, or null (Java dereferences player.con, so null throws).",
+          "used_by": [
+            "SourceNetState.source_net_client_ping_state"
+          ]
+        },
+        "time": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void ping(Player player, long time){",
+          "rule": "Ping timestamp (Java long) forwarded unchanged.",
+          "used_by": [
+            "SourceNetState.source_net_client_ping_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientPingProof",
+      "rule": "Source-backed NetClient.ping(Player, long) state from NetClient.java."
+    },
+    "source_net_client_ping_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_ping_state",
+      "source_slice": "N2732",
+      "keys": {
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        Call.pingResponse(player.con, time);",
+          "rule": "True when player is null and the player.con dereference would throw; no call fires.",
+          "used_by": [
+            "SourceNetState.source_net_client_ping_state"
+          ]
+        },
+        "connection": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        Call.pingResponse(player.con, time);",
+          "rule": "The player.con token the Call.pingResponse descriptor targets; null when absent or on throw.",
+          "used_by": [
+            "SourceNetState.source_net_client_ping_state"
+          ]
+        },
+        "time": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        Call.pingResponse(player.con, time);",
+          "rule": "The forwarded timestamp.",
+          "used_by": [
+            "SourceNetState.source_net_client_ping_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientPingProof",
+      "rule": "Source-backed NetClient.ping(Player, long) state from NetClient.java."
+    },
+    "source_net_client_ping_response_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_ping_response_state",
+      "source_slice": "N2732",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        netClient.ping = Time.timeSinceMillis(time);",
+          "rule": "NetClient state descriptor mutated in place; ping field assigned.",
+          "used_by": [
+            "SourceNetState.source_net_client_ping_response_state"
+          ]
+        },
+        "elapsed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        netClient.ping = Time.timeSinceMillis(time);",
+          "rule": "Precomputed Time.timeSinceMillis(time) elapsed millis (Java long, negative when the timestamp is in the future).",
+          "used_by": [
+            "SourceNetState.source_net_client_ping_response_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientPingResponseProof",
+      "rule": "Source-backed NetClient.pingResponse(long) state from NetClient.java."
+    },
+    "source_net_client_ping_response_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_ping_response_state",
+      "source_slice": "N2732",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        netClient.ping = Time.timeSinceMillis(time);",
+          "rule": "Same state Dictionary, mutated in place.",
+          "used_by": [
+            "SourceNetState.source_net_client_ping_response_state"
+          ]
+        },
+        "ping": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        netClient.ping = Time.timeSinceMillis(time);",
+          "rule": "The assigned ping value (elapsed millis).",
+          "used_by": [
+            "SourceNetState.source_net_client_ping_response_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientPingResponseProof",
+      "rule": "Source-backed NetClient.pingResponse(long) state from NetClient.java."
     }
   },
   "version": 1

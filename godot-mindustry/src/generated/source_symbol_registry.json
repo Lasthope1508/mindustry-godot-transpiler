@@ -260618,6 +260618,1494 @@
         "test_reference_graph_and_actual_c08_type_io_write_string_array"
       ],
       "runtime_proof": "/root/C08TypeIOWriteStringArrayProof"
+    },
+    "source_net_client_client_binary_packet_reliable_input.custom_binary_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_binary_packet_reliable_state",
+      "godot_symbol": "source_net_client_client_binary_packet_reliable_input.custom_binary_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientBinaryPacketReliable(String, byte[])",
+      "java_expr": "        var arr = netClient.customBinaryPacketHandlers.get(type);",
+      "rule": "Binary handler registry frame: type -> Array of handler tokens; read only, never mutated, missing type inserts nothing (get without supplier).",
+      "tests": [
+        "test_c08_net_client_client_binary_packet_reliable_registration",
+        "test_all_c08_net_client_client_binary_packet_reliable_input_evidence_is_exact",
+        "test_net_client_client_binary_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_binary_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientBinaryPacketReliableProof"
+    },
+    "source_net_client_client_binary_packet_reliable_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_binary_packet_reliable_state",
+      "godot_symbol": "source_net_client_client_binary_packet_reliable_input.type",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientBinaryPacketReliable(String, byte[])",
+      "java_expr": "    public static void clientBinaryPacketReliable(String type, byte[] contents){",
+      "rule": "Packet type key looked up in the binary handler registry.",
+      "tests": [
+        "test_c08_net_client_client_binary_packet_reliable_registration",
+        "test_all_c08_net_client_client_binary_packet_reliable_input_evidence_is_exact",
+        "test_net_client_client_binary_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_binary_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientBinaryPacketReliableProof"
+    },
+    "source_net_client_client_binary_packet_reliable_input.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_binary_packet_reliable_state",
+      "godot_symbol": "source_net_client_client_binary_packet_reliable_input.contents",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientBinaryPacketReliable(String, byte[])",
+      "java_expr": "                c.get(contents);",
+      "rule": "Binary contents token passed to every handler by identity; handlers are descriptors, never invoked.",
+      "tests": [
+        "test_c08_net_client_client_binary_packet_reliable_registration",
+        "test_all_c08_net_client_client_binary_packet_reliable_input_evidence_is_exact",
+        "test_net_client_client_binary_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_binary_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientBinaryPacketReliableProof"
+    },
+    "source_net_client_client_binary_packet_reliable_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_binary_packet_reliable_state",
+      "godot_symbol": "source_net_client_client_binary_packet_reliable_result.visited",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientBinaryPacketReliable(String, byte[])",
+      "java_expr": "            for(var c : arr){",
+      "rule": "Handler tokens in Java iteration (visited) order; empty when the type is absent.",
+      "tests": [
+        "test_c08_net_client_client_binary_packet_reliable_registration",
+        "test_all_c08_net_client_client_binary_packet_reliable_input_evidence_is_exact",
+        "test_net_client_client_binary_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_binary_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientBinaryPacketReliableProof"
+    },
+    "source_net_client_client_binary_packet_reliable_result.handlers_found": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_binary_packet_reliable_state",
+      "godot_symbol": "source_net_client_client_binary_packet_reliable_result.handlers_found",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientBinaryPacketReliable(String, byte[])",
+      "java_expr": "        var arr = netClient.customBinaryPacketHandlers.get(type);",
+      "rule": "True when a handler list exists for the type (even if empty), false when get returned null.",
+      "tests": [
+        "test_c08_net_client_client_binary_packet_reliable_registration",
+        "test_all_c08_net_client_client_binary_packet_reliable_input_evidence_is_exact",
+        "test_net_client_client_binary_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_binary_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientBinaryPacketReliableProof"
+    },
+    "source_net_client_client_binary_packet_reliable_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_binary_packet_reliable_state",
+      "godot_symbol": "source_net_client_client_binary_packet_reliable_result.contents",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientBinaryPacketReliable(String, byte[])",
+      "java_expr": "                c.get(contents);",
+      "rule": "The same contents token each handler receives.",
+      "tests": [
+        "test_c08_net_client_client_binary_packet_reliable_registration",
+        "test_all_c08_net_client_client_binary_packet_reliable_input_evidence_is_exact",
+        "test_net_client_client_binary_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_binary_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientBinaryPacketReliableProof"
+    },
+    "source_net_client_client_binary_packet_unreliable_input.custom_binary_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_binary_packet_unreliable_state",
+      "godot_symbol": "source_net_client_client_binary_packet_unreliable_input.custom_binary_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientBinaryPacketUnreliable(String, byte[])",
+      "java_expr": "        clientBinaryPacketReliable(type, contents);",
+      "rule": "Binary handler registry frame, forwarded to the reliable sibling unchanged.",
+      "tests": [
+        "test_c08_net_client_client_binary_packet_unreliable_registration",
+        "test_all_c08_net_client_client_binary_packet_unreliable_input_evidence_is_exact",
+        "test_net_client_client_binary_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_binary_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientBinaryPacketUnreliableProof"
+    },
+    "source_net_client_client_binary_packet_unreliable_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_binary_packet_unreliable_state",
+      "godot_symbol": "source_net_client_client_binary_packet_unreliable_input.type",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientBinaryPacketUnreliable(String, byte[])",
+      "java_expr": "    public static void clientBinaryPacketUnreliable(String type, byte[] contents){",
+      "rule": "Packet type key forwarded to the reliable sibling.",
+      "tests": [
+        "test_c08_net_client_client_binary_packet_unreliable_registration",
+        "test_all_c08_net_client_client_binary_packet_unreliable_input_evidence_is_exact",
+        "test_net_client_client_binary_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_binary_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientBinaryPacketUnreliableProof"
+    },
+    "source_net_client_client_binary_packet_unreliable_input.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_binary_packet_unreliable_state",
+      "godot_symbol": "source_net_client_client_binary_packet_unreliable_input.contents",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientBinaryPacketUnreliable(String, byte[])",
+      "java_expr": "        clientBinaryPacketReliable(type, contents);",
+      "rule": "Binary contents token forwarded by identity.",
+      "tests": [
+        "test_c08_net_client_client_binary_packet_unreliable_registration",
+        "test_all_c08_net_client_client_binary_packet_unreliable_input_evidence_is_exact",
+        "test_net_client_client_binary_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_binary_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientBinaryPacketUnreliableProof"
+    },
+    "source_net_client_client_binary_packet_unreliable_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_binary_packet_unreliable_state",
+      "godot_symbol": "source_net_client_client_binary_packet_unreliable_result.visited",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientBinaryPacketUnreliable(String, byte[])",
+      "java_expr": "        clientBinaryPacketReliable(type, contents);",
+      "rule": "Handler tokens in visited order, exactly as the reliable sibling returns.",
+      "tests": [
+        "test_c08_net_client_client_binary_packet_unreliable_registration",
+        "test_all_c08_net_client_client_binary_packet_unreliable_input_evidence_is_exact",
+        "test_net_client_client_binary_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_binary_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientBinaryPacketUnreliableProof"
+    },
+    "source_net_client_client_binary_packet_unreliable_result.handlers_found": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_binary_packet_unreliable_state",
+      "godot_symbol": "source_net_client_client_binary_packet_unreliable_result.handlers_found",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientBinaryPacketUnreliable(String, byte[])",
+      "java_expr": "        clientBinaryPacketReliable(type, contents);",
+      "rule": "True when a handler list exists for the type.",
+      "tests": [
+        "test_c08_net_client_client_binary_packet_unreliable_registration",
+        "test_all_c08_net_client_client_binary_packet_unreliable_input_evidence_is_exact",
+        "test_net_client_client_binary_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_binary_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientBinaryPacketUnreliableProof"
+    },
+    "source_net_client_client_binary_packet_unreliable_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_binary_packet_unreliable_state",
+      "godot_symbol": "source_net_client_client_binary_packet_unreliable_result.contents",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientBinaryPacketUnreliable(String, byte[])",
+      "java_expr": "        clientBinaryPacketReliable(type, contents);",
+      "rule": "The same contents token each handler receives.",
+      "tests": [
+        "test_c08_net_client_client_binary_packet_unreliable_registration",
+        "test_all_c08_net_client_client_binary_packet_unreliable_input_evidence_is_exact",
+        "test_net_client_client_binary_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_binary_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientBinaryPacketUnreliableProof"
+    },
+    "source_net_client_client_packet_reliable_input.custom_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_packet_reliable_state",
+      "godot_symbol": "source_net_client_client_packet_reliable_input.custom_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientPacketReliable(String, String)",
+      "java_expr": "        var arr = netClient.customPacketHandlers.get(type);",
+      "rule": "String handler registry frame: type -> Array of handler tokens; read only, never mutated, missing type inserts nothing (get without supplier).",
+      "tests": [
+        "test_c08_net_client_client_packet_reliable_registration",
+        "test_all_c08_net_client_client_packet_reliable_input_evidence_is_exact",
+        "test_net_client_client_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientPacketReliableProof"
+    },
+    "source_net_client_client_packet_reliable_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_packet_reliable_state",
+      "godot_symbol": "source_net_client_client_packet_reliable_input.type",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientPacketReliable(String, String)",
+      "java_expr": "    public static void clientPacketReliable(String type, String contents){",
+      "rule": "Packet type key looked up in the string handler registry.",
+      "tests": [
+        "test_c08_net_client_client_packet_reliable_registration",
+        "test_all_c08_net_client_client_packet_reliable_input_evidence_is_exact",
+        "test_net_client_client_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientPacketReliableProof"
+    },
+    "source_net_client_client_packet_reliable_input.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_packet_reliable_state",
+      "godot_symbol": "source_net_client_client_packet_reliable_input.contents",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientPacketReliable(String, String)",
+      "java_expr": "                c.get(contents);",
+      "rule": "String contents passed to every handler; null passes through as in Java.",
+      "tests": [
+        "test_c08_net_client_client_packet_reliable_registration",
+        "test_all_c08_net_client_client_packet_reliable_input_evidence_is_exact",
+        "test_net_client_client_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientPacketReliableProof"
+    },
+    "source_net_client_client_packet_reliable_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_packet_reliable_state",
+      "godot_symbol": "source_net_client_client_packet_reliable_result.visited",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientPacketReliable(String, String)",
+      "java_expr": "            for(Cons<String> c : arr){",
+      "rule": "Handler tokens in Java iteration (visited) order; empty when the type is absent.",
+      "tests": [
+        "test_c08_net_client_client_packet_reliable_registration",
+        "test_all_c08_net_client_client_packet_reliable_input_evidence_is_exact",
+        "test_net_client_client_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientPacketReliableProof"
+    },
+    "source_net_client_client_packet_reliable_result.handlers_found": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_packet_reliable_state",
+      "godot_symbol": "source_net_client_client_packet_reliable_result.handlers_found",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientPacketReliable(String, String)",
+      "java_expr": "        var arr = netClient.customPacketHandlers.get(type);",
+      "rule": "True when a handler list exists for the type (even if empty), false when get returned null.",
+      "tests": [
+        "test_c08_net_client_client_packet_reliable_registration",
+        "test_all_c08_net_client_client_packet_reliable_input_evidence_is_exact",
+        "test_net_client_client_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientPacketReliableProof"
+    },
+    "source_net_client_client_packet_reliable_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_packet_reliable_state",
+      "godot_symbol": "source_net_client_client_packet_reliable_result.contents",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientPacketReliable(String, String)",
+      "java_expr": "                c.get(contents);",
+      "rule": "The same contents each handler receives.",
+      "tests": [
+        "test_c08_net_client_client_packet_reliable_registration",
+        "test_all_c08_net_client_client_packet_reliable_input_evidence_is_exact",
+        "test_net_client_client_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientPacketReliableProof"
+    },
+    "source_net_client_client_packet_unreliable_input.custom_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_packet_unreliable_state",
+      "godot_symbol": "source_net_client_client_packet_unreliable_input.custom_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientPacketUnreliable(String, String)",
+      "java_expr": "        clientPacketReliable(type, contents);",
+      "rule": "String handler registry frame, forwarded to the reliable sibling unchanged.",
+      "tests": [
+        "test_c08_net_client_client_packet_unreliable_registration",
+        "test_all_c08_net_client_client_packet_unreliable_input_evidence_is_exact",
+        "test_net_client_client_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientPacketUnreliableProof"
+    },
+    "source_net_client_client_packet_unreliable_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_packet_unreliable_state",
+      "godot_symbol": "source_net_client_client_packet_unreliable_input.type",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientPacketUnreliable(String, String)",
+      "java_expr": "    public static void clientPacketUnreliable(String type, String contents){",
+      "rule": "Packet type key forwarded to the reliable sibling.",
+      "tests": [
+        "test_c08_net_client_client_packet_unreliable_registration",
+        "test_all_c08_net_client_client_packet_unreliable_input_evidence_is_exact",
+        "test_net_client_client_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientPacketUnreliableProof"
+    },
+    "source_net_client_client_packet_unreliable_input.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_packet_unreliable_state",
+      "godot_symbol": "source_net_client_client_packet_unreliable_input.contents",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientPacketUnreliable(String, String)",
+      "java_expr": "        clientPacketReliable(type, contents);",
+      "rule": "String contents forwarded unchanged; null passes through.",
+      "tests": [
+        "test_c08_net_client_client_packet_unreliable_registration",
+        "test_all_c08_net_client_client_packet_unreliable_input_evidence_is_exact",
+        "test_net_client_client_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientPacketUnreliableProof"
+    },
+    "source_net_client_client_packet_unreliable_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_packet_unreliable_state",
+      "godot_symbol": "source_net_client_client_packet_unreliable_result.visited",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientPacketUnreliable(String, String)",
+      "java_expr": "        clientPacketReliable(type, contents);",
+      "rule": "Handler tokens in visited order, exactly as the reliable sibling returns.",
+      "tests": [
+        "test_c08_net_client_client_packet_unreliable_registration",
+        "test_all_c08_net_client_client_packet_unreliable_input_evidence_is_exact",
+        "test_net_client_client_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientPacketUnreliableProof"
+    },
+    "source_net_client_client_packet_unreliable_result.handlers_found": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_packet_unreliable_state",
+      "godot_symbol": "source_net_client_client_packet_unreliable_result.handlers_found",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientPacketUnreliable(String, String)",
+      "java_expr": "        clientPacketReliable(type, contents);",
+      "rule": "True when a handler list exists for the type.",
+      "tests": [
+        "test_c08_net_client_client_packet_unreliable_registration",
+        "test_all_c08_net_client_client_packet_unreliable_input_evidence_is_exact",
+        "test_net_client_client_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientPacketUnreliableProof"
+    },
+    "source_net_client_client_packet_unreliable_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_client_packet_unreliable_state",
+      "godot_symbol": "source_net_client_client_packet_unreliable_result.contents",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.clientPacketUnreliable(String, String)",
+      "java_expr": "        clientPacketReliable(type, contents);",
+      "rule": "The same contents each handler receives.",
+      "tests": [
+        "test_c08_net_client_client_packet_unreliable_registration",
+        "test_all_c08_net_client_client_packet_unreliable_input_evidence_is_exact",
+        "test_net_client_client_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_client_client_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetClientClientPacketUnreliableProof"
+    },
+    "source_net_client_sound_input.sound": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_state",
+      "godot_symbol": "source_net_client_sound_input.sound",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sound(Sound, float, float, float)",
+      "java_expr": "        if(sound == null || headless) return;",
+      "rule": "Sound token, or null for the Java null guard.",
+      "tests": [
+        "test_c08_net_client_sound_registration",
+        "test_all_c08_net_client_sound_input_evidence_is_exact",
+        "test_net_client_sound_state",
+        "test_reference_graph_and_actual_c08_net_client_sound"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundProof"
+    },
+    "source_net_client_sound_input.volume": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_state",
+      "godot_symbol": "source_net_client_sound_input.volume",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sound(Sound, float, float, float)",
+      "java_expr": "        sound.play(Mathf.clamp(volume, 0, 8f) * Core.audio.sfxVolume, Mathf.clamp(pitch, 0f, 20f), pan, false, false);",
+      "rule": "Raw volume, clamped to [0, 8] in GD then scaled by sfx_volume.",
+      "tests": [
+        "test_c08_net_client_sound_registration",
+        "test_all_c08_net_client_sound_input_evidence_is_exact",
+        "test_net_client_sound_state",
+        "test_reference_graph_and_actual_c08_net_client_sound"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundProof"
+    },
+    "source_net_client_sound_input.pitch": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_state",
+      "godot_symbol": "source_net_client_sound_input.pitch",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sound(Sound, float, float, float)",
+      "java_expr": "        sound.play(Mathf.clamp(volume, 0, 8f) * Core.audio.sfxVolume, Mathf.clamp(pitch, 0f, 20f), pan, false, false);",
+      "rule": "Raw pitch, clamped to [0, 20] in GD.",
+      "tests": [
+        "test_c08_net_client_sound_registration",
+        "test_all_c08_net_client_sound_input_evidence_is_exact",
+        "test_net_client_sound_state",
+        "test_reference_graph_and_actual_c08_net_client_sound"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundProof"
+    },
+    "source_net_client_sound_input.pan": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_state",
+      "godot_symbol": "source_net_client_sound_input.pan",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sound(Sound, float, float, float)",
+      "java_expr": "        sound.play(Mathf.clamp(volume, 0, 8f) * Core.audio.sfxVolume, Mathf.clamp(pitch, 0f, 20f), pan, false, false);",
+      "rule": "Pan passed through unclamped (float32 narrow only).",
+      "tests": [
+        "test_c08_net_client_sound_registration",
+        "test_all_c08_net_client_sound_input_evidence_is_exact",
+        "test_net_client_sound_state",
+        "test_reference_graph_and_actual_c08_net_client_sound"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundProof"
+    },
+    "source_net_client_sound_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_state",
+      "godot_symbol": "source_net_client_sound_input.headless",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sound(Sound, float, float, float)",
+      "java_expr": "        if(sound == null || headless) return;",
+      "rule": "Precomputed headless flag (Vars.headless static import).",
+      "tests": [
+        "test_c08_net_client_sound_registration",
+        "test_all_c08_net_client_sound_input_evidence_is_exact",
+        "test_net_client_sound_state",
+        "test_reference_graph_and_actual_c08_net_client_sound"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundProof"
+    },
+    "source_net_client_sound_input.sfx_volume": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_state",
+      "godot_symbol": "source_net_client_sound_input.sfx_volume",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sound(Sound, float, float, float)",
+      "java_expr": "        sound.play(Mathf.clamp(volume, 0, 8f) * Core.audio.sfxVolume, Mathf.clamp(pitch, 0f, 20f), pan, false, false);",
+      "rule": "Precomputed Core.audio.sfxVolume multiplier.",
+      "tests": [
+        "test_c08_net_client_sound_registration",
+        "test_all_c08_net_client_sound_input_evidence_is_exact",
+        "test_net_client_sound_state",
+        "test_reference_graph_and_actual_c08_net_client_sound"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundProof"
+    },
+    "source_net_client_sound_result.played": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_state",
+      "godot_symbol": "source_net_client_sound_result.played",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sound(Sound, float, float, float)",
+      "java_expr": "        if(sound == null || headless) return;",
+      "rule": "False when the null/headless guard returns early, true when play would fire.",
+      "tests": [
+        "test_c08_net_client_sound_registration",
+        "test_all_c08_net_client_sound_input_evidence_is_exact",
+        "test_net_client_sound_state",
+        "test_reference_graph_and_actual_c08_net_client_sound"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundProof"
+    },
+    "source_net_client_sound_result.sound": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_state",
+      "godot_symbol": "source_net_client_sound_result.sound",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sound(Sound, float, float, float)",
+      "java_expr": "    public static void sound(Sound sound, float volume, float pitch, float pan){",
+      "rule": "The sound token the play descriptor targets.",
+      "tests": [
+        "test_c08_net_client_sound_registration",
+        "test_all_c08_net_client_sound_input_evidence_is_exact",
+        "test_net_client_sound_state",
+        "test_reference_graph_and_actual_c08_net_client_sound"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundProof"
+    },
+    "source_net_client_sound_result.volume": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_state",
+      "godot_symbol": "source_net_client_sound_result.volume",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sound(Sound, float, float, float)",
+      "java_expr": "        sound.play(Mathf.clamp(volume, 0, 8f) * Core.audio.sfxVolume, Mathf.clamp(pitch, 0f, 20f), pan, false, false);",
+      "rule": "Clamped volume times sfx_volume, float32; raw value when the guard returns.",
+      "tests": [
+        "test_c08_net_client_sound_registration",
+        "test_all_c08_net_client_sound_input_evidence_is_exact",
+        "test_net_client_sound_state",
+        "test_reference_graph_and_actual_c08_net_client_sound"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundProof"
+    },
+    "source_net_client_sound_result.pitch": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_state",
+      "godot_symbol": "source_net_client_sound_result.pitch",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sound(Sound, float, float, float)",
+      "java_expr": "        sound.play(Mathf.clamp(volume, 0, 8f) * Core.audio.sfxVolume, Mathf.clamp(pitch, 0f, 20f), pan, false, false);",
+      "rule": "Clamped pitch, float32; raw value when the guard returns.",
+      "tests": [
+        "test_c08_net_client_sound_registration",
+        "test_all_c08_net_client_sound_input_evidence_is_exact",
+        "test_net_client_sound_state",
+        "test_reference_graph_and_actual_c08_net_client_sound"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundProof"
+    },
+    "source_net_client_sound_result.pan": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_state",
+      "godot_symbol": "source_net_client_sound_result.pan",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sound(Sound, float, float, float)",
+      "java_expr": "        sound.play(Mathf.clamp(volume, 0, 8f) * Core.audio.sfxVolume, Mathf.clamp(pitch, 0f, 20f), pan, false, false);",
+      "rule": "Pan, float32 narrow only.",
+      "tests": [
+        "test_c08_net_client_sound_registration",
+        "test_all_c08_net_client_sound_input_evidence_is_exact",
+        "test_net_client_sound_state",
+        "test_reference_graph_and_actual_c08_net_client_sound"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundProof"
+    },
+    "source_net_client_sound_result.loop": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_state",
+      "godot_symbol": "source_net_client_sound_result.loop",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sound(Sound, float, float, float)",
+      "java_expr": "        sound.play(Mathf.clamp(volume, 0, 8f) * Core.audio.sfxVolume, Mathf.clamp(pitch, 0f, 20f), pan, false, false);",
+      "rule": "Loop argument of Sound.play, always false.",
+      "tests": [
+        "test_c08_net_client_sound_registration",
+        "test_all_c08_net_client_sound_input_evidence_is_exact",
+        "test_net_client_sound_state",
+        "test_reference_graph_and_actual_c08_net_client_sound"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundProof"
+    },
+    "source_net_client_sound_result.protect": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_state",
+      "godot_symbol": "source_net_client_sound_result.protect",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sound(Sound, float, float, float)",
+      "java_expr": "        sound.play(Mathf.clamp(volume, 0, 8f) * Core.audio.sfxVolume, Mathf.clamp(pitch, 0f, 20f), pan, false, false);",
+      "rule": "Protect argument of Sound.play, always false.",
+      "tests": [
+        "test_c08_net_client_sound_registration",
+        "test_all_c08_net_client_sound_input_evidence_is_exact",
+        "test_net_client_sound_state",
+        "test_reference_graph_and_actual_c08_net_client_sound"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundProof"
+    },
+    "source_net_client_sound_at_input.sound": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_at_state",
+      "godot_symbol": "source_net_client_sound_at_input.sound",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.soundAt(Sound, float, float, float, float)",
+      "java_expr": "        if(sound == null || headless) return;",
+      "rule": "Sound token, or null for the Java null guard.",
+      "tests": [
+        "test_c08_net_client_sound_at_registration",
+        "test_all_c08_net_client_sound_at_input_evidence_is_exact",
+        "test_net_client_sound_at_state",
+        "test_reference_graph_and_actual_c08_net_client_sound_at"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundAtProof"
+    },
+    "source_net_client_sound_at_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_at_state",
+      "godot_symbol": "source_net_client_sound_at_input.x",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.soundAt(Sound, float, float, float, float)",
+      "java_expr": "        sound.at(x, y, Mathf.clamp(pitch, 0f, 20f), Mathf.clamp(volume, 0, 4f));",
+      "rule": "World x passed through (float32 narrow only).",
+      "tests": [
+        "test_c08_net_client_sound_at_registration",
+        "test_all_c08_net_client_sound_at_input_evidence_is_exact",
+        "test_net_client_sound_at_state",
+        "test_reference_graph_and_actual_c08_net_client_sound_at"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundAtProof"
+    },
+    "source_net_client_sound_at_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_at_state",
+      "godot_symbol": "source_net_client_sound_at_input.y",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.soundAt(Sound, float, float, float, float)",
+      "java_expr": "        sound.at(x, y, Mathf.clamp(pitch, 0f, 20f), Mathf.clamp(volume, 0, 4f));",
+      "rule": "World y passed through (float32 narrow only).",
+      "tests": [
+        "test_c08_net_client_sound_at_registration",
+        "test_all_c08_net_client_sound_at_input_evidence_is_exact",
+        "test_net_client_sound_at_state",
+        "test_reference_graph_and_actual_c08_net_client_sound_at"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundAtProof"
+    },
+    "source_net_client_sound_at_input.volume": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_at_state",
+      "godot_symbol": "source_net_client_sound_at_input.volume",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.soundAt(Sound, float, float, float, float)",
+      "java_expr": "        sound.at(x, y, Mathf.clamp(pitch, 0f, 20f), Mathf.clamp(volume, 0, 4f));",
+      "rule": "Raw volume, clamped to [0, 4] in GD (note: tighter than sound).",
+      "tests": [
+        "test_c08_net_client_sound_at_registration",
+        "test_all_c08_net_client_sound_at_input_evidence_is_exact",
+        "test_net_client_sound_at_state",
+        "test_reference_graph_and_actual_c08_net_client_sound_at"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundAtProof"
+    },
+    "source_net_client_sound_at_input.pitch": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_at_state",
+      "godot_symbol": "source_net_client_sound_at_input.pitch",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.soundAt(Sound, float, float, float, float)",
+      "java_expr": "        sound.at(x, y, Mathf.clamp(pitch, 0f, 20f), Mathf.clamp(volume, 0, 4f));",
+      "rule": "Raw pitch, clamped to [0, 20] in GD.",
+      "tests": [
+        "test_c08_net_client_sound_at_registration",
+        "test_all_c08_net_client_sound_at_input_evidence_is_exact",
+        "test_net_client_sound_at_state",
+        "test_reference_graph_and_actual_c08_net_client_sound_at"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundAtProof"
+    },
+    "source_net_client_sound_at_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_at_state",
+      "godot_symbol": "source_net_client_sound_at_input.headless",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.soundAt(Sound, float, float, float, float)",
+      "java_expr": "        if(sound == null || headless) return;",
+      "rule": "Precomputed headless flag (Vars.headless static import).",
+      "tests": [
+        "test_c08_net_client_sound_at_registration",
+        "test_all_c08_net_client_sound_at_input_evidence_is_exact",
+        "test_net_client_sound_at_state",
+        "test_reference_graph_and_actual_c08_net_client_sound_at"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundAtProof"
+    },
+    "source_net_client_sound_at_result.played": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_at_state",
+      "godot_symbol": "source_net_client_sound_at_result.played",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.soundAt(Sound, float, float, float, float)",
+      "java_expr": "        if(sound == null || headless) return;",
+      "rule": "False when the null/headless guard returns early, true when at would fire.",
+      "tests": [
+        "test_c08_net_client_sound_at_registration",
+        "test_all_c08_net_client_sound_at_input_evidence_is_exact",
+        "test_net_client_sound_at_state",
+        "test_reference_graph_and_actual_c08_net_client_sound_at"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundAtProof"
+    },
+    "source_net_client_sound_at_result.sound": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_at_state",
+      "godot_symbol": "source_net_client_sound_at_result.sound",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.soundAt(Sound, float, float, float, float)",
+      "java_expr": "    public static void soundAt(Sound sound, float x, float y, float volume, float pitch){",
+      "rule": "The sound token the at descriptor targets.",
+      "tests": [
+        "test_c08_net_client_sound_at_registration",
+        "test_all_c08_net_client_sound_at_input_evidence_is_exact",
+        "test_net_client_sound_at_state",
+        "test_reference_graph_and_actual_c08_net_client_sound_at"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundAtProof"
+    },
+    "source_net_client_sound_at_result.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_at_state",
+      "godot_symbol": "source_net_client_sound_at_result.x",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.soundAt(Sound, float, float, float, float)",
+      "java_expr": "        sound.at(x, y, Mathf.clamp(pitch, 0f, 20f), Mathf.clamp(volume, 0, 4f));",
+      "rule": "World x, float32 narrow only.",
+      "tests": [
+        "test_c08_net_client_sound_at_registration",
+        "test_all_c08_net_client_sound_at_input_evidence_is_exact",
+        "test_net_client_sound_at_state",
+        "test_reference_graph_and_actual_c08_net_client_sound_at"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundAtProof"
+    },
+    "source_net_client_sound_at_result.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_at_state",
+      "godot_symbol": "source_net_client_sound_at_result.y",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.soundAt(Sound, float, float, float, float)",
+      "java_expr": "        sound.at(x, y, Mathf.clamp(pitch, 0f, 20f), Mathf.clamp(volume, 0, 4f));",
+      "rule": "World y, float32 narrow only.",
+      "tests": [
+        "test_c08_net_client_sound_at_registration",
+        "test_all_c08_net_client_sound_at_input_evidence_is_exact",
+        "test_net_client_sound_at_state",
+        "test_reference_graph_and_actual_c08_net_client_sound_at"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundAtProof"
+    },
+    "source_net_client_sound_at_result.pitch": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_at_state",
+      "godot_symbol": "source_net_client_sound_at_result.pitch",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.soundAt(Sound, float, float, float, float)",
+      "java_expr": "        sound.at(x, y, Mathf.clamp(pitch, 0f, 20f), Mathf.clamp(volume, 0, 4f));",
+      "rule": "Clamped pitch (third at argument), float32; raw value when the guard returns.",
+      "tests": [
+        "test_c08_net_client_sound_at_registration",
+        "test_all_c08_net_client_sound_at_input_evidence_is_exact",
+        "test_net_client_sound_at_state",
+        "test_reference_graph_and_actual_c08_net_client_sound_at"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundAtProof"
+    },
+    "source_net_client_sound_at_result.volume": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sound_at_state",
+      "godot_symbol": "source_net_client_sound_at_result.volume",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.soundAt(Sound, float, float, float, float)",
+      "java_expr": "        sound.at(x, y, Mathf.clamp(pitch, 0f, 20f), Mathf.clamp(volume, 0, 4f));",
+      "rule": "Clamped volume (fourth at argument), float32; raw value when the guard returns.",
+      "tests": [
+        "test_c08_net_client_sound_at_registration",
+        "test_all_c08_net_client_sound_at_input_evidence_is_exact",
+        "test_net_client_sound_at_state",
+        "test_reference_graph_and_actual_c08_net_client_sound_at"
+      ],
+      "runtime_proof": "/root/C08NetClientSoundAtProof"
+    },
+    "source_net_client_effect_input.effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_state",
+      "godot_symbol": "source_net_client_effect_input.effect",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color)",
+      "java_expr": "        if(effect == null) return;",
+      "rule": "Effect token, or null for the Java null guard (no headless guard here).",
+      "tests": [
+        "test_c08_net_client_effect_registration",
+        "test_all_c08_net_client_effect_input_evidence_is_exact",
+        "test_net_client_effect_state",
+        "test_reference_graph_and_actual_c08_net_client_effect"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectProof"
+    },
+    "source_net_client_effect_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_state",
+      "godot_symbol": "source_net_client_effect_input.x",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color)",
+      "java_expr": "        effect.at(x, y, rotation, color);",
+      "rule": "World x passed through (float32 narrow only).",
+      "tests": [
+        "test_c08_net_client_effect_registration",
+        "test_all_c08_net_client_effect_input_evidence_is_exact",
+        "test_net_client_effect_state",
+        "test_reference_graph_and_actual_c08_net_client_effect"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectProof"
+    },
+    "source_net_client_effect_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_state",
+      "godot_symbol": "source_net_client_effect_input.y",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color)",
+      "java_expr": "        effect.at(x, y, rotation, color);",
+      "rule": "World y passed through (float32 narrow only).",
+      "tests": [
+        "test_c08_net_client_effect_registration",
+        "test_all_c08_net_client_effect_input_evidence_is_exact",
+        "test_net_client_effect_state",
+        "test_reference_graph_and_actual_c08_net_client_effect"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectProof"
+    },
+    "source_net_client_effect_input.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_state",
+      "godot_symbol": "source_net_client_effect_input.rotation",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color)",
+      "java_expr": "        effect.at(x, y, rotation, color);",
+      "rule": "Rotation passed through (float32 narrow only).",
+      "tests": [
+        "test_c08_net_client_effect_registration",
+        "test_all_c08_net_client_effect_input_evidence_is_exact",
+        "test_net_client_effect_state",
+        "test_reference_graph_and_actual_c08_net_client_effect"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectProof"
+    },
+    "source_net_client_effect_input.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_state",
+      "godot_symbol": "source_net_client_effect_input.color",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color)",
+      "java_expr": "        effect.at(x, y, rotation, color);",
+      "rule": "Color token passed by identity.",
+      "tests": [
+        "test_c08_net_client_effect_registration",
+        "test_all_c08_net_client_effect_input_evidence_is_exact",
+        "test_net_client_effect_state",
+        "test_reference_graph_and_actual_c08_net_client_effect"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectProof"
+    },
+    "source_net_client_effect_result.fired": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_state",
+      "godot_symbol": "source_net_client_effect_result.fired",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color)",
+      "java_expr": "        if(effect == null) return;",
+      "rule": "False when the null guard returns early, true when at would fire.",
+      "tests": [
+        "test_c08_net_client_effect_registration",
+        "test_all_c08_net_client_effect_input_evidence_is_exact",
+        "test_net_client_effect_state",
+        "test_reference_graph_and_actual_c08_net_client_effect"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectProof"
+    },
+    "source_net_client_effect_result.effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_state",
+      "godot_symbol": "source_net_client_effect_result.effect",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color)",
+      "java_expr": "    public static void effect(Effect effect, float x, float y, float rotation, Color color){",
+      "rule": "The effect token the at descriptor targets.",
+      "tests": [
+        "test_c08_net_client_effect_registration",
+        "test_all_c08_net_client_effect_input_evidence_is_exact",
+        "test_net_client_effect_state",
+        "test_reference_graph_and_actual_c08_net_client_effect"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectProof"
+    },
+    "source_net_client_effect_result.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_state",
+      "godot_symbol": "source_net_client_effect_result.x",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color)",
+      "java_expr": "        effect.at(x, y, rotation, color);",
+      "rule": "World x, float32 narrow only.",
+      "tests": [
+        "test_c08_net_client_effect_registration",
+        "test_all_c08_net_client_effect_input_evidence_is_exact",
+        "test_net_client_effect_state",
+        "test_reference_graph_and_actual_c08_net_client_effect"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectProof"
+    },
+    "source_net_client_effect_result.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_state",
+      "godot_symbol": "source_net_client_effect_result.y",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color)",
+      "java_expr": "        effect.at(x, y, rotation, color);",
+      "rule": "World y, float32 narrow only.",
+      "tests": [
+        "test_c08_net_client_effect_registration",
+        "test_all_c08_net_client_effect_input_evidence_is_exact",
+        "test_net_client_effect_state",
+        "test_reference_graph_and_actual_c08_net_client_effect"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectProof"
+    },
+    "source_net_client_effect_result.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_state",
+      "godot_symbol": "source_net_client_effect_result.rotation",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color)",
+      "java_expr": "        effect.at(x, y, rotation, color);",
+      "rule": "Rotation, float32 narrow only.",
+      "tests": [
+        "test_c08_net_client_effect_registration",
+        "test_all_c08_net_client_effect_input_evidence_is_exact",
+        "test_net_client_effect_state",
+        "test_reference_graph_and_actual_c08_net_client_effect"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectProof"
+    },
+    "source_net_client_effect_result.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_state",
+      "godot_symbol": "source_net_client_effect_result.color",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color)",
+      "java_expr": "        effect.at(x, y, rotation, color);",
+      "rule": "The same color token.",
+      "tests": [
+        "test_c08_net_client_effect_registration",
+        "test_all_c08_net_client_effect_input_evidence_is_exact",
+        "test_net_client_effect_state",
+        "test_reference_graph_and_actual_c08_net_client_effect"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectProof"
+    },
+    "source_net_client_effect_data_input.effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_data_state",
+      "godot_symbol": "source_net_client_effect_data_input.effect",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color, Object)",
+      "java_expr": "        if(effect == null) return;",
+      "rule": "Effect token, or null for the Java null guard (no headless guard here).",
+      "tests": [
+        "test_c08_net_client_effect_data_registration",
+        "test_all_c08_net_client_effect_data_input_evidence_is_exact",
+        "test_net_client_effect_data_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_data"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectDataProof"
+    },
+    "source_net_client_effect_data_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_data_state",
+      "godot_symbol": "source_net_client_effect_data_input.x",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color, Object)",
+      "java_expr": "        effect.at(x, y, rotation, color, data);",
+      "rule": "World x passed through (float32 narrow only).",
+      "tests": [
+        "test_c08_net_client_effect_data_registration",
+        "test_all_c08_net_client_effect_data_input_evidence_is_exact",
+        "test_net_client_effect_data_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_data"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectDataProof"
+    },
+    "source_net_client_effect_data_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_data_state",
+      "godot_symbol": "source_net_client_effect_data_input.y",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color, Object)",
+      "java_expr": "        effect.at(x, y, rotation, color, data);",
+      "rule": "World y passed through (float32 narrow only).",
+      "tests": [
+        "test_c08_net_client_effect_data_registration",
+        "test_all_c08_net_client_effect_data_input_evidence_is_exact",
+        "test_net_client_effect_data_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_data"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectDataProof"
+    },
+    "source_net_client_effect_data_input.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_data_state",
+      "godot_symbol": "source_net_client_effect_data_input.rotation",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color, Object)",
+      "java_expr": "        effect.at(x, y, rotation, color, data);",
+      "rule": "Rotation passed through (float32 narrow only).",
+      "tests": [
+        "test_c08_net_client_effect_data_registration",
+        "test_all_c08_net_client_effect_data_input_evidence_is_exact",
+        "test_net_client_effect_data_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_data"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectDataProof"
+    },
+    "source_net_client_effect_data_input.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_data_state",
+      "godot_symbol": "source_net_client_effect_data_input.color",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color, Object)",
+      "java_expr": "        effect.at(x, y, rotation, color, data);",
+      "rule": "Color token passed by identity.",
+      "tests": [
+        "test_c08_net_client_effect_data_registration",
+        "test_all_c08_net_client_effect_data_input_evidence_is_exact",
+        "test_net_client_effect_data_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_data"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectDataProof"
+    },
+    "source_net_client_effect_data_input.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_data_state",
+      "godot_symbol": "source_net_client_effect_data_input.data",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color, Object)",
+      "java_expr": "        effect.at(x, y, rotation, color, data);",
+      "rule": "Data object passed by identity; null data still fires.",
+      "tests": [
+        "test_c08_net_client_effect_data_registration",
+        "test_all_c08_net_client_effect_data_input_evidence_is_exact",
+        "test_net_client_effect_data_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_data"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectDataProof"
+    },
+    "source_net_client_effect_data_result.fired": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_data_state",
+      "godot_symbol": "source_net_client_effect_data_result.fired",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color, Object)",
+      "java_expr": "        if(effect == null) return;",
+      "rule": "False when the null guard returns early, true when at would fire.",
+      "tests": [
+        "test_c08_net_client_effect_data_registration",
+        "test_all_c08_net_client_effect_data_input_evidence_is_exact",
+        "test_net_client_effect_data_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_data"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectDataProof"
+    },
+    "source_net_client_effect_data_result.effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_data_state",
+      "godot_symbol": "source_net_client_effect_data_result.effect",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color, Object)",
+      "java_expr": "    public static void effect(Effect effect, float x, float y, float rotation, Color color, Object data){",
+      "rule": "The effect token the at descriptor targets.",
+      "tests": [
+        "test_c08_net_client_effect_data_registration",
+        "test_all_c08_net_client_effect_data_input_evidence_is_exact",
+        "test_net_client_effect_data_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_data"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectDataProof"
+    },
+    "source_net_client_effect_data_result.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_data_state",
+      "godot_symbol": "source_net_client_effect_data_result.x",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color, Object)",
+      "java_expr": "        effect.at(x, y, rotation, color, data);",
+      "rule": "World x, float32 narrow only.",
+      "tests": [
+        "test_c08_net_client_effect_data_registration",
+        "test_all_c08_net_client_effect_data_input_evidence_is_exact",
+        "test_net_client_effect_data_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_data"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectDataProof"
+    },
+    "source_net_client_effect_data_result.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_data_state",
+      "godot_symbol": "source_net_client_effect_data_result.y",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color, Object)",
+      "java_expr": "        effect.at(x, y, rotation, color, data);",
+      "rule": "World y, float32 narrow only.",
+      "tests": [
+        "test_c08_net_client_effect_data_registration",
+        "test_all_c08_net_client_effect_data_input_evidence_is_exact",
+        "test_net_client_effect_data_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_data"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectDataProof"
+    },
+    "source_net_client_effect_data_result.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_data_state",
+      "godot_symbol": "source_net_client_effect_data_result.rotation",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color, Object)",
+      "java_expr": "        effect.at(x, y, rotation, color, data);",
+      "rule": "Rotation, float32 narrow only.",
+      "tests": [
+        "test_c08_net_client_effect_data_registration",
+        "test_all_c08_net_client_effect_data_input_evidence_is_exact",
+        "test_net_client_effect_data_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_data"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectDataProof"
+    },
+    "source_net_client_effect_data_result.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_data_state",
+      "godot_symbol": "source_net_client_effect_data_result.color",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color, Object)",
+      "java_expr": "        effect.at(x, y, rotation, color, data);",
+      "rule": "The same color token.",
+      "tests": [
+        "test_c08_net_client_effect_data_registration",
+        "test_all_c08_net_client_effect_data_input_evidence_is_exact",
+        "test_net_client_effect_data_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_data"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectDataProof"
+    },
+    "source_net_client_effect_data_result.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_data_state",
+      "godot_symbol": "source_net_client_effect_data_result.data",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effect(Effect, float, float, float, Color, Object)",
+      "java_expr": "        effect.at(x, y, rotation, color, data);",
+      "rule": "The same data token.",
+      "tests": [
+        "test_c08_net_client_effect_data_registration",
+        "test_all_c08_net_client_effect_data_input_evidence_is_exact",
+        "test_net_client_effect_data_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_data"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectDataProof"
+    },
+    "source_net_client_effect_reliable_input.effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_reliable_state",
+      "godot_symbol": "source_net_client_effect_reliable_input.effect",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effectReliable(Effect, float, float, float, Color)",
+      "java_expr": "        effect(effect, x, y, rotation, color);",
+      "rule": "Effect token forwarded to the effect sibling, or null for its guard.",
+      "tests": [
+        "test_c08_net_client_effect_reliable_registration",
+        "test_all_c08_net_client_effect_reliable_input_evidence_is_exact",
+        "test_net_client_effect_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectReliableProof"
+    },
+    "source_net_client_effect_reliable_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_reliable_state",
+      "godot_symbol": "source_net_client_effect_reliable_input.x",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effectReliable(Effect, float, float, float, Color)",
+      "java_expr": "        effect(effect, x, y, rotation, color);",
+      "rule": "World x forwarded unchanged.",
+      "tests": [
+        "test_c08_net_client_effect_reliable_registration",
+        "test_all_c08_net_client_effect_reliable_input_evidence_is_exact",
+        "test_net_client_effect_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectReliableProof"
+    },
+    "source_net_client_effect_reliable_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_reliable_state",
+      "godot_symbol": "source_net_client_effect_reliable_input.y",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effectReliable(Effect, float, float, float, Color)",
+      "java_expr": "        effect(effect, x, y, rotation, color);",
+      "rule": "World y forwarded unchanged.",
+      "tests": [
+        "test_c08_net_client_effect_reliable_registration",
+        "test_all_c08_net_client_effect_reliable_input_evidence_is_exact",
+        "test_net_client_effect_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectReliableProof"
+    },
+    "source_net_client_effect_reliable_input.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_reliable_state",
+      "godot_symbol": "source_net_client_effect_reliable_input.rotation",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effectReliable(Effect, float, float, float, Color)",
+      "java_expr": "        effect(effect, x, y, rotation, color);",
+      "rule": "Rotation forwarded unchanged.",
+      "tests": [
+        "test_c08_net_client_effect_reliable_registration",
+        "test_all_c08_net_client_effect_reliable_input_evidence_is_exact",
+        "test_net_client_effect_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectReliableProof"
+    },
+    "source_net_client_effect_reliable_input.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_reliable_state",
+      "godot_symbol": "source_net_client_effect_reliable_input.color",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effectReliable(Effect, float, float, float, Color)",
+      "java_expr": "        effect(effect, x, y, rotation, color);",
+      "rule": "Color token forwarded by identity.",
+      "tests": [
+        "test_c08_net_client_effect_reliable_registration",
+        "test_all_c08_net_client_effect_reliable_input_evidence_is_exact",
+        "test_net_client_effect_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectReliableProof"
+    },
+    "source_net_client_effect_reliable_result.fired": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_reliable_state",
+      "godot_symbol": "source_net_client_effect_reliable_result.fired",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effectReliable(Effect, float, float, float, Color)",
+      "java_expr": "        effect(effect, x, y, rotation, color);",
+      "rule": "False when the effect sibling null guard returns, true when at would fire.",
+      "tests": [
+        "test_c08_net_client_effect_reliable_registration",
+        "test_all_c08_net_client_effect_reliable_input_evidence_is_exact",
+        "test_net_client_effect_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectReliableProof"
+    },
+    "source_net_client_effect_reliable_result.effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_reliable_state",
+      "godot_symbol": "source_net_client_effect_reliable_result.effect",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effectReliable(Effect, float, float, float, Color)",
+      "java_expr": "    public static void effectReliable(Effect effect, float x, float y, float rotation, Color color){",
+      "rule": "The effect token the at descriptor targets.",
+      "tests": [
+        "test_c08_net_client_effect_reliable_registration",
+        "test_all_c08_net_client_effect_reliable_input_evidence_is_exact",
+        "test_net_client_effect_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectReliableProof"
+    },
+    "source_net_client_effect_reliable_result.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_reliable_state",
+      "godot_symbol": "source_net_client_effect_reliable_result.x",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effectReliable(Effect, float, float, float, Color)",
+      "java_expr": "        effect(effect, x, y, rotation, color);",
+      "rule": "World x, float32 narrow only.",
+      "tests": [
+        "test_c08_net_client_effect_reliable_registration",
+        "test_all_c08_net_client_effect_reliable_input_evidence_is_exact",
+        "test_net_client_effect_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectReliableProof"
+    },
+    "source_net_client_effect_reliable_result.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_reliable_state",
+      "godot_symbol": "source_net_client_effect_reliable_result.y",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effectReliable(Effect, float, float, float, Color)",
+      "java_expr": "        effect(effect, x, y, rotation, color);",
+      "rule": "World y, float32 narrow only.",
+      "tests": [
+        "test_c08_net_client_effect_reliable_registration",
+        "test_all_c08_net_client_effect_reliable_input_evidence_is_exact",
+        "test_net_client_effect_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectReliableProof"
+    },
+    "source_net_client_effect_reliable_result.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_reliable_state",
+      "godot_symbol": "source_net_client_effect_reliable_result.rotation",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effectReliable(Effect, float, float, float, Color)",
+      "java_expr": "        effect(effect, x, y, rotation, color);",
+      "rule": "Rotation, float32 narrow only.",
+      "tests": [
+        "test_c08_net_client_effect_reliable_registration",
+        "test_all_c08_net_client_effect_reliable_input_evidence_is_exact",
+        "test_net_client_effect_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectReliableProof"
+    },
+    "source_net_client_effect_reliable_result.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_effect_reliable_state",
+      "godot_symbol": "source_net_client_effect_reliable_result.color",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.effectReliable(Effect, float, float, float, Color)",
+      "java_expr": "        effect(effect, x, y, rotation, color);",
+      "rule": "The same color token.",
+      "tests": [
+        "test_c08_net_client_effect_reliable_registration",
+        "test_all_c08_net_client_effect_reliable_input_evidence_is_exact",
+        "test_net_client_effect_reliable_state",
+        "test_reference_graph_and_actual_c08_net_client_effect_reliable"
+      ],
+      "runtime_proof": "/root/C08NetClientEffectReliableProof"
+    },
+    "source_net_client_ping_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_ping_state",
+      "godot_symbol": "source_net_client_ping_input.player",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.ping(Player, long)",
+      "java_expr": "        Call.pingResponse(player.con, time);",
+      "rule": "Player descriptor Dictionary with a con token, or null (Java dereferences player.con, so null throws).",
+      "tests": [
+        "test_c08_net_client_ping_registration",
+        "test_all_c08_net_client_ping_input_evidence_is_exact",
+        "test_net_client_ping_state",
+        "test_reference_graph_and_actual_c08_net_client_ping"
+      ],
+      "runtime_proof": "/root/C08NetClientPingProof"
+    },
+    "source_net_client_ping_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_ping_state",
+      "godot_symbol": "source_net_client_ping_input.time",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.ping(Player, long)",
+      "java_expr": "    public static void ping(Player player, long time){",
+      "rule": "Ping timestamp (Java long) forwarded unchanged.",
+      "tests": [
+        "test_c08_net_client_ping_registration",
+        "test_all_c08_net_client_ping_input_evidence_is_exact",
+        "test_net_client_ping_state",
+        "test_reference_graph_and_actual_c08_net_client_ping"
+      ],
+      "runtime_proof": "/root/C08NetClientPingProof"
+    },
+    "source_net_client_ping_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_ping_state",
+      "godot_symbol": "source_net_client_ping_result.throws",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.ping(Player, long)",
+      "java_expr": "        Call.pingResponse(player.con, time);",
+      "rule": "True when player is null and the player.con dereference would throw; no call fires.",
+      "tests": [
+        "test_c08_net_client_ping_registration",
+        "test_all_c08_net_client_ping_input_evidence_is_exact",
+        "test_net_client_ping_state",
+        "test_reference_graph_and_actual_c08_net_client_ping"
+      ],
+      "runtime_proof": "/root/C08NetClientPingProof"
+    },
+    "source_net_client_ping_result.connection": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_ping_state",
+      "godot_symbol": "source_net_client_ping_result.connection",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.ping(Player, long)",
+      "java_expr": "        Call.pingResponse(player.con, time);",
+      "rule": "The player.con token the Call.pingResponse descriptor targets; null when absent or on throw.",
+      "tests": [
+        "test_c08_net_client_ping_registration",
+        "test_all_c08_net_client_ping_input_evidence_is_exact",
+        "test_net_client_ping_state",
+        "test_reference_graph_and_actual_c08_net_client_ping"
+      ],
+      "runtime_proof": "/root/C08NetClientPingProof"
+    },
+    "source_net_client_ping_result.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_ping_state",
+      "godot_symbol": "source_net_client_ping_result.time",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.ping(Player, long)",
+      "java_expr": "        Call.pingResponse(player.con, time);",
+      "rule": "The forwarded timestamp.",
+      "tests": [
+        "test_c08_net_client_ping_registration",
+        "test_all_c08_net_client_ping_input_evidence_is_exact",
+        "test_net_client_ping_state",
+        "test_reference_graph_and_actual_c08_net_client_ping"
+      ],
+      "runtime_proof": "/root/C08NetClientPingProof"
+    },
+    "source_net_client_ping_response_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_ping_response_state",
+      "godot_symbol": "source_net_client_ping_response_input.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.pingResponse(long)",
+      "java_expr": "        netClient.ping = Time.timeSinceMillis(time);",
+      "rule": "NetClient state descriptor mutated in place; ping field assigned.",
+      "tests": [
+        "test_c08_net_client_ping_response_registration",
+        "test_all_c08_net_client_ping_response_input_evidence_is_exact",
+        "test_net_client_ping_response_state",
+        "test_reference_graph_and_actual_c08_net_client_ping_response"
+      ],
+      "runtime_proof": "/root/C08NetClientPingResponseProof"
+    },
+    "source_net_client_ping_response_input.elapsed": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_ping_response_state",
+      "godot_symbol": "source_net_client_ping_response_input.elapsed",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.pingResponse(long)",
+      "java_expr": "        netClient.ping = Time.timeSinceMillis(time);",
+      "rule": "Precomputed Time.timeSinceMillis(time) elapsed millis (Java long, negative when the timestamp is in the future).",
+      "tests": [
+        "test_c08_net_client_ping_response_registration",
+        "test_all_c08_net_client_ping_response_input_evidence_is_exact",
+        "test_net_client_ping_response_state",
+        "test_reference_graph_and_actual_c08_net_client_ping_response"
+      ],
+      "runtime_proof": "/root/C08NetClientPingResponseProof"
+    },
+    "source_net_client_ping_response_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_ping_response_state",
+      "godot_symbol": "source_net_client_ping_response_result.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.pingResponse(long)",
+      "java_expr": "        netClient.ping = Time.timeSinceMillis(time);",
+      "rule": "Same state Dictionary, mutated in place.",
+      "tests": [
+        "test_c08_net_client_ping_response_registration",
+        "test_all_c08_net_client_ping_response_input_evidence_is_exact",
+        "test_net_client_ping_response_state",
+        "test_reference_graph_and_actual_c08_net_client_ping_response"
+      ],
+      "runtime_proof": "/root/C08NetClientPingResponseProof"
+    },
+    "source_net_client_ping_response_result.ping": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_ping_response_state",
+      "godot_symbol": "source_net_client_ping_response_result.ping",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.pingResponse(long)",
+      "java_expr": "        netClient.ping = Time.timeSinceMillis(time);",
+      "rule": "The assigned ping value (elapsed millis).",
+      "tests": [
+        "test_c08_net_client_ping_response_registration",
+        "test_all_c08_net_client_ping_response_input_evidence_is_exact",
+        "test_net_client_ping_response_state",
+        "test_reference_graph_and_actual_c08_net_client_ping_response"
+      ],
+      "runtime_proof": "/root/C08NetClientPingResponseProof"
     }
   },
   "version": 1

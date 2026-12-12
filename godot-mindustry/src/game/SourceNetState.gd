@@ -809,6 +809,151 @@ static func source_net_client_get_binary_packet_handlers_state(custom_binary_pac
 		result[type] = []
 	return {"custom_binary_packet_handlers": result, "handlers": result[type]}
 
+# NetClient packet/effect/sound delegates (N2732,
+# batch C8-51 slice 2/5, research C8-36 SLOT-A1,
+# Tier A, CANONICAL-ONLY), inserted after the
+# handler registries (199-213) and before
+# setRules (429), in Java order 216-391.
+# Frame: handler-list descriptor (visited order,
+# callbacks never invoked), effect/sound
+# descriptor with the clamp bounds computed in
+# GD, headless/null flags precomputed, ping as a
+# Call descriptor, pingResponse elapsed
+# precomputed. Float arguments narrow to
+# float32 like the Java float parameters.
+
+static func _net_client_f32(value: float) -> float:
+	return PackedFloat32Array([value])[0]
+
+
+# arc Mathf.clamp(value, 0, max) is
+# Math.max(Math.min(value, max), 0): NaN
+# propagates, and a zero result is +0.0.
+static func _net_client_clamp(value: float, max_value: float) -> float:
+	if is_nan(value):
+		return _net_client_f32(value)
+	var result: float = maxf(minf(_net_client_f32(value), max_value), 0.0)
+	if result == 0.0:
+		result = absf(result)
+	return _net_client_f32(result)
+
+
+# NetClient.clientBinaryPacketReliable(String,
+# byte[]) (NetClient.java:216-223, N2732):
+# Frame: binary handler registry Dictionary;
+# get without a supplier, so a missing type is
+# a no-op and inserts nothing (unlike the
+# registry getters above). Visited handler
+# tokens in iteration order, contents by
+# identity, callbacks never invoked.
+static func source_net_client_client_binary_packet_reliable_state(custom_binary_packet_handlers: Dictionary, type: String, contents: Variant) -> Dictionary:
+	var handlers: Variant = custom_binary_packet_handlers.get(type)
+	if handlers == null:
+		return {"visited": [], "handlers_found": false, "contents": contents}
+	return {"visited": handlers.duplicate(), "handlers_found": true, "contents": contents}
+
+
+# NetClient.clientBinaryPacketUnreliable(String,
+# byte[]) (NetClient.java:226-228, N2732):
+# Pure delegate to the reliable sibling above.
+static func source_net_client_client_binary_packet_unreliable_state(custom_binary_packet_handlers: Dictionary, type: String, contents: Variant) -> Dictionary:
+	return source_net_client_client_binary_packet_reliable_state(custom_binary_packet_handlers, type, contents)
+
+
+# NetClient.clientPacketReliable(String, String)
+# (NetClient.java:231-238, N2732):
+# Frame: string handler registry Dictionary;
+# same get-without-supplier no-op on a missing
+# type as the binary variant.
+static func source_net_client_client_packet_reliable_state(custom_packet_handlers: Dictionary, type: String, contents: Variant) -> Dictionary:
+	var handlers: Variant = custom_packet_handlers.get(type)
+	if handlers == null:
+		return {"visited": [], "handlers_found": false, "contents": contents}
+	return {"visited": handlers.duplicate(), "handlers_found": true, "contents": contents}
+
+
+# NetClient.clientPacketUnreliable(String,
+# String) (NetClient.java:241-243, N2732):
+# Pure delegate to the reliable sibling above.
+static func source_net_client_client_packet_unreliable_state(custom_packet_handlers: Dictionary, type: String, contents: Variant) -> Dictionary:
+	return source_net_client_client_packet_reliable_state(custom_packet_handlers, type, contents)
+
+
+# NetClient.sound(Sound, float, float, float)
+# (NetClient.java:255-259, N2732):
+# Frame: sound token or null, headless and
+# sfx_volume precomputed. Guard returns before
+# any clamp, so a guarded descriptor keeps the
+# raw volume/pitch. Played volume is clamp
+# [0, 8] times sfx_volume, pitch clamp [0, 20],
+# pan unclamped, loop/protect both false.
+static func source_net_client_sound_state(sound: Variant, volume: float, pitch: float, pan: float, headless: bool, sfx_volume: float) -> Dictionary:
+	if sound == null or headless:
+		return {"played": false, "sound": sound, "volume": _net_client_f32(volume), "pitch": _net_client_f32(pitch), "pan": _net_client_f32(pan), "loop": false, "protect": false}
+	var played_volume: float = _net_client_f32(_net_client_clamp(volume, 8.0) * _net_client_f32(sfx_volume))
+	return {"played": true, "sound": sound, "volume": played_volume, "pitch": _net_client_clamp(pitch, 20.0), "pan": _net_client_f32(pan), "loop": false, "protect": false}
+
+
+# NetClient.soundAt(Sound, float, float, float,
+# float) (NetClient.java:262-266, N2732):
+# Same guard as sound; volume clamp is [0, 4]
+# here, pitch clamp [0, 20], and the at call
+# takes pitch before volume.
+static func source_net_client_sound_at_state(sound: Variant, x: float, y: float, volume: float, pitch: float, headless: bool) -> Dictionary:
+	if sound == null or headless:
+		return {"played": false, "sound": sound, "x": _net_client_f32(x), "y": _net_client_f32(y), "pitch": _net_client_f32(pitch), "volume": _net_client_f32(volume)}
+	return {"played": true, "sound": sound, "x": _net_client_f32(x), "y": _net_client_f32(y), "pitch": _net_client_clamp(pitch, 20.0), "volume": _net_client_clamp(volume, 4.0)}
+
+
+# NetClient.effect(Effect, float, float, float,
+# Color) (NetClient.java:269-273, N2732):
+# Null guard only -- unlike sound there is no
+# headless check. Color token by identity.
+static func source_net_client_effect_state(effect: Variant, x: float, y: float, rotation: float, color: Variant) -> Dictionary:
+	if effect == null:
+		return {"fired": false, "effect": effect, "x": _net_client_f32(x), "y": _net_client_f32(y), "rotation": _net_client_f32(rotation), "color": color}
+	return {"fired": true, "effect": effect, "x": _net_client_f32(x), "y": _net_client_f32(y), "rotation": _net_client_f32(rotation), "color": color}
+
+
+# NetClient.effect(Effect, float, float, float,
+# Color, Object) (NetClient.java:276-280,
+# N2732): data overload of the effect above;
+# null data still fires, data by identity.
+static func source_net_client_effect_data_state(effect: Variant, x: float, y: float, rotation: float, color: Variant, data: Variant) -> Dictionary:
+	if effect == null:
+		return {"fired": false, "effect": effect, "x": _net_client_f32(x), "y": _net_client_f32(y), "rotation": _net_client_f32(rotation), "color": color, "data": data}
+	return {"fired": true, "effect": effect, "x": _net_client_f32(x), "y": _net_client_f32(y), "rotation": _net_client_f32(rotation), "color": color, "data": data}
+
+
+# NetClient.effectReliable(Effect, float, float,
+# float, Color) (NetClient.java:283-285,
+# N2732): pure delegate to the effect sibling.
+static func source_net_client_effect_reliable_state(effect: Variant, x: float, y: float, rotation: float, color: Variant) -> Dictionary:
+	return source_net_client_effect_state(effect, x, y, rotation, color)
+
+
+# NetClient.ping(Player, long)
+# (NetClient.java:384-386, N2732):
+# Frame: player descriptor Dictionary with a
+# con token. Java dereferences player.con, so
+# a null player throws and no call fires; a
+# missing con is the null connection field.
+static func source_net_client_ping_state(player: Variant, time: int) -> Dictionary:
+	if player == null:
+		return {"throws": true, "connection": null, "time": time}
+	return {"throws": false, "connection": player.get("con"), "time": time}
+
+
+# NetClient.pingResponse(long)
+# (NetClient.java:389-391, N2732):
+# Frame: state mutated in place, elapsed
+# millis precomputed (negative when the
+# timestamp lies in the future).
+static func source_net_client_ping_response_state(state: Dictionary, elapsed: int) -> Dictionary:
+	state["ping"] = elapsed
+	return {"state": state, "ping": state["ping"]}
+
+
 # NetClient.setRules(Rules) (NetClient.java):
 # public static void setRules(Rules rules){
 # state.rules = rules;
