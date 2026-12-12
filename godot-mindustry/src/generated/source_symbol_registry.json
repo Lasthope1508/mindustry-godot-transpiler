@@ -253210,6 +253210,486 @@
         "test_reference_graph_and_actual_c08_fog_control_hline"
       ],
       "runtime_proof": "/root/C08FogControlHlineProof"
+    },
+    "source_file_tree_add_file_input.files": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_add_file_state",
+      "godot_symbol": "source_file_tree_add_file_input.files",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.addFile(String, Fi)",
+      "java_expr": "    private ObjectMap<String, Fi> files = new ObjectMap<>();",
+      "rule": "The files ObjectMap as a Dictionary of path String to file descriptor path String.",
+      "tests": [
+        "test_c08_file_tree_add_file_registration",
+        "test_all_c08_file_tree_add_file_input_evidence_is_exact",
+        "test_file_tree_add_file_state",
+        "test_reference_graph_and_actual_c08_file_tree_add_file"
+      ],
+      "runtime_proof": "/root/C08FileTreeAddFileProof"
+    },
+    "source_file_tree_add_file_input.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_add_file_state",
+      "godot_symbol": "source_file_tree_add_file_input.path",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.addFile(String, Fi)",
+      "java_expr": "    public void addFile(String path, Fi f){",
+      "rule": "The registration path; backslashes are normalized to slashes by the method.",
+      "tests": [
+        "test_c08_file_tree_add_file_registration",
+        "test_all_c08_file_tree_add_file_input_evidence_is_exact",
+        "test_file_tree_add_file_state",
+        "test_reference_graph_and_actual_c08_file_tree_add_file"
+      ],
+      "runtime_proof": "/root/C08FileTreeAddFileProof"
+    },
+    "source_file_tree_add_file_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_add_file_state",
+      "godot_symbol": "source_file_tree_add_file_input.file",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.addFile(String, Fi)",
+      "java_expr": "        files.put(path.replace('\\\\', '/'), f);",
+      "rule": "The Fi as a descriptor path String; the live Fi is never carried.",
+      "tests": [
+        "test_c08_file_tree_add_file_registration",
+        "test_all_c08_file_tree_add_file_input_evidence_is_exact",
+        "test_file_tree_add_file_state",
+        "test_reference_graph_and_actual_c08_file_tree_add_file"
+      ],
+      "runtime_proof": "/root/C08FileTreeAddFileProof"
+    },
+    "source_file_tree_add_file_result.files": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_add_file_state",
+      "godot_symbol": "source_file_tree_add_file_result.files",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.addFile(String, Fi)",
+      "java_expr": "        files.put(path.replace('\\\\', '/'), f);",
+      "rule": "The updated files Dictionary copy after the put.",
+      "tests": [
+        "test_c08_file_tree_add_file_registration",
+        "test_all_c08_file_tree_add_file_input_evidence_is_exact",
+        "test_file_tree_add_file_state",
+        "test_reference_graph_and_actual_c08_file_tree_add_file"
+      ],
+      "runtime_proof": "/root/C08FileTreeAddFileProof"
+    },
+    "source_file_tree_get_safe_input.files": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_get_safe_state",
+      "godot_symbol": "source_file_tree_get_safe_input.files",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.get(String, boolean)",
+      "java_expr": "        if(files.containsKey(path)){",
+      "rule": "The files ObjectMap as a Dictionary of path String to file descriptor path String.",
+      "tests": [
+        "test_c08_file_tree_get_safe_registration",
+        "test_all_c08_file_tree_get_safe_input_evidence_is_exact",
+        "test_file_tree_get_safe_state",
+        "test_reference_graph_and_actual_c08_file_tree_get_safe"
+      ],
+      "runtime_proof": "/root/C08FileTreeGetSafeProof"
+    },
+    "source_file_tree_get_safe_input.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_get_safe_state",
+      "godot_symbol": "source_file_tree_get_safe_input.path",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.get(String, boolean)",
+      "java_expr": "    public Fi get(String path, boolean safe){",
+      "rule": "The requested asset path.",
+      "tests": [
+        "test_c08_file_tree_get_safe_registration",
+        "test_all_c08_file_tree_get_safe_input_evidence_is_exact",
+        "test_file_tree_get_safe_state",
+        "test_reference_graph_and_actual_c08_file_tree_get_safe"
+      ],
+      "runtime_proof": "/root/C08FileTreeGetSafeProof"
+    },
+    "source_file_tree_get_safe_input.safe": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_get_safe_state",
+      "godot_symbol": "source_file_tree_get_safe_input.safe",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.get(String, boolean)",
+      "java_expr": "        }else if(Core.files == null && !safe){ //headless",
+      "rule": "The safe flag; safe suppresses the headless Fi.get fallback.",
+      "tests": [
+        "test_c08_file_tree_get_safe_registration",
+        "test_all_c08_file_tree_get_safe_input_evidence_is_exact",
+        "test_file_tree_get_safe_state",
+        "test_reference_graph_and_actual_c08_file_tree_get_safe"
+      ],
+      "runtime_proof": "/root/C08FileTreeGetSafeProof"
+    },
+    "source_file_tree_get_safe_input.core_files_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_get_safe_state",
+      "godot_symbol": "source_file_tree_get_safe_input.core_files_null",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.get(String, boolean)",
+      "java_expr": "        }else if(Core.files == null && !safe){ //headless",
+      "rule": "Whether Core.files is null (headless), precomputed.",
+      "tests": [
+        "test_c08_file_tree_get_safe_registration",
+        "test_all_c08_file_tree_get_safe_input_evidence_is_exact",
+        "test_file_tree_get_safe_state",
+        "test_reference_graph_and_actual_c08_file_tree_get_safe"
+      ],
+      "runtime_proof": "/root/C08FileTreeGetSafeProof"
+    },
+    "source_file_tree_get_safe_result.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_get_safe_state",
+      "godot_symbol": "source_file_tree_get_safe_result.file",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.get(String, boolean)",
+      "java_expr": "            return files.get(path);",
+      "rule": "The resolved file descriptor path String.",
+      "tests": [
+        "test_c08_file_tree_get_safe_registration",
+        "test_all_c08_file_tree_get_safe_input_evidence_is_exact",
+        "test_file_tree_get_safe_state",
+        "test_reference_graph_and_actual_c08_file_tree_get_safe"
+      ],
+      "runtime_proof": "/root/C08FileTreeGetSafeProof"
+    },
+    "source_file_tree_get_safe_result.kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_get_safe_state",
+      "godot_symbol": "source_file_tree_get_safe_result.kind",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.get(String, boolean)",
+      "java_expr": "            return Core.files.internal(path);",
+      "rule": "Which branch resolved it: stored, headless or internal.",
+      "tests": [
+        "test_c08_file_tree_get_safe_registration",
+        "test_all_c08_file_tree_get_safe_input_evidence_is_exact",
+        "test_file_tree_get_safe_state",
+        "test_reference_graph_and_actual_c08_file_tree_get_safe"
+      ],
+      "runtime_proof": "/root/C08FileTreeGetSafeProof"
+    },
+    "source_file_tree_clear_input.files": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_clear_state",
+      "godot_symbol": "source_file_tree_clear_input.files",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.clear()",
+      "java_expr": "        files.clear();",
+      "rule": "The files ObjectMap as a Dictionary; the only map clear() empties.",
+      "tests": [
+        "test_c08_file_tree_clear_registration",
+        "test_all_c08_file_tree_clear_input_evidence_is_exact",
+        "test_file_tree_clear_state",
+        "test_reference_graph_and_actual_c08_file_tree_clear"
+      ],
+      "runtime_proof": "/root/C08FileTreeClearProof"
+    },
+    "source_file_tree_clear_input.loaded_sounds": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_clear_state",
+      "godot_symbol": "source_file_tree_clear_input.loaded_sounds",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.clear()",
+      "java_expr": "    private ObjectMap<String, Sound> loadedSounds = new ObjectMap<>();",
+      "rule": "The loadedSounds cache Dictionary; clear() does not touch it.",
+      "tests": [
+        "test_c08_file_tree_clear_registration",
+        "test_all_c08_file_tree_clear_input_evidence_is_exact",
+        "test_file_tree_clear_state",
+        "test_reference_graph_and_actual_c08_file_tree_clear"
+      ],
+      "runtime_proof": "/root/C08FileTreeClearProof"
+    },
+    "source_file_tree_clear_input.loaded_music": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_clear_state",
+      "godot_symbol": "source_file_tree_clear_input.loaded_music",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.clear()",
+      "java_expr": "    private ObjectMap<String, Music> loadedMusic = new ObjectMap<>();",
+      "rule": "The loadedMusic cache Dictionary; clear() does not touch it.",
+      "tests": [
+        "test_c08_file_tree_clear_registration",
+        "test_all_c08_file_tree_clear_input_evidence_is_exact",
+        "test_file_tree_clear_state",
+        "test_reference_graph_and_actual_c08_file_tree_clear"
+      ],
+      "runtime_proof": "/root/C08FileTreeClearProof"
+    },
+    "source_file_tree_clear_result.files": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_clear_state",
+      "godot_symbol": "source_file_tree_clear_result.files",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.clear()",
+      "java_expr": "        files.clear();",
+      "rule": "The emptied files Dictionary.",
+      "tests": [
+        "test_c08_file_tree_clear_registration",
+        "test_all_c08_file_tree_clear_input_evidence_is_exact",
+        "test_file_tree_clear_state",
+        "test_reference_graph_and_actual_c08_file_tree_clear"
+      ],
+      "runtime_proof": "/root/C08FileTreeClearProof"
+    },
+    "source_file_tree_clear_result.loaded_sounds": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_clear_state",
+      "godot_symbol": "source_file_tree_clear_result.loaded_sounds",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.clear()",
+      "java_expr": "    private ObjectMap<String, Sound> loadedSounds = new ObjectMap<>();",
+      "rule": "The loadedSounds Dictionary, unchanged.",
+      "tests": [
+        "test_c08_file_tree_clear_registration",
+        "test_all_c08_file_tree_clear_input_evidence_is_exact",
+        "test_file_tree_clear_state",
+        "test_reference_graph_and_actual_c08_file_tree_clear"
+      ],
+      "runtime_proof": "/root/C08FileTreeClearProof"
+    },
+    "source_file_tree_clear_result.loaded_music": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_clear_state",
+      "godot_symbol": "source_file_tree_clear_result.loaded_music",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.clear()",
+      "java_expr": "    private ObjectMap<String, Music> loadedMusic = new ObjectMap<>();",
+      "rule": "The loadedMusic Dictionary, unchanged.",
+      "tests": [
+        "test_c08_file_tree_clear_registration",
+        "test_all_c08_file_tree_clear_input_evidence_is_exact",
+        "test_file_tree_clear_state",
+        "test_reference_graph_and_actual_c08_file_tree_clear"
+      ],
+      "runtime_proof": "/root/C08FileTreeClearProof"
+    },
+    "source_maps_add_default_ores_input.blocks": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_add_default_ores_state",
+      "godot_symbol": "source_maps_add_default_ores_input.blocks",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.addDefaultOres(Seq<GenerateFilter>)",
+      "java_expr": "        Seq<Block> ores = content.blocks().select(b -> b.isOverlay() && b.asFloor().oreDefault);",
+      "rule": "content.blocks() as block descriptor Dictionaries with name, is_overlay, ore_default, ore_threshold and ore_scale.",
+      "tests": [
+        "test_c08_maps_add_default_ores_registration",
+        "test_all_c08_maps_add_default_ores_input_evidence_is_exact",
+        "test_maps_add_default_ores_state",
+        "test_reference_graph_and_actual_c08_maps_add_default_ores"
+      ],
+      "runtime_proof": "/root/C08MapsAddDefaultOresProof"
+    },
+    "source_maps_add_default_ores_input.filters": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_add_default_ores_state",
+      "godot_symbol": "source_maps_add_default_ores_input.filters",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.addDefaultOres(Seq<GenerateFilter>)",
+      "java_expr": "    public void addDefaultOres(Seq<GenerateFilter> filters){",
+      "rule": "The existing GenerateFilter descriptor list the OreFilters are appended to.",
+      "tests": [
+        "test_c08_maps_add_default_ores_registration",
+        "test_all_c08_maps_add_default_ores_input_evidence_is_exact",
+        "test_maps_add_default_ores_state",
+        "test_reference_graph_and_actual_c08_maps_add_default_ores"
+      ],
+      "runtime_proof": "/root/C08MapsAddDefaultOresProof"
+    },
+    "source_maps_add_default_ores_result.filters": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_add_default_ores_state",
+      "godot_symbol": "source_maps_add_default_ores_result.filters",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.addDefaultOres(Seq<GenerateFilter>)",
+      "java_expr": "            filters.add(filter);",
+      "rule": "The filter descriptor list copy with one OreFilter descriptor per default ore appended.",
+      "tests": [
+        "test_c08_maps_add_default_ores_registration",
+        "test_all_c08_maps_add_default_ores_input_evidence_is_exact",
+        "test_maps_add_default_ores_state",
+        "test_reference_graph_and_actual_c08_maps_add_default_ores"
+      ],
+      "runtime_proof": "/root/C08MapsAddDefaultOresProof"
+    },
+    "source_generate_input_set_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_set_state",
+      "godot_symbol": "source_generate_input_set_input.state",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.set(int, int, Block, Block, Block, long)",
+      "java_expr": "        public int x, y, width, height;",
+      "rule": "The GenerateInput state Dictionary; width, height and buffer ride through unchanged.",
+      "tests": [
+        "test_c08_generate_input_set_registration",
+        "test_all_c08_generate_input_set_input_evidence_is_exact",
+        "test_generate_input_set_state",
+        "test_reference_graph_and_actual_c08_generate_input_set"
+      ],
+      "runtime_proof": "/root/C08GenerateInputSetProof"
+    },
+    "source_generate_input_set_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_set_state",
+      "godot_symbol": "source_generate_input_set_input.x",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.set(int, int, Block, Block, Block, long)",
+      "java_expr": "            this.x = x;",
+      "rule": "The input tile x.",
+      "tests": [
+        "test_c08_generate_input_set_registration",
+        "test_all_c08_generate_input_set_input_evidence_is_exact",
+        "test_generate_input_set_state",
+        "test_reference_graph_and_actual_c08_generate_input_set"
+      ],
+      "runtime_proof": "/root/C08GenerateInputSetProof"
+    },
+    "source_generate_input_set_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_set_state",
+      "godot_symbol": "source_generate_input_set_input.y",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.set(int, int, Block, Block, Block, long)",
+      "java_expr": "            this.y = y;",
+      "rule": "The input tile y.",
+      "tests": [
+        "test_c08_generate_input_set_registration",
+        "test_all_c08_generate_input_set_input_evidence_is_exact",
+        "test_generate_input_set_state",
+        "test_reference_graph_and_actual_c08_generate_input_set"
+      ],
+      "runtime_proof": "/root/C08GenerateInputSetProof"
+    },
+    "source_generate_input_set_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_set_state",
+      "godot_symbol": "source_generate_input_set_input.block",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.set(int, int, Block, Block, Block, long)",
+      "java_expr": "            this.block = block;",
+      "rule": "The block descriptor name String, or null; second Block parameter.",
+      "tests": [
+        "test_c08_generate_input_set_registration",
+        "test_all_c08_generate_input_set_input_evidence_is_exact",
+        "test_generate_input_set_state",
+        "test_reference_graph_and_actual_c08_generate_input_set"
+      ],
+      "runtime_proof": "/root/C08GenerateInputSetProof"
+    },
+    "source_generate_input_set_input.floor": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_set_state",
+      "godot_symbol": "source_generate_input_set_input.floor",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.set(int, int, Block, Block, Block, long)",
+      "java_expr": "            this.floor = floor;",
+      "rule": "The floor descriptor name String, or null; third Block parameter, assigned first.",
+      "tests": [
+        "test_c08_generate_input_set_registration",
+        "test_all_c08_generate_input_set_input_evidence_is_exact",
+        "test_generate_input_set_state",
+        "test_reference_graph_and_actual_c08_generate_input_set"
+      ],
+      "runtime_proof": "/root/C08GenerateInputSetProof"
+    },
+    "source_generate_input_set_input.overlay": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_set_state",
+      "godot_symbol": "source_generate_input_set_input.overlay",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.set(int, int, Block, Block, Block, long)",
+      "java_expr": "            this.overlay = overlay;",
+      "rule": "The overlay descriptor name String, or null.",
+      "tests": [
+        "test_c08_generate_input_set_registration",
+        "test_all_c08_generate_input_set_input_evidence_is_exact",
+        "test_generate_input_set_state",
+        "test_reference_graph_and_actual_c08_generate_input_set"
+      ],
+      "runtime_proof": "/root/C08GenerateInputSetProof"
+    },
+    "source_generate_input_set_input.packed_data": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_set_state",
+      "godot_symbol": "source_generate_input_set_input.packed_data",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.set(int, int, Block, Block, Block, long)",
+      "java_expr": "            this.packedData = packedData;",
+      "rule": "The packedData long; GD int is 64-bit.",
+      "tests": [
+        "test_c08_generate_input_set_registration",
+        "test_all_c08_generate_input_set_input_evidence_is_exact",
+        "test_generate_input_set_state",
+        "test_reference_graph_and_actual_c08_generate_input_set"
+      ],
+      "runtime_proof": "/root/C08GenerateInputSetProof"
+    },
+    "source_generate_input_set_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_set_state",
+      "godot_symbol": "source_generate_input_set_result.state",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.set(int, int, Block, Block, Block, long)",
+      "java_expr": "            this.packedData = packedData;",
+      "rule": "The updated GenerateInput state Dictionary copy.",
+      "tests": [
+        "test_c08_generate_input_set_registration",
+        "test_all_c08_generate_input_set_input_evidence_is_exact",
+        "test_generate_input_set_state",
+        "test_reference_graph_and_actual_c08_generate_input_set"
+      ],
+      "runtime_proof": "/root/C08GenerateInputSetProof"
+    },
+    "source_generate_input_set_tile_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_set_tile_state",
+      "godot_symbol": "source_generate_input_set_tile_input.state",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.set(Tile)",
+      "java_expr": "    public static class GenerateInput{",
+      "rule": "The GenerateInput state Dictionary; width, height and buffer ride through unchanged.",
+      "tests": [
+        "test_c08_generate_input_set_tile_registration",
+        "test_all_c08_generate_input_set_tile_input_evidence_is_exact",
+        "test_generate_input_set_tile_state",
+        "test_reference_graph_and_actual_c08_generate_input_set_tile"
+      ],
+      "runtime_proof": "/root/C08GenerateInputSetTileProof"
+    },
+    "source_generate_input_set_tile_input.tile": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_set_tile_state",
+      "godot_symbol": "source_generate_input_set_tile_input.tile",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.set(Tile)",
+      "java_expr": "            set(tile.x, tile.y, tile.block(), tile.floor(), tile.overlay(), tile.getPackedData());",
+      "rule": "The Tile descriptor with x, y, block, floor, overlay and packed_data precomputed.",
+      "tests": [
+        "test_c08_generate_input_set_tile_registration",
+        "test_all_c08_generate_input_set_tile_input_evidence_is_exact",
+        "test_generate_input_set_tile_state",
+        "test_reference_graph_and_actual_c08_generate_input_set_tile"
+      ],
+      "runtime_proof": "/root/C08GenerateInputSetTileProof"
+    },
+    "source_generate_input_set_tile_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_set_tile_state",
+      "godot_symbol": "source_generate_input_set_tile_result.state",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.set(Tile)",
+      "java_expr": "            set(tile.x, tile.y, tile.block(), tile.floor(), tile.overlay(), tile.getPackedData());",
+      "rule": "The updated GenerateInput state Dictionary copy.",
+      "tests": [
+        "test_c08_generate_input_set_tile_registration",
+        "test_all_c08_generate_input_set_tile_input_evidence_is_exact",
+        "test_generate_input_set_tile_state",
+        "test_reference_graph_and_actual_c08_generate_input_set_tile"
+      ],
+      "runtime_proof": "/root/C08GenerateInputSetTileProof"
     }
   },
   "version": 1

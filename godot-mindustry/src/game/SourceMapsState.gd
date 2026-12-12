@@ -162,6 +162,36 @@ static func source_maps_by_name_state(map_name: String, maps: Array) -> Dictiona
 			return {"map": entry}
 	return {"map": null}
 
+# Maps.addDefaultOres(Seq<GenerateFilter>) (N2719,
+# Maps.java:352-359): appends one OreFilter per
+# block that is an overlay AND oreDefault, in
+# content order, after the existing filters.
+# Frame: content.blocks() as descriptor
+# Dictionaries (name, is_overlay, ore_default,
+# ore_threshold, ore_scale); each appended
+# OreFilter descriptor carries the OreFilter.java
+# field defaults (octaves 2, falloff 0.3, tilt 0,
+# target air) with threshold, scl and ore taken
+# from the block. Java float fields are narrowed
+# to float32. GD duplicates the filter list; the
+# inputs are not mutated. Between byName (105)
+# and ShuffleMode.valid (513) in Java order.
+static func source_maps_add_default_ores_state(blocks: Array, filters: Array) -> Dictionary:
+	var out: Array = filters.duplicate()
+	for block in blocks:
+		if block.get("is_overlay", false) and block.get("ore_default", false):
+			out.append({
+				"type": "OreFilter",
+				"scl": PackedFloat32Array([block.get("ore_scale")])[0],
+				"threshold": PackedFloat32Array([block.get("ore_threshold")])[0],
+				"octaves": 2.0,
+				"falloff": PackedFloat32Array([0.3])[0],
+				"tilt": 0.0,
+				"ore": block.get("name"),
+				"target": "air",
+			})
+	return {"filters": out}
+
 # Maps.ShuffleMode.valid(Gamemode, Map) (N2651, Maps.java:513-518):
 #         private static boolean valid(Gamemode mode, Map map){
 #             boolean pvp = !map.custom && Structs.contains(pvpMaps, map.file.nameWithoutExtension());

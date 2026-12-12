@@ -489,6 +489,39 @@ static func source_terrain_filter_options_state(scl: float, magnitude: float, th
 		{"kind": "block", "name": "wall", "value": wall_name, "filter": "wallsOnly"},
 	]}
 
+# GenerateFilter.GenerateInput.set(int, int, Block,
+# Block, Block, long) (N2719, GenerateFilter.java:
+# 156-162): writes x, y, block, floor, overlay and
+# packedData into the input state. Parameter order
+# is block, floor, overlay -- floor is assigned
+# first in Java but each field keeps its own
+# parameter. Frame: the state Dictionary (width,
+# height and buffer ride through unchanged) plus
+# block descriptor name Strings or null. GD
+# duplicates the state; the input is not mutated.
+# Before set(Tile) (165) and tile (175) in Java
+# order.
+static func source_generate_input_set_state(state: Dictionary, x: int, y: int, block: Variant, floor: Variant, overlay: Variant, packed_data: int) -> Dictionary:
+	var out: Dictionary = state.duplicate()
+	out["floor"] = floor
+	out["block"] = block
+	out["overlay"] = overlay
+	out["x"] = x
+	out["y"] = y
+	out["packed_data"] = packed_data
+	return {"state": out}
+
+# GenerateFilter.GenerateInput.set(Tile) (N2719,
+# GenerateFilter.java:165-166): delegates into
+# set/6 above with the tile x, y, block, floor,
+# overlay and packed data -- note the delegate
+# passes block before floor, matching set/6
+# parameter order. Frame: the Tile descriptor
+# precomputed with those six fields. Between
+# set/6 (156) and tile (175) in Java order.
+static func source_generate_input_set_tile_state(state: Dictionary, tile: Dictionary) -> Dictionary:
+	return source_generate_input_set_state(state, tile.get("x"), tile.get("y"), tile.get("block"), tile.get("floor"), tile.get("overlay"), tile.get("packed_data"))
+
 # GenerateFilter.GenerateInput.tile(float, float) (N2645, GenerateFilter.java:175-176):
 #         Tile tile(float x, float y){
 #             return buffer.get(Mathf.clamp((int)x, 0, width - 1), Mathf.clamp((int)y, 0, height - 1));

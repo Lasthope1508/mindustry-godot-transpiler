@@ -1,28 +1,70 @@
 extends RefCounted
 class_name SourceFileTreeState
 
-# FileTree family (N2628, batch C8-30 SLOT-A10 -- Tier A).
-# Two delegates of mindustry.core.FileTree: get/1
-# delegates into get/2 (real-work, not ported)
-# and resolve/1 delegates into get/1. The frame
-# carries the already-resolved file as a path
-# String, or null when get/2 found nothing --
-# the live Fi object is never carried into the
-# frame. Function order follows the Java order
-# within the family.
+# FileTree family (N2628 delegates; N2719 addFile,
+# get/2 and clear). The frame carries files as
+# descriptor path Strings and the files map as a
+# Dictionary -- the live Fi object is never
+# carried into the frame. Function order follows
+# the Java order within the family.
+
+# FileTree.addFile(String, Fi) (N2719,
+# FileTree.java:20-21): registers the file under
+# the path with every backslash normalized to a
+# slash (Java String.replace(char, char) replaces
+# every occurrence, GD String.replace does the
+# same). GD duplicates the files Dictionary and
+# returns the copy; the input is not mutated.
+# First in Java order, before get (25).
+static func source_file_tree_add_file_state(files: Dictionary, path: String, file: String) -> Dictionary:
+	var out: Dictionary = files.duplicate()
+	out[path.replace("\\", "/")] = file
+	return {"files": out}
 
 # FileTree.get(String) (FileTree.java:25-26):
 #     public Fi get(String path){
 #         return get(path, false);
 #     }
 # Delegates into get(String, boolean) with
-# the search flag false (real-work, not
-# ported here). The frame carries the
+# the search flag false (ported in N2719
+# below). The frame carries the
 # resolved file as a path String, or null
 # when nothing was found -- Variant
 # because it may be null.
 static func source_file_tree_get_state(resolved_path) -> Dictionary:
 	return {"file": resolved_path}
+
+# FileTree.get(String, boolean) (N2719,
+# FileTree.java:30-39): exact stored key wins,
+# then the slash-prefixed key, then -- only when
+# Core.files is null AND safe is false -- the
+# headless Fi.get(path), else the internal file.
+# The frame carries the files Dictionary, the
+# safe flag and whether Core.files is null; the
+# result names the branch that resolved it
+# (stored, headless or internal) beside the
+# descriptor path. Between get (25) and clear
+# (43) in Java order.
+static func source_file_tree_get_safe_state(files: Dictionary, path: String, safe: bool, core_files_null: bool) -> Dictionary:
+	if files.has(path):
+		return {"file": files[path], "kind": "stored"}
+	elif files.has("/" + path):
+		return {"file": files["/" + path], "kind": "stored"}
+	elif core_files_null and not safe:
+		return {"file": path, "kind": "headless"}
+	else:
+		return {"file": path, "kind": "internal"}
+
+# FileTree.clear() (N2719, FileTree.java:43-44):
+# empties ONLY the files map -- the loadedSounds
+# and loadedMusic caches are not touched, which
+# the frame pins by carrying all three
+# Dictionaries through. GD returns a fresh empty
+# files Dictionary and the two caches unchanged;
+# inputs are not mutated. Between get/2 (30) and
+# resolve (48) in Java order.
+static func source_file_tree_clear_state(files: Dictionary, loaded_sounds: Dictionary, loaded_music: Dictionary) -> Dictionary:
+	return {"files": {}, "loaded_sounds": loaded_sounds, "loaded_music": loaded_music}
 
 # FileTree.resolve(String) (FileTree.java:48-49):
 #     public Fi resolve(String fileName){

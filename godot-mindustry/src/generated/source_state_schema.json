@@ -319820,6 +319820,414 @@
       },
       "runtime_proof": "/root/C08FogControlHlineProof",
       "rule": "Source-backed FogControl.hline(Bits, int, int, int) state from FogControl.java."
+    },
+    "source_file_tree_add_file_input": {
+      "status": "active",
+      "owner": "SourceFileTreeState.source_file_tree_add_file_state",
+      "source_slice": "N2719",
+      "keys": {
+        "files": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "    private ObjectMap<String, Fi> files = new ObjectMap<>();",
+          "rule": "The files ObjectMap as a Dictionary of path String to file descriptor path String.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_add_file_state"
+          ]
+        },
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "    public void addFile(String path, Fi f){",
+          "rule": "The registration path; backslashes are normalized to slashes by the method.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_add_file_state"
+          ]
+        },
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        files.put(path.replace('\\\\', '/'), f);",
+          "rule": "The Fi as a descriptor path String; the live Fi is never carried.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_add_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FileTreeAddFileProof",
+      "rule": "Source-backed FileTree.addFile(String, Fi) state from FileTree.java."
+    },
+    "source_file_tree_add_file_result": {
+      "status": "active",
+      "owner": "SourceFileTreeState.source_file_tree_add_file_state",
+      "source_slice": "N2719",
+      "keys": {
+        "files": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        files.put(path.replace('\\\\', '/'), f);",
+          "rule": "The updated files Dictionary copy after the put.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_add_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FileTreeAddFileProof",
+      "rule": "Source-backed FileTree.addFile(String, Fi) state from FileTree.java."
+    },
+    "source_file_tree_get_safe_input": {
+      "status": "active",
+      "owner": "SourceFileTreeState.source_file_tree_get_safe_state",
+      "source_slice": "N2719",
+      "keys": {
+        "files": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        if(files.containsKey(path)){",
+          "rule": "The files ObjectMap as a Dictionary of path String to file descriptor path String.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_get_safe_state"
+          ]
+        },
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "    public Fi get(String path, boolean safe){",
+          "rule": "The requested asset path.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_get_safe_state"
+          ]
+        },
+        "safe": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        }else if(Core.files == null && !safe){ //headless",
+          "rule": "The safe flag; safe suppresses the headless Fi.get fallback.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_get_safe_state"
+          ]
+        },
+        "core_files_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        }else if(Core.files == null && !safe){ //headless",
+          "rule": "Whether Core.files is null (headless), precomputed.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_get_safe_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FileTreeGetSafeProof",
+      "rule": "Source-backed FileTree.get(String, boolean) state from FileTree.java."
+    },
+    "source_file_tree_get_safe_result": {
+      "status": "active",
+      "owner": "SourceFileTreeState.source_file_tree_get_safe_state",
+      "source_slice": "N2719",
+      "keys": {
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "            return files.get(path);",
+          "rule": "The resolved file descriptor path String.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_get_safe_state"
+          ]
+        },
+        "kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "            return Core.files.internal(path);",
+          "rule": "Which branch resolved it: stored, headless or internal.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_get_safe_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FileTreeGetSafeProof",
+      "rule": "Source-backed FileTree.get(String, boolean) state from FileTree.java."
+    },
+    "source_file_tree_clear_input": {
+      "status": "active",
+      "owner": "SourceFileTreeState.source_file_tree_clear_state",
+      "source_slice": "N2719",
+      "keys": {
+        "files": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        files.clear();",
+          "rule": "The files ObjectMap as a Dictionary; the only map clear() empties.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_clear_state"
+          ]
+        },
+        "loaded_sounds": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "    private ObjectMap<String, Sound> loadedSounds = new ObjectMap<>();",
+          "rule": "The loadedSounds cache Dictionary; clear() does not touch it.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_clear_state"
+          ]
+        },
+        "loaded_music": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "    private ObjectMap<String, Music> loadedMusic = new ObjectMap<>();",
+          "rule": "The loadedMusic cache Dictionary; clear() does not touch it.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_clear_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FileTreeClearProof",
+      "rule": "Source-backed FileTree.clear() state from FileTree.java."
+    },
+    "source_file_tree_clear_result": {
+      "status": "active",
+      "owner": "SourceFileTreeState.source_file_tree_clear_state",
+      "source_slice": "N2719",
+      "keys": {
+        "files": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        files.clear();",
+          "rule": "The emptied files Dictionary.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_clear_state"
+          ]
+        },
+        "loaded_sounds": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "    private ObjectMap<String, Sound> loadedSounds = new ObjectMap<>();",
+          "rule": "The loadedSounds Dictionary, unchanged.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_clear_state"
+          ]
+        },
+        "loaded_music": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "    private ObjectMap<String, Music> loadedMusic = new ObjectMap<>();",
+          "rule": "The loadedMusic Dictionary, unchanged.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_clear_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FileTreeClearProof",
+      "rule": "Source-backed FileTree.clear() state from FileTree.java."
+    },
+    "source_maps_add_default_ores_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_add_default_ores_state",
+      "source_slice": "N2719",
+      "keys": {
+        "blocks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        Seq<Block> ores = content.blocks().select(b -> b.isOverlay() && b.asFloor().oreDefault);",
+          "rule": "content.blocks() as block descriptor Dictionaries with name, is_overlay, ore_default, ore_threshold and ore_scale.",
+          "used_by": [
+            "SourceMapsState.source_maps_add_default_ores_state"
+          ]
+        },
+        "filters": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public void addDefaultOres(Seq<GenerateFilter> filters){",
+          "rule": "The existing GenerateFilter descriptor list the OreFilters are appended to.",
+          "used_by": [
+            "SourceMapsState.source_maps_add_default_ores_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsAddDefaultOresProof",
+      "rule": "Source-backed Maps.addDefaultOres(Seq<GenerateFilter>) state from Maps.java."
+    },
+    "source_maps_add_default_ores_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_add_default_ores_state",
+      "source_slice": "N2719",
+      "keys": {
+        "filters": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            filters.add(filter);",
+          "rule": "The filter descriptor list copy with one OreFilter descriptor per default ore appended.",
+          "used_by": [
+            "SourceMapsState.source_maps_add_default_ores_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsAddDefaultOresProof",
+      "rule": "Source-backed Maps.addDefaultOres(Seq<GenerateFilter>) state from Maps.java."
+    },
+    "source_generate_input_set_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_input_set_state",
+      "source_slice": "N2719",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public int x, y, width, height;",
+          "rule": "The GenerateInput state Dictionary; width, height and buffer ride through unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_set_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            this.x = x;",
+          "rule": "The input tile x.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_set_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            this.y = y;",
+          "rule": "The input tile y.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_set_state"
+          ]
+        },
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            this.block = block;",
+          "rule": "The block descriptor name String, or null; second Block parameter.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_set_state"
+          ]
+        },
+        "floor": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            this.floor = floor;",
+          "rule": "The floor descriptor name String, or null; third Block parameter, assigned first.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_set_state"
+          ]
+        },
+        "overlay": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            this.overlay = overlay;",
+          "rule": "The overlay descriptor name String, or null.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_set_state"
+          ]
+        },
+        "packed_data": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            this.packedData = packedData;",
+          "rule": "The packedData long; GD int is 64-bit.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateInputSetProof",
+      "rule": "Source-backed GenerateFilter.GenerateInput.set(int, int, Block, Block, Block, long) state from GenerateFilter.java."
+    },
+    "source_generate_input_set_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_input_set_state",
+      "source_slice": "N2719",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            this.packedData = packedData;",
+          "rule": "The updated GenerateInput state Dictionary copy.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateInputSetProof",
+      "rule": "Source-backed GenerateFilter.GenerateInput.set(int, int, Block, Block, Block, long) state from GenerateFilter.java."
+    },
+    "source_generate_input_set_tile_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_input_set_tile_state",
+      "source_slice": "N2719",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    public static class GenerateInput{",
+          "rule": "The GenerateInput state Dictionary; width, height and buffer ride through unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_set_tile_state"
+          ]
+        },
+        "tile": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            set(tile.x, tile.y, tile.block(), tile.floor(), tile.overlay(), tile.getPackedData());",
+          "rule": "The Tile descriptor with x, y, block, floor, overlay and packed_data precomputed.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_set_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateInputSetTileProof",
+      "rule": "Source-backed GenerateFilter.GenerateInput.set(Tile) state from GenerateFilter.java."
+    },
+    "source_generate_input_set_tile_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_input_set_tile_state",
+      "source_slice": "N2719",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            set(tile.x, tile.y, tile.block(), tile.floor(), tile.overlay(), tile.getPackedData());",
+          "rule": "The updated GenerateInput state Dictionary copy.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_set_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateInputSetTileProof",
+      "rule": "Source-backed GenerateFilter.GenerateInput.set(Tile) state from GenerateFilter.java."
     }
   },
   "version": 1

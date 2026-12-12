@@ -120147,6 +120147,234 @@
       ],
       "runtime_proof": "/root/C08FogControlHlineProof",
       "rule": "Source-backed FogControl.hline(Bits, int, int, int) state from FogControl.java."
+    },
+    "SourceFileTreeState.source_file_tree_add_file_state": {
+      "status": "active",
+      "source_slice": "N2719",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "source_method": "FileTree.addFile(String, Fi)",
+      "params": [
+        {
+          "name": "files",
+          "type": "Dictionary",
+          "schema": "source_file_tree_add_file_input.files"
+        },
+        {
+          "name": "path",
+          "type": "String",
+          "schema": "source_file_tree_add_file_input.path"
+        },
+        {
+          "name": "file",
+          "type": "String",
+          "schema": "source_file_tree_add_file_input.file"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "files"
+      ],
+      "tests": [
+        "test_c08_file_tree_add_file_registration",
+        "test_all_c08_file_tree_add_file_input_evidence_is_exact",
+        "test_file_tree_add_file_state",
+        "test_reference_graph_and_actual_c08_file_tree_add_file"
+      ],
+      "runtime_proof": "/root/C08FileTreeAddFileProof",
+      "rule": "Source-backed FileTree.addFile(String, Fi) state from FileTree.java."
+    },
+    "SourceFileTreeState.source_file_tree_get_safe_state": {
+      "status": "active",
+      "source_slice": "N2719",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "source_method": "FileTree.get(String, boolean)",
+      "params": [
+        {
+          "name": "files",
+          "type": "Dictionary",
+          "schema": "source_file_tree_get_safe_input.files"
+        },
+        {
+          "name": "path",
+          "type": "String",
+          "schema": "source_file_tree_get_safe_input.path"
+        },
+        {
+          "name": "safe",
+          "type": "bool",
+          "schema": "source_file_tree_get_safe_input.safe"
+        },
+        {
+          "name": "core_files_null",
+          "type": "bool",
+          "schema": "source_file_tree_get_safe_input.core_files_null"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file",
+        "kind"
+      ],
+      "tests": [
+        "test_c08_file_tree_get_safe_registration",
+        "test_all_c08_file_tree_get_safe_input_evidence_is_exact",
+        "test_file_tree_get_safe_state",
+        "test_reference_graph_and_actual_c08_file_tree_get_safe"
+      ],
+      "runtime_proof": "/root/C08FileTreeGetSafeProof",
+      "rule": "Source-backed FileTree.get(String, boolean) state from FileTree.java."
+    },
+    "SourceFileTreeState.source_file_tree_clear_state": {
+      "status": "active",
+      "source_slice": "N2719",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "source_method": "FileTree.clear()",
+      "params": [
+        {
+          "name": "files",
+          "type": "Dictionary",
+          "schema": "source_file_tree_clear_input.files"
+        },
+        {
+          "name": "loaded_sounds",
+          "type": "Dictionary",
+          "schema": "source_file_tree_clear_input.loaded_sounds"
+        },
+        {
+          "name": "loaded_music",
+          "type": "Dictionary",
+          "schema": "source_file_tree_clear_input.loaded_music"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "files",
+        "loaded_sounds",
+        "loaded_music"
+      ],
+      "tests": [
+        "test_c08_file_tree_clear_registration",
+        "test_all_c08_file_tree_clear_input_evidence_is_exact",
+        "test_file_tree_clear_state",
+        "test_reference_graph_and_actual_c08_file_tree_clear"
+      ],
+      "runtime_proof": "/root/C08FileTreeClearProof",
+      "rule": "Source-backed FileTree.clear() state from FileTree.java."
+    },
+    "SourceMapsState.source_maps_add_default_ores_state": {
+      "status": "active",
+      "source_slice": "N2719",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.addDefaultOres(Seq<GenerateFilter>)",
+      "params": [
+        {
+          "name": "blocks",
+          "type": "Array",
+          "schema": "source_maps_add_default_ores_input.blocks"
+        },
+        {
+          "name": "filters",
+          "type": "Array",
+          "schema": "source_maps_add_default_ores_input.filters"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "filters"
+      ],
+      "tests": [
+        "test_c08_maps_add_default_ores_registration",
+        "test_all_c08_maps_add_default_ores_input_evidence_is_exact",
+        "test_maps_add_default_ores_state",
+        "test_reference_graph_and_actual_c08_maps_add_default_ores"
+      ],
+      "runtime_proof": "/root/C08MapsAddDefaultOresProof",
+      "rule": "Source-backed Maps.addDefaultOres(Seq<GenerateFilter>) state from Maps.java."
+    },
+    "SourceGenerateFilterState.source_generate_input_set_state": {
+      "status": "active",
+      "source_slice": "N2719",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "source_method": "GenerateFilter.GenerateInput.set(int, int, Block, Block, Block, long)",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_generate_input_set_input.state"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_generate_input_set_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_generate_input_set_input.y"
+        },
+        {
+          "name": "block",
+          "type": "Variant",
+          "schema": "source_generate_input_set_input.block"
+        },
+        {
+          "name": "floor",
+          "type": "Variant",
+          "schema": "source_generate_input_set_input.floor"
+        },
+        {
+          "name": "overlay",
+          "type": "Variant",
+          "schema": "source_generate_input_set_input.overlay"
+        },
+        {
+          "name": "packed_data",
+          "type": "int",
+          "schema": "source_generate_input_set_input.packed_data"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state"
+      ],
+      "tests": [
+        "test_c08_generate_input_set_registration",
+        "test_all_c08_generate_input_set_input_evidence_is_exact",
+        "test_generate_input_set_state",
+        "test_reference_graph_and_actual_c08_generate_input_set"
+      ],
+      "runtime_proof": "/root/C08GenerateInputSetProof",
+      "rule": "Source-backed GenerateFilter.GenerateInput.set(int, int, Block, Block, Block, long) state from GenerateFilter.java."
+    },
+    "SourceGenerateFilterState.source_generate_input_set_tile_state": {
+      "status": "active",
+      "source_slice": "N2719",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "source_method": "GenerateFilter.GenerateInput.set(Tile)",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_generate_input_set_tile_input.state"
+        },
+        {
+          "name": "tile",
+          "type": "Dictionary",
+          "schema": "source_generate_input_set_tile_input.tile"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state"
+      ],
+      "tests": [
+        "test_c08_generate_input_set_tile_registration",
+        "test_all_c08_generate_input_set_tile_input_evidence_is_exact",
+        "test_generate_input_set_tile_state",
+        "test_reference_graph_and_actual_c08_generate_input_set_tile"
+      ],
+      "runtime_proof": "/root/C08GenerateInputSetTileProof",
+      "rule": "Source-backed GenerateFilter.GenerateInput.set(Tile) state from GenerateFilter.java."
     }
   },
   "policy": {
