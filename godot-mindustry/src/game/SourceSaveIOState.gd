@@ -133,6 +133,80 @@ static func source_save_io_is_save_valid_state(file_path: String, backup_path: S
 static func source_save_io_is_save_file_valid_state(file_path: String, meta_throws: bool) -> Dictionary:
 	return {"file": file_path, "valid": not meta_throws, "inflater": true, "buffer_size": 8192}
 
+# SaveIO meta/write/load family (N2735, batch
+# C8-51 slice 5/5, research C8-36 SLOT-B2,
+# Tier B). Java order: isSaveValid(stream)
+# (75) -> getMeta(Fi) (84) -> getMeta(stream)
+# (93) before fileFor (110); write/options
+# (118) -> write (122) -> load(String) (139)
+# after backupFileFor (114), before getVersion
+# (182). Frame: meta descriptor + throws flag
+# per branch precomputed; no live Fi, stream or
+# SaveVersion object is read, and the
+# readHeader/ver.getMeta/write/load callee
+# bodies are not quoted.
+
+# SaveIO.isSaveValid(DataInputStream)
+# (SaveIO.java:75-82):
+#     public static boolean isSaveValid(DataInputStream stream){
+#         try{
+#             getMeta(stream);
+#             return true;
+#         }catch(Throwable e){
+#             return false;
+#         }
+# Same shape as the Fi variant above but over
+# an already-open stream: any throwable from
+# getMeta means invalid.
+static func source_save_io_is_save_valid_stream_state(meta_throws: bool) -> Dictionary:
+	return {"valid": not meta_throws, "caught_throwable": meta_throws, "meta_checked": true}
+
+# SaveIO.getMeta(Fi) (SaveIO.java:84-91):
+#     public static SaveMeta getMeta(Fi file){
+#         try{
+#             return getMeta(getStream(file));
+#         }catch(Throwable e){
+#             Log.err(e);
+#             return getMeta(getBackupStream(file));
+#         }
+#     }
+# File branch first; on throw the error is
+# logged and the backup branch runs, whose own
+# throw propagates to the caller.
+static func source_save_io_get_meta_state(file_path: String, backup_path: String, file_meta: Variant, file_throws: bool, file_error: String, backup_meta: Variant, backup_throws: bool, backup_error: String) -> Dictionary:
+	if not file_throws:
+		return {"file": file_path, "backup_file": backup_path, "meta": file_meta, "source": "file", "logged_error": "", "throws": false, "error": ""}
+	if backup_throws:
+		return {"file": file_path, "backup_file": backup_path, "meta": null, "source": "backup", "logged_error": file_error, "throws": true, "error": backup_error}
+	return {"file": file_path, "backup_file": backup_path, "meta": backup_meta, "source": "backup", "logged_error": file_error, "throws": false, "error": ""}
+
+# SaveIO.getMeta(DataInputStream)
+# (SaveIO.java:93-108):
+#     public static SaveMeta getMeta(DataInputStream stream){
+#             readHeader(stream);
+#             int version = stream.readInt();
+#             SaveVersion ver = versions.get(version);
+#             if(ver == null) throw new IOException(...);
+#             SaveMeta meta = ver.getMeta(stream);
+#             stream.close();
+#             return meta;
+#         }catch(IOException e){
+#             throw new RuntimeException(e);
+# Header/version precomputed (readHeader is
+# already ported); the unknown-version message
+# is built here exactly as Java. The stream is
+# closed only after ver.getMeta succeeds, and
+# every IOException is wrapped in
+# RuntimeException.
+static func source_save_io_get_meta_stream_state(header_error: String, version: int, version_known: bool, meta: Variant, meta_throws: bool, meta_error: String) -> Dictionary:
+	if header_error != "":
+		return {"meta": null, "version": version, "throws": true, "error": "RuntimeException: " + header_error, "stream_closed": false}
+	if not version_known:
+		return {"meta": null, "version": version, "throws": true, "error": "RuntimeException: Unknown save version: " + str(version) + ". Are you trying to load a save from a newer version?", "stream_closed": false}
+	if meta_throws:
+		return {"meta": null, "version": version, "throws": true, "error": "RuntimeException: " + meta_error, "stream_closed": false}
+	return {"meta": meta, "version": version, "throws": false, "error": "", "stream_closed": true}
+
 # SaveIO.fileFor(int) (SaveIO.java:110-112):
 #     public static Fi fileFor(int slot){
 #         return saveDirectory.child(slot + "." + Vars.saveExtension);
@@ -155,6 +229,40 @@ static func source_save_io_file_for_state(save_directory: String, slot: int, sav
 # precomputed.
 static func source_save_io_backup_file_for_state(parent_path: String, file_name: String, extension: String) -> Dictionary:
 	return {"backup_file": parent_path + "/" + file_name + "-backup." + extension}
+
+# SaveIO.write(Fi, SaveOptions)
+# (SaveIO.java:118-120):
+#     public static void write(Fi file, SaveOptions options){
+#         write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);
+#     }
+# Delegate descriptor to write(OutputStream,
+# SaveOptions): append false, bufferSize is
+# Vars.bufferSize (Vars.java:73), 8192. The
+# callee body is not quoted.
+static func source_save_io_write_options_state(file_path: String, options: Dictionary, write_throws: bool, write_error: String) -> Dictionary:
+	return {"file": file_path, "options": options, "stream_kind": "FastDeflaterOutputStream", "append": false, "buffer_size": 8192, "delegate": "write_stream_options", "throws": write_throws, "error": write_error if write_throws else ""}
+
+# SaveIO.write(Fi) (SaveIO.java:122-124):
+#     public static void write(Fi file){
+#         write(file, new SaveOptions());
+#     }
+# Delegate to the sibling above with a fresh
+# default SaveOptions (embedAssets false,
+# extraTags null; SaveOptions.java:7-8).
+static func source_save_io_write_state(file_path: String, write_throws: bool, write_error: String) -> Dictionary:
+	var result: Dictionary = source_save_io_write_options_state(file_path, {"embed_assets": false, "extra_tags": null}, write_throws, write_error)
+	result["options_default"] = true
+	return result
+
+# SaveIO.load(String) (SaveIO.java:139-141):
+#     public static void load(String saveName) throws SaveException{
+#         load(saveDirectory.child(saveName + ".msav"));
+#     }
+# Child-path descriptor; the extension is
+# hardcoded in Java, not Vars.saveExtension.
+# The load(Fi) callee body is not quoted.
+static func source_save_io_load_name_state(save_directory: String, save_name: String, load_throws: bool, load_error: String) -> Dictionary:
+	return {"file": save_directory + "/" + save_name + ".msav", "save_name": save_name, "delegate": "load_file", "throws": load_throws, "error": load_error if load_throws else ""}
 
 # SaveIO.getVersion() (SaveIO.java:182-184):
 #     public static SaveVersion getVersion(){

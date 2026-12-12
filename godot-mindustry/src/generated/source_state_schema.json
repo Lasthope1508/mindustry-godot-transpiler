@@ -328610,6 +328610,744 @@
       },
       "runtime_proof": "/root/C08SaveIOIsSaveFileValidProof",
       "rule": "Source-backed SaveIO.isSaveFileValid(Fi) state from SaveIO.java."
+    },
+    "source_save_io_is_save_valid_stream_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_is_save_valid_stream_state",
+      "source_slice": "N2735",
+      "keys": {
+        "meta_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            getMeta(stream);",
+          "rule": "Precomputed flag: getMeta(stream) throws.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_is_save_valid_stream_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOIsSaveValidStreamProof",
+      "rule": "Source-backed SaveIO.isSaveValid(DataInputStream) state from SaveIO.java."
+    },
+    "source_save_io_is_save_valid_stream_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_is_save_valid_stream_state",
+      "source_slice": "N2735",
+      "keys": {
+        "valid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            return true;",
+          "rule": "True when getMeta completes, false on any throwable.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_is_save_valid_stream_state"
+          ]
+        },
+        "caught_throwable": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        }catch(Throwable e){",
+          "rule": "True when the catch branch was taken.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_is_save_valid_stream_state"
+          ]
+        },
+        "meta_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            getMeta(stream);",
+          "rule": "getMeta is always attempted.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_is_save_valid_stream_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOIsSaveValidStreamProof",
+      "rule": "Source-backed SaveIO.isSaveValid(DataInputStream) state from SaveIO.java."
+    },
+    "source_save_io_get_meta_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_get_meta_state",
+      "source_slice": "N2735",
+      "keys": {
+        "file_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "    public static SaveMeta getMeta(Fi file){",
+          "rule": "Save file path (Fi descriptor).",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_state"
+          ]
+        },
+        "backup_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            return getMeta(getBackupStream(file));",
+          "rule": "Backup sibling path precomputed by backupFileFor frame.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_state"
+          ]
+        },
+        "file_meta": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            return getMeta(getStream(file));",
+          "rule": "Precomputed SaveMeta descriptor from the file branch.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_state"
+          ]
+        },
+        "file_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        }catch(Throwable e){",
+          "rule": "Precomputed flag: file branch throws.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_state"
+          ]
+        },
+        "file_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            Log.err(e);",
+          "rule": "File-branch error text logged via Log.err.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_state"
+          ]
+        },
+        "backup_meta": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            return getMeta(getBackupStream(file));",
+          "rule": "Precomputed SaveMeta descriptor from the backup branch.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_state"
+          ]
+        },
+        "backup_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            return getMeta(getBackupStream(file));",
+          "rule": "Precomputed flag: backup branch throws (propagates).",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_state"
+          ]
+        },
+        "backup_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            return getMeta(getBackupStream(file));",
+          "rule": "Backup-branch error text when it propagates.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOGetMetaProof",
+      "rule": "Source-backed SaveIO.getMeta(Fi) state from SaveIO.java."
+    },
+    "source_save_io_get_meta_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_get_meta_state",
+      "source_slice": "N2735",
+      "keys": {
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "    public static SaveMeta getMeta(Fi file){",
+          "rule": "Save file path echoed.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_state"
+          ]
+        },
+        "backup_file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            return getMeta(getBackupStream(file));",
+          "rule": "Backup path echoed.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_state"
+          ]
+        },
+        "meta": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            return getMeta(getStream(file));",
+          "rule": "Meta from the branch that succeeded, identity preserved; null when backup throws.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_state"
+          ]
+        },
+        "source": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            return getMeta(getBackupStream(file));",
+          "rule": "Branch that produced the meta: file or backup.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_state"
+          ]
+        },
+        "logged_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            Log.err(e);",
+          "rule": "Error passed to Log.err, empty when the file branch succeeds.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        }catch(Throwable e){",
+          "rule": "True only when the backup branch also throws.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            return getMeta(getBackupStream(file));",
+          "rule": "Propagated backup error text, empty on success.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOGetMetaProof",
+      "rule": "Source-backed SaveIO.getMeta(Fi) state from SaveIO.java."
+    },
+    "source_save_io_get_meta_stream_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_get_meta_stream_state",
+      "source_slice": "N2735",
+      "keys": {
+        "header_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            readHeader(stream);",
+          "rule": "Precomputed readHeader IOException message, empty when the header matches.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_stream_state"
+          ]
+        },
+        "version": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            int version = stream.readInt();",
+          "rule": "Version int read after the header.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_stream_state"
+          ]
+        },
+        "version_known": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            SaveVersion ver = versions.get(version);",
+          "rule": "Precomputed flag: versions map contains the version.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_stream_state"
+          ]
+        },
+        "meta": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            SaveMeta meta = ver.getMeta(stream);",
+          "rule": "Precomputed SaveMeta descriptor from ver.getMeta.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_stream_state"
+          ]
+        },
+        "meta_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            SaveMeta meta = ver.getMeta(stream);",
+          "rule": "Precomputed flag: ver.getMeta throws IOException.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_stream_state"
+          ]
+        },
+        "meta_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        }catch(IOException e){",
+          "rule": "ver.getMeta IOException message when it throws.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_stream_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOGetMetaStreamProof",
+      "rule": "Source-backed SaveIO.getMeta(DataInputStream) state from SaveIO.java."
+    },
+    "source_save_io_get_meta_stream_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_get_meta_stream_state",
+      "source_slice": "N2735",
+      "keys": {
+        "meta": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            return meta;",
+          "rule": "Meta on success, identity preserved; null on any throw.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_stream_state"
+          ]
+        },
+        "version": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            int version = stream.readInt();",
+          "rule": "Version echoed.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_stream_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            throw new RuntimeException(e);",
+          "rule": "True when any IOException branch is taken.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_stream_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            throw new RuntimeException(e);",
+          "rule": "RuntimeException-wrapped message, empty on success.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_stream_state"
+          ]
+        },
+        "stream_closed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "            stream.close();",
+          "rule": "Close runs only after ver.getMeta succeeds.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_get_meta_stream_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOGetMetaStreamProof",
+      "rule": "Source-backed SaveIO.getMeta(DataInputStream) state from SaveIO.java."
+    },
+    "source_save_io_write_options_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_write_options_state",
+      "source_slice": "N2735",
+      "keys": {
+        "file_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "    public static void write(Fi file, SaveOptions options){",
+          "rule": "Save file path (Fi descriptor).",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_options_state"
+          ]
+        },
+        "options": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+          "rule": "SaveOptions descriptor passed through.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_options_state"
+          ]
+        },
+        "write_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+          "rule": "Precomputed flag: the stream write throws.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_options_state"
+          ]
+        },
+        "write_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+          "rule": "Write error text when it throws.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOWriteOptionsProof",
+      "rule": "Source-backed SaveIO.write(Fi, SaveOptions) state from SaveIO.java."
+    },
+    "source_save_io_write_options_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_write_options_state",
+      "source_slice": "N2735",
+      "keys": {
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "    public static void write(Fi file, SaveOptions options){",
+          "rule": "Save file path echoed.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_options_state"
+          ]
+        },
+        "options": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+          "rule": "Options identity preserved.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_options_state"
+          ]
+        },
+        "stream_kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+          "rule": "Deflater stream kind wrapping the file write.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_options_state"
+          ]
+        },
+        "append": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+          "rule": "file.write append flag, always false.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_options_state"
+          ]
+        },
+        "buffer_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+          "rule": "Vars.bufferSize, 8192.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_options_state"
+          ]
+        },
+        "delegate": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+          "rule": "Callee descriptor: write(OutputStream, SaveOptions).",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_options_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+          "rule": "Throw pass-through flag.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_options_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+          "rule": "Error text, empty on success.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOWriteOptionsProof",
+      "rule": "Source-backed SaveIO.write(Fi, SaveOptions) state from SaveIO.java."
+    },
+    "source_save_io_write_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_write_state",
+      "source_slice": "N2735",
+      "keys": {
+        "file_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "    public static void write(Fi file){",
+          "rule": "Save file path (Fi descriptor).",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_state"
+          ]
+        },
+        "write_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(file, new SaveOptions());",
+          "rule": "Precomputed flag: the stream write throws.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_state"
+          ]
+        },
+        "write_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(file, new SaveOptions());",
+          "rule": "Write error text when it throws.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOWriteProof",
+      "rule": "Source-backed SaveIO.write(Fi) state from SaveIO.java."
+    },
+    "source_save_io_write_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_write_state",
+      "source_slice": "N2735",
+      "keys": {
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "    public static void write(Fi file){",
+          "rule": "Save file path echoed.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_state"
+          ]
+        },
+        "options": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(file, new SaveOptions());",
+          "rule": "Fresh default SaveOptions descriptor.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_state"
+          ]
+        },
+        "options_default": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(file, new SaveOptions());",
+          "rule": "Options came from the no-arg constructor.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_state"
+          ]
+        },
+        "stream_kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(file, new SaveOptions());",
+          "rule": "Deflater stream kind from the sibling.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_state"
+          ]
+        },
+        "append": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(file, new SaveOptions());",
+          "rule": "file.write append flag, always false.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_state"
+          ]
+        },
+        "buffer_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(file, new SaveOptions());",
+          "rule": "Vars.bufferSize, 8192.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_state"
+          ]
+        },
+        "delegate": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(file, new SaveOptions());",
+          "rule": "Callee descriptor from the sibling.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(file, new SaveOptions());",
+          "rule": "Throw pass-through flag.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        write(file, new SaveOptions());",
+          "rule": "Error text, empty on success.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOWriteProof",
+      "rule": "Source-backed SaveIO.write(Fi) state from SaveIO.java."
+    },
+    "source_save_io_load_name_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_load_name_state",
+      "source_slice": "N2735",
+      "keys": {
+        "save_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        load(saveDirectory.child(saveName + \".msav\"));",
+          "rule": "Save directory path precomputed.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_load_name_state"
+          ]
+        },
+        "save_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "    public static void load(String saveName) throws SaveException{",
+          "rule": "Save name without extension.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_load_name_state"
+          ]
+        },
+        "load_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "    public static void load(String saveName) throws SaveException{",
+          "rule": "Precomputed flag: load(Fi) throws SaveException.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_load_name_state"
+          ]
+        },
+        "load_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "    public static void load(String saveName) throws SaveException{",
+          "rule": "SaveException cause text when it throws.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_load_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOLoadNameProof",
+      "rule": "Source-backed SaveIO.load(String) state from SaveIO.java."
+    },
+    "source_save_io_load_name_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_load_name_state",
+      "source_slice": "N2735",
+      "keys": {
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        load(saveDirectory.child(saveName + \".msav\"));",
+          "rule": "Child path with hardcoded .msav extension.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_load_name_state"
+          ]
+        },
+        "save_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "    public static void load(String saveName) throws SaveException{",
+          "rule": "Save name echoed.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_load_name_state"
+          ]
+        },
+        "delegate": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        load(saveDirectory.child(saveName + \".msav\"));",
+          "rule": "Callee descriptor: load(Fi).",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_load_name_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "    public static void load(String saveName) throws SaveException{",
+          "rule": "SaveException pass-through flag.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_load_name_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "    public static void load(String saveName) throws SaveException{",
+          "rule": "Error text, empty on success.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_load_name_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOLoadNameProof",
+      "rule": "Source-backed SaveIO.load(String) state from SaveIO.java."
     }
   },
   "version": 1

@@ -264394,6 +264394,1014 @@
         "test_reference_graph_and_actual_c08_save_io_is_save_file_valid"
       ],
       "runtime_proof": "/root/C08SaveIOIsSaveFileValidProof"
+    },
+    "source_save_io_is_save_valid_stream_state_input.meta_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_is_save_valid_stream_state",
+      "godot_symbol": "source_save_io_is_save_valid_stream_state_input.meta_throws",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.isSaveValid(DataInputStream)",
+      "java_expr": "            getMeta(stream);",
+      "rule": "Precomputed flag: getMeta(stream) throws.",
+      "tests": [
+        "test_c08_save_io_is_save_valid_stream_registration",
+        "test_all_c08_save_io_is_save_valid_stream_input_evidence_is_exact",
+        "test_save_io_is_save_valid_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_is_save_valid_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIOIsSaveValidStreamProof"
+    },
+    "source_save_io_is_save_valid_stream_state_result.valid": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_is_save_valid_stream_state",
+      "godot_symbol": "source_save_io_is_save_valid_stream_state_result.valid",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.isSaveValid(DataInputStream)",
+      "java_expr": "            return true;",
+      "rule": "True when getMeta completes, false on any throwable.",
+      "tests": [
+        "test_c08_save_io_is_save_valid_stream_registration",
+        "test_all_c08_save_io_is_save_valid_stream_input_evidence_is_exact",
+        "test_save_io_is_save_valid_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_is_save_valid_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIOIsSaveValidStreamProof"
+    },
+    "source_save_io_is_save_valid_stream_state_result.caught_throwable": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_is_save_valid_stream_state",
+      "godot_symbol": "source_save_io_is_save_valid_stream_state_result.caught_throwable",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.isSaveValid(DataInputStream)",
+      "java_expr": "        }catch(Throwable e){",
+      "rule": "True when the catch branch was taken.",
+      "tests": [
+        "test_c08_save_io_is_save_valid_stream_registration",
+        "test_all_c08_save_io_is_save_valid_stream_input_evidence_is_exact",
+        "test_save_io_is_save_valid_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_is_save_valid_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIOIsSaveValidStreamProof"
+    },
+    "source_save_io_is_save_valid_stream_state_result.meta_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_is_save_valid_stream_state",
+      "godot_symbol": "source_save_io_is_save_valid_stream_state_result.meta_checked",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.isSaveValid(DataInputStream)",
+      "java_expr": "            getMeta(stream);",
+      "rule": "getMeta is always attempted.",
+      "tests": [
+        "test_c08_save_io_is_save_valid_stream_registration",
+        "test_all_c08_save_io_is_save_valid_stream_input_evidence_is_exact",
+        "test_save_io_is_save_valid_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_is_save_valid_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIOIsSaveValidStreamProof"
+    },
+    "source_save_io_get_meta_state_input.file_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_state",
+      "godot_symbol": "source_save_io_get_meta_state_input.file_path",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(Fi)",
+      "java_expr": "    public static SaveMeta getMeta(Fi file){",
+      "rule": "Save file path (Fi descriptor).",
+      "tests": [
+        "test_c08_save_io_get_meta_registration",
+        "test_all_c08_save_io_get_meta_input_evidence_is_exact",
+        "test_save_io_get_meta_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaProof"
+    },
+    "source_save_io_get_meta_state_input.backup_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_state",
+      "godot_symbol": "source_save_io_get_meta_state_input.backup_path",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(Fi)",
+      "java_expr": "            return getMeta(getBackupStream(file));",
+      "rule": "Backup sibling path precomputed by backupFileFor frame.",
+      "tests": [
+        "test_c08_save_io_get_meta_registration",
+        "test_all_c08_save_io_get_meta_input_evidence_is_exact",
+        "test_save_io_get_meta_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaProof"
+    },
+    "source_save_io_get_meta_state_input.file_meta": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_state",
+      "godot_symbol": "source_save_io_get_meta_state_input.file_meta",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(Fi)",
+      "java_expr": "            return getMeta(getStream(file));",
+      "rule": "Precomputed SaveMeta descriptor from the file branch.",
+      "tests": [
+        "test_c08_save_io_get_meta_registration",
+        "test_all_c08_save_io_get_meta_input_evidence_is_exact",
+        "test_save_io_get_meta_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaProof"
+    },
+    "source_save_io_get_meta_state_input.file_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_state",
+      "godot_symbol": "source_save_io_get_meta_state_input.file_throws",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(Fi)",
+      "java_expr": "        }catch(Throwable e){",
+      "rule": "Precomputed flag: file branch throws.",
+      "tests": [
+        "test_c08_save_io_get_meta_registration",
+        "test_all_c08_save_io_get_meta_input_evidence_is_exact",
+        "test_save_io_get_meta_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaProof"
+    },
+    "source_save_io_get_meta_state_input.file_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_state",
+      "godot_symbol": "source_save_io_get_meta_state_input.file_error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(Fi)",
+      "java_expr": "            Log.err(e);",
+      "rule": "File-branch error text logged via Log.err.",
+      "tests": [
+        "test_c08_save_io_get_meta_registration",
+        "test_all_c08_save_io_get_meta_input_evidence_is_exact",
+        "test_save_io_get_meta_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaProof"
+    },
+    "source_save_io_get_meta_state_input.backup_meta": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_state",
+      "godot_symbol": "source_save_io_get_meta_state_input.backup_meta",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(Fi)",
+      "java_expr": "            return getMeta(getBackupStream(file));",
+      "rule": "Precomputed SaveMeta descriptor from the backup branch.",
+      "tests": [
+        "test_c08_save_io_get_meta_registration",
+        "test_all_c08_save_io_get_meta_input_evidence_is_exact",
+        "test_save_io_get_meta_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaProof"
+    },
+    "source_save_io_get_meta_state_input.backup_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_state",
+      "godot_symbol": "source_save_io_get_meta_state_input.backup_throws",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(Fi)",
+      "java_expr": "            return getMeta(getBackupStream(file));",
+      "rule": "Precomputed flag: backup branch throws (propagates).",
+      "tests": [
+        "test_c08_save_io_get_meta_registration",
+        "test_all_c08_save_io_get_meta_input_evidence_is_exact",
+        "test_save_io_get_meta_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaProof"
+    },
+    "source_save_io_get_meta_state_input.backup_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_state",
+      "godot_symbol": "source_save_io_get_meta_state_input.backup_error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(Fi)",
+      "java_expr": "            return getMeta(getBackupStream(file));",
+      "rule": "Backup-branch error text when it propagates.",
+      "tests": [
+        "test_c08_save_io_get_meta_registration",
+        "test_all_c08_save_io_get_meta_input_evidence_is_exact",
+        "test_save_io_get_meta_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaProof"
+    },
+    "source_save_io_get_meta_state_result.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_state",
+      "godot_symbol": "source_save_io_get_meta_state_result.file",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(Fi)",
+      "java_expr": "    public static SaveMeta getMeta(Fi file){",
+      "rule": "Save file path echoed.",
+      "tests": [
+        "test_c08_save_io_get_meta_registration",
+        "test_all_c08_save_io_get_meta_input_evidence_is_exact",
+        "test_save_io_get_meta_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaProof"
+    },
+    "source_save_io_get_meta_state_result.backup_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_state",
+      "godot_symbol": "source_save_io_get_meta_state_result.backup_file",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(Fi)",
+      "java_expr": "            return getMeta(getBackupStream(file));",
+      "rule": "Backup path echoed.",
+      "tests": [
+        "test_c08_save_io_get_meta_registration",
+        "test_all_c08_save_io_get_meta_input_evidence_is_exact",
+        "test_save_io_get_meta_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaProof"
+    },
+    "source_save_io_get_meta_state_result.meta": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_state",
+      "godot_symbol": "source_save_io_get_meta_state_result.meta",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(Fi)",
+      "java_expr": "            return getMeta(getStream(file));",
+      "rule": "Meta from the branch that succeeded, identity preserved; null when backup throws.",
+      "tests": [
+        "test_c08_save_io_get_meta_registration",
+        "test_all_c08_save_io_get_meta_input_evidence_is_exact",
+        "test_save_io_get_meta_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaProof"
+    },
+    "source_save_io_get_meta_state_result.source": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_state",
+      "godot_symbol": "source_save_io_get_meta_state_result.source",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(Fi)",
+      "java_expr": "            return getMeta(getBackupStream(file));",
+      "rule": "Branch that produced the meta: file or backup.",
+      "tests": [
+        "test_c08_save_io_get_meta_registration",
+        "test_all_c08_save_io_get_meta_input_evidence_is_exact",
+        "test_save_io_get_meta_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaProof"
+    },
+    "source_save_io_get_meta_state_result.logged_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_state",
+      "godot_symbol": "source_save_io_get_meta_state_result.logged_error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(Fi)",
+      "java_expr": "            Log.err(e);",
+      "rule": "Error passed to Log.err, empty when the file branch succeeds.",
+      "tests": [
+        "test_c08_save_io_get_meta_registration",
+        "test_all_c08_save_io_get_meta_input_evidence_is_exact",
+        "test_save_io_get_meta_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaProof"
+    },
+    "source_save_io_get_meta_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_state",
+      "godot_symbol": "source_save_io_get_meta_state_result.throws",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(Fi)",
+      "java_expr": "        }catch(Throwable e){",
+      "rule": "True only when the backup branch also throws.",
+      "tests": [
+        "test_c08_save_io_get_meta_registration",
+        "test_all_c08_save_io_get_meta_input_evidence_is_exact",
+        "test_save_io_get_meta_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaProof"
+    },
+    "source_save_io_get_meta_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_state",
+      "godot_symbol": "source_save_io_get_meta_state_result.error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(Fi)",
+      "java_expr": "            return getMeta(getBackupStream(file));",
+      "rule": "Propagated backup error text, empty on success.",
+      "tests": [
+        "test_c08_save_io_get_meta_registration",
+        "test_all_c08_save_io_get_meta_input_evidence_is_exact",
+        "test_save_io_get_meta_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaProof"
+    },
+    "source_save_io_get_meta_stream_state_input.header_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_stream_state",
+      "godot_symbol": "source_save_io_get_meta_stream_state_input.header_error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(DataInputStream)",
+      "java_expr": "            readHeader(stream);",
+      "rule": "Precomputed readHeader IOException message, empty when the header matches.",
+      "tests": [
+        "test_c08_save_io_get_meta_stream_registration",
+        "test_all_c08_save_io_get_meta_stream_input_evidence_is_exact",
+        "test_save_io_get_meta_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaStreamProof"
+    },
+    "source_save_io_get_meta_stream_state_input.version": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_stream_state",
+      "godot_symbol": "source_save_io_get_meta_stream_state_input.version",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(DataInputStream)",
+      "java_expr": "            int version = stream.readInt();",
+      "rule": "Version int read after the header.",
+      "tests": [
+        "test_c08_save_io_get_meta_stream_registration",
+        "test_all_c08_save_io_get_meta_stream_input_evidence_is_exact",
+        "test_save_io_get_meta_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaStreamProof"
+    },
+    "source_save_io_get_meta_stream_state_input.version_known": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_stream_state",
+      "godot_symbol": "source_save_io_get_meta_stream_state_input.version_known",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(DataInputStream)",
+      "java_expr": "            SaveVersion ver = versions.get(version);",
+      "rule": "Precomputed flag: versions map contains the version.",
+      "tests": [
+        "test_c08_save_io_get_meta_stream_registration",
+        "test_all_c08_save_io_get_meta_stream_input_evidence_is_exact",
+        "test_save_io_get_meta_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaStreamProof"
+    },
+    "source_save_io_get_meta_stream_state_input.meta": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_stream_state",
+      "godot_symbol": "source_save_io_get_meta_stream_state_input.meta",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(DataInputStream)",
+      "java_expr": "            SaveMeta meta = ver.getMeta(stream);",
+      "rule": "Precomputed SaveMeta descriptor from ver.getMeta.",
+      "tests": [
+        "test_c08_save_io_get_meta_stream_registration",
+        "test_all_c08_save_io_get_meta_stream_input_evidence_is_exact",
+        "test_save_io_get_meta_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaStreamProof"
+    },
+    "source_save_io_get_meta_stream_state_input.meta_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_stream_state",
+      "godot_symbol": "source_save_io_get_meta_stream_state_input.meta_throws",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(DataInputStream)",
+      "java_expr": "            SaveMeta meta = ver.getMeta(stream);",
+      "rule": "Precomputed flag: ver.getMeta throws IOException.",
+      "tests": [
+        "test_c08_save_io_get_meta_stream_registration",
+        "test_all_c08_save_io_get_meta_stream_input_evidence_is_exact",
+        "test_save_io_get_meta_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaStreamProof"
+    },
+    "source_save_io_get_meta_stream_state_input.meta_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_stream_state",
+      "godot_symbol": "source_save_io_get_meta_stream_state_input.meta_error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(DataInputStream)",
+      "java_expr": "        }catch(IOException e){",
+      "rule": "ver.getMeta IOException message when it throws.",
+      "tests": [
+        "test_c08_save_io_get_meta_stream_registration",
+        "test_all_c08_save_io_get_meta_stream_input_evidence_is_exact",
+        "test_save_io_get_meta_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaStreamProof"
+    },
+    "source_save_io_get_meta_stream_state_result.meta": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_stream_state",
+      "godot_symbol": "source_save_io_get_meta_stream_state_result.meta",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(DataInputStream)",
+      "java_expr": "            return meta;",
+      "rule": "Meta on success, identity preserved; null on any throw.",
+      "tests": [
+        "test_c08_save_io_get_meta_stream_registration",
+        "test_all_c08_save_io_get_meta_stream_input_evidence_is_exact",
+        "test_save_io_get_meta_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaStreamProof"
+    },
+    "source_save_io_get_meta_stream_state_result.version": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_stream_state",
+      "godot_symbol": "source_save_io_get_meta_stream_state_result.version",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(DataInputStream)",
+      "java_expr": "            int version = stream.readInt();",
+      "rule": "Version echoed.",
+      "tests": [
+        "test_c08_save_io_get_meta_stream_registration",
+        "test_all_c08_save_io_get_meta_stream_input_evidence_is_exact",
+        "test_save_io_get_meta_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaStreamProof"
+    },
+    "source_save_io_get_meta_stream_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_stream_state",
+      "godot_symbol": "source_save_io_get_meta_stream_state_result.throws",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(DataInputStream)",
+      "java_expr": "            throw new RuntimeException(e);",
+      "rule": "True when any IOException branch is taken.",
+      "tests": [
+        "test_c08_save_io_get_meta_stream_registration",
+        "test_all_c08_save_io_get_meta_stream_input_evidence_is_exact",
+        "test_save_io_get_meta_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaStreamProof"
+    },
+    "source_save_io_get_meta_stream_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_stream_state",
+      "godot_symbol": "source_save_io_get_meta_stream_state_result.error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(DataInputStream)",
+      "java_expr": "            throw new RuntimeException(e);",
+      "rule": "RuntimeException-wrapped message, empty on success.",
+      "tests": [
+        "test_c08_save_io_get_meta_stream_registration",
+        "test_all_c08_save_io_get_meta_stream_input_evidence_is_exact",
+        "test_save_io_get_meta_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaStreamProof"
+    },
+    "source_save_io_get_meta_stream_state_result.stream_closed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_get_meta_stream_state",
+      "godot_symbol": "source_save_io_get_meta_stream_state_result.stream_closed",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.getMeta(DataInputStream)",
+      "java_expr": "            stream.close();",
+      "rule": "Close runs only after ver.getMeta succeeds.",
+      "tests": [
+        "test_c08_save_io_get_meta_stream_registration",
+        "test_all_c08_save_io_get_meta_stream_input_evidence_is_exact",
+        "test_save_io_get_meta_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaStreamProof"
+    },
+    "source_save_io_write_options_state_input.file_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_options_state",
+      "godot_symbol": "source_save_io_write_options_state_input.file_path",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi, SaveOptions)",
+      "java_expr": "    public static void write(Fi file, SaveOptions options){",
+      "rule": "Save file path (Fi descriptor).",
+      "tests": [
+        "test_c08_save_io_write_options_registration",
+        "test_all_c08_save_io_write_options_input_evidence_is_exact",
+        "test_save_io_write_options_state",
+        "test_reference_graph_and_actual_c08_save_io_write_options"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteOptionsProof"
+    },
+    "source_save_io_write_options_state_input.options": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_options_state",
+      "godot_symbol": "source_save_io_write_options_state_input.options",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi, SaveOptions)",
+      "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+      "rule": "SaveOptions descriptor passed through.",
+      "tests": [
+        "test_c08_save_io_write_options_registration",
+        "test_all_c08_save_io_write_options_input_evidence_is_exact",
+        "test_save_io_write_options_state",
+        "test_reference_graph_and_actual_c08_save_io_write_options"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteOptionsProof"
+    },
+    "source_save_io_write_options_state_input.write_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_options_state",
+      "godot_symbol": "source_save_io_write_options_state_input.write_throws",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi, SaveOptions)",
+      "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+      "rule": "Precomputed flag: the stream write throws.",
+      "tests": [
+        "test_c08_save_io_write_options_registration",
+        "test_all_c08_save_io_write_options_input_evidence_is_exact",
+        "test_save_io_write_options_state",
+        "test_reference_graph_and_actual_c08_save_io_write_options"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteOptionsProof"
+    },
+    "source_save_io_write_options_state_input.write_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_options_state",
+      "godot_symbol": "source_save_io_write_options_state_input.write_error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi, SaveOptions)",
+      "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+      "rule": "Write error text when it throws.",
+      "tests": [
+        "test_c08_save_io_write_options_registration",
+        "test_all_c08_save_io_write_options_input_evidence_is_exact",
+        "test_save_io_write_options_state",
+        "test_reference_graph_and_actual_c08_save_io_write_options"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteOptionsProof"
+    },
+    "source_save_io_write_options_state_result.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_options_state",
+      "godot_symbol": "source_save_io_write_options_state_result.file",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi, SaveOptions)",
+      "java_expr": "    public static void write(Fi file, SaveOptions options){",
+      "rule": "Save file path echoed.",
+      "tests": [
+        "test_c08_save_io_write_options_registration",
+        "test_all_c08_save_io_write_options_input_evidence_is_exact",
+        "test_save_io_write_options_state",
+        "test_reference_graph_and_actual_c08_save_io_write_options"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteOptionsProof"
+    },
+    "source_save_io_write_options_state_result.options": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_options_state",
+      "godot_symbol": "source_save_io_write_options_state_result.options",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi, SaveOptions)",
+      "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+      "rule": "Options identity preserved.",
+      "tests": [
+        "test_c08_save_io_write_options_registration",
+        "test_all_c08_save_io_write_options_input_evidence_is_exact",
+        "test_save_io_write_options_state",
+        "test_reference_graph_and_actual_c08_save_io_write_options"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteOptionsProof"
+    },
+    "source_save_io_write_options_state_result.stream_kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_options_state",
+      "godot_symbol": "source_save_io_write_options_state_result.stream_kind",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi, SaveOptions)",
+      "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+      "rule": "Deflater stream kind wrapping the file write.",
+      "tests": [
+        "test_c08_save_io_write_options_registration",
+        "test_all_c08_save_io_write_options_input_evidence_is_exact",
+        "test_save_io_write_options_state",
+        "test_reference_graph_and_actual_c08_save_io_write_options"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteOptionsProof"
+    },
+    "source_save_io_write_options_state_result.append": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_options_state",
+      "godot_symbol": "source_save_io_write_options_state_result.append",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi, SaveOptions)",
+      "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+      "rule": "file.write append flag, always false.",
+      "tests": [
+        "test_c08_save_io_write_options_registration",
+        "test_all_c08_save_io_write_options_input_evidence_is_exact",
+        "test_save_io_write_options_state",
+        "test_reference_graph_and_actual_c08_save_io_write_options"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteOptionsProof"
+    },
+    "source_save_io_write_options_state_result.buffer_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_options_state",
+      "godot_symbol": "source_save_io_write_options_state_result.buffer_size",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi, SaveOptions)",
+      "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+      "rule": "Vars.bufferSize, 8192.",
+      "tests": [
+        "test_c08_save_io_write_options_registration",
+        "test_all_c08_save_io_write_options_input_evidence_is_exact",
+        "test_save_io_write_options_state",
+        "test_reference_graph_and_actual_c08_save_io_write_options"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteOptionsProof"
+    },
+    "source_save_io_write_options_state_result.delegate": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_options_state",
+      "godot_symbol": "source_save_io_write_options_state_result.delegate",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi, SaveOptions)",
+      "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+      "rule": "Callee descriptor: write(OutputStream, SaveOptions).",
+      "tests": [
+        "test_c08_save_io_write_options_registration",
+        "test_all_c08_save_io_write_options_input_evidence_is_exact",
+        "test_save_io_write_options_state",
+        "test_reference_graph_and_actual_c08_save_io_write_options"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteOptionsProof"
+    },
+    "source_save_io_write_options_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_options_state",
+      "godot_symbol": "source_save_io_write_options_state_result.throws",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi, SaveOptions)",
+      "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+      "rule": "Throw pass-through flag.",
+      "tests": [
+        "test_c08_save_io_write_options_registration",
+        "test_all_c08_save_io_write_options_input_evidence_is_exact",
+        "test_save_io_write_options_state",
+        "test_reference_graph_and_actual_c08_save_io_write_options"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteOptionsProof"
+    },
+    "source_save_io_write_options_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_options_state",
+      "godot_symbol": "source_save_io_write_options_state_result.error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi, SaveOptions)",
+      "java_expr": "        write(new FastDeflaterOutputStream(file.write(false, bufferSize)), options);",
+      "rule": "Error text, empty on success.",
+      "tests": [
+        "test_c08_save_io_write_options_registration",
+        "test_all_c08_save_io_write_options_input_evidence_is_exact",
+        "test_save_io_write_options_state",
+        "test_reference_graph_and_actual_c08_save_io_write_options"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteOptionsProof"
+    },
+    "source_save_io_write_state_input.file_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_state",
+      "godot_symbol": "source_save_io_write_state_input.file_path",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi)",
+      "java_expr": "    public static void write(Fi file){",
+      "rule": "Save file path (Fi descriptor).",
+      "tests": [
+        "test_c08_save_io_write_registration",
+        "test_all_c08_save_io_write_input_evidence_is_exact",
+        "test_save_io_write_state",
+        "test_reference_graph_and_actual_c08_save_io_write"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteProof"
+    },
+    "source_save_io_write_state_input.write_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_state",
+      "godot_symbol": "source_save_io_write_state_input.write_throws",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi)",
+      "java_expr": "        write(file, new SaveOptions());",
+      "rule": "Precomputed flag: the stream write throws.",
+      "tests": [
+        "test_c08_save_io_write_registration",
+        "test_all_c08_save_io_write_input_evidence_is_exact",
+        "test_save_io_write_state",
+        "test_reference_graph_and_actual_c08_save_io_write"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteProof"
+    },
+    "source_save_io_write_state_input.write_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_state",
+      "godot_symbol": "source_save_io_write_state_input.write_error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi)",
+      "java_expr": "        write(file, new SaveOptions());",
+      "rule": "Write error text when it throws.",
+      "tests": [
+        "test_c08_save_io_write_registration",
+        "test_all_c08_save_io_write_input_evidence_is_exact",
+        "test_save_io_write_state",
+        "test_reference_graph_and_actual_c08_save_io_write"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteProof"
+    },
+    "source_save_io_write_state_result.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_state",
+      "godot_symbol": "source_save_io_write_state_result.file",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi)",
+      "java_expr": "    public static void write(Fi file){",
+      "rule": "Save file path echoed.",
+      "tests": [
+        "test_c08_save_io_write_registration",
+        "test_all_c08_save_io_write_input_evidence_is_exact",
+        "test_save_io_write_state",
+        "test_reference_graph_and_actual_c08_save_io_write"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteProof"
+    },
+    "source_save_io_write_state_result.options": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_state",
+      "godot_symbol": "source_save_io_write_state_result.options",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi)",
+      "java_expr": "        write(file, new SaveOptions());",
+      "rule": "Fresh default SaveOptions descriptor.",
+      "tests": [
+        "test_c08_save_io_write_registration",
+        "test_all_c08_save_io_write_input_evidence_is_exact",
+        "test_save_io_write_state",
+        "test_reference_graph_and_actual_c08_save_io_write"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteProof"
+    },
+    "source_save_io_write_state_result.options_default": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_state",
+      "godot_symbol": "source_save_io_write_state_result.options_default",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi)",
+      "java_expr": "        write(file, new SaveOptions());",
+      "rule": "Options came from the no-arg constructor.",
+      "tests": [
+        "test_c08_save_io_write_registration",
+        "test_all_c08_save_io_write_input_evidence_is_exact",
+        "test_save_io_write_state",
+        "test_reference_graph_and_actual_c08_save_io_write"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteProof"
+    },
+    "source_save_io_write_state_result.stream_kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_state",
+      "godot_symbol": "source_save_io_write_state_result.stream_kind",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi)",
+      "java_expr": "        write(file, new SaveOptions());",
+      "rule": "Deflater stream kind from the sibling.",
+      "tests": [
+        "test_c08_save_io_write_registration",
+        "test_all_c08_save_io_write_input_evidence_is_exact",
+        "test_save_io_write_state",
+        "test_reference_graph_and_actual_c08_save_io_write"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteProof"
+    },
+    "source_save_io_write_state_result.append": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_state",
+      "godot_symbol": "source_save_io_write_state_result.append",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi)",
+      "java_expr": "        write(file, new SaveOptions());",
+      "rule": "file.write append flag, always false.",
+      "tests": [
+        "test_c08_save_io_write_registration",
+        "test_all_c08_save_io_write_input_evidence_is_exact",
+        "test_save_io_write_state",
+        "test_reference_graph_and_actual_c08_save_io_write"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteProof"
+    },
+    "source_save_io_write_state_result.buffer_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_state",
+      "godot_symbol": "source_save_io_write_state_result.buffer_size",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi)",
+      "java_expr": "        write(file, new SaveOptions());",
+      "rule": "Vars.bufferSize, 8192.",
+      "tests": [
+        "test_c08_save_io_write_registration",
+        "test_all_c08_save_io_write_input_evidence_is_exact",
+        "test_save_io_write_state",
+        "test_reference_graph_and_actual_c08_save_io_write"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteProof"
+    },
+    "source_save_io_write_state_result.delegate": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_state",
+      "godot_symbol": "source_save_io_write_state_result.delegate",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi)",
+      "java_expr": "        write(file, new SaveOptions());",
+      "rule": "Callee descriptor from the sibling.",
+      "tests": [
+        "test_c08_save_io_write_registration",
+        "test_all_c08_save_io_write_input_evidence_is_exact",
+        "test_save_io_write_state",
+        "test_reference_graph_and_actual_c08_save_io_write"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteProof"
+    },
+    "source_save_io_write_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_state",
+      "godot_symbol": "source_save_io_write_state_result.throws",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi)",
+      "java_expr": "        write(file, new SaveOptions());",
+      "rule": "Throw pass-through flag.",
+      "tests": [
+        "test_c08_save_io_write_registration",
+        "test_all_c08_save_io_write_input_evidence_is_exact",
+        "test_save_io_write_state",
+        "test_reference_graph_and_actual_c08_save_io_write"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteProof"
+    },
+    "source_save_io_write_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_state",
+      "godot_symbol": "source_save_io_write_state_result.error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(Fi)",
+      "java_expr": "        write(file, new SaveOptions());",
+      "rule": "Error text, empty on success.",
+      "tests": [
+        "test_c08_save_io_write_registration",
+        "test_all_c08_save_io_write_input_evidence_is_exact",
+        "test_save_io_write_state",
+        "test_reference_graph_and_actual_c08_save_io_write"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteProof"
+    },
+    "source_save_io_load_name_state_input.save_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_name_state",
+      "godot_symbol": "source_save_io_load_name_state_input.save_directory",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(String)",
+      "java_expr": "        load(saveDirectory.child(saveName + \".msav\"));",
+      "rule": "Save directory path precomputed.",
+      "tests": [
+        "test_c08_save_io_load_name_registration",
+        "test_all_c08_save_io_load_name_input_evidence_is_exact",
+        "test_save_io_load_name_state",
+        "test_reference_graph_and_actual_c08_save_io_load_name"
+      ],
+      "runtime_proof": "/root/C08SaveIOLoadNameProof"
+    },
+    "source_save_io_load_name_state_input.save_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_name_state",
+      "godot_symbol": "source_save_io_load_name_state_input.save_name",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(String)",
+      "java_expr": "    public static void load(String saveName) throws SaveException{",
+      "rule": "Save name without extension.",
+      "tests": [
+        "test_c08_save_io_load_name_registration",
+        "test_all_c08_save_io_load_name_input_evidence_is_exact",
+        "test_save_io_load_name_state",
+        "test_reference_graph_and_actual_c08_save_io_load_name"
+      ],
+      "runtime_proof": "/root/C08SaveIOLoadNameProof"
+    },
+    "source_save_io_load_name_state_input.load_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_name_state",
+      "godot_symbol": "source_save_io_load_name_state_input.load_throws",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(String)",
+      "java_expr": "    public static void load(String saveName) throws SaveException{",
+      "rule": "Precomputed flag: load(Fi) throws SaveException.",
+      "tests": [
+        "test_c08_save_io_load_name_registration",
+        "test_all_c08_save_io_load_name_input_evidence_is_exact",
+        "test_save_io_load_name_state",
+        "test_reference_graph_and_actual_c08_save_io_load_name"
+      ],
+      "runtime_proof": "/root/C08SaveIOLoadNameProof"
+    },
+    "source_save_io_load_name_state_input.load_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_name_state",
+      "godot_symbol": "source_save_io_load_name_state_input.load_error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(String)",
+      "java_expr": "    public static void load(String saveName) throws SaveException{",
+      "rule": "SaveException cause text when it throws.",
+      "tests": [
+        "test_c08_save_io_load_name_registration",
+        "test_all_c08_save_io_load_name_input_evidence_is_exact",
+        "test_save_io_load_name_state",
+        "test_reference_graph_and_actual_c08_save_io_load_name"
+      ],
+      "runtime_proof": "/root/C08SaveIOLoadNameProof"
+    },
+    "source_save_io_load_name_state_result.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_name_state",
+      "godot_symbol": "source_save_io_load_name_state_result.file",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(String)",
+      "java_expr": "        load(saveDirectory.child(saveName + \".msav\"));",
+      "rule": "Child path with hardcoded .msav extension.",
+      "tests": [
+        "test_c08_save_io_load_name_registration",
+        "test_all_c08_save_io_load_name_input_evidence_is_exact",
+        "test_save_io_load_name_state",
+        "test_reference_graph_and_actual_c08_save_io_load_name"
+      ],
+      "runtime_proof": "/root/C08SaveIOLoadNameProof"
+    },
+    "source_save_io_load_name_state_result.save_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_name_state",
+      "godot_symbol": "source_save_io_load_name_state_result.save_name",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(String)",
+      "java_expr": "    public static void load(String saveName) throws SaveException{",
+      "rule": "Save name echoed.",
+      "tests": [
+        "test_c08_save_io_load_name_registration",
+        "test_all_c08_save_io_load_name_input_evidence_is_exact",
+        "test_save_io_load_name_state",
+        "test_reference_graph_and_actual_c08_save_io_load_name"
+      ],
+      "runtime_proof": "/root/C08SaveIOLoadNameProof"
+    },
+    "source_save_io_load_name_state_result.delegate": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_name_state",
+      "godot_symbol": "source_save_io_load_name_state_result.delegate",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(String)",
+      "java_expr": "        load(saveDirectory.child(saveName + \".msav\"));",
+      "rule": "Callee descriptor: load(Fi).",
+      "tests": [
+        "test_c08_save_io_load_name_registration",
+        "test_all_c08_save_io_load_name_input_evidence_is_exact",
+        "test_save_io_load_name_state",
+        "test_reference_graph_and_actual_c08_save_io_load_name"
+      ],
+      "runtime_proof": "/root/C08SaveIOLoadNameProof"
+    },
+    "source_save_io_load_name_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_name_state",
+      "godot_symbol": "source_save_io_load_name_state_result.throws",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(String)",
+      "java_expr": "    public static void load(String saveName) throws SaveException{",
+      "rule": "SaveException pass-through flag.",
+      "tests": [
+        "test_c08_save_io_load_name_registration",
+        "test_all_c08_save_io_load_name_input_evidence_is_exact",
+        "test_save_io_load_name_state",
+        "test_reference_graph_and_actual_c08_save_io_load_name"
+      ],
+      "runtime_proof": "/root/C08SaveIOLoadNameProof"
+    },
+    "source_save_io_load_name_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_name_state",
+      "godot_symbol": "source_save_io_load_name_state_result.error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(String)",
+      "java_expr": "    public static void load(String saveName) throws SaveException{",
+      "rule": "Error text, empty on success.",
+      "tests": [
+        "test_c08_save_io_load_name_registration",
+        "test_all_c08_save_io_load_name_input_evidence_is_exact",
+        "test_save_io_load_name_state",
+        "test_reference_graph_and_actual_c08_save_io_load_name"
+      ],
+      "runtime_proof": "/root/C08SaveIOLoadNameProof"
     }
   },
   "version": 1

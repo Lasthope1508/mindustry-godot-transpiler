@@ -124481,6 +124481,287 @@
       ],
       "runtime_proof": "/root/C08SaveIOIsSaveFileValidProof",
       "rule": "Source-backed SaveIO.isSaveFileValid(Fi) state from SaveIO.java."
+    },
+    "SourceSaveIOState.source_save_io_is_save_valid_stream_state": {
+      "status": "active",
+      "source_slice": "N2735",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.isSaveValid(DataInputStream)",
+      "params": [
+        {
+          "name": "meta_throws",
+          "type": "bool",
+          "schema": "source_save_io_is_save_valid_stream_state_input.meta_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "valid",
+        "caught_throwable",
+        "meta_checked"
+      ],
+      "tests": [
+        "test_c08_save_io_is_save_valid_stream_registration",
+        "test_all_c08_save_io_is_save_valid_stream_input_evidence_is_exact",
+        "test_save_io_is_save_valid_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_is_save_valid_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIOIsSaveValidStreamProof",
+      "rule": "Source-backed SaveIO.isSaveValid(DataInputStream) state from SaveIO.java."
+    },
+    "SourceSaveIOState.source_save_io_get_meta_state": {
+      "status": "active",
+      "source_slice": "N2735",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.getMeta(Fi)",
+      "params": [
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_save_io_get_meta_state_input.file_path"
+        },
+        {
+          "name": "backup_path",
+          "type": "String",
+          "schema": "source_save_io_get_meta_state_input.backup_path"
+        },
+        {
+          "name": "file_meta",
+          "type": "Variant",
+          "schema": "source_save_io_get_meta_state_input.file_meta"
+        },
+        {
+          "name": "file_throws",
+          "type": "bool",
+          "schema": "source_save_io_get_meta_state_input.file_throws"
+        },
+        {
+          "name": "file_error",
+          "type": "String",
+          "schema": "source_save_io_get_meta_state_input.file_error"
+        },
+        {
+          "name": "backup_meta",
+          "type": "Variant",
+          "schema": "source_save_io_get_meta_state_input.backup_meta"
+        },
+        {
+          "name": "backup_throws",
+          "type": "bool",
+          "schema": "source_save_io_get_meta_state_input.backup_throws"
+        },
+        {
+          "name": "backup_error",
+          "type": "String",
+          "schema": "source_save_io_get_meta_state_input.backup_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file",
+        "backup_file",
+        "meta",
+        "source",
+        "logged_error",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_save_io_get_meta_registration",
+        "test_all_c08_save_io_get_meta_input_evidence_is_exact",
+        "test_save_io_get_meta_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaProof",
+      "rule": "Source-backed SaveIO.getMeta(Fi) state from SaveIO.java."
+    },
+    "SourceSaveIOState.source_save_io_get_meta_stream_state": {
+      "status": "active",
+      "source_slice": "N2735",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.getMeta(DataInputStream)",
+      "params": [
+        {
+          "name": "header_error",
+          "type": "String",
+          "schema": "source_save_io_get_meta_stream_state_input.header_error"
+        },
+        {
+          "name": "version",
+          "type": "int",
+          "schema": "source_save_io_get_meta_stream_state_input.version"
+        },
+        {
+          "name": "version_known",
+          "type": "bool",
+          "schema": "source_save_io_get_meta_stream_state_input.version_known"
+        },
+        {
+          "name": "meta",
+          "type": "Variant",
+          "schema": "source_save_io_get_meta_stream_state_input.meta"
+        },
+        {
+          "name": "meta_throws",
+          "type": "bool",
+          "schema": "source_save_io_get_meta_stream_state_input.meta_throws"
+        },
+        {
+          "name": "meta_error",
+          "type": "String",
+          "schema": "source_save_io_get_meta_stream_state_input.meta_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "meta",
+        "version",
+        "throws",
+        "error",
+        "stream_closed"
+      ],
+      "tests": [
+        "test_c08_save_io_get_meta_stream_registration",
+        "test_all_c08_save_io_get_meta_stream_input_evidence_is_exact",
+        "test_save_io_get_meta_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_get_meta_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetMetaStreamProof",
+      "rule": "Source-backed SaveIO.getMeta(DataInputStream) state from SaveIO.java."
+    },
+    "SourceSaveIOState.source_save_io_write_options_state": {
+      "status": "active",
+      "source_slice": "N2735",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.write(Fi, SaveOptions)",
+      "params": [
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_save_io_write_options_state_input.file_path"
+        },
+        {
+          "name": "options",
+          "type": "Dictionary",
+          "schema": "source_save_io_write_options_state_input.options"
+        },
+        {
+          "name": "write_throws",
+          "type": "bool",
+          "schema": "source_save_io_write_options_state_input.write_throws"
+        },
+        {
+          "name": "write_error",
+          "type": "String",
+          "schema": "source_save_io_write_options_state_input.write_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file",
+        "options",
+        "stream_kind",
+        "append",
+        "buffer_size",
+        "delegate",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_save_io_write_options_registration",
+        "test_all_c08_save_io_write_options_input_evidence_is_exact",
+        "test_save_io_write_options_state",
+        "test_reference_graph_and_actual_c08_save_io_write_options"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteOptionsProof",
+      "rule": "Source-backed SaveIO.write(Fi, SaveOptions) state from SaveIO.java."
+    },
+    "SourceSaveIOState.source_save_io_write_state": {
+      "status": "active",
+      "source_slice": "N2735",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.write(Fi)",
+      "params": [
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_save_io_write_state_input.file_path"
+        },
+        {
+          "name": "write_throws",
+          "type": "bool",
+          "schema": "source_save_io_write_state_input.write_throws"
+        },
+        {
+          "name": "write_error",
+          "type": "String",
+          "schema": "source_save_io_write_state_input.write_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file",
+        "options",
+        "options_default",
+        "stream_kind",
+        "append",
+        "buffer_size",
+        "delegate",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_save_io_write_registration",
+        "test_all_c08_save_io_write_input_evidence_is_exact",
+        "test_save_io_write_state",
+        "test_reference_graph_and_actual_c08_save_io_write"
+      ],
+      "runtime_proof": "/root/C08SaveIOWriteProof",
+      "rule": "Source-backed SaveIO.write(Fi) state from SaveIO.java."
+    },
+    "SourceSaveIOState.source_save_io_load_name_state": {
+      "status": "active",
+      "source_slice": "N2735",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.load(String)",
+      "params": [
+        {
+          "name": "save_directory",
+          "type": "String",
+          "schema": "source_save_io_load_name_state_input.save_directory"
+        },
+        {
+          "name": "save_name",
+          "type": "String",
+          "schema": "source_save_io_load_name_state_input.save_name"
+        },
+        {
+          "name": "load_throws",
+          "type": "bool",
+          "schema": "source_save_io_load_name_state_input.load_throws"
+        },
+        {
+          "name": "load_error",
+          "type": "String",
+          "schema": "source_save_io_load_name_state_input.load_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file",
+        "save_name",
+        "delegate",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_save_io_load_name_registration",
+        "test_all_c08_save_io_load_name_input_evidence_is_exact",
+        "test_save_io_load_name_state",
+        "test_reference_graph_and_actual_c08_save_io_load_name"
+      ],
+      "runtime_proof": "/root/C08SaveIOLoadNameProof",
+      "rule": "Source-backed SaveIO.load(String) state from SaveIO.java."
     }
   },
   "policy": {
