@@ -678,6 +678,18 @@ static func source_administration_ban_player_ip_state(ip: String, state: Diction
 	source_administration_save_state(state)
 	return {"state": state, "modified": true, "banned": true, "event_fired": true}
 
+# Administration.banPlayerID(String) (Administration.java:241-253): an
+# already-banned player returns false; otherwise getCreateInfo creates an
+# absent PlayerInfo, marks it banned, saves and fires the source ban event.
+static func source_administration_ban_player_id_state(id: String, state: Dictionary) -> Dictionary:
+	var player_info: Dictionary = state.get("player_info", {})
+	if player_info.has(id) and bool(player_info[id].get("banned", false)):
+		return {"state": state, "modified": bool(state.get("modified", false)), "banned": false, "event_fired": false}
+	var info := _administration_get_create_info(state, id)
+	info["banned"] = true
+	source_administration_save_state(state)
+	return {"state": state, "modified": true, "banned": true, "event_fired": true}
+
 # Administration player-info transforms (N2696,
 # C8-33 SLOT-B9). Frame extends the N2695 state
 # Dictionary with whitelist: Array and

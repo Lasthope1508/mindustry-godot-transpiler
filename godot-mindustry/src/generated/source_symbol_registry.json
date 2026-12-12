@@ -253269,6 +253269,102 @@
         "test_reference_graph_and_actual_c08_administration_ban_player_ip"
       ],
       "runtime_proof": "/root/C08AdministrationBanPlayerIpProof"
+    },
+    "source_administration_ban_player_id_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_id_state",
+      "godot_symbol": "source_administration_ban_player_id_input.id",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayerID(String)",
+      "java_expr": "    public boolean banPlayerID(String id){",
+      "rule": "Player UUID key into the player_info frame.",
+      "tests": [
+        "test_c08_administration_ban_player_id_registration",
+        "test_all_c08_administration_ban_player_id_input_evidence_is_exact",
+        "test_administration_ban_player_id_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player_id"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerIdProof"
+    },
+    "source_administration_ban_player_id_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_id_state",
+      "godot_symbol": "source_administration_ban_player_id_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayerID(String)",
+      "java_expr": "        getCreateInfo(id).banned = true;",
+      "rule": "Administration state snapshot with player_info and banned fields; mutated in place.",
+      "tests": [
+        "test_c08_administration_ban_player_id_registration",
+        "test_all_c08_administration_ban_player_id_input_evidence_is_exact",
+        "test_administration_ban_player_id_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player_id"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerIdProof"
+    },
+    "source_administration_ban_player_id_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_id_state",
+      "godot_symbol": "source_administration_ban_player_id_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayerID(String)",
+      "java_expr": "        getCreateInfo(id).banned = true;",
+      "rule": "Same state Dictionary with the selected PlayerInfo marked banned.",
+      "tests": [
+        "test_c08_administration_ban_player_id_registration",
+        "test_all_c08_administration_ban_player_id_input_evidence_is_exact",
+        "test_administration_ban_player_id_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player_id"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerIdProof"
+    },
+    "source_administration_ban_player_id_result.modified": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_id_state",
+      "godot_symbol": "source_administration_ban_player_id_result.modified",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayerID(String)",
+      "java_expr": "        save();",
+      "rule": "Modified flag after a newly applied ID ban; duplicate bans preserve the prior flag.",
+      "tests": [
+        "test_c08_administration_ban_player_id_registration",
+        "test_all_c08_administration_ban_player_id_input_evidence_is_exact",
+        "test_administration_ban_player_id_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player_id"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerIdProof"
+    },
+    "source_administration_ban_player_id_result.banned": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_id_state",
+      "godot_symbol": "source_administration_ban_player_id_result.banned",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayerID(String)",
+      "java_expr": "        return true;",
+      "rule": "Whether the ID was newly banned; duplicate ID returns false.",
+      "tests": [
+        "test_c08_administration_ban_player_id_registration",
+        "test_all_c08_administration_ban_player_id_input_evidence_is_exact",
+        "test_administration_ban_player_id_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player_id"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerIdProof"
+    },
+    "source_administration_ban_player_id_result.event_fired": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_id_state",
+      "godot_symbol": "source_administration_ban_player_id_result.event_fired",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayerID(String)",
+      "java_expr": "        Events.fire(new PlayerBanEvent(Groups.player.find(p -> id.equals(p.uuid())), id));",
+      "rule": "Derived proof marker for the source PlayerBanEvent side effect.",
+      "tests": [
+        "test_c08_administration_ban_player_id_registration",
+        "test_all_c08_administration_ban_player_id_input_evidence_is_exact",
+        "test_administration_ban_player_id_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player_id"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerIdProof"
     }
   },
   "version": 1

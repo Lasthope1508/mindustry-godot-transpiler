@@ -119427,6 +119427,21 @@
       ],
       "runtime_proof": "/root/C08AdministrationBanPlayerIpProof",
       "rule": "Source-backed Administration.banPlayerIP(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_ban_player_id_state": {
+      "status": "active",
+      "source_slice": "N3025",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.banPlayerID(String)",
+      "params": [
+        {"name": "id", "type": "String", "schema": "source_administration_ban_player_id_input.id"},
+        {"name": "state", "type": "Dictionary", "schema": "source_administration_ban_player_id_input.state"}
+      ],
+      "return_type": "Dictionary",
+      "return_keys": ["state", "modified", "banned", "event_fired"],
+      "tests": ["test_c08_administration_ban_player_id_registration", "test_all_c08_administration_ban_player_id_input_evidence_is_exact", "test_administration_ban_player_id_state", "test_reference_graph_and_actual_c08_administration_ban_player_id"],
+      "runtime_proof": "/root/C08AdministrationBanPlayerIdProof",
+      "rule": "Source-backed Administration.banPlayerID(String) state from Administration.java."
     }
   },
   "policy": {

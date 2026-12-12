@@ -318673,6 +318673,84 @@
       },
       "runtime_proof": "/root/C08AdministrationBanPlayerIpProof",
       "rule": "Source-backed Administration.banPlayerIP() state from Administration.java."
+    },
+    "source_administration_ban_player_id_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_ban_player_id_state",
+      "source_slice": "N3025",
+      "keys": {
+        "id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public boolean banPlayerID(String id){",
+          "rule": "Player UUID key into the player_info frame.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_id_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        getCreateInfo(id).banned = true;",
+          "rule": "Administration state snapshot with player_info and banned fields; mutated in place.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationBanPlayerIdProof",
+      "rule": "Source-backed Administration.banPlayerID() state from Administration.java."
+    },
+    "source_administration_ban_player_id_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_ban_player_id_state",
+      "source_slice": "N3025",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        getCreateInfo(id).banned = true;",
+          "rule": "Same state Dictionary with the selected PlayerInfo marked banned.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_id_state"
+          ]
+        },
+        "modified": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        save();",
+          "rule": "Modified flag after a newly applied ID ban; duplicate bans preserve the prior flag.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_id_state"
+          ]
+        },
+        "banned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return true;",
+          "rule": "Whether the ID was newly banned; duplicate ID returns false.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_id_state"
+          ]
+        },
+        "event_fired": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        Events.fire(new PlayerBanEvent(Groups.player.find(p -> id.equals(p.uuid())), id));",
+          "rule": "Derived proof marker for the source PlayerBanEvent side effect.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationBanPlayerIdProof",
+      "rule": "Source-backed Administration.banPlayerID() state from Administration.java."
     }
   },
   "version": 1

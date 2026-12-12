@@ -142210,6 +142210,44 @@
         "The remaining four Administration Tier-C methods are separate Windows slices and are not claimed by this register script.",
         "CANONICAL-ONLY: no java_source is under /type/, so no mirror contract is created in the type JSONs."
       ]
+    },
+    "N3025": {
+      "status": "done",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_class": "mindustry.net.Administration",
+      "java_method": "Administration.banPlayerID(String)",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_id_state",
+      "exact_exprs": [
+        "public class Administration{",
+        "    public boolean banPlayerID(String id){",
+        "        if(playerInfo.containsKey(id) && playerInfo.get(id).banned)",
+        "            return false;",
+        "        getCreateInfo(id).banned = true;",
+        "        save();",
+        "        Events.fire(new PlayerBanEvent(Groups.player.find(p -> id.equals(p.uuid())), id));",
+        "        return true;"
+      ],
+      "source_symbols": [
+        "source_administration_ban_player_id_input.id",
+        "source_administration_ban_player_id_input.state",
+        "source_administration_ban_player_id_result.state",
+        "source_administration_ban_player_id_result.modified",
+        "source_administration_ban_player_id_result.banned",
+        "source_administration_ban_player_id_result.event_fired"
+      ],
+      "tests": [
+        "test_c08_administration_ban_player_id_registration",
+        "test_all_c08_administration_ban_player_id_input_evidence_is_exact",
+        "test_administration_ban_player_id_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player_id"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerIdProof",
+      "deferred_exprs": [
+        "Administration.banPlayerID() source settings backend is represented by the persisted result flag; the Godot adapter does not write host Core.settings.",
+        "Administration.banPlayerID() exact source expressions are registered and independently verified against Administration.java.",
+        "The remaining four Administration Tier-C methods are separate Windows slices and are not claimed by this register script.",
+        "CANONICAL-ONLY: no java_source is under /type/, so no mirror contract is created in the type JSONs."
+      ]
     }
   },
   "version": 1

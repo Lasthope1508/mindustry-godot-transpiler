@@ -1,0 +1,12 @@
+{
+  "slice": "N3025",
+  "method": "Administration.banPlayerID(String)",
+  "tested_source": "93e68cc6282c65151c956cc88e5f33252fe95e29",
+  "engine": "4.6.2.stable.official.71f334935",
+  "tests": 3,
+  "subtests": 7,
+  "passed": true,
+  "matches": true,
+  "runtime_errors": [],
+  "port_7777": "free before run and released after"
+}
