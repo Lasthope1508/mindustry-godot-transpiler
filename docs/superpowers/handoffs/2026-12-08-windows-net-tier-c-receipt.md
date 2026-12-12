@@ -29,11 +29,14 @@ Các owner/reservation được giữ:
 Cụm `Administration` gồm đúng 5 method sau (đối chiếu
 `mindustry-upstream/core/src/mindustry/net/Administration.java` với ledger):
 
-- `Administration.banPlayer(String uuid)`
 - `Administration.banPlayerIP(String ip)`
 - `Administration.banPlayerID(String id)`
 - `Administration.unbanPlayerIP(String ip)`
 - `Administration.unbanPlayerID(String id)`
+- `Administration.forceSave()`
+
+`Administration.banPlayer(String uuid)` là wrapper gọi `banPlayerID` rồi
+`banPlayerIP`, nên không tính là method thứ năm của inventory Tier C.
 
 Đây là danh sách tên để chốt ranh giới bàn giao; chưa cấp N, chưa claim
 FREE/PASS/credit. Các method này giữ nguyên event/save side effects của Java
