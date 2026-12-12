@@ -130,6 +130,32 @@ static func source_type_io_read_abilities_array_state(length: int, abilities: Ar
 static func source_type_io_read_abilities_state(length: int) -> Dictionary:
 	return {"abilities": []}
 
+# TypeIO.writeUnit (N2713, TypeIO.java:386-396):
+# public static void writeUnit(Writes write, Unit unit){
+# write.b(unit == null ? 0 : unit instanceof BlockUnitc ? 1 : 2);
+# if(unit instanceof BlockUnitc){ write.i(((BlockUnitc)unit).tile().pos()); }
+# else if(unit == null){ write.i(0); }
+# else{ write.i(unit.id); } }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# null is tolerated: tag byte 0 then int 0. A
+# BlockUnitc writes tag 1 then tile pos as int;
+# any other unit writes tag 2 then unit id as
+# int, narrowed to signed 32-bit. The
+# instanceof test is false for null and the tag
+# ternary tests null first, so is_block_unit is
+# ignored when is_null.
+static func source_type_io_write_unit_state(is_null: bool, is_block_unit: bool, tile_pos: int, unit_id: int) -> Dictionary:
+	if is_null:
+		return {"ops": [["b", 0], ["i", 0]]}
+	if is_block_unit:
+		return {"ops": [["b", 1], ["i", wrapi(tile_pos, -2147483648, 2147483648)]]}
+	return {"ops": [["b", 2], ["i", wrapi(unit_id, -2147483648, 2147483648)]]}
+
 # TypeIO.writeCommand (N2711, TypeIO.java:413-415):
 # public static void writeCommand(Writes write, @Nullable UnitCommand command){
 # write.b(command == null ? 255 : command.id);
@@ -565,6 +591,74 @@ static func source_type_io_read_vec2_vec2_state(base_x: float, base_y: float, fx
 static func source_type_io_read_vec2_state(fx: float, fy: float) -> Dictionary:
 	return {"x": fx, "y": fy}
 
+# TypeIO.writeStatus (N2713, TypeIO.java:917-941):
+# public static void writeStatus(Writes write, StatusEntry entry){
+# write.s(entry.effect.id); write.f(entry.time);
+# if(entry.effect.dynamic){
+# write.b((entry.damageMultiplier != 1f ? (1 << 0) : 0) |
+# (entry.healthMultiplier != 1f ? (1 << 1) : 0) |
+# (entry.speedMultiplier != 1f ? (1 << 2) : 0) |
+# (entry.reloadMultiplier != 1f ? (1 << 3) : 0) |
+# (entry.buildSpeedMultiplier != 1f ? (1 << 4) : 0) |
+# (entry.dragMultiplier != 1f ? (1 << 5) : 0) |
+# (entry.armorOverride >= 0f ? (1 << 6) : 0));
+# if(entry.damageMultiplier != 1f) write.f(entry.damageMultiplier);
+# ... same pattern health/speed/reload/buildSpeed/drag ...
+# if(entry.armorOverride >= 0f) write.f(entry.armorOverride); } }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# no null check: a null entry or null effect
+# throws on entry.effect.id before any op,
+# modeled as ops=[] plus throws=true.
+# Otherwise short effect id then float time;
+# only when dynamic, a flag byte then the
+# flagged floats in flag order. Boundaries are
+# faithful: a multiplier of exactly 1 clears
+# its bit, NaN sets it, armor_override of
+# exactly 0 (and negative zero) sets bit 6.
+# Effect id narrows to signed short; floats
+# narrow to float32.
+static func source_type_io_write_status_state(is_null: bool, effect_is_null: bool, effect_id: int, time: float, dynamic: bool, damage_multiplier: float, health_multiplier: float, speed_multiplier: float, reload_multiplier: float, build_speed_multiplier: float, drag_multiplier: float, armor_override: float) -> Dictionary:
+	if is_null or effect_is_null:
+		return {"ops": [], "throws": true}
+	var ops: Array = [["s", wrapi(effect_id, -32768, 32768)], ["f", PackedFloat32Array([time])[0]]]
+	if dynamic:
+		var flags: int = 0
+		if damage_multiplier != 1.0:
+			flags |= 1 << 0
+		if health_multiplier != 1.0:
+			flags |= 1 << 1
+		if speed_multiplier != 1.0:
+			flags |= 1 << 2
+		if reload_multiplier != 1.0:
+			flags |= 1 << 3
+		if build_speed_multiplier != 1.0:
+			flags |= 1 << 4
+		if drag_multiplier != 1.0:
+			flags |= 1 << 5
+		if armor_override >= 0.0:
+			flags |= 1 << 6
+		ops.append(["b", flags])
+		if damage_multiplier != 1.0:
+			ops.append(["f", PackedFloat32Array([damage_multiplier])[0]])
+		if health_multiplier != 1.0:
+			ops.append(["f", PackedFloat32Array([health_multiplier])[0]])
+		if speed_multiplier != 1.0:
+			ops.append(["f", PackedFloat32Array([speed_multiplier])[0]])
+		if reload_multiplier != 1.0:
+			ops.append(["f", PackedFloat32Array([reload_multiplier])[0]])
+		if build_speed_multiplier != 1.0:
+			ops.append(["f", PackedFloat32Array([build_speed_multiplier])[0]])
+		if drag_multiplier != 1.0:
+			ops.append(["f", PackedFloat32Array([drag_multiplier])[0]])
+		if armor_override >= 0.0:
+			ops.append(["f", PackedFloat32Array([armor_override])[0]])
+	return {"ops": ops, "throws": false}
+
 # TypeIO.readStatus(Reads) (TypeIO.java:944-964):
 #     public static StatusEntry readStatus(Reads read){
 #         short id = read.s();
@@ -603,6 +697,28 @@ static func source_type_io_read_status_state(effect_name: Variant, time: float, 
 		"armor_override": armor_override if dynamic and (flags & 64) != 0 else -1.0,
 	}
 
+# TypeIO.writeItems (N2713, TypeIO.java:966-969):
+# public static void writeItems(Writes write, ItemStack stack){
+# writeItem(write, stack.item); write.i(stack.amount); }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# no null check on the stack: a null stack
+# throws on stack.item before any op, modeled
+# as ops=[] plus throws=true. A non-null stack
+# delegates to writeItem (ported N2712): a null
+# item writes short -1, colliding with item id
+# -1 faithfully; then amount as int. Item id
+# narrows to signed short, amount to signed
+# 32-bit.
+static func source_type_io_write_items_state(is_null: bool, item_is_null: bool, item_id: int, amount: int) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	return {"ops": [["s", -1 if item_is_null else wrapi(item_id, -32768, 32768)], ["i", wrapi(amount, -2147483648, 2147483648)]], "throws": false}
+
 # TypeIO.readItems(Reads, ItemStack) (TypeIO.java:971-972):
 #     public static ItemStack readItems(Reads read, ItemStack stack){
 #         return stack.set(readItem(read), read.i());
@@ -622,6 +738,36 @@ static func source_type_io_read_items_item_stack_state(item: String, amount: int
 static func source_type_io_read_items_state(item: String, amount: int) -> Dictionary:
 	return {"item": item, "amount": amount}
 
+# TypeIO.writeItemStacks (N2713, TypeIO.java:979-984):
+# public static void writeItemStacks(Writes write, ItemStack[] stacks){
+# write.s(stacks.length);
+# for(ItemStack stack : stacks){ writeItems(write, stack); } }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# no null check on the array: a null array
+# throws on stacks.length before any op,
+# modeled as ops=[] plus throws=true. The
+# length prefix narrows to signed short while
+# every element still rides; each element
+# delegates to writeItems (this slice): a null
+# element throws mid-stream after the length
+# prefix and prior elements, modeled as the
+# partial ops plus throws=true.
+static func source_type_io_write_item_stacks_state(is_null: bool, stacks: Array) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	var ops: Array = [["s", wrapi(stacks.size(), -32768, 32768)]]
+	for stack in stacks:
+		if stack.get("is_null", false):
+			return {"ops": ops, "throws": true}
+		ops.append(["s", -1 if stack.get("item_is_null", false) else wrapi(stack.get("item_id", 0), -32768, 32768)])
+		ops.append(["i", wrapi(stack.get("amount", 0), -2147483648, 2147483648)])
+	return {"ops": ops, "throws": false}
+
 # TypeIO.readItemStacks(Reads) (TypeIO.java:986-992):
 #     public static ItemStack[] readItemStacks(Reads read){
 #         short count = read.s();
@@ -637,6 +783,38 @@ static func source_type_io_read_items_state(item: String, amount: int) -> Dictio
 # readItems(Reads) result dict {"item", "amount"}.
 static func source_type_io_read_item_stacks_state(count: int, stacks: Array) -> Dictionary:
 	return {"stacks": stacks}
+
+# TypeIO.writeLiquidStacks (N2713, TypeIO.java:994-1000):
+# public static void writeLiquidStacks(Writes write, LiquidStack[] stacks){
+# write.s(stacks.length);
+# for(LiquidStack stack : stacks){
+# writeLiquid(write, stack.liquid); write.f(stack.amount); } }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# no null check on the array: a null array
+# throws on stacks.length before any op,
+# modeled as ops=[] plus throws=true. The
+# length prefix narrows to signed short; each
+# element delegates to writeLiquid (ported
+# N2712: a null liquid writes short -1) then
+# amount as float32. A null element throws
+# mid-stream after the length prefix and prior
+# elements, modeled as the partial ops plus
+# throws=true.
+static func source_type_io_write_liquid_stacks_state(is_null: bool, stacks: Array) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	var ops: Array = [["s", wrapi(stacks.size(), -32768, 32768)]]
+	for stack in stacks:
+		if stack.get("is_null", false):
+			return {"ops": ops, "throws": true}
+		ops.append(["s", -1 if stack.get("liquid_is_null", false) else wrapi(stack.get("liquid_id", 0), -32768, 32768)])
+		ops.append(["f", PackedFloat32Array([stack.get("amount", 0.0)])[0]])
+	return {"ops": ops, "throws": false}
 
 # TypeIO.readLiquidStacks(Reads) (TypeIO.java:1002-1010):
 #     public static LiquidStack[] readLiquidStacks(Reads read){
@@ -801,6 +979,38 @@ static func source_type_io_read_color_state(rgba: int) -> Dictionary:
 # for frame fidelity only.
 static func source_type_io_read_color_color_state(rgba: int, cr: float, cg: float, cb: float, ca: float) -> Dictionary:
 	return {"r": float((rgba >> 24) & 0xff) / 255.0, "g": float((rgba >> 16) & 0xff) / 255.0, "b": float((rgba >> 8) & 0xff) / 255.0, "a": float(rgba & 0xff) / 255.0}
+
+# TypeIO.writeIntSeq (N2713, TypeIO.java:1056-1061):
+# public static void writeIntSeq(Writes write, IntSeq seq){
+# write.i(seq.size);
+# for(int i = 0; i < seq.size; i++){ write.i(seq.items[i]); } }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# no null check: a null seq throws on seq.size
+# before any op, modeled as ops=[] plus
+# throws=true. The size prefix is a full int
+# (no short narrowing, unlike the stack
+# arrays); the loop writes the first size
+# backing elements, each narrowed to signed
+# 32-bit. Size past the backing array throws
+# mid-stream, modeled as partial ops plus
+# throws=true; negative size writes only the
+# prefix.
+static func source_type_io_write_int_seq_state(is_null: bool, size: int, items: Array) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	var ops: Array = [["i", wrapi(size, -2147483648, 2147483648)]]
+	var i: int = 0
+	while i < size:
+		if i >= items.size():
+			return {"ops": ops, "throws": true}
+		ops.append(["i", wrapi(items[i], -2147483648, 2147483648)])
+		i += 1
+	return {"ops": ops, "throws": false}
 
 # TypeIO.readIntSeq(Reads) (TypeIO.java:1063-1071):
 #     public static IntSeq readIntSeq(Reads read){

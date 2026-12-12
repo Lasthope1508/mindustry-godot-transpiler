@@ -250042,6 +250042,614 @@
         "test_reference_graph_and_actual_c08_type_io_write_vec2"
       ],
       "runtime_proof": "/root/C08TypeIOWriteVec2Proof"
+    },
+    "source_type_io_write_unit_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_unit_state",
+      "godot_symbol": "source_type_io_write_unit_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeUnit(Writes, Unit)",
+      "java_expr": "        write.b(unit == null ? 0 : unit instanceof BlockUnitc ? 1 : 2);",
+      "rule": "Frame input for TypeIO.writeUnit(Writes, Unit): true models a null unit",
+      "tests": [
+        "test_c08_type_io_write_unit_registration",
+        "test_all_c08_type_io_write_unit_input_evidence_is_exact",
+        "test_type_io_write_unit_state",
+        "test_reference_graph_and_actual_c08_type_io_write_unit"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteUnitProof"
+    },
+    "source_type_io_write_unit_state_input.is_block_unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_unit_state",
+      "godot_symbol": "source_type_io_write_unit_state_input.is_block_unit",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeUnit(Writes, Unit)",
+      "java_expr": "        write.b(unit == null ? 0 : unit instanceof BlockUnitc ? 1 : 2);",
+      "rule": "Frame input for TypeIO.writeUnit(Writes, Unit): true models unit instanceof BlockUnitc",
+      "tests": [
+        "test_c08_type_io_write_unit_registration",
+        "test_all_c08_type_io_write_unit_input_evidence_is_exact",
+        "test_type_io_write_unit_state",
+        "test_reference_graph_and_actual_c08_type_io_write_unit"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteUnitProof"
+    },
+    "source_type_io_write_unit_state_input.tile_pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_unit_state",
+      "godot_symbol": "source_type_io_write_unit_state_input.tile_pos",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeUnit(Writes, Unit)",
+      "java_expr": "            write.i(((BlockUnitc)unit).tile().pos());",
+      "rule": "Frame input for TypeIO.writeUnit(Writes, Unit): precomputed ((BlockUnitc)unit).tile().pos()",
+      "tests": [
+        "test_c08_type_io_write_unit_registration",
+        "test_all_c08_type_io_write_unit_input_evidence_is_exact",
+        "test_type_io_write_unit_state",
+        "test_reference_graph_and_actual_c08_type_io_write_unit"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteUnitProof"
+    },
+    "source_type_io_write_unit_state_input.unit_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_unit_state",
+      "godot_symbol": "source_type_io_write_unit_state_input.unit_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeUnit(Writes, Unit)",
+      "java_expr": "            write.i(unit.id);",
+      "rule": "Frame input for TypeIO.writeUnit(Writes, Unit): precomputed unit.id",
+      "tests": [
+        "test_c08_type_io_write_unit_registration",
+        "test_all_c08_type_io_write_unit_input_evidence_is_exact",
+        "test_type_io_write_unit_state",
+        "test_reference_graph_and_actual_c08_type_io_write_unit"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteUnitProof"
+    },
+    "source_type_io_write_unit_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_unit_state",
+      "godot_symbol": "source_type_io_write_unit_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeUnit(Writes, Unit)",
+      "java_expr": "        write.b(unit == null ? 0 : unit instanceof BlockUnitc ? 1 : 2);",
+      "rule": "Result of TypeIO.writeUnit(Writes, Unit): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i/f/str/bytes) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_unit_registration",
+        "test_all_c08_type_io_write_unit_input_evidence_is_exact",
+        "test_type_io_write_unit_state",
+        "test_reference_graph_and_actual_c08_type_io_write_unit"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteUnitProof"
+    },
+    "source_type_io_write_items_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_items_state",
+      "godot_symbol": "source_type_io_write_items_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeItems(Writes, ItemStack)",
+      "java_expr": "        writeItem(write, stack.item);",
+      "rule": "Frame input for TypeIO.writeItems(Writes, ItemStack): true models a null stack",
+      "tests": [
+        "test_c08_type_io_write_items_registration",
+        "test_all_c08_type_io_write_items_input_evidence_is_exact",
+        "test_type_io_write_items_state",
+        "test_reference_graph_and_actual_c08_type_io_write_items"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteItemsProof"
+    },
+    "source_type_io_write_items_state_input.item_is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_items_state",
+      "godot_symbol": "source_type_io_write_items_state_input.item_is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeItems(Writes, ItemStack)",
+      "java_expr": "        writeItem(write, stack.item);",
+      "rule": "Frame input for TypeIO.writeItems(Writes, ItemStack): true models stack.item == null",
+      "tests": [
+        "test_c08_type_io_write_items_registration",
+        "test_all_c08_type_io_write_items_input_evidence_is_exact",
+        "test_type_io_write_items_state",
+        "test_reference_graph_and_actual_c08_type_io_write_items"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteItemsProof"
+    },
+    "source_type_io_write_items_state_input.item_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_items_state",
+      "godot_symbol": "source_type_io_write_items_state_input.item_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeItems(Writes, ItemStack)",
+      "java_expr": "        writeItem(write, stack.item);",
+      "rule": "Frame input for TypeIO.writeItems(Writes, ItemStack): precomputed stack.item.id",
+      "tests": [
+        "test_c08_type_io_write_items_registration",
+        "test_all_c08_type_io_write_items_input_evidence_is_exact",
+        "test_type_io_write_items_state",
+        "test_reference_graph_and_actual_c08_type_io_write_items"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteItemsProof"
+    },
+    "source_type_io_write_items_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_items_state",
+      "godot_symbol": "source_type_io_write_items_state_input.amount",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeItems(Writes, ItemStack)",
+      "java_expr": "        write.i(stack.amount);",
+      "rule": "Frame input for TypeIO.writeItems(Writes, ItemStack): precomputed stack.amount",
+      "tests": [
+        "test_c08_type_io_write_items_registration",
+        "test_all_c08_type_io_write_items_input_evidence_is_exact",
+        "test_type_io_write_items_state",
+        "test_reference_graph_and_actual_c08_type_io_write_items"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteItemsProof"
+    },
+    "source_type_io_write_items_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_items_state",
+      "godot_symbol": "source_type_io_write_items_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeItems(Writes, ItemStack)",
+      "java_expr": "        writeItem(write, stack.item);",
+      "rule": "Result of TypeIO.writeItems(Writes, ItemStack): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i/f/str/bytes) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_items_registration",
+        "test_all_c08_type_io_write_items_input_evidence_is_exact",
+        "test_type_io_write_items_state",
+        "test_reference_graph_and_actual_c08_type_io_write_items"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteItemsProof"
+    },
+    "source_type_io_write_items_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_items_state",
+      "godot_symbol": "source_type_io_write_items_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeItems(Writes, ItemStack)",
+      "java_expr": "        writeItem(write, stack.item);",
+      "rule": "Result of TypeIO.writeItems(Writes, ItemStack): true when the Java body throws (NullPointerException/ArrayIndexOutOfBounds) -- ops then holds the partial ops written before the throw.",
+      "tests": [
+        "test_c08_type_io_write_items_registration",
+        "test_all_c08_type_io_write_items_input_evidence_is_exact",
+        "test_type_io_write_items_state",
+        "test_reference_graph_and_actual_c08_type_io_write_items"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteItemsProof"
+    },
+    "source_type_io_write_item_stacks_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_item_stacks_state",
+      "godot_symbol": "source_type_io_write_item_stacks_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeItemStacks(Writes, ItemStack[])",
+      "java_expr": "        write.s(stacks.length);",
+      "rule": "Frame input for TypeIO.writeItemStacks(Writes, ItemStack[]): true models a null stacks array",
+      "tests": [
+        "test_c08_type_io_write_item_stacks_registration",
+        "test_all_c08_type_io_write_item_stacks_input_evidence_is_exact",
+        "test_type_io_write_item_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_write_item_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteItemStacksProof"
+    },
+    "source_type_io_write_item_stacks_state_input.stacks": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_item_stacks_state",
+      "godot_symbol": "source_type_io_write_item_stacks_state_input.stacks",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeItemStacks(Writes, ItemStack[])",
+      "java_expr": "            writeItems(write, stack);",
+      "rule": "Frame input for TypeIO.writeItemStacks(Writes, ItemStack[]): precomputed stack dicts {is_null, item_is_null, item_id, amount} in array order",
+      "tests": [
+        "test_c08_type_io_write_item_stacks_registration",
+        "test_all_c08_type_io_write_item_stacks_input_evidence_is_exact",
+        "test_type_io_write_item_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_write_item_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteItemStacksProof"
+    },
+    "source_type_io_write_item_stacks_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_item_stacks_state",
+      "godot_symbol": "source_type_io_write_item_stacks_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeItemStacks(Writes, ItemStack[])",
+      "java_expr": "        write.s(stacks.length);",
+      "rule": "Result of TypeIO.writeItemStacks(Writes, ItemStack[]): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i/f/str/bytes) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_item_stacks_registration",
+        "test_all_c08_type_io_write_item_stacks_input_evidence_is_exact",
+        "test_type_io_write_item_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_write_item_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteItemStacksProof"
+    },
+    "source_type_io_write_item_stacks_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_item_stacks_state",
+      "godot_symbol": "source_type_io_write_item_stacks_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeItemStacks(Writes, ItemStack[])",
+      "java_expr": "        write.s(stacks.length);",
+      "rule": "Result of TypeIO.writeItemStacks(Writes, ItemStack[]): true when the Java body throws (NullPointerException/ArrayIndexOutOfBounds) -- ops then holds the partial ops written before the throw.",
+      "tests": [
+        "test_c08_type_io_write_item_stacks_registration",
+        "test_all_c08_type_io_write_item_stacks_input_evidence_is_exact",
+        "test_type_io_write_item_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_write_item_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteItemStacksProof"
+    },
+    "source_type_io_write_liquid_stacks_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_liquid_stacks_state",
+      "godot_symbol": "source_type_io_write_liquid_stacks_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeLiquidStacks(Writes, LiquidStack[])",
+      "java_expr": "        write.s(stacks.length);",
+      "rule": "Frame input for TypeIO.writeLiquidStacks(Writes, LiquidStack[]): true models a null stacks array",
+      "tests": [
+        "test_c08_type_io_write_liquid_stacks_registration",
+        "test_all_c08_type_io_write_liquid_stacks_input_evidence_is_exact",
+        "test_type_io_write_liquid_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_write_liquid_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteLiquidStacksProof"
+    },
+    "source_type_io_write_liquid_stacks_state_input.stacks": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_liquid_stacks_state",
+      "godot_symbol": "source_type_io_write_liquid_stacks_state_input.stacks",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeLiquidStacks(Writes, LiquidStack[])",
+      "java_expr": "            writeLiquid(write, stack.liquid);",
+      "rule": "Frame input for TypeIO.writeLiquidStacks(Writes, LiquidStack[]): precomputed stack dicts {is_null, liquid_is_null, liquid_id, amount} in array order",
+      "tests": [
+        "test_c08_type_io_write_liquid_stacks_registration",
+        "test_all_c08_type_io_write_liquid_stacks_input_evidence_is_exact",
+        "test_type_io_write_liquid_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_write_liquid_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteLiquidStacksProof"
+    },
+    "source_type_io_write_liquid_stacks_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_liquid_stacks_state",
+      "godot_symbol": "source_type_io_write_liquid_stacks_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeLiquidStacks(Writes, LiquidStack[])",
+      "java_expr": "        write.s(stacks.length);",
+      "rule": "Result of TypeIO.writeLiquidStacks(Writes, LiquidStack[]): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i/f/str/bytes) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_liquid_stacks_registration",
+        "test_all_c08_type_io_write_liquid_stacks_input_evidence_is_exact",
+        "test_type_io_write_liquid_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_write_liquid_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteLiquidStacksProof"
+    },
+    "source_type_io_write_liquid_stacks_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_liquid_stacks_state",
+      "godot_symbol": "source_type_io_write_liquid_stacks_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeLiquidStacks(Writes, LiquidStack[])",
+      "java_expr": "        write.s(stacks.length);",
+      "rule": "Result of TypeIO.writeLiquidStacks(Writes, LiquidStack[]): true when the Java body throws (NullPointerException/ArrayIndexOutOfBounds) -- ops then holds the partial ops written before the throw.",
+      "tests": [
+        "test_c08_type_io_write_liquid_stacks_registration",
+        "test_all_c08_type_io_write_liquid_stacks_input_evidence_is_exact",
+        "test_type_io_write_liquid_stacks_state",
+        "test_reference_graph_and_actual_c08_type_io_write_liquid_stacks"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteLiquidStacksProof"
+    },
+    "source_type_io_write_int_seq_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_int_seq_state",
+      "godot_symbol": "source_type_io_write_int_seq_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeIntSeq(Writes, IntSeq)",
+      "java_expr": "        write.i(seq.size);",
+      "rule": "Frame input for TypeIO.writeIntSeq(Writes, IntSeq): true models a null seq",
+      "tests": [
+        "test_c08_type_io_write_int_seq_registration",
+        "test_all_c08_type_io_write_int_seq_input_evidence_is_exact",
+        "test_type_io_write_int_seq_state",
+        "test_reference_graph_and_actual_c08_type_io_write_int_seq"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteIntSeqProof"
+    },
+    "source_type_io_write_int_seq_state_input.size": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_int_seq_state",
+      "godot_symbol": "source_type_io_write_int_seq_state_input.size",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeIntSeq(Writes, IntSeq)",
+      "java_expr": "        write.i(seq.size);",
+      "rule": "Frame input for TypeIO.writeIntSeq(Writes, IntSeq): precomputed seq.size",
+      "tests": [
+        "test_c08_type_io_write_int_seq_registration",
+        "test_all_c08_type_io_write_int_seq_input_evidence_is_exact",
+        "test_type_io_write_int_seq_state",
+        "test_reference_graph_and_actual_c08_type_io_write_int_seq"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteIntSeqProof"
+    },
+    "source_type_io_write_int_seq_state_input.items": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_int_seq_state",
+      "godot_symbol": "source_type_io_write_int_seq_state_input.items",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeIntSeq(Writes, IntSeq)",
+      "java_expr": "            write.i(seq.items[i]);",
+      "rule": "Frame input for TypeIO.writeIntSeq(Writes, IntSeq): precomputed seq.items backing array",
+      "tests": [
+        "test_c08_type_io_write_int_seq_registration",
+        "test_all_c08_type_io_write_int_seq_input_evidence_is_exact",
+        "test_type_io_write_int_seq_state",
+        "test_reference_graph_and_actual_c08_type_io_write_int_seq"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteIntSeqProof"
+    },
+    "source_type_io_write_int_seq_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_int_seq_state",
+      "godot_symbol": "source_type_io_write_int_seq_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeIntSeq(Writes, IntSeq)",
+      "java_expr": "        write.i(seq.size);",
+      "rule": "Result of TypeIO.writeIntSeq(Writes, IntSeq): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i/f/str/bytes) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_int_seq_registration",
+        "test_all_c08_type_io_write_int_seq_input_evidence_is_exact",
+        "test_type_io_write_int_seq_state",
+        "test_reference_graph_and_actual_c08_type_io_write_int_seq"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteIntSeqProof"
+    },
+    "source_type_io_write_int_seq_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_int_seq_state",
+      "godot_symbol": "source_type_io_write_int_seq_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeIntSeq(Writes, IntSeq)",
+      "java_expr": "        write.i(seq.size);",
+      "rule": "Result of TypeIO.writeIntSeq(Writes, IntSeq): true when the Java body throws (NullPointerException/ArrayIndexOutOfBounds) -- ops then holds the partial ops written before the throw.",
+      "tests": [
+        "test_c08_type_io_write_int_seq_registration",
+        "test_all_c08_type_io_write_int_seq_input_evidence_is_exact",
+        "test_type_io_write_int_seq_state",
+        "test_reference_graph_and_actual_c08_type_io_write_int_seq"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteIntSeqProof"
+    },
+    "source_type_io_write_status_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_status_state",
+      "godot_symbol": "source_type_io_write_status_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeStatus(Writes, StatusEntry)",
+      "java_expr": "        write.s(entry.effect.id);",
+      "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): true models a null entry",
+      "tests": [
+        "test_c08_type_io_write_status_registration",
+        "test_all_c08_type_io_write_status_input_evidence_is_exact",
+        "test_type_io_write_status_state",
+        "test_reference_graph_and_actual_c08_type_io_write_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStatusProof"
+    },
+    "source_type_io_write_status_state_input.effect_is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_status_state",
+      "godot_symbol": "source_type_io_write_status_state_input.effect_is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeStatus(Writes, StatusEntry)",
+      "java_expr": "        write.s(entry.effect.id);",
+      "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): true models entry.effect == null",
+      "tests": [
+        "test_c08_type_io_write_status_registration",
+        "test_all_c08_type_io_write_status_input_evidence_is_exact",
+        "test_type_io_write_status_state",
+        "test_reference_graph_and_actual_c08_type_io_write_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStatusProof"
+    },
+    "source_type_io_write_status_state_input.effect_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_status_state",
+      "godot_symbol": "source_type_io_write_status_state_input.effect_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeStatus(Writes, StatusEntry)",
+      "java_expr": "        write.s(entry.effect.id);",
+      "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.effect.id",
+      "tests": [
+        "test_c08_type_io_write_status_registration",
+        "test_all_c08_type_io_write_status_input_evidence_is_exact",
+        "test_type_io_write_status_state",
+        "test_reference_graph_and_actual_c08_type_io_write_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStatusProof"
+    },
+    "source_type_io_write_status_state_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_status_state",
+      "godot_symbol": "source_type_io_write_status_state_input.time",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeStatus(Writes, StatusEntry)",
+      "java_expr": "        write.f(entry.time);",
+      "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.time",
+      "tests": [
+        "test_c08_type_io_write_status_registration",
+        "test_all_c08_type_io_write_status_input_evidence_is_exact",
+        "test_type_io_write_status_state",
+        "test_reference_graph_and_actual_c08_type_io_write_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStatusProof"
+    },
+    "source_type_io_write_status_state_input.dynamic": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_status_state",
+      "godot_symbol": "source_type_io_write_status_state_input.dynamic",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeStatus(Writes, StatusEntry)",
+      "java_expr": "        if(entry.effect.dynamic){",
+      "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.effect.dynamic",
+      "tests": [
+        "test_c08_type_io_write_status_registration",
+        "test_all_c08_type_io_write_status_input_evidence_is_exact",
+        "test_type_io_write_status_state",
+        "test_reference_graph_and_actual_c08_type_io_write_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStatusProof"
+    },
+    "source_type_io_write_status_state_input.damage_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_status_state",
+      "godot_symbol": "source_type_io_write_status_state_input.damage_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeStatus(Writes, StatusEntry)",
+      "java_expr": "            if(entry.damageMultiplier != 1f) write.f(entry.damageMultiplier);",
+      "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.damageMultiplier",
+      "tests": [
+        "test_c08_type_io_write_status_registration",
+        "test_all_c08_type_io_write_status_input_evidence_is_exact",
+        "test_type_io_write_status_state",
+        "test_reference_graph_and_actual_c08_type_io_write_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStatusProof"
+    },
+    "source_type_io_write_status_state_input.health_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_status_state",
+      "godot_symbol": "source_type_io_write_status_state_input.health_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeStatus(Writes, StatusEntry)",
+      "java_expr": "            if(entry.healthMultiplier != 1f) write.f(entry.healthMultiplier);",
+      "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.healthMultiplier",
+      "tests": [
+        "test_c08_type_io_write_status_registration",
+        "test_all_c08_type_io_write_status_input_evidence_is_exact",
+        "test_type_io_write_status_state",
+        "test_reference_graph_and_actual_c08_type_io_write_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStatusProof"
+    },
+    "source_type_io_write_status_state_input.speed_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_status_state",
+      "godot_symbol": "source_type_io_write_status_state_input.speed_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeStatus(Writes, StatusEntry)",
+      "java_expr": "            if(entry.speedMultiplier != 1f) write.f(entry.speedMultiplier);",
+      "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.speedMultiplier",
+      "tests": [
+        "test_c08_type_io_write_status_registration",
+        "test_all_c08_type_io_write_status_input_evidence_is_exact",
+        "test_type_io_write_status_state",
+        "test_reference_graph_and_actual_c08_type_io_write_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStatusProof"
+    },
+    "source_type_io_write_status_state_input.reload_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_status_state",
+      "godot_symbol": "source_type_io_write_status_state_input.reload_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeStatus(Writes, StatusEntry)",
+      "java_expr": "            if(entry.reloadMultiplier != 1f) write.f(entry.reloadMultiplier);",
+      "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.reloadMultiplier",
+      "tests": [
+        "test_c08_type_io_write_status_registration",
+        "test_all_c08_type_io_write_status_input_evidence_is_exact",
+        "test_type_io_write_status_state",
+        "test_reference_graph_and_actual_c08_type_io_write_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStatusProof"
+    },
+    "source_type_io_write_status_state_input.build_speed_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_status_state",
+      "godot_symbol": "source_type_io_write_status_state_input.build_speed_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeStatus(Writes, StatusEntry)",
+      "java_expr": "            if(entry.buildSpeedMultiplier != 1f) write.f(entry.buildSpeedMultiplier);",
+      "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.buildSpeedMultiplier",
+      "tests": [
+        "test_c08_type_io_write_status_registration",
+        "test_all_c08_type_io_write_status_input_evidence_is_exact",
+        "test_type_io_write_status_state",
+        "test_reference_graph_and_actual_c08_type_io_write_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStatusProof"
+    },
+    "source_type_io_write_status_state_input.drag_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_status_state",
+      "godot_symbol": "source_type_io_write_status_state_input.drag_multiplier",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeStatus(Writes, StatusEntry)",
+      "java_expr": "            if(entry.dragMultiplier != 1f) write.f(entry.dragMultiplier);",
+      "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.dragMultiplier",
+      "tests": [
+        "test_c08_type_io_write_status_registration",
+        "test_all_c08_type_io_write_status_input_evidence_is_exact",
+        "test_type_io_write_status_state",
+        "test_reference_graph_and_actual_c08_type_io_write_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStatusProof"
+    },
+    "source_type_io_write_status_state_input.armor_override": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_status_state",
+      "godot_symbol": "source_type_io_write_status_state_input.armor_override",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeStatus(Writes, StatusEntry)",
+      "java_expr": "            if(entry.armorOverride >= 0f) write.f(entry.armorOverride);",
+      "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.armorOverride",
+      "tests": [
+        "test_c08_type_io_write_status_registration",
+        "test_all_c08_type_io_write_status_input_evidence_is_exact",
+        "test_type_io_write_status_state",
+        "test_reference_graph_and_actual_c08_type_io_write_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStatusProof"
+    },
+    "source_type_io_write_status_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_status_state",
+      "godot_symbol": "source_type_io_write_status_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeStatus(Writes, StatusEntry)",
+      "java_expr": "        write.s(entry.effect.id);",
+      "rule": "Result of TypeIO.writeStatus(Writes, StatusEntry): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i/f/str/bytes) of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_status_registration",
+        "test_all_c08_type_io_write_status_input_evidence_is_exact",
+        "test_type_io_write_status_state",
+        "test_reference_graph_and_actual_c08_type_io_write_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStatusProof"
+    },
+    "source_type_io_write_status_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_status_state",
+      "godot_symbol": "source_type_io_write_status_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeStatus(Writes, StatusEntry)",
+      "java_expr": "        write.s(entry.effect.id);",
+      "rule": "Result of TypeIO.writeStatus(Writes, StatusEntry): true when the Java body throws (NullPointerException/ArrayIndexOutOfBounds) -- ops then holds the partial ops written before the throw.",
+      "tests": [
+        "test_c08_type_io_write_status_registration",
+        "test_all_c08_type_io_write_status_input_evidence_is_exact",
+        "test_type_io_write_status_state",
+        "test_reference_graph_and_actual_c08_type_io_write_status"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStatusProof"
     }
   },
   "version": 1

@@ -317318,6 +317318,494 @@
       },
       "runtime_proof": "/root/C08TypeIOWriteVec2Proof",
       "rule": "Source-backed TypeIO.writeVec2(Writes, Vec2) state from TypeIO.java."
+    },
+    "source_type_io_write_unit_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_unit_state",
+      "source_slice": "N2713",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(unit == null ? 0 : unit instanceof BlockUnitc ? 1 : 2);",
+          "rule": "Frame input for TypeIO.writeUnit(Writes, Unit): true models a null unit",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_unit_state"
+          ]
+        },
+        "is_block_unit": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(unit == null ? 0 : unit instanceof BlockUnitc ? 1 : 2);",
+          "rule": "Frame input for TypeIO.writeUnit(Writes, Unit): true models unit instanceof BlockUnitc",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_unit_state"
+          ]
+        },
+        "tile_pos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            write.i(((BlockUnitc)unit).tile().pos());",
+          "rule": "Frame input for TypeIO.writeUnit(Writes, Unit): precomputed ((BlockUnitc)unit).tile().pos()",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_unit_state"
+          ]
+        },
+        "unit_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            write.i(unit.id);",
+          "rule": "Frame input for TypeIO.writeUnit(Writes, Unit): precomputed unit.id",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_unit_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteUnitProof",
+      "rule": "Source-backed TypeIO.writeUnit(Writes, Unit) state from TypeIO.java."
+    },
+    "source_type_io_write_unit_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_unit_state",
+      "source_slice": "N2713",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(unit == null ? 0 : unit instanceof BlockUnitc ? 1 : 2);",
+          "rule": "Result of TypeIO.writeUnit(Writes, Unit): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i/f/str/bytes) of the write ops Java performs.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_unit_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteUnitProof",
+      "rule": "Source-backed TypeIO.writeUnit(Writes, Unit) state from TypeIO.java."
+    },
+    "source_type_io_write_items_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_items_state",
+      "source_slice": "N2713",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writeItem(write, stack.item);",
+          "rule": "Frame input for TypeIO.writeItems(Writes, ItemStack): true models a null stack",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_items_state"
+          ]
+        },
+        "item_is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writeItem(write, stack.item);",
+          "rule": "Frame input for TypeIO.writeItems(Writes, ItemStack): true models stack.item == null",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_items_state"
+          ]
+        },
+        "item_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writeItem(write, stack.item);",
+          "rule": "Frame input for TypeIO.writeItems(Writes, ItemStack): precomputed stack.item.id",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_items_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.i(stack.amount);",
+          "rule": "Frame input for TypeIO.writeItems(Writes, ItemStack): precomputed stack.amount",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_items_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteItemsProof",
+      "rule": "Source-backed TypeIO.writeItems(Writes, ItemStack) state from TypeIO.java."
+    },
+    "source_type_io_write_items_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_items_state",
+      "source_slice": "N2713",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writeItem(write, stack.item);",
+          "rule": "Result of TypeIO.writeItems(Writes, ItemStack): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i/f/str/bytes) of the write ops Java performs.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_items_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        writeItem(write, stack.item);",
+          "rule": "Result of TypeIO.writeItems(Writes, ItemStack): true when the Java body throws (NullPointerException/ArrayIndexOutOfBounds) -- ops then holds the partial ops written before the throw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_items_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteItemsProof",
+      "rule": "Source-backed TypeIO.writeItems(Writes, ItemStack) state from TypeIO.java."
+    },
+    "source_type_io_write_item_stacks_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_item_stacks_state",
+      "source_slice": "N2713",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.s(stacks.length);",
+          "rule": "Frame input for TypeIO.writeItemStacks(Writes, ItemStack[]): true models a null stacks array",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_item_stacks_state"
+          ]
+        },
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            writeItems(write, stack);",
+          "rule": "Frame input for TypeIO.writeItemStacks(Writes, ItemStack[]): precomputed stack dicts {is_null, item_is_null, item_id, amount} in array order",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_item_stacks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteItemStacksProof",
+      "rule": "Source-backed TypeIO.writeItemStacks(Writes, ItemStack[]) state from TypeIO.java."
+    },
+    "source_type_io_write_item_stacks_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_item_stacks_state",
+      "source_slice": "N2713",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.s(stacks.length);",
+          "rule": "Result of TypeIO.writeItemStacks(Writes, ItemStack[]): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i/f/str/bytes) of the write ops Java performs.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_item_stacks_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.s(stacks.length);",
+          "rule": "Result of TypeIO.writeItemStacks(Writes, ItemStack[]): true when the Java body throws (NullPointerException/ArrayIndexOutOfBounds) -- ops then holds the partial ops written before the throw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_item_stacks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteItemStacksProof",
+      "rule": "Source-backed TypeIO.writeItemStacks(Writes, ItemStack[]) state from TypeIO.java."
+    },
+    "source_type_io_write_liquid_stacks_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_liquid_stacks_state",
+      "source_slice": "N2713",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.s(stacks.length);",
+          "rule": "Frame input for TypeIO.writeLiquidStacks(Writes, LiquidStack[]): true models a null stacks array",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_liquid_stacks_state"
+          ]
+        },
+        "stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            writeLiquid(write, stack.liquid);",
+          "rule": "Frame input for TypeIO.writeLiquidStacks(Writes, LiquidStack[]): precomputed stack dicts {is_null, liquid_is_null, liquid_id, amount} in array order",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_liquid_stacks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteLiquidStacksProof",
+      "rule": "Source-backed TypeIO.writeLiquidStacks(Writes, LiquidStack[]) state from TypeIO.java."
+    },
+    "source_type_io_write_liquid_stacks_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_liquid_stacks_state",
+      "source_slice": "N2713",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.s(stacks.length);",
+          "rule": "Result of TypeIO.writeLiquidStacks(Writes, LiquidStack[]): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i/f/str/bytes) of the write ops Java performs.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_liquid_stacks_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.s(stacks.length);",
+          "rule": "Result of TypeIO.writeLiquidStacks(Writes, LiquidStack[]): true when the Java body throws (NullPointerException/ArrayIndexOutOfBounds) -- ops then holds the partial ops written before the throw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_liquid_stacks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteLiquidStacksProof",
+      "rule": "Source-backed TypeIO.writeLiquidStacks(Writes, LiquidStack[]) state from TypeIO.java."
+    },
+    "source_type_io_write_int_seq_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_int_seq_state",
+      "source_slice": "N2713",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.i(seq.size);",
+          "rule": "Frame input for TypeIO.writeIntSeq(Writes, IntSeq): true models a null seq",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_int_seq_state"
+          ]
+        },
+        "size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.i(seq.size);",
+          "rule": "Frame input for TypeIO.writeIntSeq(Writes, IntSeq): precomputed seq.size",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_int_seq_state"
+          ]
+        },
+        "items": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            write.i(seq.items[i]);",
+          "rule": "Frame input for TypeIO.writeIntSeq(Writes, IntSeq): precomputed seq.items backing array",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_int_seq_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteIntSeqProof",
+      "rule": "Source-backed TypeIO.writeIntSeq(Writes, IntSeq) state from TypeIO.java."
+    },
+    "source_type_io_write_int_seq_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_int_seq_state",
+      "source_slice": "N2713",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.i(seq.size);",
+          "rule": "Result of TypeIO.writeIntSeq(Writes, IntSeq): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i/f/str/bytes) of the write ops Java performs.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_int_seq_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.i(seq.size);",
+          "rule": "Result of TypeIO.writeIntSeq(Writes, IntSeq): true when the Java body throws (NullPointerException/ArrayIndexOutOfBounds) -- ops then holds the partial ops written before the throw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_int_seq_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteIntSeqProof",
+      "rule": "Source-backed TypeIO.writeIntSeq(Writes, IntSeq) state from TypeIO.java."
+    },
+    "source_type_io_write_status_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_status_state",
+      "source_slice": "N2713",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.s(entry.effect.id);",
+          "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): true models a null entry",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_status_state"
+          ]
+        },
+        "effect_is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.s(entry.effect.id);",
+          "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): true models entry.effect == null",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_status_state"
+          ]
+        },
+        "effect_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.s(entry.effect.id);",
+          "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.effect.id",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_status_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.f(entry.time);",
+          "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.time",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_status_state"
+          ]
+        },
+        "dynamic": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        if(entry.effect.dynamic){",
+          "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.effect.dynamic",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_status_state"
+          ]
+        },
+        "damage_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            if(entry.damageMultiplier != 1f) write.f(entry.damageMultiplier);",
+          "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.damageMultiplier",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_status_state"
+          ]
+        },
+        "health_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            if(entry.healthMultiplier != 1f) write.f(entry.healthMultiplier);",
+          "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.healthMultiplier",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_status_state"
+          ]
+        },
+        "speed_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            if(entry.speedMultiplier != 1f) write.f(entry.speedMultiplier);",
+          "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.speedMultiplier",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_status_state"
+          ]
+        },
+        "reload_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            if(entry.reloadMultiplier != 1f) write.f(entry.reloadMultiplier);",
+          "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.reloadMultiplier",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_status_state"
+          ]
+        },
+        "build_speed_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            if(entry.buildSpeedMultiplier != 1f) write.f(entry.buildSpeedMultiplier);",
+          "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.buildSpeedMultiplier",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_status_state"
+          ]
+        },
+        "drag_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            if(entry.dragMultiplier != 1f) write.f(entry.dragMultiplier);",
+          "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.dragMultiplier",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_status_state"
+          ]
+        },
+        "armor_override": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            if(entry.armorOverride >= 0f) write.f(entry.armorOverride);",
+          "rule": "Frame input for TypeIO.writeStatus(Writes, StatusEntry): precomputed entry.armorOverride",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_status_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteStatusProof",
+      "rule": "Source-backed TypeIO.writeStatus(Writes, StatusEntry) state from TypeIO.java."
+    },
+    "source_type_io_write_status_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_status_state",
+      "source_slice": "N2713",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.s(entry.effect.id);",
+          "rule": "Result of TypeIO.writeStatus(Writes, StatusEntry): ordered op-list descriptor [[kind, narrowed_value], ...] (kind b/s/i/f/str/bytes) of the write ops Java performs.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_status_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.s(entry.effect.id);",
+          "rule": "Result of TypeIO.writeStatus(Writes, StatusEntry): true when the Java body throws (NullPointerException/ArrayIndexOutOfBounds) -- ops then holds the partial ops written before the throw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_status_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteStatusProof",
+      "rule": "Source-backed TypeIO.writeStatus(Writes, StatusEntry) state from TypeIO.java."
     }
   },
   "version": 1
