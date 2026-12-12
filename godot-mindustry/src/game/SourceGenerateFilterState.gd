@@ -1,6 +1,58 @@
 extends RefCounted
 class_name SourceGenerateFilterState
 
+# GenerateFilter.apply(Tiles, GenerateInput) (N2728,
+# GenerateFilter.java:20-54): the two-branch tile
+# application. The abstract per-tile apply(GenerateInput)
+# is NOT ported -- the frame carries its precomputed
+# result per tile (subclass behavior stays out of scope).
+# Buffered: every result is first packed into a long
+# buffer (PackTile struct: short block at bits 0..15,
+# floor 16..31, overlay 32..47, per StructProcess),
+# then decoded back through the content table keyed by
+# the sign-extended short id; packedData is NOT written.
+# Unbuffered: results apply in place and packedData is
+# always written. Both branches set floor/overlay only
+# when the new floor is a Floor, swap a needs-surface
+# ore overlay for air when the floor has no surface,
+# and set the block only when neither the current nor
+# the new block is synthetic. First function in the
+# file (Java line 20, before simpleName at 76).
+static func source_generate_filter_apply_tiles_state(buffered: bool, width: int, height: int, tiles: Array, apply_results: Array, content: Dictionary, air_name: String) -> Dictionary:
+	var out_tiles: Array = []
+	var buffer: Array = []
+	if buffered:
+		var count: int = width * height
+		for i in count:
+			var r: Dictionary = apply_results[i]
+			buffer.append((int(r.get("block_id")) & 0xFFFF) | ((int(r.get("floor_id")) & 0xFFFF) << 16) | ((int(r.get("overlay_id")) & 0xFFFF) << 32))
+		for i in count:
+			var b: int = buffer[i]
+			var block: Dictionary = content.get(wrapi(b & 0xFFFF, -32768, 32768))
+			var floorb: Dictionary = content.get(wrapi((b >> 16) & 0xFFFF, -32768, 32768))
+			var overlay: Dictionary = content.get(wrapi((b >> 32) & 0xFFFF, -32768, 32768))
+			var tile: Dictionary = tiles[i].duplicate()
+			if floorb.get("is_floor"):
+				tile["floor"] = floorb.get("name")
+				tile["overlay"] = air_name if (not floorb.get("has_surface") and overlay.get("needs_surface") and overlay.get("is_ore")) else overlay.get("name")
+			if not tile.get("block_synthetic") and not block.get("synthetic"):
+				tile["block"] = block.get("name")
+				tile["block_synthetic"] = block.get("synthetic")
+			out_tiles.append(tile)
+	else:
+		for i in tiles.size():
+			var r: Dictionary = apply_results[i]
+			var tile: Dictionary = tiles[i].duplicate()
+			if r.get("floor_is_floor"):
+				tile["floor"] = r.get("floor")
+				tile["overlay"] = air_name if (not r.get("floor_has_surface") and r.get("overlay_needs_surface") and r.get("overlay_is_ore")) else r.get("overlay")
+			if not tile.get("block_synthetic") and not r.get("block_synthetic"):
+				tile["block"] = r.get("block")
+				tile["block_synthetic"] = r.get("block_synthetic")
+			tile["packed_data"] = r.get("packed_data")
+			out_tiles.append(tile)
+	return {"tiles": out_tiles, "buffer": buffer}
+
 # GenerateFilter.simpleName() (N2613, GenerateFilter.java:76-79):
 #     public String simpleName(){
 #         Class c = getClass();
@@ -521,6 +573,20 @@ static func source_generate_input_set_state(state: Dictionary, x: int, y: int, b
 # set/6 (156) and tile (175) in Java order.
 static func source_generate_input_set_tile_state(state: Dictionary, tile: Dictionary) -> Dictionary:
 	return source_generate_input_set_state(state, tile.get("x"), tile.get("y"), tile.get("block"), tile.get("floor"), tile.get("overlay"), tile.get("packed_data"))
+
+# GenerateFilter.GenerateInput.begin(int, int,
+# TileProvider) (N2728, GenerateFilter.java:169-173):
+# stores the tile buffer provider and the generation
+# dimensions on the input state; every other field
+# rides through unchanged. The buffer is an opaque
+# token (the TileProvider itself is not ported).
+# Between set(Tile) (165) and tile (175) in Java order.
+static func source_generate_input_begin_state(state: Dictionary, width: int, height: int, buffer: Variant) -> Dictionary:
+	var out: Dictionary = state.duplicate()
+	out["buffer"] = buffer
+	out["width"] = width
+	out["height"] = height
+	return {"state": out}
 
 # GenerateFilter.GenerateInput.tile(float, float) (N2645, GenerateFilter.java:175-176):
 #         Tile tile(float x, float y){

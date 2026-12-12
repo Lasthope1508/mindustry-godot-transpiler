@@ -122469,6 +122469,102 @@
       ],
       "runtime_proof": "/root/C08UniverseGetLaunchResourcesProof",
       "rule": "Source-backed Universe.getLaunchResources() state from Universe.java."
+    },
+    "SourceGenerateFilterState.source_generate_filter_apply_tiles_state": {
+      "status": "active",
+      "source_slice": "N2728",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "source_method": "GenerateFilter.apply(Tiles, GenerateInput)",
+      "params": [
+        {
+          "name": "buffered",
+          "type": "bool",
+          "schema": "source_generate_filter_apply_tiles_input.buffered"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_generate_filter_apply_tiles_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_generate_filter_apply_tiles_input.height"
+        },
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_generate_filter_apply_tiles_input.tiles"
+        },
+        {
+          "name": "apply_results",
+          "type": "Array",
+          "schema": "source_generate_filter_apply_tiles_input.apply_results"
+        },
+        {
+          "name": "content",
+          "type": "Dictionary",
+          "schema": "source_generate_filter_apply_tiles_input.content"
+        },
+        {
+          "name": "air_name",
+          "type": "String",
+          "schema": "source_generate_filter_apply_tiles_input.air_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tiles",
+        "buffer"
+      ],
+      "tests": [
+        "test_c08_generate_filter_apply_tiles_registration",
+        "test_all_c08_generate_filter_apply_tiles_input_evidence_is_exact",
+        "test_generate_filter_apply_tiles_state",
+        "test_reference_graph_and_actual_c08_generate_filter_apply_tiles"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterApplyTilesProof",
+      "rule": "Source-backed GenerateFilter.apply(Tiles, GenerateInput) state from GenerateFilter.java."
+    },
+    "SourceGenerateFilterState.source_generate_input_begin_state": {
+      "status": "active",
+      "source_slice": "N2728",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "source_method": "GenerateFilter.GenerateInput.begin(int, int, TileProvider)",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_generate_input_begin_input.state"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_generate_input_begin_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_generate_input_begin_input.height"
+        },
+        {
+          "name": "buffer",
+          "type": "Variant",
+          "schema": "source_generate_input_begin_input.buffer"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state"
+      ],
+      "tests": [
+        "test_c08_generate_input_begin_registration",
+        "test_all_c08_generate_input_begin_input_evidence_is_exact",
+        "test_generate_input_begin_state",
+        "test_reference_graph_and_actual_c08_generate_input_begin"
+      ],
+      "runtime_proof": "/root/C08GenerateInputBeginProof",
+      "rule": "Source-backed GenerateFilter.GenerateInput.begin(int, int, TileProvider) state from GenerateFilter.java."
     }
   },
   "policy": {

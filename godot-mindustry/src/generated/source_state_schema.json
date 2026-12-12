@@ -323998,6 +323998,182 @@
       },
       "runtime_proof": "/root/C08UniverseGetLaunchResourcesProof",
       "rule": "Source-backed Universe.getLaunchResources() state from Universe.java."
+    },
+    "source_generate_filter_apply_tiles_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_apply_tiles_state",
+      "source_slice": "N2728",
+      "keys": {
+        "buffered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        if(isBuffered()){",
+          "rule": "Precomputed isBuffered() result selecting the buffered branch.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_apply_tiles_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            long[] buffer = new long[tiles.width * tiles.height];",
+          "rule": "Tiles width; buffered loop count is width * height.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_apply_tiles_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            long[] buffer = new long[tiles.width * tiles.height];",
+          "rule": "Tiles height; buffered loop count is width * height.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_apply_tiles_state"
+          ]
+        },
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            for(Tile tile : tiles){",
+          "rule": "Tile descriptors {block, block_synthetic, floor, overlay, packed_data} in array order.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_apply_tiles_state"
+          ]
+        },
+        "apply_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "                apply(in);",
+          "rule": "Precomputed abstract apply(GenerateInput) result per tile: ids, packed_data and block/floor/overlay descriptor flags; subclass behavior not ported.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_apply_tiles_state"
+          ]
+        },
+        "content": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "                Block block = Vars.content.block(PackTile.block(b)), floorb = Vars.content.block(PackTile.floor(b)), overlay = Vars.content.block(PackTile.overlay(b));",
+          "rule": "Content lookup table keyed by decoded short id to {name, is_floor, has_surface, needs_surface, is_ore, synthetic}.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_apply_tiles_state"
+          ]
+        },
+        "air_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "                    tile.setOverlay(!floor.hasSurface() && overlay.asFloor().needsSurface && overlay instanceof OreBlock ? Blocks.air : overlay);",
+          "rule": "Blocks.air descriptor name used when a needs-surface ore overlay lands on a surfaceless floor.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_apply_tiles_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterApplyTilesProof",
+      "rule": "Source-backed GenerateFilter.apply(Tiles, GenerateInput) state from GenerateFilter.java."
+    },
+    "source_generate_filter_apply_tiles_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_apply_tiles_state",
+      "source_slice": "N2728",
+      "keys": {
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "                    tile.setBlock(block);",
+          "rule": "Updated tile descriptors after floor/overlay/block (and packed_data unbuffered) application.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_apply_tiles_state"
+          ]
+        },
+        "buffer": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "                buffer[i] = PackTile.get(in.block.id, in.floor.id, in.overlay.id);",
+          "rule": "Packed PackTile longs in buffered mode; empty in unbuffered mode.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_apply_tiles_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterApplyTilesProof",
+      "rule": "Source-backed GenerateFilter.apply(Tiles, GenerateInput) state from GenerateFilter.java."
+    },
+    "source_generate_input_begin_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_input_begin_state",
+      "source_slice": "N2728",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        public void begin(int width, int height, TileProvider buffer){",
+          "rule": "GenerateInput state descriptor carried through; not mutated.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_begin_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            this.width = width;",
+          "rule": "Generation width stored on the input.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_begin_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            this.height = height;",
+          "rule": "Generation height stored on the input.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_begin_state"
+          ]
+        },
+        "buffer": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            this.buffer = buffer;",
+          "rule": "Opaque TileProvider token stored on the input; provider behavior not ported.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_begin_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateInputBeginProof",
+      "rule": "Source-backed GenerateFilter.GenerateInput.begin(int, int, TileProvider) state from GenerateFilter.java."
+    },
+    "source_generate_input_begin_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_input_begin_state",
+      "source_slice": "N2728",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            this.height = height;",
+          "rule": "Input state after buffer/width/height assignment.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_input_begin_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateInputBeginProof",
+      "rule": "Source-backed GenerateFilter.GenerateInput.begin(int, int, TileProvider) state from GenerateFilter.java."
     }
   },
   "version": 1

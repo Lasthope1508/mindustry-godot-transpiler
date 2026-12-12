@@ -258426,6 +258426,230 @@
         "test_reference_graph_and_actual_c08_universe_get_launch_resources"
       ],
       "runtime_proof": "/root/C08UniverseGetLaunchResourcesProof"
+    },
+    "source_generate_filter_apply_tiles_input.buffered": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_apply_tiles_state",
+      "godot_symbol": "source_generate_filter_apply_tiles_input.buffered",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "        if(isBuffered()){",
+      "rule": "Precomputed isBuffered() result selecting the buffered branch.",
+      "tests": [
+        "test_c08_generate_filter_apply_tiles_registration",
+        "test_all_c08_generate_filter_apply_tiles_input_evidence_is_exact",
+        "test_generate_filter_apply_tiles_state",
+        "test_reference_graph_and_actual_c08_generate_filter_apply_tiles"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterApplyTilesProof"
+    },
+    "source_generate_filter_apply_tiles_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_apply_tiles_state",
+      "godot_symbol": "source_generate_filter_apply_tiles_input.width",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "            long[] buffer = new long[tiles.width * tiles.height];",
+      "rule": "Tiles width; buffered loop count is width * height.",
+      "tests": [
+        "test_c08_generate_filter_apply_tiles_registration",
+        "test_all_c08_generate_filter_apply_tiles_input_evidence_is_exact",
+        "test_generate_filter_apply_tiles_state",
+        "test_reference_graph_and_actual_c08_generate_filter_apply_tiles"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterApplyTilesProof"
+    },
+    "source_generate_filter_apply_tiles_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_apply_tiles_state",
+      "godot_symbol": "source_generate_filter_apply_tiles_input.height",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "            long[] buffer = new long[tiles.width * tiles.height];",
+      "rule": "Tiles height; buffered loop count is width * height.",
+      "tests": [
+        "test_c08_generate_filter_apply_tiles_registration",
+        "test_all_c08_generate_filter_apply_tiles_input_evidence_is_exact",
+        "test_generate_filter_apply_tiles_state",
+        "test_reference_graph_and_actual_c08_generate_filter_apply_tiles"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterApplyTilesProof"
+    },
+    "source_generate_filter_apply_tiles_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_apply_tiles_state",
+      "godot_symbol": "source_generate_filter_apply_tiles_input.tiles",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "            for(Tile tile : tiles){",
+      "rule": "Tile descriptors {block, block_synthetic, floor, overlay, packed_data} in array order.",
+      "tests": [
+        "test_c08_generate_filter_apply_tiles_registration",
+        "test_all_c08_generate_filter_apply_tiles_input_evidence_is_exact",
+        "test_generate_filter_apply_tiles_state",
+        "test_reference_graph_and_actual_c08_generate_filter_apply_tiles"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterApplyTilesProof"
+    },
+    "source_generate_filter_apply_tiles_input.apply_results": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_apply_tiles_state",
+      "godot_symbol": "source_generate_filter_apply_tiles_input.apply_results",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "                apply(in);",
+      "rule": "Precomputed abstract apply(GenerateInput) result per tile: ids, packed_data and block/floor/overlay descriptor flags; subclass behavior not ported.",
+      "tests": [
+        "test_c08_generate_filter_apply_tiles_registration",
+        "test_all_c08_generate_filter_apply_tiles_input_evidence_is_exact",
+        "test_generate_filter_apply_tiles_state",
+        "test_reference_graph_and_actual_c08_generate_filter_apply_tiles"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterApplyTilesProof"
+    },
+    "source_generate_filter_apply_tiles_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_apply_tiles_state",
+      "godot_symbol": "source_generate_filter_apply_tiles_input.content",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "                Block block = Vars.content.block(PackTile.block(b)), floorb = Vars.content.block(PackTile.floor(b)), overlay = Vars.content.block(PackTile.overlay(b));",
+      "rule": "Content lookup table keyed by decoded short id to {name, is_floor, has_surface, needs_surface, is_ore, synthetic}.",
+      "tests": [
+        "test_c08_generate_filter_apply_tiles_registration",
+        "test_all_c08_generate_filter_apply_tiles_input_evidence_is_exact",
+        "test_generate_filter_apply_tiles_state",
+        "test_reference_graph_and_actual_c08_generate_filter_apply_tiles"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterApplyTilesProof"
+    },
+    "source_generate_filter_apply_tiles_input.air_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_apply_tiles_state",
+      "godot_symbol": "source_generate_filter_apply_tiles_input.air_name",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "                    tile.setOverlay(!floor.hasSurface() && overlay.asFloor().needsSurface && overlay instanceof OreBlock ? Blocks.air : overlay);",
+      "rule": "Blocks.air descriptor name used when a needs-surface ore overlay lands on a surfaceless floor.",
+      "tests": [
+        "test_c08_generate_filter_apply_tiles_registration",
+        "test_all_c08_generate_filter_apply_tiles_input_evidence_is_exact",
+        "test_generate_filter_apply_tiles_state",
+        "test_reference_graph_and_actual_c08_generate_filter_apply_tiles"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterApplyTilesProof"
+    },
+    "source_generate_filter_apply_tiles_result.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_apply_tiles_state",
+      "godot_symbol": "source_generate_filter_apply_tiles_result.tiles",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "                    tile.setBlock(block);",
+      "rule": "Updated tile descriptors after floor/overlay/block (and packed_data unbuffered) application.",
+      "tests": [
+        "test_c08_generate_filter_apply_tiles_registration",
+        "test_all_c08_generate_filter_apply_tiles_input_evidence_is_exact",
+        "test_generate_filter_apply_tiles_state",
+        "test_reference_graph_and_actual_c08_generate_filter_apply_tiles"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterApplyTilesProof"
+    },
+    "source_generate_filter_apply_tiles_result.buffer": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_apply_tiles_state",
+      "godot_symbol": "source_generate_filter_apply_tiles_result.buffer",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "                buffer[i] = PackTile.get(in.block.id, in.floor.id, in.overlay.id);",
+      "rule": "Packed PackTile longs in buffered mode; empty in unbuffered mode.",
+      "tests": [
+        "test_c08_generate_filter_apply_tiles_registration",
+        "test_all_c08_generate_filter_apply_tiles_input_evidence_is_exact",
+        "test_generate_filter_apply_tiles_state",
+        "test_reference_graph_and_actual_c08_generate_filter_apply_tiles"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterApplyTilesProof"
+    },
+    "source_generate_input_begin_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_begin_state",
+      "godot_symbol": "source_generate_input_begin_input.state",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.begin(int, int, TileProvider)",
+      "java_expr": "        public void begin(int width, int height, TileProvider buffer){",
+      "rule": "GenerateInput state descriptor carried through; not mutated.",
+      "tests": [
+        "test_c08_generate_input_begin_registration",
+        "test_all_c08_generate_input_begin_input_evidence_is_exact",
+        "test_generate_input_begin_state",
+        "test_reference_graph_and_actual_c08_generate_input_begin"
+      ],
+      "runtime_proof": "/root/C08GenerateInputBeginProof"
+    },
+    "source_generate_input_begin_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_begin_state",
+      "godot_symbol": "source_generate_input_begin_input.width",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.begin(int, int, TileProvider)",
+      "java_expr": "            this.width = width;",
+      "rule": "Generation width stored on the input.",
+      "tests": [
+        "test_c08_generate_input_begin_registration",
+        "test_all_c08_generate_input_begin_input_evidence_is_exact",
+        "test_generate_input_begin_state",
+        "test_reference_graph_and_actual_c08_generate_input_begin"
+      ],
+      "runtime_proof": "/root/C08GenerateInputBeginProof"
+    },
+    "source_generate_input_begin_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_begin_state",
+      "godot_symbol": "source_generate_input_begin_input.height",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.begin(int, int, TileProvider)",
+      "java_expr": "            this.height = height;",
+      "rule": "Generation height stored on the input.",
+      "tests": [
+        "test_c08_generate_input_begin_registration",
+        "test_all_c08_generate_input_begin_input_evidence_is_exact",
+        "test_generate_input_begin_state",
+        "test_reference_graph_and_actual_c08_generate_input_begin"
+      ],
+      "runtime_proof": "/root/C08GenerateInputBeginProof"
+    },
+    "source_generate_input_begin_input.buffer": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_begin_state",
+      "godot_symbol": "source_generate_input_begin_input.buffer",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.begin(int, int, TileProvider)",
+      "java_expr": "            this.buffer = buffer;",
+      "rule": "Opaque TileProvider token stored on the input; provider behavior not ported.",
+      "tests": [
+        "test_c08_generate_input_begin_registration",
+        "test_all_c08_generate_input_begin_input_evidence_is_exact",
+        "test_generate_input_begin_state",
+        "test_reference_graph_and_actual_c08_generate_input_begin"
+      ],
+      "runtime_proof": "/root/C08GenerateInputBeginProof"
+    },
+    "source_generate_input_begin_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_input_begin_state",
+      "godot_symbol": "source_generate_input_begin_result.state",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.GenerateInput.begin(int, int, TileProvider)",
+      "java_expr": "            this.height = height;",
+      "rule": "Input state after buffer/width/height assignment.",
+      "tests": [
+        "test_c08_generate_input_begin_registration",
+        "test_all_c08_generate_input_begin_input_evidence_is_exact",
+        "test_generate_input_begin_state",
+        "test_reference_graph_and_actual_c08_generate_input_begin"
+      ],
+      "runtime_proof": "/root/C08GenerateInputBeginProof"
     }
   },
   "version": 1
