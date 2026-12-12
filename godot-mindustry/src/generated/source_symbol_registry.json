@@ -255962,6 +255962,646 @@
         "test_reference_graph_and_actual_c08_data_asset_cache_add"
       ],
       "runtime_proof": "/root/C08DataAssetCacheAddProof"
+    },
+    "source_item_seq_each_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_each_state",
+      "godot_symbol": "source_item_seq_each_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.each(ItemConsumer)",
+      "java_expr": "        for(int i = 0; i < values.length; i++){",
+      "rule": "The values Array indexed by item id, the frame model of the Java int array.",
+      "tests": [
+        "test_c08_item_seq_each_registration",
+        "test_all_c08_item_seq_each_input_evidence_is_exact",
+        "test_item_seq_each_state",
+        "test_reference_graph_and_actual_c08_item_seq_each"
+      ],
+      "runtime_proof": "/root/C08ItemSeqEachProof"
+    },
+    "source_item_seq_each_input.item_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_each_state",
+      "godot_symbol": "source_item_seq_each_input.item_names",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.each(ItemConsumer)",
+      "java_expr": "                cons.accept(Vars.content.item(i), values[i]);",
+      "rule": "Item names by id: the precomputed Vars.content.item(i) lookup result per slot.",
+      "tests": [
+        "test_c08_item_seq_each_registration",
+        "test_all_c08_item_seq_each_input_evidence_is_exact",
+        "test_item_seq_each_state",
+        "test_reference_graph_and_actual_c08_item_seq_each"
+      ],
+      "runtime_proof": "/root/C08ItemSeqEachProof"
+    },
+    "source_item_seq_each_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_each_state",
+      "godot_symbol": "source_item_seq_each_result.visited",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.each(ItemConsumer)",
+      "java_expr": "                cons.accept(Vars.content.item(i), values[i]);",
+      "rule": "Visited entries in index order: item_id, item name and amount for every nonzero slot.",
+      "tests": [
+        "test_c08_item_seq_each_registration",
+        "test_all_c08_item_seq_each_input_evidence_is_exact",
+        "test_item_seq_each_state",
+        "test_reference_graph_and_actual_c08_item_seq_each"
+      ],
+      "runtime_proof": "/root/C08ItemSeqEachProof"
+    },
+    "source_item_seq_add_module_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_module_state",
+      "godot_symbol": "source_item_seq_add_module_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemModule)",
+      "java_expr": "    public void add(ItemModule itemModule){",
+      "rule": "The values Array indexed by item id.",
+      "tests": [
+        "test_c08_item_seq_add_module_registration",
+        "test_all_c08_item_seq_add_module_input_evidence_is_exact",
+        "test_item_seq_add_module_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_module"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddModuleProof"
+    },
+    "source_item_seq_add_module_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_module_state",
+      "godot_symbol": "source_item_seq_add_module_input.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemModule)",
+      "java_expr": "    public void add(ItemModule itemModule){",
+      "rule": "The running total carried with the values.",
+      "tests": [
+        "test_c08_item_seq_add_module_registration",
+        "test_all_c08_item_seq_add_module_input_evidence_is_exact",
+        "test_item_seq_add_module_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_module"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddModuleProof"
+    },
+    "source_item_seq_add_module_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_module_state",
+      "godot_symbol": "source_item_seq_add_module_input.entries",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemModule)",
+      "java_expr": "        itemModule.each(this::add);",
+      "rule": "The entries ItemModule.each would visit, precomputed as item_id + amount Dictionaries in visited order; the live ItemModule is never in the frame.",
+      "tests": [
+        "test_c08_item_seq_add_module_registration",
+        "test_all_c08_item_seq_add_module_input_evidence_is_exact",
+        "test_item_seq_add_module_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_module"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddModuleProof"
+    },
+    "source_item_seq_add_module_result.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_module_state",
+      "godot_symbol": "source_item_seq_add_module_result.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemModule)",
+      "java_expr": "        itemModule.each(this::add);",
+      "rule": "The values after every entry was threaded through add(Item, int).",
+      "tests": [
+        "test_c08_item_seq_add_module_registration",
+        "test_all_c08_item_seq_add_module_input_evidence_is_exact",
+        "test_item_seq_add_module_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_module"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddModuleProof"
+    },
+    "source_item_seq_add_module_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_add_module_state",
+      "godot_symbol": "source_item_seq_add_module_result.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.add(ItemModule)",
+      "java_expr": "        itemModule.each(this::add);",
+      "rule": "The total after every entry amount was added.",
+      "tests": [
+        "test_c08_item_seq_add_module_registration",
+        "test_all_c08_item_seq_add_module_input_evidence_is_exact",
+        "test_item_seq_add_module_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_module"
+      ],
+      "runtime_proof": "/root/C08ItemSeqAddModuleProof"
+    },
+    "source_payload_seq_remove_all_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_all_state",
+      "godot_symbol": "source_payload_seq_remove_all_input.entries",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.removeAll(Boolf<UnlockableContent>)",
+      "java_expr": "        Entries<UnlockableContent> iter = payloads.iterator();",
+      "rule": "Payload entries in iterator order as content + amount Dictionaries; ObjectMap hash order is frame-supplied, never modeled.",
+      "tests": [
+        "test_c08_payload_seq_remove_all_registration",
+        "test_all_c08_payload_seq_remove_all_input_evidence_is_exact",
+        "test_payload_seq_remove_all_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_all"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveAllProof"
+    },
+    "source_payload_seq_remove_all_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_all_state",
+      "godot_symbol": "source_payload_seq_remove_all_input.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.removeAll(Boolf<UnlockableContent>)",
+      "java_expr": "                total -= e.value;",
+      "rule": "The running total the removed amounts are subtracted from.",
+      "tests": [
+        "test_c08_payload_seq_remove_all_registration",
+        "test_all_c08_payload_seq_remove_all_input_evidence_is_exact",
+        "test_payload_seq_remove_all_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_all"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveAllProof"
+    },
+    "source_payload_seq_remove_all_input.pred_results": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_all_state",
+      "godot_symbol": "source_payload_seq_remove_all_input.pred_results",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.removeAll(Boolf<UnlockableContent>)",
+      "java_expr": "            if(pred.get(e.key)){",
+      "rule": "The pred.get(e.key) result per entry, precomputed parallel to entries; the live Boolf is never in the frame.",
+      "tests": [
+        "test_c08_payload_seq_remove_all_registration",
+        "test_all_c08_payload_seq_remove_all_input_evidence_is_exact",
+        "test_payload_seq_remove_all_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_all"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveAllProof"
+    },
+    "source_payload_seq_remove_all_result.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_all_state",
+      "godot_symbol": "source_payload_seq_remove_all_result.entries",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.removeAll(Boolf<UnlockableContent>)",
+      "java_expr": "                iter.remove();",
+      "rule": "The surviving entries in iterator order.",
+      "tests": [
+        "test_c08_payload_seq_remove_all_registration",
+        "test_all_c08_payload_seq_remove_all_input_evidence_is_exact",
+        "test_payload_seq_remove_all_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_all"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveAllProof"
+    },
+    "source_payload_seq_remove_all_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_all_state",
+      "godot_symbol": "source_payload_seq_remove_all_result.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.removeAll(Boolf<UnlockableContent>)",
+      "java_expr": "                total -= e.value;",
+      "rule": "The total minus every removed amount, int32-wrapped.",
+      "tests": [
+        "test_c08_payload_seq_remove_all_registration",
+        "test_all_c08_payload_seq_remove_all_input_evidence_is_exact",
+        "test_payload_seq_remove_all_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_all"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveAllProof"
+    },
+    "source_payload_seq_remove_all_result.removed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_all_state",
+      "godot_symbol": "source_payload_seq_remove_all_result.removed",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.removeAll(Boolf<UnlockableContent>)",
+      "java_expr": "                iter.remove();",
+      "rule": "The removed content names in iterator order.",
+      "tests": [
+        "test_c08_payload_seq_remove_all_registration",
+        "test_all_c08_payload_seq_remove_all_input_evidence_is_exact",
+        "test_payload_seq_remove_all_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_all"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqRemoveAllProof"
+    },
+    "source_planet_apply_rules_custom_input.rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state",
+      "godot_symbol": "source_planet_apply_rules_custom_input.rules",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.applyRules(Rules, boolean)",
+      "java_expr": "    public void applyRules(Rules rules, boolean customGame){",
+      "rule": "The Rules descriptor after ruleSetter.get(rules) ran: the ruleSetter effect is precomputed frame-side, the live Cons is never in the frame.",
+      "tests": [
+        "test_c08_planet_apply_rules_custom_registration",
+        "test_all_c08_planet_apply_rules_custom_input_evidence_is_exact",
+        "test_planet_apply_rules_custom_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules_custom"
+      ],
+      "runtime_proof": "/root/C08PlanetApplyRulesCustomProof"
+    },
+    "source_planet_apply_rules_custom_input.custom_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state",
+      "godot_symbol": "source_planet_apply_rules_custom_input.custom_game",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.applyRules(Rules, boolean)",
+      "java_expr": "        if(!customGame){",
+      "rule": "The customGame flag gating campaignRules.apply.",
+      "tests": [
+        "test_c08_planet_apply_rules_custom_registration",
+        "test_all_c08_planet_apply_rules_custom_input_evidence_is_exact",
+        "test_planet_apply_rules_custom_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules_custom"
+      ],
+      "runtime_proof": "/root/C08PlanetApplyRulesCustomProof"
+    },
+    "source_planet_apply_rules_custom_input.default_attributes": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state",
+      "godot_symbol": "source_planet_apply_rules_custom_input.default_attributes",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.applyRules(Rules, boolean)",
+      "java_expr": "        rules.attributes.add(defaultAttributes);",
+      "rule": "The planet defaultAttributes descriptor added after the clear.",
+      "tests": [
+        "test_c08_planet_apply_rules_custom_registration",
+        "test_all_c08_planet_apply_rules_custom_input_evidence_is_exact",
+        "test_planet_apply_rules_custom_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules_custom"
+      ],
+      "runtime_proof": "/root/C08PlanetApplyRulesCustomProof"
+    },
+    "source_planet_apply_rules_custom_input.default_env": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state",
+      "godot_symbol": "source_planet_apply_rules_custom_input.default_env",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.applyRules(Rules, boolean)",
+      "java_expr": "        rules.env = defaultEnv;",
+      "rule": "The planet defaultEnv bitmask.",
+      "tests": [
+        "test_c08_planet_apply_rules_custom_registration",
+        "test_all_c08_planet_apply_rules_custom_input_evidence_is_exact",
+        "test_planet_apply_rules_custom_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules_custom"
+      ],
+      "runtime_proof": "/root/C08PlanetApplyRulesCustomProof"
+    },
+    "source_planet_apply_rules_custom_input.planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state",
+      "godot_symbol": "source_planet_apply_rules_custom_input.planet",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.applyRules(Rules, boolean)",
+      "java_expr": "        rules.planet = this;",
+      "rule": "The planet identity token written into rules.planet.",
+      "tests": [
+        "test_c08_planet_apply_rules_custom_registration",
+        "test_all_c08_planet_apply_rules_custom_input_evidence_is_exact",
+        "test_planet_apply_rules_custom_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules_custom"
+      ],
+      "runtime_proof": "/root/C08PlanetApplyRulesCustomProof"
+    },
+    "source_planet_apply_rules_custom_input.campaign": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state",
+      "godot_symbol": "source_planet_apply_rules_custom_input.campaign",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.applyRules(Rules, boolean)",
+      "java_expr": "            campaignRules.apply(this, rules);",
+      "rule": "The campaignRules descriptor for the already-ported CampaignRules.apply callee (N2697).",
+      "tests": [
+        "test_c08_planet_apply_rules_custom_registration",
+        "test_all_c08_planet_apply_rules_custom_input_evidence_is_exact",
+        "test_planet_apply_rules_custom_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules_custom"
+      ],
+      "runtime_proof": "/root/C08PlanetApplyRulesCustomProof"
+    },
+    "source_planet_apply_rules_custom_input.wave_team_rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state",
+      "godot_symbol": "source_planet_apply_rules_custom_input.wave_team_rules",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.applyRules(Rules, boolean)",
+      "java_expr": "            campaignRules.apply(this, rules);",
+      "rule": "The wave team rules descriptor the callee mutates.",
+      "tests": [
+        "test_c08_planet_apply_rules_custom_registration",
+        "test_all_c08_planet_apply_rules_custom_input_evidence_is_exact",
+        "test_planet_apply_rules_custom_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules_custom"
+      ],
+      "runtime_proof": "/root/C08PlanetApplyRulesCustomProof"
+    },
+    "source_planet_apply_rules_custom_input.planet_show_rts_ai_rule": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state",
+      "godot_symbol": "source_planet_apply_rules_custom_input.planet_show_rts_ai_rule",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.applyRules(Rules, boolean)",
+      "java_expr": "            campaignRules.apply(this, rules);",
+      "rule": "The planet showRtsAIRule flag the callee reads.",
+      "tests": [
+        "test_c08_planet_apply_rules_custom_registration",
+        "test_all_c08_planet_apply_rules_custom_input_evidence_is_exact",
+        "test_planet_apply_rules_custom_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules_custom"
+      ],
+      "runtime_proof": "/root/C08PlanetApplyRulesCustomProof"
+    },
+    "source_planet_apply_rules_custom_input.is_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state",
+      "godot_symbol": "source_planet_apply_rules_custom_input.is_game",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.applyRules(Rules, boolean)",
+      "java_expr": "            campaignRules.apply(this, rules);",
+      "rule": "The Vars.state.isGame() result the callee reads, precomputed.",
+      "tests": [
+        "test_c08_planet_apply_rules_custom_registration",
+        "test_all_c08_planet_apply_rules_custom_input_evidence_is_exact",
+        "test_planet_apply_rules_custom_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules_custom"
+      ],
+      "runtime_proof": "/root/C08PlanetApplyRulesCustomProof"
+    },
+    "source_planet_apply_rules_custom_input.units": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state",
+      "godot_symbol": "source_planet_apply_rules_custom_input.units",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.applyRules(Rules, boolean)",
+      "java_expr": "            campaignRules.apply(this, rules);",
+      "rule": "The unit descriptors the callee may reset indexes on.",
+      "tests": [
+        "test_c08_planet_apply_rules_custom_registration",
+        "test_all_c08_planet_apply_rules_custom_input_evidence_is_exact",
+        "test_planet_apply_rules_custom_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules_custom"
+      ],
+      "runtime_proof": "/root/C08PlanetApplyRulesCustomProof"
+    },
+    "source_planet_apply_rules_custom_result.rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state",
+      "godot_symbol": "source_planet_apply_rules_custom_result.rules",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.applyRules(Rules, boolean)",
+      "java_expr": "        rules.planet = this;",
+      "rule": "The Rules descriptor after attributes/env/planet and, unless custom, campaignRules.apply.",
+      "tests": [
+        "test_c08_planet_apply_rules_custom_registration",
+        "test_all_c08_planet_apply_rules_custom_input_evidence_is_exact",
+        "test_planet_apply_rules_custom_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules_custom"
+      ],
+      "runtime_proof": "/root/C08PlanetApplyRulesCustomProof"
+    },
+    "source_planet_apply_rules_custom_result.wave_team_rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state",
+      "godot_symbol": "source_planet_apply_rules_custom_result.wave_team_rules",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.applyRules(Rules, boolean)",
+      "java_expr": "            campaignRules.apply(this, rules);",
+      "rule": "The wave team rules after the callee, untouched on the custom path.",
+      "tests": [
+        "test_c08_planet_apply_rules_custom_registration",
+        "test_all_c08_planet_apply_rules_custom_input_evidence_is_exact",
+        "test_planet_apply_rules_custom_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules_custom"
+      ],
+      "runtime_proof": "/root/C08PlanetApplyRulesCustomProof"
+    },
+    "source_planet_apply_rules_custom_result.campaign_applied": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state",
+      "godot_symbol": "source_planet_apply_rules_custom_result.campaign_applied",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.applyRules(Rules, boolean)",
+      "java_expr": "        if(!customGame){",
+      "rule": "True exactly when campaignRules.apply ran (customGame false).",
+      "tests": [
+        "test_c08_planet_apply_rules_custom_registration",
+        "test_all_c08_planet_apply_rules_custom_input_evidence_is_exact",
+        "test_planet_apply_rules_custom_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules_custom"
+      ],
+      "runtime_proof": "/root/C08PlanetApplyRulesCustomProof"
+    },
+    "source_planet_get_sector_ray_radius_input.intersect": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_radius_state",
+      "godot_symbol": "source_planet_get_sector_ray_radius_input.intersect",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getSector(Ray, float)",
+      "java_expr": "        Vec3 vec = intersect(ray, radius);",
+      "rule": "The intersect(ray, radius) result precomputed: a Vector3 hit point or null on a miss; the Ray is never in the frame.",
+      "tests": [
+        "test_c08_planet_get_sector_ray_radius_registration",
+        "test_all_c08_planet_get_sector_ray_radius_input_evidence_is_exact",
+        "test_planet_get_sector_ray_radius_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector_ray_radius"
+      ],
+      "runtime_proof": "/root/C08PlanetGetSectorRayRadiusProof"
+    },
+    "source_planet_get_sector_ray_radius_input.position": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_radius_state",
+      "godot_symbol": "source_planet_get_sector_ray_radius_input.position",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getSector(Ray, float)",
+      "java_expr": "        vec.sub(position).rotate(Vec3.Y, getRotation());",
+      "rule": "The planet position subtracted from the hit point.",
+      "tests": [
+        "test_c08_planet_get_sector_ray_radius_registration",
+        "test_all_c08_planet_get_sector_ray_radius_input_evidence_is_exact",
+        "test_planet_get_sector_ray_radius_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector_ray_radius"
+      ],
+      "runtime_proof": "/root/C08PlanetGetSectorRayRadiusProof"
+    },
+    "source_planet_get_sector_ray_radius_input.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_radius_state",
+      "godot_symbol": "source_planet_get_sector_ray_radius_input.rotation",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getSector(Ray, float)",
+      "java_expr": "        vec.sub(position).rotate(Vec3.Y, getRotation());",
+      "rule": "The getRotation() result in degrees, precomputed (its randomSeed/orbit callees are not ported or quoted here).",
+      "tests": [
+        "test_c08_planet_get_sector_ray_radius_registration",
+        "test_all_c08_planet_get_sector_ray_radius_input_evidence_is_exact",
+        "test_planet_get_sector_ray_radius_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector_ray_radius"
+      ],
+      "runtime_proof": "/root/C08PlanetGetSectorRayRadiusProof"
+    },
+    "source_planet_get_sector_ray_radius_input.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_radius_state",
+      "godot_symbol": "source_planet_get_sector_ray_radius_input.radius",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getSector(Ray, float)",
+      "java_expr": "        return sectors.min(t -> Tmp.v31.set(t.tile.v).setLength(radius).dst2(vec));",
+      "rule": "The radius each sector tile vector is scaled to before dst2.",
+      "tests": [
+        "test_c08_planet_get_sector_ray_radius_registration",
+        "test_all_c08_planet_get_sector_ray_radius_input_evidence_is_exact",
+        "test_planet_get_sector_ray_radius_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector_ray_radius"
+      ],
+      "runtime_proof": "/root/C08PlanetGetSectorRayRadiusProof"
+    },
+    "source_planet_get_sector_ray_radius_input.sectors": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_radius_state",
+      "godot_symbol": "source_planet_get_sector_ray_radius_input.sectors",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getSector(Ray, float)",
+      "java_expr": "        return sectors.min(t -> Tmp.v31.set(t.tile.v).setLength(radius).dst2(vec));",
+      "rule": "Sector descriptors in list order: id plus tile_v Vector3.",
+      "tests": [
+        "test_c08_planet_get_sector_ray_radius_registration",
+        "test_all_c08_planet_get_sector_ray_radius_input_evidence_is_exact",
+        "test_planet_get_sector_ray_radius_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector_ray_radius"
+      ],
+      "runtime_proof": "/root/C08PlanetGetSectorRayRadiusProof"
+    },
+    "source_planet_get_sector_ray_radius_result.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_radius_state",
+      "godot_symbol": "source_planet_get_sector_ray_radius_result.sector",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getSector(Ray, float)",
+      "java_expr": "        return sectors.min(t -> Tmp.v31.set(t.tile.v).setLength(radius).dst2(vec));",
+      "rule": "The nearest sector id, or null on a miss or an empty sector list.",
+      "tests": [
+        "test_c08_planet_get_sector_ray_radius_registration",
+        "test_all_c08_planet_get_sector_ray_radius_input_evidence_is_exact",
+        "test_planet_get_sector_ray_radius_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector_ray_radius"
+      ],
+      "runtime_proof": "/root/C08PlanetGetSectorRayRadiusProof"
+    },
+    "source_planet_get_sector_ray_radius_result.has_sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_radius_state",
+      "godot_symbol": "source_planet_get_sector_ray_radius_result.has_sector",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getSector(Ray, float)",
+      "java_expr": "        if(vec == null) return null;",
+      "rule": "True exactly when a sector was returned.",
+      "tests": [
+        "test_c08_planet_get_sector_ray_radius_registration",
+        "test_all_c08_planet_get_sector_ray_radius_input_evidence_is_exact",
+        "test_planet_get_sector_ray_radius_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector_ray_radius"
+      ],
+      "runtime_proof": "/root/C08PlanetGetSectorRayRadiusProof"
+    },
+    "source_erekir_tech_tree_rebalance_bullet_input.balanced": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_rebalance_bullet_state",
+      "godot_symbol": "source_erekir_tech_tree_rebalance_bullet_input.balanced",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.rebalanceBullet(BulletType)",
+      "java_expr": "        if(balanced.add(bullet.id)){",
+      "rule": "The static balanced IntSet contents as an Array of bullet ids.",
+      "tests": [
+        "test_c08_erekir_tech_tree_rebalance_bullet_registration",
+        "test_all_c08_erekir_tech_tree_rebalance_bullet_input_evidence_is_exact",
+        "test_erekir_tech_tree_rebalance_bullet_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_rebalance_bullet"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeRebalanceBulletProof"
+    },
+    "source_erekir_tech_tree_rebalance_bullet_input.bullet_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_rebalance_bullet_state",
+      "godot_symbol": "source_erekir_tech_tree_rebalance_bullet_input.bullet_id",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.rebalanceBullet(BulletType)",
+      "java_expr": "        if(balanced.add(bullet.id)){",
+      "rule": "The bullet.id tested against the balanced set.",
+      "tests": [
+        "test_c08_erekir_tech_tree_rebalance_bullet_registration",
+        "test_all_c08_erekir_tech_tree_rebalance_bullet_input_evidence_is_exact",
+        "test_erekir_tech_tree_rebalance_bullet_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_rebalance_bullet"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeRebalanceBulletProof"
+    },
+    "source_erekir_tech_tree_rebalance_bullet_input.damage": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_rebalance_bullet_state",
+      "godot_symbol": "source_erekir_tech_tree_rebalance_bullet_input.damage",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.rebalanceBullet(BulletType)",
+      "java_expr": "            bullet.damage *= 0.75f;",
+      "rule": "The bullet.damage before the possible scaling.",
+      "tests": [
+        "test_c08_erekir_tech_tree_rebalance_bullet_registration",
+        "test_all_c08_erekir_tech_tree_rebalance_bullet_input_evidence_is_exact",
+        "test_erekir_tech_tree_rebalance_bullet_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_rebalance_bullet"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeRebalanceBulletProof"
+    },
+    "source_erekir_tech_tree_rebalance_bullet_result.balanced": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_rebalance_bullet_state",
+      "godot_symbol": "source_erekir_tech_tree_rebalance_bullet_result.balanced",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.rebalanceBullet(BulletType)",
+      "java_expr": "        if(balanced.add(bullet.id)){",
+      "rule": "The balanced set contents after the add attempt.",
+      "tests": [
+        "test_c08_erekir_tech_tree_rebalance_bullet_registration",
+        "test_all_c08_erekir_tech_tree_rebalance_bullet_input_evidence_is_exact",
+        "test_erekir_tech_tree_rebalance_bullet_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_rebalance_bullet"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeRebalanceBulletProof"
+    },
+    "source_erekir_tech_tree_rebalance_bullet_result.damage": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_rebalance_bullet_state",
+      "godot_symbol": "source_erekir_tech_tree_rebalance_bullet_result.damage",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.rebalanceBullet(BulletType)",
+      "java_expr": "            bullet.damage *= 0.75f;",
+      "rule": "The damage, scaled by 0.75 in float32 only when the id was newly added.",
+      "tests": [
+        "test_c08_erekir_tech_tree_rebalance_bullet_registration",
+        "test_all_c08_erekir_tech_tree_rebalance_bullet_input_evidence_is_exact",
+        "test_erekir_tech_tree_rebalance_bullet_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_rebalance_bullet"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeRebalanceBulletProof"
+    },
+    "source_erekir_tech_tree_rebalance_bullet_result.added": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_rebalance_bullet_state",
+      "godot_symbol": "source_erekir_tech_tree_rebalance_bullet_result.added",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.rebalanceBullet(BulletType)",
+      "java_expr": "        if(balanced.add(bullet.id)){",
+      "rule": "True exactly when IntSet.add inserted the id (first sighting).",
+      "tests": [
+        "test_c08_erekir_tech_tree_rebalance_bullet_registration",
+        "test_all_c08_erekir_tech_tree_rebalance_bullet_input_evidence_is_exact",
+        "test_erekir_tech_tree_rebalance_bullet_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_rebalance_bullet"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeRebalanceBulletProof"
     }
   },
   "version": 1

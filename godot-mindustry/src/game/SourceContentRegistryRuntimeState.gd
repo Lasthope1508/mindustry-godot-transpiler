@@ -1478,6 +1478,26 @@ static func source_payload_seq_is_empty_state(total: int) -> Dictionary:
 static func source_payload_seq_any_state(total: int) -> Dictionary:
 	return {"any": total > 0}
 
+# PayloadSeq.removeAll(Boolf) (N2724, PayloadSeq.java:49-59):
+# iterator removal of every entry the predicate
+# accepts, total dropping by each removed amount.
+# The frame carries entries in iterator order, the
+# total and the pred result per entry precomputed;
+# GD removes directly, no twin delegation. TRAP
+# (total can go negative): only removed amounts are
+# subtracted, never recomputed from survivors.
+static func source_payload_seq_remove_all_state(entries: Array, total: int, pred_results: Array) -> Dictionary:
+	var kept: Array = []
+	var removed: Array = []
+	var new_total: int = total
+	for i in range(entries.size()):
+		if bool(pred_results[i]):
+			removed.append(entries[i].get("content"))
+			new_total = wrapi(new_total - int(entries[i].get("amount", 0)), -2147483648, 2147483648)
+		else:
+			kept.append(entries[i].duplicate())
+	return {"entries": kept, "total": new_total, "removed": removed}
+
 # PayloadSeq.get(UnlockableContent) (N2609, PayloadSeq.java:66-68):
 #     public int get(UnlockableContent block){
 #         return payloads.get(block);
@@ -1590,6 +1610,19 @@ static func source_item_seq_check_negative_state(values: Array, total: int) -> D
 # pins mutation independence.
 static func source_item_seq_copy_state(values: Array, total: int) -> Dictionary:
 	return {"copy": {"values": values.duplicate(), "total": total}}
+
+# ItemSeq.each(ItemConsumer) (N2724, ItemSeq.java:37-43):
+# walks slots in index order, visiting every nonzero
+# amount with its item. The frame carries values and
+# item names by id (the content lookup precomputed);
+# GD returns the visited entries. TRAP (nonzero, not
+# positive): negative amounts are visited too.
+static func source_item_seq_each_state(values: Array, item_names: Array) -> Dictionary:
+	var visited: Array = []
+	for i in range(values.size()):
+		if int(values[i]) != 0:
+			visited.append({"item_id": i, "item": item_names[i], "amount": int(values[i])})
+	return {"visited": visited}
 
 # ItemSeq.clear() (N2685, ItemSeq.java:45-48):
 #     public void clear(){
@@ -1760,6 +1793,19 @@ static func source_item_seq_get_state(values: Array, item_id: int) -> Dictionary
 # setting the same amount is a no-op.
 static func source_item_seq_set_state(values: Array, total: int, item_id: int, amount: int) -> Dictionary:
 	return source_item_seq_add_item_amount_state(values, total, item_id, amount - int(values[item_id]))
+
+# ItemSeq.add(ItemModule) (N2724, ItemSeq.java:104-106):
+# delegates each visited module entry into add(Item,
+# int). The frame carries the entries ItemModule.each
+# would visit, precomputed in visited order; GD
+# threads them through the ported callee below.
+# TRAP (repeat accumulates): a repeated item id adds
+# up; negative entries subtract, nothing clamps.
+static func source_item_seq_add_module_state(values: Array, total: int, entries: Array) -> Dictionary:
+	var result: Dictionary = {"values": values.duplicate(), "total": total}
+	for entry in entries:
+		result = source_item_seq_add_item_amount_state(result["values"], int(result["total"]), int(entry.get("item_id", 0)), int(entry.get("amount", 0)))
+	return result
 
 # ItemSeq.add(ItemStack[]) (N2676, ItemSeq.java:108-112):
 #     public void add(ItemStack[] stacks){
@@ -2255,6 +2301,29 @@ static func source_planet_look_at_state(tile_v: Vector3, rotation: float) -> Dic
 static func source_planet_apply_rules_state(rules: Variant, rule_setter: Variant) -> Dictionary:
 	return {"rules": rules, "custom_game": false, "rule_setter": rule_setter}
 
+const source_game_state_for_planet_rules := preload("res://src/game/SourceGameState.gd")
+
+# Planet.applyRules(Rules, boolean) (N2724, Planet.java:295-305):
+# ruleSetter runs first (its effect precomputed in the
+# frame rules descriptor), then attributes are cleared
+# and defaultAttributes added, env and planet written,
+# and campaignRules.apply (ported N2697) runs unless
+# customGame. TRAP (clear first): setter attributes
+# never survive; result attributes are the defaults.
+static func source_planet_apply_rules_custom_state(rules: Dictionary, custom_game: bool, default_attributes: Dictionary, default_env: int, planet: Variant, campaign: Dictionary, wave_team_rules: Dictionary, planet_show_rts_ai_rule: bool, is_game: bool, units: Array) -> Dictionary:
+	var out: Dictionary = rules.duplicate(true)
+	out["attributes"] = default_attributes.duplicate(true)
+	out["env"] = default_env
+	out["planet"] = planet
+	var wave_out: Dictionary = wave_team_rules.duplicate(true)
+	var applied: bool = false
+	if not custom_game:
+		var res: Dictionary = source_game_state_for_planet_rules.source_campaign_rules_apply_state(campaign.duplicate(true), out, wave_out, planet_show_rts_ai_rule, is_game, units.duplicate(true))
+		out = res["rules"]
+		wave_out = res["wave_team_rules"]
+		applied = true
+	return {"rules": out, "wave_team_rules": wave_out, "campaign_applied": applied}
+
 # Planet.preset(int, SectorPreset) (N2701, Planet.java:323-325):
 #     public void preset(int index, SectorPreset preset){
 #         sectors.get(index).preset = preset;
@@ -2277,6 +2346,35 @@ static func source_planet_preset_state(sectors: Array, index: int, preset: Varia
 # miss is null, never a sentinel; sector 0 is real.
 static func source_planet_get_sector_ray_state(ray: Variant, radius: float, sector: Variant) -> Dictionary:
 	return {"sector": sector, "radius": radius, "ray": ray}
+
+# Planet.getSector(Ray, float) (N2724, Planet.java:504-509):
+# intersect result precomputed (Vector3 or null);
+# GD subtracts position, rotates around Y by the
+# precomputed rotation degrees, and picks the sector
+# minimizing dst2 to tile_v scaled to radius. TRAP
+# (tie to last): arc Seq.min uses val <= min. A null
+# intersect or empty sector list returns null sector.
+static func source_planet_get_sector_ray_radius_state(intersect: Variant, position: Vector3, rotation: float, radius: float, sectors: Array) -> Dictionary:
+	if intersect == null:
+		return {"sector": null, "has_sector": false}
+	var vec: Vector3 = intersect - position
+	var angle: float = deg_to_rad(rotation)
+	var c: float = cos(angle)
+	var s: float = sin(angle)
+	vec = Vector3(c * vec.x + s * vec.z, vec.y, -s * vec.x + c * vec.z)
+	var best: Variant = null
+	var best_dst: float = 3.4028235e38
+	for sector in sectors:
+		var tile_v: Vector3 = sector.get("tile_v", Vector3.ZERO)
+		var len2: float = tile_v.length_squared()
+		var scaled: Vector3 = tile_v
+		if len2 != 0.0 and len2 != radius * radius:
+			scaled = tile_v * sqrt(radius * radius / len2)
+		var dst: float = scaled.distance_squared_to(vec)
+		if dst <= best_dst:
+			best_dst = dst
+			best = sector.get("id")
+	return {"sector": best, "has_sector": best != null}
 
 # Planet.removeContent() (N2704, Planet.java:240-247):
 #     public void removeContent(){

@@ -322080,6 +322080,514 @@
       },
       "runtime_proof": "/root/C08DataAssetCacheAddProof",
       "rule": "Source-backed DataAssetCache.add(byte[]) state from DataAssetCache.java."
+    },
+    "source_item_seq_each_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_each_state",
+      "source_slice": "N2724",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        for(int i = 0; i < values.length; i++){",
+          "rule": "The values Array indexed by item id, the frame model of the Java int array.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_each_state"
+          ]
+        },
+        "item_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "                cons.accept(Vars.content.item(i), values[i]);",
+          "rule": "Item names by id: the precomputed Vars.content.item(i) lookup result per slot.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_each_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqEachProof",
+      "rule": "Source-backed ItemSeq.each(ItemConsumer) state."
+    },
+    "source_item_seq_each_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_each_state",
+      "source_slice": "N2724",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "                cons.accept(Vars.content.item(i), values[i]);",
+          "rule": "Visited entries in index order: item_id, item name and amount for every nonzero slot.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_each_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqEachProof",
+      "rule": "Source-backed ItemSeq.each(ItemConsumer) state."
+    },
+    "source_item_seq_add_module_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_add_module_state",
+      "source_slice": "N2724",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public void add(ItemModule itemModule){",
+          "rule": "The values Array indexed by item id.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_module_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "    public void add(ItemModule itemModule){",
+          "rule": "The running total carried with the values.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_module_state"
+          ]
+        },
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        itemModule.each(this::add);",
+          "rule": "The entries ItemModule.each would visit, precomputed as item_id + amount Dictionaries in visited order; the live ItemModule is never in the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_module_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqAddModuleProof",
+      "rule": "Source-backed ItemSeq.add(ItemModule) state."
+    },
+    "source_item_seq_add_module_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_seq_add_module_state",
+      "source_slice": "N2724",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        itemModule.each(this::add);",
+          "rule": "The values after every entry was threaded through add(Item, int).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_module_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemSeq.java",
+          "java_expr": "        itemModule.each(this::add);",
+          "rule": "The total after every entry amount was added.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_seq_add_module_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemSeqAddModuleProof",
+      "rule": "Source-backed ItemSeq.add(ItemModule) state."
+    },
+    "source_payload_seq_remove_all_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_all_state",
+      "source_slice": "N2724",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        Entries<UnlockableContent> iter = payloads.iterator();",
+          "rule": "Payload entries in iterator order as content + amount Dictionaries; ObjectMap hash order is frame-supplied, never modeled.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_all_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "                total -= e.value;",
+          "rule": "The running total the removed amounts are subtracted from.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_all_state"
+          ]
+        },
+        "pred_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "            if(pred.get(e.key)){",
+          "rule": "The pred.get(e.key) result per entry, precomputed parallel to entries; the live Boolf is never in the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqRemoveAllProof",
+      "rule": "Source-backed PayloadSeq.removeAll(Boolf<UnlockableContent>) state."
+    },
+    "source_payload_seq_remove_all_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_remove_all_state",
+      "source_slice": "N2724",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "                iter.remove();",
+          "rule": "The surviving entries in iterator order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_all_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "                total -= e.value;",
+          "rule": "The total minus every removed amount, int32-wrapped.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_all_state"
+          ]
+        },
+        "removed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "                iter.remove();",
+          "rule": "The removed content names in iterator order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_remove_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqRemoveAllProof",
+      "rule": "Source-backed PayloadSeq.removeAll(Boolf<UnlockableContent>) state."
+    },
+    "source_planet_apply_rules_custom_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state",
+      "source_slice": "N2724",
+      "keys": {
+        "rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void applyRules(Rules rules, boolean customGame){",
+          "rule": "The Rules descriptor after ruleSetter.get(rules) ran: the ruleSetter effect is precomputed frame-side, the live Cons is never in the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state"
+          ]
+        },
+        "custom_game": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(!customGame){",
+          "rule": "The customGame flag gating campaignRules.apply.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state"
+          ]
+        },
+        "default_attributes": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        rules.attributes.add(defaultAttributes);",
+          "rule": "The planet defaultAttributes descriptor added after the clear.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state"
+          ]
+        },
+        "default_env": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        rules.env = defaultEnv;",
+          "rule": "The planet defaultEnv bitmask.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state"
+          ]
+        },
+        "planet": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        rules.planet = this;",
+          "rule": "The planet identity token written into rules.planet.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state"
+          ]
+        },
+        "campaign": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            campaignRules.apply(this, rules);",
+          "rule": "The campaignRules descriptor for the already-ported CampaignRules.apply callee (N2697).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state"
+          ]
+        },
+        "wave_team_rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            campaignRules.apply(this, rules);",
+          "rule": "The wave team rules descriptor the callee mutates.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state"
+          ]
+        },
+        "planet_show_rts_ai_rule": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            campaignRules.apply(this, rules);",
+          "rule": "The planet showRtsAIRule flag the callee reads.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state"
+          ]
+        },
+        "is_game": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            campaignRules.apply(this, rules);",
+          "rule": "The Vars.state.isGame() result the callee reads, precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state"
+          ]
+        },
+        "units": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            campaignRules.apply(this, rules);",
+          "rule": "The unit descriptors the callee may reset indexes on.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetApplyRulesCustomProof",
+      "rule": "Source-backed Planet.applyRules(Rules, boolean) state."
+    },
+    "source_planet_apply_rules_custom_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state",
+      "source_slice": "N2724",
+      "keys": {
+        "rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        rules.planet = this;",
+          "rule": "The Rules descriptor after attributes/env/planet and, unless custom, campaignRules.apply.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state"
+          ]
+        },
+        "wave_team_rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            campaignRules.apply(this, rules);",
+          "rule": "The wave team rules after the callee, untouched on the custom path.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state"
+          ]
+        },
+        "campaign_applied": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(!customGame){",
+          "rule": "True exactly when campaignRules.apply ran (customGame false).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetApplyRulesCustomProof",
+      "rule": "Source-backed Planet.applyRules(Rules, boolean) state."
+    },
+    "source_planet_get_sector_ray_radius_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_radius_state",
+      "source_slice": "N2724",
+      "keys": {
+        "intersect": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Vec3 vec = intersect(ray, radius);",
+          "rule": "The intersect(ray, radius) result precomputed: a Vector3 hit point or null on a miss; the Ray is never in the frame.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_radius_state"
+          ]
+        },
+        "position": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        vec.sub(position).rotate(Vec3.Y, getRotation());",
+          "rule": "The planet position subtracted from the hit point.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_radius_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        vec.sub(position).rotate(Vec3.Y, getRotation());",
+          "rule": "The getRotation() result in degrees, precomputed (its randomSeed/orbit callees are not ported or quoted here).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_radius_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return sectors.min(t -> Tmp.v31.set(t.tile.v).setLength(radius).dst2(vec));",
+          "rule": "The radius each sector tile vector is scaled to before dst2.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_radius_state"
+          ]
+        },
+        "sectors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return sectors.min(t -> Tmp.v31.set(t.tile.v).setLength(radius).dst2(vec));",
+          "rule": "Sector descriptors in list order: id plus tile_v Vector3.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_radius_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGetSectorRayRadiusProof",
+      "rule": "Source-backed Planet.getSector(Ray, float) state."
+    },
+    "source_planet_get_sector_ray_radius_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_radius_state",
+      "source_slice": "N2724",
+      "keys": {
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return sectors.min(t -> Tmp.v31.set(t.tile.v).setLength(radius).dst2(vec));",
+          "rule": "The nearest sector id, or null on a miss or an empty sector list.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_radius_state"
+          ]
+        },
+        "has_sector": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(vec == null) return null;",
+          "rule": "True exactly when a sector was returned.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_sector_ray_radius_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGetSectorRayRadiusProof",
+      "rule": "Source-backed Planet.getSector(Ray, float) state."
+    },
+    "source_erekir_tech_tree_rebalance_bullet_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_erekir_tech_tree_rebalance_bullet_state",
+      "source_slice": "N2724",
+      "keys": {
+        "balanced": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "        if(balanced.add(bullet.id)){",
+          "rule": "The static balanced IntSet contents as an Array of bullet ids.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_rebalance_bullet_state"
+          ]
+        },
+        "bullet_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "        if(balanced.add(bullet.id)){",
+          "rule": "The bullet.id tested against the balanced set.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_rebalance_bullet_state"
+          ]
+        },
+        "damage": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "            bullet.damage *= 0.75f;",
+          "rule": "The bullet.damage before the possible scaling.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_rebalance_bullet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirTechTreeRebalanceBulletProof",
+      "rule": "Source-backed ErekirTechTree.rebalanceBullet(BulletType) state."
+    },
+    "source_erekir_tech_tree_rebalance_bullet_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_erekir_tech_tree_rebalance_bullet_state",
+      "source_slice": "N2724",
+      "keys": {
+        "balanced": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "        if(balanced.add(bullet.id)){",
+          "rule": "The balanced set contents after the add attempt.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_rebalance_bullet_state"
+          ]
+        },
+        "damage": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "            bullet.damage *= 0.75f;",
+          "rule": "The damage, scaled by 0.75 in float32 only when the id was newly added.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_rebalance_bullet_state"
+          ]
+        },
+        "added": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "        if(balanced.add(bullet.id)){",
+          "rule": "True exactly when IntSet.add inserted the id (first sighting).",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_rebalance_bullet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirTechTreeRebalanceBulletProof",
+      "rule": "Source-backed ErekirTechTree.rebalanceBullet(BulletType) state."
     }
   },
   "version": 1

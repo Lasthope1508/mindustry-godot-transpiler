@@ -197,3 +197,19 @@ static func source_tech_node_remove_state(nodes: Array, all: Array, node_index: 
 			siblings.erase(node_index)
 			out[parent]["children"] = siblings
 	return {"all": out_all, "nodes": out, "removed_from_all": removed_from_all, "removed_from_parent": removed_from_parent}
+
+# ErekirTechTree.rebalanceBullet(BulletType) (N2724,
+# ErekirTechTree.java:19-23): first sighting of a
+# bullet id joins the balanced set and scales damage
+# by 0.75 in float32; repeats leave damage untouched.
+# TRAP (once per id): the scaling never compounds.
+static func source_erekir_tech_tree_rebalance_bullet_state(balanced: Array, bullet_id: int, damage: float) -> Dictionary:
+	var out: Array = balanced.duplicate()
+	var added: bool = not out.has(bullet_id)
+	var new_damage: float = damage
+	if added:
+		out.append(bullet_id)
+		var packed := PackedFloat32Array([damage])
+		packed[0] = packed[0] * 0.75
+		new_damage = packed[0]
+	return {"balanced": out, "damage": new_damage, "added": added}

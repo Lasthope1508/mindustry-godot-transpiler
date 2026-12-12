@@ -3587,6 +3587,190 @@
       "rule": "Source-backed ItemSeq.copy()/ItemSeq.toSeq()/ItemSeq.toArray()/ItemSeq.has(ItemSeq) state from ItemSeq.java (N2623 bundled).",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_item_seq_each_state; SourceContentRegistryRuntimeState.source_item_seq_add_module_state; SourceContentRegistryRuntimeState.source_payload_seq_remove_all_state; SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state; SourceContentRegistryRuntimeState.source_planet_get_sector_ray_radius_state; SourceTechTreeState.source_erekir_tech_tree_rebalance_bullet_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_seq_each_state; SourceContentRegistryRuntimeState.source_item_seq_add_module_state; SourceContentRegistryRuntimeState.source_payload_seq_remove_all_state; SourceContentRegistryRuntimeState.source_planet_apply_rules_custom_state; SourceContentRegistryRuntimeState.source_planet_get_sector_ray_radius_state; SourceTechTreeState.source_erekir_tech_tree_rebalance_bullet_state",
+      "status": "active",
+      "source_slice": "N2724",
+      "java_source": "core/src/mindustry/type/ItemSeq.java; core/src/mindustry/type/ItemSeq.java; core/src/mindustry/type/PayloadSeq.java; core/src/mindustry/type/Planet.java; core/src/mindustry/type/Planet.java; core/src/mindustry/content/ErekirTechTree.java",
+      "source_method": "ItemSeq.each(ItemConsumer); ItemSeq.add(ItemModule); PayloadSeq.removeAll(Boolf<UnlockableContent>); Planet.applyRules(Rules, boolean); Planet.getSector(Ray, float); ErekirTechTree.rebalanceBullet(BulletType)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_each_input.values"
+        },
+        {
+          "name": "item_names",
+          "type": "Array",
+          "schema": "source_item_seq_each_input.item_names"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_add_module_input.values"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_item_seq_add_module_input.total"
+        },
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_item_seq_add_module_input.entries"
+        },
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_payload_seq_remove_all_input.entries"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_remove_all_input.total"
+        },
+        {
+          "name": "pred_results",
+          "type": "Array",
+          "schema": "source_payload_seq_remove_all_input.pred_results"
+        },
+        {
+          "name": "rules",
+          "type": "Dictionary",
+          "schema": "source_planet_apply_rules_custom_input.rules"
+        },
+        {
+          "name": "custom_game",
+          "type": "bool",
+          "schema": "source_planet_apply_rules_custom_input.custom_game"
+        },
+        {
+          "name": "default_attributes",
+          "type": "Dictionary",
+          "schema": "source_planet_apply_rules_custom_input.default_attributes"
+        },
+        {
+          "name": "default_env",
+          "type": "int",
+          "schema": "source_planet_apply_rules_custom_input.default_env"
+        },
+        {
+          "name": "planet",
+          "type": "Variant",
+          "schema": "source_planet_apply_rules_custom_input.planet"
+        },
+        {
+          "name": "campaign",
+          "type": "Dictionary",
+          "schema": "source_planet_apply_rules_custom_input.campaign"
+        },
+        {
+          "name": "wave_team_rules",
+          "type": "Dictionary",
+          "schema": "source_planet_apply_rules_custom_input.wave_team_rules"
+        },
+        {
+          "name": "planet_show_rts_ai_rule",
+          "type": "bool",
+          "schema": "source_planet_apply_rules_custom_input.planet_show_rts_ai_rule"
+        },
+        {
+          "name": "is_game",
+          "type": "bool",
+          "schema": "source_planet_apply_rules_custom_input.is_game"
+        },
+        {
+          "name": "units",
+          "type": "Array",
+          "schema": "source_planet_apply_rules_custom_input.units"
+        },
+        {
+          "name": "intersect",
+          "type": "Variant",
+          "schema": "source_planet_get_sector_ray_radius_input.intersect"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_planet_get_sector_ray_radius_input.position"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_planet_get_sector_ray_radius_input.rotation"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_get_sector_ray_radius_input.radius"
+        },
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_planet_get_sector_ray_radius_input.sectors"
+        },
+        {
+          "name": "balanced",
+          "type": "Array",
+          "schema": "source_erekir_tech_tree_rebalance_bullet_input.balanced"
+        },
+        {
+          "name": "bullet_id",
+          "type": "int",
+          "schema": "source_erekir_tech_tree_rebalance_bullet_input.bullet_id"
+        },
+        {
+          "name": "damage",
+          "type": "float",
+          "schema": "source_erekir_tech_tree_rebalance_bullet_input.damage"
+        }
+      ],
+      "return_keys": [
+        "visited",
+        "values",
+        "total",
+        "entries",
+        "total",
+        "removed",
+        "rules",
+        "wave_team_rules",
+        "campaign_applied",
+        "sector",
+        "has_sector",
+        "balanced",
+        "damage",
+        "added"
+      ],
+      "tests": [
+        "test_c08_item_seq_each_registration",
+        "test_all_c08_item_seq_each_input_evidence_is_exact",
+        "test_item_seq_each_state",
+        "test_reference_graph_and_actual_c08_item_seq_each",
+        "test_c08_item_seq_add_module_registration",
+        "test_all_c08_item_seq_add_module_input_evidence_is_exact",
+        "test_item_seq_add_module_state",
+        "test_reference_graph_and_actual_c08_item_seq_add_module",
+        "test_c08_payload_seq_remove_all_registration",
+        "test_all_c08_payload_seq_remove_all_input_evidence_is_exact",
+        "test_payload_seq_remove_all_state",
+        "test_reference_graph_and_actual_c08_payload_seq_remove_all",
+        "test_c08_planet_apply_rules_custom_registration",
+        "test_all_c08_planet_apply_rules_custom_input_evidence_is_exact",
+        "test_planet_apply_rules_custom_state",
+        "test_reference_graph_and_actual_c08_planet_apply_rules_custom",
+        "test_c08_planet_get_sector_ray_radius_registration",
+        "test_all_c08_planet_get_sector_ray_radius_input_evidence_is_exact",
+        "test_planet_get_sector_ray_radius_state",
+        "test_reference_graph_and_actual_c08_planet_get_sector_ray_radius",
+        "test_c08_erekir_tech_tree_rebalance_bullet_registration",
+        "test_all_c08_erekir_tech_tree_rebalance_bullet_input_evidence_is_exact",
+        "test_erekir_tech_tree_rebalance_bullet_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_rebalance_bullet"
+      ],
+      "runtime_proof": "/root/C08ItemSeqEachProof; /root/C08ItemSeqAddModuleProof; /root/C08PayloadSeqRemoveAllProof; /root/C08PlanetApplyRulesCustomProof; /root/C08PlanetGetSectorRayRadiusProof; /root/C08ErekirTechTreeRebalanceBulletProof",
+      "rule": "Source-backed ItemSeq.each(ItemConsumer); ItemSeq.add(ItemModule); PayloadSeq.removeAll(Boolf<UnlockableContent>); Planet.applyRules(Rules, boolean); Planet.getSector(Ray, float); ErekirTechTree.rebalanceBullet(BulletType) state.",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_item_set_stats_state; SourceContentRegistryRuntimeState.source_liquid_set_stats_state; SourceContentRegistryRuntimeState.source_status_effect_set_stats_state; SourceContentRegistryRuntimeState.source_unlockable_content_check_stats_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_set_stats_state; SourceContentRegistryRuntimeState.source_liquid_set_stats_state; SourceContentRegistryRuntimeState.source_status_effect_set_stats_state; SourceContentRegistryRuntimeState.source_unlockable_content_check_stats_state",
       "status": "active",
