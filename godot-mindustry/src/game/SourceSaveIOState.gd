@@ -38,6 +38,101 @@ static func source_save_io_get_save_writer_state(save_version: int) -> Dictionar
 static func source_save_io_get_save_writer_int_state(version_present: bool, save_version: int) -> Dictionary:
 	return {"save_writer": save_version if version_present else null}
 
+# SaveIO save/stream/valid family (N2734, batch
+# C8-51 slice 4/5, research C8-36 SLOT-B1, Tier B).
+# Java order after getSaveWriter(int) (35):
+# save (39) -> save/options (43) -> getStream
+# (54) -> getBackupStream (58) -> isSaveValid
+# (62) -> isSaveFileValid (66), before fileFor
+# (110). Frame: file descriptor {exists,
+# backup_path} plus write-result/throws and
+# getMeta-throws flags precomputed; no live Fi,
+# stream or SaveVersion object is read, and the
+# write/getMeta callee bodies are not quoted.
+
+# SaveIO.save(Fi) (SaveIO.java:39-41):
+#     public static void save(Fi file){
+#         save(file, new SaveOptions());
+#     }
+# Delegate to the sibling below with a fresh
+# default SaveOptions (embedAssets false,
+# extraTags null; SaveOptions.java:7-8).
+static func source_save_io_save_state(file_path: String, backup_path: String, exists: bool, write_throws: bool, write_error: String) -> Dictionary:
+	var result: Dictionary = source_save_io_save_options_state(file_path, backup_path, exists, {"embed_assets": false, "extra_tags": null}, write_throws, write_error)
+	result["options_default"] = true
+	return result
+
+# SaveIO.save(Fi, SaveOptions) (SaveIO.java:43-52):
+#     public static void save(Fi file, SaveOptions options){
+#         boolean exists = file.exists();
+#         if(exists) file.moveTo(backupFileFor(file));
+#         try{
+#             write(file, options);
+#         }catch(Throwable e){
+#             if(exists) backupFileFor(file).moveTo(file);
+#             throw new RuntimeException(e);
+#         }
+#     }
+# Backup-move, write, restore-on-throw in exact
+# Java order; ops pins that order. A write throw
+# propagates wrapped in RuntimeException, and the
+# restore only happens when the file existed.
+static func source_save_io_save_options_state(file_path: String, backup_path: String, exists: bool, options: Dictionary, write_throws: bool, write_error: String) -> Dictionary:
+	var ops: Array = []
+	if exists:
+		ops.append("move_to_backup")
+	ops.append("write")
+	var restored := exists and write_throws
+	if restored:
+		ops.append("restore_backup")
+	return {"file": file_path, "backup_file": backup_path, "moved_to_backup": exists, "ops": ops, "restored": restored, "throws": write_throws, "error": "RuntimeException: " + write_error if write_throws else "", "options": options}
+
+# SaveIO.getStream(Fi) (SaveIO.java:54-56):
+#     public static DataInputStream getStream(Fi file){
+#         return new DataInputStream(new InflaterInputStream(file.read(bufferSize)));
+#     }
+# Stream descriptor kind; bufferSize is
+# Vars.bufferSize (Vars.java:73), 8192.
+static func source_save_io_get_stream_state(file_path: String) -> Dictionary:
+	return {"file": file_path, "stream_kind": "DataInputStream", "inflater": true, "buffer_size": 8192}
+
+# SaveIO.getBackupStream(Fi) (SaveIO.java:58-60):
+#     public static DataInputStream getBackupStream(Fi file){
+#         return new DataInputStream(new InflaterInputStream(backupFileFor(file).read(bufferSize)));
+#     }
+# Same descriptor kind over the backup sibling.
+static func source_save_io_get_backup_stream_state(file_path: String, backup_path: String) -> Dictionary:
+	return {"file": file_path, "backup_file": backup_path, "stream_kind": "DataInputStream", "inflater": true, "buffer_size": 8192}
+
+# SaveIO.isSaveValid(Fi) (SaveIO.java:62-64):
+#     public static boolean isSaveValid(Fi file){
+#         return isSaveFileValid(file) || isSaveFileValid(backupFileFor(file));
+#     }
+# Short-circuit OR over the sibling below: the
+# backup is only consulted when the file itself
+# is invalid, so backup_valid stays null then.
+static func source_save_io_is_save_valid_state(file_path: String, backup_path: String, file_meta_throws: bool, backup_meta_throws: bool) -> Dictionary:
+	var file_valid: bool = source_save_io_is_save_file_valid_state(file_path, file_meta_throws)["valid"]
+	if file_valid:
+		return {"file": file_path, "backup_file": backup_path, "valid": true, "checked_backup": false, "file_valid": true, "backup_valid": null}
+	var backup_valid: bool = source_save_io_is_save_file_valid_state(backup_path, backup_meta_throws)["valid"]
+	return {"file": file_path, "backup_file": backup_path, "valid": backup_valid, "checked_backup": true, "file_valid": false, "backup_valid": backup_valid}
+
+# SaveIO.isSaveFileValid(Fi) (SaveIO.java:66-73):
+#     private static boolean isSaveFileValid(Fi file){
+#         try(DataInputStream stream = new DataInputStream(new InflaterInputStream(file.read(bufferSize)))){
+#             getMeta(stream);
+#             return true;
+#         }catch(Throwable e){
+#             return false;
+#         }
+#     }
+# Private helper; any throwable from getMeta (or
+# opening the stream) means invalid. The frame
+# carries that as one precomputed throws flag.
+static func source_save_io_is_save_file_valid_state(file_path: String, meta_throws: bool) -> Dictionary:
+	return {"file": file_path, "valid": not meta_throws, "inflater": true, "buffer_size": 8192}
+
 # SaveIO.fileFor(int) (SaveIO.java:110-112):
 #     public static Fi fileFor(int slot){
 #         return saveDirectory.child(slot + "." + Vars.saveExtension);

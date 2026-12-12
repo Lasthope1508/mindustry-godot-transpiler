@@ -124231,6 +124231,256 @@
       ],
       "runtime_proof": "/root/C08NetServerClientPlanSnapshotReceivedProof",
       "rule": "Source-backed NetServer.clientPlanSnapshotReceived(Player, int, ClientBuildPlans) state from NetServer.java."
+    },
+    "SourceSaveIOState.source_save_io_save_state": {
+      "status": "active",
+      "source_slice": "N2734",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.save(Fi)",
+      "params": [
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_save_io_save_state_input.file_path"
+        },
+        {
+          "name": "backup_path",
+          "type": "String",
+          "schema": "source_save_io_save_state_input.backup_path"
+        },
+        {
+          "name": "exists",
+          "type": "bool",
+          "schema": "source_save_io_save_state_input.exists"
+        },
+        {
+          "name": "write_throws",
+          "type": "bool",
+          "schema": "source_save_io_save_state_input.write_throws"
+        },
+        {
+          "name": "write_error",
+          "type": "String",
+          "schema": "source_save_io_save_state_input.write_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file",
+        "backup_file",
+        "moved_to_backup",
+        "ops",
+        "restored",
+        "throws",
+        "error",
+        "options",
+        "options_default"
+      ],
+      "tests": [
+        "test_c08_save_io_save_registration",
+        "test_all_c08_save_io_save_input_evidence_is_exact",
+        "test_save_io_save_state",
+        "test_reference_graph_and_actual_c08_save_io_save"
+      ],
+      "runtime_proof": "/root/C08SaveIOSaveProof",
+      "rule": "Source-backed SaveIO.save(Fi) state from SaveIO.java."
+    },
+    "SourceSaveIOState.source_save_io_save_options_state": {
+      "status": "active",
+      "source_slice": "N2734",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.save(Fi, SaveOptions)",
+      "params": [
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_save_io_save_options_state_input.file_path"
+        },
+        {
+          "name": "backup_path",
+          "type": "String",
+          "schema": "source_save_io_save_options_state_input.backup_path"
+        },
+        {
+          "name": "exists",
+          "type": "bool",
+          "schema": "source_save_io_save_options_state_input.exists"
+        },
+        {
+          "name": "options",
+          "type": "Dictionary",
+          "schema": "source_save_io_save_options_state_input.options"
+        },
+        {
+          "name": "write_throws",
+          "type": "bool",
+          "schema": "source_save_io_save_options_state_input.write_throws"
+        },
+        {
+          "name": "write_error",
+          "type": "String",
+          "schema": "source_save_io_save_options_state_input.write_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file",
+        "backup_file",
+        "moved_to_backup",
+        "ops",
+        "restored",
+        "throws",
+        "error",
+        "options"
+      ],
+      "tests": [
+        "test_c08_save_io_save_options_registration",
+        "test_all_c08_save_io_save_options_input_evidence_is_exact",
+        "test_save_io_save_options_state",
+        "test_reference_graph_and_actual_c08_save_io_save_options"
+      ],
+      "runtime_proof": "/root/C08SaveIOSaveOptionsProof",
+      "rule": "Source-backed SaveIO.save(Fi, SaveOptions) state from SaveIO.java."
+    },
+    "SourceSaveIOState.source_save_io_get_stream_state": {
+      "status": "active",
+      "source_slice": "N2734",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.getStream(Fi)",
+      "params": [
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_save_io_get_stream_state_input.file_path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file",
+        "stream_kind",
+        "inflater",
+        "buffer_size"
+      ],
+      "tests": [
+        "test_c08_save_io_get_stream_registration",
+        "test_all_c08_save_io_get_stream_input_evidence_is_exact",
+        "test_save_io_get_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_get_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetStreamProof",
+      "rule": "Source-backed SaveIO.getStream(Fi) state from SaveIO.java."
+    },
+    "SourceSaveIOState.source_save_io_get_backup_stream_state": {
+      "status": "active",
+      "source_slice": "N2734",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.getBackupStream(Fi)",
+      "params": [
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_save_io_get_backup_stream_state_input.file_path"
+        },
+        {
+          "name": "backup_path",
+          "type": "String",
+          "schema": "source_save_io_get_backup_stream_state_input.backup_path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file",
+        "backup_file",
+        "stream_kind",
+        "inflater",
+        "buffer_size"
+      ],
+      "tests": [
+        "test_c08_save_io_get_backup_stream_registration",
+        "test_all_c08_save_io_get_backup_stream_input_evidence_is_exact",
+        "test_save_io_get_backup_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_get_backup_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIOGetBackupStreamProof",
+      "rule": "Source-backed SaveIO.getBackupStream(Fi) state from SaveIO.java."
+    },
+    "SourceSaveIOState.source_save_io_is_save_valid_state": {
+      "status": "active",
+      "source_slice": "N2734",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.isSaveValid(Fi)",
+      "params": [
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_save_io_is_save_valid_state_input.file_path"
+        },
+        {
+          "name": "backup_path",
+          "type": "String",
+          "schema": "source_save_io_is_save_valid_state_input.backup_path"
+        },
+        {
+          "name": "file_meta_throws",
+          "type": "bool",
+          "schema": "source_save_io_is_save_valid_state_input.file_meta_throws"
+        },
+        {
+          "name": "backup_meta_throws",
+          "type": "bool",
+          "schema": "source_save_io_is_save_valid_state_input.backup_meta_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file",
+        "backup_file",
+        "valid",
+        "checked_backup",
+        "file_valid",
+        "backup_valid"
+      ],
+      "tests": [
+        "test_c08_save_io_is_save_valid_registration",
+        "test_all_c08_save_io_is_save_valid_input_evidence_is_exact",
+        "test_save_io_is_save_valid_state",
+        "test_reference_graph_and_actual_c08_save_io_is_save_valid"
+      ],
+      "runtime_proof": "/root/C08SaveIOIsSaveValidProof",
+      "rule": "Source-backed SaveIO.isSaveValid(Fi) state from SaveIO.java."
+    },
+    "SourceSaveIOState.source_save_io_is_save_file_valid_state": {
+      "status": "active",
+      "source_slice": "N2734",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.isSaveFileValid(Fi)",
+      "params": [
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_save_io_is_save_file_valid_state_input.file_path"
+        },
+        {
+          "name": "meta_throws",
+          "type": "bool",
+          "schema": "source_save_io_is_save_file_valid_state_input.meta_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file",
+        "valid",
+        "inflater",
+        "buffer_size"
+      ],
+      "tests": [
+        "test_c08_save_io_is_save_file_valid_registration",
+        "test_all_c08_save_io_is_save_file_valid_input_evidence_is_exact",
+        "test_save_io_is_save_file_valid_state",
+        "test_reference_graph_and_actual_c08_save_io_is_save_file_valid"
+      ],
+      "runtime_proof": "/root/C08SaveIOIsSaveFileValidProof",
+      "rule": "Source-backed SaveIO.isSaveFileValid(Fi) state from SaveIO.java."
     }
   },
   "policy": {
