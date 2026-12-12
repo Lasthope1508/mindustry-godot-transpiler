@@ -119,6 +119,26 @@ static func source_schematic_compare_to_state(comparison: int) -> Dictionary:
 	return {"compare": comparison}
 
 
+# Schematic.Stile.set(Stile) (Schematic.java:145-152):
+#         public Stile set(Stile other){
+#             block = other.block;
+#             x = other.x;
+#             y = other.y;
+#             config = other.config;
+#             rotation = other.rotation;
+#             return this;
+# Frame: Target and source Stile descriptors; GD copies the
+# target and overwrites the five fields, inputs not mutated.
+static func source_schematic_stile_set_state(stile: Dictionary, other: Dictionary) -> Dictionary:
+	var result := stile.duplicate()
+	result["block"] = other.get("block")
+	result["x"] = other.get("x")
+	result["y"] = other.get("y")
+	result["config"] = other.get("config")
+	result["rotation"] = other.get("rotation")
+	return {"stile": result}
+
+
 # Schematic.Stile.copy() (Schematic.java:154-156):
 #         public Stile copy(){
 #             return new Stile(block, x, y, config, rotation);
@@ -126,6 +146,22 @@ static func source_schematic_compare_to_state(comparison: int) -> Dictionary:
 # stile dictionary (the copy-constructor-to-dict frame).
 static func source_schematic_stile_copy_state(block: String, x: int, y: int, config: Variant, rotation: int) -> Dictionary:
 	return {"stile": {"block": block, "x": x, "y": y, "config": config, "rotation": rotation}}
+
+# Schematics.loadLoadouts() (Schematics.java:108-110):
+#     private void loadLoadouts(){
+#         Seq.with(Loadouts.basicShard, Loadouts.basicFoundation, Loadouts.basicNucleus, Loadouts.basicBastion).each(s -> checkLoadout(s, false));
+# Frame: The four built-in descriptors in Java order plus the
+# caches keyed by core-block name; each default runs through
+# the same-slice checkLoadout with customSchem false.
+static func source_schematics_load_loadouts_state(defaults: Array, loadouts: Dictionary, default_loadouts: Dictionary, pad: int) -> Dictionary:
+	var current_loadouts := loadouts
+	var current_defaults := default_loadouts
+	for schem in defaults:
+		var checked := source_schematics_check_loadout_state(current_loadouts, current_defaults, schem, false, pad)
+		current_loadouts = checked.get("loadouts")
+		current_defaults = checked.get("default_loadouts")
+	return {"loadouts": current_loadouts, "default_loadouts": current_defaults}
+
 
 # Schematics.all() (Schematics.java:159-161):
 #     public Seq<Schematic> all(){
@@ -218,12 +254,72 @@ static func source_schematics_is_default_loadout_state(is_default: bool) -> Dict
 	return {"is_default_loadout": is_default}
 
 
+# Schematics.checkLoadout(Schematic, boolean) (Schematics.java:310-324):
+#     private void checkLoadout(Schematic s, boolean customSchem){
+#         Stile core = s.tiles.find(t -> t.block instanceof CoreBlock);
+#         if(core == null) return;
+#         int cores = s.tiles.count(t -> t.block instanceof CoreBlock);
+#         int maxSize = getMaxLaunchSize(core.block);
+# Frame: Per-tile is_core, sandbox_only, unlocked and size are
+# precomputed; maxSize comes from the already-ported
+# getMaxLaunchSize below. Caches are copied, never mutated.
+static func source_schematics_check_loadout_state(loadouts: Dictionary, default_loadouts: Dictionary, schematic: Dictionary, custom_schem: bool, pad: int) -> Dictionary:
+	var tiles: Array = schematic.get("tiles", [])
+	var core: Variant = null
+	var cores := 0
+	for tile in tiles:
+		if tile.get("is_core", false):
+			if core == null:
+				core = tile
+			cores += 1
+	if core == null:
+		return {"loadouts": loadouts, "default_loadouts": default_loadouts}
+	var max_size: int = source_schematics_get_max_launch_size_state(int(core.get("size", 0)), pad).get("max_launch_size")
+	if custom_schem:
+		var rejected := int(schematic.get("width", 0)) > max_size or int(schematic.get("height", 0)) > max_size or cores > 1
+		if not rejected:
+			for tile in tiles:
+				if tile.get("sandbox_only", false) or not tile.get("unlocked", true):
+					rejected = true
+					break
+		if rejected:
+			return {"loadouts": loadouts, "default_loadouts": default_loadouts}
+	var new_loadouts := loadouts.duplicate()
+	var list: Array = new_loadouts.get(core.get("block"), []).duplicate()
+	list.append(schematic)
+	new_loadouts[core.get("block")] = list
+	var new_defaults := default_loadouts.duplicate()
+	if not custom_schem:
+		new_defaults[core.get("block")] = schematic
+	return {"loadouts": new_loadouts, "default_loadouts": new_defaults}
+
+
 # Schematics.getMaxLaunchSize(Block) (Schematics.java:329-331):
 #     public int getMaxLaunchSize(Block block){
 #         return block.size + maxLoadoutSchematicPad*2;
 # Frame: The frame hands the precomputed block size and pad; GD evaluates the one-line arithmetic verbatim.
 static func source_schematics_get_max_launch_size_state(block_size: int, pad: int) -> Dictionary:
 	return {"max_launch_size": block_size + pad * 2}
+
+
+# Schematics.findFile(String) (Schematics.java:333-344):
+#     Fi findFile(String schematicName){
+#         if(schematicName.isEmpty()) schematicName = "empty";
+#         while(result == null || result.exists()){
+# Frame: The exists-list, directory and extension are
+# precomputed; index 0 has no suffix, later indexes use the
+# underscore index suffix, exactly as Java.
+static func source_schematics_find_file_state(schematic_name: String, existing_files: Array, directory: String, extension: String) -> Dictionary:
+	var name := schematic_name
+	if name.is_empty():
+		name = "empty"
+	var index := 0
+	while true:
+		var candidate := name + ("" if index == 0 else "_" + str(index)) + "." + extension
+		if not existing_files.has(candidate):
+			return {"file": directory + "/" + candidate}
+		index += 1
+	return {"file": ""}
 
 
 # Point2 short conversion (arc Point2.java:35-36, 51-57): unpack casts the

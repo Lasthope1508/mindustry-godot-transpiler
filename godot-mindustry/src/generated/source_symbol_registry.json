@@ -253690,6 +253690,502 @@
         "test_reference_graph_and_actual_c08_generate_input_set_tile"
       ],
       "runtime_proof": "/root/C08GenerateInputSetTileProof"
+    },
+    "source_schematics_load_loadouts_input.defaults": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_loadouts_state",
+      "godot_symbol": "source_schematics_load_loadouts_input.defaults",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.loadLoadouts()",
+      "java_expr": "    private void loadLoadouts(){",
+      "rule": "The four built-in loadout schematic descriptors in Java order (basicShard, basicFoundation, basicNucleus, basicBastion), each with tiles, width and height.",
+      "tests": [
+        "test_c08_schematics_load_loadouts_registration",
+        "test_all_c08_schematics_load_loadouts_input_evidence_is_exact",
+        "test_schematics_load_loadouts_state",
+        "test_reference_graph_and_actual_c08_schematics_load_loadouts"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadLoadoutsProof"
+    },
+    "source_schematics_load_loadouts_input.loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_loadouts_state",
+      "godot_symbol": "source_schematics_load_loadouts_input.loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.loadLoadouts()",
+      "java_expr": "        Seq.with(Loadouts.basicShard, Loadouts.basicFoundation, Loadouts.basicNucleus, Loadouts.basicBastion).each(s -> checkLoadout(s, false));",
+      "rule": "The loadouts cache keyed by core-block name; GD copies it before checkLoadout appends.",
+      "tests": [
+        "test_c08_schematics_load_loadouts_registration",
+        "test_all_c08_schematics_load_loadouts_input_evidence_is_exact",
+        "test_schematics_load_loadouts_state",
+        "test_reference_graph_and_actual_c08_schematics_load_loadouts"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadLoadoutsProof"
+    },
+    "source_schematics_load_loadouts_input.default_loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_loadouts_state",
+      "godot_symbol": "source_schematics_load_loadouts_input.default_loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.loadLoadouts()",
+      "java_expr": "        Seq.with(Loadouts.basicShard, Loadouts.basicFoundation, Loadouts.basicNucleus, Loadouts.basicBastion).each(s -> checkLoadout(s, false));",
+      "rule": "The defaultLoadouts cache keyed by core-block name; GD copies it before checkLoadout puts.",
+      "tests": [
+        "test_c08_schematics_load_loadouts_registration",
+        "test_all_c08_schematics_load_loadouts_input_evidence_is_exact",
+        "test_schematics_load_loadouts_state",
+        "test_reference_graph_and_actual_c08_schematics_load_loadouts"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadLoadoutsProof"
+    },
+    "source_schematics_load_loadouts_input.pad": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_loadouts_state",
+      "godot_symbol": "source_schematics_load_loadouts_input.pad",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.loadLoadouts()",
+      "java_expr": "        Seq.with(Loadouts.basicShard, Loadouts.basicFoundation, Loadouts.basicNucleus, Loadouts.basicBastion).each(s -> checkLoadout(s, false));",
+      "rule": "The precomputed maxLoadoutSchematicPad forwarded to checkLoadout and getMaxLaunchSize.",
+      "tests": [
+        "test_c08_schematics_load_loadouts_registration",
+        "test_all_c08_schematics_load_loadouts_input_evidence_is_exact",
+        "test_schematics_load_loadouts_state",
+        "test_reference_graph_and_actual_c08_schematics_load_loadouts"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadLoadoutsProof"
+    },
+    "source_schematics_load_loadouts_result.loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_loadouts_state",
+      "godot_symbol": "source_schematics_load_loadouts_result.loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.loadLoadouts()",
+      "java_expr": "        Seq.with(Loadouts.basicShard, Loadouts.basicFoundation, Loadouts.basicNucleus, Loadouts.basicBastion).each(s -> checkLoadout(s, false));",
+      "rule": "The loadouts cache after every default ran through checkLoadout with customSchem false.",
+      "tests": [
+        "test_c08_schematics_load_loadouts_registration",
+        "test_all_c08_schematics_load_loadouts_input_evidence_is_exact",
+        "test_schematics_load_loadouts_state",
+        "test_reference_graph_and_actual_c08_schematics_load_loadouts"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadLoadoutsProof"
+    },
+    "source_schematics_load_loadouts_result.default_loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_loadouts_state",
+      "godot_symbol": "source_schematics_load_loadouts_result.default_loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.loadLoadouts()",
+      "java_expr": "        Seq.with(Loadouts.basicShard, Loadouts.basicFoundation, Loadouts.basicNucleus, Loadouts.basicBastion).each(s -> checkLoadout(s, false));",
+      "rule": "The defaultLoadouts cache after every default ran through checkLoadout with customSchem false.",
+      "tests": [
+        "test_c08_schematics_load_loadouts_registration",
+        "test_all_c08_schematics_load_loadouts_input_evidence_is_exact",
+        "test_schematics_load_loadouts_state",
+        "test_reference_graph_and_actual_c08_schematics_load_loadouts"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadLoadoutsProof"
+    },
+    "source_schematics_check_loadout_input.loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_check_loadout_state",
+      "godot_symbol": "source_schematics_check_loadout_input.loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.checkLoadout(Schematic, boolean)",
+      "java_expr": "        loadouts.get((CoreBlock)core.block, Seq::new).add(s);",
+      "rule": "The loadouts cache keyed by core-block name; GD copies it and the target list before appending.",
+      "tests": [
+        "test_c08_schematics_check_loadout_registration",
+        "test_all_c08_schematics_check_loadout_input_evidence_is_exact",
+        "test_schematics_check_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_check_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsCheckLoadoutProof"
+    },
+    "source_schematics_check_loadout_input.default_loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_check_loadout_state",
+      "godot_symbol": "source_schematics_check_loadout_input.default_loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.checkLoadout(Schematic, boolean)",
+      "java_expr": "            defaultLoadouts.put((CoreBlock)core.block, s);",
+      "rule": "The defaultLoadouts cache keyed by core-block name; GD copies it before putting.",
+      "tests": [
+        "test_c08_schematics_check_loadout_registration",
+        "test_all_c08_schematics_check_loadout_input_evidence_is_exact",
+        "test_schematics_check_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_check_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsCheckLoadoutProof"
+    },
+    "source_schematics_check_loadout_input.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_check_loadout_state",
+      "godot_symbol": "source_schematics_check_loadout_input.schematic",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.checkLoadout(Schematic, boolean)",
+      "java_expr": "        Stile core = s.tiles.find(t -> t.block instanceof CoreBlock);",
+      "rule": "The schematic descriptor: tiles (each block, is_core, sandbox_only, unlocked, size), width and height precomputed.",
+      "tests": [
+        "test_c08_schematics_check_loadout_registration",
+        "test_all_c08_schematics_check_loadout_input_evidence_is_exact",
+        "test_schematics_check_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_check_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsCheckLoadoutProof"
+    },
+    "source_schematics_check_loadout_input.custom_schem": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_check_loadout_state",
+      "godot_symbol": "source_schematics_check_loadout_input.custom_schem",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.checkLoadout(Schematic, boolean)",
+      "java_expr": "    private void checkLoadout(Schematic s, boolean customSchem){",
+      "rule": "The customSchem flag; the size, sandbox, locked and multi-core rejection only applies when true.",
+      "tests": [
+        "test_c08_schematics_check_loadout_registration",
+        "test_all_c08_schematics_check_loadout_input_evidence_is_exact",
+        "test_schematics_check_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_check_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsCheckLoadoutProof"
+    },
+    "source_schematics_check_loadout_input.pad": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_check_loadout_state",
+      "godot_symbol": "source_schematics_check_loadout_input.pad",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.checkLoadout(Schematic, boolean)",
+      "java_expr": "        int maxSize = getMaxLaunchSize(core.block);",
+      "rule": "The precomputed maxLoadoutSchematicPad; maxSize comes from the already-ported getMaxLaunchSize.",
+      "tests": [
+        "test_c08_schematics_check_loadout_registration",
+        "test_all_c08_schematics_check_loadout_input_evidence_is_exact",
+        "test_schematics_check_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_check_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsCheckLoadoutProof"
+    },
+    "source_schematics_check_loadout_result.loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_check_loadout_state",
+      "godot_symbol": "source_schematics_check_loadout_result.loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.checkLoadout(Schematic, boolean)",
+      "java_expr": "        loadouts.get((CoreBlock)core.block, Seq::new).add(s);",
+      "rule": "The loadouts cache after the check; unchanged when there is no core or a custom schematic is rejected.",
+      "tests": [
+        "test_c08_schematics_check_loadout_registration",
+        "test_all_c08_schematics_check_loadout_input_evidence_is_exact",
+        "test_schematics_check_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_check_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsCheckLoadoutProof"
+    },
+    "source_schematics_check_loadout_result.default_loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_check_loadout_state",
+      "godot_symbol": "source_schematics_check_loadout_result.default_loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.checkLoadout(Schematic, boolean)",
+      "java_expr": "            defaultLoadouts.put((CoreBlock)core.block, s);",
+      "rule": "The defaultLoadouts cache; the schematic is put only for a non-custom schematic that passed.",
+      "tests": [
+        "test_c08_schematics_check_loadout_registration",
+        "test_all_c08_schematics_check_loadout_input_evidence_is_exact",
+        "test_schematics_check_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_check_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsCheckLoadoutProof"
+    },
+    "source_schematics_find_file_input.schematic_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_find_file_state",
+      "godot_symbol": "source_schematics_find_file_input.schematic_name",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.findFile(String)",
+      "java_expr": "    Fi findFile(String schematicName){",
+      "rule": "The schematic file base name; the empty string becomes empty exactly as Java.",
+      "tests": [
+        "test_c08_schematics_find_file_registration",
+        "test_all_c08_schematics_find_file_input_evidence_is_exact",
+        "test_schematics_find_file_state",
+        "test_reference_graph_and_actual_c08_schematics_find_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsFindFileProof"
+    },
+    "source_schematics_find_file_input.existing_files": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_find_file_state",
+      "godot_symbol": "source_schematics_find_file_input.existing_files",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.findFile(String)",
+      "java_expr": "        while(result == null || result.exists()){",
+      "rule": "The precomputed list of file names that already exist in the schematic directory.",
+      "tests": [
+        "test_c08_schematics_find_file_registration",
+        "test_all_c08_schematics_find_file_input_evidence_is_exact",
+        "test_schematics_find_file_state",
+        "test_reference_graph_and_actual_c08_schematics_find_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsFindFileProof"
+    },
+    "source_schematics_find_file_input.directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_find_file_state",
+      "godot_symbol": "source_schematics_find_file_input.directory",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.findFile(String)",
+      "java_expr": "            result = schematicDirectory.child(schematicName + (index == 0 ? \"\" : \"_\" + index) + \".\" + schematicExtension);",
+      "rule": "The precomputed schematicDirectory path the child name is joined onto.",
+      "tests": [
+        "test_c08_schematics_find_file_registration",
+        "test_all_c08_schematics_find_file_input_evidence_is_exact",
+        "test_schematics_find_file_state",
+        "test_reference_graph_and_actual_c08_schematics_find_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsFindFileProof"
+    },
+    "source_schematics_find_file_input.extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_find_file_state",
+      "godot_symbol": "source_schematics_find_file_input.extension",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.findFile(String)",
+      "java_expr": "            result = schematicDirectory.child(schematicName + (index == 0 ? \"\" : \"_\" + index) + \".\" + schematicExtension);",
+      "rule": "The precomputed schematicExtension appended after the dot.",
+      "tests": [
+        "test_c08_schematics_find_file_registration",
+        "test_all_c08_schematics_find_file_input_evidence_is_exact",
+        "test_schematics_find_file_state",
+        "test_reference_graph_and_actual_c08_schematics_find_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsFindFileProof"
+    },
+    "source_schematics_find_file_result.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_find_file_state",
+      "godot_symbol": "source_schematics_find_file_result.file",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.findFile(String)",
+      "java_expr": "            result = schematicDirectory.child(schematicName + (index == 0 ? \"\" : \"_\" + index) + \".\" + schematicExtension);",
+      "rule": "The first non-existing child path: index 0 has no suffix, later indexes use _index.",
+      "tests": [
+        "test_c08_schematics_find_file_registration",
+        "test_all_c08_schematics_find_file_input_evidence_is_exact",
+        "test_schematics_find_file_state",
+        "test_reference_graph_and_actual_c08_schematics_find_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsFindFileProof"
+    },
+    "source_schematic_stile_set_input.stile": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_stile_set_state",
+      "godot_symbol": "source_schematic_stile_set_input.stile",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.Stile.set(Stile)",
+      "java_expr": "    public static class Stile{",
+      "rule": "The target Stile descriptor; GD copies it before overwriting the five fields.",
+      "tests": [
+        "test_c08_schematic_stile_set_registration",
+        "test_all_c08_schematic_stile_set_input_evidence_is_exact",
+        "test_schematic_stile_set_state",
+        "test_reference_graph_and_actual_c08_schematic_stile_set"
+      ],
+      "runtime_proof": "/root/C08SchematicStileSetProof"
+    },
+    "source_schematic_stile_set_input.other": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_stile_set_state",
+      "godot_symbol": "source_schematic_stile_set_input.other",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.Stile.set(Stile)",
+      "java_expr": "        public Stile set(Stile other){",
+      "rule": "The source Stile descriptor with block, x, y, config and rotation precomputed.",
+      "tests": [
+        "test_c08_schematic_stile_set_registration",
+        "test_all_c08_schematic_stile_set_input_evidence_is_exact",
+        "test_schematic_stile_set_state",
+        "test_reference_graph_and_actual_c08_schematic_stile_set"
+      ],
+      "runtime_proof": "/root/C08SchematicStileSetProof"
+    },
+    "source_schematic_stile_set_result.stile": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_stile_set_state",
+      "godot_symbol": "source_schematic_stile_set_result.stile",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.Stile.set(Stile)",
+      "java_expr": "            rotation = other.rotation;",
+      "rule": "The target Stile copy with block, x, y, config and rotation taken from other, as Java returns this.",
+      "tests": [
+        "test_c08_schematic_stile_set_registration",
+        "test_all_c08_schematic_stile_set_input_evidence_is_exact",
+        "test_schematic_stile_set_state",
+        "test_reference_graph_and_actual_c08_schematic_stile_set"
+      ],
+      "runtime_proof": "/root/C08SchematicStileSetProof"
+    },
+    "source_universe_update_loadout_input.block_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_loadout_state",
+      "godot_symbol": "source_universe_update_loadout_input.block_name",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updateLoadout(CoreBlock)",
+      "java_expr": "    public void updateLoadout(CoreBlock block){",
+      "rule": "The core block name; the single Stile and the delegate descriptor carry it.",
+      "tests": [
+        "test_c08_universe_update_loadout_registration",
+        "test_all_c08_universe_update_loadout_input_evidence_is_exact",
+        "test_universe_update_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_update_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateLoadoutProof"
+    },
+    "source_universe_update_loadout_input.block_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_loadout_state",
+      "godot_symbol": "source_universe_update_loadout_input.block_size",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updateLoadout(CoreBlock)",
+      "java_expr": "        updateLoadout(block, new Schematic(Seq.with(new Stile(block, 0, 0, null, (byte)0)), new StringMap(), block.size, block.size));",
+      "rule": "The precomputed block.size used for both schematic width and height.",
+      "tests": [
+        "test_c08_universe_update_loadout_registration",
+        "test_all_c08_universe_update_loadout_input_evidence_is_exact",
+        "test_universe_update_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_update_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateLoadoutProof"
+    },
+    "source_universe_update_loadout_result.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_loadout_state",
+      "godot_symbol": "source_universe_update_loadout_result.block",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updateLoadout(CoreBlock)",
+      "java_expr": "        updateLoadout(block, new Schematic(Seq.with(new Stile(block, 0, 0, null, (byte)0)), new StringMap(), block.size, block.size));",
+      "rule": "The delegate descriptor block: the two-arg updateLoadout callee is NOT ported, only this call is modeled.",
+      "tests": [
+        "test_c08_universe_update_loadout_registration",
+        "test_all_c08_universe_update_loadout_input_evidence_is_exact",
+        "test_universe_update_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_update_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateLoadoutProof"
+    },
+    "source_universe_update_loadout_result.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_loadout_state",
+      "godot_symbol": "source_universe_update_loadout_result.schematic",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updateLoadout(CoreBlock)",
+      "java_expr": "        updateLoadout(block, new Schematic(Seq.with(new Stile(block, 0, 0, null, (byte)0)), new StringMap(), block.size, block.size));",
+      "rule": "The empty schematic descriptor: one Stile at 0,0 with null config and rotation 0, empty tags, width and height equal to block size.",
+      "tests": [
+        "test_c08_universe_update_loadout_registration",
+        "test_all_c08_universe_update_loadout_input_evidence_is_exact",
+        "test_universe_update_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_update_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateLoadoutProof"
+    },
+    "source_universe_get_last_loadout_input.last_loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_get_last_loadout_state",
+      "godot_symbol": "source_universe_get_last_loadout_input.last_loadout",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.getLastLoadout()",
+      "java_expr": "        if(lastLoadout == null) lastLoadout = state.rules.sector == null || state.rules.sector.planet.generator == null ? Loadouts.basicShard : state.rules.sector.planet.generator.defaultLoadout;",
+      "rule": "The current lastLoadout descriptor, or null when unset; a set value is returned as-is.",
+      "tests": [
+        "test_c08_universe_get_last_loadout_registration",
+        "test_all_c08_universe_get_last_loadout_input_evidence_is_exact",
+        "test_universe_get_last_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_get_last_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLastLoadoutProof"
+    },
+    "source_universe_get_last_loadout_input.has_sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_get_last_loadout_state",
+      "godot_symbol": "source_universe_get_last_loadout_input.has_sector",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.getLastLoadout()",
+      "java_expr": "        if(lastLoadout == null) lastLoadout = state.rules.sector == null || state.rules.sector.planet.generator == null ? Loadouts.basicShard : state.rules.sector.planet.generator.defaultLoadout;",
+      "rule": "Whether state.rules.sector is non-null, precomputed; false short-circuits to basicShard.",
+      "tests": [
+        "test_c08_universe_get_last_loadout_registration",
+        "test_all_c08_universe_get_last_loadout_input_evidence_is_exact",
+        "test_universe_get_last_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_get_last_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLastLoadoutProof"
+    },
+    "source_universe_get_last_loadout_input.has_generator": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_get_last_loadout_state",
+      "godot_symbol": "source_universe_get_last_loadout_input.has_generator",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.getLastLoadout()",
+      "java_expr": "        if(lastLoadout == null) lastLoadout = state.rules.sector == null || state.rules.sector.planet.generator == null ? Loadouts.basicShard : state.rules.sector.planet.generator.defaultLoadout;",
+      "rule": "Whether the sector planet generator is non-null, precomputed.",
+      "tests": [
+        "test_c08_universe_get_last_loadout_registration",
+        "test_all_c08_universe_get_last_loadout_input_evidence_is_exact",
+        "test_universe_get_last_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_get_last_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLastLoadoutProof"
+    },
+    "source_universe_get_last_loadout_input.basic_shard": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_get_last_loadout_state",
+      "godot_symbol": "source_universe_get_last_loadout_input.basic_shard",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.getLastLoadout()",
+      "java_expr": "        if(lastLoadout == null) lastLoadout = state.rules.sector == null || state.rules.sector.planet.generator == null ? Loadouts.basicShard : state.rules.sector.planet.generator.defaultLoadout;",
+      "rule": "The Loadouts.basicShard descriptor used when there is no sector or no generator.",
+      "tests": [
+        "test_c08_universe_get_last_loadout_registration",
+        "test_all_c08_universe_get_last_loadout_input_evidence_is_exact",
+        "test_universe_get_last_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_get_last_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLastLoadoutProof"
+    },
+    "source_universe_get_last_loadout_input.generator_default": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_get_last_loadout_state",
+      "godot_symbol": "source_universe_get_last_loadout_input.generator_default",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.getLastLoadout()",
+      "java_expr": "        if(lastLoadout == null) lastLoadout = state.rules.sector == null || state.rules.sector.planet.generator == null ? Loadouts.basicShard : state.rules.sector.planet.generator.defaultLoadout;",
+      "rule": "The generator defaultLoadout descriptor used when sector and generator both exist.",
+      "tests": [
+        "test_c08_universe_get_last_loadout_registration",
+        "test_all_c08_universe_get_last_loadout_input_evidence_is_exact",
+        "test_universe_get_last_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_get_last_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLastLoadoutProof"
+    },
+    "source_universe_get_last_loadout_result.last_loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_get_last_loadout_state",
+      "godot_symbol": "source_universe_get_last_loadout_result.last_loadout",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.getLastLoadout()",
+      "java_expr": "        if(lastLoadout == null) lastLoadout = state.rules.sector == null || state.rules.sector.planet.generator == null ? Loadouts.basicShard : state.rules.sector.planet.generator.defaultLoadout;",
+      "rule": "The chosen loadout descriptor; Java also assigns it to the field, the frame returns it.",
+      "tests": [
+        "test_c08_universe_get_last_loadout_registration",
+        "test_all_c08_universe_get_last_loadout_input_evidence_is_exact",
+        "test_universe_get_last_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_get_last_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLastLoadoutProof"
     }
   },
   "version": 1

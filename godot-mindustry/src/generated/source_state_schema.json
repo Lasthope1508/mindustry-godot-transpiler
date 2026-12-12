@@ -320228,6 +320228,424 @@
       },
       "runtime_proof": "/root/C08GenerateInputSetTileProof",
       "rule": "Source-backed GenerateFilter.GenerateInput.set(Tile) state from GenerateFilter.java."
+    },
+    "source_schematics_load_loadouts_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_load_loadouts_state",
+      "source_slice": "N2720",
+      "keys": {
+        "defaults": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    private void loadLoadouts(){",
+          "rule": "The four built-in loadout schematic descriptors in Java order (basicShard, basicFoundation, basicNucleus, basicBastion), each with tiles, width and height.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_loadouts_state"
+          ]
+        },
+        "loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        Seq.with(Loadouts.basicShard, Loadouts.basicFoundation, Loadouts.basicNucleus, Loadouts.basicBastion).each(s -> checkLoadout(s, false));",
+          "rule": "The loadouts cache keyed by core-block name; GD copies it before checkLoadout appends.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_loadouts_state"
+          ]
+        },
+        "default_loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        Seq.with(Loadouts.basicShard, Loadouts.basicFoundation, Loadouts.basicNucleus, Loadouts.basicBastion).each(s -> checkLoadout(s, false));",
+          "rule": "The defaultLoadouts cache keyed by core-block name; GD copies it before checkLoadout puts.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_loadouts_state"
+          ]
+        },
+        "pad": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        Seq.with(Loadouts.basicShard, Loadouts.basicFoundation, Loadouts.basicNucleus, Loadouts.basicBastion).each(s -> checkLoadout(s, false));",
+          "rule": "The precomputed maxLoadoutSchematicPad forwarded to checkLoadout and getMaxLaunchSize.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_loadouts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsLoadLoadoutsProof",
+      "rule": "Source-backed Schematics.loadLoadouts() state from Schematics.java."
+    },
+    "source_schematics_load_loadouts_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_load_loadouts_state",
+      "source_slice": "N2720",
+      "keys": {
+        "loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        Seq.with(Loadouts.basicShard, Loadouts.basicFoundation, Loadouts.basicNucleus, Loadouts.basicBastion).each(s -> checkLoadout(s, false));",
+          "rule": "The loadouts cache after every default ran through checkLoadout with customSchem false.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_loadouts_state"
+          ]
+        },
+        "default_loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        Seq.with(Loadouts.basicShard, Loadouts.basicFoundation, Loadouts.basicNucleus, Loadouts.basicBastion).each(s -> checkLoadout(s, false));",
+          "rule": "The defaultLoadouts cache after every default ran through checkLoadout with customSchem false.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_loadouts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsLoadLoadoutsProof",
+      "rule": "Source-backed Schematics.loadLoadouts() state from Schematics.java."
+    },
+    "source_schematics_check_loadout_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_check_loadout_state",
+      "source_slice": "N2720",
+      "keys": {
+        "loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        loadouts.get((CoreBlock)core.block, Seq::new).add(s);",
+          "rule": "The loadouts cache keyed by core-block name; GD copies it and the target list before appending.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_check_loadout_state"
+          ]
+        },
+        "default_loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            defaultLoadouts.put((CoreBlock)core.block, s);",
+          "rule": "The defaultLoadouts cache keyed by core-block name; GD copies it before putting.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_check_loadout_state"
+          ]
+        },
+        "schematic": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        Stile core = s.tiles.find(t -> t.block instanceof CoreBlock);",
+          "rule": "The schematic descriptor: tiles (each block, is_core, sandbox_only, unlocked, size), width and height precomputed.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_check_loadout_state"
+          ]
+        },
+        "custom_schem": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    private void checkLoadout(Schematic s, boolean customSchem){",
+          "rule": "The customSchem flag; the size, sandbox, locked and multi-core rejection only applies when true.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_check_loadout_state"
+          ]
+        },
+        "pad": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        int maxSize = getMaxLaunchSize(core.block);",
+          "rule": "The precomputed maxLoadoutSchematicPad; maxSize comes from the already-ported getMaxLaunchSize.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_check_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsCheckLoadoutProof",
+      "rule": "Source-backed Schematics.checkLoadout(Schematic, boolean) state from Schematics.java."
+    },
+    "source_schematics_check_loadout_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_check_loadout_state",
+      "source_slice": "N2720",
+      "keys": {
+        "loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        loadouts.get((CoreBlock)core.block, Seq::new).add(s);",
+          "rule": "The loadouts cache after the check; unchanged when there is no core or a custom schematic is rejected.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_check_loadout_state"
+          ]
+        },
+        "default_loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            defaultLoadouts.put((CoreBlock)core.block, s);",
+          "rule": "The defaultLoadouts cache; the schematic is put only for a non-custom schematic that passed.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_check_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsCheckLoadoutProof",
+      "rule": "Source-backed Schematics.checkLoadout(Schematic, boolean) state from Schematics.java."
+    },
+    "source_schematics_find_file_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_find_file_state",
+      "source_slice": "N2720",
+      "keys": {
+        "schematic_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    Fi findFile(String schematicName){",
+          "rule": "The schematic file base name; the empty string becomes empty exactly as Java.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_find_file_state"
+          ]
+        },
+        "existing_files": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        while(result == null || result.exists()){",
+          "rule": "The precomputed list of file names that already exist in the schematic directory.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_find_file_state"
+          ]
+        },
+        "directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            result = schematicDirectory.child(schematicName + (index == 0 ? \"\" : \"_\" + index) + \".\" + schematicExtension);",
+          "rule": "The precomputed schematicDirectory path the child name is joined onto.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_find_file_state"
+          ]
+        },
+        "extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            result = schematicDirectory.child(schematicName + (index == 0 ? \"\" : \"_\" + index) + \".\" + schematicExtension);",
+          "rule": "The precomputed schematicExtension appended after the dot.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_find_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsFindFileProof",
+      "rule": "Source-backed Schematics.findFile(String) state from Schematics.java."
+    },
+    "source_schematics_find_file_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_find_file_state",
+      "source_slice": "N2720",
+      "keys": {
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            result = schematicDirectory.child(schematicName + (index == 0 ? \"\" : \"_\" + index) + \".\" + schematicExtension);",
+          "rule": "The first non-existing child path: index 0 has no suffix, later indexes use _index.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_find_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsFindFileProof",
+      "rule": "Source-backed Schematics.findFile(String) state from Schematics.java."
+    },
+    "source_schematic_stile_set_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_stile_set_state",
+      "source_slice": "N2720",
+      "keys": {
+        "stile": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "    public static class Stile{",
+          "rule": "The target Stile descriptor; GD copies it before overwriting the five fields.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_stile_set_state"
+          ]
+        },
+        "other": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        public Stile set(Stile other){",
+          "rule": "The source Stile descriptor with block, x, y, config and rotation precomputed.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_stile_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicStileSetProof",
+      "rule": "Source-backed Schematic.Stile.set(Stile) state from Schematic.java."
+    },
+    "source_schematic_stile_set_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_stile_set_state",
+      "source_slice": "N2720",
+      "keys": {
+        "stile": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "            rotation = other.rotation;",
+          "rule": "The target Stile copy with block, x, y, config and rotation taken from other, as Java returns this.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_stile_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicStileSetProof",
+      "rule": "Source-backed Schematic.Stile.set(Stile) state from Schematic.java."
+    },
+    "source_universe_update_loadout_input": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_update_loadout_state",
+      "source_slice": "N2720",
+      "keys": {
+        "block_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "    public void updateLoadout(CoreBlock block){",
+          "rule": "The core block name; the single Stile and the delegate descriptor carry it.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_loadout_state"
+          ]
+        },
+        "block_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        updateLoadout(block, new Schematic(Seq.with(new Stile(block, 0, 0, null, (byte)0)), new StringMap(), block.size, block.size));",
+          "rule": "The precomputed block.size used for both schematic width and height.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseUpdateLoadoutProof",
+      "rule": "Source-backed Universe.updateLoadout(CoreBlock) state from Universe.java."
+    },
+    "source_universe_update_loadout_result": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_update_loadout_state",
+      "source_slice": "N2720",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        updateLoadout(block, new Schematic(Seq.with(new Stile(block, 0, 0, null, (byte)0)), new StringMap(), block.size, block.size));",
+          "rule": "The delegate descriptor block: the two-arg updateLoadout callee is NOT ported, only this call is modeled.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_loadout_state"
+          ]
+        },
+        "schematic": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        updateLoadout(block, new Schematic(Seq.with(new Stile(block, 0, 0, null, (byte)0)), new StringMap(), block.size, block.size));",
+          "rule": "The empty schematic descriptor: one Stile at 0,0 with null config and rotation 0, empty tags, width and height equal to block size.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseUpdateLoadoutProof",
+      "rule": "Source-backed Universe.updateLoadout(CoreBlock) state from Universe.java."
+    },
+    "source_universe_get_last_loadout_input": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_get_last_loadout_state",
+      "source_slice": "N2720",
+      "keys": {
+        "last_loadout": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        if(lastLoadout == null) lastLoadout = state.rules.sector == null || state.rules.sector.planet.generator == null ? Loadouts.basicShard : state.rules.sector.planet.generator.defaultLoadout;",
+          "rule": "The current lastLoadout descriptor, or null when unset; a set value is returned as-is.",
+          "used_by": [
+            "SourceUniverseState.source_universe_get_last_loadout_state"
+          ]
+        },
+        "has_sector": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        if(lastLoadout == null) lastLoadout = state.rules.sector == null || state.rules.sector.planet.generator == null ? Loadouts.basicShard : state.rules.sector.planet.generator.defaultLoadout;",
+          "rule": "Whether state.rules.sector is non-null, precomputed; false short-circuits to basicShard.",
+          "used_by": [
+            "SourceUniverseState.source_universe_get_last_loadout_state"
+          ]
+        },
+        "has_generator": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        if(lastLoadout == null) lastLoadout = state.rules.sector == null || state.rules.sector.planet.generator == null ? Loadouts.basicShard : state.rules.sector.planet.generator.defaultLoadout;",
+          "rule": "Whether the sector planet generator is non-null, precomputed.",
+          "used_by": [
+            "SourceUniverseState.source_universe_get_last_loadout_state"
+          ]
+        },
+        "basic_shard": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        if(lastLoadout == null) lastLoadout = state.rules.sector == null || state.rules.sector.planet.generator == null ? Loadouts.basicShard : state.rules.sector.planet.generator.defaultLoadout;",
+          "rule": "The Loadouts.basicShard descriptor used when there is no sector or no generator.",
+          "used_by": [
+            "SourceUniverseState.source_universe_get_last_loadout_state"
+          ]
+        },
+        "generator_default": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        if(lastLoadout == null) lastLoadout = state.rules.sector == null || state.rules.sector.planet.generator == null ? Loadouts.basicShard : state.rules.sector.planet.generator.defaultLoadout;",
+          "rule": "The generator defaultLoadout descriptor used when sector and generator both exist.",
+          "used_by": [
+            "SourceUniverseState.source_universe_get_last_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseGetLastLoadoutProof",
+      "rule": "Source-backed Universe.getLastLoadout() state from Universe.java."
+    },
+    "source_universe_get_last_loadout_result": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_get_last_loadout_state",
+      "source_slice": "N2720",
+      "keys": {
+        "last_loadout": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        if(lastLoadout == null) lastLoadout = state.rules.sector == null || state.rules.sector.planet.generator == null ? Loadouts.basicShard : state.rules.sector.planet.generator.defaultLoadout;",
+          "rule": "The chosen loadout descriptor; Java also assigns it to the field, the frame returns it.",
+          "used_by": [
+            "SourceUniverseState.source_universe_get_last_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseGetLastLoadoutProof",
+      "rule": "Source-backed Universe.getLastLoadout() state from Universe.java."
     }
   },
   "version": 1

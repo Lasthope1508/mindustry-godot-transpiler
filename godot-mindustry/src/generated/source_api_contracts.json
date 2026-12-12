@@ -120375,6 +120375,239 @@
       ],
       "runtime_proof": "/root/C08GenerateInputSetTileProof",
       "rule": "Source-backed GenerateFilter.GenerateInput.set(Tile) state from GenerateFilter.java."
+    },
+    "SourceSchematicState.source_schematics_load_loadouts_state": {
+      "status": "active",
+      "source_slice": "N2720",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.loadLoadouts()",
+      "params": [
+        {
+          "name": "defaults",
+          "type": "Array",
+          "schema": "source_schematics_load_loadouts_input.defaults"
+        },
+        {
+          "name": "loadouts",
+          "type": "Dictionary",
+          "schema": "source_schematics_load_loadouts_input.loadouts"
+        },
+        {
+          "name": "default_loadouts",
+          "type": "Dictionary",
+          "schema": "source_schematics_load_loadouts_input.default_loadouts"
+        },
+        {
+          "name": "pad",
+          "type": "int",
+          "schema": "source_schematics_load_loadouts_input.pad"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "loadouts",
+        "default_loadouts"
+      ],
+      "tests": [
+        "test_c08_schematics_load_loadouts_registration",
+        "test_all_c08_schematics_load_loadouts_input_evidence_is_exact",
+        "test_schematics_load_loadouts_state",
+        "test_reference_graph_and_actual_c08_schematics_load_loadouts"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadLoadoutsProof",
+      "rule": "Source-backed Schematics.loadLoadouts() state from Schematics.java."
+    },
+    "SourceSchematicState.source_schematics_check_loadout_state": {
+      "status": "active",
+      "source_slice": "N2720",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.checkLoadout(Schematic, boolean)",
+      "params": [
+        {
+          "name": "loadouts",
+          "type": "Dictionary",
+          "schema": "source_schematics_check_loadout_input.loadouts"
+        },
+        {
+          "name": "default_loadouts",
+          "type": "Dictionary",
+          "schema": "source_schematics_check_loadout_input.default_loadouts"
+        },
+        {
+          "name": "schematic",
+          "type": "Dictionary",
+          "schema": "source_schematics_check_loadout_input.schematic"
+        },
+        {
+          "name": "custom_schem",
+          "type": "bool",
+          "schema": "source_schematics_check_loadout_input.custom_schem"
+        },
+        {
+          "name": "pad",
+          "type": "int",
+          "schema": "source_schematics_check_loadout_input.pad"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "loadouts",
+        "default_loadouts"
+      ],
+      "tests": [
+        "test_c08_schematics_check_loadout_registration",
+        "test_all_c08_schematics_check_loadout_input_evidence_is_exact",
+        "test_schematics_check_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_check_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsCheckLoadoutProof",
+      "rule": "Source-backed Schematics.checkLoadout(Schematic, boolean) state from Schematics.java."
+    },
+    "SourceSchematicState.source_schematics_find_file_state": {
+      "status": "active",
+      "source_slice": "N2720",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.findFile(String)",
+      "params": [
+        {
+          "name": "schematic_name",
+          "type": "String",
+          "schema": "source_schematics_find_file_input.schematic_name"
+        },
+        {
+          "name": "existing_files",
+          "type": "Array",
+          "schema": "source_schematics_find_file_input.existing_files"
+        },
+        {
+          "name": "directory",
+          "type": "String",
+          "schema": "source_schematics_find_file_input.directory"
+        },
+        {
+          "name": "extension",
+          "type": "String",
+          "schema": "source_schematics_find_file_input.extension"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file"
+      ],
+      "tests": [
+        "test_c08_schematics_find_file_registration",
+        "test_all_c08_schematics_find_file_input_evidence_is_exact",
+        "test_schematics_find_file_state",
+        "test_reference_graph_and_actual_c08_schematics_find_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsFindFileProof",
+      "rule": "Source-backed Schematics.findFile(String) state from Schematics.java."
+    },
+    "SourceSchematicState.source_schematic_stile_set_state": {
+      "status": "active",
+      "source_slice": "N2720",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.Stile.set(Stile)",
+      "params": [
+        {
+          "name": "stile",
+          "type": "Dictionary",
+          "schema": "source_schematic_stile_set_input.stile"
+        },
+        {
+          "name": "other",
+          "type": "Dictionary",
+          "schema": "source_schematic_stile_set_input.other"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "stile"
+      ],
+      "tests": [
+        "test_c08_schematic_stile_set_registration",
+        "test_all_c08_schematic_stile_set_input_evidence_is_exact",
+        "test_schematic_stile_set_state",
+        "test_reference_graph_and_actual_c08_schematic_stile_set"
+      ],
+      "runtime_proof": "/root/C08SchematicStileSetProof",
+      "rule": "Source-backed Schematic.Stile.set(Stile) state from Schematic.java."
+    },
+    "SourceUniverseState.source_universe_update_loadout_state": {
+      "status": "active",
+      "source_slice": "N2720",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "source_method": "Universe.updateLoadout(CoreBlock)",
+      "params": [
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_universe_update_loadout_input.block_name"
+        },
+        {
+          "name": "block_size",
+          "type": "int",
+          "schema": "source_universe_update_loadout_input.block_size"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "schematic"
+      ],
+      "tests": [
+        "test_c08_universe_update_loadout_registration",
+        "test_all_c08_universe_update_loadout_input_evidence_is_exact",
+        "test_universe_update_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_update_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateLoadoutProof",
+      "rule": "Source-backed Universe.updateLoadout(CoreBlock) state from Universe.java."
+    },
+    "SourceUniverseState.source_universe_get_last_loadout_state": {
+      "status": "active",
+      "source_slice": "N2720",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "source_method": "Universe.getLastLoadout()",
+      "params": [
+        {
+          "name": "last_loadout",
+          "type": "Variant",
+          "schema": "source_universe_get_last_loadout_input.last_loadout"
+        },
+        {
+          "name": "has_sector",
+          "type": "bool",
+          "schema": "source_universe_get_last_loadout_input.has_sector"
+        },
+        {
+          "name": "has_generator",
+          "type": "bool",
+          "schema": "source_universe_get_last_loadout_input.has_generator"
+        },
+        {
+          "name": "basic_shard",
+          "type": "Dictionary",
+          "schema": "source_universe_get_last_loadout_input.basic_shard"
+        },
+        {
+          "name": "generator_default",
+          "type": "Dictionary",
+          "schema": "source_universe_get_last_loadout_input.generator_default"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "last_loadout"
+      ],
+      "tests": [
+        "test_c08_universe_get_last_loadout_registration",
+        "test_all_c08_universe_get_last_loadout_input_evidence_is_exact",
+        "test_universe_get_last_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_get_last_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLastLoadoutProof",
+      "rule": "Source-backed Universe.getLastLoadout() state from Universe.java."
     }
   },
   "policy": {

@@ -20,6 +20,27 @@ static func source_universe_turn_state(turn: int) -> Dictionary:
 	return {"turn": turn}
 
 
+# Universe.updateLoadout(CoreBlock) (Universe.java:119-121):
+#     public void updateLoadout(CoreBlock block){
+#         updateLoadout(block, new Schematic(Seq.with(new Stile(block, 0, 0, null, (byte)0)), new StringMap(), block.size, block.size));
+# Frame: GD returns the delegate descriptor for the two-arg
+# call; the callee settings-write body is not ported here.
+static func source_universe_update_loadout_state(block_name: String, block_size: int) -> Dictionary:
+	return {"block": block_name, "schematic": {"tiles": [{"block": block_name, "x": 0, "y": 0, "config": null, "rotation": 0}], "tags": {}, "width": block_size, "height": block_size}}
+
+
+# Universe.getLastLoadout() (Universe.java:129-132):
+#     public Schematic getLastLoadout(){
+#         if(lastLoadout == null) lastLoadout = state.rules.sector == null || state.rules.sector.planet.generator == null ? Loadouts.basicShard : state.rules.sector.planet.generator.defaultLoadout;
+# Frame: Sector and generator presence are precomputed flags;
+# the ternary and its short-circuit are mirrored exactly.
+static func source_universe_get_last_loadout_state(last_loadout: Variant, has_sector: bool, has_generator: bool, basic_shard: Dictionary, generator_default: Dictionary) -> Dictionary:
+	if last_loadout != null:
+		return {"last_loadout": last_loadout}
+	var chosen: Dictionary = basic_shard if not has_sector or not has_generator else generator_default
+	return {"last_loadout": chosen}
+
+
 # Universe.secondsMod(float, float) (Universe.java.java:273-275):
 #     public float secondsMod(float mod, float scale){
 #         return (seconds() / scale) % mod;
