@@ -321104,6 +321104,474 @@
       },
       "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetPosProof",
       "rule": "Source-backed MapObjectives.QuadMarker.setPos(int, double, double) state."
+    },
+    "source_sector_submissions_get_sector_thread_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_sector_submissions_get_sector_thread_state",
+      "source_slice": "N2722",
+      "keys": {
+        "sector_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    public static @Nullable String getSectorThread(Sector sector){",
+          "rule": "Frame field sector_id of SectorSubmissions.getSectorThread(Sector).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_get_sector_thread_state"
+          ]
+        },
+        "generate_enemy_base": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "        if(sector.generateEnemyBase){",
+          "rule": "Frame field generate_enemy_base of SectorSubmissions.getSectorThread(Sector).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_get_sector_thread_state"
+          ]
+        },
+        "thread_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "            var sub = threadMap.get(sector);",
+          "rule": "Frame field thread_map of SectorSubmissions.getSectorThread(Sector).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_get_sector_thread_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorSubmissionsGetSectorThreadProof",
+      "rule": "Source-backed SectorSubmissions.getSectorThread(Sector) state from SectorSubmissions.java."
+    },
+    "source_sector_submissions_get_sector_thread_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_sector_submissions_get_sector_thread_state",
+      "source_slice": "N2722",
+      "keys": {
+        "thread": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "            return sub.mapFileLink.isEmpty() ? sub.threadLink : sub.mapFileLink;",
+          "rule": "Frame field thread of SectorSubmissions.getSectorThread(Sector).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_get_sector_thread_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorSubmissionsGetSectorThreadProof",
+      "rule": "Source-backed SectorSubmissions.getSectorThread(Sector) state from SectorSubmissions.java."
+    },
+    "source_sector_submissions_register_serpulo_sector_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_state",
+      "source_slice": "N2722",
+      "keys": {
+        "sector_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink){",
+          "rule": "Frame field sector_id of SectorSubmissions.registerSerpuloSector(int, String, String).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_state"
+          ]
+        },
+        "author": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink){",
+          "rule": "Frame field author of SectorSubmissions.registerSerpuloSector(int, String, String).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_state"
+          ]
+        },
+        "map_file_link": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink){",
+          "rule": "Frame field map_file_link of SectorSubmissions.registerSerpuloSector(int, String, String).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_state"
+          ]
+        },
+        "planet_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink){",
+          "rule": "Frame field planet_name of SectorSubmissions.registerSerpuloSector(int, String, String).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_state"
+          ]
+        },
+        "preset_credit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink){",
+          "rule": "Frame field preset_credit of SectorSubmissions.registerSerpuloSector(int, String, String).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_state"
+          ]
+        },
+        "sector_generate_enemy_base": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink){",
+          "rule": "Frame field sector_generate_enemy_base of SectorSubmissions.registerSerpuloSector(int, String, String).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_state"
+          ]
+        },
+        "thread_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink){",
+          "rule": "Frame field thread_map of SectorSubmissions.registerSerpuloSector(int, String, String).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorProof",
+      "rule": "Source-backed SectorSubmissions.registerSerpuloSector(int, String, String) state from SectorSubmissions.java."
+    },
+    "source_sector_submissions_register_serpulo_sector_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_state",
+      "source_slice": "N2722",
+      "keys": {
+        "thread_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "        return registerSerpuloSector(id, author, mapFileLink, -1, 0f);",
+          "rule": "Frame field thread_map of SectorSubmissions.registerSerpuloSector(int, String, String).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_state"
+          ]
+        },
+        "preset": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "        return registerSerpuloSector(id, author, mapFileLink, -1, 0f);",
+          "rule": "Frame field preset of SectorSubmissions.registerSerpuloSector(int, String, String).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_state"
+          ]
+        },
+        "generate_enemy_base": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "        return registerSerpuloSector(id, author, mapFileLink, -1, 0f);",
+          "rule": "Frame field generate_enemy_base of SectorSubmissions.registerSerpuloSector(int, String, String).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorProof",
+      "rule": "Source-backed SectorSubmissions.registerSerpuloSector(int, String, String) state from SectorSubmissions.java."
+    },
+    "source_sector_submissions_register_serpulo_sector_full_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state",
+      "source_slice": "N2722",
+      "keys": {
+        "sector_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink, int captureWave, float difficulty){",
+          "rule": "Frame field sector_id of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state"
+          ]
+        },
+        "author": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink, int captureWave, float difficulty){",
+          "rule": "Frame field author of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state"
+          ]
+        },
+        "map_file_link": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink, int captureWave, float difficulty){",
+          "rule": "Frame field map_file_link of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state"
+          ]
+        },
+        "capture_wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink, int captureWave, float difficulty){",
+          "rule": "Frame field capture_wave of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state"
+          ]
+        },
+        "difficulty": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink, int captureWave, float difficulty){",
+          "rule": "Frame field difficulty of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state"
+          ]
+        },
+        "planet_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink, int captureWave, float difficulty){",
+          "rule": "Frame field planet_name of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state"
+          ]
+        },
+        "preset_credit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink, int captureWave, float difficulty){",
+          "rule": "Frame field preset_credit of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state"
+          ]
+        },
+        "sector_generate_enemy_base": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink, int captureWave, float difficulty){",
+          "rule": "Frame field sector_generate_enemy_base of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state"
+          ]
+        },
+        "thread_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink, int captureWave, float difficulty){",
+          "rule": "Frame field thread_map of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorFullProof",
+      "rule": "Source-backed SectorSubmissions.registerSerpuloSector(int, String, String, int, float) state from SectorSubmissions.java."
+    },
+    "source_sector_submissions_register_serpulo_sector_full_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state",
+      "source_slice": "N2722",
+      "keys": {
+        "thread_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "        Sector sector = planet.sectors.get(id);",
+          "rule": "Frame field thread_map of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state"
+          ]
+        },
+        "preset": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "        if(preset.credit == null) preset.credit = author;",
+          "rule": "Frame field preset of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state"
+          ]
+        },
+        "generate_enemy_base": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "            sector.generateEnemyBase = true;",
+          "rule": "Frame field generate_enemy_base of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorFullProof",
+      "rule": "Source-backed SectorSubmissions.registerSerpuloSector(int, String, String, int, float) state from SectorSubmissions.java."
+    },
+    "source_sector_submissions_register_thread_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_sector_submissions_register_thread_state",
+      "source_slice": "N2722",
+      "keys": {
+        "sector_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    static void registerThread(int id, String link){",
+          "rule": "Frame field sector_id of SectorSubmissions.registerThread(int, String).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_thread_state"
+          ]
+        },
+        "link": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    static void registerThread(int id, String link){",
+          "rule": "Frame field link of SectorSubmissions.registerThread(int, String).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_thread_state"
+          ]
+        },
+        "thread_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    static void registerThread(int id, String link){",
+          "rule": "Frame field thread_map of SectorSubmissions.registerThread(int, String).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_thread_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterThreadProof",
+      "rule": "Source-backed SectorSubmissions.registerThread(int, String) state from SectorSubmissions.java."
+    },
+    "source_sector_submissions_register_thread_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_sector_submissions_register_thread_state",
+      "source_slice": "N2722",
+      "keys": {
+        "thread_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "        threadMap.put(Planets.serpulo.sectors.get(id), sub);",
+          "rule": "Frame field thread_map of SectorSubmissions.registerThread(int, String).",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_thread_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterThreadProof",
+      "rule": "Source-backed SectorSubmissions.registerThread(int, String) state from SectorSubmissions.java."
+    },
+    "source_universe_update_net_seconds_input": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_update_net_seconds_state",
+      "source_slice": "N2722",
+      "keys": {
+        "value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "    public void updateNetSeconds(int value){",
+          "rule": "Frame field value of Universe.updateNetSeconds(int).",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_net_seconds_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseUpdateNetSecondsProof",
+      "rule": "Source-backed Universe.updateNetSeconds(int) state from Universe.java."
+    },
+    "source_universe_update_net_seconds_result": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_update_net_seconds_state",
+      "source_slice": "N2722",
+      "keys": {
+        "net_seconds": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        netSeconds = value;",
+          "rule": "Frame field net_seconds of Universe.updateNetSeconds(int).",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_net_seconds_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseUpdateNetSecondsProof",
+      "rule": "Source-backed Universe.updateNetSeconds(int) state from Universe.java."
+    },
+    "source_universe_seconds_input": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_seconds_state",
+      "source_slice": "N2722",
+      "keys": {
+        "net_client": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        return net.client() ? netSeconds : seconds;",
+          "rule": "Frame field net_client of Universe.seconds().",
+          "used_by": [
+            "SourceUniverseState.source_universe_seconds_state"
+          ]
+        },
+        "net_seconds": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        return net.client() ? netSeconds : seconds;",
+          "rule": "Frame field net_seconds of Universe.seconds().",
+          "used_by": [
+            "SourceUniverseState.source_universe_seconds_state"
+          ]
+        },
+        "seconds": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        return net.client() ? netSeconds : seconds;",
+          "rule": "Frame field seconds of Universe.seconds().",
+          "used_by": [
+            "SourceUniverseState.source_universe_seconds_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseSecondsProof",
+      "rule": "Source-backed Universe.seconds() state from Universe.java."
+    },
+    "source_universe_seconds_result": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_seconds_state",
+      "source_slice": "N2722",
+      "keys": {
+        "seconds": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        return net.client() ? netSeconds : seconds;",
+          "rule": "Frame field seconds of Universe.seconds().",
+          "used_by": [
+            "SourceUniverseState.source_universe_seconds_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseSecondsProof",
+      "rule": "Source-backed Universe.seconds() state from Universe.java."
     }
   },
   "version": 1

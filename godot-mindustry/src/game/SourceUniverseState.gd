@@ -41,6 +41,13 @@ static func source_universe_get_last_loadout_state(last_loadout: Variant, has_se
 	return {"last_loadout": chosen}
 
 
+# Universe.updateNetSeconds(int) (N2722, Universe.java:269-271):
+# plain assignment of the netSeconds field; GD returns the new
+# field value.
+static func source_universe_update_net_seconds_state(value: int) -> Dictionary:
+	return {"net_seconds": value}
+
+
 # Universe.secondsMod(float, float) (Universe.java.java:273-275):
 #     public float secondsMod(float mod, float scale){
 #         return (seconds() / scale) % mod;
@@ -48,6 +55,14 @@ static func source_universe_get_last_loadout_state(last_loadout: Variant, has_se
 # Frame: Java % on float is fmod; GD uses fmod(float(seconds) / scale, mod), never % on int.
 static func source_universe_seconds_mod_state(seconds: int, mod: float, scale: float) -> Dictionary:
 	return {"seconds_mod": fmod(float(seconds) / scale, mod)}
+
+
+# Universe.seconds() (N2722, Universe.java:277-280): the
+# net-client flag arrives precomputed; Net.client() itself is
+# twin-pending via N804 and is not ported here. GD mirrors the
+# ternary between netSeconds and seconds.
+static func source_universe_seconds_state(net_client: bool, net_seconds: int, seconds: int) -> Dictionary:
+	return {"seconds": net_seconds if net_client else seconds}
 
 
 # Universe.secondsf() (Universe.java.java:289-291):

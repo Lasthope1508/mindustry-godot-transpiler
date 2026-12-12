@@ -254746,6 +254746,582 @@
         "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_pos"
       ],
       "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetPosProof"
+    },
+    "source_sector_submissions_get_sector_thread_input.sector_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_get_sector_thread_state",
+      "godot_symbol": "source_sector_submissions_get_sector_thread_input.sector_id",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.getSectorThread(Sector)",
+      "java_expr": "    public static @Nullable String getSectorThread(Sector sector){",
+      "rule": "Frame field sector_id of SectorSubmissions.getSectorThread(Sector).",
+      "tests": [
+        "test_c08_sector_submissions_get_sector_thread_registration",
+        "test_all_c08_sector_submissions_get_sector_thread_input_evidence_is_exact",
+        "test_sector_submissions_get_sector_thread_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_get_sector_thread"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsGetSectorThreadProof"
+    },
+    "source_sector_submissions_get_sector_thread_input.generate_enemy_base": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_get_sector_thread_state",
+      "godot_symbol": "source_sector_submissions_get_sector_thread_input.generate_enemy_base",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.getSectorThread(Sector)",
+      "java_expr": "        if(sector.generateEnemyBase){",
+      "rule": "Frame field generate_enemy_base of SectorSubmissions.getSectorThread(Sector).",
+      "tests": [
+        "test_c08_sector_submissions_get_sector_thread_registration",
+        "test_all_c08_sector_submissions_get_sector_thread_input_evidence_is_exact",
+        "test_sector_submissions_get_sector_thread_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_get_sector_thread"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsGetSectorThreadProof"
+    },
+    "source_sector_submissions_get_sector_thread_input.thread_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_get_sector_thread_state",
+      "godot_symbol": "source_sector_submissions_get_sector_thread_input.thread_map",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.getSectorThread(Sector)",
+      "java_expr": "            var sub = threadMap.get(sector);",
+      "rule": "Frame field thread_map of SectorSubmissions.getSectorThread(Sector).",
+      "tests": [
+        "test_c08_sector_submissions_get_sector_thread_registration",
+        "test_all_c08_sector_submissions_get_sector_thread_input_evidence_is_exact",
+        "test_sector_submissions_get_sector_thread_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_get_sector_thread"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsGetSectorThreadProof"
+    },
+    "source_sector_submissions_get_sector_thread_result.thread": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_get_sector_thread_state",
+      "godot_symbol": "source_sector_submissions_get_sector_thread_result.thread",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.getSectorThread(Sector)",
+      "java_expr": "            return sub.mapFileLink.isEmpty() ? sub.threadLink : sub.mapFileLink;",
+      "rule": "Frame field thread of SectorSubmissions.getSectorThread(Sector).",
+      "tests": [
+        "test_c08_sector_submissions_get_sector_thread_registration",
+        "test_all_c08_sector_submissions_get_sector_thread_input_evidence_is_exact",
+        "test_sector_submissions_get_sector_thread_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_get_sector_thread"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsGetSectorThreadProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_input.sector_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_input.sector_id",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String)",
+      "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink){",
+      "rule": "Frame field sector_id of SectorSubmissions.registerSerpuloSector(int, String, String).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_input.author": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_input.author",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String)",
+      "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink){",
+      "rule": "Frame field author of SectorSubmissions.registerSerpuloSector(int, String, String).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_input.map_file_link": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_input.map_file_link",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String)",
+      "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink){",
+      "rule": "Frame field map_file_link of SectorSubmissions.registerSerpuloSector(int, String, String).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_input.planet_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_input.planet_name",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String)",
+      "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink){",
+      "rule": "Frame field planet_name of SectorSubmissions.registerSerpuloSector(int, String, String).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_input.preset_credit": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_input.preset_credit",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String)",
+      "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink){",
+      "rule": "Frame field preset_credit of SectorSubmissions.registerSerpuloSector(int, String, String).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_input.sector_generate_enemy_base": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_input.sector_generate_enemy_base",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String)",
+      "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink){",
+      "rule": "Frame field sector_generate_enemy_base of SectorSubmissions.registerSerpuloSector(int, String, String).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_input.thread_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_input.thread_map",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String)",
+      "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink){",
+      "rule": "Frame field thread_map of SectorSubmissions.registerSerpuloSector(int, String, String).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_result.thread_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_result.thread_map",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String)",
+      "java_expr": "        return registerSerpuloSector(id, author, mapFileLink, -1, 0f);",
+      "rule": "Frame field thread_map of SectorSubmissions.registerSerpuloSector(int, String, String).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_result.preset": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_result.preset",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String)",
+      "java_expr": "        return registerSerpuloSector(id, author, mapFileLink, -1, 0f);",
+      "rule": "Frame field preset of SectorSubmissions.registerSerpuloSector(int, String, String).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_result.generate_enemy_base": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_result.generate_enemy_base",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String)",
+      "java_expr": "        return registerSerpuloSector(id, author, mapFileLink, -1, 0f);",
+      "rule": "Frame field generate_enemy_base of SectorSubmissions.registerSerpuloSector(int, String, String).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_full_input.sector_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_full_input.sector_id",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String, int, float)",
+      "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink, int captureWave, float difficulty){",
+      "rule": "Frame field sector_id of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_full_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_full_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_full_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector_full"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorFullProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_full_input.author": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_full_input.author",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String, int, float)",
+      "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink, int captureWave, float difficulty){",
+      "rule": "Frame field author of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_full_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_full_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_full_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector_full"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorFullProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_full_input.map_file_link": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_full_input.map_file_link",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String, int, float)",
+      "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink, int captureWave, float difficulty){",
+      "rule": "Frame field map_file_link of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_full_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_full_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_full_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector_full"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorFullProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_full_input.capture_wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_full_input.capture_wave",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String, int, float)",
+      "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink, int captureWave, float difficulty){",
+      "rule": "Frame field capture_wave of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_full_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_full_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_full_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector_full"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorFullProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_full_input.difficulty": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_full_input.difficulty",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String, int, float)",
+      "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink, int captureWave, float difficulty){",
+      "rule": "Frame field difficulty of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_full_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_full_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_full_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector_full"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorFullProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_full_input.planet_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_full_input.planet_name",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String, int, float)",
+      "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink, int captureWave, float difficulty){",
+      "rule": "Frame field planet_name of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_full_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_full_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_full_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector_full"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorFullProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_full_input.preset_credit": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_full_input.preset_credit",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String, int, float)",
+      "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink, int captureWave, float difficulty){",
+      "rule": "Frame field preset_credit of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_full_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_full_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_full_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector_full"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorFullProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_full_input.sector_generate_enemy_base": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_full_input.sector_generate_enemy_base",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String, int, float)",
+      "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink, int captureWave, float difficulty){",
+      "rule": "Frame field sector_generate_enemy_base of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_full_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_full_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_full_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector_full"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorFullProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_full_input.thread_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_full_input.thread_map",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String, int, float)",
+      "java_expr": "    static SectorPreset registerSerpuloSector(int id, String author, String mapFileLink, int captureWave, float difficulty){",
+      "rule": "Frame field thread_map of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_full_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_full_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_full_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector_full"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorFullProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_full_result.thread_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_full_result.thread_map",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String, int, float)",
+      "java_expr": "        Sector sector = planet.sectors.get(id);",
+      "rule": "Frame field thread_map of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_full_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_full_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_full_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector_full"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorFullProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_full_result.preset": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_full_result.preset",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String, int, float)",
+      "java_expr": "        if(preset.credit == null) preset.credit = author;",
+      "rule": "Frame field preset of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_full_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_full_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_full_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector_full"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorFullProof"
+    },
+    "source_sector_submissions_register_serpulo_sector_full_result.generate_enemy_base": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state",
+      "godot_symbol": "source_sector_submissions_register_serpulo_sector_full_result.generate_enemy_base",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSerpuloSector(int, String, String, int, float)",
+      "java_expr": "            sector.generateEnemyBase = true;",
+      "rule": "Frame field generate_enemy_base of SectorSubmissions.registerSerpuloSector(int, String, String, int, float).",
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_full_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_full_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_full_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector_full"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorFullProof"
+    },
+    "source_sector_submissions_register_thread_input.sector_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_thread_state",
+      "godot_symbol": "source_sector_submissions_register_thread_input.sector_id",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerThread(int, String)",
+      "java_expr": "    static void registerThread(int id, String link){",
+      "rule": "Frame field sector_id of SectorSubmissions.registerThread(int, String).",
+      "tests": [
+        "test_c08_sector_submissions_register_thread_registration",
+        "test_all_c08_sector_submissions_register_thread_input_evidence_is_exact",
+        "test_sector_submissions_register_thread_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_thread"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterThreadProof"
+    },
+    "source_sector_submissions_register_thread_input.link": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_thread_state",
+      "godot_symbol": "source_sector_submissions_register_thread_input.link",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerThread(int, String)",
+      "java_expr": "    static void registerThread(int id, String link){",
+      "rule": "Frame field link of SectorSubmissions.registerThread(int, String).",
+      "tests": [
+        "test_c08_sector_submissions_register_thread_registration",
+        "test_all_c08_sector_submissions_register_thread_input_evidence_is_exact",
+        "test_sector_submissions_register_thread_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_thread"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterThreadProof"
+    },
+    "source_sector_submissions_register_thread_input.thread_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_thread_state",
+      "godot_symbol": "source_sector_submissions_register_thread_input.thread_map",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerThread(int, String)",
+      "java_expr": "    static void registerThread(int id, String link){",
+      "rule": "Frame field thread_map of SectorSubmissions.registerThread(int, String).",
+      "tests": [
+        "test_c08_sector_submissions_register_thread_registration",
+        "test_all_c08_sector_submissions_register_thread_input_evidence_is_exact",
+        "test_sector_submissions_register_thread_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_thread"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterThreadProof"
+    },
+    "source_sector_submissions_register_thread_result.thread_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_thread_state",
+      "godot_symbol": "source_sector_submissions_register_thread_result.thread_map",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerThread(int, String)",
+      "java_expr": "        threadMap.put(Planets.serpulo.sectors.get(id), sub);",
+      "rule": "Frame field thread_map of SectorSubmissions.registerThread(int, String).",
+      "tests": [
+        "test_c08_sector_submissions_register_thread_registration",
+        "test_all_c08_sector_submissions_register_thread_input_evidence_is_exact",
+        "test_sector_submissions_register_thread_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_thread"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterThreadProof"
+    },
+    "source_universe_update_net_seconds_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_net_seconds_state",
+      "godot_symbol": "source_universe_update_net_seconds_input.value",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updateNetSeconds(int)",
+      "java_expr": "    public void updateNetSeconds(int value){",
+      "rule": "Frame field value of Universe.updateNetSeconds(int).",
+      "tests": [
+        "test_c08_universe_update_net_seconds_registration",
+        "test_all_c08_universe_update_net_seconds_input_evidence_is_exact",
+        "test_universe_update_net_seconds_state",
+        "test_reference_graph_and_actual_c08_universe_update_net_seconds"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateNetSecondsProof"
+    },
+    "source_universe_update_net_seconds_result.net_seconds": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_net_seconds_state",
+      "godot_symbol": "source_universe_update_net_seconds_result.net_seconds",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updateNetSeconds(int)",
+      "java_expr": "        netSeconds = value;",
+      "rule": "Frame field net_seconds of Universe.updateNetSeconds(int).",
+      "tests": [
+        "test_c08_universe_update_net_seconds_registration",
+        "test_all_c08_universe_update_net_seconds_input_evidence_is_exact",
+        "test_universe_update_net_seconds_state",
+        "test_reference_graph_and_actual_c08_universe_update_net_seconds"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateNetSecondsProof"
+    },
+    "source_universe_seconds_input.net_client": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_seconds_state",
+      "godot_symbol": "source_universe_seconds_input.net_client",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.seconds()",
+      "java_expr": "        return net.client() ? netSeconds : seconds;",
+      "rule": "Frame field net_client of Universe.seconds().",
+      "tests": [
+        "test_c08_universe_seconds_registration",
+        "test_all_c08_universe_seconds_input_evidence_is_exact",
+        "test_universe_seconds_state",
+        "test_reference_graph_and_actual_c08_universe_seconds"
+      ],
+      "runtime_proof": "/root/C08UniverseSecondsProof"
+    },
+    "source_universe_seconds_input.net_seconds": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_seconds_state",
+      "godot_symbol": "source_universe_seconds_input.net_seconds",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.seconds()",
+      "java_expr": "        return net.client() ? netSeconds : seconds;",
+      "rule": "Frame field net_seconds of Universe.seconds().",
+      "tests": [
+        "test_c08_universe_seconds_registration",
+        "test_all_c08_universe_seconds_input_evidence_is_exact",
+        "test_universe_seconds_state",
+        "test_reference_graph_and_actual_c08_universe_seconds"
+      ],
+      "runtime_proof": "/root/C08UniverseSecondsProof"
+    },
+    "source_universe_seconds_input.seconds": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_seconds_state",
+      "godot_symbol": "source_universe_seconds_input.seconds",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.seconds()",
+      "java_expr": "        return net.client() ? netSeconds : seconds;",
+      "rule": "Frame field seconds of Universe.seconds().",
+      "tests": [
+        "test_c08_universe_seconds_registration",
+        "test_all_c08_universe_seconds_input_evidence_is_exact",
+        "test_universe_seconds_state",
+        "test_reference_graph_and_actual_c08_universe_seconds"
+      ],
+      "runtime_proof": "/root/C08UniverseSecondsProof"
+    },
+    "source_universe_seconds_result.seconds": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_seconds_state",
+      "godot_symbol": "source_universe_seconds_result.seconds",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.seconds()",
+      "java_expr": "        return net.client() ? netSeconds : seconds;",
+      "rule": "Frame field seconds of Universe.seconds().",
+      "tests": [
+        "test_c08_universe_seconds_registration",
+        "test_all_c08_universe_seconds_input_evidence_is_exact",
+        "test_universe_seconds_state",
+        "test_reference_graph_and_actual_c08_universe_seconds"
+      ],
+      "runtime_proof": "/root/C08UniverseSecondsProof"
     }
   },
   "version": 1

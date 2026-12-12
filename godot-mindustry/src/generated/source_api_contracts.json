@@ -120873,6 +120873,260 @@
       ],
       "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetPosProof",
       "rule": "Source-backed MapObjectives.QuadMarker.setPos(int, double, double) state."
+    },
+    "SourceMapsState.source_sector_submissions_get_sector_thread_state": {
+      "status": "active",
+      "source_slice": "N2722",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "source_method": "SectorSubmissions.getSectorThread(Sector)",
+      "params": [
+        {
+          "name": "sector_id",
+          "type": "int",
+          "schema": "source_sector_submissions_get_sector_thread_input.sector_id"
+        },
+        {
+          "name": "generate_enemy_base",
+          "type": "bool",
+          "schema": "source_sector_submissions_get_sector_thread_input.generate_enemy_base"
+        },
+        {
+          "name": "thread_map",
+          "type": "Dictionary",
+          "schema": "source_sector_submissions_get_sector_thread_input.thread_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "thread"
+      ],
+      "tests": [
+        "test_c08_sector_submissions_get_sector_thread_registration",
+        "test_all_c08_sector_submissions_get_sector_thread_input_evidence_is_exact",
+        "test_sector_submissions_get_sector_thread_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_get_sector_thread"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsGetSectorThreadProof",
+      "rule": "Source-backed SectorSubmissions.getSectorThread(Sector) state from SectorSubmissions.java."
+    },
+    "SourceMapsState.source_sector_submissions_register_serpulo_sector_state": {
+      "status": "active",
+      "source_slice": "N2722",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "source_method": "SectorSubmissions.registerSerpuloSector(int, String, String)",
+      "params": [
+        {
+          "name": "sector_id",
+          "type": "int",
+          "schema": "source_sector_submissions_register_serpulo_sector_input.sector_id"
+        },
+        {
+          "name": "author",
+          "type": "String",
+          "schema": "source_sector_submissions_register_serpulo_sector_input.author"
+        },
+        {
+          "name": "map_file_link",
+          "type": "String",
+          "schema": "source_sector_submissions_register_serpulo_sector_input.map_file_link"
+        },
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_sector_submissions_register_serpulo_sector_input.planet_name"
+        },
+        {
+          "name": "preset_credit",
+          "type": "Variant",
+          "schema": "source_sector_submissions_register_serpulo_sector_input.preset_credit"
+        },
+        {
+          "name": "sector_generate_enemy_base",
+          "type": "bool",
+          "schema": "source_sector_submissions_register_serpulo_sector_input.sector_generate_enemy_base"
+        },
+        {
+          "name": "thread_map",
+          "type": "Dictionary",
+          "schema": "source_sector_submissions_register_serpulo_sector_input.thread_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "thread_map",
+        "preset",
+        "generate_enemy_base"
+      ],
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorProof",
+      "rule": "Source-backed SectorSubmissions.registerSerpuloSector(int, String, String) state from SectorSubmissions.java."
+    },
+    "SourceMapsState.source_sector_submissions_register_serpulo_sector_full_state": {
+      "status": "active",
+      "source_slice": "N2722",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "source_method": "SectorSubmissions.registerSerpuloSector(int, String, String, int, float)",
+      "params": [
+        {
+          "name": "sector_id",
+          "type": "int",
+          "schema": "source_sector_submissions_register_serpulo_sector_full_input.sector_id"
+        },
+        {
+          "name": "author",
+          "type": "String",
+          "schema": "source_sector_submissions_register_serpulo_sector_full_input.author"
+        },
+        {
+          "name": "map_file_link",
+          "type": "String",
+          "schema": "source_sector_submissions_register_serpulo_sector_full_input.map_file_link"
+        },
+        {
+          "name": "capture_wave",
+          "type": "int",
+          "schema": "source_sector_submissions_register_serpulo_sector_full_input.capture_wave"
+        },
+        {
+          "name": "difficulty",
+          "type": "float",
+          "schema": "source_sector_submissions_register_serpulo_sector_full_input.difficulty"
+        },
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_sector_submissions_register_serpulo_sector_full_input.planet_name"
+        },
+        {
+          "name": "preset_credit",
+          "type": "Variant",
+          "schema": "source_sector_submissions_register_serpulo_sector_full_input.preset_credit"
+        },
+        {
+          "name": "sector_generate_enemy_base",
+          "type": "bool",
+          "schema": "source_sector_submissions_register_serpulo_sector_full_input.sector_generate_enemy_base"
+        },
+        {
+          "name": "thread_map",
+          "type": "Dictionary",
+          "schema": "source_sector_submissions_register_serpulo_sector_full_input.thread_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "thread_map",
+        "preset",
+        "generate_enemy_base"
+      ],
+      "tests": [
+        "test_c08_sector_submissions_register_serpulo_sector_full_registration",
+        "test_all_c08_sector_submissions_register_serpulo_sector_full_input_evidence_is_exact",
+        "test_sector_submissions_register_serpulo_sector_full_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_serpulo_sector_full"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSerpuloSectorFullProof",
+      "rule": "Source-backed SectorSubmissions.registerSerpuloSector(int, String, String, int, float) state from SectorSubmissions.java."
+    },
+    "SourceMapsState.source_sector_submissions_register_thread_state": {
+      "status": "active",
+      "source_slice": "N2722",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "source_method": "SectorSubmissions.registerThread(int, String)",
+      "params": [
+        {
+          "name": "sector_id",
+          "type": "int",
+          "schema": "source_sector_submissions_register_thread_input.sector_id"
+        },
+        {
+          "name": "link",
+          "type": "String",
+          "schema": "source_sector_submissions_register_thread_input.link"
+        },
+        {
+          "name": "thread_map",
+          "type": "Dictionary",
+          "schema": "source_sector_submissions_register_thread_input.thread_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "thread_map"
+      ],
+      "tests": [
+        "test_c08_sector_submissions_register_thread_registration",
+        "test_all_c08_sector_submissions_register_thread_input_evidence_is_exact",
+        "test_sector_submissions_register_thread_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_thread"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterThreadProof",
+      "rule": "Source-backed SectorSubmissions.registerThread(int, String) state from SectorSubmissions.java."
+    },
+    "SourceUniverseState.source_universe_update_net_seconds_state": {
+      "status": "active",
+      "source_slice": "N2722",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "source_method": "Universe.updateNetSeconds(int)",
+      "params": [
+        {
+          "name": "value",
+          "type": "int",
+          "schema": "source_universe_update_net_seconds_input.value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "net_seconds"
+      ],
+      "tests": [
+        "test_c08_universe_update_net_seconds_registration",
+        "test_all_c08_universe_update_net_seconds_input_evidence_is_exact",
+        "test_universe_update_net_seconds_state",
+        "test_reference_graph_and_actual_c08_universe_update_net_seconds"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateNetSecondsProof",
+      "rule": "Source-backed Universe.updateNetSeconds(int) state from Universe.java."
+    },
+    "SourceUniverseState.source_universe_seconds_state": {
+      "status": "active",
+      "source_slice": "N2722",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "source_method": "Universe.seconds()",
+      "params": [
+        {
+          "name": "net_client",
+          "type": "bool",
+          "schema": "source_universe_seconds_input.net_client"
+        },
+        {
+          "name": "net_seconds",
+          "type": "int",
+          "schema": "source_universe_seconds_input.net_seconds"
+        },
+        {
+          "name": "seconds",
+          "type": "int",
+          "schema": "source_universe_seconds_input.seconds"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "seconds"
+      ],
+      "tests": [
+        "test_c08_universe_seconds_registration",
+        "test_all_c08_universe_seconds_input_evidence_is_exact",
+        "test_universe_seconds_state",
+        "test_reference_graph_and_actual_c08_universe_seconds"
+      ],
+      "runtime_proof": "/root/C08UniverseSecondsProof",
+      "rule": "Source-backed Universe.seconds() state from Universe.java."
     }
   },
   "policy": {

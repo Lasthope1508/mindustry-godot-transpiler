@@ -258,3 +258,70 @@ static func source_map_preview_loader_get_dependencies_state() -> Dictionary:
 # MapPreviewLoader.getDependencies.
 static func source_sector_damage_cost_state(static_and_solid: bool, build_present: bool, build_health: float, build_block_size: int, floor_is_liquid: bool) -> Dictionary:
 	return {"cost": 1.0 + (200.0 if static_and_solid else 0.0) + ((build_health / (build_block_size * build_block_size) / 20.0) if build_present else 0.0) + (10.0 if floor_is_liquid else 0.0)}
+
+
+# SectorSubmissions.getSectorThread(Sector) (N2722, SectorSubmissions.java:15-24):
+# Frame: sector id, precomputed generateEnemyBase flag and the
+# threadMap descriptor keyed by sector id; values are MapSubmission
+# descriptors with author, thread_link and map_file_link. The guard,
+# the null-submission return and the empty-mapFileLink ternary are
+# mirrored; a missing entry or a non-generating sector yields null.
+static func source_sector_submissions_get_sector_thread_state(sector_id: int, generate_enemy_base: bool, thread_map: Dictionary) -> Dictionary:
+	if generate_enemy_base:
+		var sub: Variant = thread_map.get(str(sector_id))
+		if sub == null:
+			return {"thread": null}
+		return {"thread": sub.get("thread_link") if sub.get("map_file_link").is_empty() else sub.get("map_file_link")}
+	return {"thread": null}
+
+
+# SectorSubmissions.registerSerpuloSector(int, String, String)
+# (N2722, SectorSubmissions.java:116-118): delegates to the
+# five-arg overload below with captureWave -1 and difficulty 0,
+# exactly as Java.
+static func source_sector_submissions_register_serpulo_sector_state(sector_id: int, author: String, map_file_link: String, planet_name: String, preset_credit: Variant, sector_generate_enemy_base: bool, thread_map: Dictionary) -> Dictionary:
+	return source_sector_submissions_register_serpulo_sector_full_state(sector_id, author, map_file_link, -1, 0.0, planet_name, preset_credit, sector_generate_enemy_base, thread_map)
+
+
+# SectorSubmissions.registerSerpuloSector(int, String, String, int,
+# float) (N2722, SectorSubmissions.java:120-141):
+# Frame: planet name and the preset credit the SectorPreset
+# constructor would have loaded arrive precomputed; GD
+# get-or-creates the submission descriptor (an existing thread_link
+# survives), builds the preset descriptor and mirrors the credit,
+# requireUnlock, difficulty and captureWave branches. Difficulty
+# narrows to float32; the field defaults are difficulty 0 and
+# captureWave 0. The SectorPreset initialize side effects
+# (generator creation, planet preset registration) are not ported.
+# The input thread_map is not mutated.
+static func source_sector_submissions_register_serpulo_sector_full_state(sector_id: int, author: String, map_file_link: String, capture_wave: int, difficulty: float, planet_name: String, preset_credit: Variant, sector_generate_enemy_base: bool, thread_map: Dictionary) -> Dictionary:
+	var next_map: Dictionary = thread_map.duplicate(true)
+	var key := str(sector_id)
+	var sub: Dictionary = next_map.get(key, {"author": "", "thread_link": "", "map_file_link": ""})
+	sub["author"] = author
+	sub["map_file_link"] = map_file_link
+	next_map[key] = sub
+	var preset: Dictionary = {"name": "sector-" + planet_name + "-" + str(sector_id), "file_name": "hidden/" + str(sector_id), "planet": planet_name, "sector": sector_id, "credit": preset_credit, "require_unlock": true, "difficulty": 0.0, "capture_wave": 0}
+	if preset.get("credit") == null:
+		preset["credit"] = author
+	preset["require_unlock"] = false
+	if difficulty > 0.0:
+		preset["difficulty"] = PackedFloat32Array([difficulty])[0]
+	var generate_enemy_base := sector_generate_enemy_base
+	if capture_wave > 0:
+		preset["capture_wave"] = capture_wave
+	else:
+		generate_enemy_base = true
+	return {"thread_map": next_map, "preset": preset, "generate_enemy_base": generate_enemy_base}
+
+
+# SectorSubmissions.registerThread(int, String) (N2722,
+# SectorSubmissions.java:143-147): puts a fresh MapSubmission
+# descriptor over any existing entry, resetting author and
+# map_file_link to empty. The static initializer table of
+# registerThread calls is not ported. The input thread_map is
+# not mutated.
+static func source_sector_submissions_register_thread_state(sector_id: int, link: String, thread_map: Dictionary) -> Dictionary:
+	var next_map: Dictionary = thread_map.duplicate(true)
+	next_map[str(sector_id)] = {"author": "", "thread_link": link, "map_file_link": ""}
+	return {"thread_map": next_map}
