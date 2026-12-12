@@ -256602,6 +256602,710 @@
         "test_reference_graph_and_actual_c08_erekir_tech_tree_rebalance_bullet"
       ],
       "runtime_proof": "/root/C08ErekirTechTreeRebalanceBulletProof"
+    },
+    "source_basic_generator_median_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_state",
+      "godot_symbol": "source_basic_generator_median_input.width",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int)",
+      "java_expr": "    public void median(int radius){",
+      "rule": "Grid width; row-major index y*width+x.",
+      "tests": [
+        "test_c08_basic_generator_median_registration",
+        "test_all_c08_basic_generator_median_input_evidence_is_exact",
+        "test_basic_generator_median_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianProof"
+    },
+    "source_basic_generator_median_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_state",
+      "godot_symbol": "source_basic_generator_median_input.height",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int)",
+      "java_expr": "    public void median(int radius){",
+      "rule": "Grid height.",
+      "tests": [
+        "test_c08_basic_generator_median_registration",
+        "test_all_c08_basic_generator_median_input_evidence_is_exact",
+        "test_basic_generator_median_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianProof"
+    },
+    "source_basic_generator_median_input.floor_id": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_state",
+      "godot_symbol": "source_basic_generator_median_input.floor_id",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int)",
+      "java_expr": "    public void median(int radius){",
+      "rule": "Row-major floorID shorts.",
+      "tests": [
+        "test_c08_basic_generator_median_registration",
+        "test_all_c08_basic_generator_median_input_evidence_is_exact",
+        "test_basic_generator_median_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianProof"
+    },
+    "source_basic_generator_median_input.block_id": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_state",
+      "godot_symbol": "source_basic_generator_median_input.block_id",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int)",
+      "java_expr": "    public void median(int radius){",
+      "rule": "Row-major blockID shorts.",
+      "tests": [
+        "test_c08_basic_generator_median_registration",
+        "test_all_c08_basic_generator_median_input_evidence_is_exact",
+        "test_basic_generator_median_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianProof"
+    },
+    "source_basic_generator_median_input.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_state",
+      "godot_symbol": "source_basic_generator_median_input.radius",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int)",
+      "java_expr": "    public void median(int radius){",
+      "rule": "Circle radius; delegate percentile is exactly 0.5.",
+      "tests": [
+        "test_c08_basic_generator_median_registration",
+        "test_all_c08_basic_generator_median_input_evidence_is_exact",
+        "test_basic_generator_median_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianProof"
+    },
+    "source_basic_generator_median_result.floor_id": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_state",
+      "godot_symbol": "source_basic_generator_median_result.floor_id",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int)",
+      "java_expr": "        median(radius, 0.5);",
+      "rule": "New floor id array after delegating to median_full.",
+      "tests": [
+        "test_c08_basic_generator_median_registration",
+        "test_all_c08_basic_generator_median_input_evidence_is_exact",
+        "test_basic_generator_median_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianProof"
+    },
+    "source_basic_generator_median_result.block_id": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_state",
+      "godot_symbol": "source_basic_generator_median_result.block_id",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int)",
+      "java_expr": "        median(radius, 0.5);",
+      "rule": "New block id array after delegating to median_full.",
+      "tests": [
+        "test_c08_basic_generator_median_registration",
+        "test_all_c08_basic_generator_median_input_evidence_is_exact",
+        "test_basic_generator_median_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianProof"
+    },
+    "source_basic_generator_median_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_state",
+      "godot_symbol": "source_basic_generator_median_result.throws",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int)",
+      "java_expr": "        median(radius, 0.5);",
+      "rule": "True when Java throws on the empty neighbour list (radius <= 0).",
+      "tests": [
+        "test_c08_basic_generator_median_registration",
+        "test_all_c08_basic_generator_median_input_evidence_is_exact",
+        "test_basic_generator_median_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianProof"
+    },
+    "source_basic_generator_median_percentile_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state",
+      "godot_symbol": "source_basic_generator_median_percentile_input.width",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double)",
+      "java_expr": "    public void median(int radius, double percentile){",
+      "rule": "Grid width; row-major index y*width+x.",
+      "tests": [
+        "test_c08_basic_generator_median_percentile_registration",
+        "test_all_c08_basic_generator_median_percentile_input_evidence_is_exact",
+        "test_basic_generator_median_percentile_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_percentile"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianPercentileProof"
+    },
+    "source_basic_generator_median_percentile_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state",
+      "godot_symbol": "source_basic_generator_median_percentile_input.height",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double)",
+      "java_expr": "    public void median(int radius, double percentile){",
+      "rule": "Grid height.",
+      "tests": [
+        "test_c08_basic_generator_median_percentile_registration",
+        "test_all_c08_basic_generator_median_percentile_input_evidence_is_exact",
+        "test_basic_generator_median_percentile_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_percentile"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianPercentileProof"
+    },
+    "source_basic_generator_median_percentile_input.floor_id": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state",
+      "godot_symbol": "source_basic_generator_median_percentile_input.floor_id",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double)",
+      "java_expr": "    public void median(int radius, double percentile){",
+      "rule": "Row-major floorID shorts.",
+      "tests": [
+        "test_c08_basic_generator_median_percentile_registration",
+        "test_all_c08_basic_generator_median_percentile_input_evidence_is_exact",
+        "test_basic_generator_median_percentile_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_percentile"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianPercentileProof"
+    },
+    "source_basic_generator_median_percentile_input.block_id": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state",
+      "godot_symbol": "source_basic_generator_median_percentile_input.block_id",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double)",
+      "java_expr": "    public void median(int radius, double percentile){",
+      "rule": "Row-major blockID shorts.",
+      "tests": [
+        "test_c08_basic_generator_median_percentile_registration",
+        "test_all_c08_basic_generator_median_percentile_input_evidence_is_exact",
+        "test_basic_generator_median_percentile_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_percentile"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianPercentileProof"
+    },
+    "source_basic_generator_median_percentile_input.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state",
+      "godot_symbol": "source_basic_generator_median_percentile_input.radius",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double)",
+      "java_expr": "    public void median(int radius, double percentile){",
+      "rule": "Circle radius.",
+      "tests": [
+        "test_c08_basic_generator_median_percentile_registration",
+        "test_all_c08_basic_generator_median_percentile_input_evidence_is_exact",
+        "test_basic_generator_median_percentile_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_percentile"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianPercentileProof"
+    },
+    "source_basic_generator_median_percentile_input.percentile": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state",
+      "godot_symbol": "source_basic_generator_median_percentile_input.percentile",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double)",
+      "java_expr": "    public void median(int radius, double percentile){",
+      "rule": "Percentile double; delegate targetFloor is null.",
+      "tests": [
+        "test_c08_basic_generator_median_percentile_registration",
+        "test_all_c08_basic_generator_median_percentile_input_evidence_is_exact",
+        "test_basic_generator_median_percentile_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_percentile"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianPercentileProof"
+    },
+    "source_basic_generator_median_percentile_result.floor_id": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state",
+      "godot_symbol": "source_basic_generator_median_percentile_result.floor_id",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double)",
+      "java_expr": "        median(radius, percentile, null);",
+      "rule": "New floor id array after delegating to median_full.",
+      "tests": [
+        "test_c08_basic_generator_median_percentile_registration",
+        "test_all_c08_basic_generator_median_percentile_input_evidence_is_exact",
+        "test_basic_generator_median_percentile_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_percentile"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianPercentileProof"
+    },
+    "source_basic_generator_median_percentile_result.block_id": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state",
+      "godot_symbol": "source_basic_generator_median_percentile_result.block_id",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double)",
+      "java_expr": "        median(radius, percentile, null);",
+      "rule": "New block id array after delegating to median_full.",
+      "tests": [
+        "test_c08_basic_generator_median_percentile_registration",
+        "test_all_c08_basic_generator_median_percentile_input_evidence_is_exact",
+        "test_basic_generator_median_percentile_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_percentile"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianPercentileProof"
+    },
+    "source_basic_generator_median_percentile_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state",
+      "godot_symbol": "source_basic_generator_median_percentile_result.throws",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double)",
+      "java_expr": "        median(radius, percentile, null);",
+      "rule": "True when Java throws on the empty neighbour list (radius <= 0).",
+      "tests": [
+        "test_c08_basic_generator_median_percentile_registration",
+        "test_all_c08_basic_generator_median_percentile_input_evidence_is_exact",
+        "test_basic_generator_median_percentile_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_percentile"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianPercentileProof"
+    },
+    "source_basic_generator_median_full_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_full_state",
+      "godot_symbol": "source_basic_generator_median_full_input.width",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double, Block)",
+      "java_expr": "    public void median(int radius, double percentile, @Nullable Block targetFloor){",
+      "rule": "Grid width; row-major index y*width+x.",
+      "tests": [
+        "test_c08_basic_generator_median_full_registration",
+        "test_all_c08_basic_generator_median_full_input_evidence_is_exact",
+        "test_basic_generator_median_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianFullProof"
+    },
+    "source_basic_generator_median_full_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_full_state",
+      "godot_symbol": "source_basic_generator_median_full_input.height",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double, Block)",
+      "java_expr": "    public void median(int radius, double percentile, @Nullable Block targetFloor){",
+      "rule": "Grid height.",
+      "tests": [
+        "test_c08_basic_generator_median_full_registration",
+        "test_all_c08_basic_generator_median_full_input_evidence_is_exact",
+        "test_basic_generator_median_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianFullProof"
+    },
+    "source_basic_generator_median_full_input.floor_id": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_full_state",
+      "godot_symbol": "source_basic_generator_median_full_input.floor_id",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double, Block)",
+      "java_expr": "    public void median(int radius, double percentile, @Nullable Block targetFloor){",
+      "rule": "Row-major floorID shorts; neighbour floors are sorted per tile.",
+      "tests": [
+        "test_c08_basic_generator_median_full_registration",
+        "test_all_c08_basic_generator_median_full_input_evidence_is_exact",
+        "test_basic_generator_median_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianFullProof"
+    },
+    "source_basic_generator_median_full_input.block_id": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_full_state",
+      "godot_symbol": "source_basic_generator_median_full_input.block_id",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double, Block)",
+      "java_expr": "    public void median(int radius, double percentile, @Nullable Block targetFloor){",
+      "rule": "Row-major blockID shorts; neighbour blocks are sorted per tile.",
+      "tests": [
+        "test_c08_basic_generator_median_full_registration",
+        "test_all_c08_basic_generator_median_full_input_evidence_is_exact",
+        "test_basic_generator_median_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianFullProof"
+    },
+    "source_basic_generator_median_full_input.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_full_state",
+      "godot_symbol": "source_basic_generator_median_full_input.radius",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double, Block)",
+      "java_expr": "    public void median(int radius, double percentile, @Nullable Block targetFloor){",
+      "rule": "Geometry.circle radius, clamped to grid bounds, strict within.",
+      "tests": [
+        "test_c08_basic_generator_median_full_registration",
+        "test_all_c08_basic_generator_median_full_input_evidence_is_exact",
+        "test_basic_generator_median_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianFullProof"
+    },
+    "source_basic_generator_median_full_input.percentile": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_full_state",
+      "godot_symbol": "source_basic_generator_median_full_input.percentile",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double, Block)",
+      "java_expr": "    public void median(int radius, double percentile, @Nullable Block targetFloor){",
+      "rule": "Percentile double for the clamped sorted index.",
+      "tests": [
+        "test_c08_basic_generator_median_full_registration",
+        "test_all_c08_basic_generator_median_full_input_evidence_is_exact",
+        "test_basic_generator_median_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianFullProof"
+    },
+    "source_basic_generator_median_full_input.has_target_floor": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_full_state",
+      "godot_symbol": "source_basic_generator_median_full_input.has_target_floor",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double, Block)",
+      "java_expr": "    public void median(int radius, double percentile, @Nullable Block targetFloor){",
+      "rule": "False models targetFloor == null.",
+      "tests": [
+        "test_c08_basic_generator_median_full_registration",
+        "test_all_c08_basic_generator_median_full_input_evidence_is_exact",
+        "test_basic_generator_median_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianFullProof"
+    },
+    "source_basic_generator_median_full_input.target_floor_id": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_full_state",
+      "godot_symbol": "source_basic_generator_median_full_input.target_floor_id",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double, Block)",
+      "java_expr": "    public void median(int radius, double percentile, @Nullable Block targetFloor){",
+      "rule": "Target floor id; only matching tiles are rewritten.",
+      "tests": [
+        "test_c08_basic_generator_median_full_registration",
+        "test_all_c08_basic_generator_median_full_input_evidence_is_exact",
+        "test_basic_generator_median_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianFullProof"
+    },
+    "source_basic_generator_median_full_result.floor_id": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_full_state",
+      "godot_symbol": "source_basic_generator_median_full_result.floor_id",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double, Block)",
+      "java_expr": "        short[] blocks = new short[tiles.width * tiles.height];",
+      "rule": "New floor id array; non-target tiles keep their floor.",
+      "tests": [
+        "test_c08_basic_generator_median_full_registration",
+        "test_all_c08_basic_generator_median_full_input_evidence_is_exact",
+        "test_basic_generator_median_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianFullProof"
+    },
+    "source_basic_generator_median_full_result.block_id": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_full_state",
+      "godot_symbol": "source_basic_generator_median_full_result.block_id",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double, Block)",
+      "java_expr": "        short[] blocks = new short[tiles.width * tiles.height];",
+      "rule": "New block id array; non-target tiles keep their block.",
+      "tests": [
+        "test_c08_basic_generator_median_full_registration",
+        "test_all_c08_basic_generator_median_full_input_evidence_is_exact",
+        "test_basic_generator_median_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianFullProof"
+    },
+    "source_basic_generator_median_full_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_median_full_state",
+      "godot_symbol": "source_basic_generator_median_full_result.throws",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.median(int, double, Block)",
+      "java_expr": "        short[] blocks = new short[tiles.width * tiles.height];",
+      "rule": "True when a processed tile has an empty neighbour list (radius <= 0); grid returned unmodified.",
+      "tests": [
+        "test_c08_basic_generator_median_full_registration",
+        "test_all_c08_basic_generator_median_full_input_evidence_is_exact",
+        "test_basic_generator_median_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianFullProof"
+    },
+    "source_basic_generator_each_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_each_state",
+      "godot_symbol": "source_basic_generator_each_input.width",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.each(Intc2)",
+      "java_expr": "    public void each(Intc2 r){",
+      "rule": "Grid width; outer loop.",
+      "tests": [
+        "test_c08_basic_generator_each_registration",
+        "test_all_c08_basic_generator_each_input_evidence_is_exact",
+        "test_basic_generator_each_state",
+        "test_reference_graph_and_actual_c08_basic_generator_each"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorEachProof"
+    },
+    "source_basic_generator_each_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_each_state",
+      "godot_symbol": "source_basic_generator_each_input.height",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.each(Intc2)",
+      "java_expr": "    public void each(Intc2 r){",
+      "rule": "Grid height; inner loop.",
+      "tests": [
+        "test_c08_basic_generator_each_registration",
+        "test_all_c08_basic_generator_each_input_evidence_is_exact",
+        "test_basic_generator_each_state",
+        "test_reference_graph_and_actual_c08_basic_generator_each"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorEachProof"
+    },
+    "source_basic_generator_each_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_each_state",
+      "godot_symbol": "source_basic_generator_each_result.visited",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.each(Intc2)",
+      "java_expr": "        for(int x = 0; x < width; x++){",
+      "rule": "Callback coordinates in visited order, x-major.",
+      "tests": [
+        "test_c08_basic_generator_each_registration",
+        "test_all_c08_basic_generator_each_input_evidence_is_exact",
+        "test_basic_generator_each_state",
+        "test_reference_graph_and_actual_c08_basic_generator_each"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorEachProof"
+    },
+    "source_basic_generator_each_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_each_state",
+      "godot_symbol": "source_basic_generator_each_result.count",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.each(Intc2)",
+      "java_expr": "        for(int x = 0; x < width; x++){",
+      "rule": "Number of callback invocations.",
+      "tests": [
+        "test_c08_basic_generator_each_registration",
+        "test_all_c08_basic_generator_each_input_evidence_is_exact",
+        "test_basic_generator_each_state",
+        "test_reference_graph_and_actual_c08_basic_generator_each"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorEachProof"
+    },
+    "source_basic_generator_pass_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pass_state",
+      "godot_symbol": "source_basic_generator_pass_input.width",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pass(Intc2)",
+      "java_expr": "    public void pass(Intc2 r){",
+      "rule": "Grid width; row-major index y*width+x.",
+      "tests": [
+        "test_c08_basic_generator_pass_registration",
+        "test_all_c08_basic_generator_pass_input_evidence_is_exact",
+        "test_basic_generator_pass_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPassProof"
+    },
+    "source_basic_generator_pass_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pass_state",
+      "godot_symbol": "source_basic_generator_pass_input.height",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pass(Intc2)",
+      "java_expr": "    public void pass(Intc2 r){",
+      "rule": "Grid height.",
+      "tests": [
+        "test_c08_basic_generator_pass_registration",
+        "test_all_c08_basic_generator_pass_input_evidence_is_exact",
+        "test_basic_generator_pass_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPassProof"
+    },
+    "source_basic_generator_pass_input.floor": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pass_state",
+      "godot_symbol": "source_basic_generator_pass_input.floor",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pass(Intc2)",
+      "java_expr": "    public void pass(Intc2 r){",
+      "rule": "Row-major floor tokens before the pass.",
+      "tests": [
+        "test_c08_basic_generator_pass_registration",
+        "test_all_c08_basic_generator_pass_input_evidence_is_exact",
+        "test_basic_generator_pass_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPassProof"
+    },
+    "source_basic_generator_pass_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pass_state",
+      "godot_symbol": "source_basic_generator_pass_input.block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pass(Intc2)",
+      "java_expr": "    public void pass(Intc2 r){",
+      "rule": "Row-major block tokens before the pass.",
+      "tests": [
+        "test_c08_basic_generator_pass_registration",
+        "test_all_c08_basic_generator_pass_input_evidence_is_exact",
+        "test_basic_generator_pass_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPassProof"
+    },
+    "source_basic_generator_pass_input.overlay": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pass_state",
+      "godot_symbol": "source_basic_generator_pass_input.overlay",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pass(Intc2)",
+      "java_expr": "    public void pass(Intc2 r){",
+      "rule": "Row-major overlay tokens before the pass.",
+      "tests": [
+        "test_c08_basic_generator_pass_registration",
+        "test_all_c08_basic_generator_pass_input_evidence_is_exact",
+        "test_basic_generator_pass_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPassProof"
+    },
+    "source_basic_generator_pass_input.result_floor": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pass_state",
+      "godot_symbol": "source_basic_generator_pass_input.result_floor",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pass(Intc2)",
+      "java_expr": "    public void pass(Intc2 r){",
+      "rule": "Callback-result floor token per tile, row-major.",
+      "tests": [
+        "test_c08_basic_generator_pass_registration",
+        "test_all_c08_basic_generator_pass_input_evidence_is_exact",
+        "test_basic_generator_pass_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPassProof"
+    },
+    "source_basic_generator_pass_input.result_block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pass_state",
+      "godot_symbol": "source_basic_generator_pass_input.result_block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pass(Intc2)",
+      "java_expr": "    public void pass(Intc2 r){",
+      "rule": "Callback-result block token per tile, row-major.",
+      "tests": [
+        "test_c08_basic_generator_pass_registration",
+        "test_all_c08_basic_generator_pass_input_evidence_is_exact",
+        "test_basic_generator_pass_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPassProof"
+    },
+    "source_basic_generator_pass_input.result_overlay": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pass_state",
+      "godot_symbol": "source_basic_generator_pass_input.result_overlay",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pass(Intc2)",
+      "java_expr": "    public void pass(Intc2 r){",
+      "rule": "Callback-result overlay token per tile, row-major.",
+      "tests": [
+        "test_c08_basic_generator_pass_registration",
+        "test_all_c08_basic_generator_pass_input_evidence_is_exact",
+        "test_basic_generator_pass_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPassProof"
+    },
+    "source_basic_generator_pass_result.floor": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pass_state",
+      "godot_symbol": "source_basic_generator_pass_result.floor",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pass(Intc2)",
+      "java_expr": "        for(Tile tile : tiles){",
+      "rule": "New floor array; setFloor is unconditional.",
+      "tests": [
+        "test_c08_basic_generator_pass_registration",
+        "test_all_c08_basic_generator_pass_input_evidence_is_exact",
+        "test_basic_generator_pass_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPassProof"
+    },
+    "source_basic_generator_pass_result.block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pass_state",
+      "godot_symbol": "source_basic_generator_pass_result.block",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pass(Intc2)",
+      "java_expr": "        for(Tile tile : tiles){",
+      "rule": "New block array; setBlock only when the result differs.",
+      "tests": [
+        "test_c08_basic_generator_pass_registration",
+        "test_all_c08_basic_generator_pass_input_evidence_is_exact",
+        "test_basic_generator_pass_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPassProof"
+    },
+    "source_basic_generator_pass_result.overlay": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pass_state",
+      "godot_symbol": "source_basic_generator_pass_result.overlay",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pass(Intc2)",
+      "java_expr": "        for(Tile tile : tiles){",
+      "rule": "New overlay array; setOverlay is unconditional.",
+      "tests": [
+        "test_c08_basic_generator_pass_registration",
+        "test_all_c08_basic_generator_pass_input_evidence_is_exact",
+        "test_basic_generator_pass_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPassProof"
+    },
+    "source_basic_generator_pass_result.block_sets": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pass_state",
+      "godot_symbol": "source_basic_generator_pass_result.block_sets",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pass(Intc2)",
+      "java_expr": "        for(Tile tile : tiles){",
+      "rule": "How many tiles actually called setBlock.",
+      "tests": [
+        "test_c08_basic_generator_pass_registration",
+        "test_all_c08_basic_generator_pass_input_evidence_is_exact",
+        "test_basic_generator_pass_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPassProof"
     }
   },
   "version": 1

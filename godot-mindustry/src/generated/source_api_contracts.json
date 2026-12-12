@@ -121798,6 +121798,261 @@
       ],
       "runtime_proof": "/root/C08ItemSeqEachProof; /root/C08ItemSeqAddModuleProof; /root/C08PayloadSeqRemoveAllProof; /root/C08PlanetApplyRulesCustomProof; /root/C08PlanetGetSectorRayRadiusProof; /root/C08ErekirTechTreeRebalanceBulletProof",
       "rule": "Source-backed ItemSeq.each(ItemConsumer); ItemSeq.add(ItemModule); PayloadSeq.removeAll(Boolf<UnlockableContent>); Planet.applyRules(Rules, boolean); Planet.getSector(Ray, float); ErekirTechTree.rebalanceBullet(BulletType) state."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_median_state": {
+      "status": "active",
+      "source_slice": "N2725",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.median(int)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_median_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_median_input.height"
+        },
+        {
+          "name": "floor_id",
+          "type": "Array",
+          "schema": "source_basic_generator_median_input.floor_id"
+        },
+        {
+          "name": "block_id",
+          "type": "Array",
+          "schema": "source_basic_generator_median_input.block_id"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "schema": "source_basic_generator_median_input.radius"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "floor_id",
+        "block_id",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_basic_generator_median_registration",
+        "test_all_c08_basic_generator_median_input_evidence_is_exact",
+        "test_basic_generator_median_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianProof",
+      "rule": "Source-backed BasicGenerator.median(int) state from BasicGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state": {
+      "status": "active",
+      "source_slice": "N2725",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.median(int, double)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_median_percentile_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_median_percentile_input.height"
+        },
+        {
+          "name": "floor_id",
+          "type": "Array",
+          "schema": "source_basic_generator_median_percentile_input.floor_id"
+        },
+        {
+          "name": "block_id",
+          "type": "Array",
+          "schema": "source_basic_generator_median_percentile_input.block_id"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "schema": "source_basic_generator_median_percentile_input.radius"
+        },
+        {
+          "name": "percentile",
+          "type": "float",
+          "schema": "source_basic_generator_median_percentile_input.percentile"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "floor_id",
+        "block_id",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_basic_generator_median_percentile_registration",
+        "test_all_c08_basic_generator_median_percentile_input_evidence_is_exact",
+        "test_basic_generator_median_percentile_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_percentile"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianPercentileProof",
+      "rule": "Source-backed BasicGenerator.median(int, double) state from BasicGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_median_full_state": {
+      "status": "active",
+      "source_slice": "N2725",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.median(int, double, Block)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_median_full_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_median_full_input.height"
+        },
+        {
+          "name": "floor_id",
+          "type": "Array",
+          "schema": "source_basic_generator_median_full_input.floor_id"
+        },
+        {
+          "name": "block_id",
+          "type": "Array",
+          "schema": "source_basic_generator_median_full_input.block_id"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "schema": "source_basic_generator_median_full_input.radius"
+        },
+        {
+          "name": "percentile",
+          "type": "float",
+          "schema": "source_basic_generator_median_full_input.percentile"
+        },
+        {
+          "name": "has_target_floor",
+          "type": "bool",
+          "schema": "source_basic_generator_median_full_input.has_target_floor"
+        },
+        {
+          "name": "target_floor_id",
+          "type": "int",
+          "schema": "source_basic_generator_median_full_input.target_floor_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "floor_id",
+        "block_id",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_basic_generator_median_full_registration",
+        "test_all_c08_basic_generator_median_full_input_evidence_is_exact",
+        "test_basic_generator_median_full_state",
+        "test_reference_graph_and_actual_c08_basic_generator_median_full"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorMedianFullProof",
+      "rule": "Source-backed BasicGenerator.median(int, double, Block) state from BasicGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_each_state": {
+      "status": "active",
+      "source_slice": "N2725",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.each(Intc2)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_each_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_each_input.height"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "count"
+      ],
+      "tests": [
+        "test_c08_basic_generator_each_registration",
+        "test_all_c08_basic_generator_each_input_evidence_is_exact",
+        "test_basic_generator_each_state",
+        "test_reference_graph_and_actual_c08_basic_generator_each"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorEachProof",
+      "rule": "Source-backed BasicGenerator.each(Intc2) state from BasicGenerator.java."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_pass_state": {
+      "status": "active",
+      "source_slice": "N2725",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.pass(Intc2)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_pass_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_pass_input.height"
+        },
+        {
+          "name": "floor",
+          "type": "Array",
+          "schema": "source_basic_generator_pass_input.floor"
+        },
+        {
+          "name": "block",
+          "type": "Array",
+          "schema": "source_basic_generator_pass_input.block"
+        },
+        {
+          "name": "overlay",
+          "type": "Array",
+          "schema": "source_basic_generator_pass_input.overlay"
+        },
+        {
+          "name": "result_floor",
+          "type": "Array",
+          "schema": "source_basic_generator_pass_input.result_floor"
+        },
+        {
+          "name": "result_block",
+          "type": "Array",
+          "schema": "source_basic_generator_pass_input.result_block"
+        },
+        {
+          "name": "result_overlay",
+          "type": "Array",
+          "schema": "source_basic_generator_pass_input.result_overlay"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "floor",
+        "block",
+        "overlay",
+        "block_sets"
+      ],
+      "tests": [
+        "test_c08_basic_generator_pass_registration",
+        "test_all_c08_basic_generator_pass_input_evidence_is_exact",
+        "test_basic_generator_pass_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPassProof",
+      "rule": "Source-backed BasicGenerator.pass(Intc2) state from BasicGenerator.java."
     }
   },
   "policy": {

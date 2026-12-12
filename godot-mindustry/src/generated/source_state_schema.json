@@ -322588,6 +322588,536 @@
       },
       "runtime_proof": "/root/C08ErekirTechTreeRebalanceBulletProof",
       "rule": "Source-backed ErekirTechTree.rebalanceBullet(BulletType) state."
+    },
+    "source_basic_generator_median_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_median_state",
+      "source_slice": "N2725",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void median(int radius){",
+          "rule": "Grid width; row-major index y*width+x.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void median(int radius){",
+          "rule": "Grid height.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_state"
+          ]
+        },
+        "floor_id": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void median(int radius){",
+          "rule": "Row-major floorID shorts.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_state"
+          ]
+        },
+        "block_id": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void median(int radius){",
+          "rule": "Row-major blockID shorts.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_state"
+          ]
+        },
+        "radius": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void median(int radius){",
+          "rule": "Circle radius; delegate percentile is exactly 0.5.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorMedianProof",
+      "rule": "Source-backed BasicGenerator.median(int) state from BasicGenerator.java."
+    },
+    "source_basic_generator_median_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_median_state",
+      "source_slice": "N2725",
+      "keys": {
+        "floor_id": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        median(radius, 0.5);",
+          "rule": "New floor id array after delegating to median_full.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_state"
+          ]
+        },
+        "block_id": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        median(radius, 0.5);",
+          "rule": "New block id array after delegating to median_full.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        median(radius, 0.5);",
+          "rule": "True when Java throws on the empty neighbour list (radius <= 0).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorMedianProof",
+      "rule": "Source-backed BasicGenerator.median(int) state from BasicGenerator.java."
+    },
+    "source_basic_generator_median_percentile_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state",
+      "source_slice": "N2725",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void median(int radius, double percentile){",
+          "rule": "Grid width; row-major index y*width+x.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void median(int radius, double percentile){",
+          "rule": "Grid height.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state"
+          ]
+        },
+        "floor_id": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void median(int radius, double percentile){",
+          "rule": "Row-major floorID shorts.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state"
+          ]
+        },
+        "block_id": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void median(int radius, double percentile){",
+          "rule": "Row-major blockID shorts.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state"
+          ]
+        },
+        "radius": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void median(int radius, double percentile){",
+          "rule": "Circle radius.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state"
+          ]
+        },
+        "percentile": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void median(int radius, double percentile){",
+          "rule": "Percentile double; delegate targetFloor is null.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorMedianPercentileProof",
+      "rule": "Source-backed BasicGenerator.median(int, double) state from BasicGenerator.java."
+    },
+    "source_basic_generator_median_percentile_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state",
+      "source_slice": "N2725",
+      "keys": {
+        "floor_id": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        median(radius, percentile, null);",
+          "rule": "New floor id array after delegating to median_full.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state"
+          ]
+        },
+        "block_id": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        median(radius, percentile, null);",
+          "rule": "New block id array after delegating to median_full.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        median(radius, percentile, null);",
+          "rule": "True when Java throws on the empty neighbour list (radius <= 0).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_percentile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorMedianPercentileProof",
+      "rule": "Source-backed BasicGenerator.median(int, double) state from BasicGenerator.java."
+    },
+    "source_basic_generator_median_full_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_median_full_state",
+      "source_slice": "N2725",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void median(int radius, double percentile, @Nullable Block targetFloor){",
+          "rule": "Grid width; row-major index y*width+x.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_full_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void median(int radius, double percentile, @Nullable Block targetFloor){",
+          "rule": "Grid height.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_full_state"
+          ]
+        },
+        "floor_id": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void median(int radius, double percentile, @Nullable Block targetFloor){",
+          "rule": "Row-major floorID shorts; neighbour floors are sorted per tile.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_full_state"
+          ]
+        },
+        "block_id": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void median(int radius, double percentile, @Nullable Block targetFloor){",
+          "rule": "Row-major blockID shorts; neighbour blocks are sorted per tile.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_full_state"
+          ]
+        },
+        "radius": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void median(int radius, double percentile, @Nullable Block targetFloor){",
+          "rule": "Geometry.circle radius, clamped to grid bounds, strict within.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_full_state"
+          ]
+        },
+        "percentile": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void median(int radius, double percentile, @Nullable Block targetFloor){",
+          "rule": "Percentile double for the clamped sorted index.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_full_state"
+          ]
+        },
+        "has_target_floor": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void median(int radius, double percentile, @Nullable Block targetFloor){",
+          "rule": "False models targetFloor == null.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_full_state"
+          ]
+        },
+        "target_floor_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void median(int radius, double percentile, @Nullable Block targetFloor){",
+          "rule": "Target floor id; only matching tiles are rewritten.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_full_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorMedianFullProof",
+      "rule": "Source-backed BasicGenerator.median(int, double, Block) state from BasicGenerator.java."
+    },
+    "source_basic_generator_median_full_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_median_full_state",
+      "source_slice": "N2725",
+      "keys": {
+        "floor_id": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        short[] blocks = new short[tiles.width * tiles.height];",
+          "rule": "New floor id array; non-target tiles keep their floor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_full_state"
+          ]
+        },
+        "block_id": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        short[] blocks = new short[tiles.width * tiles.height];",
+          "rule": "New block id array; non-target tiles keep their block.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_full_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        short[] blocks = new short[tiles.width * tiles.height];",
+          "rule": "True when a processed tile has an empty neighbour list (radius <= 0); grid returned unmodified.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_median_full_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorMedianFullProof",
+      "rule": "Source-backed BasicGenerator.median(int, double, Block) state from BasicGenerator.java."
+    },
+    "source_basic_generator_each_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_each_state",
+      "source_slice": "N2725",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void each(Intc2 r){",
+          "rule": "Grid width; outer loop.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_each_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void each(Intc2 r){",
+          "rule": "Grid height; inner loop.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_each_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorEachProof",
+      "rule": "Source-backed BasicGenerator.each(Intc2) state from BasicGenerator.java."
+    },
+    "source_basic_generator_each_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_each_state",
+      "source_slice": "N2725",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        for(int x = 0; x < width; x++){",
+          "rule": "Callback coordinates in visited order, x-major.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_each_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        for(int x = 0; x < width; x++){",
+          "rule": "Number of callback invocations.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_each_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorEachProof",
+      "rule": "Source-backed BasicGenerator.each(Intc2) state from BasicGenerator.java."
+    },
+    "source_basic_generator_pass_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_pass_state",
+      "source_slice": "N2725",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void pass(Intc2 r){",
+          "rule": "Grid width; row-major index y*width+x.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pass_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void pass(Intc2 r){",
+          "rule": "Grid height.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pass_state"
+          ]
+        },
+        "floor": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void pass(Intc2 r){",
+          "rule": "Row-major floor tokens before the pass.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pass_state"
+          ]
+        },
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void pass(Intc2 r){",
+          "rule": "Row-major block tokens before the pass.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pass_state"
+          ]
+        },
+        "overlay": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void pass(Intc2 r){",
+          "rule": "Row-major overlay tokens before the pass.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pass_state"
+          ]
+        },
+        "result_floor": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void pass(Intc2 r){",
+          "rule": "Callback-result floor token per tile, row-major.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pass_state"
+          ]
+        },
+        "result_block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void pass(Intc2 r){",
+          "rule": "Callback-result block token per tile, row-major.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pass_state"
+          ]
+        },
+        "result_overlay": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void pass(Intc2 r){",
+          "rule": "Callback-result overlay token per tile, row-major.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pass_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorPassProof",
+      "rule": "Source-backed BasicGenerator.pass(Intc2) state from BasicGenerator.java."
+    },
+    "source_basic_generator_pass_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_pass_state",
+      "source_slice": "N2725",
+      "keys": {
+        "floor": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        for(Tile tile : tiles){",
+          "rule": "New floor array; setFloor is unconditional.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pass_state"
+          ]
+        },
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        for(Tile tile : tiles){",
+          "rule": "New block array; setBlock only when the result differs.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pass_state"
+          ]
+        },
+        "overlay": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        for(Tile tile : tiles){",
+          "rule": "New overlay array; setOverlay is unconditional.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pass_state"
+          ]
+        },
+        "block_sets": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        for(Tile tile : tiles){",
+          "rule": "How many tiles actually called setBlock.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pass_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorPassProof",
+      "rule": "Source-backed BasicGenerator.pass(Intc2) state from BasicGenerator.java."
     }
   },
   "version": 1

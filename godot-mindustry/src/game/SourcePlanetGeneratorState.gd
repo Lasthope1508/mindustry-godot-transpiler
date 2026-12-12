@@ -355,6 +355,56 @@ static func source_tantros_planet_generator_get_height_state() -> Dictionary:
 static func source_tantros_planet_generator_get_size_scl_state() -> Dictionary:
 	return {"size_scl": 2000.0}
 
+# BasicGenerator.median(int) (N2725, BasicGenerator.java:44-46):
+# delegate with percentile exactly 0.5.
+static func source_basic_generator_median_state(width: int, height: int, floor_id: Array, block_id: Array, radius: int) -> Dictionary:
+	return source_basic_generator_median_percentile_state(width, height, floor_id, block_id, radius, 0.5)
+
+# BasicGenerator.median(int, double) (N2725,
+# BasicGenerator.java:48-50): delegate with no target floor.
+static func source_basic_generator_median_percentile_state(width: int, height: int, floor_id: Array, block_id: Array, radius: int, percentile: float) -> Dictionary:
+	return source_basic_generator_median_full_state(width, height, floor_id, block_id, radius, percentile, false, 0)
+
+# BasicGenerator.median(int, double, Block) (N2725,
+# BasicGenerator.java:52-78): neighbour ids collected with
+# the circle rule (bounds clamped, within STRICT), sorted,
+# index clamp truncating toward zero; non-target tiles are
+# skipped in both phases; an empty neighbour list throws
+# in Java, modelled as throws with the grid unmodified.
+static func source_basic_generator_median_full_state(width: int, height: int, floor_id: Array, block_id: Array, radius: int, percentile: float, has_target_floor: bool, target_floor_id: int) -> Dictionary:
+	var floors: Array = []
+	var blocks: Array = []
+	for i in range(width * height):
+		floors.append(0)
+		blocks.append(0)
+	for x in range(width):
+		for y in range(height):
+			if has_target_floor and floor_id[y * width + x] != target_floor_id:
+				continue
+			var floor_ids: Array = []
+			var block_ids: Array = []
+			for cx in range(maxi(x - radius, 0), mini(x + radius, width - 1) + 1):
+				for cy in range(maxi(y - radius, 0), mini(y + radius, height - 1) + 1):
+					if (cx - x) * (cx - x) + (cy - y) * (cy - y) < radius * radius:
+						floor_ids.append(floor_id[cy * width + cx])
+						block_ids.append(block_id[cy * width + cx])
+			if floor_ids.is_empty():
+				return {"floor_id": floor_id.duplicate(), "block_id": block_id.duplicate(), "throws": true}
+			floor_ids.sort()
+			block_ids.sort()
+			var raw_index: int = 0 if is_nan(percentile) else int(floor_ids.size() * percentile)
+			var index: int = clampi(raw_index, 0, floor_ids.size() - 1)
+			floors[y * width + x] = floor_ids[index]
+			blocks[y * width + x] = block_ids[index]
+	var out_floor: Array = floor_id.duplicate()
+	var out_block: Array = block_id.duplicate()
+	for i in range(width * height):
+		if has_target_floor and floor_id[i] != target_floor_id:
+			continue
+		out_floor[i] = floors[i]
+		out_block[i] = blocks[i]
+	return {"floor_id": out_floor, "block_id": out_block, "throws": false}
+
 # BasicGenerator.cliffs() (N2717, BasicGenerator.java:155-176):
 # row-major grid frame; pass 1 turns static tiles with a
 # non-static d8 neighbour into cliff and writes the signed
@@ -382,6 +432,15 @@ static func source_basic_generator_cliffs_state(width: int, height: int, block: 
 		if out_block[i] != cliff_block and is_static[i]:
 			out_block[i] = air_block
 	return {"block": out_block, "data": out_data}
+
+# BasicGenerator.each(Intc2) (N2725, BasicGenerator.java:274-278):
+# callback coordinates in x-major visited order.
+static func source_basic_generator_each_state(width: int, height: int) -> Dictionary:
+	var visited: Array = []
+	for x in range(width) if width > 0 else []:
+		for y in range(height) if height > 0 else []:
+			visited.append([x, y])
+	return {"visited": visited, "count": visited.size()}
 
 # BasicGenerator.cells(int) (N2717, BasicGenerator.java:282-284):
 # delegate with birthLimit 16, deathLimit 16, cradius 3.
@@ -420,6 +479,23 @@ static func source_basic_generator_cells_full_state(width: int, height: int, blo
 	for i in range(width * height):
 		out_block.append(wall[i] if read[i] else air_block)
 	return {"block": out_block}
+
+# BasicGenerator.pass(Intc2) (N2725, BasicGenerator.java:331-340):
+# callback-result tokens applied per tile in row-major
+# order; floor and overlay writes are unconditional, the
+# block write fires only when the callback changed it.
+static func source_basic_generator_pass_state(width: int, height: int, floor: Array, block: Array, overlay: Array, result_floor: Array, result_block: Array, result_overlay: Array) -> Dictionary:
+	var out_floor: Array = floor.duplicate()
+	var out_block: Array = block.duplicate()
+	var out_overlay: Array = overlay.duplicate()
+	var block_sets: int = 0
+	for i in range(width * height):
+		out_floor[i] = result_floor[i]
+		if result_block[i] != block[i]:
+			out_block[i] = result_block[i]
+			block_sets += 1
+		out_overlay[i] = result_overlay[i]
+	return {"floor": out_floor, "block": out_block, "overlay": out_overlay, "block_sets": block_sets}
 
 # BasicGenerator.nearWall(int, int) (N2689, BasicGenerator.java:343-351):
 # d8 neighbours only, center never checked; a missing
