@@ -326874,6 +326874,1074 @@
       },
       "runtime_proof": "/root/C08NetClientPingResponseProof",
       "rule": "Source-backed NetClient.pingResponse(long) state from NetClient.java."
+    },
+    "source_net_server_debug_status_client_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_debug_status_client_state",
+      "source_slice": "N2733",
+      "keys": {
+        "value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void debugStatusClient(int value, int lastClientSnapshot, int snapshotsSent){",
+          "rule": "Status flag bitmask forwarded to logClientStatus.",
+          "used_by": [
+            "SourceNetState.source_net_server_debug_status_client_state"
+          ]
+        },
+        "last_client_snapshot": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        logClientStatus(true, value, lastClientSnapshot, snapshotsSent);",
+          "rule": "Last received client snapshot counter forwarded verbatim.",
+          "used_by": [
+            "SourceNetState.source_net_server_debug_status_client_state"
+          ]
+        },
+        "snapshots_sent": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        logClientStatus(true, value, lastClientSnapshot, snapshotsSent);",
+          "rule": "Snapshots sent counter forwarded verbatim.",
+          "used_by": [
+            "SourceNetState.source_net_server_debug_status_client_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerDebugStatusClientProof",
+      "rule": "Source-backed NetServer.debugStatusClient(int, int, int) state from NetServer.java."
+    },
+    "source_net_server_debug_status_client_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_debug_status_client_state",
+      "source_slice": "N2733",
+      "keys": {
+        "reliable": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        logClientStatus(true, value, lastClientSnapshot, snapshotsSent);",
+          "rule": "Reliable variant: logClientStatus receives true.",
+          "used_by": [
+            "SourceNetState.source_net_server_debug_status_client_state"
+          ]
+        },
+        "tag": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        logClientStatus(true, value, lastClientSnapshot, snapshotsSent);",
+          "rule": "Reliable tag computed by the logClientStatus sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_debug_status_client_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        logClientStatus(true, value, lastClientSnapshot, snapshotsSent);",
+          "rule": "Formatted log line from the logClientStatus sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_debug_status_client_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerDebugStatusClientProof",
+      "rule": "Source-backed NetServer.debugStatusClient(int, int, int) state from NetServer.java."
+    },
+    "source_net_server_debug_status_client_unreliable_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_debug_status_client_unreliable_state",
+      "source_slice": "N2733",
+      "keys": {
+        "value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void debugStatusClientUnreliable(int value, int lastClientSnapshot, int snapshotsSent){",
+          "rule": "Status flag bitmask forwarded to logClientStatus.",
+          "used_by": [
+            "SourceNetState.source_net_server_debug_status_client_unreliable_state"
+          ]
+        },
+        "last_client_snapshot": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        logClientStatus(false, value, lastClientSnapshot, snapshotsSent);",
+          "rule": "Last received client snapshot counter forwarded verbatim.",
+          "used_by": [
+            "SourceNetState.source_net_server_debug_status_client_unreliable_state"
+          ]
+        },
+        "snapshots_sent": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        logClientStatus(false, value, lastClientSnapshot, snapshotsSent);",
+          "rule": "Snapshots sent counter forwarded verbatim.",
+          "used_by": [
+            "SourceNetState.source_net_server_debug_status_client_unreliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerDebugStatusClientUnreliableProof",
+      "rule": "Source-backed NetServer.debugStatusClientUnreliable(int, int, int) state from NetServer.java."
+    },
+    "source_net_server_debug_status_client_unreliable_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_debug_status_client_unreliable_state",
+      "source_slice": "N2733",
+      "keys": {
+        "reliable": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        logClientStatus(false, value, lastClientSnapshot, snapshotsSent);",
+          "rule": "Unreliable variant: logClientStatus receives false.",
+          "used_by": [
+            "SourceNetState.source_net_server_debug_status_client_unreliable_state"
+          ]
+        },
+        "tag": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        logClientStatus(false, value, lastClientSnapshot, snapshotsSent);",
+          "rule": "Unreliable tag computed by the logClientStatus sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_debug_status_client_unreliable_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        logClientStatus(false, value, lastClientSnapshot, snapshotsSent);",
+          "rule": "Formatted log line from the logClientStatus sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_debug_status_client_unreliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerDebugStatusClientUnreliableProof",
+      "rule": "Source-backed NetServer.debugStatusClientUnreliable(int, int, int) state from NetServer.java."
+    },
+    "source_net_server_log_client_status_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_log_client_status_state",
+      "source_slice": "N2733",
+      "keys": {
+        "reliable": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    static void logClientStatus(boolean reliable, int value, int lastClientSnapshot, int snapshotsSent){",
+          "rule": "Reliable flag selecting the log tag.",
+          "used_by": [
+            "SourceNetState.source_net_server_log_client_status_state"
+          ]
+        },
+        "value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        (value & 1) != 0, (value & 2) != 0, (value & 4) != 0, (value & 8) != 0,",
+          "rule": "Status flag bitmask; bits 1/2/4/8 decoded in GD.",
+          "used_by": [
+            "SourceNetState.source_net_server_log_client_status_state"
+          ]
+        },
+        "last_client_snapshot": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        lastClientSnapshot, snapshotsSent",
+          "rule": "Last received client snapshot counter logged verbatim.",
+          "used_by": [
+            "SourceNetState.source_net_server_log_client_status_state"
+          ]
+        },
+        "snapshots_sent": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        lastClientSnapshot, snapshotsSent",
+          "rule": "Snapshots sent counter logged verbatim.",
+          "used_by": [
+            "SourceNetState.source_net_server_log_client_status_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerLogClientStatusProof",
+      "rule": "Source-backed NetServer.logClientStatus(boolean, int, int, int) state from NetServer.java."
+    },
+    "source_net_server_log_client_status_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_log_client_status_state",
+      "source_slice": "N2733",
+      "keys": {
+        "reliable": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        reliable ? \"[RELIABLE]\" : \"[UNRELIABLE]\",",
+          "rule": "Reliable flag echoed in the descriptor.",
+          "used_by": [
+            "SourceNetState.source_net_server_log_client_status_state"
+          ]
+        },
+        "tag": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        reliable ? \"[RELIABLE]\" : \"[UNRELIABLE]\",",
+          "rule": "Tag selected by the Java ternary.",
+          "used_by": [
+            "SourceNetState.source_net_server_log_client_status_state"
+          ]
+        },
+        "disconnected": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        (value & 1) != 0, (value & 2) != 0, (value & 4) != 0, (value & 8) != 0,",
+          "rule": "Bit 1 of value.",
+          "used_by": [
+            "SourceNetState.source_net_server_log_client_status_state"
+          ]
+        },
+        "connected": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        (value & 1) != 0, (value & 2) != 0, (value & 4) != 0, (value & 8) != 0,",
+          "rule": "Bit 2 of value.",
+          "used_by": [
+            "SourceNetState.source_net_server_log_client_status_state"
+          ]
+        },
+        "added": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        (value & 1) != 0, (value & 2) != 0, (value & 4) != 0, (value & 8) != 0,",
+          "rule": "Bit 4 of value.",
+          "used_by": [
+            "SourceNetState.source_net_server_log_client_status_state"
+          ]
+        },
+        "begun_connecting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        (value & 1) != 0, (value & 2) != 0, (value & 4) != 0, (value & 8) != 0,",
+          "rule": "Bit 8 of value.",
+          "used_by": [
+            "SourceNetState.source_net_server_log_client_status_state"
+          ]
+        },
+        "last_client_snapshot": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        lastClientSnapshot, snapshotsSent",
+          "rule": "Counter echoed in the descriptor.",
+          "used_by": [
+            "SourceNetState.source_net_server_log_client_status_state"
+          ]
+        },
+        "snapshots_sent": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        lastClientSnapshot, snapshotsSent",
+          "rule": "Counter echoed in the descriptor.",
+          "used_by": [
+            "SourceNetState.source_net_server_log_client_status_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        Log.info(\"@ Debug status received. disconnected = @, connected = @, added = @, begunConnecting = @ lastClientSnapshot = @, snapshotsSent = @\",",
+          "rule": "Log line with every @ placeholder substituted in Java order.",
+          "used_by": [
+            "SourceNetState.source_net_server_log_client_status_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerLogClientStatusProof",
+      "rule": "Source-backed NetServer.logClientStatus(boolean, int, int, int) state from NetServer.java."
+    },
+    "source_net_server_server_packet_reliable_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_server_packet_reliable_state",
+      "source_slice": "N2733",
+      "keys": {
+        "custom_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(netServer.customPacketHandlers.containsKey(type)){",
+          "rule": "String handler registry frame: type -> Array of handler tokens; read only, never mutated.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_packet_reliable_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                c.get(player, contents);",
+          "rule": "Player token passed to every handler; null passes through as in Java.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_packet_reliable_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void serverPacketReliable(Player player, String type, String contents){",
+          "rule": "Packet type key looked up in the string handler registry.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_packet_reliable_state"
+          ]
+        },
+        "contents": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                c.get(player, contents);",
+          "rule": "String contents passed to every handler; null passes through as in Java.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_packet_reliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerServerPacketReliableProof",
+      "rule": "Source-backed NetServer.serverPacketReliable(Player, String, String) state from NetServer.java."
+    },
+    "source_net_server_server_packet_reliable_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_server_packet_reliable_state",
+      "source_slice": "N2733",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            for(Cons2<Player, String> c : netServer.customPacketHandlers.get(type)){",
+          "rule": "Handler tokens in Java iteration (visited) order; empty when the type is absent.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_packet_reliable_state"
+          ]
+        },
+        "handlers_found": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(netServer.customPacketHandlers.containsKey(type)){",
+          "rule": "True when the registry contains the type (even with an empty list), false otherwise.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_packet_reliable_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                c.get(player, contents);",
+          "rule": "The same player each handler receives.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_packet_reliable_state"
+          ]
+        },
+        "contents": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                c.get(player, contents);",
+          "rule": "The same contents each handler receives.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_packet_reliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerServerPacketReliableProof",
+      "rule": "Source-backed NetServer.serverPacketReliable(Player, String, String) state from NetServer.java."
+    },
+    "source_net_server_server_packet_unreliable_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_server_packet_unreliable_state",
+      "source_slice": "N2733",
+      "keys": {
+        "custom_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        serverPacketReliable(player, type, contents);",
+          "rule": "String handler registry frame forwarded to the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_packet_unreliable_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        serverPacketReliable(player, type, contents);",
+          "rule": "Player token forwarded to the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_packet_unreliable_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void serverPacketUnreliable(Player player, String type, String contents){",
+          "rule": "Packet type key forwarded to the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_packet_unreliable_state"
+          ]
+        },
+        "contents": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        serverPacketReliable(player, type, contents);",
+          "rule": "String contents forwarded to the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_packet_unreliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerServerPacketUnreliableProof",
+      "rule": "Source-backed NetServer.serverPacketUnreliable(Player, String, String) state from NetServer.java."
+    },
+    "source_net_server_server_packet_unreliable_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_server_packet_unreliable_state",
+      "source_slice": "N2733",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        serverPacketReliable(player, type, contents);",
+          "rule": "Visited handler tokens from the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_packet_unreliable_state"
+          ]
+        },
+        "handlers_found": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        serverPacketReliable(player, type, contents);",
+          "rule": "Handlers-found flag from the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_packet_unreliable_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        serverPacketReliable(player, type, contents);",
+          "rule": "Player echoed by the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_packet_unreliable_state"
+          ]
+        },
+        "contents": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        serverPacketReliable(player, type, contents);",
+          "rule": "Contents echoed by the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_packet_unreliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerServerPacketUnreliableProof",
+      "rule": "Source-backed NetServer.serverPacketUnreliable(Player, String, String) state from NetServer.java."
+    },
+    "source_net_server_server_binary_packet_reliable_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_server_binary_packet_reliable_state",
+      "source_slice": "N2733",
+      "keys": {
+        "custom_binary_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(netServer.customBinaryPacketHandlers.containsKey(type)){",
+          "rule": "Binary handler registry frame: type -> Array of handler tokens; read only, never mutated.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_binary_packet_reliable_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                c.get(player, contents);",
+          "rule": "Player token passed to every handler; null passes through as in Java.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_binary_packet_reliable_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void serverBinaryPacketReliable(Player player, String type, byte[] contents){",
+          "rule": "Packet type key looked up in the binary handler registry.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_binary_packet_reliable_state"
+          ]
+        },
+        "contents": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                c.get(player, contents);",
+          "rule": "Byte contents passed to every handler; null passes through as in Java.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_binary_packet_reliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketReliableProof",
+      "rule": "Source-backed NetServer.serverBinaryPacketReliable(Player, String, byte[]) state from NetServer.java."
+    },
+    "source_net_server_server_binary_packet_reliable_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_server_binary_packet_reliable_state",
+      "source_slice": "N2733",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            for(var c : netServer.customBinaryPacketHandlers.get(type)){",
+          "rule": "Handler tokens in Java iteration (visited) order; empty when the type is absent.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_binary_packet_reliable_state"
+          ]
+        },
+        "handlers_found": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(netServer.customBinaryPacketHandlers.containsKey(type)){",
+          "rule": "True when the registry contains the type (even with an empty list), false otherwise.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_binary_packet_reliable_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                c.get(player, contents);",
+          "rule": "The same player each handler receives.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_binary_packet_reliable_state"
+          ]
+        },
+        "contents": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                c.get(player, contents);",
+          "rule": "The same byte contents each handler receives.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_binary_packet_reliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketReliableProof",
+      "rule": "Source-backed NetServer.serverBinaryPacketReliable(Player, String, byte[]) state from NetServer.java."
+    },
+    "source_net_server_server_binary_packet_unreliable_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_server_binary_packet_unreliable_state",
+      "source_slice": "N2733",
+      "keys": {
+        "custom_binary_packet_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        serverBinaryPacketReliable(player, type, contents);",
+          "rule": "Binary handler registry frame forwarded to the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_binary_packet_unreliable_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        serverBinaryPacketReliable(player, type, contents);",
+          "rule": "Player token forwarded to the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_binary_packet_unreliable_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void serverBinaryPacketUnreliable(Player player, String type, byte[] contents){",
+          "rule": "Packet type key forwarded to the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_binary_packet_unreliable_state"
+          ]
+        },
+        "contents": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        serverBinaryPacketReliable(player, type, contents);",
+          "rule": "Byte contents forwarded to the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_binary_packet_unreliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketUnreliableProof",
+      "rule": "Source-backed NetServer.serverBinaryPacketUnreliable(Player, String, byte[]) state from NetServer.java."
+    },
+    "source_net_server_server_binary_packet_unreliable_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_server_binary_packet_unreliable_state",
+      "source_slice": "N2733",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        serverBinaryPacketReliable(player, type, contents);",
+          "rule": "Visited handler tokens from the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_binary_packet_unreliable_state"
+          ]
+        },
+        "handlers_found": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        serverBinaryPacketReliable(player, type, contents);",
+          "rule": "Handlers-found flag from the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_binary_packet_unreliable_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        serverBinaryPacketReliable(player, type, contents);",
+          "rule": "Player echoed by the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_binary_packet_unreliable_state"
+          ]
+        },
+        "contents": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        serverBinaryPacketReliable(player, type, contents);",
+          "rule": "Byte contents echoed by the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_server_binary_packet_unreliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketUnreliableProof",
+      "rule": "Source-backed NetServer.serverBinaryPacketUnreliable(Player, String, byte[]) state from NetServer.java."
+    },
+    "source_net_server_client_logic_data_reliable_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_client_logic_data_reliable_state",
+      "source_slice": "N2733",
+      "keys": {
+        "logic_client_data_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        Seq<Cons2<Player, Object>> handlers = netServer.logicClientDataHandlers.get(channel);",
+          "rule": "Logic data handler registry frame: channel -> Array of handler tokens; read only, never mutated.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_logic_data_reliable_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                handler.get(player, value);",
+          "rule": "Player token passed to every handler; null passes through as in Java.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_logic_data_reliable_state"
+          ]
+        },
+        "channel": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void clientLogicDataReliable(Player player, String channel, Object value){",
+          "rule": "Channel key looked up in the logic data handler registry.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_logic_data_reliable_state"
+          ]
+        },
+        "value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                handler.get(player, value);",
+          "rule": "Value passed to every handler; null passes through as in Java.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_logic_data_reliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerClientLogicDataReliableProof",
+      "rule": "Source-backed NetServer.clientLogicDataReliable(Player, String, Object) state from NetServer.java."
+    },
+    "source_net_server_client_logic_data_reliable_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_client_logic_data_reliable_state",
+      "source_slice": "N2733",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            for(Cons2<Player, Object> handler : handlers){",
+          "rule": "Handler tokens in Java iteration (visited) order; empty when get returned null.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_logic_data_reliable_state"
+          ]
+        },
+        "handlers_found": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        Seq<Cons2<Player, Object>> handlers = netServer.logicClientDataHandlers.get(channel);",
+          "rule": "True when get returned a handler list (even empty), false when it returned null.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_logic_data_reliable_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                handler.get(player, value);",
+          "rule": "The same player each handler receives.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_logic_data_reliable_state"
+          ]
+        },
+        "value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                handler.get(player, value);",
+          "rule": "The same value each handler receives.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_logic_data_reliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerClientLogicDataReliableProof",
+      "rule": "Source-backed NetServer.clientLogicDataReliable(Player, String, Object) state from NetServer.java."
+    },
+    "source_net_server_client_logic_data_unreliable_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_client_logic_data_unreliable_state",
+      "source_slice": "N2733",
+      "keys": {
+        "logic_client_data_handlers": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        clientLogicDataReliable(player, channel, value);",
+          "rule": "Logic data handler registry frame forwarded to the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_logic_data_unreliable_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        clientLogicDataReliable(player, channel, value);",
+          "rule": "Player token forwarded to the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_logic_data_unreliable_state"
+          ]
+        },
+        "channel": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void clientLogicDataUnreliable(Player player, String channel, Object value){",
+          "rule": "Channel key forwarded to the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_logic_data_unreliable_state"
+          ]
+        },
+        "value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        clientLogicDataReliable(player, channel, value);",
+          "rule": "Value forwarded to the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_logic_data_unreliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerClientLogicDataUnreliableProof",
+      "rule": "Source-backed NetServer.clientLogicDataUnreliable(Player, String, Object) state from NetServer.java."
+    },
+    "source_net_server_client_logic_data_unreliable_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_client_logic_data_unreliable_state",
+      "source_slice": "N2733",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        clientLogicDataReliable(player, channel, value);",
+          "rule": "Visited handler tokens from the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_logic_data_unreliable_state"
+          ]
+        },
+        "handlers_found": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        clientLogicDataReliable(player, channel, value);",
+          "rule": "Handlers-found flag from the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_logic_data_unreliable_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        clientLogicDataReliable(player, channel, value);",
+          "rule": "Player echoed by the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_logic_data_unreliable_state"
+          ]
+        },
+        "value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        clientLogicDataReliable(player, channel, value);",
+          "rule": "Value echoed by the reliable sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_logic_data_unreliable_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerClientLogicDataUnreliableProof",
+      "rule": "Source-backed NetServer.clientLogicDataUnreliable(Player, String, Object) state from NetServer.java."
+    },
+    "source_net_server_client_plan_snapshot_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_client_plan_snapshot_state",
+      "source_slice": "N2733",
+      "keys": {
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(player == null) return;",
+          "rule": "Player descriptor token; null returns before any dispatch.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_state"
+          ]
+        },
+        "group_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        player.handlePreviewPlans(groupId, plans);",
+          "rule": "Batch group id forwarded to handlePreviewPlans verbatim.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_state"
+          ]
+        },
+        "plans": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        player.handlePreviewPlans(groupId, plans);",
+          "rule": "Nullable plans token forwarded to handlePreviewPlans; null still dispatches.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotProof",
+      "rule": "Source-backed NetServer.clientPlanSnapshot(Player, int, ClientBuildPlans) state from NetServer.java."
+    },
+    "source_net_server_client_plan_snapshot_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_client_plan_snapshot_state",
+      "source_slice": "N2733",
+      "keys": {
+        "handled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        player.handlePreviewPlans(groupId, plans);",
+          "rule": "True when handlePreviewPlans is dispatched, false on the null-player return.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(player == null) return;",
+          "rule": "Player token echoed in the descriptor.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_state"
+          ]
+        },
+        "group_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        player.handlePreviewPlans(groupId, plans);",
+          "rule": "Group id echoed in the descriptor.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_state"
+          ]
+        },
+        "plans": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        player.handlePreviewPlans(groupId, plans);",
+          "rule": "Plans token echoed in the descriptor.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotProof",
+      "rule": "Source-backed NetServer.clientPlanSnapshot(Player, int, ClientBuildPlans) state from NetServer.java."
+    },
+    "source_net_server_client_plan_snapshot_received_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_client_plan_snapshot_received_state",
+      "source_slice": "N2733",
+      "keys": {
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        clientPlanSnapshot(player, groupId, plans);",
+          "rule": "Player token forwarded to the clientPlanSnapshot sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_received_state"
+          ]
+        },
+        "group_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        clientPlanSnapshot(player, groupId, plans);",
+          "rule": "Batch group id forwarded to the clientPlanSnapshot sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_received_state"
+          ]
+        },
+        "plans": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        clientPlanSnapshot(player, groupId, plans);",
+          "rule": "Nullable plans token forwarded to the clientPlanSnapshot sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_received_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotReceivedProof",
+      "rule": "Source-backed NetServer.clientPlanSnapshotReceived(Player, int, ClientBuildPlans) state from NetServer.java."
+    },
+    "source_net_server_client_plan_snapshot_received_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_client_plan_snapshot_received_state",
+      "source_slice": "N2733",
+      "keys": {
+        "handled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        clientPlanSnapshot(player, groupId, plans);",
+          "rule": "Handled flag from the clientPlanSnapshot sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_received_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        clientPlanSnapshot(player, groupId, plans);",
+          "rule": "Player echoed by the clientPlanSnapshot sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_received_state"
+          ]
+        },
+        "group_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        clientPlanSnapshot(player, groupId, plans);",
+          "rule": "Group id echoed by the clientPlanSnapshot sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_received_state"
+          ]
+        },
+        "plans": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        clientPlanSnapshot(player, groupId, plans);",
+          "rule": "Plans echoed by the clientPlanSnapshot sibling.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_received_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotReceivedProof",
+      "rule": "Source-backed NetServer.clientPlanSnapshotReceived(Player, int, ClientBuildPlans) state from NetServer.java."
     }
   },
   "version": 1

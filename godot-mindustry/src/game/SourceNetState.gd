@@ -1117,6 +1117,132 @@ static func source_net_server_add_logic_data_handler_state(logic_client_data_han
 	result[type] = handlers
 	return {"logic_client_data_handlers": result}
 
+# NetServer packet delegates (N2733, batch
+# C8-51 slice 3/5, research C8-36 SLOT-A2,
+# Tier A, CANONICAL-ONLY), inserted after the
+# handler registries (544-562) and before the
+# NetConnection family, in Java order 607-707.
+# Frame: handler-list descriptor by type or
+# channel (visited order, callbacks never
+# invoked), player descriptor, log-line
+# descriptor with the bitmask and tag computed
+# in GD, plan snapshot as a dispatch
+# descriptor behind the null-player guard.
+
+# NetServer.debugStatusClient(int, int, int)
+# (NetServer.java:607-609, N2733): reliable
+# variant delegating to logClientStatus below.
+static func source_net_server_debug_status_client_state(value: int, last_client_snapshot: int, snapshots_sent: int) -> Dictionary:
+	return source_net_server_log_client_status_state(true, value, last_client_snapshot, snapshots_sent)
+
+
+# NetServer.debugStatusClientUnreliable(int,
+# int, int) (NetServer.java:612-614, N2733):
+# unreliable variant of the same delegate.
+static func source_net_server_debug_status_client_unreliable_state(value: int, last_client_snapshot: int, snapshots_sent: int) -> Dictionary:
+	return source_net_server_log_client_status_state(false, value, last_client_snapshot, snapshots_sent)
+
+
+# NetServer.logClientStatus(boolean, int, int,
+# int) (NetServer.java:616-622, N2733):
+# Frame: log-line descriptor; bits 1/2/4/8 of
+# value decode disconnected/connected/added/
+# begunConnecting, the tag follows the Java
+# ternary, and the message substitutes every
+# placeholder in Java order (no comma before
+# lastClientSnapshot, as in the Java format).
+static func source_net_server_log_client_status_state(reliable: bool, value: int, last_client_snapshot: int, snapshots_sent: int) -> Dictionary:
+	var tag: String = "[RELIABLE]" if reliable else "[UNRELIABLE]"
+	var disconnected: bool = (value & 1) != 0
+	var connected: bool = (value & 2) != 0
+	var added: bool = (value & 4) != 0
+	var begun_connecting: bool = (value & 8) != 0
+	var message: String = tag + " Debug status received. disconnected = " + str(disconnected) + ", connected = " + str(connected) + ", added = " + str(added) + ", begunConnecting = " + str(begun_connecting) + " lastClientSnapshot = " + str(last_client_snapshot) + ", snapshotsSent = " + str(snapshots_sent)
+	return {"reliable": reliable, "tag": tag, "disconnected": disconnected, "connected": connected, "added": added, "begun_connecting": begun_connecting, "last_client_snapshot": last_client_snapshot, "snapshots_sent": snapshots_sent, "message": message}
+
+
+# NetServer.serverPacketReliable(Player, String,
+# String) (NetServer.java:625-631, N2733):
+# Frame: string handler registry Dictionary;
+# containsKey guard, so a missing type is a
+# no-op and inserts nothing. Visited handler
+# tokens in iteration order, player and
+# contents by identity, callbacks never
+# invoked.
+static func source_net_server_server_packet_reliable_state(custom_packet_handlers: Dictionary, player: Variant, type: String, contents: Variant) -> Dictionary:
+	if not custom_packet_handlers.has(type):
+		return {"visited": [], "handlers_found": false, "player": player, "contents": contents}
+	return {"visited": custom_packet_handlers[type].duplicate(), "handlers_found": true, "player": player, "contents": contents}
+
+
+# NetServer.serverPacketUnreliable(Player,
+# String, String) (NetServer.java:634-636,
+# N2733): pure delegate to the reliable
+# sibling above.
+static func source_net_server_server_packet_unreliable_state(custom_packet_handlers: Dictionary, player: Variant, type: String, contents: Variant) -> Dictionary:
+	return source_net_server_server_packet_reliable_state(custom_packet_handlers, player, type, contents)
+
+
+# NetServer.serverBinaryPacketReliable(Player,
+# String, byte[]) (NetServer.java:639-645,
+# N2733): binary twin of the string packet
+# delegate above, same containsKey guard.
+static func source_net_server_server_binary_packet_reliable_state(custom_binary_packet_handlers: Dictionary, player: Variant, type: String, contents: Variant) -> Dictionary:
+	if not custom_binary_packet_handlers.has(type):
+		return {"visited": [], "handlers_found": false, "player": player, "contents": contents}
+	return {"visited": custom_binary_packet_handlers[type].duplicate(), "handlers_found": true, "player": player, "contents": contents}
+
+
+# NetServer.serverBinaryPacketUnreliable(
+# Player, String, byte[])
+# (NetServer.java:648-650, N2733): pure
+# delegate to the reliable sibling above.
+static func source_net_server_server_binary_packet_unreliable_state(custom_binary_packet_handlers: Dictionary, player: Variant, type: String, contents: Variant) -> Dictionary:
+	return source_net_server_server_binary_packet_reliable_state(custom_binary_packet_handlers, player, type, contents)
+
+
+# NetServer.clientLogicDataReliable(Player,
+# String, Object) (NetServer.java:653-660,
+# N2733): unlike the packet variants Java
+# gets the handler list first and null-checks
+# it, so an absent channel and a null list
+# are the same no-op; an empty list is found.
+static func source_net_server_client_logic_data_reliable_state(logic_client_data_handlers: Dictionary, player: Variant, channel: String, value: Variant) -> Dictionary:
+	var handlers: Variant = logic_client_data_handlers.get(channel)
+	if handlers == null:
+		return {"visited": [], "handlers_found": false, "player": player, "value": value}
+	return {"visited": handlers.duplicate(), "handlers_found": true, "player": player, "value": value}
+
+
+# NetServer.clientLogicDataUnreliable(Player,
+# String, Object) (NetServer.java:663-665,
+# N2733): pure delegate to the reliable
+# sibling above.
+static func source_net_server_client_logic_data_unreliable_state(logic_client_data_handlers: Dictionary, player: Variant, channel: String, value: Variant) -> Dictionary:
+	return source_net_server_client_logic_data_reliable_state(logic_client_data_handlers, player, channel, value)
+
+
+# NetServer.clientPlanSnapshot(Player, int,
+# ClientBuildPlans) (NetServer.java:698-701,
+# N2733): null player returns before any
+# dispatch; otherwise the handlePreviewPlans
+# call is the descriptor (callee not ported).
+# Null plans still dispatch.
+static func source_net_server_client_plan_snapshot_state(player: Variant, group_id: int, plans: Variant) -> Dictionary:
+	if player == null:
+		return {"handled": false, "player": player, "group_id": group_id, "plans": plans}
+	return {"handled": true, "player": player, "group_id": group_id, "plans": plans}
+
+
+# NetServer.clientPlanSnapshotReceived(Player,
+# int, ClientBuildPlans)
+# (NetServer.java:705-707, N2733): pure
+# delegate to the snapshot sibling above,
+# null-player guard included.
+static func source_net_server_client_plan_snapshot_received_state(player: Variant, group_id: int, plans: Variant) -> Dictionary:
+	return source_net_server_client_plan_snapshot_state(player, group_id, plans)
+
+
 # NetConnection.kick() (NetConnection.java):
 # public void kick(){
 # kick(KickReason.kick);

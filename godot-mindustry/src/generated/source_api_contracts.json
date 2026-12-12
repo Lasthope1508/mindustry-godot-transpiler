@@ -123775,6 +123775,462 @@
       ],
       "runtime_proof": "/root/C08NetClientPingResponseProof",
       "rule": "Source-backed NetClient.pingResponse(long) state from NetClient.java."
+    },
+    "SourceNetState.source_net_server_debug_status_client_state": {
+      "status": "active",
+      "source_slice": "N2733",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.debugStatusClient(int, int, int)",
+      "params": [
+        {
+          "name": "value",
+          "type": "int",
+          "schema": "source_net_server_debug_status_client_input.value"
+        },
+        {
+          "name": "last_client_snapshot",
+          "type": "int",
+          "schema": "source_net_server_debug_status_client_input.last_client_snapshot"
+        },
+        {
+          "name": "snapshots_sent",
+          "type": "int",
+          "schema": "source_net_server_debug_status_client_input.snapshots_sent"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "reliable",
+        "tag",
+        "message"
+      ],
+      "tests": [
+        "test_c08_net_server_debug_status_client_registration",
+        "test_all_c08_net_server_debug_status_client_input_evidence_is_exact",
+        "test_net_server_debug_status_client_state",
+        "test_reference_graph_and_actual_c08_net_server_debug_status_client"
+      ],
+      "runtime_proof": "/root/C08NetServerDebugStatusClientProof",
+      "rule": "Source-backed NetServer.debugStatusClient(int, int, int) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_debug_status_client_unreliable_state": {
+      "status": "active",
+      "source_slice": "N2733",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.debugStatusClientUnreliable(int, int, int)",
+      "params": [
+        {
+          "name": "value",
+          "type": "int",
+          "schema": "source_net_server_debug_status_client_unreliable_input.value"
+        },
+        {
+          "name": "last_client_snapshot",
+          "type": "int",
+          "schema": "source_net_server_debug_status_client_unreliable_input.last_client_snapshot"
+        },
+        {
+          "name": "snapshots_sent",
+          "type": "int",
+          "schema": "source_net_server_debug_status_client_unreliable_input.snapshots_sent"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "reliable",
+        "tag",
+        "message"
+      ],
+      "tests": [
+        "test_c08_net_server_debug_status_client_unreliable_registration",
+        "test_all_c08_net_server_debug_status_client_unreliable_input_evidence_is_exact",
+        "test_net_server_debug_status_client_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_debug_status_client_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerDebugStatusClientUnreliableProof",
+      "rule": "Source-backed NetServer.debugStatusClientUnreliable(int, int, int) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_log_client_status_state": {
+      "status": "active",
+      "source_slice": "N2733",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.logClientStatus(boolean, int, int, int)",
+      "params": [
+        {
+          "name": "reliable",
+          "type": "bool",
+          "schema": "source_net_server_log_client_status_input.reliable"
+        },
+        {
+          "name": "value",
+          "type": "int",
+          "schema": "source_net_server_log_client_status_input.value"
+        },
+        {
+          "name": "last_client_snapshot",
+          "type": "int",
+          "schema": "source_net_server_log_client_status_input.last_client_snapshot"
+        },
+        {
+          "name": "snapshots_sent",
+          "type": "int",
+          "schema": "source_net_server_log_client_status_input.snapshots_sent"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "reliable",
+        "tag",
+        "disconnected",
+        "connected",
+        "added",
+        "begun_connecting",
+        "last_client_snapshot",
+        "snapshots_sent",
+        "message"
+      ],
+      "tests": [
+        "test_c08_net_server_log_client_status_registration",
+        "test_all_c08_net_server_log_client_status_input_evidence_is_exact",
+        "test_net_server_log_client_status_state",
+        "test_reference_graph_and_actual_c08_net_server_log_client_status"
+      ],
+      "runtime_proof": "/root/C08NetServerLogClientStatusProof",
+      "rule": "Source-backed NetServer.logClientStatus(boolean, int, int, int) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_server_packet_reliable_state": {
+      "status": "active",
+      "source_slice": "N2733",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.serverPacketReliable(Player, String, String)",
+      "params": [
+        {
+          "name": "custom_packet_handlers",
+          "type": "Dictionary",
+          "schema": "source_net_server_server_packet_reliable_input.custom_packet_handlers"
+        },
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_server_server_packet_reliable_input.player"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_net_server_server_packet_reliable_input.type"
+        },
+        {
+          "name": "contents",
+          "type": "Variant",
+          "schema": "source_net_server_server_packet_reliable_input.contents"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "handlers_found",
+        "player",
+        "contents"
+      ],
+      "tests": [
+        "test_c08_net_server_server_packet_reliable_registration",
+        "test_all_c08_net_server_server_packet_reliable_input_evidence_is_exact",
+        "test_net_server_server_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerPacketReliableProof",
+      "rule": "Source-backed NetServer.serverPacketReliable(Player, String, String) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_server_packet_unreliable_state": {
+      "status": "active",
+      "source_slice": "N2733",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.serverPacketUnreliable(Player, String, String)",
+      "params": [
+        {
+          "name": "custom_packet_handlers",
+          "type": "Dictionary",
+          "schema": "source_net_server_server_packet_unreliable_input.custom_packet_handlers"
+        },
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_server_server_packet_unreliable_input.player"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_net_server_server_packet_unreliable_input.type"
+        },
+        {
+          "name": "contents",
+          "type": "Variant",
+          "schema": "source_net_server_server_packet_unreliable_input.contents"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "handlers_found",
+        "player",
+        "contents"
+      ],
+      "tests": [
+        "test_c08_net_server_server_packet_unreliable_registration",
+        "test_all_c08_net_server_server_packet_unreliable_input_evidence_is_exact",
+        "test_net_server_server_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerPacketUnreliableProof",
+      "rule": "Source-backed NetServer.serverPacketUnreliable(Player, String, String) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_server_binary_packet_reliable_state": {
+      "status": "active",
+      "source_slice": "N2733",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.serverBinaryPacketReliable(Player, String, byte[])",
+      "params": [
+        {
+          "name": "custom_binary_packet_handlers",
+          "type": "Dictionary",
+          "schema": "source_net_server_server_binary_packet_reliable_input.custom_binary_packet_handlers"
+        },
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_server_server_binary_packet_reliable_input.player"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_net_server_server_binary_packet_reliable_input.type"
+        },
+        {
+          "name": "contents",
+          "type": "Variant",
+          "schema": "source_net_server_server_binary_packet_reliable_input.contents"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "handlers_found",
+        "player",
+        "contents"
+      ],
+      "tests": [
+        "test_c08_net_server_server_binary_packet_reliable_registration",
+        "test_all_c08_net_server_server_binary_packet_reliable_input_evidence_is_exact",
+        "test_net_server_server_binary_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_binary_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketReliableProof",
+      "rule": "Source-backed NetServer.serverBinaryPacketReliable(Player, String, byte[]) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_server_binary_packet_unreliable_state": {
+      "status": "active",
+      "source_slice": "N2733",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.serverBinaryPacketUnreliable(Player, String, byte[])",
+      "params": [
+        {
+          "name": "custom_binary_packet_handlers",
+          "type": "Dictionary",
+          "schema": "source_net_server_server_binary_packet_unreliable_input.custom_binary_packet_handlers"
+        },
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_server_server_binary_packet_unreliable_input.player"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_net_server_server_binary_packet_unreliable_input.type"
+        },
+        {
+          "name": "contents",
+          "type": "Variant",
+          "schema": "source_net_server_server_binary_packet_unreliable_input.contents"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "handlers_found",
+        "player",
+        "contents"
+      ],
+      "tests": [
+        "test_c08_net_server_server_binary_packet_unreliable_registration",
+        "test_all_c08_net_server_server_binary_packet_unreliable_input_evidence_is_exact",
+        "test_net_server_server_binary_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_binary_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketUnreliableProof",
+      "rule": "Source-backed NetServer.serverBinaryPacketUnreliable(Player, String, byte[]) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_client_logic_data_reliable_state": {
+      "status": "active",
+      "source_slice": "N2733",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.clientLogicDataReliable(Player, String, Object)",
+      "params": [
+        {
+          "name": "logic_client_data_handlers",
+          "type": "Dictionary",
+          "schema": "source_net_server_client_logic_data_reliable_input.logic_client_data_handlers"
+        },
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_server_client_logic_data_reliable_input.player"
+        },
+        {
+          "name": "channel",
+          "type": "String",
+          "schema": "source_net_server_client_logic_data_reliable_input.channel"
+        },
+        {
+          "name": "value",
+          "type": "Variant",
+          "schema": "source_net_server_client_logic_data_reliable_input.value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "handlers_found",
+        "player",
+        "value"
+      ],
+      "tests": [
+        "test_c08_net_server_client_logic_data_reliable_registration",
+        "test_all_c08_net_server_client_logic_data_reliable_input_evidence_is_exact",
+        "test_net_server_client_logic_data_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_client_logic_data_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerClientLogicDataReliableProof",
+      "rule": "Source-backed NetServer.clientLogicDataReliable(Player, String, Object) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_client_logic_data_unreliable_state": {
+      "status": "active",
+      "source_slice": "N2733",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.clientLogicDataUnreliable(Player, String, Object)",
+      "params": [
+        {
+          "name": "logic_client_data_handlers",
+          "type": "Dictionary",
+          "schema": "source_net_server_client_logic_data_unreliable_input.logic_client_data_handlers"
+        },
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_server_client_logic_data_unreliable_input.player"
+        },
+        {
+          "name": "channel",
+          "type": "String",
+          "schema": "source_net_server_client_logic_data_unreliable_input.channel"
+        },
+        {
+          "name": "value",
+          "type": "Variant",
+          "schema": "source_net_server_client_logic_data_unreliable_input.value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "handlers_found",
+        "player",
+        "value"
+      ],
+      "tests": [
+        "test_c08_net_server_client_logic_data_unreliable_registration",
+        "test_all_c08_net_server_client_logic_data_unreliable_input_evidence_is_exact",
+        "test_net_server_client_logic_data_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_client_logic_data_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerClientLogicDataUnreliableProof",
+      "rule": "Source-backed NetServer.clientLogicDataUnreliable(Player, String, Object) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_client_plan_snapshot_state": {
+      "status": "active",
+      "source_slice": "N2733",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.clientPlanSnapshot(Player, int, ClientBuildPlans)",
+      "params": [
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_server_client_plan_snapshot_input.player"
+        },
+        {
+          "name": "group_id",
+          "type": "int",
+          "schema": "source_net_server_client_plan_snapshot_input.group_id"
+        },
+        {
+          "name": "plans",
+          "type": "Variant",
+          "schema": "source_net_server_client_plan_snapshot_input.plans"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "handled",
+        "player",
+        "group_id",
+        "plans"
+      ],
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_registration",
+        "test_all_c08_net_server_client_plan_snapshot_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotProof",
+      "rule": "Source-backed NetServer.clientPlanSnapshot(Player, int, ClientBuildPlans) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_client_plan_snapshot_received_state": {
+      "status": "active",
+      "source_slice": "N2733",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.clientPlanSnapshotReceived(Player, int, ClientBuildPlans)",
+      "params": [
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_server_client_plan_snapshot_received_input.player"
+        },
+        {
+          "name": "group_id",
+          "type": "int",
+          "schema": "source_net_server_client_plan_snapshot_received_input.group_id"
+        },
+        {
+          "name": "plans",
+          "type": "Variant",
+          "schema": "source_net_server_client_plan_snapshot_received_input.plans"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "handled",
+        "player",
+        "group_id",
+        "plans"
+      ],
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_received_registration",
+        "test_all_c08_net_server_client_plan_snapshot_received_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_received_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot_received"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotReceivedProof",
+      "rule": "Source-backed NetServer.clientPlanSnapshotReceived(Player, int, ClientBuildPlans) state from NetServer.java."
     }
   },
   "policy": {

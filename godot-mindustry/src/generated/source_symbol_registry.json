@@ -262106,6 +262106,1398 @@
         "test_reference_graph_and_actual_c08_net_client_ping_response"
       ],
       "runtime_proof": "/root/C08NetClientPingResponseProof"
+    },
+    "source_net_server_debug_status_client_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_debug_status_client_state",
+      "godot_symbol": "source_net_server_debug_status_client_input.value",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.debugStatusClient(int, int, int)",
+      "java_expr": "    public static void debugStatusClient(int value, int lastClientSnapshot, int snapshotsSent){",
+      "rule": "Status flag bitmask forwarded to logClientStatus.",
+      "tests": [
+        "test_c08_net_server_debug_status_client_registration",
+        "test_all_c08_net_server_debug_status_client_input_evidence_is_exact",
+        "test_net_server_debug_status_client_state",
+        "test_reference_graph_and_actual_c08_net_server_debug_status_client"
+      ],
+      "runtime_proof": "/root/C08NetServerDebugStatusClientProof"
+    },
+    "source_net_server_debug_status_client_input.last_client_snapshot": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_debug_status_client_state",
+      "godot_symbol": "source_net_server_debug_status_client_input.last_client_snapshot",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.debugStatusClient(int, int, int)",
+      "java_expr": "        logClientStatus(true, value, lastClientSnapshot, snapshotsSent);",
+      "rule": "Last received client snapshot counter forwarded verbatim.",
+      "tests": [
+        "test_c08_net_server_debug_status_client_registration",
+        "test_all_c08_net_server_debug_status_client_input_evidence_is_exact",
+        "test_net_server_debug_status_client_state",
+        "test_reference_graph_and_actual_c08_net_server_debug_status_client"
+      ],
+      "runtime_proof": "/root/C08NetServerDebugStatusClientProof"
+    },
+    "source_net_server_debug_status_client_input.snapshots_sent": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_debug_status_client_state",
+      "godot_symbol": "source_net_server_debug_status_client_input.snapshots_sent",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.debugStatusClient(int, int, int)",
+      "java_expr": "        logClientStatus(true, value, lastClientSnapshot, snapshotsSent);",
+      "rule": "Snapshots sent counter forwarded verbatim.",
+      "tests": [
+        "test_c08_net_server_debug_status_client_registration",
+        "test_all_c08_net_server_debug_status_client_input_evidence_is_exact",
+        "test_net_server_debug_status_client_state",
+        "test_reference_graph_and_actual_c08_net_server_debug_status_client"
+      ],
+      "runtime_proof": "/root/C08NetServerDebugStatusClientProof"
+    },
+    "source_net_server_debug_status_client_result.reliable": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_debug_status_client_state",
+      "godot_symbol": "source_net_server_debug_status_client_result.reliable",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.debugStatusClient(int, int, int)",
+      "java_expr": "        logClientStatus(true, value, lastClientSnapshot, snapshotsSent);",
+      "rule": "Reliable variant: logClientStatus receives true.",
+      "tests": [
+        "test_c08_net_server_debug_status_client_registration",
+        "test_all_c08_net_server_debug_status_client_input_evidence_is_exact",
+        "test_net_server_debug_status_client_state",
+        "test_reference_graph_and_actual_c08_net_server_debug_status_client"
+      ],
+      "runtime_proof": "/root/C08NetServerDebugStatusClientProof"
+    },
+    "source_net_server_debug_status_client_result.tag": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_debug_status_client_state",
+      "godot_symbol": "source_net_server_debug_status_client_result.tag",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.debugStatusClient(int, int, int)",
+      "java_expr": "        logClientStatus(true, value, lastClientSnapshot, snapshotsSent);",
+      "rule": "Reliable tag computed by the logClientStatus sibling.",
+      "tests": [
+        "test_c08_net_server_debug_status_client_registration",
+        "test_all_c08_net_server_debug_status_client_input_evidence_is_exact",
+        "test_net_server_debug_status_client_state",
+        "test_reference_graph_and_actual_c08_net_server_debug_status_client"
+      ],
+      "runtime_proof": "/root/C08NetServerDebugStatusClientProof"
+    },
+    "source_net_server_debug_status_client_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_debug_status_client_state",
+      "godot_symbol": "source_net_server_debug_status_client_result.message",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.debugStatusClient(int, int, int)",
+      "java_expr": "        logClientStatus(true, value, lastClientSnapshot, snapshotsSent);",
+      "rule": "Formatted log line from the logClientStatus sibling.",
+      "tests": [
+        "test_c08_net_server_debug_status_client_registration",
+        "test_all_c08_net_server_debug_status_client_input_evidence_is_exact",
+        "test_net_server_debug_status_client_state",
+        "test_reference_graph_and_actual_c08_net_server_debug_status_client"
+      ],
+      "runtime_proof": "/root/C08NetServerDebugStatusClientProof"
+    },
+    "source_net_server_debug_status_client_unreliable_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_debug_status_client_unreliable_state",
+      "godot_symbol": "source_net_server_debug_status_client_unreliable_input.value",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.debugStatusClientUnreliable(int, int, int)",
+      "java_expr": "    public static void debugStatusClientUnreliable(int value, int lastClientSnapshot, int snapshotsSent){",
+      "rule": "Status flag bitmask forwarded to logClientStatus.",
+      "tests": [
+        "test_c08_net_server_debug_status_client_unreliable_registration",
+        "test_all_c08_net_server_debug_status_client_unreliable_input_evidence_is_exact",
+        "test_net_server_debug_status_client_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_debug_status_client_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerDebugStatusClientUnreliableProof"
+    },
+    "source_net_server_debug_status_client_unreliable_input.last_client_snapshot": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_debug_status_client_unreliable_state",
+      "godot_symbol": "source_net_server_debug_status_client_unreliable_input.last_client_snapshot",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.debugStatusClientUnreliable(int, int, int)",
+      "java_expr": "        logClientStatus(false, value, lastClientSnapshot, snapshotsSent);",
+      "rule": "Last received client snapshot counter forwarded verbatim.",
+      "tests": [
+        "test_c08_net_server_debug_status_client_unreliable_registration",
+        "test_all_c08_net_server_debug_status_client_unreliable_input_evidence_is_exact",
+        "test_net_server_debug_status_client_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_debug_status_client_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerDebugStatusClientUnreliableProof"
+    },
+    "source_net_server_debug_status_client_unreliable_input.snapshots_sent": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_debug_status_client_unreliable_state",
+      "godot_symbol": "source_net_server_debug_status_client_unreliable_input.snapshots_sent",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.debugStatusClientUnreliable(int, int, int)",
+      "java_expr": "        logClientStatus(false, value, lastClientSnapshot, snapshotsSent);",
+      "rule": "Snapshots sent counter forwarded verbatim.",
+      "tests": [
+        "test_c08_net_server_debug_status_client_unreliable_registration",
+        "test_all_c08_net_server_debug_status_client_unreliable_input_evidence_is_exact",
+        "test_net_server_debug_status_client_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_debug_status_client_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerDebugStatusClientUnreliableProof"
+    },
+    "source_net_server_debug_status_client_unreliable_result.reliable": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_debug_status_client_unreliable_state",
+      "godot_symbol": "source_net_server_debug_status_client_unreliable_result.reliable",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.debugStatusClientUnreliable(int, int, int)",
+      "java_expr": "        logClientStatus(false, value, lastClientSnapshot, snapshotsSent);",
+      "rule": "Unreliable variant: logClientStatus receives false.",
+      "tests": [
+        "test_c08_net_server_debug_status_client_unreliable_registration",
+        "test_all_c08_net_server_debug_status_client_unreliable_input_evidence_is_exact",
+        "test_net_server_debug_status_client_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_debug_status_client_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerDebugStatusClientUnreliableProof"
+    },
+    "source_net_server_debug_status_client_unreliable_result.tag": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_debug_status_client_unreliable_state",
+      "godot_symbol": "source_net_server_debug_status_client_unreliable_result.tag",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.debugStatusClientUnreliable(int, int, int)",
+      "java_expr": "        logClientStatus(false, value, lastClientSnapshot, snapshotsSent);",
+      "rule": "Unreliable tag computed by the logClientStatus sibling.",
+      "tests": [
+        "test_c08_net_server_debug_status_client_unreliable_registration",
+        "test_all_c08_net_server_debug_status_client_unreliable_input_evidence_is_exact",
+        "test_net_server_debug_status_client_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_debug_status_client_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerDebugStatusClientUnreliableProof"
+    },
+    "source_net_server_debug_status_client_unreliable_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_debug_status_client_unreliable_state",
+      "godot_symbol": "source_net_server_debug_status_client_unreliable_result.message",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.debugStatusClientUnreliable(int, int, int)",
+      "java_expr": "        logClientStatus(false, value, lastClientSnapshot, snapshotsSent);",
+      "rule": "Formatted log line from the logClientStatus sibling.",
+      "tests": [
+        "test_c08_net_server_debug_status_client_unreliable_registration",
+        "test_all_c08_net_server_debug_status_client_unreliable_input_evidence_is_exact",
+        "test_net_server_debug_status_client_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_debug_status_client_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerDebugStatusClientUnreliableProof"
+    },
+    "source_net_server_log_client_status_input.reliable": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_log_client_status_state",
+      "godot_symbol": "source_net_server_log_client_status_input.reliable",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.logClientStatus(boolean, int, int, int)",
+      "java_expr": "    static void logClientStatus(boolean reliable, int value, int lastClientSnapshot, int snapshotsSent){",
+      "rule": "Reliable flag selecting the log tag.",
+      "tests": [
+        "test_c08_net_server_log_client_status_registration",
+        "test_all_c08_net_server_log_client_status_input_evidence_is_exact",
+        "test_net_server_log_client_status_state",
+        "test_reference_graph_and_actual_c08_net_server_log_client_status"
+      ],
+      "runtime_proof": "/root/C08NetServerLogClientStatusProof"
+    },
+    "source_net_server_log_client_status_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_log_client_status_state",
+      "godot_symbol": "source_net_server_log_client_status_input.value",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.logClientStatus(boolean, int, int, int)",
+      "java_expr": "        (value & 1) != 0, (value & 2) != 0, (value & 4) != 0, (value & 8) != 0,",
+      "rule": "Status flag bitmask; bits 1/2/4/8 decoded in GD.",
+      "tests": [
+        "test_c08_net_server_log_client_status_registration",
+        "test_all_c08_net_server_log_client_status_input_evidence_is_exact",
+        "test_net_server_log_client_status_state",
+        "test_reference_graph_and_actual_c08_net_server_log_client_status"
+      ],
+      "runtime_proof": "/root/C08NetServerLogClientStatusProof"
+    },
+    "source_net_server_log_client_status_input.last_client_snapshot": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_log_client_status_state",
+      "godot_symbol": "source_net_server_log_client_status_input.last_client_snapshot",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.logClientStatus(boolean, int, int, int)",
+      "java_expr": "        lastClientSnapshot, snapshotsSent",
+      "rule": "Last received client snapshot counter logged verbatim.",
+      "tests": [
+        "test_c08_net_server_log_client_status_registration",
+        "test_all_c08_net_server_log_client_status_input_evidence_is_exact",
+        "test_net_server_log_client_status_state",
+        "test_reference_graph_and_actual_c08_net_server_log_client_status"
+      ],
+      "runtime_proof": "/root/C08NetServerLogClientStatusProof"
+    },
+    "source_net_server_log_client_status_input.snapshots_sent": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_log_client_status_state",
+      "godot_symbol": "source_net_server_log_client_status_input.snapshots_sent",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.logClientStatus(boolean, int, int, int)",
+      "java_expr": "        lastClientSnapshot, snapshotsSent",
+      "rule": "Snapshots sent counter logged verbatim.",
+      "tests": [
+        "test_c08_net_server_log_client_status_registration",
+        "test_all_c08_net_server_log_client_status_input_evidence_is_exact",
+        "test_net_server_log_client_status_state",
+        "test_reference_graph_and_actual_c08_net_server_log_client_status"
+      ],
+      "runtime_proof": "/root/C08NetServerLogClientStatusProof"
+    },
+    "source_net_server_log_client_status_result.reliable": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_log_client_status_state",
+      "godot_symbol": "source_net_server_log_client_status_result.reliable",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.logClientStatus(boolean, int, int, int)",
+      "java_expr": "        reliable ? \"[RELIABLE]\" : \"[UNRELIABLE]\",",
+      "rule": "Reliable flag echoed in the descriptor.",
+      "tests": [
+        "test_c08_net_server_log_client_status_registration",
+        "test_all_c08_net_server_log_client_status_input_evidence_is_exact",
+        "test_net_server_log_client_status_state",
+        "test_reference_graph_and_actual_c08_net_server_log_client_status"
+      ],
+      "runtime_proof": "/root/C08NetServerLogClientStatusProof"
+    },
+    "source_net_server_log_client_status_result.tag": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_log_client_status_state",
+      "godot_symbol": "source_net_server_log_client_status_result.tag",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.logClientStatus(boolean, int, int, int)",
+      "java_expr": "        reliable ? \"[RELIABLE]\" : \"[UNRELIABLE]\",",
+      "rule": "Tag selected by the Java ternary.",
+      "tests": [
+        "test_c08_net_server_log_client_status_registration",
+        "test_all_c08_net_server_log_client_status_input_evidence_is_exact",
+        "test_net_server_log_client_status_state",
+        "test_reference_graph_and_actual_c08_net_server_log_client_status"
+      ],
+      "runtime_proof": "/root/C08NetServerLogClientStatusProof"
+    },
+    "source_net_server_log_client_status_result.disconnected": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_log_client_status_state",
+      "godot_symbol": "source_net_server_log_client_status_result.disconnected",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.logClientStatus(boolean, int, int, int)",
+      "java_expr": "        (value & 1) != 0, (value & 2) != 0, (value & 4) != 0, (value & 8) != 0,",
+      "rule": "Bit 1 of value.",
+      "tests": [
+        "test_c08_net_server_log_client_status_registration",
+        "test_all_c08_net_server_log_client_status_input_evidence_is_exact",
+        "test_net_server_log_client_status_state",
+        "test_reference_graph_and_actual_c08_net_server_log_client_status"
+      ],
+      "runtime_proof": "/root/C08NetServerLogClientStatusProof"
+    },
+    "source_net_server_log_client_status_result.connected": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_log_client_status_state",
+      "godot_symbol": "source_net_server_log_client_status_result.connected",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.logClientStatus(boolean, int, int, int)",
+      "java_expr": "        (value & 1) != 0, (value & 2) != 0, (value & 4) != 0, (value & 8) != 0,",
+      "rule": "Bit 2 of value.",
+      "tests": [
+        "test_c08_net_server_log_client_status_registration",
+        "test_all_c08_net_server_log_client_status_input_evidence_is_exact",
+        "test_net_server_log_client_status_state",
+        "test_reference_graph_and_actual_c08_net_server_log_client_status"
+      ],
+      "runtime_proof": "/root/C08NetServerLogClientStatusProof"
+    },
+    "source_net_server_log_client_status_result.added": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_log_client_status_state",
+      "godot_symbol": "source_net_server_log_client_status_result.added",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.logClientStatus(boolean, int, int, int)",
+      "java_expr": "        (value & 1) != 0, (value & 2) != 0, (value & 4) != 0, (value & 8) != 0,",
+      "rule": "Bit 4 of value.",
+      "tests": [
+        "test_c08_net_server_log_client_status_registration",
+        "test_all_c08_net_server_log_client_status_input_evidence_is_exact",
+        "test_net_server_log_client_status_state",
+        "test_reference_graph_and_actual_c08_net_server_log_client_status"
+      ],
+      "runtime_proof": "/root/C08NetServerLogClientStatusProof"
+    },
+    "source_net_server_log_client_status_result.begun_connecting": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_log_client_status_state",
+      "godot_symbol": "source_net_server_log_client_status_result.begun_connecting",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.logClientStatus(boolean, int, int, int)",
+      "java_expr": "        (value & 1) != 0, (value & 2) != 0, (value & 4) != 0, (value & 8) != 0,",
+      "rule": "Bit 8 of value.",
+      "tests": [
+        "test_c08_net_server_log_client_status_registration",
+        "test_all_c08_net_server_log_client_status_input_evidence_is_exact",
+        "test_net_server_log_client_status_state",
+        "test_reference_graph_and_actual_c08_net_server_log_client_status"
+      ],
+      "runtime_proof": "/root/C08NetServerLogClientStatusProof"
+    },
+    "source_net_server_log_client_status_result.last_client_snapshot": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_log_client_status_state",
+      "godot_symbol": "source_net_server_log_client_status_result.last_client_snapshot",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.logClientStatus(boolean, int, int, int)",
+      "java_expr": "        lastClientSnapshot, snapshotsSent",
+      "rule": "Counter echoed in the descriptor.",
+      "tests": [
+        "test_c08_net_server_log_client_status_registration",
+        "test_all_c08_net_server_log_client_status_input_evidence_is_exact",
+        "test_net_server_log_client_status_state",
+        "test_reference_graph_and_actual_c08_net_server_log_client_status"
+      ],
+      "runtime_proof": "/root/C08NetServerLogClientStatusProof"
+    },
+    "source_net_server_log_client_status_result.snapshots_sent": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_log_client_status_state",
+      "godot_symbol": "source_net_server_log_client_status_result.snapshots_sent",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.logClientStatus(boolean, int, int, int)",
+      "java_expr": "        lastClientSnapshot, snapshotsSent",
+      "rule": "Counter echoed in the descriptor.",
+      "tests": [
+        "test_c08_net_server_log_client_status_registration",
+        "test_all_c08_net_server_log_client_status_input_evidence_is_exact",
+        "test_net_server_log_client_status_state",
+        "test_reference_graph_and_actual_c08_net_server_log_client_status"
+      ],
+      "runtime_proof": "/root/C08NetServerLogClientStatusProof"
+    },
+    "source_net_server_log_client_status_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_log_client_status_state",
+      "godot_symbol": "source_net_server_log_client_status_result.message",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.logClientStatus(boolean, int, int, int)",
+      "java_expr": "        Log.info(\"@ Debug status received. disconnected = @, connected = @, added = @, begunConnecting = @ lastClientSnapshot = @, snapshotsSent = @\",",
+      "rule": "Log line with every @ placeholder substituted in Java order.",
+      "tests": [
+        "test_c08_net_server_log_client_status_registration",
+        "test_all_c08_net_server_log_client_status_input_evidence_is_exact",
+        "test_net_server_log_client_status_state",
+        "test_reference_graph_and_actual_c08_net_server_log_client_status"
+      ],
+      "runtime_proof": "/root/C08NetServerLogClientStatusProof"
+    },
+    "source_net_server_server_packet_reliable_input.custom_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_packet_reliable_state",
+      "godot_symbol": "source_net_server_server_packet_reliable_input.custom_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverPacketReliable(Player, String, String)",
+      "java_expr": "        if(netServer.customPacketHandlers.containsKey(type)){",
+      "rule": "String handler registry frame: type -> Array of handler tokens; read only, never mutated.",
+      "tests": [
+        "test_c08_net_server_server_packet_reliable_registration",
+        "test_all_c08_net_server_server_packet_reliable_input_evidence_is_exact",
+        "test_net_server_server_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerPacketReliableProof"
+    },
+    "source_net_server_server_packet_reliable_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_packet_reliable_state",
+      "godot_symbol": "source_net_server_server_packet_reliable_input.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverPacketReliable(Player, String, String)",
+      "java_expr": "                c.get(player, contents);",
+      "rule": "Player token passed to every handler; null passes through as in Java.",
+      "tests": [
+        "test_c08_net_server_server_packet_reliable_registration",
+        "test_all_c08_net_server_server_packet_reliable_input_evidence_is_exact",
+        "test_net_server_server_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerPacketReliableProof"
+    },
+    "source_net_server_server_packet_reliable_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_packet_reliable_state",
+      "godot_symbol": "source_net_server_server_packet_reliable_input.type",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverPacketReliable(Player, String, String)",
+      "java_expr": "    public static void serverPacketReliable(Player player, String type, String contents){",
+      "rule": "Packet type key looked up in the string handler registry.",
+      "tests": [
+        "test_c08_net_server_server_packet_reliable_registration",
+        "test_all_c08_net_server_server_packet_reliable_input_evidence_is_exact",
+        "test_net_server_server_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerPacketReliableProof"
+    },
+    "source_net_server_server_packet_reliable_input.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_packet_reliable_state",
+      "godot_symbol": "source_net_server_server_packet_reliable_input.contents",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverPacketReliable(Player, String, String)",
+      "java_expr": "                c.get(player, contents);",
+      "rule": "String contents passed to every handler; null passes through as in Java.",
+      "tests": [
+        "test_c08_net_server_server_packet_reliable_registration",
+        "test_all_c08_net_server_server_packet_reliable_input_evidence_is_exact",
+        "test_net_server_server_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerPacketReliableProof"
+    },
+    "source_net_server_server_packet_reliable_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_packet_reliable_state",
+      "godot_symbol": "source_net_server_server_packet_reliable_result.visited",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverPacketReliable(Player, String, String)",
+      "java_expr": "            for(Cons2<Player, String> c : netServer.customPacketHandlers.get(type)){",
+      "rule": "Handler tokens in Java iteration (visited) order; empty when the type is absent.",
+      "tests": [
+        "test_c08_net_server_server_packet_reliable_registration",
+        "test_all_c08_net_server_server_packet_reliable_input_evidence_is_exact",
+        "test_net_server_server_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerPacketReliableProof"
+    },
+    "source_net_server_server_packet_reliable_result.handlers_found": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_packet_reliable_state",
+      "godot_symbol": "source_net_server_server_packet_reliable_result.handlers_found",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverPacketReliable(Player, String, String)",
+      "java_expr": "        if(netServer.customPacketHandlers.containsKey(type)){",
+      "rule": "True when the registry contains the type (even with an empty list), false otherwise.",
+      "tests": [
+        "test_c08_net_server_server_packet_reliable_registration",
+        "test_all_c08_net_server_server_packet_reliable_input_evidence_is_exact",
+        "test_net_server_server_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerPacketReliableProof"
+    },
+    "source_net_server_server_packet_reliable_result.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_packet_reliable_state",
+      "godot_symbol": "source_net_server_server_packet_reliable_result.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverPacketReliable(Player, String, String)",
+      "java_expr": "                c.get(player, contents);",
+      "rule": "The same player each handler receives.",
+      "tests": [
+        "test_c08_net_server_server_packet_reliable_registration",
+        "test_all_c08_net_server_server_packet_reliable_input_evidence_is_exact",
+        "test_net_server_server_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerPacketReliableProof"
+    },
+    "source_net_server_server_packet_reliable_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_packet_reliable_state",
+      "godot_symbol": "source_net_server_server_packet_reliable_result.contents",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverPacketReliable(Player, String, String)",
+      "java_expr": "                c.get(player, contents);",
+      "rule": "The same contents each handler receives.",
+      "tests": [
+        "test_c08_net_server_server_packet_reliable_registration",
+        "test_all_c08_net_server_server_packet_reliable_input_evidence_is_exact",
+        "test_net_server_server_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerPacketReliableProof"
+    },
+    "source_net_server_server_packet_unreliable_input.custom_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_packet_unreliable_state",
+      "godot_symbol": "source_net_server_server_packet_unreliable_input.custom_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverPacketUnreliable(Player, String, String)",
+      "java_expr": "        serverPacketReliable(player, type, contents);",
+      "rule": "String handler registry frame forwarded to the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_server_packet_unreliable_registration",
+        "test_all_c08_net_server_server_packet_unreliable_input_evidence_is_exact",
+        "test_net_server_server_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerPacketUnreliableProof"
+    },
+    "source_net_server_server_packet_unreliable_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_packet_unreliable_state",
+      "godot_symbol": "source_net_server_server_packet_unreliable_input.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverPacketUnreliable(Player, String, String)",
+      "java_expr": "        serverPacketReliable(player, type, contents);",
+      "rule": "Player token forwarded to the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_server_packet_unreliable_registration",
+        "test_all_c08_net_server_server_packet_unreliable_input_evidence_is_exact",
+        "test_net_server_server_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerPacketUnreliableProof"
+    },
+    "source_net_server_server_packet_unreliable_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_packet_unreliable_state",
+      "godot_symbol": "source_net_server_server_packet_unreliable_input.type",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverPacketUnreliable(Player, String, String)",
+      "java_expr": "    public static void serverPacketUnreliable(Player player, String type, String contents){",
+      "rule": "Packet type key forwarded to the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_server_packet_unreliable_registration",
+        "test_all_c08_net_server_server_packet_unreliable_input_evidence_is_exact",
+        "test_net_server_server_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerPacketUnreliableProof"
+    },
+    "source_net_server_server_packet_unreliable_input.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_packet_unreliable_state",
+      "godot_symbol": "source_net_server_server_packet_unreliable_input.contents",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverPacketUnreliable(Player, String, String)",
+      "java_expr": "        serverPacketReliable(player, type, contents);",
+      "rule": "String contents forwarded to the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_server_packet_unreliable_registration",
+        "test_all_c08_net_server_server_packet_unreliable_input_evidence_is_exact",
+        "test_net_server_server_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerPacketUnreliableProof"
+    },
+    "source_net_server_server_packet_unreliable_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_packet_unreliable_state",
+      "godot_symbol": "source_net_server_server_packet_unreliable_result.visited",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverPacketUnreliable(Player, String, String)",
+      "java_expr": "        serverPacketReliable(player, type, contents);",
+      "rule": "Visited handler tokens from the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_server_packet_unreliable_registration",
+        "test_all_c08_net_server_server_packet_unreliable_input_evidence_is_exact",
+        "test_net_server_server_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerPacketUnreliableProof"
+    },
+    "source_net_server_server_packet_unreliable_result.handlers_found": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_packet_unreliable_state",
+      "godot_symbol": "source_net_server_server_packet_unreliable_result.handlers_found",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverPacketUnreliable(Player, String, String)",
+      "java_expr": "        serverPacketReliable(player, type, contents);",
+      "rule": "Handlers-found flag from the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_server_packet_unreliable_registration",
+        "test_all_c08_net_server_server_packet_unreliable_input_evidence_is_exact",
+        "test_net_server_server_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerPacketUnreliableProof"
+    },
+    "source_net_server_server_packet_unreliable_result.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_packet_unreliable_state",
+      "godot_symbol": "source_net_server_server_packet_unreliable_result.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverPacketUnreliable(Player, String, String)",
+      "java_expr": "        serverPacketReliable(player, type, contents);",
+      "rule": "Player echoed by the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_server_packet_unreliable_registration",
+        "test_all_c08_net_server_server_packet_unreliable_input_evidence_is_exact",
+        "test_net_server_server_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerPacketUnreliableProof"
+    },
+    "source_net_server_server_packet_unreliable_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_packet_unreliable_state",
+      "godot_symbol": "source_net_server_server_packet_unreliable_result.contents",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverPacketUnreliable(Player, String, String)",
+      "java_expr": "        serverPacketReliable(player, type, contents);",
+      "rule": "Contents echoed by the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_server_packet_unreliable_registration",
+        "test_all_c08_net_server_server_packet_unreliable_input_evidence_is_exact",
+        "test_net_server_server_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerPacketUnreliableProof"
+    },
+    "source_net_server_server_binary_packet_reliable_input.custom_binary_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_binary_packet_reliable_state",
+      "godot_symbol": "source_net_server_server_binary_packet_reliable_input.custom_binary_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverBinaryPacketReliable(Player, String, byte[])",
+      "java_expr": "        if(netServer.customBinaryPacketHandlers.containsKey(type)){",
+      "rule": "Binary handler registry frame: type -> Array of handler tokens; read only, never mutated.",
+      "tests": [
+        "test_c08_net_server_server_binary_packet_reliable_registration",
+        "test_all_c08_net_server_server_binary_packet_reliable_input_evidence_is_exact",
+        "test_net_server_server_binary_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_binary_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketReliableProof"
+    },
+    "source_net_server_server_binary_packet_reliable_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_binary_packet_reliable_state",
+      "godot_symbol": "source_net_server_server_binary_packet_reliable_input.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverBinaryPacketReliable(Player, String, byte[])",
+      "java_expr": "                c.get(player, contents);",
+      "rule": "Player token passed to every handler; null passes through as in Java.",
+      "tests": [
+        "test_c08_net_server_server_binary_packet_reliable_registration",
+        "test_all_c08_net_server_server_binary_packet_reliable_input_evidence_is_exact",
+        "test_net_server_server_binary_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_binary_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketReliableProof"
+    },
+    "source_net_server_server_binary_packet_reliable_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_binary_packet_reliable_state",
+      "godot_symbol": "source_net_server_server_binary_packet_reliable_input.type",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverBinaryPacketReliable(Player, String, byte[])",
+      "java_expr": "    public static void serverBinaryPacketReliable(Player player, String type, byte[] contents){",
+      "rule": "Packet type key looked up in the binary handler registry.",
+      "tests": [
+        "test_c08_net_server_server_binary_packet_reliable_registration",
+        "test_all_c08_net_server_server_binary_packet_reliable_input_evidence_is_exact",
+        "test_net_server_server_binary_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_binary_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketReliableProof"
+    },
+    "source_net_server_server_binary_packet_reliable_input.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_binary_packet_reliable_state",
+      "godot_symbol": "source_net_server_server_binary_packet_reliable_input.contents",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverBinaryPacketReliable(Player, String, byte[])",
+      "java_expr": "                c.get(player, contents);",
+      "rule": "Byte contents passed to every handler; null passes through as in Java.",
+      "tests": [
+        "test_c08_net_server_server_binary_packet_reliable_registration",
+        "test_all_c08_net_server_server_binary_packet_reliable_input_evidence_is_exact",
+        "test_net_server_server_binary_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_binary_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketReliableProof"
+    },
+    "source_net_server_server_binary_packet_reliable_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_binary_packet_reliable_state",
+      "godot_symbol": "source_net_server_server_binary_packet_reliable_result.visited",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverBinaryPacketReliable(Player, String, byte[])",
+      "java_expr": "            for(var c : netServer.customBinaryPacketHandlers.get(type)){",
+      "rule": "Handler tokens in Java iteration (visited) order; empty when the type is absent.",
+      "tests": [
+        "test_c08_net_server_server_binary_packet_reliable_registration",
+        "test_all_c08_net_server_server_binary_packet_reliable_input_evidence_is_exact",
+        "test_net_server_server_binary_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_binary_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketReliableProof"
+    },
+    "source_net_server_server_binary_packet_reliable_result.handlers_found": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_binary_packet_reliable_state",
+      "godot_symbol": "source_net_server_server_binary_packet_reliable_result.handlers_found",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverBinaryPacketReliable(Player, String, byte[])",
+      "java_expr": "        if(netServer.customBinaryPacketHandlers.containsKey(type)){",
+      "rule": "True when the registry contains the type (even with an empty list), false otherwise.",
+      "tests": [
+        "test_c08_net_server_server_binary_packet_reliable_registration",
+        "test_all_c08_net_server_server_binary_packet_reliable_input_evidence_is_exact",
+        "test_net_server_server_binary_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_binary_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketReliableProof"
+    },
+    "source_net_server_server_binary_packet_reliable_result.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_binary_packet_reliable_state",
+      "godot_symbol": "source_net_server_server_binary_packet_reliable_result.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverBinaryPacketReliable(Player, String, byte[])",
+      "java_expr": "                c.get(player, contents);",
+      "rule": "The same player each handler receives.",
+      "tests": [
+        "test_c08_net_server_server_binary_packet_reliable_registration",
+        "test_all_c08_net_server_server_binary_packet_reliable_input_evidence_is_exact",
+        "test_net_server_server_binary_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_binary_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketReliableProof"
+    },
+    "source_net_server_server_binary_packet_reliable_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_binary_packet_reliable_state",
+      "godot_symbol": "source_net_server_server_binary_packet_reliable_result.contents",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverBinaryPacketReliable(Player, String, byte[])",
+      "java_expr": "                c.get(player, contents);",
+      "rule": "The same byte contents each handler receives.",
+      "tests": [
+        "test_c08_net_server_server_binary_packet_reliable_registration",
+        "test_all_c08_net_server_server_binary_packet_reliable_input_evidence_is_exact",
+        "test_net_server_server_binary_packet_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_binary_packet_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketReliableProof"
+    },
+    "source_net_server_server_binary_packet_unreliable_input.custom_binary_packet_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_binary_packet_unreliable_state",
+      "godot_symbol": "source_net_server_server_binary_packet_unreliable_input.custom_binary_packet_handlers",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverBinaryPacketUnreliable(Player, String, byte[])",
+      "java_expr": "        serverBinaryPacketReliable(player, type, contents);",
+      "rule": "Binary handler registry frame forwarded to the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_server_binary_packet_unreliable_registration",
+        "test_all_c08_net_server_server_binary_packet_unreliable_input_evidence_is_exact",
+        "test_net_server_server_binary_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_binary_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketUnreliableProof"
+    },
+    "source_net_server_server_binary_packet_unreliable_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_binary_packet_unreliable_state",
+      "godot_symbol": "source_net_server_server_binary_packet_unreliable_input.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverBinaryPacketUnreliable(Player, String, byte[])",
+      "java_expr": "        serverBinaryPacketReliable(player, type, contents);",
+      "rule": "Player token forwarded to the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_server_binary_packet_unreliable_registration",
+        "test_all_c08_net_server_server_binary_packet_unreliable_input_evidence_is_exact",
+        "test_net_server_server_binary_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_binary_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketUnreliableProof"
+    },
+    "source_net_server_server_binary_packet_unreliable_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_binary_packet_unreliable_state",
+      "godot_symbol": "source_net_server_server_binary_packet_unreliable_input.type",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverBinaryPacketUnreliable(Player, String, byte[])",
+      "java_expr": "    public static void serverBinaryPacketUnreliable(Player player, String type, byte[] contents){",
+      "rule": "Packet type key forwarded to the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_server_binary_packet_unreliable_registration",
+        "test_all_c08_net_server_server_binary_packet_unreliable_input_evidence_is_exact",
+        "test_net_server_server_binary_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_binary_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketUnreliableProof"
+    },
+    "source_net_server_server_binary_packet_unreliable_input.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_binary_packet_unreliable_state",
+      "godot_symbol": "source_net_server_server_binary_packet_unreliable_input.contents",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverBinaryPacketUnreliable(Player, String, byte[])",
+      "java_expr": "        serverBinaryPacketReliable(player, type, contents);",
+      "rule": "Byte contents forwarded to the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_server_binary_packet_unreliable_registration",
+        "test_all_c08_net_server_server_binary_packet_unreliable_input_evidence_is_exact",
+        "test_net_server_server_binary_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_binary_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketUnreliableProof"
+    },
+    "source_net_server_server_binary_packet_unreliable_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_binary_packet_unreliable_state",
+      "godot_symbol": "source_net_server_server_binary_packet_unreliable_result.visited",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverBinaryPacketUnreliable(Player, String, byte[])",
+      "java_expr": "        serverBinaryPacketReliable(player, type, contents);",
+      "rule": "Visited handler tokens from the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_server_binary_packet_unreliable_registration",
+        "test_all_c08_net_server_server_binary_packet_unreliable_input_evidence_is_exact",
+        "test_net_server_server_binary_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_binary_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketUnreliableProof"
+    },
+    "source_net_server_server_binary_packet_unreliable_result.handlers_found": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_binary_packet_unreliable_state",
+      "godot_symbol": "source_net_server_server_binary_packet_unreliable_result.handlers_found",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverBinaryPacketUnreliable(Player, String, byte[])",
+      "java_expr": "        serverBinaryPacketReliable(player, type, contents);",
+      "rule": "Handlers-found flag from the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_server_binary_packet_unreliable_registration",
+        "test_all_c08_net_server_server_binary_packet_unreliable_input_evidence_is_exact",
+        "test_net_server_server_binary_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_binary_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketUnreliableProof"
+    },
+    "source_net_server_server_binary_packet_unreliable_result.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_binary_packet_unreliable_state",
+      "godot_symbol": "source_net_server_server_binary_packet_unreliable_result.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverBinaryPacketUnreliable(Player, String, byte[])",
+      "java_expr": "        serverBinaryPacketReliable(player, type, contents);",
+      "rule": "Player echoed by the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_server_binary_packet_unreliable_registration",
+        "test_all_c08_net_server_server_binary_packet_unreliable_input_evidence_is_exact",
+        "test_net_server_server_binary_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_binary_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketUnreliableProof"
+    },
+    "source_net_server_server_binary_packet_unreliable_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_server_binary_packet_unreliable_state",
+      "godot_symbol": "source_net_server_server_binary_packet_unreliable_result.contents",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.serverBinaryPacketUnreliable(Player, String, byte[])",
+      "java_expr": "        serverBinaryPacketReliable(player, type, contents);",
+      "rule": "Byte contents echoed by the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_server_binary_packet_unreliable_registration",
+        "test_all_c08_net_server_server_binary_packet_unreliable_input_evidence_is_exact",
+        "test_net_server_server_binary_packet_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_server_binary_packet_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerServerBinaryPacketUnreliableProof"
+    },
+    "source_net_server_client_logic_data_reliable_input.logic_client_data_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_logic_data_reliable_state",
+      "godot_symbol": "source_net_server_client_logic_data_reliable_input.logic_client_data_handlers",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientLogicDataReliable(Player, String, Object)",
+      "java_expr": "        Seq<Cons2<Player, Object>> handlers = netServer.logicClientDataHandlers.get(channel);",
+      "rule": "Logic data handler registry frame: channel -> Array of handler tokens; read only, never mutated.",
+      "tests": [
+        "test_c08_net_server_client_logic_data_reliable_registration",
+        "test_all_c08_net_server_client_logic_data_reliable_input_evidence_is_exact",
+        "test_net_server_client_logic_data_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_client_logic_data_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerClientLogicDataReliableProof"
+    },
+    "source_net_server_client_logic_data_reliable_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_logic_data_reliable_state",
+      "godot_symbol": "source_net_server_client_logic_data_reliable_input.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientLogicDataReliable(Player, String, Object)",
+      "java_expr": "                handler.get(player, value);",
+      "rule": "Player token passed to every handler; null passes through as in Java.",
+      "tests": [
+        "test_c08_net_server_client_logic_data_reliable_registration",
+        "test_all_c08_net_server_client_logic_data_reliable_input_evidence_is_exact",
+        "test_net_server_client_logic_data_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_client_logic_data_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerClientLogicDataReliableProof"
+    },
+    "source_net_server_client_logic_data_reliable_input.channel": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_logic_data_reliable_state",
+      "godot_symbol": "source_net_server_client_logic_data_reliable_input.channel",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientLogicDataReliable(Player, String, Object)",
+      "java_expr": "    public static void clientLogicDataReliable(Player player, String channel, Object value){",
+      "rule": "Channel key looked up in the logic data handler registry.",
+      "tests": [
+        "test_c08_net_server_client_logic_data_reliable_registration",
+        "test_all_c08_net_server_client_logic_data_reliable_input_evidence_is_exact",
+        "test_net_server_client_logic_data_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_client_logic_data_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerClientLogicDataReliableProof"
+    },
+    "source_net_server_client_logic_data_reliable_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_logic_data_reliable_state",
+      "godot_symbol": "source_net_server_client_logic_data_reliable_input.value",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientLogicDataReliable(Player, String, Object)",
+      "java_expr": "                handler.get(player, value);",
+      "rule": "Value passed to every handler; null passes through as in Java.",
+      "tests": [
+        "test_c08_net_server_client_logic_data_reliable_registration",
+        "test_all_c08_net_server_client_logic_data_reliable_input_evidence_is_exact",
+        "test_net_server_client_logic_data_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_client_logic_data_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerClientLogicDataReliableProof"
+    },
+    "source_net_server_client_logic_data_reliable_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_logic_data_reliable_state",
+      "godot_symbol": "source_net_server_client_logic_data_reliable_result.visited",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientLogicDataReliable(Player, String, Object)",
+      "java_expr": "            for(Cons2<Player, Object> handler : handlers){",
+      "rule": "Handler tokens in Java iteration (visited) order; empty when get returned null.",
+      "tests": [
+        "test_c08_net_server_client_logic_data_reliable_registration",
+        "test_all_c08_net_server_client_logic_data_reliable_input_evidence_is_exact",
+        "test_net_server_client_logic_data_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_client_logic_data_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerClientLogicDataReliableProof"
+    },
+    "source_net_server_client_logic_data_reliable_result.handlers_found": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_logic_data_reliable_state",
+      "godot_symbol": "source_net_server_client_logic_data_reliable_result.handlers_found",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientLogicDataReliable(Player, String, Object)",
+      "java_expr": "        Seq<Cons2<Player, Object>> handlers = netServer.logicClientDataHandlers.get(channel);",
+      "rule": "True when get returned a handler list (even empty), false when it returned null.",
+      "tests": [
+        "test_c08_net_server_client_logic_data_reliable_registration",
+        "test_all_c08_net_server_client_logic_data_reliable_input_evidence_is_exact",
+        "test_net_server_client_logic_data_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_client_logic_data_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerClientLogicDataReliableProof"
+    },
+    "source_net_server_client_logic_data_reliable_result.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_logic_data_reliable_state",
+      "godot_symbol": "source_net_server_client_logic_data_reliable_result.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientLogicDataReliable(Player, String, Object)",
+      "java_expr": "                handler.get(player, value);",
+      "rule": "The same player each handler receives.",
+      "tests": [
+        "test_c08_net_server_client_logic_data_reliable_registration",
+        "test_all_c08_net_server_client_logic_data_reliable_input_evidence_is_exact",
+        "test_net_server_client_logic_data_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_client_logic_data_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerClientLogicDataReliableProof"
+    },
+    "source_net_server_client_logic_data_reliable_result.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_logic_data_reliable_state",
+      "godot_symbol": "source_net_server_client_logic_data_reliable_result.value",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientLogicDataReliable(Player, String, Object)",
+      "java_expr": "                handler.get(player, value);",
+      "rule": "The same value each handler receives.",
+      "tests": [
+        "test_c08_net_server_client_logic_data_reliable_registration",
+        "test_all_c08_net_server_client_logic_data_reliable_input_evidence_is_exact",
+        "test_net_server_client_logic_data_reliable_state",
+        "test_reference_graph_and_actual_c08_net_server_client_logic_data_reliable"
+      ],
+      "runtime_proof": "/root/C08NetServerClientLogicDataReliableProof"
+    },
+    "source_net_server_client_logic_data_unreliable_input.logic_client_data_handlers": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_logic_data_unreliable_state",
+      "godot_symbol": "source_net_server_client_logic_data_unreliable_input.logic_client_data_handlers",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientLogicDataUnreliable(Player, String, Object)",
+      "java_expr": "        clientLogicDataReliable(player, channel, value);",
+      "rule": "Logic data handler registry frame forwarded to the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_client_logic_data_unreliable_registration",
+        "test_all_c08_net_server_client_logic_data_unreliable_input_evidence_is_exact",
+        "test_net_server_client_logic_data_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_client_logic_data_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerClientLogicDataUnreliableProof"
+    },
+    "source_net_server_client_logic_data_unreliable_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_logic_data_unreliable_state",
+      "godot_symbol": "source_net_server_client_logic_data_unreliable_input.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientLogicDataUnreliable(Player, String, Object)",
+      "java_expr": "        clientLogicDataReliable(player, channel, value);",
+      "rule": "Player token forwarded to the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_client_logic_data_unreliable_registration",
+        "test_all_c08_net_server_client_logic_data_unreliable_input_evidence_is_exact",
+        "test_net_server_client_logic_data_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_client_logic_data_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerClientLogicDataUnreliableProof"
+    },
+    "source_net_server_client_logic_data_unreliable_input.channel": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_logic_data_unreliable_state",
+      "godot_symbol": "source_net_server_client_logic_data_unreliable_input.channel",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientLogicDataUnreliable(Player, String, Object)",
+      "java_expr": "    public static void clientLogicDataUnreliable(Player player, String channel, Object value){",
+      "rule": "Channel key forwarded to the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_client_logic_data_unreliable_registration",
+        "test_all_c08_net_server_client_logic_data_unreliable_input_evidence_is_exact",
+        "test_net_server_client_logic_data_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_client_logic_data_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerClientLogicDataUnreliableProof"
+    },
+    "source_net_server_client_logic_data_unreliable_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_logic_data_unreliable_state",
+      "godot_symbol": "source_net_server_client_logic_data_unreliable_input.value",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientLogicDataUnreliable(Player, String, Object)",
+      "java_expr": "        clientLogicDataReliable(player, channel, value);",
+      "rule": "Value forwarded to the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_client_logic_data_unreliable_registration",
+        "test_all_c08_net_server_client_logic_data_unreliable_input_evidence_is_exact",
+        "test_net_server_client_logic_data_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_client_logic_data_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerClientLogicDataUnreliableProof"
+    },
+    "source_net_server_client_logic_data_unreliable_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_logic_data_unreliable_state",
+      "godot_symbol": "source_net_server_client_logic_data_unreliable_result.visited",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientLogicDataUnreliable(Player, String, Object)",
+      "java_expr": "        clientLogicDataReliable(player, channel, value);",
+      "rule": "Visited handler tokens from the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_client_logic_data_unreliable_registration",
+        "test_all_c08_net_server_client_logic_data_unreliable_input_evidence_is_exact",
+        "test_net_server_client_logic_data_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_client_logic_data_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerClientLogicDataUnreliableProof"
+    },
+    "source_net_server_client_logic_data_unreliable_result.handlers_found": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_logic_data_unreliable_state",
+      "godot_symbol": "source_net_server_client_logic_data_unreliable_result.handlers_found",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientLogicDataUnreliable(Player, String, Object)",
+      "java_expr": "        clientLogicDataReliable(player, channel, value);",
+      "rule": "Handlers-found flag from the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_client_logic_data_unreliable_registration",
+        "test_all_c08_net_server_client_logic_data_unreliable_input_evidence_is_exact",
+        "test_net_server_client_logic_data_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_client_logic_data_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerClientLogicDataUnreliableProof"
+    },
+    "source_net_server_client_logic_data_unreliable_result.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_logic_data_unreliable_state",
+      "godot_symbol": "source_net_server_client_logic_data_unreliable_result.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientLogicDataUnreliable(Player, String, Object)",
+      "java_expr": "        clientLogicDataReliable(player, channel, value);",
+      "rule": "Player echoed by the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_client_logic_data_unreliable_registration",
+        "test_all_c08_net_server_client_logic_data_unreliable_input_evidence_is_exact",
+        "test_net_server_client_logic_data_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_client_logic_data_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerClientLogicDataUnreliableProof"
+    },
+    "source_net_server_client_logic_data_unreliable_result.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_logic_data_unreliable_state",
+      "godot_symbol": "source_net_server_client_logic_data_unreliable_result.value",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientLogicDataUnreliable(Player, String, Object)",
+      "java_expr": "        clientLogicDataReliable(player, channel, value);",
+      "rule": "Value echoed by the reliable sibling.",
+      "tests": [
+        "test_c08_net_server_client_logic_data_unreliable_registration",
+        "test_all_c08_net_server_client_logic_data_unreliable_input_evidence_is_exact",
+        "test_net_server_client_logic_data_unreliable_state",
+        "test_reference_graph_and_actual_c08_net_server_client_logic_data_unreliable"
+      ],
+      "runtime_proof": "/root/C08NetServerClientLogicDataUnreliableProof"
+    },
+    "source_net_server_client_plan_snapshot_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_input.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshot(Player, int, ClientBuildPlans)",
+      "java_expr": "        if(player == null) return;",
+      "rule": "Player descriptor token; null returns before any dispatch.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_registration",
+        "test_all_c08_net_server_client_plan_snapshot_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotProof"
+    },
+    "source_net_server_client_plan_snapshot_input.group_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_input.group_id",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshot(Player, int, ClientBuildPlans)",
+      "java_expr": "        player.handlePreviewPlans(groupId, plans);",
+      "rule": "Batch group id forwarded to handlePreviewPlans verbatim.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_registration",
+        "test_all_c08_net_server_client_plan_snapshot_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotProof"
+    },
+    "source_net_server_client_plan_snapshot_input.plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_input.plans",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshot(Player, int, ClientBuildPlans)",
+      "java_expr": "        player.handlePreviewPlans(groupId, plans);",
+      "rule": "Nullable plans token forwarded to handlePreviewPlans; null still dispatches.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_registration",
+        "test_all_c08_net_server_client_plan_snapshot_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotProof"
+    },
+    "source_net_server_client_plan_snapshot_result.handled": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_result.handled",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshot(Player, int, ClientBuildPlans)",
+      "java_expr": "        player.handlePreviewPlans(groupId, plans);",
+      "rule": "True when handlePreviewPlans is dispatched, false on the null-player return.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_registration",
+        "test_all_c08_net_server_client_plan_snapshot_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotProof"
+    },
+    "source_net_server_client_plan_snapshot_result.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_result.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshot(Player, int, ClientBuildPlans)",
+      "java_expr": "        if(player == null) return;",
+      "rule": "Player token echoed in the descriptor.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_registration",
+        "test_all_c08_net_server_client_plan_snapshot_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotProof"
+    },
+    "source_net_server_client_plan_snapshot_result.group_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_result.group_id",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshot(Player, int, ClientBuildPlans)",
+      "java_expr": "        player.handlePreviewPlans(groupId, plans);",
+      "rule": "Group id echoed in the descriptor.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_registration",
+        "test_all_c08_net_server_client_plan_snapshot_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotProof"
+    },
+    "source_net_server_client_plan_snapshot_result.plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_result.plans",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshot(Player, int, ClientBuildPlans)",
+      "java_expr": "        player.handlePreviewPlans(groupId, plans);",
+      "rule": "Plans token echoed in the descriptor.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_registration",
+        "test_all_c08_net_server_client_plan_snapshot_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotProof"
+    },
+    "source_net_server_client_plan_snapshot_received_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_received_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_received_input.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshotReceived(Player, int, ClientBuildPlans)",
+      "java_expr": "        clientPlanSnapshot(player, groupId, plans);",
+      "rule": "Player token forwarded to the clientPlanSnapshot sibling.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_received_registration",
+        "test_all_c08_net_server_client_plan_snapshot_received_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_received_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot_received"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotReceivedProof"
+    },
+    "source_net_server_client_plan_snapshot_received_input.group_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_received_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_received_input.group_id",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshotReceived(Player, int, ClientBuildPlans)",
+      "java_expr": "        clientPlanSnapshot(player, groupId, plans);",
+      "rule": "Batch group id forwarded to the clientPlanSnapshot sibling.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_received_registration",
+        "test_all_c08_net_server_client_plan_snapshot_received_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_received_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot_received"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotReceivedProof"
+    },
+    "source_net_server_client_plan_snapshot_received_input.plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_received_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_received_input.plans",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshotReceived(Player, int, ClientBuildPlans)",
+      "java_expr": "        clientPlanSnapshot(player, groupId, plans);",
+      "rule": "Nullable plans token forwarded to the clientPlanSnapshot sibling.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_received_registration",
+        "test_all_c08_net_server_client_plan_snapshot_received_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_received_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot_received"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotReceivedProof"
+    },
+    "source_net_server_client_plan_snapshot_received_result.handled": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_received_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_received_result.handled",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshotReceived(Player, int, ClientBuildPlans)",
+      "java_expr": "        clientPlanSnapshot(player, groupId, plans);",
+      "rule": "Handled flag from the clientPlanSnapshot sibling.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_received_registration",
+        "test_all_c08_net_server_client_plan_snapshot_received_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_received_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot_received"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotReceivedProof"
+    },
+    "source_net_server_client_plan_snapshot_received_result.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_received_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_received_result.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshotReceived(Player, int, ClientBuildPlans)",
+      "java_expr": "        clientPlanSnapshot(player, groupId, plans);",
+      "rule": "Player echoed by the clientPlanSnapshot sibling.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_received_registration",
+        "test_all_c08_net_server_client_plan_snapshot_received_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_received_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot_received"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotReceivedProof"
+    },
+    "source_net_server_client_plan_snapshot_received_result.group_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_received_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_received_result.group_id",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshotReceived(Player, int, ClientBuildPlans)",
+      "java_expr": "        clientPlanSnapshot(player, groupId, plans);",
+      "rule": "Group id echoed by the clientPlanSnapshot sibling.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_received_registration",
+        "test_all_c08_net_server_client_plan_snapshot_received_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_received_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot_received"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotReceivedProof"
+    },
+    "source_net_server_client_plan_snapshot_received_result.plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_received_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_received_result.plans",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshotReceived(Player, int, ClientBuildPlans)",
+      "java_expr": "        clientPlanSnapshot(player, groupId, plans);",
+      "rule": "Plans echoed by the clientPlanSnapshot sibling.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_received_registration",
+        "test_all_c08_net_server_client_plan_snapshot_received_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_received_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot_received"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotReceivedProof"
     }
   },
   "version": 1
