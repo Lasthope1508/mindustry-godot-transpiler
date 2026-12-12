@@ -252746,6 +252746,470 @@
         "test_reference_graph_and_actual_c08_basic_generator_inverse_flood_fill"
       ],
       "runtime_proof": "/root/C08BasicGeneratorInverseFloodFillProof"
+    },
+    "source_fog_control_is_visible_input.fog": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_is_visible_state",
+      "godot_symbol": "source_fog_control_is_visible_input.fog",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.isVisible(Team, float, float)",
+      "java_expr": "        return isVisibleTile(team, World.toTile(x), World.toTile(y));",
+      "rule": "FogData array indexed by team as a Dictionary frame team_id -> {static_data, read}.",
+      "tests": [
+        "test_c08_fog_control_is_visible_registration",
+        "test_all_c08_fog_control_is_visible_input_evidence_is_exact",
+        "test_fog_control_is_visible_state",
+        "test_reference_graph_and_actual_c08_fog_control_is_visible"
+      ],
+      "runtime_proof": "/root/C08FogControlIsVisibleProof"
+    },
+    "source_fog_control_is_visible_input.fog_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_is_visible_state",
+      "godot_symbol": "source_fog_control_is_visible_input.fog_present",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.isVisible(Team, float, float)",
+      "java_expr": "        return isVisibleTile(team, World.toTile(x), World.toTile(y));",
+      "rule": "False models fog == null, so data(team) inside isVisibleTile returns null.",
+      "tests": [
+        "test_c08_fog_control_is_visible_registration",
+        "test_all_c08_fog_control_is_visible_input_evidence_is_exact",
+        "test_fog_control_is_visible_state",
+        "test_reference_graph_and_actual_c08_fog_control_is_visible"
+      ],
+      "runtime_proof": "/root/C08FogControlIsVisibleProof"
+    },
+    "source_fog_control_is_visible_input.team_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_is_visible_state",
+      "godot_symbol": "source_fog_control_is_visible_input.team_id",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.isVisible(Team, float, float)",
+      "java_expr": "    public boolean isVisible(Team team, float x, float y){",
+      "rule": "Team.id index into the fog array.",
+      "tests": [
+        "test_c08_fog_control_is_visible_registration",
+        "test_all_c08_fog_control_is_visible_input_evidence_is_exact",
+        "test_fog_control_is_visible_state",
+        "test_reference_graph_and_actual_c08_fog_control_is_visible"
+      ],
+      "runtime_proof": "/root/C08FogControlIsVisibleProof"
+    },
+    "source_fog_control_is_visible_input.team_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_is_visible_state",
+      "godot_symbol": "source_fog_control_is_visible_input.team_present",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.isVisible(Team, float, float)",
+      "java_expr": "    public boolean isVisible(Team team, float x, float y){",
+      "rule": "False models team == null, which isVisibleTile returns true for.",
+      "tests": [
+        "test_c08_fog_control_is_visible_registration",
+        "test_all_c08_fog_control_is_visible_input_evidence_is_exact",
+        "test_fog_control_is_visible_state",
+        "test_reference_graph_and_actual_c08_fog_control_is_visible"
+      ],
+      "runtime_proof": "/root/C08FogControlIsVisibleProof"
+    },
+    "source_fog_control_is_visible_input.team_is_ai": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_is_visible_state",
+      "godot_symbol": "source_fog_control_is_visible_input.team_is_ai",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.isVisible(Team, float, float)",
+      "java_expr": "    public boolean isVisible(Team team, float x, float y){",
+      "rule": "Precomputed team.isAI() (twin-pending callee, entered as input bool); AI teams return true.",
+      "tests": [
+        "test_c08_fog_control_is_visible_registration",
+        "test_all_c08_fog_control_is_visible_input_evidence_is_exact",
+        "test_fog_control_is_visible_state",
+        "test_reference_graph_and_actual_c08_fog_control_is_visible"
+      ],
+      "runtime_proof": "/root/C08FogControlIsVisibleProof"
+    },
+    "source_fog_control_is_visible_input.rules_fog": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_is_visible_state",
+      "godot_symbol": "source_fog_control_is_visible_input.rules_fog",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.isVisible(Team, float, float)",
+      "java_expr": "        return isVisibleTile(team, World.toTile(x), World.toTile(y));",
+      "rule": "state.rules.fog as read by the isVisibleTile delegate; false returns true.",
+      "tests": [
+        "test_c08_fog_control_is_visible_registration",
+        "test_all_c08_fog_control_is_visible_input_evidence_is_exact",
+        "test_fog_control_is_visible_state",
+        "test_reference_graph_and_actual_c08_fog_control_is_visible"
+      ],
+      "runtime_proof": "/root/C08FogControlIsVisibleProof"
+    },
+    "source_fog_control_is_visible_input.ww": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_is_visible_state",
+      "godot_symbol": "source_fog_control_is_visible_input.ww",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.isVisible(Team, float, float)",
+      "java_expr": "        return isVisibleTile(team, World.toTile(x), World.toTile(y));",
+      "rule": "World width in tiles, forwarded to the delegate clamp.",
+      "tests": [
+        "test_c08_fog_control_is_visible_registration",
+        "test_all_c08_fog_control_is_visible_input_evidence_is_exact",
+        "test_fog_control_is_visible_state",
+        "test_reference_graph_and_actual_c08_fog_control_is_visible"
+      ],
+      "runtime_proof": "/root/C08FogControlIsVisibleProof"
+    },
+    "source_fog_control_is_visible_input.wh": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_is_visible_state",
+      "godot_symbol": "source_fog_control_is_visible_input.wh",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.isVisible(Team, float, float)",
+      "java_expr": "        return isVisibleTile(team, World.toTile(x), World.toTile(y));",
+      "rule": "World height in tiles, forwarded to the delegate clamp.",
+      "tests": [
+        "test_c08_fog_control_is_visible_registration",
+        "test_all_c08_fog_control_is_visible_input_evidence_is_exact",
+        "test_fog_control_is_visible_state",
+        "test_reference_graph_and_actual_c08_fog_control_is_visible"
+      ],
+      "runtime_proof": "/root/C08FogControlIsVisibleProof"
+    },
+    "source_fog_control_is_visible_input.tile_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_is_visible_state",
+      "godot_symbol": "source_fog_control_is_visible_input.tile_x",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.isVisible(Team, float, float)",
+      "java_expr": "        return isVisibleTile(team, World.toTile(x), World.toTile(y));",
+      "rule": "Precomputed World.toTile(x) tile coordinate (toTile twin N918, body not ported).",
+      "tests": [
+        "test_c08_fog_control_is_visible_registration",
+        "test_all_c08_fog_control_is_visible_input_evidence_is_exact",
+        "test_fog_control_is_visible_state",
+        "test_reference_graph_and_actual_c08_fog_control_is_visible"
+      ],
+      "runtime_proof": "/root/C08FogControlIsVisibleProof"
+    },
+    "source_fog_control_is_visible_input.tile_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_is_visible_state",
+      "godot_symbol": "source_fog_control_is_visible_input.tile_y",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.isVisible(Team, float, float)",
+      "java_expr": "        return isVisibleTile(team, World.toTile(x), World.toTile(y));",
+      "rule": "Precomputed World.toTile(y) tile coordinate (toTile twin N918, body not ported).",
+      "tests": [
+        "test_c08_fog_control_is_visible_registration",
+        "test_all_c08_fog_control_is_visible_input_evidence_is_exact",
+        "test_fog_control_is_visible_state",
+        "test_reference_graph_and_actual_c08_fog_control_is_visible"
+      ],
+      "runtime_proof": "/root/C08FogControlIsVisibleProof"
+    },
+    "source_fog_control_is_visible_result.visible": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_is_visible_state",
+      "godot_symbol": "source_fog_control_is_visible_result.visible",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.isVisible(Team, float, float)",
+      "java_expr": "        return isVisibleTile(team, World.toTile(x), World.toTile(y));",
+      "rule": "The isVisibleTile delegate result at the precomputed tile coordinates.",
+      "tests": [
+        "test_c08_fog_control_is_visible_registration",
+        "test_all_c08_fog_control_is_visible_input_evidence_is_exact",
+        "test_fog_control_is_visible_state",
+        "test_reference_graph_and_actual_c08_fog_control_is_visible"
+      ],
+      "runtime_proof": "/root/C08FogControlIsVisibleProof"
+    },
+    "source_fog_control_data_input.fog": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_data_state",
+      "godot_symbol": "source_fog_control_data_input.fog",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.data(Team)",
+      "java_expr": "        return fog == null || fog[team.id] == null ? null : fog[team.id];",
+      "rule": "FogData array indexed by team as a Dictionary frame team_id -> FogData descriptor.",
+      "tests": [
+        "test_c08_fog_control_data_registration",
+        "test_all_c08_fog_control_data_input_evidence_is_exact",
+        "test_fog_control_data_state",
+        "test_reference_graph_and_actual_c08_fog_control_data"
+      ],
+      "runtime_proof": "/root/C08FogControlDataProof"
+    },
+    "source_fog_control_data_input.fog_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_data_state",
+      "godot_symbol": "source_fog_control_data_input.fog_present",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.data(Team)",
+      "java_expr": "        return fog == null || fog[team.id] == null ? null : fog[team.id];",
+      "rule": "False models fog == null, which returns null.",
+      "tests": [
+        "test_c08_fog_control_data_registration",
+        "test_all_c08_fog_control_data_input_evidence_is_exact",
+        "test_fog_control_data_state",
+        "test_reference_graph_and_actual_c08_fog_control_data"
+      ],
+      "runtime_proof": "/root/C08FogControlDataProof"
+    },
+    "source_fog_control_data_input.team_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_data_state",
+      "godot_symbol": "source_fog_control_data_input.team_id",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.data(Team)",
+      "java_expr": "    @Nullable FogData data(Team team){",
+      "rule": "Team.id index into the fog array.",
+      "tests": [
+        "test_c08_fog_control_data_registration",
+        "test_all_c08_fog_control_data_input_evidence_is_exact",
+        "test_fog_control_data_state",
+        "test_reference_graph_and_actual_c08_fog_control_data"
+      ],
+      "runtime_proof": "/root/C08FogControlDataProof"
+    },
+    "source_fog_control_data_result.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_data_state",
+      "godot_symbol": "source_fog_control_data_result.data",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.data(Team)",
+      "java_expr": "        return fog == null || fog[team.id] == null ? null : fog[team.id];",
+      "rule": "The stored FogData descriptor itself, or null when fog is null or the team slot is empty.",
+      "tests": [
+        "test_c08_fog_control_data_registration",
+        "test_all_c08_fog_control_data_input_evidence_is_exact",
+        "test_fog_control_data_state",
+        "test_reference_graph_and_actual_c08_fog_control_data"
+      ],
+      "runtime_proof": "/root/C08FogControlDataProof"
+    },
+    "source_fog_control_circle_input.bits": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_circle_state",
+      "godot_symbol": "source_fog_control_circle_input.bits",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.circle(Bits, int, int, int)",
+      "java_expr": "    static void circle(Bits arr, int x, int y, int radius){",
+      "rule": "arc Bits as a bool Array, row-major index x + y*ww.",
+      "tests": [
+        "test_c08_fog_control_circle_registration",
+        "test_all_c08_fog_control_circle_input_evidence_is_exact",
+        "test_fog_control_circle_state",
+        "test_reference_graph_and_actual_c08_fog_control_circle"
+      ],
+      "runtime_proof": "/root/C08FogControlCircleProof"
+    },
+    "source_fog_control_circle_input.ww": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_circle_state",
+      "godot_symbol": "source_fog_control_circle_input.ww",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.circle(Bits, int, int, int)",
+      "java_expr": "        hline(arr, x - radius, x + radius, y);",
+      "rule": "Static FogControl.ww world width in tiles, used by hline clamping.",
+      "tests": [
+        "test_c08_fog_control_circle_registration",
+        "test_all_c08_fog_control_circle_input_evidence_is_exact",
+        "test_fog_control_circle_state",
+        "test_reference_graph_and_actual_c08_fog_control_circle"
+      ],
+      "runtime_proof": "/root/C08FogControlCircleProof"
+    },
+    "source_fog_control_circle_input.wh": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_circle_state",
+      "godot_symbol": "source_fog_control_circle_input.wh",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.circle(Bits, int, int, int)",
+      "java_expr": "        hline(arr, x, x, y + radius);",
+      "rule": "Static FogControl.wh world height in tiles, used by hline row rejection.",
+      "tests": [
+        "test_c08_fog_control_circle_registration",
+        "test_all_c08_fog_control_circle_input_evidence_is_exact",
+        "test_fog_control_circle_state",
+        "test_reference_graph_and_actual_c08_fog_control_circle"
+      ],
+      "runtime_proof": "/root/C08FogControlCircleProof"
+    },
+    "source_fog_control_circle_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_circle_state",
+      "godot_symbol": "source_fog_control_circle_input.x",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.circle(Bits, int, int, int)",
+      "java_expr": "    static void circle(Bits arr, int x, int y, int radius){",
+      "rule": "Circle center tile x.",
+      "tests": [
+        "test_c08_fog_control_circle_registration",
+        "test_all_c08_fog_control_circle_input_evidence_is_exact",
+        "test_fog_control_circle_state",
+        "test_reference_graph_and_actual_c08_fog_control_circle"
+      ],
+      "runtime_proof": "/root/C08FogControlCircleProof"
+    },
+    "source_fog_control_circle_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_circle_state",
+      "godot_symbol": "source_fog_control_circle_input.y",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.circle(Bits, int, int, int)",
+      "java_expr": "    static void circle(Bits arr, int x, int y, int radius){",
+      "rule": "Circle center tile y.",
+      "tests": [
+        "test_c08_fog_control_circle_registration",
+        "test_all_c08_fog_control_circle_input_evidence_is_exact",
+        "test_fog_control_circle_state",
+        "test_reference_graph_and_actual_c08_fog_control_circle"
+      ],
+      "runtime_proof": "/root/C08FogControlCircleProof"
+    },
+    "source_fog_control_circle_input.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_circle_state",
+      "godot_symbol": "source_fog_control_circle_input.radius",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.circle(Bits, int, int, int)",
+      "java_expr": "        int f = 1 - radius;",
+      "rule": "Circle radius in tiles; zero and negative radii follow the Java midpoint flow faithfully.",
+      "tests": [
+        "test_c08_fog_control_circle_registration",
+        "test_all_c08_fog_control_circle_input_evidence_is_exact",
+        "test_fog_control_circle_state",
+        "test_reference_graph_and_actual_c08_fog_control_circle"
+      ],
+      "runtime_proof": "/root/C08FogControlCircleProof"
+    },
+    "source_fog_control_circle_result.bits": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_circle_state",
+      "godot_symbol": "source_fog_control_circle_result.bits",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.circle(Bits, int, int, int)",
+      "java_expr": "        hline(arr, x - py, x + py, y - px);",
+      "rule": "The mutated bool Array copy after all hline spans are set.",
+      "tests": [
+        "test_c08_fog_control_circle_registration",
+        "test_all_c08_fog_control_circle_input_evidence_is_exact",
+        "test_fog_control_circle_state",
+        "test_reference_graph_and_actual_c08_fog_control_circle"
+      ],
+      "runtime_proof": "/root/C08FogControlCircleProof"
+    },
+    "source_fog_control_hline_input.bits": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_hline_state",
+      "godot_symbol": "source_fog_control_hline_input.bits",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.hline(Bits, int, int, int)",
+      "java_expr": "    static void hline(Bits arr, int x1, int x2, int y){",
+      "rule": "arc Bits as a bool Array, row-major index x + y*ww.",
+      "tests": [
+        "test_c08_fog_control_hline_registration",
+        "test_all_c08_fog_control_hline_input_evidence_is_exact",
+        "test_fog_control_hline_state",
+        "test_reference_graph_and_actual_c08_fog_control_hline"
+      ],
+      "runtime_proof": "/root/C08FogControlHlineProof"
+    },
+    "source_fog_control_hline_input.ww": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_hline_state",
+      "godot_symbol": "source_fog_control_hline_input.ww",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.hline(Bits, int, int, int)",
+      "java_expr": "        if(x1 >= ww) return;",
+      "rule": "Static FogControl.ww world width in tiles.",
+      "tests": [
+        "test_c08_fog_control_hline_registration",
+        "test_all_c08_fog_control_hline_input_evidence_is_exact",
+        "test_fog_control_hline_state",
+        "test_reference_graph_and_actual_c08_fog_control_hline"
+      ],
+      "runtime_proof": "/root/C08FogControlHlineProof"
+    },
+    "source_fog_control_hline_input.wh": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_hline_state",
+      "godot_symbol": "source_fog_control_hline_input.wh",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.hline(Bits, int, int, int)",
+      "java_expr": "        if(y < 0 || y >= wh) return;",
+      "rule": "Static FogControl.wh world height in tiles.",
+      "tests": [
+        "test_c08_fog_control_hline_registration",
+        "test_all_c08_fog_control_hline_input_evidence_is_exact",
+        "test_fog_control_hline_state",
+        "test_reference_graph_and_actual_c08_fog_control_hline"
+      ],
+      "runtime_proof": "/root/C08FogControlHlineProof"
+    },
+    "source_fog_control_hline_input.x1": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_hline_state",
+      "godot_symbol": "source_fog_control_hline_input.x1",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.hline(Bits, int, int, int)",
+      "java_expr": "    static void hline(Bits arr, int x1, int x2, int y){",
+      "rule": "Span start tile x, swapped with x2 when greater.",
+      "tests": [
+        "test_c08_fog_control_hline_registration",
+        "test_all_c08_fog_control_hline_input_evidence_is_exact",
+        "test_fog_control_hline_state",
+        "test_reference_graph_and_actual_c08_fog_control_hline"
+      ],
+      "runtime_proof": "/root/C08FogControlHlineProof"
+    },
+    "source_fog_control_hline_input.x2": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_hline_state",
+      "godot_symbol": "source_fog_control_hline_input.x2",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.hline(Bits, int, int, int)",
+      "java_expr": "    static void hline(Bits arr, int x1, int x2, int y){",
+      "rule": "Span end tile x, inclusive after clamping.",
+      "tests": [
+        "test_c08_fog_control_hline_registration",
+        "test_all_c08_fog_control_hline_input_evidence_is_exact",
+        "test_fog_control_hline_state",
+        "test_reference_graph_and_actual_c08_fog_control_hline"
+      ],
+      "runtime_proof": "/root/C08FogControlHlineProof"
+    },
+    "source_fog_control_hline_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_hline_state",
+      "godot_symbol": "source_fog_control_hline_input.y",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.hline(Bits, int, int, int)",
+      "java_expr": "        if(y < 0 || y >= wh) return;",
+      "rule": "Span row tile y; out-of-range rows return without changes.",
+      "tests": [
+        "test_c08_fog_control_hline_registration",
+        "test_all_c08_fog_control_hline_input_evidence_is_exact",
+        "test_fog_control_hline_state",
+        "test_reference_graph_and_actual_c08_fog_control_hline"
+      ],
+      "runtime_proof": "/root/C08FogControlHlineProof"
+    },
+    "source_fog_control_hline_result.bits": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_hline_state",
+      "godot_symbol": "source_fog_control_hline_result.bits",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.hline(Bits, int, int, int)",
+      "java_expr": "        arr.set(off + x1, off + x2);",
+      "rule": "The mutated bool Array copy after the clamped span is set.",
+      "tests": [
+        "test_c08_fog_control_hline_registration",
+        "test_all_c08_fog_control_hline_input_evidence_is_exact",
+        "test_fog_control_hline_state",
+        "test_reference_graph_and_actual_c08_fog_control_hline"
+      ],
+      "runtime_proof": "/root/C08FogControlHlineProof"
     }
   },
   "version": 1

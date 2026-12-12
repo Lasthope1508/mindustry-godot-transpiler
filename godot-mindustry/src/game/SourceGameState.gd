@@ -296,6 +296,14 @@ static func source_fog_control_is_discovered_state(fog: Dictionary, fog_present:
 	return {"discovered": index >= 0 and index < data.size() and data[index] == true}
 
 
+# FogControl.isVisible(Team, float, float) (FogControl.java:113-115):
+# Frame: tile_x/tile_y are the precomputed World.toTile results (toTile
+# is a twin via N918, body not ported); delegates to the isVisibleTile
+# function below exactly as Java delegates.
+static func source_fog_control_is_visible_state(fog: Dictionary, fog_present: bool, team_id: int, team_present: bool, team_is_ai: bool, rules_fog: bool, ww: int, wh: int, tile_x: int, tile_y: int) -> Dictionary:
+	return source_fog_control_is_visible_tile_state(fog, fog_present, team_id, team_present, team_is_ai, rules_fog, ww, wh, tile_x, tile_y)
+
+
 # FogControl.isVisibleTile(Team, int, int) (FogControl.java:117-123):
 # Frame: rules_fog bool only (staticFog not consulted), team_present models
 # team == null, team_is_ai precomputed, ww/wh world size. Coordinates are
@@ -316,10 +324,84 @@ static func source_fog_control_reset_fog_state(fog: Dictionary, fog_present: boo
 	return {"fog": null, "fog_present": false}
 
 
+# FogControl.data(Team) (FogControl.java:129-131):
+# Frame: fog Dictionary team_id -> FogData descriptor, fog_present
+# models fog == null. Returns the stored entry itself, or null.
+static func source_fog_control_data_state(fog: Dictionary, fog_present: bool, team_id: int) -> Dictionary:
+	if not fog_present or not fog.has(team_id):
+		return {"data": null}
+	return {"data": fog[team_id]}
+
+
 # FogControl.shouldWrite() (FogControl.java:509-512):
 # Frame: rules_fog/rules_static_fog bools, fog_present models fog != null.
 static func source_fog_control_should_write_state(rules_fog: bool, rules_static_fog: bool, fog_present: bool) -> Dictionary:
 	return {"should_write": rules_fog and rules_static_fog and fog_present}
+
+
+# FogControl.circle(Bits, int, int, int) (FogControl.java:514-536):
+# Frame: arc Bits as a bool Array (row-major x + y*ww) plus ww/wh.
+# Integer midpoint algorithm copied from Java, calling the hline
+# function below; returns the mutated copy.
+static func source_fog_control_circle_state(bits: Array, ww: int, wh: int, x: int, y: int, radius: int) -> Dictionary:
+	var result: Array = _fog_control_bits_grown(bits, ww, wh)
+	var f: int = 1 - radius
+	var dd_fx: int = 1
+	var dd_fy: int = -2 * radius
+	var px: int = 0
+	var py: int = radius
+	result = source_fog_control_hline_state(result, ww, wh, x, x, y + radius).get("bits")
+	result = source_fog_control_hline_state(result, ww, wh, x, x, y - radius).get("bits")
+	result = source_fog_control_hline_state(result, ww, wh, x - radius, x + radius, y).get("bits")
+	while px < py:
+		if f >= 0:
+			py -= 1
+			dd_fy += 2
+			f += dd_fy
+		px += 1
+		dd_fx += 2
+		f += dd_fx
+		result = source_fog_control_hline_state(result, ww, wh, x - px, x + px, y + py).get("bits")
+		result = source_fog_control_hline_state(result, ww, wh, x - px, x + px, y - py).get("bits")
+		result = source_fog_control_hline_state(result, ww, wh, x - py, x + py, y + px).get("bits")
+		result = source_fog_control_hline_state(result, ww, wh, x - py, x + py, y - px).get("bits")
+	return {"bits": result}
+
+
+# FogControl.hline(Bits, int, int, int) (FogControl.java:539-557):
+# Frame: arc Bits as a bool Array plus ww/wh. Swap/clamp/reject order
+# copied from Java; the range-set covers both endpoints inclusive.
+static func source_fog_control_hline_state(bits: Array, ww: int, wh: int, x1: int, x2: int, y: int) -> Dictionary:
+	var result: Array = _fog_control_bits_grown(bits, ww, wh)
+	if y < 0 or y >= wh:
+		return {"bits": result}
+	if x1 > x2:
+		var tmp: int = x1
+		x1 = x2
+		x2 = tmp
+	if x1 >= ww:
+		return {"bits": result}
+	if x2 < 0:
+		return {"bits": result}
+	if x1 < 0:
+		x1 = 0
+	if x2 >= ww:
+		x2 = ww - 1
+	x2 += 1
+	var off: int = y * ww
+	for index in range(off + x1, off + x2):
+		result[index] = true
+	return {"bits": result}
+
+
+static func _fog_control_bits_grown(bits: Array, ww: int, wh: int) -> Array:
+	var result: Array = bits.duplicate()
+	if result.size() < ww * wh:
+		var old_size: int = result.size()
+		result.resize(ww * wh)
+		for index in range(old_size, ww * wh):
+			result[index] = false
+	return result
 
 
 # EventType.BuildDamageEvent.set (EventType.java:382, N2699):

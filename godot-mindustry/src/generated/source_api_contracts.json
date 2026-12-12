@@ -119942,6 +119942,211 @@
       ],
       "runtime_proof": "/root/C08BasicGeneratorInverseFloodFillProof",
       "rule": "Source-backed BasicGenerator.inverseFloodFill(Tile) state from BasicGenerator.java."
+    },
+    "SourceGameState.source_fog_control_is_visible_state": {
+      "status": "active",
+      "source_slice": "N2718",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "source_method": "FogControl.isVisible(Team, float, float)",
+      "params": [
+        {
+          "name": "fog",
+          "type": "Dictionary",
+          "schema": "source_fog_control_is_visible_input.fog"
+        },
+        {
+          "name": "fog_present",
+          "type": "bool",
+          "schema": "source_fog_control_is_visible_input.fog_present"
+        },
+        {
+          "name": "team_id",
+          "type": "int",
+          "schema": "source_fog_control_is_visible_input.team_id"
+        },
+        {
+          "name": "team_present",
+          "type": "bool",
+          "schema": "source_fog_control_is_visible_input.team_present"
+        },
+        {
+          "name": "team_is_ai",
+          "type": "bool",
+          "schema": "source_fog_control_is_visible_input.team_is_ai"
+        },
+        {
+          "name": "rules_fog",
+          "type": "bool",
+          "schema": "source_fog_control_is_visible_input.rules_fog"
+        },
+        {
+          "name": "ww",
+          "type": "int",
+          "schema": "source_fog_control_is_visible_input.ww"
+        },
+        {
+          "name": "wh",
+          "type": "int",
+          "schema": "source_fog_control_is_visible_input.wh"
+        },
+        {
+          "name": "tile_x",
+          "type": "int",
+          "schema": "source_fog_control_is_visible_input.tile_x"
+        },
+        {
+          "name": "tile_y",
+          "type": "int",
+          "schema": "source_fog_control_is_visible_input.tile_y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visible"
+      ],
+      "tests": [
+        "test_c08_fog_control_is_visible_registration",
+        "test_all_c08_fog_control_is_visible_input_evidence_is_exact",
+        "test_fog_control_is_visible_state",
+        "test_reference_graph_and_actual_c08_fog_control_is_visible"
+      ],
+      "runtime_proof": "/root/C08FogControlIsVisibleProof",
+      "rule": "Source-backed FogControl.isVisible(Team, float, float) state from FogControl.java."
+    },
+    "SourceGameState.source_fog_control_data_state": {
+      "status": "active",
+      "source_slice": "N2718",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "source_method": "FogControl.data(Team)",
+      "params": [
+        {
+          "name": "fog",
+          "type": "Dictionary",
+          "schema": "source_fog_control_data_input.fog"
+        },
+        {
+          "name": "fog_present",
+          "type": "bool",
+          "schema": "source_fog_control_data_input.fog_present"
+        },
+        {
+          "name": "team_id",
+          "type": "int",
+          "schema": "source_fog_control_data_input.team_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "data"
+      ],
+      "tests": [
+        "test_c08_fog_control_data_registration",
+        "test_all_c08_fog_control_data_input_evidence_is_exact",
+        "test_fog_control_data_state",
+        "test_reference_graph_and_actual_c08_fog_control_data"
+      ],
+      "runtime_proof": "/root/C08FogControlDataProof",
+      "rule": "Source-backed FogControl.data(Team) state from FogControl.java."
+    },
+    "SourceGameState.source_fog_control_circle_state": {
+      "status": "active",
+      "source_slice": "N2718",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "source_method": "FogControl.circle(Bits, int, int, int)",
+      "params": [
+        {
+          "name": "bits",
+          "type": "Array",
+          "schema": "source_fog_control_circle_input.bits"
+        },
+        {
+          "name": "ww",
+          "type": "int",
+          "schema": "source_fog_control_circle_input.ww"
+        },
+        {
+          "name": "wh",
+          "type": "int",
+          "schema": "source_fog_control_circle_input.wh"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_fog_control_circle_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_fog_control_circle_input.y"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "schema": "source_fog_control_circle_input.radius"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "bits"
+      ],
+      "tests": [
+        "test_c08_fog_control_circle_registration",
+        "test_all_c08_fog_control_circle_input_evidence_is_exact",
+        "test_fog_control_circle_state",
+        "test_reference_graph_and_actual_c08_fog_control_circle"
+      ],
+      "runtime_proof": "/root/C08FogControlCircleProof",
+      "rule": "Source-backed FogControl.circle(Bits, int, int, int) state from FogControl.java."
+    },
+    "SourceGameState.source_fog_control_hline_state": {
+      "status": "active",
+      "source_slice": "N2718",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "source_method": "FogControl.hline(Bits, int, int, int)",
+      "params": [
+        {
+          "name": "bits",
+          "type": "Array",
+          "schema": "source_fog_control_hline_input.bits"
+        },
+        {
+          "name": "ww",
+          "type": "int",
+          "schema": "source_fog_control_hline_input.ww"
+        },
+        {
+          "name": "wh",
+          "type": "int",
+          "schema": "source_fog_control_hline_input.wh"
+        },
+        {
+          "name": "x1",
+          "type": "int",
+          "schema": "source_fog_control_hline_input.x1"
+        },
+        {
+          "name": "x2",
+          "type": "int",
+          "schema": "source_fog_control_hline_input.x2"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_fog_control_hline_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "bits"
+      ],
+      "tests": [
+        "test_c08_fog_control_hline_registration",
+        "test_all_c08_fog_control_hline_input_evidence_is_exact",
+        "test_fog_control_hline_state",
+        "test_reference_graph_and_actual_c08_fog_control_hline"
+      ],
+      "runtime_proof": "/root/C08FogControlHlineProof",
+      "rule": "Source-backed FogControl.hline(Bits, int, int, int) state from FogControl.java."
     }
   },
   "policy": {

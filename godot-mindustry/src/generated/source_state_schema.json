@@ -319458,6 +319458,368 @@
       },
       "runtime_proof": "/root/C08BasicGeneratorInverseFloodFillProof",
       "rule": "Source-backed BasicGenerator.inverseFloodFill(Tile) state from BasicGenerator.java."
+    },
+    "source_fog_control_is_visible_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_is_visible_state",
+      "source_slice": "N2718",
+      "keys": {
+        "fog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return isVisibleTile(team, World.toTile(x), World.toTile(y));",
+          "rule": "FogData array indexed by team as a Dictionary frame team_id -> {static_data, read}.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_state"
+          ]
+        },
+        "fog_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return isVisibleTile(team, World.toTile(x), World.toTile(y));",
+          "rule": "False models fog == null, so data(team) inside isVisibleTile returns null.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_state"
+          ]
+        },
+        "team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    public boolean isVisible(Team team, float x, float y){",
+          "rule": "Team.id index into the fog array.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_state"
+          ]
+        },
+        "team_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    public boolean isVisible(Team team, float x, float y){",
+          "rule": "False models team == null, which isVisibleTile returns true for.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_state"
+          ]
+        },
+        "team_is_ai": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    public boolean isVisible(Team team, float x, float y){",
+          "rule": "Precomputed team.isAI() (twin-pending callee, entered as input bool); AI teams return true.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_state"
+          ]
+        },
+        "rules_fog": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return isVisibleTile(team, World.toTile(x), World.toTile(y));",
+          "rule": "state.rules.fog as read by the isVisibleTile delegate; false returns true.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_state"
+          ]
+        },
+        "ww": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return isVisibleTile(team, World.toTile(x), World.toTile(y));",
+          "rule": "World width in tiles, forwarded to the delegate clamp.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_state"
+          ]
+        },
+        "wh": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return isVisibleTile(team, World.toTile(x), World.toTile(y));",
+          "rule": "World height in tiles, forwarded to the delegate clamp.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_state"
+          ]
+        },
+        "tile_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return isVisibleTile(team, World.toTile(x), World.toTile(y));",
+          "rule": "Precomputed World.toTile(x) tile coordinate (toTile twin N918, body not ported).",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_state"
+          ]
+        },
+        "tile_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return isVisibleTile(team, World.toTile(x), World.toTile(y));",
+          "rule": "Precomputed World.toTile(y) tile coordinate (toTile twin N918, body not ported).",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlIsVisibleProof",
+      "rule": "Source-backed FogControl.isVisible(Team, float, float) state from FogControl.java."
+    },
+    "source_fog_control_is_visible_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_is_visible_state",
+      "source_slice": "N2718",
+      "keys": {
+        "visible": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return isVisibleTile(team, World.toTile(x), World.toTile(y));",
+          "rule": "The isVisibleTile delegate result at the precomputed tile coordinates.",
+          "used_by": [
+            "SourceGameState.source_fog_control_is_visible_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlIsVisibleProof",
+      "rule": "Source-backed FogControl.isVisible(Team, float, float) state from FogControl.java."
+    },
+    "source_fog_control_data_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_data_state",
+      "source_slice": "N2718",
+      "keys": {
+        "fog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return fog == null || fog[team.id] == null ? null : fog[team.id];",
+          "rule": "FogData array indexed by team as a Dictionary frame team_id -> FogData descriptor.",
+          "used_by": [
+            "SourceGameState.source_fog_control_data_state"
+          ]
+        },
+        "fog_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return fog == null || fog[team.id] == null ? null : fog[team.id];",
+          "rule": "False models fog == null, which returns null.",
+          "used_by": [
+            "SourceGameState.source_fog_control_data_state"
+          ]
+        },
+        "team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    @Nullable FogData data(Team team){",
+          "rule": "Team.id index into the fog array.",
+          "used_by": [
+            "SourceGameState.source_fog_control_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlDataProof",
+      "rule": "Source-backed FogControl.data(Team) state from FogControl.java."
+    },
+    "source_fog_control_data_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_data_state",
+      "source_slice": "N2718",
+      "keys": {
+        "data": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        return fog == null || fog[team.id] == null ? null : fog[team.id];",
+          "rule": "The stored FogData descriptor itself, or null when fog is null or the team slot is empty.",
+          "used_by": [
+            "SourceGameState.source_fog_control_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlDataProof",
+      "rule": "Source-backed FogControl.data(Team) state from FogControl.java."
+    },
+    "source_fog_control_circle_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_circle_state",
+      "source_slice": "N2718",
+      "keys": {
+        "bits": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    static void circle(Bits arr, int x, int y, int radius){",
+          "rule": "arc Bits as a bool Array, row-major index x + y*ww.",
+          "used_by": [
+            "SourceGameState.source_fog_control_circle_state"
+          ]
+        },
+        "ww": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        hline(arr, x - radius, x + radius, y);",
+          "rule": "Static FogControl.ww world width in tiles, used by hline clamping.",
+          "used_by": [
+            "SourceGameState.source_fog_control_circle_state"
+          ]
+        },
+        "wh": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        hline(arr, x, x, y + radius);",
+          "rule": "Static FogControl.wh world height in tiles, used by hline row rejection.",
+          "used_by": [
+            "SourceGameState.source_fog_control_circle_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    static void circle(Bits arr, int x, int y, int radius){",
+          "rule": "Circle center tile x.",
+          "used_by": [
+            "SourceGameState.source_fog_control_circle_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    static void circle(Bits arr, int x, int y, int radius){",
+          "rule": "Circle center tile y.",
+          "used_by": [
+            "SourceGameState.source_fog_control_circle_state"
+          ]
+        },
+        "radius": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        int f = 1 - radius;",
+          "rule": "Circle radius in tiles; zero and negative radii follow the Java midpoint flow faithfully.",
+          "used_by": [
+            "SourceGameState.source_fog_control_circle_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlCircleProof",
+      "rule": "Source-backed FogControl.circle(Bits, int, int, int) state from FogControl.java."
+    },
+    "source_fog_control_circle_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_circle_state",
+      "source_slice": "N2718",
+      "keys": {
+        "bits": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        hline(arr, x - py, x + py, y - px);",
+          "rule": "The mutated bool Array copy after all hline spans are set.",
+          "used_by": [
+            "SourceGameState.source_fog_control_circle_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlCircleProof",
+      "rule": "Source-backed FogControl.circle(Bits, int, int, int) state from FogControl.java."
+    },
+    "source_fog_control_hline_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_hline_state",
+      "source_slice": "N2718",
+      "keys": {
+        "bits": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    static void hline(Bits arr, int x1, int x2, int y){",
+          "rule": "arc Bits as a bool Array, row-major index x + y*ww.",
+          "used_by": [
+            "SourceGameState.source_fog_control_hline_state"
+          ]
+        },
+        "ww": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(x1 >= ww) return;",
+          "rule": "Static FogControl.ww world width in tiles.",
+          "used_by": [
+            "SourceGameState.source_fog_control_hline_state"
+          ]
+        },
+        "wh": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(y < 0 || y >= wh) return;",
+          "rule": "Static FogControl.wh world height in tiles.",
+          "used_by": [
+            "SourceGameState.source_fog_control_hline_state"
+          ]
+        },
+        "x1": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    static void hline(Bits arr, int x1, int x2, int y){",
+          "rule": "Span start tile x, swapped with x2 when greater.",
+          "used_by": [
+            "SourceGameState.source_fog_control_hline_state"
+          ]
+        },
+        "x2": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    static void hline(Bits arr, int x1, int x2, int y){",
+          "rule": "Span end tile x, inclusive after clamping.",
+          "used_by": [
+            "SourceGameState.source_fog_control_hline_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(y < 0 || y >= wh) return;",
+          "rule": "Span row tile y; out-of-range rows return without changes.",
+          "used_by": [
+            "SourceGameState.source_fog_control_hline_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlHlineProof",
+      "rule": "Source-backed FogControl.hline(Bits, int, int, int) state from FogControl.java."
+    },
+    "source_fog_control_hline_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_hline_state",
+      "source_slice": "N2718",
+      "keys": {
+        "bits": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        arr.set(off + x1, off + x2);",
+          "rule": "The mutated bool Array copy after the clamped span is set.",
+          "used_by": [
+            "SourceGameState.source_fog_control_hline_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlHlineProof",
+      "rule": "Source-backed FogControl.hline(Bits, int, int, int) state from FogControl.java."
     }
   },
   "version": 1
