@@ -318595,6 +318595,84 @@
       },
       "runtime_proof": "/root/C08AdministrationForceSaveProof",
       "rule": "Source-backed Administration.forceSave() state from Administration.java."
+    },
+    "source_administration_ban_player_ip_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_ban_player_ip_state",
+      "source_slice": "N3024",
+      "keys": {
+        "ip": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public boolean banPlayerIP(String ip){",
+          "rule": "IP to add to bannedIPs.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_ip_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        for(PlayerInfo info : playerInfo.values()){",
+          "rule": "Administration state snapshot with banned_ips and PlayerInfo ips/banned fields; mutated in place.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_ip_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationBanPlayerIpProof",
+      "rule": "Source-backed Administration.banPlayerIP() state from Administration.java."
+    },
+    "source_administration_ban_player_ip_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_ban_player_ip_state",
+      "source_slice": "N3024",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        bannedIPs.add(ip);",
+          "rule": "Same state Dictionary after matching PlayerInfo entries are marked banned and IP is appended.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_ip_state"
+          ]
+        },
+        "modified": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        save();",
+          "rule": "Modified flag after a newly applied ban; duplicate bans preserve the prior flag.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_ip_state"
+          ]
+        },
+        "banned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return true;",
+          "rule": "Whether the IP was newly banned; duplicate IP returns false.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_ip_state"
+          ]
+        },
+        "event_fired": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        Events.fire(new PlayerIpBanEvent(ip));",
+          "rule": "Derived proof marker for the source PlayerIpBanEvent side effect.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_ban_player_ip_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationBanPlayerIpProof",
+      "rule": "Source-backed Administration.banPlayerIP() state from Administration.java."
     }
   },
   "version": 1

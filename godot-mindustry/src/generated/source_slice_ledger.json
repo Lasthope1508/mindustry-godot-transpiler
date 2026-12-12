@@ -142169,6 +142169,47 @@
         "The other five methods of the N3023 bundle are separate GD functions in the same slice, each with its own register script -- this script ports ONLY Administration.forceSave().",
         "CANONICAL-ONLY bundle (no java_source under /type/): no mirror contract is created in the type JSONs for N3023."
       ]
+    },
+    "N3024": {
+      "status": "done",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_class": "mindustry.net.Administration",
+      "java_method": "Administration.banPlayerIP(String)",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_ip_state",
+      "exact_exprs": [
+        "public class Administration{",
+        "    public boolean banPlayerIP(String ip){",
+        "        if(bannedIPs.contains(ip, false))",
+        "            return false;",
+        "        for(PlayerInfo info : playerInfo.values()){",
+        "            if(info.ips.contains(ip, false)){",
+        "                info.banned = true;",
+        "        bannedIPs.add(ip);",
+        "        save();",
+        "        Events.fire(new PlayerIpBanEvent(ip));",
+        "        return true;"
+      ],
+      "source_symbols": [
+        "source_administration_ban_player_ip_input.ip",
+        "source_administration_ban_player_ip_input.state",
+        "source_administration_ban_player_ip_result.state",
+        "source_administration_ban_player_ip_result.modified",
+        "source_administration_ban_player_ip_result.banned",
+        "source_administration_ban_player_ip_result.event_fired"
+      ],
+      "tests": [
+        "test_c08_administration_ban_player_ip_registration",
+        "test_all_c08_administration_ban_player_ip_input_evidence_is_exact",
+        "test_administration_ban_player_ip_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player_ip"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerIpProof",
+      "deferred_exprs": [
+        "Administration.banPlayerIP() source settings backend is represented by the persisted result flag; the Godot adapter does not write host Core.settings.",
+        "Administration.banPlayerIP() exact source expressions are registered and independently verified against Administration.java.",
+        "The remaining four Administration Tier-C methods are separate Windows slices and are not claimed by this register script.",
+        "CANONICAL-ONLY: no java_source is under /type/, so no mirror contract is created in the type JSONs."
+      ]
     }
   },
   "version": 1

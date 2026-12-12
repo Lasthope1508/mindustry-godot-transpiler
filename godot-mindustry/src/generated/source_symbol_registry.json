@@ -253173,6 +253173,102 @@
         "test_reference_graph_and_actual_c08_administration_force_save"
       ],
       "runtime_proof": "/root/C08AdministrationForceSaveProof"
+    },
+    "source_administration_ban_player_ip_input.ip": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_ip_state",
+      "godot_symbol": "source_administration_ban_player_ip_input.ip",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayerIP(String)",
+      "java_expr": "    public boolean banPlayerIP(String ip){",
+      "rule": "IP to add to bannedIPs.",
+      "tests": [
+        "test_c08_administration_ban_player_ip_registration",
+        "test_all_c08_administration_ban_player_ip_input_evidence_is_exact",
+        "test_administration_ban_player_ip_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player_ip"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerIpProof"
+    },
+    "source_administration_ban_player_ip_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_ip_state",
+      "godot_symbol": "source_administration_ban_player_ip_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayerIP(String)",
+      "java_expr": "        for(PlayerInfo info : playerInfo.values()){",
+      "rule": "Administration state snapshot with banned_ips and PlayerInfo ips/banned fields; mutated in place.",
+      "tests": [
+        "test_c08_administration_ban_player_ip_registration",
+        "test_all_c08_administration_ban_player_ip_input_evidence_is_exact",
+        "test_administration_ban_player_ip_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player_ip"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerIpProof"
+    },
+    "source_administration_ban_player_ip_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_ip_state",
+      "godot_symbol": "source_administration_ban_player_ip_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayerIP(String)",
+      "java_expr": "        bannedIPs.add(ip);",
+      "rule": "Same state Dictionary after matching PlayerInfo entries are marked banned and IP is appended.",
+      "tests": [
+        "test_c08_administration_ban_player_ip_registration",
+        "test_all_c08_administration_ban_player_ip_input_evidence_is_exact",
+        "test_administration_ban_player_ip_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player_ip"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerIpProof"
+    },
+    "source_administration_ban_player_ip_result.modified": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_ip_state",
+      "godot_symbol": "source_administration_ban_player_ip_result.modified",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayerIP(String)",
+      "java_expr": "        save();",
+      "rule": "Modified flag after a newly applied ban; duplicate bans preserve the prior flag.",
+      "tests": [
+        "test_c08_administration_ban_player_ip_registration",
+        "test_all_c08_administration_ban_player_ip_input_evidence_is_exact",
+        "test_administration_ban_player_ip_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player_ip"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerIpProof"
+    },
+    "source_administration_ban_player_ip_result.banned": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_ip_state",
+      "godot_symbol": "source_administration_ban_player_ip_result.banned",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayerIP(String)",
+      "java_expr": "        return true;",
+      "rule": "Whether the IP was newly banned; duplicate IP returns false.",
+      "tests": [
+        "test_c08_administration_ban_player_ip_registration",
+        "test_all_c08_administration_ban_player_ip_input_evidence_is_exact",
+        "test_administration_ban_player_ip_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player_ip"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerIpProof"
+    },
+    "source_administration_ban_player_ip_result.event_fired": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_ban_player_ip_state",
+      "godot_symbol": "source_administration_ban_player_ip_result.event_fired",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.banPlayerIP(String)",
+      "java_expr": "        Events.fire(new PlayerIpBanEvent(ip));",
+      "rule": "Derived proof marker for the source PlayerIpBanEvent side effect.",
+      "tests": [
+        "test_c08_administration_ban_player_ip_registration",
+        "test_all_c08_administration_ban_player_ip_input_evidence_is_exact",
+        "test_administration_ban_player_ip_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player_ip"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerIpProof"
     }
   },
   "version": 1

@@ -119407,6 +119407,26 @@
       ],
       "runtime_proof": "/root/C08AdministrationForceSaveProof",
       "rule": "Source-backed Administration.forceSave() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_ban_player_ip_state": {
+      "status": "active",
+      "source_slice": "N3024",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.banPlayerIP(String)",
+      "params": [
+        {"name": "ip", "type": "String", "schema": "source_administration_ban_player_ip_input.ip"},
+        {"name": "state", "type": "Dictionary", "schema": "source_administration_ban_player_ip_input.state"}
+      ],
+      "return_type": "Dictionary",
+      "return_keys": ["state", "modified", "banned", "event_fired"],
+      "tests": [
+        "test_c08_administration_ban_player_ip_registration",
+        "test_all_c08_administration_ban_player_ip_input_evidence_is_exact",
+        "test_administration_ban_player_ip_state",
+        "test_reference_graph_and_actual_c08_administration_ban_player_ip"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerIpProof",
+      "rule": "Source-backed Administration.banPlayerIP(String) state from Administration.java."
     }
   },
   "policy": {

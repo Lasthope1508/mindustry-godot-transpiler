@@ -659,6 +659,25 @@ static func source_administration_force_save_state(state: Dictionary) -> Diction
 		state["modified"] = false
 	return {"state": state, "modified": bool(state.get("modified", false)), "persisted": persisted}
 
+# Administration.banPlayerIP(String) (Administration.java:224-239): an
+# already-banned IP returns false without saving; otherwise every PlayerInfo
+# that has used the IP is marked banned, the IP is appended, save() marks the
+# state modified, and the source ban event is represented by event_fired.
+static func source_administration_ban_player_ip_state(ip: String, state: Dictionary) -> Dictionary:
+	var banned_ips: Array = state.get("banned_ips", [])
+	if banned_ips.has(ip):
+		return {"state": state, "modified": bool(state.get("modified", false)), "banned": false, "event_fired": false}
+	var player_info: Dictionary = state.get("player_info", {})
+	for key in player_info:
+		var info: Dictionary = player_info[key]
+		var ips: Array = info.get("ips", [])
+		if ips.has(ip):
+			info["banned"] = true
+	banned_ips.append(ip)
+	state["banned_ips"] = banned_ips
+	source_administration_save_state(state)
+	return {"state": state, "modified": true, "banned": true, "event_fired": true}
+
 # Administration player-info transforms (N2696,
 # C8-33 SLOT-B9). Frame extends the N2695 state
 # Dictionary with whitelist: Array and
