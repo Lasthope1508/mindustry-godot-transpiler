@@ -178,6 +178,37 @@ static func source_tech_node_add_planet_state(nodes: Array, root_index: int, pla
 		out[index]["shown_planets"] = planets
 	return {"nodes": out, "visited": visited}
 
+# TechTree.TechNode.setupRequirements (TechTree.java:167-174):
+# finished amounts arrive precomputed (settings read not
+# ported); settings absent zeroes every finished amount.
+# Null requirements throw like the Java length read.
+static func source_tech_node_setup_requirements_state(requirements: Variant, content_name: String, settings_present: bool, finished_amounts: Array) -> Dictionary:
+	if requirements == null:
+		return {"requirements": null, "finished_requirements": null, "settings_keys": [], "throws": true}
+	var req: Array = requirements.duplicate(true)
+	var finished: Array = []
+	var keys: Array = []
+	for i in req.size():
+		var item: String = str(req[i].get("item", ""))
+		keys.append("req-" + content_name + "-" + item)
+		var amount: int = int(finished_amounts[i]) if settings_present and i < finished_amounts.size() else 0
+		finished.append({"item": item, "amount": amount})
+	return {"requirements": req, "finished_requirements": finished, "settings_keys": keys, "throws": false}
+
+# TechTree.TechNode.reset (TechTree.java:178-183): zeroes
+# every finished amount, then save() as a descriptor flag
+# plus its req- keys; the settings write is not ported.
+# Null finished throws before save is reached.
+static func source_tech_node_reset_state(finished_requirements: Variant, content_name: String) -> Dictionary:
+	if finished_requirements == null:
+		return {"finished_requirements": null, "save_called": false, "settings_keys": [], "throws": true}
+	var out: Array = finished_requirements.duplicate(true)
+	var keys: Array = []
+	for stack in out:
+		stack["amount"] = 0
+		keys.append("req-" + content_name + "-" + str(stack.get("item", "")))
+	return {"finished_requirements": out, "save_called": true, "settings_keys": keys, "throws": false}
+
 # TechTree.TechNode.remove() (N2705, TechTree.java:186-191):
 # Removes only from all and from the parent children
 # list; own children and parent pointer stay. A root

@@ -1214,3 +1214,27 @@ static func source_map_objectives_quad_marker_set_pos_state(marker: Dictionary, 
 	_quad_marker_set_pos(vertices, i, x, y)
 	result["vertices"] = vertices
 	return {"marker": result}
+
+# MapObjectives.QuadMarker.setColor (MapObjectives.java:
+# 1368-1372): private in Java; index guarded 0..3, packed
+# color float bits into the vertex color slot, no NaN
+# guard on the color value itself.
+static func source_map_objectives_quad_marker_set_color_state(marker: Dictionary, i: int, c: float) -> Dictionary:
+	var result := marker.duplicate(true)
+	var vertices: Array = result.get("vertices", [])
+	if i >= 0 and i < 4:
+		vertices[i * 6 + 2] = _marker_color_float_bits(c)
+	result["vertices"] = vertices
+	return {"marker": result}
+
+
+# MapObjectives.QuadMarker.setUv (MapObjectives.java:
+# 1374-1388): private in Java; headless returns at once,
+# index guarded 0..3, region descriptor precomputed
+# (setTexture resolution included), map/clamp faithful.
+static func source_map_objectives_quad_marker_set_uv_state(marker: Dictionary, i: int, u: float, v: float, headless: bool, region: Dictionary) -> Dictionary:
+	var result := marker.duplicate(true)
+	var vertices: Array = result.get("vertices", [])
+	_quad_marker_set_uv(vertices, i, u, v, headless, region)
+	result["vertices"] = vertices
+	return {"marker": result}

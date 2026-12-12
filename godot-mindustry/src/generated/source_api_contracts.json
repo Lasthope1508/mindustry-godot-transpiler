@@ -122250,6 +122250,225 @@
       ],
       "runtime_proof": "/root/C08SectorInfoEachImportProof",
       "rule": "Source-backed SectorInfo.eachImport(Planet, Cons<Sector>) state from SectorInfo.java."
+    },
+    "SourceTechTreeState.source_tech_node_setup_requirements_state": {
+      "status": "active",
+      "source_slice": "N2727",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "source_method": "TechTree.TechNode.setupRequirements(ItemStack[])",
+      "params": [
+        {
+          "name": "requirements",
+          "type": "Variant",
+          "schema": "source_tech_node_setup_requirements_input.requirements"
+        },
+        {
+          "name": "content_name",
+          "type": "String",
+          "schema": "source_tech_node_setup_requirements_input.content_name"
+        },
+        {
+          "name": "settings_present",
+          "type": "bool",
+          "schema": "source_tech_node_setup_requirements_input.settings_present"
+        },
+        {
+          "name": "finished_amounts",
+          "type": "Array",
+          "schema": "source_tech_node_setup_requirements_input.finished_amounts"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "requirements",
+        "finished_requirements",
+        "settings_keys",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_tech_node_setup_requirements_registration",
+        "test_all_c08_tech_node_setup_requirements_input_evidence_is_exact",
+        "test_tech_node_setup_requirements_state",
+        "test_reference_graph_and_actual_c08_tech_node_setup_requirements"
+      ],
+      "runtime_proof": "/root/C08TechNodeSetupRequirementsProof",
+      "rule": "Source-backed TechTree.TechNode.setupRequirements(ItemStack[]) state from TechTree.java."
+    },
+    "SourceTechTreeState.source_tech_node_reset_state": {
+      "status": "active",
+      "source_slice": "N2727",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "source_method": "TechTree.TechNode.reset()",
+      "params": [
+        {
+          "name": "finished_requirements",
+          "type": "Variant",
+          "schema": "source_tech_node_reset_input.finished_requirements"
+        },
+        {
+          "name": "content_name",
+          "type": "String",
+          "schema": "source_tech_node_reset_input.content_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "finished_requirements",
+        "save_called",
+        "settings_keys",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_tech_node_reset_registration",
+        "test_all_c08_tech_node_reset_input_evidence_is_exact",
+        "test_tech_node_reset_state",
+        "test_reference_graph_and_actual_c08_tech_node_reset"
+      ],
+      "runtime_proof": "/root/C08TechNodeResetProof",
+      "rule": "Source-backed TechTree.TechNode.reset() state from TechTree.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_quad_marker_set_color_state": {
+      "status": "active",
+      "source_slice": "N2727",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.QuadMarker.setColor(int, double)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_quad_marker_set_color_input.marker"
+        },
+        {
+          "name": "i",
+          "type": "int",
+          "schema": "source_map_objectives_quad_marker_set_color_input.i"
+        },
+        {
+          "name": "c",
+          "type": "float",
+          "schema": "source_map_objectives_quad_marker_set_color_input.c"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker"
+      ],
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_color_registration",
+        "test_all_c08_map_objectives_quad_marker_set_color_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_color_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_color"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetColorProof",
+      "rule": "Source-backed MapObjectives.QuadMarker.setColor(int, double) state from MapObjectives.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_quad_marker_set_uv_state": {
+      "status": "active",
+      "source_slice": "N2727",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.QuadMarker.setUv(int, double, double)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_quad_marker_set_uv_input.marker"
+        },
+        {
+          "name": "i",
+          "type": "int",
+          "schema": "source_map_objectives_quad_marker_set_uv_input.i"
+        },
+        {
+          "name": "u",
+          "type": "float",
+          "schema": "source_map_objectives_quad_marker_set_uv_input.u"
+        },
+        {
+          "name": "v",
+          "type": "float",
+          "schema": "source_map_objectives_quad_marker_set_uv_input.v"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_map_objectives_quad_marker_set_uv_input.headless"
+        },
+        {
+          "name": "region",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_quad_marker_set_uv_input.region"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker"
+      ],
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_uv_registration",
+        "test_all_c08_map_objectives_quad_marker_set_uv_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_uv_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_uv"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetUvProof",
+      "rule": "Source-backed MapObjectives.QuadMarker.setUv(int, double, double) state from MapObjectives.java."
+    },
+    "SourceUniverseState.source_universe_clear_loadout_info_state": {
+      "status": "active",
+      "source_slice": "N2727",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "source_method": "Universe.clearLoadoutInfo()",
+      "params": [
+        {
+          "name": "last_loadout",
+          "type": "Variant",
+          "schema": "source_universe_clear_loadout_info_input.last_loadout"
+        },
+        {
+          "name": "last_launch_resources",
+          "type": "Variant",
+          "schema": "source_universe_clear_loadout_info_input.last_launch_resources"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "last_loadout",
+        "last_launch_resources",
+        "settings_removed"
+      ],
+      "tests": [
+        "test_c08_universe_clear_loadout_info_registration",
+        "test_all_c08_universe_clear_loadout_info_input_evidence_is_exact",
+        "test_universe_clear_loadout_info_state",
+        "test_reference_graph_and_actual_c08_universe_clear_loadout_info"
+      ],
+      "runtime_proof": "/root/C08UniverseClearLoadoutInfoProof",
+      "rule": "Source-backed Universe.clearLoadoutInfo() state from Universe.java."
+    },
+    "SourceUniverseState.source_universe_get_launch_resources_state": {
+      "status": "active",
+      "source_slice": "N2727",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "source_method": "Universe.getLaunchResources()",
+      "params": [
+        {
+          "name": "settings_value",
+          "type": "Variant",
+          "schema": "source_universe_get_launch_resources_input.settings_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "last_launch_resources",
+        "settings_key"
+      ],
+      "tests": [
+        "test_c08_universe_get_launch_resources_registration",
+        "test_all_c08_universe_get_launch_resources_input_evidence_is_exact",
+        "test_universe_get_launch_resources_state",
+        "test_reference_graph_and_actual_c08_universe_get_launch_resources"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLaunchResourcesProof",
+      "rule": "Source-backed Universe.getLaunchResources() state from Universe.java."
     }
   },
   "policy": {

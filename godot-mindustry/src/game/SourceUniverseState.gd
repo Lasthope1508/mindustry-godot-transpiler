@@ -20,6 +20,23 @@ static func source_universe_turn_state(turn: int) -> Dictionary:
 	return {"turn": turn}
 
 
+# Universe.clearLoadoutInfo (Universe.java:99-106):
+# lastLoadout nulled, launch resources replaced with a
+# fresh empty seq, four settings keys removed as a
+# descriptor list in Java order.
+static func source_universe_clear_loadout_info_state(last_loadout: Variant, last_launch_resources: Variant) -> Dictionary:
+	return {"last_loadout": null, "last_launch_resources": {"values": []}, "settings_removed": ["launch-resources-seq", "lastloadout-core-shard", "lastloadout-core-nucleus", "lastloadout-core-foundation"]}
+
+
+# Universe.getLaunchResources (Universe.java:108-111):
+# the settings-json parse result arrives precomputed;
+# an absent key yields a fresh empty seq. The field is
+# set and returned as the same descriptor.
+static func source_universe_get_launch_resources_state(settings_value: Variant) -> Dictionary:
+	var resources: Dictionary = settings_value if settings_value != null else {"values": []}
+	return {"last_launch_resources": resources, "settings_key": "launch-resources-seq"}
+
+
 # Universe.updateLoadout(CoreBlock) (Universe.java:119-121):
 #     public void updateLoadout(CoreBlock block){
 #         updateLoadout(block, new Schematic(Seq.with(new Stile(block, 0, 0, null, (byte)0)), new StringMap(), block.size, block.size));

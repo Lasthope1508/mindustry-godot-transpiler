@@ -323560,6 +323560,444 @@
       },
       "runtime_proof": "/root/C08SectorInfoEachImportProof",
       "rule": "Source-backed SectorInfo.eachImport(Planet, Cons<Sector>) state from SectorInfo.java."
+    },
+    "source_tech_node_setup_requirements_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_node_setup_requirements_state",
+      "source_slice": "N2727",
+      "keys": {
+        "requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        public void setupRequirements(ItemStack[] requirements){",
+          "rule": "Requirement stack descriptors {item,amount} in Java array order; null models a null array (NPE).",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_setup_requirements_state"
+          ]
+        },
+        "content_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "                finishedRequirements[i] = new ItemStack(requirements[i].item, Core.settings == null ? 0 : Core.settings.getInt(\"req-\" + content.name + \"-\" + requirements[i].item.name));",
+          "rule": "content.name used in the settings key.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_setup_requirements_state"
+          ]
+        },
+        "settings_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "                finishedRequirements[i] = new ItemStack(requirements[i].item, Core.settings == null ? 0 : Core.settings.getInt(\"req-\" + content.name + \"-\" + requirements[i].item.name));",
+          "rule": "Core.settings != null; when false every finished amount is 0.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_setup_requirements_state"
+          ]
+        },
+        "finished_amounts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "                finishedRequirements[i] = new ItemStack(requirements[i].item, Core.settings == null ? 0 : Core.settings.getInt(\"req-\" + content.name + \"-\" + requirements[i].item.name));",
+          "rule": "Precomputed Core.settings.getInt result per requirement, parallel to requirements; settings read itself is not ported.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_setup_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechNodeSetupRequirementsProof",
+      "rule": "Source-backed TechTree.TechNode.setupRequirements(ItemStack[]) state from TechTree.java."
+    },
+    "source_tech_node_setup_requirements_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_node_setup_requirements_state",
+      "source_slice": "N2727",
+      "keys": {
+        "requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            this.requirements = requirements;",
+          "rule": "The requirements field after assignment (deep copy of the frame list).",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_setup_requirements_state"
+          ]
+        },
+        "finished_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            this.finishedRequirements = new ItemStack[requirements.length];",
+          "rule": "Finished stack descriptors {item,amount}, one per requirement.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_setup_requirements_state"
+          ]
+        },
+        "settings_keys": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "                finishedRequirements[i] = new ItemStack(requirements[i].item, Core.settings == null ? 0 : Core.settings.getInt(\"req-\" + content.name + \"-\" + requirements[i].item.name));",
+          "rule": "Settings keys read, in requirement order.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_setup_requirements_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        public void setupRequirements(ItemStack[] requirements){",
+          "rule": "True when requirements is null (Java NPE at requirements.length).",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_setup_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechNodeSetupRequirementsProof",
+      "rule": "Source-backed TechTree.TechNode.setupRequirements(ItemStack[]) state from TechTree.java."
+    },
+    "source_tech_node_reset_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_node_reset_state",
+      "source_slice": "N2727",
+      "keys": {
+        "finished_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            for(ItemStack stack : finishedRequirements){",
+          "rule": "Finished stack descriptors {item,amount}; null models a null array (NPE before save).",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_reset_state"
+          ]
+        },
+        "content_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            save();",
+          "rule": "content.name used by the save() settings keys; save() itself is a descriptor flag, not ported.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_reset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechNodeResetProof",
+      "rule": "Source-backed TechTree.TechNode.reset() state from TechTree.java."
+    },
+    "source_tech_node_reset_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_node_reset_state",
+      "source_slice": "N2727",
+      "keys": {
+        "finished_requirements": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "                stack.amount = 0;",
+          "rule": "Finished stacks with every amount zeroed.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_reset_state"
+          ]
+        },
+        "save_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            save();",
+          "rule": "True when save() is reached (descriptor; the settings write is not ported).",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_reset_state"
+          ]
+        },
+        "settings_keys": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            save();",
+          "rule": "req- settings keys save() would flush, in finished order.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_reset_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "        public void reset(){",
+          "rule": "True when finished_requirements is null.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_reset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechNodeResetProof",
+      "rule": "Source-backed TechTree.TechNode.reset() state from TechTree.java."
+    },
+    "source_map_objectives_quad_marker_set_color_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_color_state",
+      "source_slice": "N2727",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        private void setColor(int i, double c){",
+          "rule": "Marker descriptor with a 24-float vertices list (N2721 frame).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_color_state"
+          ]
+        },
+        "i": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(i >= 0 && i < 4){",
+          "rule": "Vertex index; Java guards 0..3.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_color_state"
+          ]
+        },
+        "c": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                vertices[i * 6 + 2] = Tmp.c1.fromDouble(c).toFloatBits();",
+          "rule": "Packed color double; fromDouble/toFloatBits modeled as in N2721.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetColorProof",
+      "rule": "Source-backed MapObjectives.QuadMarker.setColor(int, double) state from MapObjectives.java."
+    },
+    "source_map_objectives_quad_marker_set_color_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_color_state",
+      "source_slice": "N2727",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                vertices[i * 6 + 2] = Tmp.c1.fromDouble(c).toFloatBits();",
+          "rule": "Marker with vertices[i*6+2] set to the packed color float bits when i is in range.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetColorProof",
+      "rule": "Source-backed MapObjectives.QuadMarker.setColor(int, double) state from MapObjectives.java."
+    },
+    "source_map_objectives_quad_marker_set_uv_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_uv_state",
+      "source_slice": "N2727",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        private void setUv(int i, double u, double v){",
+          "rule": "Marker descriptor with a 24-float vertices list (N2721 frame).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_uv_state"
+          ]
+        },
+        "i": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(i >= 0 && i < 4){",
+          "rule": "Vertex index; Java guards 0..3.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_uv_state"
+          ]
+        },
+        "u": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                    vertices[i * 6 + 3] = Mathf.map(clampU ? Mathf.clamp((float)u) : (float)u, fetchedRegion.u, fetchedRegion.u2);",
+          "rule": "U coordinate; NaN skips the u leg.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_uv_state"
+          ]
+        },
+        "v": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                    vertices[i * 6 + 4] = Mathf.map(clampV ? 1 - Mathf.clamp((float)v) : 1 - (float)v, fetchedRegion.v, fetchedRegion.v2);",
+          "rule": "V coordinate, flipped as 1-v; NaN skips the v leg.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_uv_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(headless) return;",
+          "rule": "Headless flag; Java returns at once.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_uv_state"
+          ]
+        },
+        "region": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                    boolean clampU = fetchedRegion.texture.getUWrap() != TextureWrap.mirroredRepeat && fetchedRegion.texture.getUWrap() != TextureWrap.repeat;",
+          "rule": "Fetched-region descriptor {u,u2,v,v2,clamp_u,clamp_v} precomputed, including setTexture resolution.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_uv_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetUvProof",
+      "rule": "Source-backed MapObjectives.QuadMarker.setUv(int, double, double) state from MapObjectives.java."
+    },
+    "source_map_objectives_quad_marker_set_uv_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_uv_state",
+      "source_slice": "N2727",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                    vertices[i * 6 + 3] = Mathf.map(clampU ? Mathf.clamp((float)u) : (float)u, fetchedRegion.u, fetchedRegion.u2);",
+          "rule": "Marker with uv slots mapped into the region (Mathf.map/clamp faithful).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_uv_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetUvProof",
+      "rule": "Source-backed MapObjectives.QuadMarker.setUv(int, double, double) state from MapObjectives.java."
+    },
+    "source_universe_clear_loadout_info_input": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_clear_loadout_info_state",
+      "source_slice": "N2727",
+      "keys": {
+        "last_loadout": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        lastLoadout = null;",
+          "rule": "Current lastLoadout descriptor (any value; Java overwrites it).",
+          "used_by": [
+            "SourceUniverseState.source_universe_clear_loadout_info_state"
+          ]
+        },
+        "last_launch_resources": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        lastLaunchResources = new ItemSeq();",
+          "rule": "Current lastLaunchResources descriptor (any value; Java replaces it).",
+          "used_by": [
+            "SourceUniverseState.source_universe_clear_loadout_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseClearLoadoutInfoProof",
+      "rule": "Source-backed Universe.clearLoadoutInfo() state from Universe.java."
+    },
+    "source_universe_clear_loadout_info_result": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_clear_loadout_info_state",
+      "source_slice": "N2727",
+      "keys": {
+        "last_loadout": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        lastLoadout = null;",
+          "rule": "Always null after the call.",
+          "used_by": [
+            "SourceUniverseState.source_universe_clear_loadout_info_state"
+          ]
+        },
+        "last_launch_resources": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        lastLaunchResources = new ItemSeq();",
+          "rule": "A fresh empty ItemSeq descriptor {values: []}.",
+          "used_by": [
+            "SourceUniverseState.source_universe_clear_loadout_info_state"
+          ]
+        },
+        "settings_removed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        Core.settings.remove(\"launch-resources-seq\");",
+          "rule": "Settings keys removed, in Java order (descriptor; settings write not ported).",
+          "used_by": [
+            "SourceUniverseState.source_universe_clear_loadout_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseClearLoadoutInfoProof",
+      "rule": "Source-backed Universe.clearLoadoutInfo() state from Universe.java."
+    },
+    "source_universe_get_launch_resources_input": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_get_launch_resources_state",
+      "source_slice": "N2727",
+      "keys": {
+        "settings_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        lastLaunchResources = Core.settings.getJson(\"launch-resources-seq\", ItemSeq.class, ItemSeq::new);",
+          "rule": "Precomputed settings-json parse result (ItemSeq descriptor {values:[...]}), or null when the key is absent; JsonIO parsing (F2) is not ported.",
+          "used_by": [
+            "SourceUniverseState.source_universe_get_launch_resources_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseGetLaunchResourcesProof",
+      "rule": "Source-backed Universe.getLaunchResources() state from Universe.java."
+    },
+    "source_universe_get_launch_resources_result": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_get_launch_resources_state",
+      "source_slice": "N2727",
+      "keys": {
+        "last_launch_resources": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        return lastLaunchResources;",
+          "rule": "The field after assignment, also the return value; empty ItemSeq when absent.",
+          "used_by": [
+            "SourceUniverseState.source_universe_get_launch_resources_state"
+          ]
+        },
+        "settings_key": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        lastLaunchResources = Core.settings.getJson(\"launch-resources-seq\", ItemSeq.class, ItemSeq::new);",
+          "rule": "The settings key read.",
+          "used_by": [
+            "SourceUniverseState.source_universe_get_launch_resources_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseGetLaunchResourcesProof",
+      "rule": "Source-backed Universe.getLaunchResources() state from Universe.java."
     }
   },
   "version": 1

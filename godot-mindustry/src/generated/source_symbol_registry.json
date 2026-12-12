@@ -257898,6 +257898,534 @@
         "test_reference_graph_and_actual_c08_sector_info_each_import"
       ],
       "runtime_proof": "/root/C08SectorInfoEachImportProof"
+    },
+    "source_tech_node_setup_requirements_input.requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_setup_requirements_state",
+      "godot_symbol": "source_tech_node_setup_requirements_input.requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.setupRequirements(ItemStack[])",
+      "java_expr": "        public void setupRequirements(ItemStack[] requirements){",
+      "rule": "Requirement stack descriptors {item,amount} in Java array order; null models a null array (NPE).",
+      "tests": [
+        "test_c08_tech_node_setup_requirements_registration",
+        "test_all_c08_tech_node_setup_requirements_input_evidence_is_exact",
+        "test_tech_node_setup_requirements_state",
+        "test_reference_graph_and_actual_c08_tech_node_setup_requirements"
+      ],
+      "runtime_proof": "/root/C08TechNodeSetupRequirementsProof"
+    },
+    "source_tech_node_setup_requirements_input.content_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_setup_requirements_state",
+      "godot_symbol": "source_tech_node_setup_requirements_input.content_name",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.setupRequirements(ItemStack[])",
+      "java_expr": "                finishedRequirements[i] = new ItemStack(requirements[i].item, Core.settings == null ? 0 : Core.settings.getInt(\"req-\" + content.name + \"-\" + requirements[i].item.name));",
+      "rule": "content.name used in the settings key.",
+      "tests": [
+        "test_c08_tech_node_setup_requirements_registration",
+        "test_all_c08_tech_node_setup_requirements_input_evidence_is_exact",
+        "test_tech_node_setup_requirements_state",
+        "test_reference_graph_and_actual_c08_tech_node_setup_requirements"
+      ],
+      "runtime_proof": "/root/C08TechNodeSetupRequirementsProof"
+    },
+    "source_tech_node_setup_requirements_input.settings_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_setup_requirements_state",
+      "godot_symbol": "source_tech_node_setup_requirements_input.settings_present",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.setupRequirements(ItemStack[])",
+      "java_expr": "                finishedRequirements[i] = new ItemStack(requirements[i].item, Core.settings == null ? 0 : Core.settings.getInt(\"req-\" + content.name + \"-\" + requirements[i].item.name));",
+      "rule": "Core.settings != null; when false every finished amount is 0.",
+      "tests": [
+        "test_c08_tech_node_setup_requirements_registration",
+        "test_all_c08_tech_node_setup_requirements_input_evidence_is_exact",
+        "test_tech_node_setup_requirements_state",
+        "test_reference_graph_and_actual_c08_tech_node_setup_requirements"
+      ],
+      "runtime_proof": "/root/C08TechNodeSetupRequirementsProof"
+    },
+    "source_tech_node_setup_requirements_input.finished_amounts": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_setup_requirements_state",
+      "godot_symbol": "source_tech_node_setup_requirements_input.finished_amounts",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.setupRequirements(ItemStack[])",
+      "java_expr": "                finishedRequirements[i] = new ItemStack(requirements[i].item, Core.settings == null ? 0 : Core.settings.getInt(\"req-\" + content.name + \"-\" + requirements[i].item.name));",
+      "rule": "Precomputed Core.settings.getInt result per requirement, parallel to requirements; settings read itself is not ported.",
+      "tests": [
+        "test_c08_tech_node_setup_requirements_registration",
+        "test_all_c08_tech_node_setup_requirements_input_evidence_is_exact",
+        "test_tech_node_setup_requirements_state",
+        "test_reference_graph_and_actual_c08_tech_node_setup_requirements"
+      ],
+      "runtime_proof": "/root/C08TechNodeSetupRequirementsProof"
+    },
+    "source_tech_node_setup_requirements_result.requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_setup_requirements_state",
+      "godot_symbol": "source_tech_node_setup_requirements_result.requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.setupRequirements(ItemStack[])",
+      "java_expr": "            this.requirements = requirements;",
+      "rule": "The requirements field after assignment (deep copy of the frame list).",
+      "tests": [
+        "test_c08_tech_node_setup_requirements_registration",
+        "test_all_c08_tech_node_setup_requirements_input_evidence_is_exact",
+        "test_tech_node_setup_requirements_state",
+        "test_reference_graph_and_actual_c08_tech_node_setup_requirements"
+      ],
+      "runtime_proof": "/root/C08TechNodeSetupRequirementsProof"
+    },
+    "source_tech_node_setup_requirements_result.finished_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_setup_requirements_state",
+      "godot_symbol": "source_tech_node_setup_requirements_result.finished_requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.setupRequirements(ItemStack[])",
+      "java_expr": "            this.finishedRequirements = new ItemStack[requirements.length];",
+      "rule": "Finished stack descriptors {item,amount}, one per requirement.",
+      "tests": [
+        "test_c08_tech_node_setup_requirements_registration",
+        "test_all_c08_tech_node_setup_requirements_input_evidence_is_exact",
+        "test_tech_node_setup_requirements_state",
+        "test_reference_graph_and_actual_c08_tech_node_setup_requirements"
+      ],
+      "runtime_proof": "/root/C08TechNodeSetupRequirementsProof"
+    },
+    "source_tech_node_setup_requirements_result.settings_keys": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_setup_requirements_state",
+      "godot_symbol": "source_tech_node_setup_requirements_result.settings_keys",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.setupRequirements(ItemStack[])",
+      "java_expr": "                finishedRequirements[i] = new ItemStack(requirements[i].item, Core.settings == null ? 0 : Core.settings.getInt(\"req-\" + content.name + \"-\" + requirements[i].item.name));",
+      "rule": "Settings keys read, in requirement order.",
+      "tests": [
+        "test_c08_tech_node_setup_requirements_registration",
+        "test_all_c08_tech_node_setup_requirements_input_evidence_is_exact",
+        "test_tech_node_setup_requirements_state",
+        "test_reference_graph_and_actual_c08_tech_node_setup_requirements"
+      ],
+      "runtime_proof": "/root/C08TechNodeSetupRequirementsProof"
+    },
+    "source_tech_node_setup_requirements_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_setup_requirements_state",
+      "godot_symbol": "source_tech_node_setup_requirements_result.throws",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.setupRequirements(ItemStack[])",
+      "java_expr": "        public void setupRequirements(ItemStack[] requirements){",
+      "rule": "True when requirements is null (Java NPE at requirements.length).",
+      "tests": [
+        "test_c08_tech_node_setup_requirements_registration",
+        "test_all_c08_tech_node_setup_requirements_input_evidence_is_exact",
+        "test_tech_node_setup_requirements_state",
+        "test_reference_graph_and_actual_c08_tech_node_setup_requirements"
+      ],
+      "runtime_proof": "/root/C08TechNodeSetupRequirementsProof"
+    },
+    "source_tech_node_reset_input.finished_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_reset_state",
+      "godot_symbol": "source_tech_node_reset_input.finished_requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.reset()",
+      "java_expr": "            for(ItemStack stack : finishedRequirements){",
+      "rule": "Finished stack descriptors {item,amount}; null models a null array (NPE before save).",
+      "tests": [
+        "test_c08_tech_node_reset_registration",
+        "test_all_c08_tech_node_reset_input_evidence_is_exact",
+        "test_tech_node_reset_state",
+        "test_reference_graph_and_actual_c08_tech_node_reset"
+      ],
+      "runtime_proof": "/root/C08TechNodeResetProof"
+    },
+    "source_tech_node_reset_input.content_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_reset_state",
+      "godot_symbol": "source_tech_node_reset_input.content_name",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.reset()",
+      "java_expr": "            save();",
+      "rule": "content.name used by the save() settings keys; save() itself is a descriptor flag, not ported.",
+      "tests": [
+        "test_c08_tech_node_reset_registration",
+        "test_all_c08_tech_node_reset_input_evidence_is_exact",
+        "test_tech_node_reset_state",
+        "test_reference_graph_and_actual_c08_tech_node_reset"
+      ],
+      "runtime_proof": "/root/C08TechNodeResetProof"
+    },
+    "source_tech_node_reset_result.finished_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_reset_state",
+      "godot_symbol": "source_tech_node_reset_result.finished_requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.reset()",
+      "java_expr": "                stack.amount = 0;",
+      "rule": "Finished stacks with every amount zeroed.",
+      "tests": [
+        "test_c08_tech_node_reset_registration",
+        "test_all_c08_tech_node_reset_input_evidence_is_exact",
+        "test_tech_node_reset_state",
+        "test_reference_graph_and_actual_c08_tech_node_reset"
+      ],
+      "runtime_proof": "/root/C08TechNodeResetProof"
+    },
+    "source_tech_node_reset_result.save_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_reset_state",
+      "godot_symbol": "source_tech_node_reset_result.save_called",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.reset()",
+      "java_expr": "            save();",
+      "rule": "True when save() is reached (descriptor; the settings write is not ported).",
+      "tests": [
+        "test_c08_tech_node_reset_registration",
+        "test_all_c08_tech_node_reset_input_evidence_is_exact",
+        "test_tech_node_reset_state",
+        "test_reference_graph_and_actual_c08_tech_node_reset"
+      ],
+      "runtime_proof": "/root/C08TechNodeResetProof"
+    },
+    "source_tech_node_reset_result.settings_keys": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_reset_state",
+      "godot_symbol": "source_tech_node_reset_result.settings_keys",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.reset()",
+      "java_expr": "            save();",
+      "rule": "req- settings keys save() would flush, in finished order.",
+      "tests": [
+        "test_c08_tech_node_reset_registration",
+        "test_all_c08_tech_node_reset_input_evidence_is_exact",
+        "test_tech_node_reset_state",
+        "test_reference_graph_and_actual_c08_tech_node_reset"
+      ],
+      "runtime_proof": "/root/C08TechNodeResetProof"
+    },
+    "source_tech_node_reset_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_reset_state",
+      "godot_symbol": "source_tech_node_reset_result.throws",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.reset()",
+      "java_expr": "        public void reset(){",
+      "rule": "True when finished_requirements is null.",
+      "tests": [
+        "test_c08_tech_node_reset_registration",
+        "test_all_c08_tech_node_reset_input_evidence_is_exact",
+        "test_tech_node_reset_state",
+        "test_reference_graph_and_actual_c08_tech_node_reset"
+      ],
+      "runtime_proof": "/root/C08TechNodeResetProof"
+    },
+    "source_map_objectives_quad_marker_set_color_input.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_color_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_color_input.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setColor(int, double)",
+      "java_expr": "        private void setColor(int i, double c){",
+      "rule": "Marker descriptor with a 24-float vertices list (N2721 frame).",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_color_registration",
+        "test_all_c08_map_objectives_quad_marker_set_color_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_color_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_color"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetColorProof"
+    },
+    "source_map_objectives_quad_marker_set_color_input.i": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_color_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_color_input.i",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setColor(int, double)",
+      "java_expr": "            if(i >= 0 && i < 4){",
+      "rule": "Vertex index; Java guards 0..3.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_color_registration",
+        "test_all_c08_map_objectives_quad_marker_set_color_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_color_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_color"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetColorProof"
+    },
+    "source_map_objectives_quad_marker_set_color_input.c": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_color_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_color_input.c",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setColor(int, double)",
+      "java_expr": "                vertices[i * 6 + 2] = Tmp.c1.fromDouble(c).toFloatBits();",
+      "rule": "Packed color double; fromDouble/toFloatBits modeled as in N2721.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_color_registration",
+        "test_all_c08_map_objectives_quad_marker_set_color_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_color_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_color"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetColorProof"
+    },
+    "source_map_objectives_quad_marker_set_color_result.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_color_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_color_result.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setColor(int, double)",
+      "java_expr": "                vertices[i * 6 + 2] = Tmp.c1.fromDouble(c).toFloatBits();",
+      "rule": "Marker with vertices[i*6+2] set to the packed color float bits when i is in range.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_color_registration",
+        "test_all_c08_map_objectives_quad_marker_set_color_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_color_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_color"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetColorProof"
+    },
+    "source_map_objectives_quad_marker_set_uv_input.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_uv_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_uv_input.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setUv(int, double, double)",
+      "java_expr": "        private void setUv(int i, double u, double v){",
+      "rule": "Marker descriptor with a 24-float vertices list (N2721 frame).",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_uv_registration",
+        "test_all_c08_map_objectives_quad_marker_set_uv_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_uv_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_uv"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetUvProof"
+    },
+    "source_map_objectives_quad_marker_set_uv_input.i": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_uv_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_uv_input.i",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setUv(int, double, double)",
+      "java_expr": "            if(i >= 0 && i < 4){",
+      "rule": "Vertex index; Java guards 0..3.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_uv_registration",
+        "test_all_c08_map_objectives_quad_marker_set_uv_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_uv_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_uv"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetUvProof"
+    },
+    "source_map_objectives_quad_marker_set_uv_input.u": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_uv_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_uv_input.u",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setUv(int, double, double)",
+      "java_expr": "                    vertices[i * 6 + 3] = Mathf.map(clampU ? Mathf.clamp((float)u) : (float)u, fetchedRegion.u, fetchedRegion.u2);",
+      "rule": "U coordinate; NaN skips the u leg.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_uv_registration",
+        "test_all_c08_map_objectives_quad_marker_set_uv_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_uv_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_uv"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetUvProof"
+    },
+    "source_map_objectives_quad_marker_set_uv_input.v": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_uv_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_uv_input.v",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setUv(int, double, double)",
+      "java_expr": "                    vertices[i * 6 + 4] = Mathf.map(clampV ? 1 - Mathf.clamp((float)v) : 1 - (float)v, fetchedRegion.v, fetchedRegion.v2);",
+      "rule": "V coordinate, flipped as 1-v; NaN skips the v leg.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_uv_registration",
+        "test_all_c08_map_objectives_quad_marker_set_uv_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_uv_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_uv"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetUvProof"
+    },
+    "source_map_objectives_quad_marker_set_uv_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_uv_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_uv_input.headless",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setUv(int, double, double)",
+      "java_expr": "            if(headless) return;",
+      "rule": "Headless flag; Java returns at once.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_uv_registration",
+        "test_all_c08_map_objectives_quad_marker_set_uv_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_uv_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_uv"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetUvProof"
+    },
+    "source_map_objectives_quad_marker_set_uv_input.region": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_uv_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_uv_input.region",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setUv(int, double, double)",
+      "java_expr": "                    boolean clampU = fetchedRegion.texture.getUWrap() != TextureWrap.mirroredRepeat && fetchedRegion.texture.getUWrap() != TextureWrap.repeat;",
+      "rule": "Fetched-region descriptor {u,u2,v,v2,clamp_u,clamp_v} precomputed, including setTexture resolution.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_uv_registration",
+        "test_all_c08_map_objectives_quad_marker_set_uv_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_uv_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_uv"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetUvProof"
+    },
+    "source_map_objectives_quad_marker_set_uv_result.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_uv_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_uv_result.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setUv(int, double, double)",
+      "java_expr": "                    vertices[i * 6 + 3] = Mathf.map(clampU ? Mathf.clamp((float)u) : (float)u, fetchedRegion.u, fetchedRegion.u2);",
+      "rule": "Marker with uv slots mapped into the region (Mathf.map/clamp faithful).",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_uv_registration",
+        "test_all_c08_map_objectives_quad_marker_set_uv_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_uv_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_uv"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetUvProof"
+    },
+    "source_universe_clear_loadout_info_input.last_loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_clear_loadout_info_state",
+      "godot_symbol": "source_universe_clear_loadout_info_input.last_loadout",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.clearLoadoutInfo()",
+      "java_expr": "        lastLoadout = null;",
+      "rule": "Current lastLoadout descriptor (any value; Java overwrites it).",
+      "tests": [
+        "test_c08_universe_clear_loadout_info_registration",
+        "test_all_c08_universe_clear_loadout_info_input_evidence_is_exact",
+        "test_universe_clear_loadout_info_state",
+        "test_reference_graph_and_actual_c08_universe_clear_loadout_info"
+      ],
+      "runtime_proof": "/root/C08UniverseClearLoadoutInfoProof"
+    },
+    "source_universe_clear_loadout_info_input.last_launch_resources": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_clear_loadout_info_state",
+      "godot_symbol": "source_universe_clear_loadout_info_input.last_launch_resources",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.clearLoadoutInfo()",
+      "java_expr": "        lastLaunchResources = new ItemSeq();",
+      "rule": "Current lastLaunchResources descriptor (any value; Java replaces it).",
+      "tests": [
+        "test_c08_universe_clear_loadout_info_registration",
+        "test_all_c08_universe_clear_loadout_info_input_evidence_is_exact",
+        "test_universe_clear_loadout_info_state",
+        "test_reference_graph_and_actual_c08_universe_clear_loadout_info"
+      ],
+      "runtime_proof": "/root/C08UniverseClearLoadoutInfoProof"
+    },
+    "source_universe_clear_loadout_info_result.last_loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_clear_loadout_info_state",
+      "godot_symbol": "source_universe_clear_loadout_info_result.last_loadout",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.clearLoadoutInfo()",
+      "java_expr": "        lastLoadout = null;",
+      "rule": "Always null after the call.",
+      "tests": [
+        "test_c08_universe_clear_loadout_info_registration",
+        "test_all_c08_universe_clear_loadout_info_input_evidence_is_exact",
+        "test_universe_clear_loadout_info_state",
+        "test_reference_graph_and_actual_c08_universe_clear_loadout_info"
+      ],
+      "runtime_proof": "/root/C08UniverseClearLoadoutInfoProof"
+    },
+    "source_universe_clear_loadout_info_result.last_launch_resources": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_clear_loadout_info_state",
+      "godot_symbol": "source_universe_clear_loadout_info_result.last_launch_resources",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.clearLoadoutInfo()",
+      "java_expr": "        lastLaunchResources = new ItemSeq();",
+      "rule": "A fresh empty ItemSeq descriptor {values: []}.",
+      "tests": [
+        "test_c08_universe_clear_loadout_info_registration",
+        "test_all_c08_universe_clear_loadout_info_input_evidence_is_exact",
+        "test_universe_clear_loadout_info_state",
+        "test_reference_graph_and_actual_c08_universe_clear_loadout_info"
+      ],
+      "runtime_proof": "/root/C08UniverseClearLoadoutInfoProof"
+    },
+    "source_universe_clear_loadout_info_result.settings_removed": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_clear_loadout_info_state",
+      "godot_symbol": "source_universe_clear_loadout_info_result.settings_removed",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.clearLoadoutInfo()",
+      "java_expr": "        Core.settings.remove(\"launch-resources-seq\");",
+      "rule": "Settings keys removed, in Java order (descriptor; settings write not ported).",
+      "tests": [
+        "test_c08_universe_clear_loadout_info_registration",
+        "test_all_c08_universe_clear_loadout_info_input_evidence_is_exact",
+        "test_universe_clear_loadout_info_state",
+        "test_reference_graph_and_actual_c08_universe_clear_loadout_info"
+      ],
+      "runtime_proof": "/root/C08UniverseClearLoadoutInfoProof"
+    },
+    "source_universe_get_launch_resources_input.settings_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_get_launch_resources_state",
+      "godot_symbol": "source_universe_get_launch_resources_input.settings_value",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.getLaunchResources()",
+      "java_expr": "        lastLaunchResources = Core.settings.getJson(\"launch-resources-seq\", ItemSeq.class, ItemSeq::new);",
+      "rule": "Precomputed settings-json parse result (ItemSeq descriptor {values:[...]}), or null when the key is absent; JsonIO parsing (F2) is not ported.",
+      "tests": [
+        "test_c08_universe_get_launch_resources_registration",
+        "test_all_c08_universe_get_launch_resources_input_evidence_is_exact",
+        "test_universe_get_launch_resources_state",
+        "test_reference_graph_and_actual_c08_universe_get_launch_resources"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLaunchResourcesProof"
+    },
+    "source_universe_get_launch_resources_result.last_launch_resources": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_get_launch_resources_state",
+      "godot_symbol": "source_universe_get_launch_resources_result.last_launch_resources",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.getLaunchResources()",
+      "java_expr": "        return lastLaunchResources;",
+      "rule": "The field after assignment, also the return value; empty ItemSeq when absent.",
+      "tests": [
+        "test_c08_universe_get_launch_resources_registration",
+        "test_all_c08_universe_get_launch_resources_input_evidence_is_exact",
+        "test_universe_get_launch_resources_state",
+        "test_reference_graph_and_actual_c08_universe_get_launch_resources"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLaunchResourcesProof"
+    },
+    "source_universe_get_launch_resources_result.settings_key": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_get_launch_resources_state",
+      "godot_symbol": "source_universe_get_launch_resources_result.settings_key",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.getLaunchResources()",
+      "java_expr": "        lastLaunchResources = Core.settings.getJson(\"launch-resources-seq\", ItemSeq.class, ItemSeq::new);",
+      "rule": "The settings key read.",
+      "tests": [
+        "test_c08_universe_get_launch_resources_registration",
+        "test_all_c08_universe_get_launch_resources_input_evidence_is_exact",
+        "test_universe_get_launch_resources_state",
+        "test_reference_graph_and_actual_c08_universe_get_launch_resources"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLaunchResourcesProof"
     }
   },
   "version": 1
