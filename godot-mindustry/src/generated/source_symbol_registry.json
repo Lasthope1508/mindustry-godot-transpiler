@@ -250650,6 +250650,326 @@
         "test_reference_graph_and_actual_c08_type_io_write_status"
       ],
       "runtime_proof": "/root/C08TypeIOWriteStatusProof"
+    },
+    "source_type_io_write_client_plans_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_client_plans_state",
+      "godot_symbol": "source_type_io_write_client_plans_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeClientPlans(Writes, ClientBuildPlans)",
+      "java_expr": "        if(plans == null){",
+      "rule": "Frame input for TypeIO.writeClientPlans(Writes, ClientBuildPlans): true models null plans",
+      "tests": [
+        "test_c08_type_io_write_client_plans_registration",
+        "test_all_c08_type_io_write_client_plans_input_evidence_is_exact",
+        "test_type_io_write_client_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_write_client_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteClientPlansProof"
+    },
+    "source_type_io_write_client_plans_state_input.plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_client_plans_state",
+      "godot_symbol": "source_type_io_write_client_plans_state_input.plans",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeClientPlans(Writes, ClientBuildPlans)",
+      "java_expr": "        for(BuildPlan plan : plans){",
+      "rule": "Frame input for TypeIO.writeClientPlans(Writes, ClientBuildPlans): precomputed plan descriptor dicts {is_null, breaking, x, y, block_is_null, block_id, block_rotate, rotation, config_valid, config_ops}; config_ops is the precomputed writeObject op descriptor (F1-adjacent)",
+      "tests": [
+        "test_c08_type_io_write_client_plans_registration",
+        "test_all_c08_type_io_write_client_plans_input_evidence_is_exact",
+        "test_type_io_write_client_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_write_client_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteClientPlansProof"
+    },
+    "source_type_io_write_client_plans_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_client_plans_state",
+      "godot_symbol": "source_type_io_write_client_plans_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeClientPlans(Writes, ClientBuildPlans)",
+      "java_expr": "        write.s((short)plans.size);",
+      "rule": "Result of TypeIO.writeClientPlans(Writes, ClientBuildPlans): ordered op-list descriptor [[kind, narrowed_value], ...] of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_client_plans_registration",
+        "test_all_c08_type_io_write_client_plans_input_evidence_is_exact",
+        "test_type_io_write_client_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_write_client_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteClientPlansProof"
+    },
+    "source_type_io_write_client_plans_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_client_plans_state",
+      "godot_symbol": "source_type_io_write_client_plans_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeClientPlans(Writes, ClientBuildPlans)",
+      "java_expr": "            if(plan.breaking) throw new RuntimeException(\"Breaking plans should not be sent.\");",
+      "rule": "Result of TypeIO.writeClientPlans(Writes, ClientBuildPlans): true when Java throws mid-stream (null plan, breaking plan, or null block), with the partial ops already written.",
+      "tests": [
+        "test_c08_type_io_write_client_plans_registration",
+        "test_all_c08_type_io_write_client_plans_input_evidence_is_exact",
+        "test_type_io_write_client_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_write_client_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteClientPlansProof"
+    },
+    "source_type_io_write_controller_state_input.kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_controller_state",
+      "godot_symbol": "source_type_io_write_controller_state_input.kind",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeController(Writes, UnitController)",
+      "java_expr": "        if(control instanceof Player p){",
+      "rule": "Frame input for TypeIO.writeController(Writes, UnitController): instanceof kind tag player/logic/command/assembler/other/null",
+      "tests": [
+        "test_c08_type_io_write_controller_registration",
+        "test_all_c08_type_io_write_controller_input_evidence_is_exact",
+        "test_type_io_write_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_write_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteControllerProof"
+    },
+    "source_type_io_write_controller_state_input.player_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_controller_state",
+      "godot_symbol": "source_type_io_write_controller_state_input.player_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeController(Writes, UnitController)",
+      "java_expr": "            write.i(p.id);",
+      "rule": "Frame input for TypeIO.writeController(Writes, UnitController): precomputed p.id",
+      "tests": [
+        "test_c08_type_io_write_controller_registration",
+        "test_all_c08_type_io_write_controller_input_evidence_is_exact",
+        "test_type_io_write_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_write_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteControllerProof"
+    },
+    "source_type_io_write_controller_state_input.logic_controller_is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_controller_state",
+      "godot_symbol": "source_type_io_write_controller_state_input.logic_controller_is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeController(Writes, UnitController)",
+      "java_expr": "        }else if(control instanceof LogicAI logic && logic.controller != null){",
+      "rule": "Frame input for TypeIO.writeController(Writes, UnitController): true models logic.controller == null",
+      "tests": [
+        "test_c08_type_io_write_controller_registration",
+        "test_all_c08_type_io_write_controller_input_evidence_is_exact",
+        "test_type_io_write_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_write_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteControllerProof"
+    },
+    "source_type_io_write_controller_state_input.logic_controller_pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_controller_state",
+      "godot_symbol": "source_type_io_write_controller_state_input.logic_controller_pos",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeController(Writes, UnitController)",
+      "java_expr": "            write.i(logic.controller.pos());",
+      "rule": "Frame input for TypeIO.writeController(Writes, UnitController): precomputed logic.controller.pos()",
+      "tests": [
+        "test_c08_type_io_write_controller_registration",
+        "test_all_c08_type_io_write_controller_input_evidence_is_exact",
+        "test_type_io_write_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_write_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteControllerProof"
+    },
+    "source_type_io_write_controller_state_input.attack_target_is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_controller_state",
+      "godot_symbol": "source_type_io_write_controller_state_input.attack_target_is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeController(Writes, UnitController)",
+      "java_expr": "            write.bool(ai.attackTarget != null);",
+      "rule": "Frame input for TypeIO.writeController(Writes, UnitController): true models ai.attackTarget == null",
+      "tests": [
+        "test_c08_type_io_write_controller_registration",
+        "test_all_c08_type_io_write_controller_input_evidence_is_exact",
+        "test_type_io_write_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_write_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteControllerProof"
+    },
+    "source_type_io_write_controller_state_input.target_pos_is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_controller_state",
+      "godot_symbol": "source_type_io_write_controller_state_input.target_pos_is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeController(Writes, UnitController)",
+      "java_expr": "            write.bool(ai.targetPos != null);",
+      "rule": "Frame input for TypeIO.writeController(Writes, UnitController): true models ai.targetPos == null",
+      "tests": [
+        "test_c08_type_io_write_controller_registration",
+        "test_all_c08_type_io_write_controller_input_evidence_is_exact",
+        "test_type_io_write_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_write_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteControllerProof"
+    },
+    "source_type_io_write_controller_state_input.target_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_controller_state",
+      "godot_symbol": "source_type_io_write_controller_state_input.target_x",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeController(Writes, UnitController)",
+      "java_expr": "                write.f(ai.targetPos.x);",
+      "rule": "Frame input for TypeIO.writeController(Writes, UnitController): precomputed ai.targetPos.x",
+      "tests": [
+        "test_c08_type_io_write_controller_registration",
+        "test_all_c08_type_io_write_controller_input_evidence_is_exact",
+        "test_type_io_write_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_write_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteControllerProof"
+    },
+    "source_type_io_write_controller_state_input.target_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_controller_state",
+      "godot_symbol": "source_type_io_write_controller_state_input.target_y",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeController(Writes, UnitController)",
+      "java_expr": "                write.f(ai.targetPos.y);",
+      "rule": "Frame input for TypeIO.writeController(Writes, UnitController): precomputed ai.targetPos.y",
+      "tests": [
+        "test_c08_type_io_write_controller_registration",
+        "test_all_c08_type_io_write_controller_input_evidence_is_exact",
+        "test_type_io_write_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_write_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteControllerProof"
+    },
+    "source_type_io_write_controller_state_input.attack_is_building": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_controller_state",
+      "godot_symbol": "source_type_io_write_controller_state_input.attack_is_building",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeController(Writes, UnitController)",
+      "java_expr": "                write.b(ai.attackTarget instanceof Building ? 1 : 0);",
+      "rule": "Frame input for TypeIO.writeController(Writes, UnitController): true models ai.attackTarget instanceof Building",
+      "tests": [
+        "test_c08_type_io_write_controller_registration",
+        "test_all_c08_type_io_write_controller_input_evidence_is_exact",
+        "test_type_io_write_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_write_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteControllerProof"
+    },
+    "source_type_io_write_controller_state_input.attack_pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_controller_state",
+      "godot_symbol": "source_type_io_write_controller_state_input.attack_pos",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeController(Writes, UnitController)",
+      "java_expr": "                    write.i(b.pos());",
+      "rule": "Frame input for TypeIO.writeController(Writes, UnitController): precomputed building attack target b.pos()",
+      "tests": [
+        "test_c08_type_io_write_controller_registration",
+        "test_all_c08_type_io_write_controller_input_evidence_is_exact",
+        "test_type_io_write_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_write_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteControllerProof"
+    },
+    "source_type_io_write_controller_state_input.attack_unit_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_controller_state",
+      "godot_symbol": "source_type_io_write_controller_state_input.attack_unit_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeController(Writes, UnitController)",
+      "java_expr": "                    write.i(((Unit)ai.attackTarget).id);",
+      "rule": "Frame input for TypeIO.writeController(Writes, UnitController): precomputed unit attack target id",
+      "tests": [
+        "test_c08_type_io_write_controller_registration",
+        "test_all_c08_type_io_write_controller_input_evidence_is_exact",
+        "test_type_io_write_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_write_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteControllerProof"
+    },
+    "source_type_io_write_controller_state_input.command_is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_controller_state",
+      "godot_symbol": "source_type_io_write_controller_state_input.command_is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeController(Writes, UnitController)",
+      "java_expr": "            write.b(ai.command == null ? -1 : ai.command.id);",
+      "rule": "Frame input for TypeIO.writeController(Writes, UnitController): true models ai.command == null",
+      "tests": [
+        "test_c08_type_io_write_controller_registration",
+        "test_all_c08_type_io_write_controller_input_evidence_is_exact",
+        "test_type_io_write_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_write_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteControllerProof"
+    },
+    "source_type_io_write_controller_state_input.command_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_controller_state",
+      "godot_symbol": "source_type_io_write_controller_state_input.command_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeController(Writes, UnitController)",
+      "java_expr": "            write.b(ai.command == null ? -1 : ai.command.id);",
+      "rule": "Frame input for TypeIO.writeController(Writes, UnitController): precomputed ai.command.id",
+      "tests": [
+        "test_c08_type_io_write_controller_registration",
+        "test_all_c08_type_io_write_controller_input_evidence_is_exact",
+        "test_type_io_write_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_write_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteControllerProof"
+    },
+    "source_type_io_write_controller_state_input.command_queue": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_controller_state",
+      "godot_symbol": "source_type_io_write_controller_state_input.command_queue",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeController(Writes, UnitController)",
+      "java_expr": "            for(var pos : ai.commandQueue){",
+      "rule": "Frame input for TypeIO.writeController(Writes, UnitController): kind-tagged queue entry dicts {kind building/unit/vec2/other, pos, id, x, y}",
+      "tests": [
+        "test_c08_type_io_write_controller_registration",
+        "test_all_c08_type_io_write_controller_input_evidence_is_exact",
+        "test_type_io_write_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_write_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteControllerProof"
+    },
+    "source_type_io_write_controller_state_input.stance_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_controller_state",
+      "godot_symbol": "source_type_io_write_controller_state_input.stance_ids",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeController(Writes, UnitController)",
+      "java_expr": "            int count = content.unitStances().count(ai::hasStance);",
+      "rule": "Frame input for TypeIO.writeController(Writes, UnitController): precomputed hasStance-filtered stance ids in content order",
+      "tests": [
+        "test_c08_type_io_write_controller_registration",
+        "test_all_c08_type_io_write_controller_input_evidence_is_exact",
+        "test_type_io_write_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_write_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteControllerProof"
+    },
+    "source_type_io_write_controller_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_controller_state",
+      "godot_symbol": "source_type_io_write_controller_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeController(Writes, UnitController)",
+      "java_expr": "            write.b(9);",
+      "rule": "Result of TypeIO.writeController(Writes, UnitController): ordered op-list descriptor [[kind, narrowed_value], ...] of the write ops Java performs.",
+      "tests": [
+        "test_c08_type_io_write_controller_registration",
+        "test_all_c08_type_io_write_controller_input_evidence_is_exact",
+        "test_type_io_write_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_write_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteControllerProof"
     }
   },
   "version": 1

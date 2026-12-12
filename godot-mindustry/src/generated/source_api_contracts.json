@@ -119038,6 +119038,132 @@
       ],
       "runtime_proof": "/root/C08TypeIOWriteStatusProof",
       "rule": "Source-backed TypeIO.writeStatus(Writes, StatusEntry) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_client_plans_state": {
+      "status": "active",
+      "source_slice": "N2714",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeClientPlans(Writes, ClientBuildPlans)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_client_plans_state_input.is_null"
+        },
+        {
+          "name": "plans",
+          "type": "Array",
+          "schema": "source_type_io_write_client_plans_state_input.plans"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_client_plans_registration",
+        "test_all_c08_type_io_write_client_plans_input_evidence_is_exact",
+        "test_type_io_write_client_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_write_client_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteClientPlansProof",
+      "rule": "Source-backed TypeIO.writeClientPlans(Writes, ClientBuildPlans) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_controller_state": {
+      "status": "active",
+      "source_slice": "N2714",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeController(Writes, UnitController)",
+      "params": [
+        {
+          "name": "kind",
+          "type": "String",
+          "schema": "source_type_io_write_controller_state_input.kind"
+        },
+        {
+          "name": "player_id",
+          "type": "int",
+          "schema": "source_type_io_write_controller_state_input.player_id"
+        },
+        {
+          "name": "logic_controller_is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_controller_state_input.logic_controller_is_null"
+        },
+        {
+          "name": "logic_controller_pos",
+          "type": "int",
+          "schema": "source_type_io_write_controller_state_input.logic_controller_pos"
+        },
+        {
+          "name": "attack_target_is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_controller_state_input.attack_target_is_null"
+        },
+        {
+          "name": "target_pos_is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_controller_state_input.target_pos_is_null"
+        },
+        {
+          "name": "target_x",
+          "type": "float",
+          "schema": "source_type_io_write_controller_state_input.target_x"
+        },
+        {
+          "name": "target_y",
+          "type": "float",
+          "schema": "source_type_io_write_controller_state_input.target_y"
+        },
+        {
+          "name": "attack_is_building",
+          "type": "bool",
+          "schema": "source_type_io_write_controller_state_input.attack_is_building"
+        },
+        {
+          "name": "attack_pos",
+          "type": "int",
+          "schema": "source_type_io_write_controller_state_input.attack_pos"
+        },
+        {
+          "name": "attack_unit_id",
+          "type": "int",
+          "schema": "source_type_io_write_controller_state_input.attack_unit_id"
+        },
+        {
+          "name": "command_is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_controller_state_input.command_is_null"
+        },
+        {
+          "name": "command_id",
+          "type": "int",
+          "schema": "source_type_io_write_controller_state_input.command_id"
+        },
+        {
+          "name": "command_queue",
+          "type": "Array",
+          "schema": "source_type_io_write_controller_state_input.command_queue"
+        },
+        {
+          "name": "stance_ids",
+          "type": "Array",
+          "schema": "source_type_io_write_controller_state_input.stance_ids"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_type_io_write_controller_registration",
+        "test_all_c08_type_io_write_controller_input_evidence_is_exact",
+        "test_type_io_write_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_write_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteControllerProof",
+      "rule": "Source-backed TypeIO.writeController(Writes, UnitController) state from TypeIO.java."
     }
   },
   "policy": {

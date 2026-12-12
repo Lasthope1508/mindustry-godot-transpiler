@@ -352,6 +352,56 @@ static func source_type_io_get_max_plans_state(plan_count: int, max_synced_plans
 			break
 	return {"used": used}
 
+# TypeIO.writeClientPlans (N2714, TypeIO.java:602-618):
+# public static void writeClientPlans(Writes write, ClientBuildPlans plans){
+# if(plans == null){ write.s(0); return; }
+# write.s((short)plans.size);
+# for(BuildPlan plan : plans){
+# if(plan.breaking) throw ...;
+# write.i(Point2.pack(plan.x, plan.y));
+# write.s(plan.block.id);
+# if(plan.block.rotate){ write.b((byte)plan.rotation); }
+# writeObject(write, validClientPlanConfig(plan.config) ? plan.config : null); } }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi; Point2.pack replicates the arc
+# ((short)x << 16) | ((short)y & 0xFFFF) formula.
+# null plans write short 0 and return, colliding
+# with an empty list on the wire. Each plan entry
+# is a precomputed descriptor dict; a null plan
+# throws on plan.breaking, a breaking plan throws
+# the RuntimeException, and a null block throws
+# on plan.block.id after the pack op -- all
+# modeled as partial ops plus throws=true. The
+# config op is a precomputed writeObject
+# descriptor (F1-adjacent: writeObject itself is
+# NOT ported here); an invalid config takes the
+# ternary null branch and writes the writeObject
+# null byte 0. Rotation is written only when the
+# block rotates.
+static func source_type_io_write_client_plans_state(is_null: bool, plans: Array) -> Dictionary:
+	if is_null:
+		return {"ops": [["s", 0]], "throws": false}
+	var ops: Array = [["s", wrapi(plans.size(), -32768, 32768)]]
+	for plan in plans:
+		if plan.get("is_null", false) or plan.get("breaking", false):
+			return {"ops": ops, "throws": true}
+		var packed: int = (wrapi(plan.get("x", 0), -32768, 32768) << 16) | (wrapi(plan.get("y", 0), -32768, 32768) & 0xFFFF)
+		ops.append(["i", wrapi(packed, -2147483648, 2147483648)])
+		if plan.get("block_is_null", false):
+			return {"ops": ops, "throws": true}
+		ops.append(["s", wrapi(plan.get("block_id", 0), -32768, 32768)])
+		if plan.get("block_rotate", false):
+			ops.append(["b", wrapi(plan.get("rotation", 0), -128, 128)])
+		if plan.get("config_valid", false):
+			ops.append_array(plan.get("config_ops", []))
+		else:
+			ops.append(["b", 0])
+	return {"ops": ops, "throws": false}
+
 # TypeIO.readClientPlans(Reads) (TypeIO.java:621-641):
 #     public static ClientBuildPlans readClientPlans(Reads read){
 #         short amount = read.s();
@@ -440,6 +490,71 @@ static func source_type_io_read_client_plan_config_state(type: int, value: Varia
 # bools by the frame; GD only ORs them.
 static func source_type_io_valid_client_plan_config_state(is_null: bool, is_number: bool, is_boolean: bool, is_content: bool) -> Dictionary:
 	return {"valid": is_null or is_number or is_boolean or is_content}
+
+# TypeIO.writeController (N2714, TypeIO.java:662-721):
+# public static void writeController(Writes write, UnitController control){
+# if(control instanceof Player p){ write.b(0); write.i(p.id); }
+# else if(control instanceof LogicAI logic && logic.controller != null){
+# write.b(3); write.i(logic.controller.pos()); }
+# else if(control instanceof CommandAI ai){ write.b(9); ... }
+# else if(control instanceof AssemblerAI){ write.b(5); }
+# else{ write.b(2); } }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing. kind tags
+# the instanceof chain: player, logic, command,
+# assembler, other; a null control fails every
+# instanceof and takes the else tag 2, as does a
+# LogicAI whose controller is null (the branch
+# condition tests the controller too). CommandAI
+# writes both presence bools first, then the
+# target pos floats, then the attack target tag
+# and pos/id, then the command id byte (-1 when
+# null), then the command queue size byte and
+# each kind-tagged queue entry (building 0, unit
+# 1, vec2 2, anything else 3 with no payload),
+# then the stance count byte and one writeStance
+# byte per stance; stance_ids is the precomputed
+# hasStance-filtered list in content order.
+static func source_type_io_write_controller_state(kind: String, player_id: int, logic_controller_is_null: bool, logic_controller_pos: int, attack_target_is_null: bool, target_pos_is_null: bool, target_x: float, target_y: float, attack_is_building: bool, attack_pos: int, attack_unit_id: int, command_is_null: bool, command_id: int, command_queue: Array, stance_ids: Array) -> Dictionary:
+	if kind == "player":
+		return {"ops": [["b", 0], ["i", wrapi(player_id, -2147483648, 2147483648)]]}
+	if kind == "logic" and not logic_controller_is_null:
+		return {"ops": [["b", 3], ["i", wrapi(logic_controller_pos, -2147483648, 2147483648)]]}
+	if kind == "command":
+		var ops: Array = [["b", 9], ["bool", not attack_target_is_null], ["bool", not target_pos_is_null]]
+		if not target_pos_is_null:
+			ops.append(["f", PackedFloat32Array([target_x])[0]])
+			ops.append(["f", PackedFloat32Array([target_y])[0]])
+		if not attack_target_is_null:
+			ops.append(["b", 1 if attack_is_building else 0])
+			ops.append(["i", wrapi(attack_pos if attack_is_building else attack_unit_id, -2147483648, 2147483648)])
+		ops.append(["b", wrapi(-1 if command_is_null else command_id, -128, 128)])
+		ops.append(["b", wrapi(command_queue.size(), -128, 128)])
+		for entry in command_queue:
+			var entry_kind: String = entry.get("kind", "other")
+			if entry_kind == "building":
+				ops.append(["b", 0])
+				ops.append(["i", wrapi(entry.get("pos", 0), -2147483648, 2147483648)])
+			elif entry_kind == "unit":
+				ops.append(["b", 1])
+				ops.append(["i", wrapi(entry.get("id", 0), -2147483648, 2147483648)])
+			elif entry_kind == "vec2":
+				ops.append(["b", 2])
+				ops.append(["f", PackedFloat32Array([entry.get("x", 0.0)])[0]])
+				ops.append(["f", PackedFloat32Array([entry.get("y", 0.0)])[0]])
+			else:
+				ops.append(["b", 3])
+		ops.append(["b", wrapi(stance_ids.size(), -128, 128)])
+		for stance_id in stance_ids:
+			ops.append(["b", wrapi(stance_id, -128, 128)])
+		return {"ops": ops}
+	if kind == "assembler":
+		return {"ops": [["b", 5]]}
+	return {"ops": [["b", 2]]}
 
 # TypeIO.writeKick (N2711, TypeIO.java:825-827):
 # public static void writeKick(Writes write, KickReason reason){

@@ -317806,6 +317806,242 @@
       },
       "runtime_proof": "/root/C08TypeIOWriteStatusProof",
       "rule": "Source-backed TypeIO.writeStatus(Writes, StatusEntry) state from TypeIO.java."
+    },
+    "source_type_io_write_client_plans_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_client_plans_state",
+      "source_slice": "N2714",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        if(plans == null){",
+          "rule": "Frame input for TypeIO.writeClientPlans(Writes, ClientBuildPlans): true models null plans",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_client_plans_state"
+          ]
+        },
+        "plans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        for(BuildPlan plan : plans){",
+          "rule": "Frame input for TypeIO.writeClientPlans(Writes, ClientBuildPlans): precomputed plan descriptor dicts {is_null, breaking, x, y, block_is_null, block_id, block_rotate, rotation, config_valid, config_ops}; config_ops is the precomputed writeObject op descriptor (F1-adjacent)",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_client_plans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteClientPlansProof",
+      "rule": "Source-backed TypeIO.writeClientPlans(Writes, ClientBuildPlans) state from TypeIO.java."
+    },
+    "source_type_io_write_client_plans_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_client_plans_state",
+      "source_slice": "N2714",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.s((short)plans.size);",
+          "rule": "Result of TypeIO.writeClientPlans(Writes, ClientBuildPlans): ordered op-list descriptor [[kind, narrowed_value], ...] of the write ops Java performs.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_client_plans_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            if(plan.breaking) throw new RuntimeException(\"Breaking plans should not be sent.\");",
+          "rule": "Result of TypeIO.writeClientPlans(Writes, ClientBuildPlans): true when Java throws mid-stream (null plan, breaking plan, or null block), with the partial ops already written.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_client_plans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteClientPlansProof",
+      "rule": "Source-backed TypeIO.writeClientPlans(Writes, ClientBuildPlans) state from TypeIO.java."
+    },
+    "source_type_io_write_controller_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_controller_state",
+      "source_slice": "N2714",
+      "keys": {
+        "kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        if(control instanceof Player p){",
+          "rule": "Frame input for TypeIO.writeController(Writes, UnitController): instanceof kind tag player/logic/command/assembler/other/null",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_controller_state"
+          ]
+        },
+        "player_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            write.i(p.id);",
+          "rule": "Frame input for TypeIO.writeController(Writes, UnitController): precomputed p.id",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_controller_state"
+          ]
+        },
+        "logic_controller_is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        }else if(control instanceof LogicAI logic && logic.controller != null){",
+          "rule": "Frame input for TypeIO.writeController(Writes, UnitController): true models logic.controller == null",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_controller_state"
+          ]
+        },
+        "logic_controller_pos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            write.i(logic.controller.pos());",
+          "rule": "Frame input for TypeIO.writeController(Writes, UnitController): precomputed logic.controller.pos()",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_controller_state"
+          ]
+        },
+        "attack_target_is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            write.bool(ai.attackTarget != null);",
+          "rule": "Frame input for TypeIO.writeController(Writes, UnitController): true models ai.attackTarget == null",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_controller_state"
+          ]
+        },
+        "target_pos_is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            write.bool(ai.targetPos != null);",
+          "rule": "Frame input for TypeIO.writeController(Writes, UnitController): true models ai.targetPos == null",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_controller_state"
+          ]
+        },
+        "target_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                write.f(ai.targetPos.x);",
+          "rule": "Frame input for TypeIO.writeController(Writes, UnitController): precomputed ai.targetPos.x",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_controller_state"
+          ]
+        },
+        "target_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                write.f(ai.targetPos.y);",
+          "rule": "Frame input for TypeIO.writeController(Writes, UnitController): precomputed ai.targetPos.y",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_controller_state"
+          ]
+        },
+        "attack_is_building": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                write.b(ai.attackTarget instanceof Building ? 1 : 0);",
+          "rule": "Frame input for TypeIO.writeController(Writes, UnitController): true models ai.attackTarget instanceof Building",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_controller_state"
+          ]
+        },
+        "attack_pos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                    write.i(b.pos());",
+          "rule": "Frame input for TypeIO.writeController(Writes, UnitController): precomputed building attack target b.pos()",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_controller_state"
+          ]
+        },
+        "attack_unit_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                    write.i(((Unit)ai.attackTarget).id);",
+          "rule": "Frame input for TypeIO.writeController(Writes, UnitController): precomputed unit attack target id",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_controller_state"
+          ]
+        },
+        "command_is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            write.b(ai.command == null ? -1 : ai.command.id);",
+          "rule": "Frame input for TypeIO.writeController(Writes, UnitController): true models ai.command == null",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_controller_state"
+          ]
+        },
+        "command_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            write.b(ai.command == null ? -1 : ai.command.id);",
+          "rule": "Frame input for TypeIO.writeController(Writes, UnitController): precomputed ai.command.id",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_controller_state"
+          ]
+        },
+        "command_queue": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            for(var pos : ai.commandQueue){",
+          "rule": "Frame input for TypeIO.writeController(Writes, UnitController): kind-tagged queue entry dicts {kind building/unit/vec2/other, pos, id, x, y}",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_controller_state"
+          ]
+        },
+        "stance_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            int count = content.unitStances().count(ai::hasStance);",
+          "rule": "Frame input for TypeIO.writeController(Writes, UnitController): precomputed hasStance-filtered stance ids in content order",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_controller_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteControllerProof",
+      "rule": "Source-backed TypeIO.writeController(Writes, UnitController) state from TypeIO.java."
+    },
+    "source_type_io_write_controller_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_controller_state",
+      "source_slice": "N2714",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            write.b(9);",
+          "rule": "Result of TypeIO.writeController(Writes, UnitController): ordered op-list descriptor [[kind, narrowed_value], ...] of the write ops Java performs.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_controller_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteControllerProof",
+      "rule": "Source-backed TypeIO.writeController(Writes, UnitController) state from TypeIO.java."
     }
   },
   "version": 1
