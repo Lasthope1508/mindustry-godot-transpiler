@@ -120608,6 +120608,271 @@
       ],
       "runtime_proof": "/root/C08UniverseGetLastLoadoutProof",
       "rule": "Source-backed Universe.getLastLoadout() state from Universe.java."
+    },
+    "SourceMapObjectivesState.source_map_objectives_shape_text_marker_set_text_state": {
+      "status": "active",
+      "source_slice": "N2721",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.ShapeTextMarker.setText(String, boolean)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_shape_text_marker_set_text_input.marker"
+        },
+        {
+          "name": "text",
+          "type": "Variant",
+          "schema": "source_map_objectives_shape_text_marker_set_text_input.text"
+        },
+        {
+          "name": "fetch",
+          "type": "bool",
+          "schema": "source_map_objectives_shape_text_marker_set_text_input.fetch"
+        },
+        {
+          "name": "fetched_text",
+          "type": "Variant",
+          "schema": "source_map_objectives_shape_text_marker_set_text_input.fetched_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker"
+      ],
+      "tests": [
+        "test_c08_map_objectives_shape_text_marker_set_text_registration",
+        "test_all_c08_map_objectives_shape_text_marker_set_text_input_evidence_is_exact",
+        "test_map_objectives_shape_text_marker_set_text_state",
+        "test_reference_graph_and_actual_c08_map_objectives_shape_text_marker_set_text"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesShapeTextMarkerSetTextProof",
+      "rule": "Source-backed MapObjectives.ShapeTextMarker.setText(String, boolean) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_text_marker_set_text_state": {
+      "status": "active",
+      "source_slice": "N2721",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.TextMarker.setText(String, boolean)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_text_marker_set_text_input.marker"
+        },
+        {
+          "name": "text",
+          "type": "Variant",
+          "schema": "source_map_objectives_text_marker_set_text_input.text"
+        },
+        {
+          "name": "fetch",
+          "type": "bool",
+          "schema": "source_map_objectives_text_marker_set_text_input.fetch"
+        },
+        {
+          "name": "fetched_text",
+          "type": "Variant",
+          "schema": "source_map_objectives_text_marker_set_text_input.fetched_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker"
+      ],
+      "tests": [
+        "test_c08_map_objectives_text_marker_set_text_registration",
+        "test_all_c08_map_objectives_text_marker_set_text_input_evidence_is_exact",
+        "test_map_objectives_text_marker_set_text_state",
+        "test_reference_graph_and_actual_c08_map_objectives_text_marker_set_text"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextMarkerSetTextProof",
+      "rule": "Source-backed MapObjectives.TextMarker.setText(String, boolean) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_line_marker_control_state": {
+      "status": "active",
+      "source_slice": "N2721",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.LineMarker.control(LMarkerControl, double, double, double)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_line_marker_control_input.marker"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_map_objectives_line_marker_control_input.type"
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "schema": "source_map_objectives_line_marker_control_input.p1"
+        },
+        {
+          "name": "p2",
+          "type": "float",
+          "schema": "source_map_objectives_line_marker_control_input.p2"
+        },
+        {
+          "name": "p3",
+          "type": "float",
+          "schema": "source_map_objectives_line_marker_control_input.p3"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker"
+      ],
+      "tests": [
+        "test_c08_map_objectives_line_marker_control_registration",
+        "test_all_c08_map_objectives_line_marker_control_input_evidence_is_exact",
+        "test_map_objectives_line_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_line_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLineMarkerControlProof",
+      "rule": "Source-backed MapObjectives.LineMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_texture_marker_control_state": {
+      "status": "active",
+      "source_slice": "N2721",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.TextureMarker.control(LMarkerControl, double, double, double)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_texture_marker_control_input.marker"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_map_objectives_texture_marker_control_input.type"
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "schema": "source_map_objectives_texture_marker_control_input.p1"
+        },
+        {
+          "name": "p2",
+          "type": "float",
+          "schema": "source_map_objectives_texture_marker_control_input.p2"
+        },
+        {
+          "name": "p3",
+          "type": "float",
+          "schema": "source_map_objectives_texture_marker_control_input.p3"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker"
+      ],
+      "tests": [
+        "test_c08_map_objectives_texture_marker_control_registration",
+        "test_all_c08_map_objectives_texture_marker_control_input_evidence_is_exact",
+        "test_map_objectives_texture_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerControlProof",
+      "rule": "Source-backed MapObjectives.TextureMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_quad_marker_control_state": {
+      "status": "active",
+      "source_slice": "N2721",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.QuadMarker.control(LMarkerControl, double, double, double)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_quad_marker_control_input.marker"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_map_objectives_quad_marker_control_input.type"
+        },
+        {
+          "name": "p1",
+          "type": "float",
+          "schema": "source_map_objectives_quad_marker_control_input.p1"
+        },
+        {
+          "name": "p2",
+          "type": "float",
+          "schema": "source_map_objectives_quad_marker_control_input.p2"
+        },
+        {
+          "name": "p3",
+          "type": "float",
+          "schema": "source_map_objectives_quad_marker_control_input.p3"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_map_objectives_quad_marker_control_input.headless"
+        },
+        {
+          "name": "region",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_quad_marker_control_input.region"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker"
+      ],
+      "tests": [
+        "test_c08_map_objectives_quad_marker_control_registration",
+        "test_all_c08_map_objectives_quad_marker_control_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerControlProof",
+      "rule": "Source-backed MapObjectives.QuadMarker.control(LMarkerControl, double, double, double) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_quad_marker_set_pos_state": {
+      "status": "active",
+      "source_slice": "N2721",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.QuadMarker.setPos(int, double, double)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_quad_marker_set_pos_input.marker"
+        },
+        {
+          "name": "i",
+          "type": "int",
+          "schema": "source_map_objectives_quad_marker_set_pos_input.i"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_map_objectives_quad_marker_set_pos_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_map_objectives_quad_marker_set_pos_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker"
+      ],
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_pos_registration",
+        "test_all_c08_map_objectives_quad_marker_set_pos_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_pos_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_pos"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetPosProof",
+      "rule": "Source-backed MapObjectives.QuadMarker.setPos(int, double, double) state."
     }
   },
   "policy": {

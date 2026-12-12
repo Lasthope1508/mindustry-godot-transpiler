@@ -254186,6 +254186,566 @@
         "test_reference_graph_and_actual_c08_universe_get_last_loadout"
       ],
       "runtime_proof": "/root/C08UniverseGetLastLoadoutProof"
+    },
+    "source_map_objectives_shape_text_marker_set_text_input.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_shape_text_marker_set_text_state",
+      "godot_symbol": "source_map_objectives_shape_text_marker_set_text_input.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ShapeTextMarker.setText(String, boolean)",
+      "java_expr": "        public void setText(String text, boolean fetch){",
+      "rule": "Marker descriptor with text/fetched_text fields.",
+      "tests": [
+        "test_c08_map_objectives_shape_text_marker_set_text_registration",
+        "test_all_c08_map_objectives_shape_text_marker_set_text_input_evidence_is_exact",
+        "test_map_objectives_shape_text_marker_set_text_state",
+        "test_reference_graph_and_actual_c08_map_objectives_shape_text_marker_set_text"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesShapeTextMarkerSetTextProof"
+    },
+    "source_map_objectives_shape_text_marker_set_text_input.text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_shape_text_marker_set_text_state",
+      "godot_symbol": "source_map_objectives_shape_text_marker_set_text_input.text",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ShapeTextMarker.setText(String, boolean)",
+      "java_expr": "        public void setText(String text, boolean fetch){",
+      "rule": "New text, may be null.",
+      "tests": [
+        "test_c08_map_objectives_shape_text_marker_set_text_registration",
+        "test_all_c08_map_objectives_shape_text_marker_set_text_input_evidence_is_exact",
+        "test_map_objectives_shape_text_marker_set_text_state",
+        "test_reference_graph_and_actual_c08_map_objectives_shape_text_marker_set_text"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesShapeTextMarkerSetTextProof"
+    },
+    "source_map_objectives_shape_text_marker_set_text_input.fetch": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_shape_text_marker_set_text_state",
+      "godot_symbol": "source_map_objectives_shape_text_marker_set_text_input.fetch",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ShapeTextMarker.setText(String, boolean)",
+      "java_expr": "        public void setText(String text, boolean fetch){",
+      "rule": "Whether Java resolves fetchedText via fetchText.",
+      "tests": [
+        "test_c08_map_objectives_shape_text_marker_set_text_registration",
+        "test_all_c08_map_objectives_shape_text_marker_set_text_input_evidence_is_exact",
+        "test_map_objectives_shape_text_marker_set_text_state",
+        "test_reference_graph_and_actual_c08_map_objectives_shape_text_marker_set_text"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesShapeTextMarkerSetTextProof"
+    },
+    "source_map_objectives_shape_text_marker_set_text_input.fetched_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_shape_text_marker_set_text_state",
+      "godot_symbol": "source_map_objectives_shape_text_marker_set_text_input.fetched_text",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ShapeTextMarker.setText(String, boolean)",
+      "java_expr": "        public void setText(String text, boolean fetch){",
+      "rule": "Frame-precomputed fetchText(text) result.",
+      "tests": [
+        "test_c08_map_objectives_shape_text_marker_set_text_registration",
+        "test_all_c08_map_objectives_shape_text_marker_set_text_input_evidence_is_exact",
+        "test_map_objectives_shape_text_marker_set_text_state",
+        "test_reference_graph_and_actual_c08_map_objectives_shape_text_marker_set_text"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesShapeTextMarkerSetTextProof"
+    },
+    "source_map_objectives_shape_text_marker_set_text_result.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_shape_text_marker_set_text_state",
+      "godot_symbol": "source_map_objectives_shape_text_marker_set_text_result.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ShapeTextMarker.setText(String, boolean)",
+      "java_expr": "                fetchedText = this.text;",
+      "rule": "Mutated marker descriptor copy.",
+      "tests": [
+        "test_c08_map_objectives_shape_text_marker_set_text_registration",
+        "test_all_c08_map_objectives_shape_text_marker_set_text_input_evidence_is_exact",
+        "test_map_objectives_shape_text_marker_set_text_state",
+        "test_reference_graph_and_actual_c08_map_objectives_shape_text_marker_set_text"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesShapeTextMarkerSetTextProof"
+    },
+    "source_map_objectives_text_marker_set_text_input.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_text_marker_set_text_state",
+      "godot_symbol": "source_map_objectives_text_marker_set_text_input.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextMarker.setText(String, boolean)",
+      "java_expr": "        public void setText(String text, boolean fetch){",
+      "rule": "Marker descriptor with text/fetched_text fields.",
+      "tests": [
+        "test_c08_map_objectives_text_marker_set_text_registration",
+        "test_all_c08_map_objectives_text_marker_set_text_input_evidence_is_exact",
+        "test_map_objectives_text_marker_set_text_state",
+        "test_reference_graph_and_actual_c08_map_objectives_text_marker_set_text"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextMarkerSetTextProof"
+    },
+    "source_map_objectives_text_marker_set_text_input.text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_text_marker_set_text_state",
+      "godot_symbol": "source_map_objectives_text_marker_set_text_input.text",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextMarker.setText(String, boolean)",
+      "java_expr": "        public void setText(String text, boolean fetch){",
+      "rule": "New text, may be null.",
+      "tests": [
+        "test_c08_map_objectives_text_marker_set_text_registration",
+        "test_all_c08_map_objectives_text_marker_set_text_input_evidence_is_exact",
+        "test_map_objectives_text_marker_set_text_state",
+        "test_reference_graph_and_actual_c08_map_objectives_text_marker_set_text"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextMarkerSetTextProof"
+    },
+    "source_map_objectives_text_marker_set_text_input.fetch": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_text_marker_set_text_state",
+      "godot_symbol": "source_map_objectives_text_marker_set_text_input.fetch",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextMarker.setText(String, boolean)",
+      "java_expr": "        public void setText(String text, boolean fetch){",
+      "rule": "Whether Java resolves fetchedText via fetchText.",
+      "tests": [
+        "test_c08_map_objectives_text_marker_set_text_registration",
+        "test_all_c08_map_objectives_text_marker_set_text_input_evidence_is_exact",
+        "test_map_objectives_text_marker_set_text_state",
+        "test_reference_graph_and_actual_c08_map_objectives_text_marker_set_text"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextMarkerSetTextProof"
+    },
+    "source_map_objectives_text_marker_set_text_input.fetched_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_text_marker_set_text_state",
+      "godot_symbol": "source_map_objectives_text_marker_set_text_input.fetched_text",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextMarker.setText(String, boolean)",
+      "java_expr": "        public void setText(String text, boolean fetch){",
+      "rule": "Frame-precomputed fetchText(text) result.",
+      "tests": [
+        "test_c08_map_objectives_text_marker_set_text_registration",
+        "test_all_c08_map_objectives_text_marker_set_text_input_evidence_is_exact",
+        "test_map_objectives_text_marker_set_text_state",
+        "test_reference_graph_and_actual_c08_map_objectives_text_marker_set_text"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextMarkerSetTextProof"
+    },
+    "source_map_objectives_text_marker_set_text_result.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_text_marker_set_text_state",
+      "godot_symbol": "source_map_objectives_text_marker_set_text_result.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextMarker.setText(String, boolean)",
+      "java_expr": "                fetchedText = this.text;",
+      "rule": "Mutated marker descriptor copy.",
+      "tests": [
+        "test_c08_map_objectives_text_marker_set_text_registration",
+        "test_all_c08_map_objectives_text_marker_set_text_input_evidence_is_exact",
+        "test_map_objectives_text_marker_set_text_state",
+        "test_reference_graph_and_actual_c08_map_objectives_text_marker_set_text"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextMarkerSetTextProof"
+    },
+    "source_map_objectives_line_marker_control_input.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_line_marker_control_state",
+      "godot_symbol": "source_map_objectives_line_marker_control_input.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.LineMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+      "rule": "Marker descriptor with base/pos/end_pos/stroke/outline/color1/color2 fields.",
+      "tests": [
+        "test_c08_map_objectives_line_marker_control_registration",
+        "test_all_c08_map_objectives_line_marker_control_input_evidence_is_exact",
+        "test_map_objectives_line_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_line_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLineMarkerControlProof"
+    },
+    "source_map_objectives_line_marker_control_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_line_marker_control_state",
+      "godot_symbol": "source_map_objectives_line_marker_control_input.type",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.LineMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+      "rule": "LMarkerControl enum name.",
+      "tests": [
+        "test_c08_map_objectives_line_marker_control_registration",
+        "test_all_c08_map_objectives_line_marker_control_input_evidence_is_exact",
+        "test_map_objectives_line_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_line_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLineMarkerControlProof"
+    },
+    "source_map_objectives_line_marker_control_input.p1": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_line_marker_control_state",
+      "godot_symbol": "source_map_objectives_line_marker_control_input.p1",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.LineMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+      "rule": "First control parameter (double; NaN means absent).",
+      "tests": [
+        "test_c08_map_objectives_line_marker_control_registration",
+        "test_all_c08_map_objectives_line_marker_control_input_evidence_is_exact",
+        "test_map_objectives_line_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_line_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLineMarkerControlProof"
+    },
+    "source_map_objectives_line_marker_control_input.p2": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_line_marker_control_state",
+      "godot_symbol": "source_map_objectives_line_marker_control_input.p2",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.LineMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+      "rule": "Second control parameter (double; NaN means absent).",
+      "tests": [
+        "test_c08_map_objectives_line_marker_control_registration",
+        "test_all_c08_map_objectives_line_marker_control_input_evidence_is_exact",
+        "test_map_objectives_line_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_line_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLineMarkerControlProof"
+    },
+    "source_map_objectives_line_marker_control_input.p3": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_line_marker_control_state",
+      "godot_symbol": "source_map_objectives_line_marker_control_input.p3",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.LineMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+      "rule": "Third control parameter (double; NaN means absent).",
+      "tests": [
+        "test_c08_map_objectives_line_marker_control_registration",
+        "test_all_c08_map_objectives_line_marker_control_input_evidence_is_exact",
+        "test_map_objectives_line_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_line_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLineMarkerControlProof"
+    },
+    "source_map_objectives_line_marker_control_result.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_line_marker_control_state",
+      "godot_symbol": "source_map_objectives_line_marker_control_result.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.LineMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "                    case posi -> ((int)p1 == 0 ? pos : (int)p1 == 1 ? endPos : Tmp.v1).y = (float)p3 * tilesize;",
+      "rule": "Mutated marker descriptor copy.",
+      "tests": [
+        "test_c08_map_objectives_line_marker_control_registration",
+        "test_all_c08_map_objectives_line_marker_control_input_evidence_is_exact",
+        "test_map_objectives_line_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_line_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLineMarkerControlProof"
+    },
+    "source_map_objectives_texture_marker_control_input.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_marker_control_state",
+      "godot_symbol": "source_map_objectives_texture_marker_control_input.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+      "rule": "Marker descriptor with base/pos/rotation/width/height/color fields.",
+      "tests": [
+        "test_c08_map_objectives_texture_marker_control_registration",
+        "test_all_c08_map_objectives_texture_marker_control_input_evidence_is_exact",
+        "test_map_objectives_texture_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerControlProof"
+    },
+    "source_map_objectives_texture_marker_control_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_marker_control_state",
+      "godot_symbol": "source_map_objectives_texture_marker_control_input.type",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+      "rule": "LMarkerControl enum name.",
+      "tests": [
+        "test_c08_map_objectives_texture_marker_control_registration",
+        "test_all_c08_map_objectives_texture_marker_control_input_evidence_is_exact",
+        "test_map_objectives_texture_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerControlProof"
+    },
+    "source_map_objectives_texture_marker_control_input.p1": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_marker_control_state",
+      "godot_symbol": "source_map_objectives_texture_marker_control_input.p1",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+      "rule": "First control parameter (double; NaN means absent).",
+      "tests": [
+        "test_c08_map_objectives_texture_marker_control_registration",
+        "test_all_c08_map_objectives_texture_marker_control_input_evidence_is_exact",
+        "test_map_objectives_texture_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerControlProof"
+    },
+    "source_map_objectives_texture_marker_control_input.p2": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_marker_control_state",
+      "godot_symbol": "source_map_objectives_texture_marker_control_input.p2",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+      "rule": "Second control parameter (double; NaN means absent).",
+      "tests": [
+        "test_c08_map_objectives_texture_marker_control_registration",
+        "test_all_c08_map_objectives_texture_marker_control_input_evidence_is_exact",
+        "test_map_objectives_texture_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerControlProof"
+    },
+    "source_map_objectives_texture_marker_control_input.p3": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_marker_control_state",
+      "godot_symbol": "source_map_objectives_texture_marker_control_input.p3",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+      "rule": "Third control parameter (double; NaN means absent).",
+      "tests": [
+        "test_c08_map_objectives_texture_marker_control_registration",
+        "test_all_c08_map_objectives_texture_marker_control_input_evidence_is_exact",
+        "test_map_objectives_texture_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerControlProof"
+    },
+    "source_map_objectives_texture_marker_control_result.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_marker_control_state",
+      "godot_symbol": "source_map_objectives_texture_marker_control_result.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "                    case textureSize -> height = (float)p2 * tilesize;",
+      "rule": "Mutated marker descriptor copy.",
+      "tests": [
+        "test_c08_map_objectives_texture_marker_control_registration",
+        "test_all_c08_map_objectives_texture_marker_control_input_evidence_is_exact",
+        "test_map_objectives_texture_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerControlProof"
+    },
+    "source_map_objectives_quad_marker_control_input.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_control_state",
+      "godot_symbol": "source_map_objectives_quad_marker_control_input.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+      "rule": "Marker descriptor with base fields plus vertices (24 floats).",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_control_registration",
+        "test_all_c08_map_objectives_quad_marker_control_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerControlProof"
+    },
+    "source_map_objectives_quad_marker_control_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_control_state",
+      "godot_symbol": "source_map_objectives_quad_marker_control_input.type",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+      "rule": "LMarkerControl enum name.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_control_registration",
+        "test_all_c08_map_objectives_quad_marker_control_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerControlProof"
+    },
+    "source_map_objectives_quad_marker_control_input.p1": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_control_state",
+      "godot_symbol": "source_map_objectives_quad_marker_control_input.p1",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+      "rule": "First control parameter (double; NaN means absent).",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_control_registration",
+        "test_all_c08_map_objectives_quad_marker_control_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerControlProof"
+    },
+    "source_map_objectives_quad_marker_control_input.p2": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_control_state",
+      "godot_symbol": "source_map_objectives_quad_marker_control_input.p2",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+      "rule": "Second control parameter (double; NaN means absent).",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_control_registration",
+        "test_all_c08_map_objectives_quad_marker_control_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerControlProof"
+    },
+    "source_map_objectives_quad_marker_control_input.p3": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_control_state",
+      "godot_symbol": "source_map_objectives_quad_marker_control_input.p3",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+      "rule": "Third control parameter (double; NaN means absent).",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_control_registration",
+        "test_all_c08_map_objectives_quad_marker_control_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerControlProof"
+    },
+    "source_map_objectives_quad_marker_control_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_control_state",
+      "godot_symbol": "source_map_objectives_quad_marker_control_input.headless",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+      "rule": "Frame headless flag for the setUv leg.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_control_registration",
+        "test_all_c08_map_objectives_quad_marker_control_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerControlProof"
+    },
+    "source_map_objectives_quad_marker_control_input.region": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_control_state",
+      "godot_symbol": "source_map_objectives_quad_marker_control_input.region",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "        public void control(LMarkerControl type, double p1, double p2, double p3){",
+      "rule": "Frame-precomputed fetched region {u,u2,v,v2,clamp_u,clamp_v}.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_control_registration",
+        "test_all_c08_map_objectives_quad_marker_control_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerControlProof"
+    },
+    "source_map_objectives_quad_marker_control_result.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_control_state",
+      "godot_symbol": "source_map_objectives_quad_marker_control_result.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.control(LMarkerControl, double, double, double)",
+      "java_expr": "                    case colori -> setColor((int)p1, p2);",
+      "rule": "Mutated marker descriptor copy.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_control_registration",
+        "test_all_c08_map_objectives_quad_marker_control_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_control_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_control"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerControlProof"
+    },
+    "source_map_objectives_quad_marker_set_pos_input.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_pos_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_pos_input.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setPos(int, double, double)",
+      "java_expr": "        private void setPos(int i, double x, double y){",
+      "rule": "Marker descriptor with vertices (24 floats).",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_pos_registration",
+        "test_all_c08_map_objectives_quad_marker_set_pos_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_pos_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_pos"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetPosProof"
+    },
+    "source_map_objectives_quad_marker_set_pos_input.i": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_pos_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_pos_input.i",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setPos(int, double, double)",
+      "java_expr": "        private void setPos(int i, double x, double y){",
+      "rule": "Vertex index, guarded 0..3.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_pos_registration",
+        "test_all_c08_map_objectives_quad_marker_set_pos_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_pos_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_pos"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetPosProof"
+    },
+    "source_map_objectives_quad_marker_set_pos_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_pos_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_pos_input.x",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setPos(int, double, double)",
+      "java_expr": "        private void setPos(int i, double x, double y){",
+      "rule": "Tile x (double; NaN means absent).",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_pos_registration",
+        "test_all_c08_map_objectives_quad_marker_set_pos_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_pos_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_pos"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetPosProof"
+    },
+    "source_map_objectives_quad_marker_set_pos_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_pos_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_pos_input.y",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setPos(int, double, double)",
+      "java_expr": "        private void setPos(int i, double x, double y){",
+      "rule": "Tile y (double; NaN means absent).",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_pos_registration",
+        "test_all_c08_map_objectives_quad_marker_set_pos_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_pos_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_pos"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetPosProof"
+    },
+    "source_map_objectives_quad_marker_set_pos_result.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_pos_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_pos_result.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setPos(int, double, double)",
+      "java_expr": "                if(!Double.isNaN(y)) vertices[i * 6 + 1] = (float)y * tilesize;",
+      "rule": "Mutated marker descriptor copy.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_pos_registration",
+        "test_all_c08_map_objectives_quad_marker_set_pos_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_pos_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_pos"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetPosProof"
     }
   },
   "version": 1

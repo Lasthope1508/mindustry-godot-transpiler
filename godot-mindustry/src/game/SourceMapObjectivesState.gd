@@ -969,6 +969,17 @@ static func source_map_objectives_shape_text_marker_control_state(marker: Dictio
 	return {"marker": result}
 
 
+# MapObjectives.ShapeTextMarker.setText (MapObjectives.java:940-946):
+# text is stored as-is; fetched_text is the frame-precomputed
+# fetchText(text) result, taken only when fetch is true,
+# otherwise the raw text itself (null stays null).
+static func source_map_objectives_shape_text_marker_set_text_state(marker: Dictionary, text: Variant, fetch: bool, fetched_text: Variant) -> Dictionary:
+	var result := marker.duplicate(true)
+	result["text"] = text
+	result["fetched_text"] = fetched_text if fetch else text
+	return {"marker": result}
+
+
 # MapObjectives.PointMarker.control (MapObjectives.java:986-994):
 # super chain, p1 radius/stroke/color only.
 static func source_map_objectives_point_marker_control_state(marker: Dictionary, type: String, p1: float, p2: float, p3: float) -> Dictionary:
@@ -1038,4 +1049,168 @@ static func source_map_objectives_text_marker_control_state(marker: Dictionary, 
 				result["flags"] = _marker_bitmask(int(result.get("flags", 0)), 1, not _marker_equal_zero(p1))
 	if not is_nan(p2) and type == "labelFlags":
 		result["flags"] = _marker_bitmask(int(result.get("flags", 0)), 2, not _marker_equal_zero(p2))
+	return {"marker": result}
+
+
+# MapObjectives.TextMarker.setText (MapObjectives.java:1134-1140):
+# same body as the ShapeText variant; fetched_text is the
+# frame-precomputed fetchText(text), taken only when fetch.
+static func source_map_objectives_text_marker_set_text_state(marker: Dictionary, text: Variant, fetch: bool, fetched_text: Variant) -> Dictionary:
+	var result := marker.duplicate(true)
+	result["text"] = text
+	result["fetched_text"] = fetched_text if fetch else text
+	return {"marker": result}
+
+
+# MapObjectives.LineMarker.control (MapObjectives.java:1178-1206):
+# super chain, endPos/stroke/color/outline from p1, endPos.y
+# from p2, posi/colori indexed legs; an index other than
+# 0/1 writes the Tmp scratch and leaves the marker alone.
+# The color case sets BOTH color1 and color2 (color2 is
+# mutated by fromDouble, color1 copies it).
+static func source_map_objectives_line_marker_control_state(marker: Dictionary, type: String, p1: float, p2: float, p3: float) -> Dictionary:
+	var result := marker.duplicate(true)
+	_pos_marker_control(result, type, p1, p2)
+	if not is_nan(p1):
+		match type:
+			"endPos":
+				result["end_pos_x"] = _marker_f32(_marker_f32(p1) * 8.0)
+			"stroke":
+				result["stroke"] = _marker_f32(p1)
+			"color":
+				var col := _marker_color_from_double(p1)
+				result["color2"] = col
+				result["color1"] = col.duplicate()
+			"outline":
+				result["outline"] = not _marker_equal_zero(p1)
+	if not is_nan(p2) and type == "endPos":
+		result["end_pos_y"] = _marker_f32(_marker_f32(p2) * 8.0)
+	if not is_nan(p1) and not is_nan(p2):
+		match type:
+			"posi":
+				if int(p1) == 0:
+					result["pos_x"] = _marker_f32(_marker_f32(p2) * 8.0)
+				elif int(p1) == 1:
+					result["end_pos_x"] = _marker_f32(_marker_f32(p2) * 8.0)
+			"colori":
+				if int(p1) == 0:
+					result["color1"] = _marker_color_from_double(p2)
+				elif int(p1) == 1:
+					result["color2"] = _marker_color_from_double(p2)
+	if not is_nan(p1) and not is_nan(p3) and type == "posi":
+		if int(p1) == 0:
+			result["pos_y"] = _marker_f32(_marker_f32(p3) * 8.0)
+		elif int(p1) == 1:
+			result["end_pos_y"] = _marker_f32(_marker_f32(p3) * 8.0)
+	return {"marker": result}
+
+
+# MapObjectives.TextureMarker.control (MapObjectives.java:1234-1247):
+# super chain, rotation/textureSize width/color from p1,
+# textureSize height from p2; each NaN-skipped on its own.
+static func source_map_objectives_texture_marker_control_state(marker: Dictionary, type: String, p1: float, p2: float, p3: float) -> Dictionary:
+	var result := marker.duplicate(true)
+	_pos_marker_control(result, type, p1, p2)
+	if not is_nan(p1):
+		match type:
+			"rotation":
+				result["rotation"] = _marker_f32(p1)
+			"textureSize":
+				result["width"] = _marker_f32(_marker_f32(p1) * 8.0)
+			"color":
+				result["color"] = _marker_color_from_double(p1)
+	if not is_nan(p2) and type == "textureSize":
+		result["height"] = _marker_f32(_marker_f32(p2) * 8.0)
+	return {"marker": result}
+
+
+static func _marker_color_float_bits(value: float) -> float:
+	# arc Color.fromDouble then toFloatBits: components are
+	# byte/255f, packed ABGR via (int)(255 * component)
+	# truncation, alpha compressed by the 0xfeffffff mask,
+	# reinterpreted as float bits.
+	var col := _marker_color_from_double(value)
+	var r := int(_marker_f32(255.0 * float(col["r"])))
+	var g := int(_marker_f32(255.0 * float(col["g"])))
+	var b := int(_marker_f32(255.0 * float(col["b"])))
+	var a := int(_marker_f32(255.0 * float(col["a"])))
+	var packed := ((a << 24) | (b << 16) | (g << 8) | r) & 0xFEFFFFFF
+	var bytes := PackedByteArray()
+	bytes.resize(4)
+	bytes.encode_u32(0, packed)
+	return bytes.decode_float(0)
+
+
+static func _quad_marker_set_pos(vertices: Array, i: int, x: float, y: float) -> void:
+	if i >= 0 and i < 4:
+		if not is_nan(x):
+			vertices[i * 6] = _marker_f32(_marker_f32(x) * 8.0)
+		if not is_nan(y):
+			vertices[i * 6 + 1] = _marker_f32(_marker_f32(y) * 8.0)
+
+
+static func _quad_marker_set_uv(vertices: Array, i: int, u: float, v: float, headless: bool, region: Dictionary) -> void:
+	# setUv: headless returns at once; the fetched region
+	# (u/u2/v/v2 plus wrap-clamp flags) is frame-precomputed,
+	# including the setTexture resolution Java would do first.
+	if headless:
+		return
+	if i >= 0 and i < 4:
+		if not is_nan(u):
+			var cu := _marker_f32(u)
+			if bool(region.get("clamp_u", true)):
+				cu = clampf(cu, 0.0, 1.0)
+			var ru := _marker_f32(float(region.get("u", 0.0)))
+			var ru2 := _marker_f32(float(region.get("u2", 1.0)))
+			vertices[i * 6 + 3] = _marker_f32(ru + _marker_f32(cu * _marker_f32(ru2 - ru)))
+		if not is_nan(v):
+			var cv := _marker_f32(v)
+			if bool(region.get("clamp_v", true)):
+				cv = clampf(cv, 0.0, 1.0)
+			var flipped := _marker_f32(1.0 - cv)
+			var rv := _marker_f32(float(region.get("v", 0.0)))
+			var rv2 := _marker_f32(float(region.get("v2", 1.0)))
+			vertices[i * 6 + 4] = _marker_f32(rv + _marker_f32(flipped * _marker_f32(rv2 - rv)))
+
+
+# MapObjectives.QuadMarker.control (MapObjectives.java:1302-1326):
+# ObjectiveMarker super only (no pos legs); color writes
+# the packed float bits into all four vertices, posi/uvi
+# delegate to the setPos/setUv models, colori to setColor.
+# Bug-faithful: the p2 pos leg writes vertices[1] from p1,
+# not p2 -- a NaN p1 with a set p2 writes NaN there.
+static func source_map_objectives_quad_marker_control_state(marker: Dictionary, type: String, p1: float, p2: float, p3: float, headless: bool, region: Dictionary) -> Dictionary:
+	var result := marker.duplicate(true)
+	_objective_marker_control(result, type, p1)
+	var vertices: Array = result.get("vertices", [])
+	if not is_nan(p1):
+		match type:
+			"color":
+				var col := _marker_color_float_bits(p1)
+				for i in 4:
+					vertices[i * 6 + 2] = col
+			"pos":
+				vertices[0] = _marker_f32(_marker_f32(p1) * 8.0)
+			"posi":
+				_quad_marker_set_pos(vertices, int(p1), p2, p3)
+			"uvi":
+				_quad_marker_set_uv(vertices, int(p1), p2, p3, headless, region)
+	if not is_nan(p2) and type == "pos":
+		vertices[1] = _marker_f32(_marker_f32(p1) * 8.0)
+	if not is_nan(p1) and not is_nan(p2) and type == "colori":
+		var i := int(p1)
+		if i >= 0 and i < 4:
+			vertices[i * 6 + 2] = _marker_color_float_bits(p2)
+	result["vertices"] = vertices
+	return {"marker": result}
+
+
+# MapObjectives.QuadMarker.setPos (MapObjectives.java:1361-1366):
+# private in Java; index guarded 0..3, x/y NaN-skipped
+# independently, both scaled by tilesize (8).
+static func source_map_objectives_quad_marker_set_pos_state(marker: Dictionary, i: int, x: float, y: float) -> Dictionary:
+	var result := marker.duplicate(true)
+	var vertices: Array = result.get("vertices", [])
+	_quad_marker_set_pos(vertices, i, x, y)
+	result["vertices"] = vertices
 	return {"marker": result}
