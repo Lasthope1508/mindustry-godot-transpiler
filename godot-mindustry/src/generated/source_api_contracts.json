@@ -124762,6 +124762,562 @@
       ],
       "runtime_proof": "/root/C08SaveIOLoadNameProof",
       "rule": "Source-backed SaveIO.load(String) state from SaveIO.java."
+    },
+    "SourceNetState.source_server_group_set_hidden_state": {
+      "status": "active",
+      "source_slice": "N2736",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "source_method": "ServerGroup.setHidden(boolean)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_server_group_set_hidden_input.name"
+        },
+        {
+          "name": "first_address",
+          "type": "String",
+          "schema": "source_server_group_set_hidden_input.first_address"
+        },
+        {
+          "name": "addresses_size",
+          "type": "int",
+          "schema": "source_server_group_set_hidden_input.addresses_size"
+        },
+        {
+          "name": "hidden",
+          "type": "bool",
+          "schema": "source_server_group_set_hidden_input.hidden"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "settings_ops"
+      ],
+      "tests": [
+        "test_c08_server_group_set_hidden_registration",
+        "test_all_c08_server_group_set_hidden_input_evidence_is_exact",
+        "test_server_group_set_hidden_state",
+        "test_reference_graph_and_actual_c08_server_group_set_hidden"
+      ],
+      "runtime_proof": "/root/C08ServerGroupSetHiddenProof",
+      "rule": "Source-backed ServerGroup.setHidden(boolean) state."
+    },
+    "SourceNetState.source_server_group_set_favorite_state": {
+      "status": "active",
+      "source_slice": "N2736",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "source_method": "ServerGroup.setFavorite(boolean)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_server_group_set_favorite_input.name"
+        },
+        {
+          "name": "first_address",
+          "type": "String",
+          "schema": "source_server_group_set_favorite_input.first_address"
+        },
+        {
+          "name": "addresses_size",
+          "type": "int",
+          "schema": "source_server_group_set_favorite_input.addresses_size"
+        },
+        {
+          "name": "favorite",
+          "type": "bool",
+          "schema": "source_server_group_set_favorite_input.favorite"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "settings_ops"
+      ],
+      "tests": [
+        "test_c08_server_group_set_favorite_registration",
+        "test_all_c08_server_group_set_favorite_input_evidence_is_exact",
+        "test_server_group_set_favorite_state",
+        "test_reference_graph_and_actual_c08_server_group_set_favorite"
+      ],
+      "runtime_proof": "/root/C08ServerGroupSetFavoriteProof",
+      "rule": "Source-backed ServerGroup.setFavorite(boolean) state."
+    },
+    "SourceSavesState.source_saves_save_slot_set_name_state": {
+      "status": "active",
+      "source_slice": "N2736",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.SaveSlot.setName(String)",
+      "params": [
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_saves_save_slot_set_name_input.file_path"
+        },
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_saves_save_slot_set_name_input.name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "settings_ops"
+      ],
+      "tests": [
+        "test_c08_saves_save_slot_set_name_registration",
+        "test_all_c08_saves_save_slot_set_name_input_evidence_is_exact",
+        "test_saves_save_slot_set_name_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_set_name"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotSetNameProof",
+      "rule": "Source-backed Saves.SaveSlot.setName(String) state."
+    },
+    "SourceSavesState.source_saves_save_slot_set_autosave_state": {
+      "status": "active",
+      "source_slice": "N2736",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.SaveSlot.setAutosave(boolean)",
+      "params": [
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_saves_save_slot_set_autosave_input.file_path"
+        },
+        {
+          "name": "save",
+          "type": "bool",
+          "schema": "source_saves_save_slot_set_autosave_input.save"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "settings_ops"
+      ],
+      "tests": [
+        "test_c08_saves_save_slot_set_autosave_registration",
+        "test_all_c08_saves_save_slot_set_autosave_input_evidence_is_exact",
+        "test_saves_save_slot_set_autosave_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_set_autosave"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotSetAutosaveProof",
+      "rule": "Source-backed Saves.SaveSlot.setAutosave(boolean) state."
+    },
+    "SourceModsState.source_loaded_mod_set_repo_state": {
+      "status": "active",
+      "source_slice": "N2736",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.LoadedMod.setRepo(String)",
+      "params": [
+        {
+          "name": "mod_name",
+          "type": "String",
+          "schema": "source_loaded_mod_set_repo_input.mod_name"
+        },
+        {
+          "name": "repo",
+          "type": "Variant",
+          "schema": "source_loaded_mod_set_repo_input.repo"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "settings_ops"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_set_repo_registration",
+        "test_all_c08_loaded_mod_set_repo_input_evidence_is_exact",
+        "test_loaded_mod_set_repo_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_set_repo"
+      ],
+      "runtime_proof": "/root/C08LoadedModSetRepoProof",
+      "rule": "Source-backed Mods.LoadedMod.setRepo(String) state."
+    },
+    "SourceModsState.source_loaded_mod_add_steam_id_state": {
+      "status": "active",
+      "source_slice": "N2736",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.LoadedMod.addSteamID(String)",
+      "params": [
+        {
+          "name": "mod_name",
+          "type": "String",
+          "schema": "source_loaded_mod_add_steam_id_input.mod_name"
+        },
+        {
+          "name": "id",
+          "type": "Variant",
+          "schema": "source_loaded_mod_add_steam_id_input.id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "settings_ops"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_add_steam_id_registration",
+        "test_all_c08_loaded_mod_add_steam_id_input_evidence_is_exact",
+        "test_loaded_mod_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08LoadedModAddSteamIdProof",
+      "rule": "Source-backed Mods.LoadedMod.addSteamID(String) state."
+    },
+    "SourceModsState.source_loaded_mod_remove_steam_id_state": {
+      "status": "active",
+      "source_slice": "N2736",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.LoadedMod.removeSteamID()",
+      "params": [
+        {
+          "name": "mod_name",
+          "type": "String",
+          "schema": "source_loaded_mod_remove_steam_id_input.mod_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "settings_ops"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_remove_steam_id_registration",
+        "test_all_c08_loaded_mod_remove_steam_id_input_evidence_is_exact",
+        "test_loaded_mod_remove_steam_id_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_remove_steam_id"
+      ],
+      "runtime_proof": "/root/C08LoadedModRemoveSteamIdProof",
+      "rule": "Source-backed Mods.LoadedMod.removeSteamID() state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_save_rules_state": {
+      "status": "active",
+      "source_slice": "N2736",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.saveRules()",
+      "params": [
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_planet_save_rules_input.planet_name"
+        },
+        {
+          "name": "campaign_rules",
+          "type": "Dictionary",
+          "schema": "source_planet_save_rules_input.campaign_rules"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "settings_ops"
+      ],
+      "tests": [
+        "test_c08_planet_save_rules_registration",
+        "test_all_c08_planet_save_rules_input_evidence_is_exact",
+        "test_planet_save_rules_state",
+        "test_reference_graph_and_actual_c08_planet_save_rules"
+      ],
+      "runtime_proof": "/root/C08PlanetSaveRulesProof",
+      "rule": "Source-backed Planet.saveRules() state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_set_last_sector_state": {
+      "status": "active",
+      "source_slice": "N2736",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.setLastSector(Sector)",
+      "params": [
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_planet_set_last_sector_input.planet_name"
+        },
+        {
+          "name": "sector",
+          "type": "Variant",
+          "schema": "source_planet_set_last_sector_input.sector"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "settings_ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_planet_set_last_sector_registration",
+        "test_all_c08_planet_set_last_sector_input_evidence_is_exact",
+        "test_planet_set_last_sector_state",
+        "test_reference_graph_and_actual_c08_planet_set_last_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetSetLastSectorProof",
+      "rule": "Source-backed Planet.setLastSector(Sector) state."
+    },
+    "SourceContentRegistryRuntimeState.source_sector_clear_info_state": {
+      "status": "active",
+      "source_slice": "N2736",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "Sector.clearInfo()",
+      "params": [
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_sector_clear_info_input.planet_name"
+        },
+        {
+          "name": "sector_id",
+          "type": "int",
+          "schema": "source_sector_clear_info_input.sector_id"
+        },
+        {
+          "name": "info",
+          "type": "Dictionary",
+          "schema": "source_sector_clear_info_input.info"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "info",
+        "settings_ops"
+      ],
+      "tests": [
+        "test_c08_sector_clear_info_registration",
+        "test_all_c08_sector_clear_info_input_evidence_is_exact",
+        "test_sector_clear_info_state",
+        "test_reference_graph_and_actual_c08_sector_clear_info"
+      ],
+      "runtime_proof": "/root/C08SectorClearInfoProof",
+      "rule": "Source-backed Sector.clearInfo() state."
+    },
+    "SourceContentRegistryRuntimeState.source_sector_set_name_state": {
+      "status": "active",
+      "source_slice": "N2736",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "source_method": "Sector.setName(String)",
+      "params": [
+        {
+          "name": "info",
+          "type": "Dictionary",
+          "schema": "source_sector_set_name_input.info"
+        },
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_sector_set_name_input.name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "info",
+        "save_info_called"
+      ],
+      "tests": [
+        "test_c08_sector_set_name_registration",
+        "test_all_c08_sector_set_name_input_evidence_is_exact",
+        "test_sector_set_name_state",
+        "test_reference_graph_and_actual_c08_sector_set_name"
+      ],
+      "runtime_proof": "/root/C08SectorSetNameProof",
+      "rule": "Source-backed Sector.setName(String) state."
+    },
+    "SourceNetState.source_server_group_set_hidden_state; SourceNetState.source_server_group_set_favorite_state; SourceSavesState.source_saves_save_slot_set_name_state; SourceSavesState.source_saves_save_slot_set_autosave_state; SourceModsState.source_loaded_mod_set_repo_state; SourceModsState.source_loaded_mod_add_steam_id_state; SourceModsState.source_loaded_mod_remove_steam_id_state; SourceContentRegistryRuntimeState.source_planet_save_rules_state; SourceContentRegistryRuntimeState.source_planet_set_last_sector_state; SourceContentRegistryRuntimeState.source_sector_clear_info_state; SourceContentRegistryRuntimeState.source_sector_set_name_state": {
+      "status": "active",
+      "source_slice": "N2736",
+      "java_source": "core/src/mindustry/net/ServerGroup.java; core/src/mindustry/net/ServerGroup.java; core/src/mindustry/game/Saves.java; core/src/mindustry/game/Saves.java; core/src/mindustry/mod/Mods.java; core/src/mindustry/mod/Mods.java; core/src/mindustry/mod/Mods.java; core/src/mindustry/type/Planet.java; core/src/mindustry/type/Planet.java; core/src/mindustry/type/Sector.java; core/src/mindustry/type/Sector.java",
+      "source_method": "ServerGroup.setHidden(boolean); ServerGroup.setFavorite(boolean); Saves.SaveSlot.setName(String); Saves.SaveSlot.setAutosave(boolean); Mods.LoadedMod.setRepo(String); Mods.LoadedMod.addSteamID(String); Mods.LoadedMod.removeSteamID(); Planet.saveRules(); Planet.setLastSector(Sector); Sector.clearInfo(); Sector.setName(String)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_server_group_set_hidden_input.name"
+        },
+        {
+          "name": "first_address",
+          "type": "String",
+          "schema": "source_server_group_set_hidden_input.first_address"
+        },
+        {
+          "name": "addresses_size",
+          "type": "int",
+          "schema": "source_server_group_set_hidden_input.addresses_size"
+        },
+        {
+          "name": "hidden",
+          "type": "bool",
+          "schema": "source_server_group_set_hidden_input.hidden"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_server_group_set_favorite_input.name"
+        },
+        {
+          "name": "first_address",
+          "type": "String",
+          "schema": "source_server_group_set_favorite_input.first_address"
+        },
+        {
+          "name": "addresses_size",
+          "type": "int",
+          "schema": "source_server_group_set_favorite_input.addresses_size"
+        },
+        {
+          "name": "favorite",
+          "type": "bool",
+          "schema": "source_server_group_set_favorite_input.favorite"
+        },
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_saves_save_slot_set_name_input.file_path"
+        },
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_saves_save_slot_set_name_input.name"
+        },
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_saves_save_slot_set_autosave_input.file_path"
+        },
+        {
+          "name": "save",
+          "type": "bool",
+          "schema": "source_saves_save_slot_set_autosave_input.save"
+        },
+        {
+          "name": "mod_name",
+          "type": "String",
+          "schema": "source_loaded_mod_set_repo_input.mod_name"
+        },
+        {
+          "name": "repo",
+          "type": "Variant",
+          "schema": "source_loaded_mod_set_repo_input.repo"
+        },
+        {
+          "name": "mod_name",
+          "type": "String",
+          "schema": "source_loaded_mod_add_steam_id_input.mod_name"
+        },
+        {
+          "name": "id",
+          "type": "Variant",
+          "schema": "source_loaded_mod_add_steam_id_input.id"
+        },
+        {
+          "name": "mod_name",
+          "type": "String",
+          "schema": "source_loaded_mod_remove_steam_id_input.mod_name"
+        },
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_planet_save_rules_input.planet_name"
+        },
+        {
+          "name": "campaign_rules",
+          "type": "Dictionary",
+          "schema": "source_planet_save_rules_input.campaign_rules"
+        },
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_planet_set_last_sector_input.planet_name"
+        },
+        {
+          "name": "sector",
+          "type": "Variant",
+          "schema": "source_planet_set_last_sector_input.sector"
+        },
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_sector_clear_info_input.planet_name"
+        },
+        {
+          "name": "sector_id",
+          "type": "int",
+          "schema": "source_sector_clear_info_input.sector_id"
+        },
+        {
+          "name": "info",
+          "type": "Dictionary",
+          "schema": "source_sector_clear_info_input.info"
+        },
+        {
+          "name": "info",
+          "type": "Dictionary",
+          "schema": "source_sector_set_name_input.info"
+        },
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_sector_set_name_input.name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "settings_ops",
+        "settings_ops",
+        "settings_ops",
+        "settings_ops",
+        "settings_ops",
+        "settings_ops",
+        "settings_ops",
+        "settings_ops",
+        "settings_ops",
+        "throws",
+        "info",
+        "settings_ops",
+        "info",
+        "save_info_called"
+      ],
+      "tests": [
+        "test_c08_server_group_set_hidden_registration",
+        "test_all_c08_server_group_set_hidden_input_evidence_is_exact",
+        "test_server_group_set_hidden_state",
+        "test_reference_graph_and_actual_c08_server_group_set_hidden",
+        "test_c08_server_group_set_favorite_registration",
+        "test_all_c08_server_group_set_favorite_input_evidence_is_exact",
+        "test_server_group_set_favorite_state",
+        "test_reference_graph_and_actual_c08_server_group_set_favorite",
+        "test_c08_saves_save_slot_set_name_registration",
+        "test_all_c08_saves_save_slot_set_name_input_evidence_is_exact",
+        "test_saves_save_slot_set_name_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_set_name",
+        "test_c08_saves_save_slot_set_autosave_registration",
+        "test_all_c08_saves_save_slot_set_autosave_input_evidence_is_exact",
+        "test_saves_save_slot_set_autosave_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_set_autosave",
+        "test_c08_loaded_mod_set_repo_registration",
+        "test_all_c08_loaded_mod_set_repo_input_evidence_is_exact",
+        "test_loaded_mod_set_repo_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_set_repo",
+        "test_c08_loaded_mod_add_steam_id_registration",
+        "test_all_c08_loaded_mod_add_steam_id_input_evidence_is_exact",
+        "test_loaded_mod_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_add_steam_id",
+        "test_c08_loaded_mod_remove_steam_id_registration",
+        "test_all_c08_loaded_mod_remove_steam_id_input_evidence_is_exact",
+        "test_loaded_mod_remove_steam_id_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_remove_steam_id",
+        "test_c08_planet_save_rules_registration",
+        "test_all_c08_planet_save_rules_input_evidence_is_exact",
+        "test_planet_save_rules_state",
+        "test_reference_graph_and_actual_c08_planet_save_rules",
+        "test_c08_planet_set_last_sector_registration",
+        "test_all_c08_planet_set_last_sector_input_evidence_is_exact",
+        "test_planet_set_last_sector_state",
+        "test_reference_graph_and_actual_c08_planet_set_last_sector",
+        "test_c08_sector_clear_info_registration",
+        "test_all_c08_sector_clear_info_input_evidence_is_exact",
+        "test_sector_clear_info_state",
+        "test_reference_graph_and_actual_c08_sector_clear_info",
+        "test_c08_sector_set_name_registration",
+        "test_all_c08_sector_set_name_input_evidence_is_exact",
+        "test_sector_set_name_state",
+        "test_reference_graph_and_actual_c08_sector_set_name"
+      ],
+      "runtime_proof": "/root/C08ServerGroupSetHiddenProof; /root/C08ServerGroupSetFavoriteProof; /root/C08SavesSaveSlotSetNameProof; /root/C08SavesSaveSlotSetAutosaveProof; /root/C08LoadedModSetRepoProof; /root/C08LoadedModAddSteamIdProof; /root/C08LoadedModRemoveSteamIdProof; /root/C08PlanetSaveRulesProof; /root/C08PlanetSetLastSectorProof; /root/C08SectorClearInfoProof; /root/C08SectorSetNameProof",
+      "rule": "Source-backed ServerGroup.setHidden(boolean); ServerGroup.setFavorite(boolean); Saves.SaveSlot.setName(String); Saves.SaveSlot.setAutosave(boolean); Mods.LoadedMod.setRepo(String); Mods.LoadedMod.addSteamID(String); Mods.LoadedMod.removeSteamID(); Planet.saveRules(); Planet.setLastSector(Sector); Sector.clearInfo(); Sector.setName(String) state."
     }
   },
   "policy": {

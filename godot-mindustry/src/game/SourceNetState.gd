@@ -427,6 +427,22 @@ static func source_server_group_hidden_state(stored_present: bool, stored_value:
 static func source_server_group_favorite_state(stored_present: bool, stored_value: bool) -> Dictionary:
 	return {"favorite": stored_value if stored_present else false}
 
+# ServerGroup.setHidden(boolean) (ServerGroup.java:31-33, N2736):
+# Frame: name/first_address/addresses_size feed the
+# ported key() sibling below; the settings write is
+# one put descriptor. After favorite (27), before
+# setFavorite (35) in Java order.
+static func source_server_group_set_hidden_state(name: String, first_address: String, addresses_size: int, hidden: bool) -> Dictionary:
+	var key: String = source_server_group_key_state(name, first_address, addresses_size).get("key")
+	return {"settings_ops": [{"op": "put", "key": key + "-hidden", "value": hidden}]}
+
+# ServerGroup.setFavorite(boolean) (ServerGroup.java:35-37, N2736):
+# As setHidden, with the favorite suffix. After
+# setHidden (31), before key (39) in Java order.
+static func source_server_group_set_favorite_state(name: String, first_address: String, addresses_size: int, favorite: bool) -> Dictionary:
+	var key: String = source_server_group_key_state(name, first_address, addresses_size).get("key")
+	return {"settings_ops": [{"op": "put", "key": key + "-favorite", "value": favorite}]}
+
 # ServerGroup.key() (ServerGroup.java:39-41):
 #     String key(){
 #         return "server-" + (name.isEmpty() ? addresses.length == 0 ? "" : addresses[0] : name);

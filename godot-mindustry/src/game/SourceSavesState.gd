@@ -179,6 +179,15 @@ static func source_saves_save_slot_get_name_state(stored_present: bool, stored_v
 	return {"name": stored_value if stored_present else "untitled"}
 
 
+# Saves.SaveSlot.setName(String) (Saves.java:416-418, N2736):
+# Frame: file_path feeds the ported index() sibling;
+# the settings write is one put descriptor. name is
+# untyped: Java allows a null String. After getName
+# (412), before getMods (420) in Java order.
+static func source_saves_save_slot_set_name_state(file_path: String, name: Variant) -> Dictionary:
+	var index: String = source_saves_save_slot_index_state(file_path).get("index")
+	return {"settings_ops": [{"op": "put", "key": "save-" + index + "-name", "value": name}]}
+
 # Saves.SaveSlot.getMods() (Saves.java:420-422):
 #     public String[] getMods(){
 #         return meta.mods;
@@ -241,6 +250,15 @@ static func source_saves_save_slot_get_wave_state(wave: int) -> Dictionary:
 static func source_saves_save_slot_is_autosave_state(stored_present: bool, stored_value: bool) -> Dictionary:
 	return {"is_autosave": stored_value if stored_present else true}
 
+
+# Saves.SaveSlot.setAutosave(boolean) (Saves.java:449-451, N2736):
+# Frame: file_path feeds the ported index() sibling;
+# the settings write is one put descriptor. The Java
+# parameter is named save. After isAutosave (445),
+# before isBeingPlayed (453) in Java order.
+static func source_saves_save_slot_set_autosave_state(file_path: String, save: bool) -> Dictionary:
+	var index: String = source_saves_save_slot_index_state(file_path).get("index")
+	return {"settings_ops": [{"op": "put", "key": "save-" + index + "-autosave", "value": save}]}
 
 # Saves.SaveSlot.isBeingPlayed() (Saves.java.java:453-455):
 #         public boolean isBeingPlayed(){

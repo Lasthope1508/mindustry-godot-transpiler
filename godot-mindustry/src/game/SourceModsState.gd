@@ -513,6 +513,15 @@ static func source_loaded_mod_get_repo_state(stored_present: bool, stored_value,
 	return {"repo": stored_value if stored_present else meta_repo}
 
 
+# LoadedMod.setRepo(String) — Mods.java:1302-1304 (N2736):
+# Frame: mod_name builds the key in GD; the settings
+# write is one put descriptor. repo is untyped: Java
+# allows a null String. After getRepo (1298), before
+# enabled (1306) in Java order.
+static func source_loaded_mod_set_repo_state(mod_name: String, repo: Variant) -> Dictionary:
+	return {"settings_ops": [{"op": "put", "key": "mod-" + mod_name + "-repo", "value": repo}]}
+
+
 # LoadedMod.enabled() — Mods.java:1306-1308:
 #     public boolean enabled(){
 #     return state == ModState.enabled || state == ModState.contentErrors;
@@ -711,6 +720,25 @@ static func source_loaded_mod_get_min_major_state(min_major: int) -> Dictionary:
 # stored value is untyped and may be null.
 static func source_loaded_mod_get_steam_id_state(stored_present: bool, stored_value) -> Dictionary:
 	return {"steam_id": stored_value if stored_present else null}
+
+
+# LoadedMod.addSteamID(String) — Mods.java:1360-1362 (N2736):
+# Frame: mod_name builds the key in GD; the settings
+# write is one put descriptor. id is untyped: Java
+# allows a null String. The key has no mod- prefix,
+# unlike setRepo. After getSteamID (1355), before
+# removeSteamID (1365) in Java order.
+static func source_loaded_mod_add_steam_id_state(mod_name: String, id: Variant) -> Dictionary:
+	return {"settings_ops": [{"op": "put", "key": mod_name + "-steamid", "value": id}]}
+
+
+# LoadedMod.removeSteamID() — Mods.java:1365-1367 (N2736):
+# Frame: mod_name builds the key in GD; the settings
+# write is one remove descriptor with no value.
+# After addSteamID (1360), before steamTitle (1370)
+# in Java order.
+static func source_loaded_mod_remove_steam_id_state(mod_name: String) -> Dictionary:
+	return {"settings_ops": [{"op": "remove", "key": mod_name + "-steamid"}]}
 
 
 # LoadedMod.steamTitle() — Mods.java:1370-1372:

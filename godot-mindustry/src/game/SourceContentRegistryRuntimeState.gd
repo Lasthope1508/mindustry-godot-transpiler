@@ -1968,6 +1968,15 @@ static func source_item_seq_iterator_state(values: Array, item_names: Array) -> 
 	var seq: Array = source_item_seq_to_seq_state(values, item_names).get("seq")
 	return {"items": seq, "count": seq.size()}
 
+# Planet.saveRules() (N2736, Planet.java:251-253):
+# Frame: planet_name builds the key in GD;
+# campaign_rules is an opaque descriptor passed by
+# identity; the write is one put_json descriptor,
+# GD never serializes it. Before getStartSector
+# (287) in Java order.
+static func source_planet_save_rules_state(planet_name: String, campaign_rules: Dictionary) -> Dictionary:
+	return {"settings_ops": [{"op": "put_json", "key": planet_name + "-campaign-rules", "value": campaign_rules}]}
+
 # Planet.getStartSector() (N2608, Planet.java:287-289):
 #     public @Nullable Sector getStartSector(){
 #         return sectors.size == 0 ? null : sectors.get(startSector);
@@ -2009,6 +2018,17 @@ static func source_planet_get_last_sector_state(sectors_size: int, stored_presen
 	if sectors_size == 0:
 		return {"last_sector": null}
 	return {"last_sector": mini(stored_value if stored_present else start_sector, sectors_size - 1)}
+
+# Planet.setLastSector(Sector) (N2736, Planet.java:319-321):
+# Frame: planet_name builds the key in GD; sector is
+# an id descriptor or null. Java dereferences
+# sector.id inside the put argument, so a null
+# sector throws and nothing is written. After
+# getLastSector (312), before hasGrid (328).
+static func source_planet_set_last_sector_state(planet_name: String, sector: Variant) -> Dictionary:
+	if sector == null:
+		return {"settings_ops": [], "throws": true}
+	return {"settings_ops": [{"op": "put", "key": planet_name + "-last-sector", "value": sector.get("id")}], "throws": false}
 
 # Planet.hasGrid() (N2586, Planet.java:328-330):
 #     public boolean hasGrid(){
@@ -2673,6 +2693,15 @@ static func source_sector_allow_launch_schematics_state(preset_present: bool, pr
 static func source_sector_allow_launch_loadout_state(preset_present: bool, preset_override_launch_defaults: bool, preset_allow_launch_loadout: bool, planet_allow_launch_loadout: bool) -> Dictionary:
 	return {"allow_launch_loadout": preset_allow_launch_loadout if preset_present and preset_override_launch_defaults else planet_allow_launch_loadout}
 
+# Sector.clearInfo() (N2736, Sector.java:120-123):
+# Frame: planet_name/sector_id build the key in GD;
+# info is replaced by a fresh empty descriptor, the
+# old info is discarded, never mutated; the write
+# is one remove descriptor. Before isShielded (125)
+# in Java order.
+static func source_sector_clear_info_state(planet_name: String, sector_id: int, info: Dictionary) -> Dictionary:
+	return {"info": {}, "settings_ops": [{"op": "remove", "key": planet_name + "-s-" + str(sector_id) + "-info"}]}
+
 # Sector.isShielded() (N2673, Sector.java:125-127):
 #     public boolean isShielded(){
 #         return preset != null && preset.shieldSectors.size > 0 && preset.shieldSectors.contains(s -> !s.isCaptured());
@@ -2804,6 +2833,18 @@ static func source_sector_name_state(preset_present: bool, info_name, preset_req
 	if info_name == null and planet_sectors_size == 1:
 		return {"name": planet_localized_name}
 	return {"name": str(id) if info_name == null else info_name}
+
+# Sector.setName(String) (N2736, Sector.java:164-167):
+# Frame: info is copied and name set in GD, the
+# frame input is never mutated; saveInfo() runs
+# after the assignment and is a called-descriptor
+# flag, its body is not ported or quoted here. name
+# is untyped: Java allows a null String. After
+# name (153), before iconChar (175) in Java order.
+static func source_sector_set_name_state(info: Dictionary, name: Variant) -> Dictionary:
+	var result: Dictionary = info.duplicate()
+	result["name"] = name
+	return {"info": result, "save_info_called": true}
 
 # Sector.iconChar() (N2657, Sector.java:175-178):
 #     public String iconChar(){

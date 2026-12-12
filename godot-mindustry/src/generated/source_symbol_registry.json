@@ -265402,6 +265402,646 @@
         "test_reference_graph_and_actual_c08_save_io_load_name"
       ],
       "runtime_proof": "/root/C08SaveIOLoadNameProof"
+    },
+    "source_server_group_set_hidden_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_set_hidden_state",
+      "godot_symbol": "source_server_group_set_hidden_input.name",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.setHidden(boolean)",
+      "java_expr": "    public String name;",
+      "rule": "The ServerGroup name field key() reads first.",
+      "tests": [
+        "test_c08_server_group_set_hidden_registration",
+        "test_all_c08_server_group_set_hidden_input_evidence_is_exact",
+        "test_server_group_set_hidden_state",
+        "test_reference_graph_and_actual_c08_server_group_set_hidden"
+      ],
+      "runtime_proof": "/root/C08ServerGroupSetHiddenProof"
+    },
+    "source_server_group_set_hidden_input.first_address": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_set_hidden_state",
+      "godot_symbol": "source_server_group_set_hidden_input.first_address",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.setHidden(boolean)",
+      "java_expr": "    public String[] addresses;",
+      "rule": "addresses[0], read by key() only when name is empty and addresses is non-empty.",
+      "tests": [
+        "test_c08_server_group_set_hidden_registration",
+        "test_all_c08_server_group_set_hidden_input_evidence_is_exact",
+        "test_server_group_set_hidden_state",
+        "test_reference_graph_and_actual_c08_server_group_set_hidden"
+      ],
+      "runtime_proof": "/root/C08ServerGroupSetHiddenProof"
+    },
+    "source_server_group_set_hidden_input.addresses_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_set_hidden_state",
+      "godot_symbol": "source_server_group_set_hidden_input.addresses_size",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.setHidden(boolean)",
+      "java_expr": "    public String[] addresses;",
+      "rule": "addresses.length, read by key() only when name is empty.",
+      "tests": [
+        "test_c08_server_group_set_hidden_registration",
+        "test_all_c08_server_group_set_hidden_input_evidence_is_exact",
+        "test_server_group_set_hidden_state",
+        "test_reference_graph_and_actual_c08_server_group_set_hidden"
+      ],
+      "runtime_proof": "/root/C08ServerGroupSetHiddenProof"
+    },
+    "source_server_group_set_hidden_input.hidden": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_set_hidden_state",
+      "godot_symbol": "source_server_group_set_hidden_input.hidden",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.setHidden(boolean)",
+      "java_expr": "    public void setHidden(boolean hidden){",
+      "rule": "The boolean stored under the key.",
+      "tests": [
+        "test_c08_server_group_set_hidden_registration",
+        "test_all_c08_server_group_set_hidden_input_evidence_is_exact",
+        "test_server_group_set_hidden_state",
+        "test_reference_graph_and_actual_c08_server_group_set_hidden"
+      ],
+      "runtime_proof": "/root/C08ServerGroupSetHiddenProof"
+    },
+    "source_server_group_set_hidden_result.settings_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_set_hidden_state",
+      "godot_symbol": "source_server_group_set_hidden_result.settings_ops",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.setHidden(boolean)",
+      "java_expr": "        Core.settings.put(key() + \"-hidden\", hidden);",
+      "rule": "One put descriptor: key() + \"-hidden\" with the hidden value; key() is computed in GD by the ported sibling.",
+      "tests": [
+        "test_c08_server_group_set_hidden_registration",
+        "test_all_c08_server_group_set_hidden_input_evidence_is_exact",
+        "test_server_group_set_hidden_state",
+        "test_reference_graph_and_actual_c08_server_group_set_hidden"
+      ],
+      "runtime_proof": "/root/C08ServerGroupSetHiddenProof"
+    },
+    "source_server_group_set_favorite_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_set_favorite_state",
+      "godot_symbol": "source_server_group_set_favorite_input.name",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.setFavorite(boolean)",
+      "java_expr": "    public String name;",
+      "rule": "The ServerGroup name field key() reads first.",
+      "tests": [
+        "test_c08_server_group_set_favorite_registration",
+        "test_all_c08_server_group_set_favorite_input_evidence_is_exact",
+        "test_server_group_set_favorite_state",
+        "test_reference_graph_and_actual_c08_server_group_set_favorite"
+      ],
+      "runtime_proof": "/root/C08ServerGroupSetFavoriteProof"
+    },
+    "source_server_group_set_favorite_input.first_address": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_set_favorite_state",
+      "godot_symbol": "source_server_group_set_favorite_input.first_address",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.setFavorite(boolean)",
+      "java_expr": "    public String[] addresses;",
+      "rule": "addresses[0], read by key() only when name is empty and addresses is non-empty.",
+      "tests": [
+        "test_c08_server_group_set_favorite_registration",
+        "test_all_c08_server_group_set_favorite_input_evidence_is_exact",
+        "test_server_group_set_favorite_state",
+        "test_reference_graph_and_actual_c08_server_group_set_favorite"
+      ],
+      "runtime_proof": "/root/C08ServerGroupSetFavoriteProof"
+    },
+    "source_server_group_set_favorite_input.addresses_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_set_favorite_state",
+      "godot_symbol": "source_server_group_set_favorite_input.addresses_size",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.setFavorite(boolean)",
+      "java_expr": "    public String[] addresses;",
+      "rule": "addresses.length, read by key() only when name is empty.",
+      "tests": [
+        "test_c08_server_group_set_favorite_registration",
+        "test_all_c08_server_group_set_favorite_input_evidence_is_exact",
+        "test_server_group_set_favorite_state",
+        "test_reference_graph_and_actual_c08_server_group_set_favorite"
+      ],
+      "runtime_proof": "/root/C08ServerGroupSetFavoriteProof"
+    },
+    "source_server_group_set_favorite_input.favorite": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_set_favorite_state",
+      "godot_symbol": "source_server_group_set_favorite_input.favorite",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.setFavorite(boolean)",
+      "java_expr": "    public void setFavorite(boolean favorite){",
+      "rule": "The boolean stored under the key.",
+      "tests": [
+        "test_c08_server_group_set_favorite_registration",
+        "test_all_c08_server_group_set_favorite_input_evidence_is_exact",
+        "test_server_group_set_favorite_state",
+        "test_reference_graph_and_actual_c08_server_group_set_favorite"
+      ],
+      "runtime_proof": "/root/C08ServerGroupSetFavoriteProof"
+    },
+    "source_server_group_set_favorite_result.settings_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_server_group_set_favorite_state",
+      "godot_symbol": "source_server_group_set_favorite_result.settings_ops",
+      "java_source": "core/src/mindustry/net/ServerGroup.java",
+      "java_method": "ServerGroup.setFavorite(boolean)",
+      "java_expr": "        Core.settings.put(key() + \"-favorite\", favorite);",
+      "rule": "One put descriptor: key() + \"-favorite\" with the favorite value; key() is computed in GD by the ported sibling.",
+      "tests": [
+        "test_c08_server_group_set_favorite_registration",
+        "test_all_c08_server_group_set_favorite_input_evidence_is_exact",
+        "test_server_group_set_favorite_state",
+        "test_reference_graph_and_actual_c08_server_group_set_favorite"
+      ],
+      "runtime_proof": "/root/C08ServerGroupSetFavoriteProof"
+    },
+    "source_saves_save_slot_set_name_input.file_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_set_name_state",
+      "godot_symbol": "source_saves_save_slot_set_name_input.file_path",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.setName(String)",
+      "java_expr": "        private String index(){",
+      "rule": "The slot file path; index() (file name without extension) is computed in GD by the ported sibling.",
+      "tests": [
+        "test_c08_saves_save_slot_set_name_registration",
+        "test_all_c08_saves_save_slot_set_name_input_evidence_is_exact",
+        "test_saves_save_slot_set_name_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_set_name"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotSetNameProof"
+    },
+    "source_saves_save_slot_set_name_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_set_name_state",
+      "godot_symbol": "source_saves_save_slot_set_name_input.name",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.setName(String)",
+      "java_expr": "        public void setName(String name){",
+      "rule": "The name stored under the key; untyped because Java allows a null String.",
+      "tests": [
+        "test_c08_saves_save_slot_set_name_registration",
+        "test_all_c08_saves_save_slot_set_name_input_evidence_is_exact",
+        "test_saves_save_slot_set_name_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_set_name"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotSetNameProof"
+    },
+    "source_saves_save_slot_set_name_result.settings_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_set_name_state",
+      "godot_symbol": "source_saves_save_slot_set_name_result.settings_ops",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.setName(String)",
+      "java_expr": "            Core.settings.put(\"save-\" + index() + \"-name\", name);",
+      "rule": "One put descriptor: \"save-\" + index() + \"-name\" with the name value.",
+      "tests": [
+        "test_c08_saves_save_slot_set_name_registration",
+        "test_all_c08_saves_save_slot_set_name_input_evidence_is_exact",
+        "test_saves_save_slot_set_name_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_set_name"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotSetNameProof"
+    },
+    "source_saves_save_slot_set_autosave_input.file_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_set_autosave_state",
+      "godot_symbol": "source_saves_save_slot_set_autosave_input.file_path",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.setAutosave(boolean)",
+      "java_expr": "        private String index(){",
+      "rule": "The slot file path; index() (file name without extension) is computed in GD by the ported sibling.",
+      "tests": [
+        "test_c08_saves_save_slot_set_autosave_registration",
+        "test_all_c08_saves_save_slot_set_autosave_input_evidence_is_exact",
+        "test_saves_save_slot_set_autosave_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_set_autosave"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotSetAutosaveProof"
+    },
+    "source_saves_save_slot_set_autosave_input.save": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_set_autosave_state",
+      "godot_symbol": "source_saves_save_slot_set_autosave_input.save",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.setAutosave(boolean)",
+      "java_expr": "        public void setAutosave(boolean save){",
+      "rule": "The boolean stored under the key; the Java parameter is named save.",
+      "tests": [
+        "test_c08_saves_save_slot_set_autosave_registration",
+        "test_all_c08_saves_save_slot_set_autosave_input_evidence_is_exact",
+        "test_saves_save_slot_set_autosave_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_set_autosave"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotSetAutosaveProof"
+    },
+    "source_saves_save_slot_set_autosave_result.settings_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_set_autosave_state",
+      "godot_symbol": "source_saves_save_slot_set_autosave_result.settings_ops",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.setAutosave(boolean)",
+      "java_expr": "            Core.settings.put(\"save-\" + index() + \"-autosave\", save);",
+      "rule": "One put descriptor: \"save-\" + index() + \"-autosave\" with the save value.",
+      "tests": [
+        "test_c08_saves_save_slot_set_autosave_registration",
+        "test_all_c08_saves_save_slot_set_autosave_input_evidence_is_exact",
+        "test_saves_save_slot_set_autosave_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_set_autosave"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotSetAutosaveProof"
+    },
+    "source_loaded_mod_set_repo_input.mod_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_set_repo_state",
+      "godot_symbol": "source_loaded_mod_set_repo_input.mod_name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadedMod.setRepo(String)",
+      "java_expr": "            Core.settings.put(\"mod-\" + name + \"-repo\", repo);",
+      "rule": "The LoadedMod name field the key is built from.",
+      "tests": [
+        "test_c08_loaded_mod_set_repo_registration",
+        "test_all_c08_loaded_mod_set_repo_input_evidence_is_exact",
+        "test_loaded_mod_set_repo_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_set_repo"
+      ],
+      "runtime_proof": "/root/C08LoadedModSetRepoProof"
+    },
+    "source_loaded_mod_set_repo_input.repo": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_set_repo_state",
+      "godot_symbol": "source_loaded_mod_set_repo_input.repo",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadedMod.setRepo(String)",
+      "java_expr": "        public void setRepo(String repo){",
+      "rule": "The repo stored under the key; untyped because Java allows a null String (getRepo default meta.repo is @Nullable).",
+      "tests": [
+        "test_c08_loaded_mod_set_repo_registration",
+        "test_all_c08_loaded_mod_set_repo_input_evidence_is_exact",
+        "test_loaded_mod_set_repo_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_set_repo"
+      ],
+      "runtime_proof": "/root/C08LoadedModSetRepoProof"
+    },
+    "source_loaded_mod_set_repo_result.settings_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_set_repo_state",
+      "godot_symbol": "source_loaded_mod_set_repo_result.settings_ops",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadedMod.setRepo(String)",
+      "java_expr": "            Core.settings.put(\"mod-\" + name + \"-repo\", repo);",
+      "rule": "One put descriptor: \"mod-\" + name + \"-repo\" with the repo value.",
+      "tests": [
+        "test_c08_loaded_mod_set_repo_registration",
+        "test_all_c08_loaded_mod_set_repo_input_evidence_is_exact",
+        "test_loaded_mod_set_repo_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_set_repo"
+      ],
+      "runtime_proof": "/root/C08LoadedModSetRepoProof"
+    },
+    "source_loaded_mod_add_steam_id_input.mod_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_add_steam_id_state",
+      "godot_symbol": "source_loaded_mod_add_steam_id_input.mod_name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadedMod.addSteamID(String)",
+      "java_expr": "            Core.settings.put(name + \"-steamid\", id);",
+      "rule": "The LoadedMod name field the key is built from.",
+      "tests": [
+        "test_c08_loaded_mod_add_steam_id_registration",
+        "test_all_c08_loaded_mod_add_steam_id_input_evidence_is_exact",
+        "test_loaded_mod_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08LoadedModAddSteamIdProof"
+    },
+    "source_loaded_mod_add_steam_id_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_add_steam_id_state",
+      "godot_symbol": "source_loaded_mod_add_steam_id_input.id",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadedMod.addSteamID(String)",
+      "java_expr": "        public void addSteamID(String id){",
+      "rule": "The steam id stored under the key; untyped because Java allows a null String.",
+      "tests": [
+        "test_c08_loaded_mod_add_steam_id_registration",
+        "test_all_c08_loaded_mod_add_steam_id_input_evidence_is_exact",
+        "test_loaded_mod_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08LoadedModAddSteamIdProof"
+    },
+    "source_loaded_mod_add_steam_id_result.settings_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_add_steam_id_state",
+      "godot_symbol": "source_loaded_mod_add_steam_id_result.settings_ops",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadedMod.addSteamID(String)",
+      "java_expr": "            Core.settings.put(name + \"-steamid\", id);",
+      "rule": "One put descriptor: name + \"-steamid\" with the id value; no mod- prefix, unlike setRepo.",
+      "tests": [
+        "test_c08_loaded_mod_add_steam_id_registration",
+        "test_all_c08_loaded_mod_add_steam_id_input_evidence_is_exact",
+        "test_loaded_mod_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08LoadedModAddSteamIdProof"
+    },
+    "source_loaded_mod_remove_steam_id_input.mod_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_remove_steam_id_state",
+      "godot_symbol": "source_loaded_mod_remove_steam_id_input.mod_name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadedMod.removeSteamID()",
+      "java_expr": "            Core.settings.remove(name + \"-steamid\");",
+      "rule": "The LoadedMod name field the key is built from.",
+      "tests": [
+        "test_c08_loaded_mod_remove_steam_id_registration",
+        "test_all_c08_loaded_mod_remove_steam_id_input_evidence_is_exact",
+        "test_loaded_mod_remove_steam_id_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_remove_steam_id"
+      ],
+      "runtime_proof": "/root/C08LoadedModRemoveSteamIdProof"
+    },
+    "source_loaded_mod_remove_steam_id_result.settings_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_remove_steam_id_state",
+      "godot_symbol": "source_loaded_mod_remove_steam_id_result.settings_ops",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadedMod.removeSteamID()",
+      "java_expr": "            Core.settings.remove(name + \"-steamid\");",
+      "rule": "One remove descriptor for name + \"-steamid\"; no value key.",
+      "tests": [
+        "test_c08_loaded_mod_remove_steam_id_registration",
+        "test_all_c08_loaded_mod_remove_steam_id_input_evidence_is_exact",
+        "test_loaded_mod_remove_steam_id_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_remove_steam_id"
+      ],
+      "runtime_proof": "/root/C08LoadedModRemoveSteamIdProof"
+    },
+    "source_planet_save_rules_input.planet_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_save_rules_state",
+      "godot_symbol": "source_planet_save_rules_input.planet_name",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.saveRules()",
+      "java_expr": "        Core.settings.putJson(name + \"-campaign-rules\", campaignRules);",
+      "rule": "The Planet name field the key is built from.",
+      "tests": [
+        "test_c08_planet_save_rules_registration",
+        "test_all_c08_planet_save_rules_input_evidence_is_exact",
+        "test_planet_save_rules_state",
+        "test_reference_graph_and_actual_c08_planet_save_rules"
+      ],
+      "runtime_proof": "/root/C08PlanetSaveRulesProof"
+    },
+    "source_planet_save_rules_input.campaign_rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_save_rules_state",
+      "godot_symbol": "source_planet_save_rules_input.campaign_rules",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.saveRules()",
+      "java_expr": "        Core.settings.putJson(name + \"-campaign-rules\", campaignRules);",
+      "rule": "The campaignRules object descriptor putJson serializes; GD passes it through by identity, never serializes.",
+      "tests": [
+        "test_c08_planet_save_rules_registration",
+        "test_all_c08_planet_save_rules_input_evidence_is_exact",
+        "test_planet_save_rules_state",
+        "test_reference_graph_and_actual_c08_planet_save_rules"
+      ],
+      "runtime_proof": "/root/C08PlanetSaveRulesProof"
+    },
+    "source_planet_save_rules_result.settings_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_save_rules_state",
+      "godot_symbol": "source_planet_save_rules_result.settings_ops",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.saveRules()",
+      "java_expr": "        Core.settings.putJson(name + \"-campaign-rules\", campaignRules);",
+      "rule": "One put_json descriptor: name + \"-campaign-rules\" with the campaignRules descriptor.",
+      "tests": [
+        "test_c08_planet_save_rules_registration",
+        "test_all_c08_planet_save_rules_input_evidence_is_exact",
+        "test_planet_save_rules_state",
+        "test_reference_graph_and_actual_c08_planet_save_rules"
+      ],
+      "runtime_proof": "/root/C08PlanetSaveRulesProof"
+    },
+    "source_planet_set_last_sector_input.planet_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_set_last_sector_state",
+      "godot_symbol": "source_planet_set_last_sector_input.planet_name",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.setLastSector(Sector)",
+      "java_expr": "        Core.settings.put(name + \"-last-sector\", sector.id);",
+      "rule": "The Planet name field the key is built from.",
+      "tests": [
+        "test_c08_planet_set_last_sector_registration",
+        "test_all_c08_planet_set_last_sector_input_evidence_is_exact",
+        "test_planet_set_last_sector_state",
+        "test_reference_graph_and_actual_c08_planet_set_last_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetSetLastSectorProof"
+    },
+    "source_planet_set_last_sector_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_set_last_sector_state",
+      "godot_symbol": "source_planet_set_last_sector_input.sector",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.setLastSector(Sector)",
+      "java_expr": "    public void setLastSector(Sector sector){",
+      "rule": "The Sector descriptor {id}, or null; Java dereferences sector.id, so null throws before any write.",
+      "tests": [
+        "test_c08_planet_set_last_sector_registration",
+        "test_all_c08_planet_set_last_sector_input_evidence_is_exact",
+        "test_planet_set_last_sector_state",
+        "test_reference_graph_and_actual_c08_planet_set_last_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetSetLastSectorProof"
+    },
+    "source_planet_set_last_sector_result.settings_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_set_last_sector_state",
+      "godot_symbol": "source_planet_set_last_sector_result.settings_ops",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.setLastSector(Sector)",
+      "java_expr": "        Core.settings.put(name + \"-last-sector\", sector.id);",
+      "rule": "One put descriptor: name + \"-last-sector\" with sector.id; empty when sector is null.",
+      "tests": [
+        "test_c08_planet_set_last_sector_registration",
+        "test_all_c08_planet_set_last_sector_input_evidence_is_exact",
+        "test_planet_set_last_sector_state",
+        "test_reference_graph_and_actual_c08_planet_set_last_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetSetLastSectorProof"
+    },
+    "source_planet_set_last_sector_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_set_last_sector_state",
+      "godot_symbol": "source_planet_set_last_sector_result.throws",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.setLastSector(Sector)",
+      "java_expr": "        Core.settings.put(name + \"-last-sector\", sector.id);",
+      "rule": "True when sector is null (Java NPE on sector.id), with no settings write.",
+      "tests": [
+        "test_c08_planet_set_last_sector_registration",
+        "test_all_c08_planet_set_last_sector_input_evidence_is_exact",
+        "test_planet_set_last_sector_state",
+        "test_reference_graph_and_actual_c08_planet_set_last_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetSetLastSectorProof"
+    },
+    "source_sector_clear_info_input.planet_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_clear_info_state",
+      "godot_symbol": "source_sector_clear_info_input.planet_name",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.clearInfo()",
+      "java_expr": "        Core.settings.remove(planet.name + \"-s-\" + id + \"-info\");",
+      "rule": "planet.name, the first key part.",
+      "tests": [
+        "test_c08_sector_clear_info_registration",
+        "test_all_c08_sector_clear_info_input_evidence_is_exact",
+        "test_sector_clear_info_state",
+        "test_reference_graph_and_actual_c08_sector_clear_info"
+      ],
+      "runtime_proof": "/root/C08SectorClearInfoProof"
+    },
+    "source_sector_clear_info_input.sector_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_clear_info_state",
+      "godot_symbol": "source_sector_clear_info_input.sector_id",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.clearInfo()",
+      "java_expr": "        Core.settings.remove(planet.name + \"-s-\" + id + \"-info\");",
+      "rule": "The sector id field, the middle key part.",
+      "tests": [
+        "test_c08_sector_clear_info_registration",
+        "test_all_c08_sector_clear_info_input_evidence_is_exact",
+        "test_sector_clear_info_state",
+        "test_reference_graph_and_actual_c08_sector_clear_info"
+      ],
+      "runtime_proof": "/root/C08SectorClearInfoProof"
+    },
+    "source_sector_clear_info_input.info": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_clear_info_state",
+      "godot_symbol": "source_sector_clear_info_input.info",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.clearInfo()",
+      "java_expr": "        info = new SectorInfo();",
+      "rule": "The current info descriptor, replaced wholesale by a fresh one.",
+      "tests": [
+        "test_c08_sector_clear_info_registration",
+        "test_all_c08_sector_clear_info_input_evidence_is_exact",
+        "test_sector_clear_info_state",
+        "test_reference_graph_and_actual_c08_sector_clear_info"
+      ],
+      "runtime_proof": "/root/C08SectorClearInfoProof"
+    },
+    "source_sector_clear_info_result.info": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_clear_info_state",
+      "godot_symbol": "source_sector_clear_info_result.info",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.clearInfo()",
+      "java_expr": "        info = new SectorInfo();",
+      "rule": "A fresh empty info descriptor; never the input dictionary.",
+      "tests": [
+        "test_c08_sector_clear_info_registration",
+        "test_all_c08_sector_clear_info_input_evidence_is_exact",
+        "test_sector_clear_info_state",
+        "test_reference_graph_and_actual_c08_sector_clear_info"
+      ],
+      "runtime_proof": "/root/C08SectorClearInfoProof"
+    },
+    "source_sector_clear_info_result.settings_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_clear_info_state",
+      "godot_symbol": "source_sector_clear_info_result.settings_ops",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.clearInfo()",
+      "java_expr": "        Core.settings.remove(planet.name + \"-s-\" + id + \"-info\");",
+      "rule": "One remove descriptor for planet.name + \"-s-\" + id + \"-info\".",
+      "tests": [
+        "test_c08_sector_clear_info_registration",
+        "test_all_c08_sector_clear_info_input_evidence_is_exact",
+        "test_sector_clear_info_state",
+        "test_reference_graph_and_actual_c08_sector_clear_info"
+      ],
+      "runtime_proof": "/root/C08SectorClearInfoProof"
+    },
+    "source_sector_set_name_input.info": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_set_name_state",
+      "godot_symbol": "source_sector_set_name_input.info",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.setName(String)",
+      "java_expr": "        info.name = name;",
+      "rule": "The info descriptor whose name field is set; GD copies it, never mutates the frame input.",
+      "tests": [
+        "test_c08_sector_set_name_registration",
+        "test_all_c08_sector_set_name_input_evidence_is_exact",
+        "test_sector_set_name_state",
+        "test_reference_graph_and_actual_c08_sector_set_name"
+      ],
+      "runtime_proof": "/root/C08SectorSetNameProof"
+    },
+    "source_sector_set_name_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_set_name_state",
+      "godot_symbol": "source_sector_set_name_input.name",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.setName(String)",
+      "java_expr": "    public void setName(String name){",
+      "rule": "The new sector name; untyped because Java allows a null String (info.name null means unnamed).",
+      "tests": [
+        "test_c08_sector_set_name_registration",
+        "test_all_c08_sector_set_name_input_evidence_is_exact",
+        "test_sector_set_name_state",
+        "test_reference_graph_and_actual_c08_sector_set_name"
+      ],
+      "runtime_proof": "/root/C08SectorSetNameProof"
+    },
+    "source_sector_set_name_result.info": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_set_name_state",
+      "godot_symbol": "source_sector_set_name_result.info",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.setName(String)",
+      "java_expr": "        info.name = name;",
+      "rule": "A copy of info with name set; other fields preserved.",
+      "tests": [
+        "test_c08_sector_set_name_registration",
+        "test_all_c08_sector_set_name_input_evidence_is_exact",
+        "test_sector_set_name_state",
+        "test_reference_graph_and_actual_c08_sector_set_name"
+      ],
+      "runtime_proof": "/root/C08SectorSetNameProof"
+    },
+    "source_sector_set_name_result.save_info_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_set_name_state",
+      "godot_symbol": "source_sector_set_name_result.save_info_called",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.setName(String)",
+      "java_expr": "        saveInfo();",
+      "rule": "saveInfo() is called after the assignment; its body is not ported or quoted here.",
+      "tests": [
+        "test_c08_sector_set_name_registration",
+        "test_all_c08_sector_set_name_input_evidence_is_exact",
+        "test_sector_set_name_state",
+        "test_reference_graph_and_actual_c08_sector_set_name"
+      ],
+      "runtime_proof": "/root/C08SectorSetNameProof"
     }
   },
   "version": 1
