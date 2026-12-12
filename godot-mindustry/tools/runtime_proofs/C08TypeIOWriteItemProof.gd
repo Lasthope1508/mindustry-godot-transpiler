@@ -1,0 +1,31 @@
+extends Node
+
+const state := preload("res://src/game/SourceTypeIOState.gd")
+const registry := preload("res://src/game/SourceSsotAccessorRuntimeState.gd")
+const proof_state := preload("res://tools/runtime_proofs/RuntimeProofState.gd")
+
+
+func _ready() -> void:
+	var proof: Dictionary = {}
+
+	# --- TypeIO.writeItem(Writes, Item) (N2712):
+	# op-list descriptor write-frame: GD returns the
+	# ordered narrowed write ops; no stream in GD.
+
+	var result: Dictionary = state.source_type_io_write_item_state(false, 9)
+	proof["type_io_write_item_case_a"] = state.source_type_io_write_item_state(true, 0).get("ops") == [["s", -1]]
+	proof["type_io_write_item_case_b"] = result.get("ops") == [["s", 9]]
+	proof["type_io_write_item_case_c"] = state.source_type_io_write_item_state(false, 40000).get("ops") == [["s", -25536]]
+	proof["type_io_write_item_case_d"] = state.source_type_io_write_item_state(false, 65535).get("ops") == [["s", -1]]
+	proof["type_io_write_item_envelope"] = result.size() == 1 and result.has("ops") and typeof(result.get("ops")) == TYPE_ARRAY
+	proof["type_io_write_item_deterministic"] = state.source_type_io_write_item_state(false, 9) == result
+	proof["type_io_write_item_stateless"] = state.source_type_io_write_item_state(false, 9) == result
+	proof["type_io_write_item_case_e"] = state.source_type_io_write_item_state(true, 0) == state.source_type_io_write_item_state(false, -1)
+
+	var state_registry := registry.canonical_headquarter_registry_state()
+	proof["registry_valid"] = state_registry.get("errors", []).is_empty()
+	proof["one_headquarter_per_ssot"] = state_registry.get("one_headquarter_per_ssot", false)
+	proof["matches"] = proof.values().all(func(value): return value == true)
+	proof_state.write_proof("C08TypeIOWriteItemProof", proof)
+	if "--headless" in OS.get_cmdline_args():
+		get_tree().quit(proof_state.exit_code(proof))

@@ -118379,6 +118379,405 @@
       ],
       "runtime_proof": "/root/C08TypeIOWriteContentProof",
       "rule": "Source-backed TypeIO.writeContent(Writes, Content) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_liquid_state": {
+      "status": "active",
+      "source_slice": "N2712",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeLiquid(Writes, Liquid)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_liquid_state_input.is_null"
+        },
+        {
+          "name": "liquid_id",
+          "type": "int",
+          "schema": "source_type_io_write_liquid_state_input.liquid_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_type_io_write_liquid_registration",
+        "test_all_c08_type_io_write_liquid_input_evidence_is_exact",
+        "test_type_io_write_liquid_state",
+        "test_reference_graph_and_actual_c08_type_io_write_liquid"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteLiquidProof",
+      "rule": "Source-backed TypeIO.writeLiquid(Writes, Liquid) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_bullet_type_state": {
+      "status": "active",
+      "source_slice": "N2712",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeBulletType(Writes, BulletType)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_bullet_type_state_input.is_null"
+        },
+        {
+          "name": "bullet_type_id",
+          "type": "int",
+          "schema": "source_type_io_write_bullet_type_state_input.bullet_type_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_bullet_type_registration",
+        "test_all_c08_type_io_write_bullet_type_input_evidence_is_exact",
+        "test_type_io_write_bullet_type_state",
+        "test_reference_graph_and_actual_c08_type_io_write_bullet_type"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteBulletTypeProof",
+      "rule": "Source-backed TypeIO.writeBulletType(Writes, BulletType) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_item_state": {
+      "status": "active",
+      "source_slice": "N2712",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeItem(Writes, Item)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_item_state_input.is_null"
+        },
+        {
+          "name": "item_id",
+          "type": "int",
+          "schema": "source_type_io_write_item_state_input.item_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_type_io_write_item_registration",
+        "test_all_c08_type_io_write_item_input_evidence_is_exact",
+        "test_type_io_write_item_state",
+        "test_reference_graph_and_actual_c08_type_io_write_item"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteItemProof",
+      "rule": "Source-backed TypeIO.writeItem(Writes, Item) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_sound_state": {
+      "status": "active",
+      "source_slice": "N2712",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeSound(Writes, Sound)",
+      "params": [
+        {
+          "name": "sound_id",
+          "type": "int",
+          "schema": "source_type_io_write_sound_state_input.sound_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_type_io_write_sound_registration",
+        "test_all_c08_type_io_write_sound_input_evidence_is_exact",
+        "test_type_io_write_sound_state",
+        "test_reference_graph_and_actual_c08_type_io_write_sound"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteSoundProof",
+      "rule": "Source-backed TypeIO.writeSound(Writes, Sound) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_weather_state": {
+      "status": "active",
+      "source_slice": "N2712",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeWeather(Writes, Weather)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_weather_state_input.is_null"
+        },
+        {
+          "name": "weather_id",
+          "type": "int",
+          "schema": "source_type_io_write_weather_state_input.weather_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_type_io_write_weather_registration",
+        "test_all_c08_type_io_write_weather_input_evidence_is_exact",
+        "test_type_io_write_weather_state",
+        "test_reference_graph_and_actual_c08_type_io_write_weather"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteWeatherProof",
+      "rule": "Source-backed TypeIO.writeWeather(Writes, Weather) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_string_state": {
+      "status": "active",
+      "source_slice": "N2712",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeString(Writes, String)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_string_state_input.is_null"
+        },
+        {
+          "name": "text",
+          "type": "String",
+          "schema": "source_type_io_write_string_state_input.text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_type_io_write_string_registration",
+        "test_all_c08_type_io_write_string_input_evidence_is_exact",
+        "test_type_io_write_string_state",
+        "test_reference_graph_and_actual_c08_type_io_write_string"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStringProof",
+      "rule": "Source-backed TypeIO.writeString(Writes, String) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_string_byte_buffer_state": {
+      "status": "active",
+      "source_slice": "N2712",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeString(ByteBuffer, String)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_string_byte_buffer_state_input.is_null"
+        },
+        {
+          "name": "text",
+          "type": "String",
+          "schema": "source_type_io_write_string_byte_buffer_state_input.text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_type_io_write_string_byte_buffer_registration",
+        "test_all_c08_type_io_write_string_byte_buffer_input_evidence_is_exact",
+        "test_type_io_write_string_byte_buffer_state",
+        "test_reference_graph_and_actual_c08_type_io_write_string_byte_buffer"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStringByteBufferProof",
+      "rule": "Source-backed TypeIO.writeString(ByteBuffer, String) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_string_data_state": {
+      "status": "active",
+      "source_slice": "N2712",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeStringData(DataOutput, String)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_string_data_state_input.is_null"
+        },
+        {
+          "name": "text",
+          "type": "String",
+          "schema": "source_type_io_write_string_data_state_input.text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_type_io_write_string_data_registration",
+        "test_all_c08_type_io_write_string_data_input_evidence_is_exact",
+        "test_type_io_write_string_data_state",
+        "test_reference_graph_and_actual_c08_type_io_write_string_data"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteStringDataProof",
+      "rule": "Source-backed TypeIO.writeStringData(DataOutput, String) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_bytes_state": {
+      "status": "active",
+      "source_slice": "N2712",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeBytes(Writes, byte[])",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_bytes_state_input.is_null"
+        },
+        {
+          "name": "bytes",
+          "type": "Array",
+          "schema": "source_type_io_write_bytes_state_input.bytes"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_bytes_registration",
+        "test_all_c08_type_io_write_bytes_input_evidence_is_exact",
+        "test_type_io_write_bytes_state",
+        "test_reference_graph_and_actual_c08_type_io_write_bytes"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteBytesProof",
+      "rule": "Source-backed TypeIO.writeBytes(Writes, byte[]) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_ints_state": {
+      "status": "active",
+      "source_slice": "N2712",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeInts(Writes, int[])",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_ints_state_input.is_null"
+        },
+        {
+          "name": "ints",
+          "type": "Array",
+          "schema": "source_type_io_write_ints_state_input.ints"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_ints_registration",
+        "test_all_c08_type_io_write_ints_input_evidence_is_exact",
+        "test_type_io_write_ints_state",
+        "test_reference_graph_and_actual_c08_type_io_write_ints"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteIntsProof",
+      "rule": "Source-backed TypeIO.writeInts(Writes, int[]) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_shorts_state": {
+      "status": "active",
+      "source_slice": "N2712",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeShorts(Writes, short[])",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_shorts_state_input.is_null"
+        },
+        {
+          "name": "shorts",
+          "type": "Array",
+          "schema": "source_type_io_write_shorts_state_input.shorts"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_shorts_registration",
+        "test_all_c08_type_io_write_shorts_input_evidence_is_exact",
+        "test_type_io_write_shorts_state",
+        "test_reference_graph_and_actual_c08_type_io_write_shorts"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteShortsProof",
+      "rule": "Source-backed TypeIO.writeShorts(Writes, short[]) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_vec_nullable_state": {
+      "status": "active",
+      "source_slice": "N2712",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeVecNullable(Writes, Vec2)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_vec_nullable_state_input.is_null"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_type_io_write_vec_nullable_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_type_io_write_vec_nullable_state_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_type_io_write_vec_nullable_registration",
+        "test_all_c08_type_io_write_vec_nullable_input_evidence_is_exact",
+        "test_type_io_write_vec_nullable_state",
+        "test_reference_graph_and_actual_c08_type_io_write_vec_nullable"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteVecNullableProof",
+      "rule": "Source-backed TypeIO.writeVecNullable(Writes, Vec2) state from TypeIO.java."
+    },
+    "SourceTypeIOState.source_type_io_write_vec2_state": {
+      "status": "active",
+      "source_slice": "N2712",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeVec2(Writes, Vec2)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_vec2_state_input.is_null"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_type_io_write_vec2_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_type_io_write_vec2_state_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_type_io_write_vec2_registration",
+        "test_all_c08_type_io_write_vec2_input_evidence_is_exact",
+        "test_type_io_write_vec2_state",
+        "test_reference_graph_and_actual_c08_type_io_write_vec2"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteVec2Proof",
+      "rule": "Source-backed TypeIO.writeVec2(Writes, Vec2) state from TypeIO.java."
     }
   },
   "policy": {

@@ -487,6 +487,27 @@ static func source_type_io_write_marker_control_state(is_null: bool, ordinal: in
 static func source_type_io_read_marker_control_state(value: int) -> Dictionary:
 	var names: Array[String] = ["remove", "world", "minimap", "autoscale", "pos", "endPos", "drawLayer", "color", "radius", "stroke", "outline", "rotation", "shape", "arc", "flushText", "fontSize", "textHeight", "textAlign", "lineAlign", "labelFlags", "texture", "textureSize", "posi", "uvi", "colori"]
 	return {"marker_control": "LMarkerControl." + names[value]}
+# TypeIO.writeVecNullable (N2712, TypeIO.java:884-891):
+# public static void writeVecNullable(Writes write, @Nullable Vec2 v){
+# if(v == null){ write.f(Float.NaN); write.f(Float.NaN); }
+# else{ write.f(v.x); write.f(v.y); } }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# null writes two f ops of Float.NaN (the
+# readVecNullable sentinel); non-null writes
+# f v.x then f v.y, each narrowed to float32
+# as the Java float fields hold. A non-null
+# vec with a NaN component writes NaN
+# faithfully, indistinguishable from null.
+static func source_type_io_write_vec_nullable_state(is_null: bool, x: float, y: float) -> Dictionary:
+	if is_null:
+		return {"ops": [["f", NAN], ["f", NAN]]}
+	return {"ops": [["f", PackedFloat32Array([x])[0]], ["f", PackedFloat32Array([y])[0]]]}
+
 # TypeIO.readVecNullable(Reads) (TypeIO.java:894-897):
 #     public static @Nullable Vec2 readVecNullable(Reads read){
 #         float x = read.f(), y = read.f();
@@ -504,6 +525,27 @@ static func source_type_io_read_marker_control_state(value: int) -> Dictionary:
 # sentinel on two floats.
 static func source_type_io_read_vec_nullable_state(fx: float, fy: float) -> Dictionary:
 	return {"vec": null if is_nan(fx) or is_nan(fy) else {"x": fx, "y": fy}}
+
+# TypeIO.writeVec2 (N2712, TypeIO.java:899-906):
+# public static void writeVec2(Writes write, Vec2 v){
+# if(v == null){ write.f(0); write.f(0); }
+# else{ write.f(v.x); write.f(v.y); } }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# null writes two f ops of 0 (the int literal
+# widens to float 0.0), colliding with a
+# non-null zero vec on the wire, faithfully;
+# non-null writes f v.x then f v.y, each
+# narrowed to float32 as the Java float
+# fields hold.
+static func source_type_io_write_vec2_state(is_null: bool, x: float, y: float) -> Dictionary:
+	if is_null:
+		return {"ops": [["f", 0.0], ["f", 0.0]]}
+	return {"ops": [["f", PackedFloat32Array([x])[0]], ["f", PackedFloat32Array([y])[0]]]}
 
 # TypeIO.readVec2(Reads, Vec2) (TypeIO.java:909-910):
 #     public static Vec2 readVec2(Reads read, Vec2 base){
@@ -814,6 +856,21 @@ static func source_type_io_write_content_state(is_null: bool, type_ordinal: int,
 static func source_type_io_read_content_state(type_ordinal: int, content_id: int, content_name: Variant) -> Dictionary:
 	return {"content": content_name}
 
+# TypeIO.writeLiquid (N2712, TypeIO.java:1083-1085):
+# public static void writeLiquid(Writes write, Liquid liquid){
+# write.s(liquid == null ? -1 : liquid.id); }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# null writes short -1, colliding with a
+# non-null id of -1 on the wire, faithfully;
+# ids narrow to signed short.
+static func source_type_io_write_liquid_state(is_null: bool, liquid_id: int) -> Dictionary:
+	return {"ops": [["s", wrapi(-1 if is_null else liquid_id, -32768, 32768)]]}
+
 # TypeIO.readLiquid(Reads) (TypeIO.java:1087-1090):
 #     public static Liquid readLiquid(Reads read){
 #         short id = read.s();
@@ -826,6 +883,24 @@ static func source_type_io_read_content_state(type_ordinal: int, content_id: int
 static func source_type_io_read_liquid_state(id: int, liquid_name: Variant) -> Dictionary:
 	return {"liquid": null if id == -1 else liquid_name}
 
+# TypeIO.writeBulletType (N2712, TypeIO.java:1092-1094):
+# public static void writeBulletType(Writes write, BulletType type){
+# write.s(type.id); }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# no null check in Java: a null type throws
+# NullPointerException before any op, modeled
+# as ops=[] plus throws=true; ids narrow to
+# signed short.
+static func source_type_io_write_bullet_type_state(is_null: bool, bullet_type_id: int) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	return {"ops": [["s", wrapi(bullet_type_id, -32768, 32768)]], "throws": false}
+
 # TypeIO.readBulletType(Reads) (TypeIO.java:1096-1097):
 #     public static BulletType readBulletType(Reads read){
 #         return content.getByID(ContentType.bullet, read.s());
@@ -834,6 +909,21 @@ static func source_type_io_read_liquid_state(id: int, liquid_name: Variant) -> D
 # type fixed to ContentType.bullet (ordinal 3).
 static func source_type_io_read_bullet_type_state(bullet_id: int) -> Dictionary:
 	return {"bullet_type": bullet_id}
+
+# TypeIO.writeItem (N2712, TypeIO.java:1100-1102):
+# public static void writeItem(Writes write, Item item){
+# write.s(item == null ? -1 : item.id); }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# null writes short -1, colliding with a
+# non-null id of -1 on the wire, faithfully;
+# ids narrow to signed short.
+static func source_type_io_write_item_state(is_null: bool, item_id: int) -> Dictionary:
+	return {"ops": [["s", wrapi(-1 if is_null else item_id, -32768, 32768)]]}
 
 # TypeIO.readItem(Reads) (TypeIO.java:1104-1107):
 #     public static Item readItem(Reads read){
@@ -851,6 +941,25 @@ static func source_type_io_read_bullet_type_state(bullet_id: int) -> Dictionary:
 static func source_type_io_read_item_state(id: int, item_name: Variant) -> Dictionary:
 	return {"item": null if id == -1 else item_name}
 
+# TypeIO.writeSound (N2712, TypeIO.java:1110-1112):
+# public static void writeSound(Writes write, Sound sound){
+# write.s(Sounds.getSoundId(sound)); }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# Sounds.getSoundId is NOT ported by this
+# slice (generated Sounds class); the frame
+# supplies its result precomputed as
+# sound_id, so there is no is_null input --
+# whatever id the callee returns for a null
+# or modded sound rides through. The id
+# narrows to signed short.
+static func source_type_io_write_sound_state(sound_id: int) -> Dictionary:
+	return {"ops": [["s", wrapi(sound_id, -32768, 32768)]]}
+
 # TypeIO.readSound(Reads) (TypeIO.java:1114-1115):
 #     public static Sound readSound(Reads read){
 #         return Sounds.getSound(read.s());
@@ -860,6 +969,22 @@ static func source_type_io_read_item_state(id: int, item_name: Variant) -> Dicti
 # frame resolved from Sounds.getSound.
 static func source_type_io_read_sound_state(sound_name: String) -> Dictionary:
 	return {"sound": sound_name}
+
+# TypeIO.writeWeather (N2712, TypeIO.java:1118-1120):
+# public static void writeWeather(Writes write, Weather item){
+# write.s(item == null ? -1 : item.id); }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# the Java parameter is named item. null
+# writes short -1, colliding with a non-null
+# id of -1 on the wire, faithfully; ids
+# narrow to signed short.
+static func source_type_io_write_weather_state(is_null: bool, weather_id: int) -> Dictionary:
+	return {"ops": [["s", wrapi(-1 if is_null else weather_id, -32768, 32768)]]}
 
 # TypeIO.readWeather(Reads) (TypeIO.java:1122-1125):
 #     public static Weather readWeather(Reads read){
@@ -873,6 +998,27 @@ static func source_type_io_read_sound_state(sound_name: String) -> Dictionary:
 # the resolved name.
 static func source_type_io_read_weather_state(id: int, weather_name: Variant) -> Dictionary:
 	return {"weather": null if id == -1 else weather_name}
+
+# TypeIO.writeString(Writes, String) (N2712, TypeIO.java:1127-1133):
+# public static void writeString(Writes write, String string){
+# if(string != null){ write.b(1); write.str(string); }
+# else{ write.b(0); } }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# null writes only the flag byte 0; non-null
+# writes flag byte 1 then the str op (arc
+# Writes.str is DataOutput.writeUTF -- the
+# op-list carries the string itself). An
+# empty string is non-null: flag 1 plus an
+# empty str op.
+static func source_type_io_write_string_state(is_null: bool, text: String) -> Dictionary:
+	if is_null:
+		return {"ops": [["b", 0]]}
+	return {"ops": [["b", 1], ["str", text]]}
 
 # TypeIO.readString(Reads) (TypeIO.java:1136-1143):
 #     public static String readString(Reads read){
@@ -890,6 +1036,34 @@ static func source_type_io_read_weather_state(id: int, weather_name: Variant) ->
 # means "no string" and the result is null.
 static func source_type_io_read_string_state(exists: int, text: Variant) -> Dictionary:
 	return {"string": null if exists == 0 else text}
+
+# TypeIO.writeString(ByteBuffer, String) (N2712, TypeIO.java:1145-1152):
+# public static void writeString(ByteBuffer write, String string){
+# if(string != null){ byte[] bytes = string.getBytes(charset);
+# write.putShort((short)bytes.length); write.put(bytes); }
+# else{ write.putShort((short)-1); } }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# null writes only short -1; non-null writes
+# the UTF-8 BYTE length (Vars.charset is
+# UTF-8) narrowed to signed short, then the
+# bytes op of unsigned byte values. GD
+# computes the UTF-8 encoding itself; the
+# length is a byte count, not a char count,
+# and truncates past 32767 bytes while all
+# bytes still ride in the op.
+static func source_type_io_write_string_byte_buffer_state(is_null: bool, text: String) -> Dictionary:
+	if is_null:
+		return {"ops": [["s", -1]]}
+	var bytes := text.to_utf8_buffer()
+	var values: Array = []
+	for value in bytes:
+		values.append(value)
+	return {"ops": [["s", wrapi(bytes.size(), -32768, 32768)], ["bytes", values]]}
 
 # TypeIO.readString(ByteBuffer) (TypeIO.java:1155-1164):
 #     public static String readString(ByteBuffer read){
@@ -915,6 +1089,30 @@ static func source_type_io_read_string_state(exists: int, text: Variant) -> Dict
 static func source_type_io_read_string_byte_buffer_state(slength: int, bytes: PackedByteArray) -> Dictionary:
 	return {"string": null if slength == -1 else bytes.get_string_from_utf8()}
 
+# TypeIO.writeBytes (N2712, TypeIO.java:1166-1169):
+# public static void writeBytes(Writes write, byte[] bytes){
+# write.s((short)bytes.length); write.b(bytes); }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# no null check in Java: a null array throws
+# NullPointerException on bytes.length before
+# any op, modeled as ops=[] plus throws=true.
+# The length prefix narrows to signed short
+# (truncates past 32767) while every byte
+# still rides in the bytes op; each element
+# narrows to signed byte.
+static func source_type_io_write_bytes_state(is_null: bool, bytes: Array) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	var values: Array = []
+	for value in bytes:
+		values.append(wrapi(value, -128, 128))
+	return {"ops": [["s", wrapi(bytes.size(), -32768, 32768)], ["bytes", values]], "throws": false}
+
 # TypeIO.readBytes(Reads) (TypeIO.java:1171-1174):
 #     public static byte[] readBytes(Reads read){
 #         short length = read.s();
@@ -929,6 +1127,31 @@ static func source_type_io_read_string_byte_buffer_state(slength: int, bytes: Pa
 # length is carried for frame fidelity.
 static func source_type_io_read_bytes_state(length: int, bytes: PackedByteArray) -> Dictionary:
 	return {"bytes": bytes}
+
+# TypeIO.writeInts (N2712, TypeIO.java:1176-1180):
+# public static void writeInts(Writes write, int[] ints){
+# write.s((short)ints.length);
+# for(int i : ints){ write.i(i); } }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# no null check in Java: a null array throws
+# NullPointerException on ints.length before
+# any op, modeled as ops=[] plus throws=true.
+# The length prefix narrows to signed short
+# (truncates past 32767) while every element
+# still gets its own i op narrowed to signed
+# 32-bit, in array order.
+static func source_type_io_write_ints_state(is_null: bool, ints: Array) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	var ops: Array = [["s", wrapi(ints.size(), -32768, 32768)]]
+	for value in ints:
+		ops.append(["i", wrapi(value, -2147483648, 2147483648)])
+	return {"ops": ops, "throws": false}
 
 # TypeIO.readInts(Reads) (TypeIO.java:1183-1190):
 #     public static int[] readInts(Reads read){
@@ -947,6 +1170,32 @@ static func source_type_io_read_bytes_state(length: int, bytes: PackedByteArray)
 # inside the Java int32 range.
 static func source_type_io_read_ints_state(length: int, ints: Array) -> Dictionary:
 	return {"ints": ints}
+
+# TypeIO.writeShorts (N2712, TypeIO.java:1192-1196):
+# public static void writeShorts(Writes write, short[] ints){
+# write.s((short)ints.length);
+# for(short i : ints){ write.s(i); } }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# the Java parameter is named ints. No null
+# check in Java: a null array throws
+# NullPointerException on ints.length before
+# any op, modeled as ops=[] plus throws=true.
+# The length prefix narrows to signed short
+# (truncates past 32767) while every element
+# still gets its own s op narrowed to signed
+# short, in array order.
+static func source_type_io_write_shorts_state(is_null: bool, shorts: Array) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	var ops: Array = [["s", wrapi(shorts.size(), -32768, 32768)]]
+	for value in shorts:
+		ops.append(["s", wrapi(value, -32768, 32768)])
+	return {"ops": ops, "throws": false}
 
 # TypeIO.readShorts(Reads) (TypeIO.java:1199-1206):
 #     public static short[] readShorts(Reads read){
@@ -1023,6 +1272,33 @@ static func source_type_io_read_strings_state(length: int, strings: Array) -> Di
 # GD function takes ip/uuid/locale precomputed.
 static func source_type_io_read_string_array_state(rows: int, strings: Array) -> Dictionary:
 	return {"strings": strings}
+
+# TypeIO.writeStringData (N2712, TypeIO.java:1273-1280):
+# public static void writeStringData(DataOutput buffer, String string) throws IOException{
+# if(string != null){ byte[] bytes = string.getBytes(charset);
+# buffer.writeShort((short)bytes.length); buffer.write(bytes); }
+# else{ buffer.writeShort((short)-1); } }
+# Frame: op-list descriptor (main-thread
+# approved write-frame, 2026-12-12): GD returns
+# the ordered write ops Java would perform as
+# [[kind, narrowed_value], ...] -- there is no
+# stream in GD. Java narrowing is replicated in
+# GD with wrapi / float32 narrowing.
+# null writes only short -1; non-null writes
+# the UTF-8 BYTE length (Vars.charset is
+# UTF-8) narrowed to signed short, then the
+# bytes op of unsigned byte values. GD
+# computes the UTF-8 encoding itself. The
+# declared IOException belongs to the real
+# DataOutput stream and is not modeled.
+static func source_type_io_write_string_data_state(is_null: bool, text: String) -> Dictionary:
+	if is_null:
+		return {"ops": [["s", -1]]}
+	var bytes := text.to_utf8_buffer()
+	var values: Array = []
+	for value in bytes:
+		values.append(value)
+	return {"ops": [["s", wrapi(bytes.size(), -32768, 32768)], ["bytes", values]]}
 
 # TypeIO.readStringData(DataInput) (N2655, TypeIO.java:1283-1292):
 #     public static String readStringData(DataInput buffer) throws IOException{
