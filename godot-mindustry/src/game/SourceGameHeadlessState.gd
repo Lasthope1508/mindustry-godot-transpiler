@@ -152,6 +152,32 @@ static func source_control_play_sector_state(origin: Variant, sector: Variant) -
 static func source_control_play_new_sector_state(origin: Variant, sector: Variant, reloader: Variant) -> Dictionary:
 	return {"delegate": "play_new_sector", "origin": origin, "sector": sector, "reloader": reloader, "params_new": true, "before_play": null}
 
+# Control.playNewSector(Sector, Sector,
+# WorldReloader, WorldParams, Runnable)
+# (Control.java:569-587, N2752): the FULL
+# five-arg body behind the N2737 three-arg
+# delegate. Frame: origin/sector/reloader/
+# params/before_play descriptors by identity
+# (origin and before_play nullable);
+# WorldReloader is descriptor-only (net
+# Tier C, Windows line -- body not ported);
+# attempts incremented in GD; ops in exact
+# Java order, before_play op only when
+# non-null. After playNewSector 3-arg (565),
+# before isHighScore (589).
+static func source_control_play_new_sector_full_state(origin: Variant, sector: Variant, reloader: Variant, params: Variant, before_play: Variant, attempts: int) -> Dictionary:
+	var new_attempts: int = attempts + 1
+	var ops: Array = [["reloader_begin"], ["load_sector", sector, params], ["rules_sector", sector], ["info_origin", origin], ["info_destination", origin], ["attempts", new_attempts]]
+	if before_play != null:
+		ops.append(["before_play"])
+	ops.append(["logic_play"])
+	ops.append(["save_sector", sector])
+	ops.append(["sector_launch_event", sector])
+	ops.append(["new_game_trigger"])
+	ops.append(["reloader_end"])
+	ops.append(["state_playing"])
+	return {"ops": ops, "attempts": new_attempts, "origin": origin, "sector": sector, "reloader": reloader}
+
 # Control.isHighScore() (Control.java:589-591, N2610):
 #     public boolean isHighScore(){
 #         return hiscore;

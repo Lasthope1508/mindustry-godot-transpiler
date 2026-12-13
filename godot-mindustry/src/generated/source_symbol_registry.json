@@ -276378,6 +276378,342 @@
         "test_reference_graph_and_actual_c08_administration_config_set"
       ],
       "runtime_proof": "/root/C08AdministrationConfigSetProof"
+    },
+    "source_world_end_map_load_state_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_end_map_load_state",
+      "godot_symbol": "source_world_end_map_load_state_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.endMapLoad()",
+      "java_expr": "        for(Tile tile : tiles){",
+      "rule": "Tile descriptors {is_legacy, has_build} in tiles iteration order.",
+      "tests": [
+        "test_c08_world_end_map_load_registration",
+        "test_all_c08_world_end_map_load_input_evidence_is_exact",
+        "test_world_end_map_load_state",
+        "test_reference_graph_and_actual_c08_world_end_map_load"
+      ],
+      "runtime_proof": "/root/C08WorldEndMapLoadProof"
+    },
+    "source_world_end_map_load_state_input.tiles_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_end_map_load_state",
+      "godot_symbol": "source_world_end_map_load_state_input.tiles_width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.endMapLoad()",
+      "java_expr": "        Groups.resize(-finalWorldBounds, -finalWorldBounds, tiles.width * tilesize + finalWorldBounds * 2, tiles.height * tilesize + finalWorldBounds * 2);",
+      "rule": "tiles.width for the resize bounds and darkness grid.",
+      "tests": [
+        "test_c08_world_end_map_load_registration",
+        "test_all_c08_world_end_map_load_input_evidence_is_exact",
+        "test_world_end_map_load_state",
+        "test_reference_graph_and_actual_c08_world_end_map_load"
+      ],
+      "runtime_proof": "/root/C08WorldEndMapLoadProof"
+    },
+    "source_world_end_map_load_state_input.tiles_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_end_map_load_state",
+      "godot_symbol": "source_world_end_map_load_state_input.tiles_height",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.endMapLoad()",
+      "java_expr": "        Groups.resize(-finalWorldBounds, -finalWorldBounds, tiles.width * tilesize + finalWorldBounds * 2, tiles.height * tilesize + finalWorldBounds * 2);",
+      "rule": "tiles.height for the resize bounds and darkness grid.",
+      "tests": [
+        "test_c08_world_end_map_load_registration",
+        "test_all_c08_world_end_map_load_input_evidence_is_exact",
+        "test_world_end_map_load_state",
+        "test_reference_graph_and_actual_c08_world_end_map_load"
+      ],
+      "runtime_proof": "/root/C08WorldEndMapLoadProof"
+    },
+    "source_world_end_map_load_state_input.tilesize": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_end_map_load_state",
+      "godot_symbol": "source_world_end_map_load_state_input.tilesize",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.endMapLoad()",
+      "java_expr": "        Groups.resize(-finalWorldBounds, -finalWorldBounds, tiles.width * tilesize + finalWorldBounds * 2, tiles.height * tilesize + finalWorldBounds * 2);",
+      "rule": "Vars tilesize constant as frame input, not hard-coded.",
+      "tests": [
+        "test_c08_world_end_map_load_registration",
+        "test_all_c08_world_end_map_load_input_evidence_is_exact",
+        "test_world_end_map_load_state",
+        "test_reference_graph_and_actual_c08_world_end_map_load"
+      ],
+      "runtime_proof": "/root/C08WorldEndMapLoadProof"
+    },
+    "source_world_end_map_load_state_input.final_world_bounds": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_end_map_load_state",
+      "godot_symbol": "source_world_end_map_load_state_input.final_world_bounds",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.endMapLoad()",
+      "java_expr": "        Groups.resize(-finalWorldBounds, -finalWorldBounds, tiles.width * tilesize + finalWorldBounds * 2, tiles.height * tilesize + finalWorldBounds * 2);",
+      "rule": "finalWorldBounds margin for the groups resize rect.",
+      "tests": [
+        "test_c08_world_end_map_load_registration",
+        "test_all_c08_world_end_map_load_input_evidence_is_exact",
+        "test_world_end_map_load_state",
+        "test_reference_graph_and_actual_c08_world_end_map_load"
+      ],
+      "runtime_proof": "/root/C08WorldEndMapLoadProof"
+    },
+    "source_world_end_map_load_state_input.darkened": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_end_map_load_state",
+      "godot_symbol": "source_world_end_map_load_state_input.darkened",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.endMapLoad()",
+      "java_expr": "        addDarkness(tiles);",
+      "rule": "Darkened flags for the addDarkness sibling grid descriptor.",
+      "tests": [
+        "test_c08_world_end_map_load_registration",
+        "test_all_c08_world_end_map_load_input_evidence_is_exact",
+        "test_world_end_map_load_state",
+        "test_reference_graph_and_actual_c08_world_end_map_load"
+      ],
+      "runtime_proof": "/root/C08WorldEndMapLoadProof"
+    },
+    "source_world_end_map_load_state_input.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_end_map_load_state",
+      "godot_symbol": "source_world_end_map_load_state_input.data",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.endMapLoad()",
+      "java_expr": "        addDarkness(tiles);",
+      "rule": "Darkness data array for the addDarkness sibling grid descriptor.",
+      "tests": [
+        "test_c08_world_end_map_load_registration",
+        "test_all_c08_world_end_map_load_input_evidence_is_exact",
+        "test_world_end_map_load_state",
+        "test_reference_graph_and_actual_c08_world_end_map_load"
+      ],
+      "runtime_proof": "/root/C08WorldEndMapLoadProof"
+    },
+    "source_world_end_map_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_end_map_load_state",
+      "godot_symbol": "source_world_end_map_load_state_result.ops",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.endMapLoad()",
+      "java_expr": "        Events.fire(new WorldLoadEndEvent());",
+      "rule": "Descriptor ops in Java order: world_load_end_event, remove_legacy/update_proximity per tile, add_darkness, groups_resize, world_load_event.",
+      "tests": [
+        "test_c08_world_end_map_load_registration",
+        "test_all_c08_world_end_map_load_input_evidence_is_exact",
+        "test_world_end_map_load_state",
+        "test_reference_graph_and_actual_c08_world_end_map_load"
+      ],
+      "runtime_proof": "/root/C08WorldEndMapLoadProof"
+    },
+    "source_world_end_map_load_state_result.generating": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_end_map_load_state",
+      "godot_symbol": "source_world_end_map_load_state_result.generating",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.endMapLoad()",
+      "java_expr": "        generating = false;",
+      "rule": "Generating flag cleared at the end of map load.",
+      "tests": [
+        "test_c08_world_end_map_load_registration",
+        "test_all_c08_world_end_map_load_input_evidence_is_exact",
+        "test_world_end_map_load_state",
+        "test_reference_graph_and_actual_c08_world_end_map_load"
+      ],
+      "runtime_proof": "/root/C08WorldEndMapLoadProof"
+    },
+    "source_world_end_map_load_state_result.darkness_data": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_end_map_load_state",
+      "godot_symbol": "source_world_end_map_load_state_result.darkness_data",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.endMapLoad()",
+      "java_expr": "        addDarkness(tiles);",
+      "rule": "Darkness data returned by the N2715 addDarkness sibling delegate.",
+      "tests": [
+        "test_c08_world_end_map_load_registration",
+        "test_all_c08_world_end_map_load_input_evidence_is_exact",
+        "test_world_end_map_load_state",
+        "test_reference_graph_and_actual_c08_world_end_map_load"
+      ],
+      "runtime_proof": "/root/C08WorldEndMapLoadProof"
+    },
+    "source_control_play_new_sector_full_state_input.origin": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_full_state",
+      "godot_symbol": "source_control_play_new_sector_full_state_input.origin",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader, WorldParams, Runnable)",
+      "java_expr": "        sector.info.origin = origin;",
+      "rule": "Origin sector descriptor, nullable, identity passthrough.",
+      "tests": [
+        "test_c08_control_play_new_sector_full_registration",
+        "test_all_c08_control_play_new_sector_full_input_evidence_is_exact",
+        "test_control_play_new_sector_full_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector_full"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorFullProof"
+    },
+    "source_control_play_new_sector_full_state_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_full_state",
+      "godot_symbol": "source_control_play_new_sector_full_state_input.sector",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader, WorldParams, Runnable)",
+      "java_expr": "        world.loadSector(sector, params);",
+      "rule": "Sector descriptor, identity passthrough.",
+      "tests": [
+        "test_c08_control_play_new_sector_full_registration",
+        "test_all_c08_control_play_new_sector_full_input_evidence_is_exact",
+        "test_control_play_new_sector_full_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector_full"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorFullProof"
+    },
+    "source_control_play_new_sector_full_state_input.reloader": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_full_state",
+      "godot_symbol": "source_control_play_new_sector_full_state_input.reloader",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader, WorldParams, Runnable)",
+      "java_expr": "        reloader.begin();",
+      "rule": "WorldReloader descriptor only (net Tier C, Windows line); identity passthrough.",
+      "tests": [
+        "test_c08_control_play_new_sector_full_registration",
+        "test_all_c08_control_play_new_sector_full_input_evidence_is_exact",
+        "test_control_play_new_sector_full_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector_full"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorFullProof"
+    },
+    "source_control_play_new_sector_full_state_input.params": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_full_state",
+      "godot_symbol": "source_control_play_new_sector_full_state_input.params",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader, WorldParams, Runnable)",
+      "java_expr": "        world.loadSector(sector, params);",
+      "rule": "WorldParams descriptor, identity passthrough.",
+      "tests": [
+        "test_c08_control_play_new_sector_full_registration",
+        "test_all_c08_control_play_new_sector_full_input_evidence_is_exact",
+        "test_control_play_new_sector_full_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector_full"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorFullProof"
+    },
+    "source_control_play_new_sector_full_state_input.before_play": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_full_state",
+      "godot_symbol": "source_control_play_new_sector_full_state_input.before_play",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader, WorldParams, Runnable)",
+      "java_expr": "        if(beforePlay != null){",
+      "rule": "beforePlay runnable descriptor, nullable; op emitted only when non-null.",
+      "tests": [
+        "test_c08_control_play_new_sector_full_registration",
+        "test_all_c08_control_play_new_sector_full_input_evidence_is_exact",
+        "test_control_play_new_sector_full_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector_full"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorFullProof"
+    },
+    "source_control_play_new_sector_full_state_input.attempts": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_full_state",
+      "godot_symbol": "source_control_play_new_sector_full_state_input.attempts",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader, WorldParams, Runnable)",
+      "java_expr": "        sector.info.attempts ++;",
+      "rule": "sector.info.attempts before the increment.",
+      "tests": [
+        "test_c08_control_play_new_sector_full_registration",
+        "test_all_c08_control_play_new_sector_full_input_evidence_is_exact",
+        "test_control_play_new_sector_full_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector_full"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorFullProof"
+    },
+    "source_control_play_new_sector_full_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_full_state",
+      "godot_symbol": "source_control_play_new_sector_full_state_result.ops",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader, WorldParams, Runnable)",
+      "java_expr": "        reloader.begin();",
+      "rule": "Descriptor ops in exact Java order from reloader_begin to state_playing.",
+      "tests": [
+        "test_c08_control_play_new_sector_full_registration",
+        "test_all_c08_control_play_new_sector_full_input_evidence_is_exact",
+        "test_control_play_new_sector_full_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector_full"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorFullProof"
+    },
+    "source_control_play_new_sector_full_state_result.attempts": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_full_state",
+      "godot_symbol": "source_control_play_new_sector_full_state_result.attempts",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader, WorldParams, Runnable)",
+      "java_expr": "        sector.info.attempts ++;",
+      "rule": "sector.info.attempts after the GD increment.",
+      "tests": [
+        "test_c08_control_play_new_sector_full_registration",
+        "test_all_c08_control_play_new_sector_full_input_evidence_is_exact",
+        "test_control_play_new_sector_full_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector_full"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorFullProof"
+    },
+    "source_control_play_new_sector_full_state_result.origin": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_full_state",
+      "godot_symbol": "source_control_play_new_sector_full_state_result.origin",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader, WorldParams, Runnable)",
+      "java_expr": "        sector.info.destination = origin;",
+      "rule": "Origin descriptor, identity passthrough (destination equals origin).",
+      "tests": [
+        "test_c08_control_play_new_sector_full_registration",
+        "test_all_c08_control_play_new_sector_full_input_evidence_is_exact",
+        "test_control_play_new_sector_full_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector_full"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorFullProof"
+    },
+    "source_control_play_new_sector_full_state_result.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_full_state",
+      "godot_symbol": "source_control_play_new_sector_full_state_result.sector",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader, WorldParams, Runnable)",
+      "java_expr": "        state.rules.sector = sector;",
+      "rule": "Sector descriptor, identity passthrough.",
+      "tests": [
+        "test_c08_control_play_new_sector_full_registration",
+        "test_all_c08_control_play_new_sector_full_input_evidence_is_exact",
+        "test_control_play_new_sector_full_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector_full"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorFullProof"
+    },
+    "source_control_play_new_sector_full_state_result.reloader": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_full_state",
+      "godot_symbol": "source_control_play_new_sector_full_state_result.reloader",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader, WorldParams, Runnable)",
+      "java_expr": "        reloader.end();",
+      "rule": "WorldReloader descriptor, identity passthrough.",
+      "tests": [
+        "test_c08_control_play_new_sector_full_registration",
+        "test_all_c08_control_play_new_sector_full_input_evidence_is_exact",
+        "test_control_play_new_sector_full_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector_full"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorFullProof"
     }
   },
   "version": 1

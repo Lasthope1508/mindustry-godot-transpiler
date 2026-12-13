@@ -129136,6 +129136,117 @@
       ],
       "runtime_proof": "/root/C08AdministrationConfigSetProof",
       "rule": "Source-backed Administration.Config.set(Object) state from Administration.java."
+    },
+    "SourceWorldState.source_world_end_map_load_state": {
+      "status": "active",
+      "source_slice": "N2752",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.endMapLoad()",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_world_end_map_load_state_input.tiles"
+        },
+        {
+          "name": "tiles_width",
+          "type": "int",
+          "schema": "source_world_end_map_load_state_input.tiles_width"
+        },
+        {
+          "name": "tiles_height",
+          "type": "int",
+          "schema": "source_world_end_map_load_state_input.tiles_height"
+        },
+        {
+          "name": "tilesize",
+          "type": "int",
+          "schema": "source_world_end_map_load_state_input.tilesize"
+        },
+        {
+          "name": "final_world_bounds",
+          "type": "float",
+          "schema": "source_world_end_map_load_state_input.final_world_bounds"
+        },
+        {
+          "name": "darkened",
+          "type": "Array",
+          "schema": "source_world_end_map_load_state_input.darkened"
+        },
+        {
+          "name": "data",
+          "type": "Array",
+          "schema": "source_world_end_map_load_state_input.data"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "generating",
+        "darkness_data"
+      ],
+      "tests": [
+        "test_c08_world_end_map_load_registration",
+        "test_all_c08_world_end_map_load_input_evidence_is_exact",
+        "test_world_end_map_load_state",
+        "test_reference_graph_and_actual_c08_world_end_map_load"
+      ],
+      "runtime_proof": "/root/C08WorldEndMapLoadProof",
+      "rule": "Source-backed World.endMapLoad() state from World.java."
+    },
+    "SourceGameHeadlessState.source_control_play_new_sector_full_state": {
+      "status": "active",
+      "source_slice": "N2752",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.playNewSector(Sector, Sector, WorldReloader, WorldParams, Runnable)",
+      "params": [
+        {
+          "name": "origin",
+          "type": "Variant",
+          "schema": "source_control_play_new_sector_full_state_input.origin"
+        },
+        {
+          "name": "sector",
+          "type": "Variant",
+          "schema": "source_control_play_new_sector_full_state_input.sector"
+        },
+        {
+          "name": "reloader",
+          "type": "Variant",
+          "schema": "source_control_play_new_sector_full_state_input.reloader"
+        },
+        {
+          "name": "params",
+          "type": "Variant",
+          "schema": "source_control_play_new_sector_full_state_input.params"
+        },
+        {
+          "name": "before_play",
+          "type": "Variant",
+          "schema": "source_control_play_new_sector_full_state_input.before_play"
+        },
+        {
+          "name": "attempts",
+          "type": "int",
+          "schema": "source_control_play_new_sector_full_state_input.attempts"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "attempts",
+        "origin",
+        "sector",
+        "reloader"
+      ],
+      "tests": [
+        "test_c08_control_play_new_sector_full_registration",
+        "test_all_c08_control_play_new_sector_full_input_evidence_is_exact",
+        "test_control_play_new_sector_full_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector_full"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorFullProof",
+      "rule": "Source-backed Control.playNewSector(Sector, Sector, WorldReloader, WorldParams, Runnable) state from Control.java."
     }
   },
   "policy": {

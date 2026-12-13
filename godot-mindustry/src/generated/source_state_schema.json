@@ -338008,6 +338008,252 @@
       },
       "runtime_proof": "/root/C08AdministrationConfigSetProof",
       "rule": "Source-backed Administration.Config.set(Object) state from Administration.java."
+    },
+    "source_world_end_map_load_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_end_map_load_state",
+      "source_slice": "N2752",
+      "keys": {
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        for(Tile tile : tiles){",
+          "rule": "Tile descriptors {is_legacy, has_build} in tiles iteration order.",
+          "used_by": [
+            "SourceWorldState.source_world_end_map_load_state"
+          ]
+        },
+        "tiles_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Groups.resize(-finalWorldBounds, -finalWorldBounds, tiles.width * tilesize + finalWorldBounds * 2, tiles.height * tilesize + finalWorldBounds * 2);",
+          "rule": "tiles.width for the resize bounds and darkness grid.",
+          "used_by": [
+            "SourceWorldState.source_world_end_map_load_state"
+          ]
+        },
+        "tiles_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Groups.resize(-finalWorldBounds, -finalWorldBounds, tiles.width * tilesize + finalWorldBounds * 2, tiles.height * tilesize + finalWorldBounds * 2);",
+          "rule": "tiles.height for the resize bounds and darkness grid.",
+          "used_by": [
+            "SourceWorldState.source_world_end_map_load_state"
+          ]
+        },
+        "tilesize": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Groups.resize(-finalWorldBounds, -finalWorldBounds, tiles.width * tilesize + finalWorldBounds * 2, tiles.height * tilesize + finalWorldBounds * 2);",
+          "rule": "Vars tilesize constant as frame input, not hard-coded.",
+          "used_by": [
+            "SourceWorldState.source_world_end_map_load_state"
+          ]
+        },
+        "final_world_bounds": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Groups.resize(-finalWorldBounds, -finalWorldBounds, tiles.width * tilesize + finalWorldBounds * 2, tiles.height * tilesize + finalWorldBounds * 2);",
+          "rule": "finalWorldBounds margin for the groups resize rect.",
+          "used_by": [
+            "SourceWorldState.source_world_end_map_load_state"
+          ]
+        },
+        "darkened": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        addDarkness(tiles);",
+          "rule": "Darkened flags for the addDarkness sibling grid descriptor.",
+          "used_by": [
+            "SourceWorldState.source_world_end_map_load_state"
+          ]
+        },
+        "data": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        addDarkness(tiles);",
+          "rule": "Darkness data array for the addDarkness sibling grid descriptor.",
+          "used_by": [
+            "SourceWorldState.source_world_end_map_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldEndMapLoadProof",
+      "rule": "Source-backed World.endMapLoad() state from World.java."
+    },
+    "source_world_end_map_load_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_end_map_load_state",
+      "source_slice": "N2752",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Events.fire(new WorldLoadEndEvent());",
+          "rule": "Descriptor ops in Java order: world_load_end_event, remove_legacy/update_proximity per tile, add_darkness, groups_resize, world_load_event.",
+          "used_by": [
+            "SourceWorldState.source_world_end_map_load_state"
+          ]
+        },
+        "generating": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        generating = false;",
+          "rule": "Generating flag cleared at the end of map load.",
+          "used_by": [
+            "SourceWorldState.source_world_end_map_load_state"
+          ]
+        },
+        "darkness_data": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        addDarkness(tiles);",
+          "rule": "Darkness data returned by the N2715 addDarkness sibling delegate.",
+          "used_by": [
+            "SourceWorldState.source_world_end_map_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldEndMapLoadProof",
+      "rule": "Source-backed World.endMapLoad() state from World.java."
+    },
+    "source_control_play_new_sector_full_state_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_play_new_sector_full_state",
+      "source_slice": "N2752",
+      "keys": {
+        "origin": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        sector.info.origin = origin;",
+          "rule": "Origin sector descriptor, nullable, identity passthrough.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_full_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        world.loadSector(sector, params);",
+          "rule": "Sector descriptor, identity passthrough.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_full_state"
+          ]
+        },
+        "reloader": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        reloader.begin();",
+          "rule": "WorldReloader descriptor only (net Tier C, Windows line); identity passthrough.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_full_state"
+          ]
+        },
+        "params": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        world.loadSector(sector, params);",
+          "rule": "WorldParams descriptor, identity passthrough.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_full_state"
+          ]
+        },
+        "before_play": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(beforePlay != null){",
+          "rule": "beforePlay runnable descriptor, nullable; op emitted only when non-null.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_full_state"
+          ]
+        },
+        "attempts": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        sector.info.attempts ++;",
+          "rule": "sector.info.attempts before the increment.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_full_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlPlayNewSectorFullProof",
+      "rule": "Source-backed Control.playNewSector(Sector, Sector, WorldReloader, WorldParams, Runnable) state from Control.java."
+    },
+    "source_control_play_new_sector_full_state_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_play_new_sector_full_state",
+      "source_slice": "N2752",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        reloader.begin();",
+          "rule": "Descriptor ops in exact Java order from reloader_begin to state_playing.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_full_state"
+          ]
+        },
+        "attempts": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        sector.info.attempts ++;",
+          "rule": "sector.info.attempts after the GD increment.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_full_state"
+          ]
+        },
+        "origin": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        sector.info.destination = origin;",
+          "rule": "Origin descriptor, identity passthrough (destination equals origin).",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_full_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        state.rules.sector = sector;",
+          "rule": "Sector descriptor, identity passthrough.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_full_state"
+          ]
+        },
+        "reloader": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        reloader.end();",
+          "rule": "WorldReloader descriptor, identity passthrough.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_full_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlPlayNewSectorFullProof",
+      "rule": "Source-backed Control.playNewSector(Sector, Sector, WorldReloader, WorldParams, Runnable) state from Control.java."
     }
   },
   "version": 1

@@ -425,6 +425,36 @@ static func source_world_resize_state(width: int, height: int, tiles: Dictionary
 static func source_world_begin_map_load_state() -> Dictionary:
 	return {"generating": true, "event": "WorldLoadBeginEvent"}
 
+# World.endMapLoad() (World.java:217-238,
+# N2752): Frame: tile descriptor list
+# {is_legacy, has_build} in tiles order --
+# legacy tiles emit remove_legacy and are
+# skipped (Java continue, no proximity even
+# with a build); non-legacy build tiles emit
+# update_proximity. addDarkness delegates the
+# N2715 sibling source_world_add_darkness_state
+# on the same grid descriptor; groups resize
+# bounds are computed in GD from tiles dims,
+# tilesize and final_world_bounds (floats);
+# generating=false; WorldLoadEndEvent first,
+# WorldLoadEvent last, ops in Java order.
+# After beginMapLoad (208), before
+# getQuadBounds (240).
+static func source_world_end_map_load_state(tiles: Array, tiles_width: int, tiles_height: int, tilesize: int, final_world_bounds: float, darkened: Array, data: Array) -> Dictionary:
+	var ops: Array = [["world_load_end_event"]]
+	for i in range(tiles.size()):
+		var tile: Dictionary = tiles[i]
+		if bool(tile.get("is_legacy", false)):
+			ops.append(["remove_legacy", i])
+			continue
+		if bool(tile.get("has_build", false)):
+			ops.append(["update_proximity", i])
+	ops.append(["add_darkness"])
+	var darkness: Dictionary = source_world_add_darkness_state(tiles_width, tiles_height, darkened, data)
+	ops.append(["groups_resize", -final_world_bounds, -final_world_bounds, tiles_width * tilesize + final_world_bounds * 2.0, tiles_height * tilesize + final_world_bounds * 2.0])
+	ops.append(["world_load_event"])
+	return {"ops": ops, "generating": false, "darkness_data": darkness.get("data")}
+
 # World.getQuadBounds(Rect) (N2627, World.java:240-242):
 #     public Rect getQuadBounds(Rect in){
 #         return in.set(-finalWorldBounds, -finalWorldBounds, width() * tilesize + finalWorldBounds * 2, height() * tilesize + finalWorldBounds * 2);
