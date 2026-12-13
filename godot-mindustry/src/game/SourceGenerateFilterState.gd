@@ -1141,3 +1141,150 @@ static func source_mirror_filter_apply_state(in_block: String, in_floor: String,
 static func _mirror_filter_clip_half_line(vx: float, vy: float, xmin: float, ymin: float, xmax: float, ymax: float) -> Vector2:
 	var s: float = 1.0 / maxf(absf((vx / xmin) if vx < 0.0 else (vx / xmax)), absf((vy / ymin) if vy < 0.0 else (vy / ymax)))
 	return Vector2(vx * s, vy * s)
+
+# OreFilter.apply(GenerateInput) (N2748, OreFilter.java:32-38):
+#     public void apply(GenerateInput in){
+#         float noise = noise(in.x, in.y + in.x * tilt, scl, 1f, octaves, falloff);
+#         if(noise > threshold && in.overlay != Blocks.spawn && (target == Blocks.air || in.floor == target || in.overlay == target) && in.floor.asFloor().hasSurface()){
+#             in.overlay = ore;
+#         }
+#     }
+# Main thread confirmed the noise-value precomputed frame at
+# N2748 numbering: the bit-exact noise callee is not ported
+# or quoted, its value arrives precomputed, and GD decides
+# the strict threshold / spawn / target / surface branches
+# in exact Java order. Blocks travel by name String (the
+# N2670 apply-family precedent); hasSurface() is a live
+# test carried precomputed. First of the six N2748 apply()
+# methods, appended after the N2670 apply family in draft
+# order (Ore, Noise, Terrain, SpawnPath, Logic, RandomItem).
+static func source_ore_filter_apply_state(in_block: String, in_floor: String, in_overlay: String, floor_has_surface: bool, noise: float, threshold: float, ore: String, target: String) -> Dictionary:
+	var out_overlay: String = in_overlay
+	if noise > threshold and in_overlay != "spawn" and (target == "air" or in_floor == target or in_overlay == target) and floor_has_surface:
+		out_overlay = ore
+	return {"block": in_block, "floor": in_floor, "overlay": out_overlay}
+
+# NoiseFilter.apply(GenerateInput) (N2748, NoiseFilter.java:33-40):
+#     public void apply(GenerateInput in){
+#         float noise = noise(in.x, in.y + in.x * tilt, scl, 1f, octaves, falloff);
+#         if(noise > threshold && (target == Blocks.air || in.floor == target || in.block == target)){
+#             if(floor != Blocks.air) in.floor = floor;
+#             if(block != Blocks.air && in.block != Blocks.air && !in.block.synthetic()) in.block = block;
+#         }
+#     }
+# Same confirmed noise-value precomputed frame as OreFilter
+# above; the two writes are independent ifs in Java order.
+# synthetic() is a live type test carried precomputed.
+# Second of the six N2748 apply() methods, after Ore.
+static func source_noise_filter_apply_state(in_block: String, in_floor: String, in_overlay: String, in_block_synthetic: bool, noise: float, threshold: float, target: String, floor: String, block: String) -> Dictionary:
+	var out_block: String = in_block
+	var out_floor: String = in_floor
+	if noise > threshold and (target == "air" or in_floor == target or in_block == target):
+		if floor != "air":
+			out_floor = floor
+		if block != "air" and in_block != "air" and not in_block_synthetic:
+			out_block = block
+	return {"block": out_block, "floor": out_floor, "overlay": in_overlay}
+
+# TerrainFilter.apply(GenerateInput) (N2748, TerrainFilter.java:35-45):
+#     public void apply(GenerateInput in){
+#         float noise = noise(in.x, in.y + in.x * tilt, scl, magnitude, octaves, falloff) + Mathf.dst((float)in.x / in.width, (float)in.y / in.height, 0.5f, 0.5f) * circleScl;
+#         if(floor != Blocks.air){
+#             in.floor = floor;
+#         }
+#         if(noise >= threshold){
+#             in.block = block;
+#         }
+#     }
+# Same confirmed noise-value precomputed frame: the base
+# noise value arrives precomputed WITHOUT the circle term;
+# GD adds Mathf.dst(...) * circleScl itself (plain distance
+# math, float division like Java). Note the asymmetries:
+# the floor write ignores noise, the block test is >=.
+# Third of the six N2748 apply() methods, after Noise.
+static func source_terrain_filter_apply_state(in_block: String, in_floor: String, in_overlay: String, noise: float, in_x: int, in_y: int, width: int, height: int, circle_scl: float, threshold: float, floor: String, block: String) -> Dictionary:
+	var total: float = noise + Vector2(float(in_x) / float(width), float(in_y) / float(height)).distance_to(Vector2(0.5, 0.5)) * circle_scl
+	var out_block: String = in_block
+	var out_floor: String = in_floor
+	if floor != "air":
+		out_floor = floor
+	if total >= threshold:
+		out_block = block
+	return {"block": out_block, "floor": out_floor, "overlay": in_overlay}
+
+# SpawnPathFilter.apply(Tiles, GenerateInput) (N2748,
+# SpawnPathFilter.java:35-66): collects spawn-overlay tiles
+# and non-wave-team cores in iteration order, then for each
+# core x spawn pair walks the Astar path and setBlock()s
+# every non-synthetic tile in the strict-within radius
+# circle around each path tile. Astar is not ported or
+# quoted: path point lists arrive precomputed indexed
+# [core][spawn] in collected visited order. GD runs the
+# collection, the radius double loop, Structs.inBounds and
+# strict Mathf.within (dist2 < radius2) itself and emits
+# setBlock ops in exact Java call order, duplicates kept.
+# Fourth of the six N2748 apply() methods, after Terrain.
+static func source_spawn_path_filter_apply_state(tiles: Array, paths: Array, grid: Dictionary, radius: int, block: String, width: int, height: int) -> Dictionary:
+	var cores: Array = []
+	var spawns: Array = []
+	for tile in tiles:
+		if tile.get("overlay") == "spawn":
+			spawns.append([int(tile.get("x")), int(tile.get("y"))])
+		if tile.get("is_core") and not tile.get("team_is_wave"):
+			cores.append([int(tile.get("x")), int(tile.get("y"))])
+	var ops: Array = []
+	for ci in cores.size():
+		for si in spawns.size():
+			var path: Array = paths[ci][si]
+			for tile in path:
+				for x in range(-radius, radius + 1):
+					for y in range(-radius, radius + 1):
+						var wx: int = int(tile.get("x")) + x
+						var wy: int = int(tile.get("y")) + y
+						if wx >= 0 and wy >= 0 and wx < width and wy < height and x * x + y * y < radius * radius:
+							var other: Dictionary = grid.get("%d,%d" % [wx, wy], {})
+							if not other.get("synthetic", false):
+								ops.append([wx, wy, block])
+	return {"cores": cores, "spawns": spawns, "ops": ops}
+
+# LogicFilter.apply(Tiles, GenerateInput) (N2748,
+# LogicFilter.java:35-40):
+#     public void apply(Tiles tiles, GenerateInput in){
+#         //this updates map width/height global variables
+#         logicVars.update();
+#         LExecutor.runLogicScript(code, maxInstructionsExecution, loop);
+#     }
+# Descriptor frame: neither callee body is ported or
+# quoted; GD emits both calls as ops in Java order with
+# maxInstructionsExecution = 500 * 500 * 25 computed here.
+# tiles/in are unused by the Java body; code passes by
+# identity and may be null. Fifth of the six N2748 apply()
+# methods, after SpawnPath.
+static func source_logic_filter_apply_state(code: Variant, loop: bool) -> Dictionary:
+	return {"ops": [["logic_vars_update"], ["run_logic_script", code, 500 * 500 * 25, loop]]}
+
+# RandomItemFilter.apply(Tiles, GenerateInput) (N2748,
+# RandomItemFilter.java:19-29): for each storage non-core
+# tile and each drop, on a successful chance roll adds
+# min(random(amount), itemCapacity) of the item. Chance
+# results and random amounts arrive precomputed, consumed
+# in exact Java evaluation order (eligible tile x drop;
+# random only when chance passed); Mathf.chance/random are
+# not ported or quoted. GD decides eligibility and the
+# capacity cap itself. Sixth and last of the six N2748
+# apply() methods, after Logic.
+static func source_random_item_filter_apply_state(tiles: Array, drops: Array, chance_results: Array, random_amounts: Array) -> Dictionary:
+	var ops: Array = []
+	var chance_index: int = 0
+	var random_index: int = 0
+	for ti in tiles.size():
+		var tile: Dictionary = tiles[ti]
+		if tile.get("is_storage") and not tile.get("is_core"):
+			for stack in drops:
+				var passed: bool = bool(chance_results[chance_index])
+				chance_index += 1
+				if passed:
+					var amount: int = mini(int(random_amounts[random_index]), int(tile.get("item_capacity")))
+					random_index += 1
+					ops.append([ti, stack.get("item"), amount])
+	return {"ops": ops, "chance_evaluated": chance_index}

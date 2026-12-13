@@ -336200,6 +336200,684 @@
       },
       "runtime_proof": "/root/C08ContentLoaderCopyProof",
       "rule": "Source-backed ContentLoader.copy() state."
+    },
+    "source_ore_filter_apply_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_ore_filter_apply_state",
+      "source_slice": "N2748",
+      "keys": {
+        "in_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){",
+          "rule": "GenerateInput block name; carried through untouched (apply only writes the overlay).",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_apply_state"
+          ]
+        },
+        "in_floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "        if(noise > threshold && in.overlay != Blocks.spawn && (target == Blocks.air || in.floor == target || in.overlay == target) && in.floor.asFloor().hasSurface()){",
+          "rule": "GenerateInput floor name; matched against target.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_apply_state"
+          ]
+        },
+        "in_overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "        if(noise > threshold && in.overlay != Blocks.spawn && (target == Blocks.air || in.floor == target || in.overlay == target) && in.floor.asFloor().hasSurface()){",
+          "rule": "GenerateInput overlay name; spawn overlay is never overwritten, otherwise matched against target.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_apply_state"
+          ]
+        },
+        "floor_has_surface": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "        if(noise > threshold && in.overlay != Blocks.spawn && (target == Blocks.air || in.floor == target || in.overlay == target) && in.floor.asFloor().hasSurface()){",
+          "rule": "Precomputed in.floor.asFloor().hasSurface() live type/state test.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_apply_state"
+          ]
+        },
+        "noise": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "        float noise = noise(in.x, in.y + in.x * tilt, scl, 1f, octaves, falloff);",
+          "rule": "Precomputed noise(in.x, in.y + in.x * tilt, scl, 1f, octaves, falloff) value; the bit-exact noise callee is not ported or quoted (main-thread confirmed frame).",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_apply_state"
+          ]
+        },
+        "threshold": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "        if(noise > threshold && in.overlay != Blocks.spawn && (target == Blocks.air || in.floor == target || in.overlay == target) && in.floor.asFloor().hasSurface()){",
+          "rule": "Filter threshold field; compared strict >.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_apply_state"
+          ]
+        },
+        "ore": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "            in.overlay = ore;",
+          "rule": "Filter ore block name written into the overlay on success.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_apply_state"
+          ]
+        },
+        "target": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "        if(noise > threshold && in.overlay != Blocks.spawn && (target == Blocks.air || in.floor == target || in.overlay == target) && in.floor.asFloor().hasSurface()){",
+          "rule": "Filter target block name; air matches everything, otherwise floor or overlay must equal it.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08OreFilterApplyProof",
+      "rule": "Source-backed OreFilter.apply(GenerateInput) state."
+    },
+    "source_ore_filter_apply_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_ore_filter_apply_state",
+      "source_slice": "N2748",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){",
+          "rule": "Result block name, always the input block.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){",
+          "rule": "Result floor name, always the input floor.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_apply_state"
+          ]
+        },
+        "overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/OreFilter.java",
+          "java_expr": "            in.overlay = ore;",
+          "rule": "Result overlay name: ore when every branch passes, otherwise the input overlay.",
+          "used_by": [
+            "SourceGenerateFilterState.source_ore_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08OreFilterApplyProof",
+      "rule": "Source-backed OreFilter.apply(GenerateInput) state."
+    },
+    "source_noise_filter_apply_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_noise_filter_apply_state",
+      "source_slice": "N2748",
+      "keys": {
+        "in_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "        if(noise > threshold && (target == Blocks.air || in.floor == target || in.block == target)){",
+          "rule": "GenerateInput block name; matched against target and guarded for the block write.",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_apply_state"
+          ]
+        },
+        "in_floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "        if(noise > threshold && (target == Blocks.air || in.floor == target || in.block == target)){",
+          "rule": "GenerateInput floor name; matched against target.",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_apply_state"
+          ]
+        },
+        "in_overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){",
+          "rule": "GenerateInput overlay name; carried through untouched.",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_apply_state"
+          ]
+        },
+        "in_block_synthetic": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "            if(block != Blocks.air && in.block != Blocks.air && !in.block.synthetic()) in.block = block;",
+          "rule": "Precomputed in.block.synthetic() live type test.",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_apply_state"
+          ]
+        },
+        "noise": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "        float noise = noise(in.x, in.y + in.x * tilt, scl, 1f, octaves, falloff);",
+          "rule": "Precomputed noise value; the bit-exact noise callee is not ported or quoted (main-thread confirmed frame).",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_apply_state"
+          ]
+        },
+        "threshold": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "        if(noise > threshold && (target == Blocks.air || in.floor == target || in.block == target)){",
+          "rule": "Filter threshold field; compared strict >.",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_apply_state"
+          ]
+        },
+        "target": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "        if(noise > threshold && (target == Blocks.air || in.floor == target || in.block == target)){",
+          "rule": "Filter target block name; air matches everything, otherwise floor or block must equal it.",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "            if(floor != Blocks.air) in.floor = floor;",
+          "rule": "Filter floor block name; air means keep the input floor.",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_apply_state"
+          ]
+        },
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "            if(block != Blocks.air && in.block != Blocks.air && !in.block.synthetic()) in.block = block;",
+          "rule": "Filter wall block name; air means keep the input block.",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NoiseFilterApplyProof",
+      "rule": "Source-backed NoiseFilter.apply(GenerateInput) state."
+    },
+    "source_noise_filter_apply_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_noise_filter_apply_state",
+      "source_slice": "N2748",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "            if(block != Blocks.air && in.block != Blocks.air && !in.block.synthetic()) in.block = block;",
+          "rule": "Result block name after the guarded block write.",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "            if(floor != Blocks.air) in.floor = floor;",
+          "rule": "Result floor name after the guarded floor write.",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_apply_state"
+          ]
+        },
+        "overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/NoiseFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){",
+          "rule": "Result overlay name, always the input overlay.",
+          "used_by": [
+            "SourceGenerateFilterState.source_noise_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NoiseFilterApplyProof",
+      "rule": "Source-backed NoiseFilter.apply(GenerateInput) state."
+    },
+    "source_terrain_filter_apply_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_terrain_filter_apply_state",
+      "source_slice": "N2748",
+      "keys": {
+        "in_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){",
+          "rule": "GenerateInput block name before the threshold write.",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_apply_state"
+          ]
+        },
+        "in_floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){",
+          "rule": "GenerateInput floor name before the unconditional floor write.",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_apply_state"
+          ]
+        },
+        "in_overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){",
+          "rule": "GenerateInput overlay name; carried through untouched.",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_apply_state"
+          ]
+        },
+        "noise": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "        float noise = noise(in.x, in.y + in.x * tilt, scl, magnitude, octaves, falloff) + Mathf.dst((float)in.x / in.width, (float)in.y / in.height, 0.5f, 0.5f) * circleScl;",
+          "rule": "Precomputed base noise(in.x, in.y + in.x * tilt, scl, magnitude, octaves, falloff) value WITHOUT the circle term; GD adds Mathf.dst(...) * circleScl itself. The bit-exact noise callee is not ported or quoted (main-thread confirmed frame).",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_apply_state"
+          ]
+        },
+        "in_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "        float noise = noise(in.x, in.y + in.x * tilt, scl, magnitude, octaves, falloff) + Mathf.dst((float)in.x / in.width, (float)in.y / in.height, 0.5f, 0.5f) * circleScl;",
+          "rule": "GenerateInput x for the normalized circle distance.",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_apply_state"
+          ]
+        },
+        "in_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "        float noise = noise(in.x, in.y + in.x * tilt, scl, magnitude, octaves, falloff) + Mathf.dst((float)in.x / in.width, (float)in.y / in.height, 0.5f, 0.5f) * circleScl;",
+          "rule": "GenerateInput y for the normalized circle distance.",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_apply_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "        float noise = noise(in.x, in.y + in.x * tilt, scl, magnitude, octaves, falloff) + Mathf.dst((float)in.x / in.width, (float)in.y / in.height, 0.5f, 0.5f) * circleScl;",
+          "rule": "GenerateInput width; x is divided by it as float.",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_apply_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "        float noise = noise(in.x, in.y + in.x * tilt, scl, magnitude, octaves, falloff) + Mathf.dst((float)in.x / in.width, (float)in.y / in.height, 0.5f, 0.5f) * circleScl;",
+          "rule": "GenerateInput height; y is divided by it as float.",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_apply_state"
+          ]
+        },
+        "circle_scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "        float noise = noise(in.x, in.y + in.x * tilt, scl, magnitude, octaves, falloff) + Mathf.dst((float)in.x / in.width, (float)in.y / in.height, 0.5f, 0.5f) * circleScl;",
+          "rule": "Filter circleScl field scaling the center distance.",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_apply_state"
+          ]
+        },
+        "threshold": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "        if(noise >= threshold){",
+          "rule": "Filter threshold field; compared >= against noise plus circle term.",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "            in.floor = floor;",
+          "rule": "Filter floor block name; air means keep the input floor.",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_apply_state"
+          ]
+        },
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "            in.block = block;",
+          "rule": "Filter wall block name written on threshold pass.",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TerrainFilterApplyProof",
+      "rule": "Source-backed TerrainFilter.apply(GenerateInput) state."
+    },
+    "source_terrain_filter_apply_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_terrain_filter_apply_state",
+      "source_slice": "N2748",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "            in.block = block;",
+          "rule": "Result block name after the >= threshold write.",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "            in.floor = floor;",
+          "rule": "Result floor name after the unconditional non-air floor write.",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_apply_state"
+          ]
+        },
+        "overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/TerrainFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){",
+          "rule": "Result overlay name, always the input overlay.",
+          "used_by": [
+            "SourceGenerateFilterState.source_terrain_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TerrainFilterApplyProof",
+      "rule": "Source-backed TerrainFilter.apply(GenerateInput) state."
+    },
+    "source_spawn_path_filter_apply_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_spawn_path_filter_apply_state",
+      "source_slice": "N2748",
+      "keys": {
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+          "java_expr": "        for(Tile tile : tiles){",
+          "rule": "Tiles descriptors {x, y, overlay, is_core, team_is_wave} in iteration order; is_core is the precomputed instanceof CoreBlock test, team_is_wave the waveTeam comparison.",
+          "used_by": [
+            "SourceGenerateFilterState.source_spawn_path_filter_apply_state"
+          ]
+        },
+        "paths": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+          "java_expr": "                var path = Astar.pathfind(core.x, core.y, spawn.x, spawn.y, t -> t.solid() ? 100 : 1, Astar.manhattan, tile -> !tile.floor().isDeep());",
+          "rule": "Precomputed Astar path point lists indexed [core_index][spawn_index] in GD-collected visited order; each path is a list of {x, y}. Astar is not ported or quoted.",
+          "used_by": [
+            "SourceGenerateFilterState.source_spawn_path_filter_apply_state"
+          ]
+        },
+        "grid": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+          "java_expr": "                                Tile other = tiles.getn(wx, wy);",
+          "rule": "Tile lookup keyed 'x,y' with {synthetic} for the setBlock guard.",
+          "used_by": [
+            "SourceGenerateFilterState.source_spawn_path_filter_apply_state"
+          ]
+        },
+        "radius": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+          "java_expr": "                    for(int x = -radius; x <= radius; x++){",
+          "rule": "Filter radius field; loop bounds and strict within radius.",
+          "used_by": [
+            "SourceGenerateFilterState.source_spawn_path_filter_apply_state"
+          ]
+        },
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+          "java_expr": "                                    other.setBlock(block);",
+          "rule": "Filter wall block name passed to setBlock.",
+          "used_by": [
+            "SourceGenerateFilterState.source_spawn_path_filter_apply_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+          "java_expr": "                            if(Structs.inBounds(wx, wy, world.width(), world.height()) && Mathf.within(x, y, radius)){",
+          "rule": "World width for Structs.inBounds.",
+          "used_by": [
+            "SourceGenerateFilterState.source_spawn_path_filter_apply_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+          "java_expr": "                            if(Structs.inBounds(wx, wy, world.width(), world.height()) && Mathf.within(x, y, radius)){",
+          "rule": "World height for Structs.inBounds.",
+          "used_by": [
+            "SourceGenerateFilterState.source_spawn_path_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SpawnPathFilterApplyProof",
+      "rule": "Source-backed SpawnPathFilter.apply(Tiles, GenerateInput) state."
+    },
+    "source_spawn_path_filter_apply_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_spawn_path_filter_apply_state",
+      "source_slice": "N2748",
+      "keys": {
+        "cores": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+          "java_expr": "                cores.add(tile);",
+          "rule": "Collected core positions [x, y] in visited order (wave-team cores excluded).",
+          "used_by": [
+            "SourceGenerateFilterState.source_spawn_path_filter_apply_state"
+          ]
+        },
+        "spawns": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+          "java_expr": "                spawns.add(tile);",
+          "rule": "Collected spawn positions [x, y] in visited order.",
+          "used_by": [
+            "SourceGenerateFilterState.source_spawn_path_filter_apply_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/SpawnPathFilter.java",
+          "java_expr": "                                    other.setBlock(block);",
+          "rule": "setBlock ops [wx, wy, block] in exact Java call order, duplicates kept.",
+          "used_by": [
+            "SourceGenerateFilterState.source_spawn_path_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SpawnPathFilterApplyProof",
+      "rule": "Source-backed SpawnPathFilter.apply(Tiles, GenerateInput) state."
+    },
+    "source_logic_filter_apply_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_logic_filter_apply_state",
+      "source_slice": "N2748",
+      "keys": {
+        "code": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+          "java_expr": "        LExecutor.runLogicScript(code, maxInstructionsExecution, loop);",
+          "rule": "Filter code field, passed through by identity; may be null.",
+          "used_by": [
+            "SourceGenerateFilterState.source_logic_filter_apply_state"
+          ]
+        },
+        "loop": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+          "java_expr": "        LExecutor.runLogicScript(code, maxInstructionsExecution, loop);",
+          "rule": "Filter loop field passed to runLogicScript.",
+          "used_by": [
+            "SourceGenerateFilterState.source_logic_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicFilterApplyProof",
+      "rule": "Source-backed LogicFilter.apply(Tiles, GenerateInput) state."
+    },
+    "source_logic_filter_apply_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_logic_filter_apply_state",
+      "source_slice": "N2748",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+          "java_expr": "        logicVars.update();",
+          "rule": "Ops list [[logic_vars_update], [run_logic_script, code, 6250000, loop]] in Java call order.",
+          "used_by": [
+            "SourceGenerateFilterState.source_logic_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicFilterApplyProof",
+      "rule": "Source-backed LogicFilter.apply(Tiles, GenerateInput) state."
+    },
+    "source_random_item_filter_apply_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_random_item_filter_apply_state",
+      "source_slice": "N2748",
+      "keys": {
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RandomItemFilter.java",
+          "java_expr": "        for(Tile tile : tiles){",
+          "rule": "Tiles descriptors {is_storage, is_core, item_capacity} in iteration order; instanceof tests precomputed.",
+          "used_by": [
+            "SourceGenerateFilterState.source_random_item_filter_apply_state"
+          ]
+        },
+        "drops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RandomItemFilter.java",
+          "java_expr": "                for(ItemStack stack : drops){",
+          "rule": "Drop ItemStack descriptors {item, amount} in list order.",
+          "used_by": [
+            "SourceGenerateFilterState.source_random_item_filter_apply_state"
+          ]
+        },
+        "chance_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RandomItemFilter.java",
+          "java_expr": "                    if(Mathf.chance(chance)){",
+          "rule": "Precomputed Mathf.chance(chance) bools consumed in eligible tile x drop evaluation order; the random callee is not ported or quoted.",
+          "used_by": [
+            "SourceGenerateFilterState.source_random_item_filter_apply_state"
+          ]
+        },
+        "random_amounts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RandomItemFilter.java",
+          "java_expr": "                        tile.build.items.add(stack.item, Math.min(Mathf.random(stack.amount), tile.block().itemCapacity));",
+          "rule": "Precomputed Mathf.random(stack.amount) ints consumed only when the paired chance result is true, in evaluation order.",
+          "used_by": [
+            "SourceGenerateFilterState.source_random_item_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RandomItemFilterApplyProof",
+      "rule": "Source-backed RandomItemFilter.apply(Tiles, GenerateInput) state."
+    },
+    "source_random_item_filter_apply_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_random_item_filter_apply_state",
+      "source_slice": "N2748",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RandomItemFilter.java",
+          "java_expr": "                        tile.build.items.add(stack.item, Math.min(Mathf.random(stack.amount), tile.block().itemCapacity));",
+          "rule": "items.add ops [tile_index, item, amount] in Java call order with the capacity cap applied in GD.",
+          "used_by": [
+            "SourceGenerateFilterState.source_random_item_filter_apply_state"
+          ]
+        },
+        "chance_evaluated": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RandomItemFilter.java",
+          "java_expr": "                    if(Mathf.chance(chance)){",
+          "rule": "How many chance results GD consumed (eligible tiles x drops).",
+          "used_by": [
+            "SourceGenerateFilterState.source_random_item_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RandomItemFilterApplyProof",
+      "rule": "Source-backed RandomItemFilter.apply(Tiles, GenerateInput) state."
     }
   },
   "version": 1
