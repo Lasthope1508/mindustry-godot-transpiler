@@ -270154,6 +270154,438 @@
         "test_reference_graph_and_actual_c08_map_markers_iterator"
       ],
       "runtime_proof": "/root/C08MapMarkersIteratorProof"
+    },
+    "source_map_objectives_texture_holder_write_state_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_holder_write_state",
+      "godot_symbol": "source_map_objectives_texture_holder_write_state_input.value",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureHolder.write(Json)",
+      "java_expr": "            if(value instanceof String s){",
+      "rule": "Kind-tagged value descriptor: kind string/content/building/other with text/name/pos payload.",
+      "tests": [
+        "test_c08_map_objectives_texture_holder_write_registration",
+        "test_all_c08_map_objectives_texture_holder_write_input_evidence_is_exact",
+        "test_map_objectives_texture_holder_write_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_holder_write"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureHolderWriteProof"
+    },
+    "source_map_objectives_texture_holder_write_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_holder_write_state",
+      "godot_symbol": "source_map_objectives_texture_holder_write_state_result.calls",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureHolder.write(Json)",
+      "java_expr": "                json.writeValue(\"string\", s);",
+      "rule": "Ordered json writeValue call descriptors, empty when no branch matches.",
+      "tests": [
+        "test_c08_map_objectives_texture_holder_write_registration",
+        "test_all_c08_map_objectives_texture_holder_write_input_evidence_is_exact",
+        "test_map_objectives_texture_holder_write_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_holder_write"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureHolderWriteProof"
+    },
+    "source_map_objectives_texture_holder_write_state_result.written": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_holder_write_state",
+      "godot_symbol": "source_map_objectives_texture_holder_write_state_result.written",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureHolder.write(Json)",
+      "java_expr": "                json.writeValue(\"content\", c.name);",
+      "rule": "True when a branch matched and a value was written.",
+      "tests": [
+        "test_c08_map_objectives_texture_holder_write_registration",
+        "test_all_c08_map_objectives_texture_holder_write_input_evidence_is_exact",
+        "test_map_objectives_texture_holder_write_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_holder_write"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureHolderWriteProof"
+    },
+    "source_map_objectives_texture_holder_write_state_result.key": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_holder_write_state",
+      "godot_symbol": "source_map_objectives_texture_holder_write_state_result.key",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureHolder.write(Json)",
+      "java_expr": "                json.writeValue(\"building\", b.pos());",
+      "rule": "Written key: string, content or building; empty when nothing written.",
+      "tests": [
+        "test_c08_map_objectives_texture_holder_write_registration",
+        "test_all_c08_map_objectives_texture_holder_write_input_evidence_is_exact",
+        "test_map_objectives_texture_holder_write_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_holder_write"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureHolderWriteProof"
+    },
+    "source_map_objectives_texture_holder_write_state_result.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_holder_write_state",
+      "godot_symbol": "source_map_objectives_texture_holder_write_state_result.value",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureHolder.write(Json)",
+      "java_expr": "                json.writeValue(\"building\", b.pos());",
+      "rule": "Written payload: text, content name or packed building pos; null when nothing written.",
+      "tests": [
+        "test_c08_map_objectives_texture_holder_write_registration",
+        "test_all_c08_map_objectives_texture_holder_write_input_evidence_is_exact",
+        "test_map_objectives_texture_holder_write_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_holder_write"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureHolderWriteProof"
+    },
+    "source_map_objectives_each_state_input.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_each_state",
+      "godot_symbol": "source_map_objectives_each_state_input.all",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.each(Cons<? super MapObjective>)",
+      "java_expr": "        all.each(cons);",
+      "rule": "Objective descriptors in all order.",
+      "tests": [
+        "test_c08_map_objectives_each_registration",
+        "test_all_c08_map_objectives_each_input_evidence_is_exact",
+        "test_map_objectives_each_state",
+        "test_reference_graph_and_actual_c08_map_objectives_each"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesEachProof"
+    },
+    "source_map_objectives_each_state_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_each_state",
+      "godot_symbol": "source_map_objectives_each_state_result.visited",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.each(Cons<? super MapObjective>)",
+      "java_expr": "        all.each(cons);",
+      "rule": "Visited objective names in all order, unqualified included.",
+      "tests": [
+        "test_c08_map_objectives_each_registration",
+        "test_all_c08_map_objectives_each_input_evidence_is_exact",
+        "test_map_objectives_each_state",
+        "test_reference_graph_and_actual_c08_map_objectives_each"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesEachProof"
+    },
+    "source_map_objectives_each_state_result.visited_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_each_state",
+      "godot_symbol": "source_map_objectives_each_state_result.visited_count",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.each(Cons<? super MapObjective>)",
+      "java_expr": "        all.each(cons);",
+      "rule": "Visited objective count.",
+      "tests": [
+        "test_c08_map_objectives_each_registration",
+        "test_all_c08_map_objectives_each_input_evidence_is_exact",
+        "test_map_objectives_each_state",
+        "test_reference_graph_and_actual_c08_map_objectives_each"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesEachProof"
+    },
+    "source_map_objectives_iterator_state_input.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_iterator_state",
+      "godot_symbol": "source_map_objectives_iterator_state_input.all",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.iterator()",
+      "java_expr": "        return all.iterator();",
+      "rule": "Objective descriptors in all order.",
+      "tests": [
+        "test_c08_map_objectives_iterator_registration",
+        "test_all_c08_map_objectives_iterator_input_evidence_is_exact",
+        "test_map_objectives_iterator_state",
+        "test_reference_graph_and_actual_c08_map_objectives_iterator"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesIteratorProof"
+    },
+    "source_map_objectives_iterator_state_result.objectives": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_iterator_state",
+      "godot_symbol": "source_map_objectives_iterator_state_result.objectives",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.iterator()",
+      "java_expr": "        return all.iterator();",
+      "rule": "Objectives in iteration (all) order.",
+      "tests": [
+        "test_c08_map_objectives_iterator_registration",
+        "test_all_c08_map_objectives_iterator_input_evidence_is_exact",
+        "test_map_objectives_iterator_state",
+        "test_reference_graph_and_actual_c08_map_objectives_iterator"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesIteratorProof"
+    },
+    "source_map_objectives_iterator_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_iterator_state",
+      "godot_symbol": "source_map_objectives_iterator_state_result.count",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.iterator()",
+      "java_expr": "        return all.iterator();",
+      "rule": "Objective count.",
+      "tests": [
+        "test_c08_map_objectives_iterator_registration",
+        "test_all_c08_map_objectives_iterator_input_evidence_is_exact",
+        "test_map_objectives_iterator_state",
+        "test_reference_graph_and_actual_c08_map_objectives_iterator"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesIteratorProof"
+    },
+    "source_map_objectives_each_running_pred_state_input.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_each_running_pred_state",
+      "godot_symbol": "source_map_objectives_each_running_pred_state_input.all",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.eachRunning(Boolf<? super MapObjective>, Cons<T>)",
+      "java_expr": "        all.each(obj -> obj.qualified() && pred.get(obj), cons);",
+      "rule": "Objective descriptors with precomputed qualified and pred_result flags.",
+      "tests": [
+        "test_c08_map_objectives_each_running_pred_registration",
+        "test_all_c08_map_objectives_each_running_pred_input_evidence_is_exact",
+        "test_map_objectives_each_running_pred_state",
+        "test_reference_graph_and_actual_c08_map_objectives_each_running_pred"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesEachRunningPredProof"
+    },
+    "source_map_objectives_each_running_pred_state_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_each_running_pred_state",
+      "godot_symbol": "source_map_objectives_each_running_pred_state_result.visited",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.eachRunning(Boolf<? super MapObjective>, Cons<T>)",
+      "java_expr": "        all.each(obj -> obj.qualified() && pred.get(obj), cons);",
+      "rule": "Visited names: qualified and pred_result, in all order.",
+      "tests": [
+        "test_c08_map_objectives_each_running_pred_registration",
+        "test_all_c08_map_objectives_each_running_pred_input_evidence_is_exact",
+        "test_map_objectives_each_running_pred_state",
+        "test_reference_graph_and_actual_c08_map_objectives_each_running_pred"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesEachRunningPredProof"
+    },
+    "source_map_objectives_each_running_pred_state_result.visited_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_each_running_pred_state",
+      "godot_symbol": "source_map_objectives_each_running_pred_state_result.visited_count",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.eachRunning(Boolf<? super MapObjective>, Cons<T>)",
+      "java_expr": "        all.each(obj -> obj.qualified() && pred.get(obj), cons);",
+      "rule": "Visited objective count.",
+      "tests": [
+        "test_c08_map_objectives_each_running_pred_registration",
+        "test_all_c08_map_objectives_each_running_pred_input_evidence_is_exact",
+        "test_map_objectives_each_running_pred_state",
+        "test_reference_graph_and_actual_c08_map_objectives_each_running_pred"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesEachRunningPredProof"
+    },
+    "source_map_objectives_each_running_pred_state_result.pred_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_each_running_pred_state",
+      "godot_symbol": "source_map_objectives_each_running_pred_state_result.pred_evaluated",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.eachRunning(Boolf<? super MapObjective>, Cons<T>)",
+      "java_expr": "        all.each(obj -> obj.qualified() && pred.get(obj), cons);",
+      "rule": "Names the predicate ran on: qualified objectives only (short-circuit).",
+      "tests": [
+        "test_c08_map_objectives_each_running_pred_registration",
+        "test_all_c08_map_objectives_each_running_pred_input_evidence_is_exact",
+        "test_map_objectives_each_running_pred_state",
+        "test_reference_graph_and_actual_c08_map_objectives_each_running_pred"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesEachRunningPredProof"
+    },
+    "source_map_objectives_map_objective_done_state_input.flags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_done_state",
+      "godot_symbol": "source_map_objectives_map_objective_done_state_input.flags",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.done()",
+      "java_expr": "            state.rules.objectiveFlags.removeAll(flagsRemoved);",
+      "rule": "Current objectiveFlags set as ordered flag names.",
+      "tests": [
+        "test_c08_map_objectives_map_objective_done_registration",
+        "test_all_c08_map_objectives_map_objective_done_input_evidence_is_exact",
+        "test_map_objectives_map_objective_done_state",
+        "test_reference_graph_and_actual_c08_map_objectives_map_objective_done"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesMapObjectiveDoneProof"
+    },
+    "source_map_objectives_map_objective_done_state_input.flags_removed": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_done_state",
+      "godot_symbol": "source_map_objectives_map_objective_done_state_input.flags_removed",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.done()",
+      "java_expr": "            state.rules.objectiveFlags.removeAll(flagsRemoved);",
+      "rule": "flagsRemoved names removed first.",
+      "tests": [
+        "test_c08_map_objectives_map_objective_done_registration",
+        "test_all_c08_map_objectives_map_objective_done_input_evidence_is_exact",
+        "test_map_objectives_map_objective_done_state",
+        "test_reference_graph_and_actual_c08_map_objectives_map_objective_done"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesMapObjectiveDoneProof"
+    },
+    "source_map_objectives_map_objective_done_state_input.flags_added": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_done_state",
+      "godot_symbol": "source_map_objectives_map_objective_done_state_input.flags_added",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.done()",
+      "java_expr": "            state.rules.objectiveFlags.addAll(flagsAdded);",
+      "rule": "flagsAdded names added after removal.",
+      "tests": [
+        "test_c08_map_objectives_map_objective_done_registration",
+        "test_all_c08_map_objectives_map_objective_done_input_evidence_is_exact",
+        "test_map_objectives_map_objective_done_state",
+        "test_reference_graph_and_actual_c08_map_objectives_map_objective_done"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesMapObjectiveDoneProof"
+    },
+    "source_map_objectives_map_objective_done_state_input.completion_logic_code": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_done_state",
+      "godot_symbol": "source_map_objectives_map_objective_done_state_input.completion_logic_code",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.done()",
+      "java_expr": "            LExecutor.runLogicScript(completionLogicCode);",
+      "rule": "completionLogicCode text or null.",
+      "tests": [
+        "test_c08_map_objectives_map_objective_done_registration",
+        "test_all_c08_map_objectives_map_objective_done_input_evidence_is_exact",
+        "test_map_objectives_map_objective_done_state",
+        "test_reference_graph_and_actual_c08_map_objectives_map_objective_done"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesMapObjectiveDoneProof"
+    },
+    "source_map_objectives_map_objective_done_state_result.flags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_done_state",
+      "godot_symbol": "source_map_objectives_map_objective_done_state_result.flags",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.done()",
+      "java_expr": "            state.rules.objectiveFlags.addAll(flagsAdded);",
+      "rule": "Objective flags after remove-then-add set mutation.",
+      "tests": [
+        "test_c08_map_objectives_map_objective_done_registration",
+        "test_all_c08_map_objectives_map_objective_done_input_evidence_is_exact",
+        "test_map_objectives_map_objective_done_state",
+        "test_reference_graph_and_actual_c08_map_objectives_map_objective_done"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesMapObjectiveDoneProof"
+    },
+    "source_map_objectives_map_objective_done_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_done_state",
+      "godot_symbol": "source_map_objectives_map_objective_done_state_result.completed",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.done()",
+      "java_expr": "            completed = true;",
+      "rule": "Completed flag, always true after done.",
+      "tests": [
+        "test_c08_map_objectives_map_objective_done_registration",
+        "test_all_c08_map_objectives_map_objective_done_input_evidence_is_exact",
+        "test_map_objectives_map_objective_done_state",
+        "test_reference_graph_and_actual_c08_map_objectives_map_objective_done"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesMapObjectiveDoneProof"
+    },
+    "source_map_objectives_map_objective_done_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_map_objective_done_state",
+      "godot_symbol": "source_map_objectives_map_objective_done_state_result.calls",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.done()",
+      "java_expr": "            LExecutor.runLogicScript(completionLogicCode);",
+      "rule": "Ordered runLogicScript call descriptor with the code.",
+      "tests": [
+        "test_c08_map_objectives_map_objective_done_registration",
+        "test_all_c08_map_objectives_map_objective_done_input_evidence_is_exact",
+        "test_map_objectives_map_objective_done_state",
+        "test_reference_graph_and_actual_c08_map_objectives_map_objective_done"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesMapObjectiveDoneProof"
+    },
+    "source_map_objectives_objective_marker_write_state_input.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_write_state",
+      "godot_symbol": "source_map_objectives_objective_marker_write_state_input.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.write(Json)",
+      "java_expr": "            json.writeFields(this);",
+      "rule": "Marker field descriptor whose fields are written.",
+      "tests": [
+        "test_c08_map_objectives_objective_marker_write_registration",
+        "test_all_c08_map_objectives_objective_marker_write_input_evidence_is_exact",
+        "test_map_objectives_objective_marker_write_state",
+        "test_reference_graph_and_actual_c08_map_objectives_objective_marker_write"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerWriteProof"
+    },
+    "source_map_objectives_objective_marker_write_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_write_state",
+      "godot_symbol": "source_map_objectives_objective_marker_write_state_result.calls",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.write(Json)",
+      "java_expr": "            json.writeFields(this);",
+      "rule": "Ordered json writeFields call descriptor.",
+      "tests": [
+        "test_c08_map_objectives_objective_marker_write_registration",
+        "test_all_c08_map_objectives_objective_marker_write_input_evidence_is_exact",
+        "test_map_objectives_objective_marker_write_state",
+        "test_reference_graph_and_actual_c08_map_objectives_objective_marker_write"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerWriteProof"
+    },
+    "source_map_objectives_objective_marker_write_state_result.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_write_state",
+      "godot_symbol": "source_map_objectives_objective_marker_write_state_result.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.write(Json)",
+      "java_expr": "            json.writeFields(this);",
+      "rule": "The same marker descriptor, identity preserved.",
+      "tests": [
+        "test_c08_map_objectives_objective_marker_write_registration",
+        "test_all_c08_map_objectives_objective_marker_write_input_evidence_is_exact",
+        "test_map_objectives_objective_marker_write_state",
+        "test_reference_graph_and_actual_c08_map_objectives_objective_marker_write"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerWriteProof"
+    },
+    "source_map_objectives_objective_marker_write_state_result.fields": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_write_state",
+      "godot_symbol": "source_map_objectives_objective_marker_write_state_result.fields",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.write(Json)",
+      "java_expr": "            json.writeFields(this);",
+      "rule": "Marker field keys in descriptor order.",
+      "tests": [
+        "test_c08_map_objectives_objective_marker_write_registration",
+        "test_all_c08_map_objectives_objective_marker_write_input_evidence_is_exact",
+        "test_map_objectives_objective_marker_write_state",
+        "test_reference_graph_and_actual_c08_map_objectives_objective_marker_write"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerWriteProof"
+    },
+    "source_map_objectives_objective_marker_write_state_result.field_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_write_state",
+      "godot_symbol": "source_map_objectives_objective_marker_write_state_result.field_count",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.write(Json)",
+      "java_expr": "            json.writeFields(this);",
+      "rule": "Marker field count.",
+      "tests": [
+        "test_c08_map_objectives_objective_marker_write_registration",
+        "test_all_c08_map_objectives_objective_marker_write_input_evidence_is_exact",
+        "test_map_objectives_objective_marker_write_state",
+        "test_reference_graph_and_actual_c08_map_objectives_objective_marker_write"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerWriteProof"
     }
   },
   "version": 1

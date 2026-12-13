@@ -251,6 +251,57 @@ static func source_map_objectives_each_running_state(all: Array) -> Dictionary:
 	return {"visited": visited, "visited_count": visited.size()}
 
 
+# MapObjectives.eachRunning with predicate
+# (MapObjectives.java:165-167): qualified objectives
+# only, predicate short-circuits behind qualified;
+# pred_evaluated pins which objectives the predicate
+# ran on, visited keeps all order.
+static func source_map_objectives_each_running_pred_state(all: Array) -> Dictionary:
+	var visited: Array = []
+	var pred_evaluated: Array = []
+	for objective in all:
+		if objective.get("qualified", false):
+			pred_evaluated.append(objective.get("name"))
+			if objective.get("pred_result", false):
+				visited.append(objective.get("name"))
+	return {"visited": visited, "visited_count": visited.size(), "pred_evaluated": pred_evaluated}
+
+
+# MapObjectives.iterator() (MapObjectives.java:170-172):
+# iteration order is the sequential all order;
+# element identity is preserved in the returned copy.
+static func source_map_objectives_iterator_state(all: Array) -> Dictionary:
+	return {"objectives": all.duplicate(), "count": all.size()}
+
+
+# MapObjectives.each (MapObjectives.java:175-177):
+# every objective in all order, no qualified filter;
+# the consumer is not invoked, visited names return.
+static func source_map_objectives_each_state(all: Array) -> Dictionary:
+	var visited: Array = []
+	for objective in all:
+		visited.append(objective.get("name"))
+	return {"visited": visited, "visited_count": visited.size()}
+
+
+# MapObjectives.MapObjective.done()
+# (MapObjectives.java:208-214): objectiveFlags set
+# mutation in Java order -- flagsRemoved removed
+# first, then flagsAdded added with set semantics --
+# completed set, then the completion logic script
+# call descriptor (code may be null, call still made).
+# Frame flags are an ordered Array; input not mutated.
+static func source_map_objectives_map_objective_done_state(flags: Array, flags_removed: Array, flags_added: Array, completion_logic_code: Variant) -> Dictionary:
+	var result: Array = flags.duplicate()
+	for flag in flags_removed:
+		while result.has(flag):
+			result.erase(flag)
+	for flag in flags_added:
+		if not result.has(flag):
+			result.append(flag)
+	return {"flags": result, "completed": true, "calls": [["run_logic_script", completion_logic_code]]}
+
+
 # MapObjectives.MapObjective.dependencyFinished() (MapObjectives.java:217-225):
 #     public final boolean dependencyFinished(){
 #         if(depFinished) return true;
@@ -961,6 +1012,16 @@ static func source_map_objectives_objective_marker_fetch_text_state(text: Varian
 	return {"text": SourceUIState.source_ui_format_icons_state(out, icon_codes, unicode_strs).get("formatted")}
 
 
+# MapObjectives.ObjectiveMarker.write
+# (MapObjectives.java:805-807): all marker fields are
+# written by the Json writer; GD returns the call
+# descriptor plus field keys in descriptor order,
+# marker identity preserved.
+static func source_map_objectives_objective_marker_write_state(marker: Dictionary) -> Dictionary:
+	var fields: Array = marker.keys()
+	return {"calls": [["json_write_fields"]], "marker": marker, "fields": fields, "field_count": fields.size()}
+
+
 # MapObjectives.PosMarker.control (MapObjectives.java:822-833):
 # super first, then pos.x/pos.y from p1/p2 times tilesize
 # (8), each NaN-skipped on its own.
@@ -1273,3 +1334,23 @@ static func source_map_objectives_quad_marker_set_uv_state(marker: Dictionary, i
 	_quad_marker_set_uv(vertices, i, u, v, headless, region)
 	result["vertices"] = vertices
 	return {"marker": result}
+
+
+# MapObjectives.TextureHolder.write
+# (MapObjectives.java:1435-1443): instanceof branch
+# in Java order -- string text, content name, building
+# packed pos; any other value writes nothing. Frame
+# value is a kind-tagged descriptor; GD returns the
+# json writeValue call descriptor.
+static func source_map_objectives_texture_holder_write_state(value: Dictionary) -> Dictionary:
+	var kind: String = value.get("kind", "other")
+	if kind == "string":
+		var text: Variant = value.get("text")
+		return {"calls": [["json_write_value", "string", text]], "written": true, "key": "string", "value": text}
+	elif kind == "content":
+		var content_name: Variant = value.get("name")
+		return {"calls": [["json_write_value", "content", content_name]], "written": true, "key": "content", "value": content_name}
+	elif kind == "building":
+		var pos: Variant = value.get("pos")
+		return {"calls": [["json_write_value", "building", pos]], "written": true, "key": "building", "value": pos}
+	return {"calls": [], "written": false, "key": "", "value": null}

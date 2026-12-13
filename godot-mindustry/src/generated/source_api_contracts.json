@@ -126590,6 +126590,183 @@
       ],
       "runtime_proof": "/root/C08MapMarkersIteratorProof",
       "rule": "Source-backed MapMarkers.iterator() state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_texture_holder_write_state": {
+      "status": "active",
+      "source_slice": "N2741",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.TextureHolder.write(Json)",
+      "params": [
+        {
+          "name": "value",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_texture_holder_write_state_input.value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "calls",
+        "written",
+        "key",
+        "value"
+      ],
+      "tests": [
+        "test_c08_map_objectives_texture_holder_write_registration",
+        "test_all_c08_map_objectives_texture_holder_write_input_evidence_is_exact",
+        "test_map_objectives_texture_holder_write_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_holder_write"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureHolderWriteProof",
+      "rule": "Source-backed MapObjectives.TextureHolder.write(Json) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_each_state": {
+      "status": "active",
+      "source_slice": "N2741",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.each(Cons<? super MapObjective>)",
+      "params": [
+        {
+          "name": "all",
+          "type": "Array",
+          "schema": "source_map_objectives_each_state_input.all"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "visited_count"
+      ],
+      "tests": [
+        "test_c08_map_objectives_each_registration",
+        "test_all_c08_map_objectives_each_input_evidence_is_exact",
+        "test_map_objectives_each_state",
+        "test_reference_graph_and_actual_c08_map_objectives_each"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesEachProof",
+      "rule": "Source-backed MapObjectives.each(Cons<? super MapObjective>) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_iterator_state": {
+      "status": "active",
+      "source_slice": "N2741",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.iterator()",
+      "params": [
+        {
+          "name": "all",
+          "type": "Array",
+          "schema": "source_map_objectives_iterator_state_input.all"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "objectives",
+        "count"
+      ],
+      "tests": [
+        "test_c08_map_objectives_iterator_registration",
+        "test_all_c08_map_objectives_iterator_input_evidence_is_exact",
+        "test_map_objectives_iterator_state",
+        "test_reference_graph_and_actual_c08_map_objectives_iterator"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesIteratorProof",
+      "rule": "Source-backed MapObjectives.iterator() state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_each_running_pred_state": {
+      "status": "active",
+      "source_slice": "N2741",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.eachRunning(Boolf<? super MapObjective>, Cons<T>)",
+      "params": [
+        {
+          "name": "all",
+          "type": "Array",
+          "schema": "source_map_objectives_each_running_pred_state_input.all"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "visited_count",
+        "pred_evaluated"
+      ],
+      "tests": [
+        "test_c08_map_objectives_each_running_pred_registration",
+        "test_all_c08_map_objectives_each_running_pred_input_evidence_is_exact",
+        "test_map_objectives_each_running_pred_state",
+        "test_reference_graph_and_actual_c08_map_objectives_each_running_pred"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesEachRunningPredProof",
+      "rule": "Source-backed MapObjectives.eachRunning(Boolf<? super MapObjective>, Cons<T>) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_map_objective_done_state": {
+      "status": "active",
+      "source_slice": "N2741",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.MapObjective.done()",
+      "params": [
+        {
+          "name": "flags",
+          "type": "Array",
+          "schema": "source_map_objectives_map_objective_done_state_input.flags"
+        },
+        {
+          "name": "flags_removed",
+          "type": "Array",
+          "schema": "source_map_objectives_map_objective_done_state_input.flags_removed"
+        },
+        {
+          "name": "flags_added",
+          "type": "Array",
+          "schema": "source_map_objectives_map_objective_done_state_input.flags_added"
+        },
+        {
+          "name": "completion_logic_code",
+          "type": "Variant",
+          "schema": "source_map_objectives_map_objective_done_state_input.completion_logic_code"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "flags",
+        "completed",
+        "calls"
+      ],
+      "tests": [
+        "test_c08_map_objectives_map_objective_done_registration",
+        "test_all_c08_map_objectives_map_objective_done_input_evidence_is_exact",
+        "test_map_objectives_map_objective_done_state",
+        "test_reference_graph_and_actual_c08_map_objectives_map_objective_done"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesMapObjectiveDoneProof",
+      "rule": "Source-backed MapObjectives.MapObjective.done() state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_objective_marker_write_state": {
+      "status": "active",
+      "source_slice": "N2741",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.ObjectiveMarker.write(Json)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_objective_marker_write_state_input.marker"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "calls",
+        "marker",
+        "fields",
+        "field_count"
+      ],
+      "tests": [
+        "test_c08_map_objectives_objective_marker_write_registration",
+        "test_all_c08_map_objectives_objective_marker_write_input_evidence_is_exact",
+        "test_map_objectives_objective_marker_write_state",
+        "test_reference_graph_and_actual_c08_map_objectives_objective_marker_write"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerWriteProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.write(Json) state."
     }
   },
   "policy": {

@@ -971,6 +971,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2738 `C08AchievementCompleteProof` + `C08AchievementUncompleteProof` + `C08AchievementCheckCompletionProof` + `C08AchievementIsAchievedProof` + `C08SStatMaxProof` + `C08SStatSetProof` — Linux GREEN 2026-12-13 (8 key each). First commit: fa88cca5.
 - [ ] N2739 `C08SStatAddProof` + `C08SStatAddOneProof` + `C08GameServiceInitProof` + `C08GameServiceCheckAllBlocksProof` + `C08GameServiceSaveProof` + `C08GameServiceTriggerProof` — Linux GREEN 2026-12-13 (8 key each). First commit: 27a8a24e.
 - [ ] N2740 `C08FogControlStopProof` + `C08FogControlPushEventProof` + `C08FogControlForceUpdateProof` + `C08MapMarkersWriteProof` + `C08MapMarkersReadProof` + `C08MapMarkersIteratorProof` — Linux GREEN 2026-12-13 (8 key each). First commit: 44f8fdc5.
+- [ ] N2741 `C08MapObjectivesTextureHolderWriteProof` + `C08MapObjectivesEachProof` + `C08MapObjectivesIteratorProof` + `C08MapObjectivesEachRunningPredProof` + `C08MapObjectivesMapObjectiveDoneProof` + `C08MapObjectivesObjectiveMarkerWriteProof` — Linux GREEN 2026-12-13 (8 key each). First commit: 767675eb.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).
