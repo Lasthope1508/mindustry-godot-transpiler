@@ -587,6 +587,33 @@ static func source_world_get_wall_darkness_state(width: int, height: int, darken
 				min_dst = mini(min_dst, absi(cx - x) + absi(cy - y))
 	return {"wall_darkness": wrapi(maxi(min_dst - 1, 0), -128, 128)}
 
+# World.checkMapArea(int, int, int, int)
+# (N2749, World.java:465-477): disabled
+# autoResetEnabled buildings outside the map
+# area are re-enabled; Rect.contains is
+# inclusive on both edges. checkAllowUpdate
+# runs for every building in team/building
+# visited order, modelled as ops; inputs are
+# never mutated. After getWallDarkness (449),
+# before raycastEachWorld (533).
+static func source_world_check_map_area_state(x: int, y: int, w: int, h: int, teams: Array) -> Dictionary:
+	var out_teams: Array = []
+	var ops: Array = []
+	for t in range(teams.size()):
+		var out_buildings: Array = []
+		var buildings: Array = teams[t]
+		for b in range(buildings.size()):
+			var build: Dictionary = buildings[b].duplicate()
+			var px: int = build.get("tile_x", 0)
+			var py: int = build.get("tile_y", 0)
+			var contains: bool = x <= px and x + w >= px and y <= py and y + h >= py
+			if not bool(build.get("enabled", false)) and bool(build.get("auto_reset_enabled", false)) and not contains:
+				build["enabled"] = true
+			out_buildings.append(build)
+			ops.append(["check_allow_update", t, b])
+		out_teams.append(out_buildings)
+	return {"teams": out_teams, "ops": ops}
+
 # World.raycastEachWorld(float, float, float,
 # float, Raycaster) (N2715, World.java:533-535):
 # the frame carries the four tile coords
@@ -764,3 +791,21 @@ static func source_world_context_get_sector_state(sector_id) -> Dictionary:
 # the super leg. After Context.getSector (628).
 static func source_world_filter_context_end_state() -> Dictionary:
 	return {"ops": ["apply_filters", "super_end"], "delegate": "end_map_load"}
+
+# World.FilterContext.applyFilters() (N2749,
+# World.java:648-661): empty filter list
+# creates no input and emits no ops; otherwise
+# per filter, in order: randomize, input.begin
+# with the outer width()/height(), apply. The
+# abstract apply bodies are callee-result
+# descriptors, not ported here. After
+# FilterContext.end (642) in Java order.
+static func source_world_filter_context_apply_filters_state(filters: Array, width: int, height: int) -> Dictionary:
+	if filters.is_empty():
+		return {"ops": [], "input_created": false}
+	var ops: Array = []
+	for filter in filters:
+		ops.append(["randomize", filter])
+		ops.append(["begin", width, height])
+		ops.append(["apply", filter])
+	return {"ops": ops, "input_created": true}

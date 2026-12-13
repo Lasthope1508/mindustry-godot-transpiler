@@ -745,3 +745,54 @@ static func source_basic_generator_inverse_flood_fill_state(width: int, height: 
 		if not used[i] and out_block[i] == air_block:
 			out_block[i] = wall[i]
 	return {"block": out_block}
+
+# BaseGenerator.pass(Cons<Tile>) (N2749,
+# BaseGenerator.java:189-192): circle of radius
+# 180 around the first core; the circle clamps
+# to the world dims (Tile.circle) with within
+# STRICT, dx-outer/dy-inner, and each visited
+# coord goes through tiles.getn against the
+# separate tiles dims -- out of bounds throws
+# mid-walk keeping the visited prefix. Empty
+# cores throws like Seq.first. After
+# BasicGenerator.inverseFloodFill in this file.
+static func source_base_generator_pass_state(cores: Array, world_width: int, world_height: int, tiles_width: int, tiles_height: int) -> Dictionary:
+	if cores.is_empty():
+		return {"visited": [], "count": 0, "throws": true}
+	var core: Array = cores[0]
+	var cx: int = core[0]
+	var cy: int = core[1]
+	var visited: Array = []
+	for x in range(maxi(cx - 180, 0), mini(cx + 180, world_width - 1) + 1):
+		for y in range(maxi(cy - 180, 0), mini(cy + 180, world_height - 1) + 1):
+			if (x - cx) * (x - cx) + (y - cy) * (y - cy) < 180 * 180:
+				if x < 0 or x >= tiles_width or y < 0 or y >= tiles_height:
+					return {"visited": visited, "count": visited.size(), "throws": true}
+				visited.append([x, y])
+	return {"visited": visited, "count": visited.size(), "throws": false}
+
+# BaseGenerator.set(Tile, Item) (N2749,
+# BaseGenerator.java:275-281): ores map wins
+# over oreFloors; containsKey is key-presence,
+# so a null mapped value still sets null.
+# After pass (189) in Java order.
+static func source_base_generator_set_state(item: String, ores: Dictionary, ore_floors: Dictionary) -> Dictionary:
+	if ores.has(item):
+		return {"ops": [["set_overlay", ores[item]]]}
+	if ore_floors.has(item):
+		return {"ops": [["set_floor", ore_floors[item]]]}
+	return {"ops": []}
+
+# BaseGenerator.overlaps(int, int) (N2749,
+# BaseGenerator.java:301-305): missing tile or
+# non-alwaysReplace block overlaps without
+# evaluating darkness; otherwise the
+# precomputed getDarkness value must be
+# strictly positive. After set (275).
+static func source_base_generator_overlaps_state(tiles: Dictionary, width: int, height: int, x: int, y: int, darkness: float) -> Dictionary:
+	var tile: Variant = null
+	if x >= 0 and x < width and y >= 0 and y < height:
+		tile = tiles.get(str(x) + "," + str(y), null)
+	if tile == null or not bool(tile.get("always_replace", false)):
+		return {"overlaps": true, "darkness_evaluated": false}
+	return {"overlaps": darkness > 0.0, "darkness_evaluated": true}

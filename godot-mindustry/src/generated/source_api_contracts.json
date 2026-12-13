@@ -128577,6 +128577,221 @@
       ],
       "runtime_proof": "/root/C08RandomItemFilterApplyProof",
       "rule": "Source-backed RandomItemFilter.apply(Tiles, GenerateInput) state."
+    },
+    "SourcePlanetGeneratorState.source_base_generator_pass_state": {
+      "status": "active",
+      "source_slice": "N2749",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "source_method": "BaseGenerator.pass(Cons<Tile>)",
+      "params": [
+        {
+          "name": "cores",
+          "type": "Array",
+          "schema": "source_base_generator_pass_input.cores"
+        },
+        {
+          "name": "world_width",
+          "type": "int",
+          "schema": "source_base_generator_pass_input.world_width"
+        },
+        {
+          "name": "world_height",
+          "type": "int",
+          "schema": "source_base_generator_pass_input.world_height"
+        },
+        {
+          "name": "tiles_width",
+          "type": "int",
+          "schema": "source_base_generator_pass_input.tiles_width"
+        },
+        {
+          "name": "tiles_height",
+          "type": "int",
+          "schema": "source_base_generator_pass_input.tiles_height"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "count",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_base_generator_pass_registration",
+        "test_all_c08_base_generator_pass_input_evidence_is_exact",
+        "test_base_generator_pass_state",
+        "test_reference_graph_and_actual_c08_base_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorPassProof",
+      "rule": "Source-backed BaseGenerator.pass(Cons<Tile>) state."
+    },
+    "SourcePlanetGeneratorState.source_base_generator_set_state": {
+      "status": "active",
+      "source_slice": "N2749",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "source_method": "BaseGenerator.set(Tile, Item)",
+      "params": [
+        {
+          "name": "item",
+          "type": "String",
+          "schema": "source_base_generator_set_input.item"
+        },
+        {
+          "name": "ores",
+          "type": "Dictionary",
+          "schema": "source_base_generator_set_input.ores"
+        },
+        {
+          "name": "ore_floors",
+          "type": "Dictionary",
+          "schema": "source_base_generator_set_input.ore_floors"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_base_generator_set_registration",
+        "test_all_c08_base_generator_set_input_evidence_is_exact",
+        "test_base_generator_set_state",
+        "test_reference_graph_and_actual_c08_base_generator_set"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorSetProof",
+      "rule": "Source-backed BaseGenerator.set(Tile, Item) state."
+    },
+    "SourcePlanetGeneratorState.source_base_generator_overlaps_state": {
+      "status": "active",
+      "source_slice": "N2749",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "source_method": "BaseGenerator.overlaps(int, int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_base_generator_overlaps_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_base_generator_overlaps_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_base_generator_overlaps_input.height"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_base_generator_overlaps_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_base_generator_overlaps_input.y"
+        },
+        {
+          "name": "darkness",
+          "type": "float",
+          "schema": "source_base_generator_overlaps_input.darkness"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "overlaps",
+        "darkness_evaluated"
+      ],
+      "tests": [
+        "test_c08_base_generator_overlaps_registration",
+        "test_all_c08_base_generator_overlaps_input_evidence_is_exact",
+        "test_base_generator_overlaps_state",
+        "test_reference_graph_and_actual_c08_base_generator_overlaps"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorOverlapsProof",
+      "rule": "Source-backed BaseGenerator.overlaps(int, int) state."
+    },
+    "SourceWorldState.source_world_check_map_area_state": {
+      "status": "active",
+      "source_slice": "N2749",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.checkMapArea(int, int, int, int)",
+      "params": [
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_world_check_map_area_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_world_check_map_area_input.y"
+        },
+        {
+          "name": "w",
+          "type": "int",
+          "schema": "source_world_check_map_area_input.w"
+        },
+        {
+          "name": "h",
+          "type": "int",
+          "schema": "source_world_check_map_area_input.h"
+        },
+        {
+          "name": "teams",
+          "type": "Array",
+          "schema": "source_world_check_map_area_input.teams"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "teams",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_world_check_map_area_registration",
+        "test_all_c08_world_check_map_area_input_evidence_is_exact",
+        "test_world_check_map_area_state",
+        "test_reference_graph_and_actual_c08_world_check_map_area"
+      ],
+      "runtime_proof": "/root/C08WorldCheckMapAreaProof",
+      "rule": "Source-backed World.checkMapArea(int, int, int, int) state."
+    },
+    "SourceWorldState.source_world_filter_context_apply_filters_state": {
+      "status": "active",
+      "source_slice": "N2749",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.FilterContext.applyFilters()",
+      "params": [
+        {
+          "name": "filters",
+          "type": "Array",
+          "schema": "source_world_filter_context_apply_filters_input.filters"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_world_filter_context_apply_filters_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_world_filter_context_apply_filters_input.height"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "input_created"
+      ],
+      "tests": [
+        "test_c08_world_filter_context_apply_filters_registration",
+        "test_all_c08_world_filter_context_apply_filters_input_evidence_is_exact",
+        "test_world_filter_context_apply_filters_state",
+        "test_reference_graph_and_actual_c08_world_filter_context_apply_filters"
+      ],
+      "runtime_proof": "/root/C08WorldFilterContextApplyFiltersProof",
+      "rule": "Source-backed World.FilterContext.applyFilters() state."
     }
   },
   "policy": {

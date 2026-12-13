@@ -275002,6 +275002,518 @@
         "test_reference_graph_and_actual_c08_random_item_filter_apply"
       ],
       "runtime_proof": "/root/C08RandomItemFilterApplyProof"
+    },
+    "source_base_generator_pass_input.cores": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_pass_state",
+      "godot_symbol": "source_base_generator_pass_input.cores",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.pass(Cons<Tile>)",
+      "java_expr": "        Tile core = cores.first();",
+      "rule": "Core tiles as [x, y] pairs; only the first is read, empty throws.",
+      "tests": [
+        "test_c08_base_generator_pass_registration",
+        "test_all_c08_base_generator_pass_input_evidence_is_exact",
+        "test_base_generator_pass_state",
+        "test_reference_graph_and_actual_c08_base_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorPassProof"
+    },
+    "source_base_generator_pass_input.world_width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_pass_state",
+      "godot_symbol": "source_base_generator_pass_input.world_width",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.pass(Cons<Tile>)",
+      "java_expr": "        core.circle(range, (x, y) -> cons.get(tiles.getn(x, y)));",
+      "rule": "World width the circle clamps to (Tile.circle world.width()).",
+      "tests": [
+        "test_c08_base_generator_pass_registration",
+        "test_all_c08_base_generator_pass_input_evidence_is_exact",
+        "test_base_generator_pass_state",
+        "test_reference_graph_and_actual_c08_base_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorPassProof"
+    },
+    "source_base_generator_pass_input.world_height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_pass_state",
+      "godot_symbol": "source_base_generator_pass_input.world_height",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.pass(Cons<Tile>)",
+      "java_expr": "        core.circle(range, (x, y) -> cons.get(tiles.getn(x, y)));",
+      "rule": "World height the circle clamps to (Tile.circle world.height()).",
+      "tests": [
+        "test_c08_base_generator_pass_registration",
+        "test_all_c08_base_generator_pass_input_evidence_is_exact",
+        "test_base_generator_pass_state",
+        "test_reference_graph_and_actual_c08_base_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorPassProof"
+    },
+    "source_base_generator_pass_input.tiles_width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_pass_state",
+      "godot_symbol": "source_base_generator_pass_input.tiles_width",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.pass(Cons<Tile>)",
+      "java_expr": "        core.circle(range, (x, y) -> cons.get(tiles.getn(x, y)));",
+      "rule": "Tiles width getn bounds-checks against.",
+      "tests": [
+        "test_c08_base_generator_pass_registration",
+        "test_all_c08_base_generator_pass_input_evidence_is_exact",
+        "test_base_generator_pass_state",
+        "test_reference_graph_and_actual_c08_base_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorPassProof"
+    },
+    "source_base_generator_pass_input.tiles_height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_pass_state",
+      "godot_symbol": "source_base_generator_pass_input.tiles_height",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.pass(Cons<Tile>)",
+      "java_expr": "        core.circle(range, (x, y) -> cons.get(tiles.getn(x, y)));",
+      "rule": "Tiles height getn bounds-checks against.",
+      "tests": [
+        "test_c08_base_generator_pass_registration",
+        "test_all_c08_base_generator_pass_input_evidence_is_exact",
+        "test_base_generator_pass_state",
+        "test_reference_graph_and_actual_c08_base_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorPassProof"
+    },
+    "source_base_generator_pass_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_pass_state",
+      "godot_symbol": "source_base_generator_pass_result.visited",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.pass(Cons<Tile>)",
+      "java_expr": "        core.circle(range, (x, y) -> cons.get(tiles.getn(x, y)));",
+      "rule": "Visited [x, y] coords in dx-outer/dy-inner circle order (prefix kept on throw).",
+      "tests": [
+        "test_c08_base_generator_pass_registration",
+        "test_all_c08_base_generator_pass_input_evidence_is_exact",
+        "test_base_generator_pass_state",
+        "test_reference_graph_and_actual_c08_base_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorPassProof"
+    },
+    "source_base_generator_pass_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_pass_state",
+      "godot_symbol": "source_base_generator_pass_result.count",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.pass(Cons<Tile>)",
+      "java_expr": "        core.circle(range, (x, y) -> cons.get(tiles.getn(x, y)));",
+      "rule": "Visited count.",
+      "tests": [
+        "test_c08_base_generator_pass_registration",
+        "test_all_c08_base_generator_pass_input_evidence_is_exact",
+        "test_base_generator_pass_state",
+        "test_reference_graph_and_actual_c08_base_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorPassProof"
+    },
+    "source_base_generator_pass_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_pass_state",
+      "godot_symbol": "source_base_generator_pass_result.throws",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.pass(Cons<Tile>)",
+      "java_expr": "        Tile core = cores.first();",
+      "rule": "True when cores is empty (Seq.first) or getn goes out of bounds mid-walk.",
+      "tests": [
+        "test_c08_base_generator_pass_registration",
+        "test_all_c08_base_generator_pass_input_evidence_is_exact",
+        "test_base_generator_pass_state",
+        "test_reference_graph_and_actual_c08_base_generator_pass"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorPassProof"
+    },
+    "source_base_generator_set_input.item": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_set_state",
+      "godot_symbol": "source_base_generator_set_input.item",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.set(Tile, Item)",
+      "java_expr": "    static void set(Tile tile, Item item){",
+      "rule": "Item token looked up in both maps.",
+      "tests": [
+        "test_c08_base_generator_set_registration",
+        "test_all_c08_base_generator_set_input_evidence_is_exact",
+        "test_base_generator_set_state",
+        "test_reference_graph_and_actual_c08_base_generator_set"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorSetProof"
+    },
+    "source_base_generator_set_input.ores": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_set_state",
+      "godot_symbol": "source_base_generator_set_input.ores",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.set(Tile, Item)",
+      "java_expr": "        if(bases.ores.containsKey(item)){",
+      "rule": "bases.ores map descriptor (item -> overlay token).",
+      "tests": [
+        "test_c08_base_generator_set_registration",
+        "test_all_c08_base_generator_set_input_evidence_is_exact",
+        "test_base_generator_set_state",
+        "test_reference_graph_and_actual_c08_base_generator_set"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorSetProof"
+    },
+    "source_base_generator_set_input.ore_floors": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_set_state",
+      "godot_symbol": "source_base_generator_set_input.ore_floors",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.set(Tile, Item)",
+      "java_expr": "        }else if(bases.oreFloors.containsKey(item)){",
+      "rule": "bases.oreFloors map descriptor (item -> floor token).",
+      "tests": [
+        "test_c08_base_generator_set_registration",
+        "test_all_c08_base_generator_set_input_evidence_is_exact",
+        "test_base_generator_set_state",
+        "test_reference_graph_and_actual_c08_base_generator_set"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorSetProof"
+    },
+    "source_base_generator_set_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_set_state",
+      "godot_symbol": "source_base_generator_set_result.ops",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.set(Tile, Item)",
+      "java_expr": "            tile.setOverlay(bases.ores.get(item));",
+      "rule": "Ops list: [[set_overlay, token]], [[set_floor, token]] or [] when neither map has the item.",
+      "tests": [
+        "test_c08_base_generator_set_registration",
+        "test_all_c08_base_generator_set_input_evidence_is_exact",
+        "test_base_generator_set_state",
+        "test_reference_graph_and_actual_c08_base_generator_set"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorSetProof"
+    },
+    "source_base_generator_overlaps_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_overlaps_state",
+      "godot_symbol": "source_base_generator_overlaps_input.tiles",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.overlaps(int, int)",
+      "java_expr": "        Tile tile = world.tiles.get(x, y);",
+      "rule": "Tile descriptors keyed \"x,y\"; absent means null tile.",
+      "tests": [
+        "test_c08_base_generator_overlaps_registration",
+        "test_all_c08_base_generator_overlaps_input_evidence_is_exact",
+        "test_base_generator_overlaps_state",
+        "test_reference_graph_and_actual_c08_base_generator_overlaps"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorOverlapsProof"
+    },
+    "source_base_generator_overlaps_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_overlaps_state",
+      "godot_symbol": "source_base_generator_overlaps_input.width",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.overlaps(int, int)",
+      "java_expr": "        Tile tile = world.tiles.get(x, y);",
+      "rule": "Tiles width for the out-of-bounds null leg.",
+      "tests": [
+        "test_c08_base_generator_overlaps_registration",
+        "test_all_c08_base_generator_overlaps_input_evidence_is_exact",
+        "test_base_generator_overlaps_state",
+        "test_reference_graph_and_actual_c08_base_generator_overlaps"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorOverlapsProof"
+    },
+    "source_base_generator_overlaps_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_overlaps_state",
+      "godot_symbol": "source_base_generator_overlaps_input.height",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.overlaps(int, int)",
+      "java_expr": "        Tile tile = world.tiles.get(x, y);",
+      "rule": "Tiles height for the out-of-bounds null leg.",
+      "tests": [
+        "test_c08_base_generator_overlaps_registration",
+        "test_all_c08_base_generator_overlaps_input_evidence_is_exact",
+        "test_base_generator_overlaps_state",
+        "test_reference_graph_and_actual_c08_base_generator_overlaps"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorOverlapsProof"
+    },
+    "source_base_generator_overlaps_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_overlaps_state",
+      "godot_symbol": "source_base_generator_overlaps_input.x",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.overlaps(int, int)",
+      "java_expr": "    static boolean overlaps(int x, int y){",
+      "rule": "Queried tile x.",
+      "tests": [
+        "test_c08_base_generator_overlaps_registration",
+        "test_all_c08_base_generator_overlaps_input_evidence_is_exact",
+        "test_base_generator_overlaps_state",
+        "test_reference_graph_and_actual_c08_base_generator_overlaps"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorOverlapsProof"
+    },
+    "source_base_generator_overlaps_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_overlaps_state",
+      "godot_symbol": "source_base_generator_overlaps_input.y",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.overlaps(int, int)",
+      "java_expr": "    static boolean overlaps(int x, int y){",
+      "rule": "Queried tile y.",
+      "tests": [
+        "test_c08_base_generator_overlaps_registration",
+        "test_all_c08_base_generator_overlaps_input_evidence_is_exact",
+        "test_base_generator_overlaps_state",
+        "test_reference_graph_and_actual_c08_base_generator_overlaps"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorOverlapsProof"
+    },
+    "source_base_generator_overlaps_input.darkness": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_overlaps_state",
+      "godot_symbol": "source_base_generator_overlaps_input.darkness",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.overlaps(int, int)",
+      "java_expr": "        return tile == null || !tile.block().alwaysReplace || world.getDarkness(x, y) > 0;",
+      "rule": "Precomputed getDarkness(x, y) value; callee body not ported.",
+      "tests": [
+        "test_c08_base_generator_overlaps_registration",
+        "test_all_c08_base_generator_overlaps_input_evidence_is_exact",
+        "test_base_generator_overlaps_state",
+        "test_reference_graph_and_actual_c08_base_generator_overlaps"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorOverlapsProof"
+    },
+    "source_base_generator_overlaps_result.overlaps": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_overlaps_state",
+      "godot_symbol": "source_base_generator_overlaps_result.overlaps",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.overlaps(int, int)",
+      "java_expr": "        return tile == null || !tile.block().alwaysReplace || world.getDarkness(x, y) > 0;",
+      "rule": "The Java return value.",
+      "tests": [
+        "test_c08_base_generator_overlaps_registration",
+        "test_all_c08_base_generator_overlaps_input_evidence_is_exact",
+        "test_base_generator_overlaps_state",
+        "test_reference_graph_and_actual_c08_base_generator_overlaps"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorOverlapsProof"
+    },
+    "source_base_generator_overlaps_result.darkness_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_overlaps_state",
+      "godot_symbol": "source_base_generator_overlaps_result.darkness_evaluated",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.overlaps(int, int)",
+      "java_expr": "        return tile == null || !tile.block().alwaysReplace || world.getDarkness(x, y) > 0;",
+      "rule": "Whether the short-circuit reached the getDarkness leg.",
+      "tests": [
+        "test_c08_base_generator_overlaps_registration",
+        "test_all_c08_base_generator_overlaps_input_evidence_is_exact",
+        "test_base_generator_overlaps_state",
+        "test_reference_graph_and_actual_c08_base_generator_overlaps"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorOverlapsProof"
+    },
+    "source_world_check_map_area_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_check_map_area_state",
+      "godot_symbol": "source_world_check_map_area_input.x",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.checkMapArea(int, int, int, int)",
+      "java_expr": "    public void checkMapArea(int x, int y, int w, int h){",
+      "rule": "Map area x.",
+      "tests": [
+        "test_c08_world_check_map_area_registration",
+        "test_all_c08_world_check_map_area_input_evidence_is_exact",
+        "test_world_check_map_area_state",
+        "test_reference_graph_and_actual_c08_world_check_map_area"
+      ],
+      "runtime_proof": "/root/C08WorldCheckMapAreaProof"
+    },
+    "source_world_check_map_area_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_check_map_area_state",
+      "godot_symbol": "source_world_check_map_area_input.y",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.checkMapArea(int, int, int, int)",
+      "java_expr": "    public void checkMapArea(int x, int y, int w, int h){",
+      "rule": "Map area y.",
+      "tests": [
+        "test_c08_world_check_map_area_registration",
+        "test_all_c08_world_check_map_area_input_evidence_is_exact",
+        "test_world_check_map_area_state",
+        "test_reference_graph_and_actual_c08_world_check_map_area"
+      ],
+      "runtime_proof": "/root/C08WorldCheckMapAreaProof"
+    },
+    "source_world_check_map_area_input.w": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_check_map_area_state",
+      "godot_symbol": "source_world_check_map_area_input.w",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.checkMapArea(int, int, int, int)",
+      "java_expr": "    public void checkMapArea(int x, int y, int w, int h){",
+      "rule": "Map area width.",
+      "tests": [
+        "test_c08_world_check_map_area_registration",
+        "test_all_c08_world_check_map_area_input_evidence_is_exact",
+        "test_world_check_map_area_state",
+        "test_reference_graph_and_actual_c08_world_check_map_area"
+      ],
+      "runtime_proof": "/root/C08WorldCheckMapAreaProof"
+    },
+    "source_world_check_map_area_input.h": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_check_map_area_state",
+      "godot_symbol": "source_world_check_map_area_input.h",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.checkMapArea(int, int, int, int)",
+      "java_expr": "    public void checkMapArea(int x, int y, int w, int h){",
+      "rule": "Map area height.",
+      "tests": [
+        "test_c08_world_check_map_area_registration",
+        "test_all_c08_world_check_map_area_input_evidence_is_exact",
+        "test_world_check_map_area_state",
+        "test_reference_graph_and_actual_c08_world_check_map_area"
+      ],
+      "runtime_proof": "/root/C08WorldCheckMapAreaProof"
+    },
+    "source_world_check_map_area_input.teams": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_check_map_area_state",
+      "godot_symbol": "source_world_check_map_area_input.teams",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.checkMapArea(int, int, int, int)",
+      "java_expr": "        for(var team : state.teams.present){",
+      "rule": "Present teams, each an Array of building descriptors in Java order.",
+      "tests": [
+        "test_c08_world_check_map_area_registration",
+        "test_all_c08_world_check_map_area_input_evidence_is_exact",
+        "test_world_check_map_area_state",
+        "test_reference_graph_and_actual_c08_world_check_map_area"
+      ],
+      "runtime_proof": "/root/C08WorldCheckMapAreaProof"
+    },
+    "source_world_check_map_area_result.teams": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_check_map_area_state",
+      "godot_symbol": "source_world_check_map_area_result.teams",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.checkMapArea(int, int, int, int)",
+      "java_expr": "                    build.enabled = true;",
+      "rule": "Copied teams/buildings with reset enabled flags applied.",
+      "tests": [
+        "test_c08_world_check_map_area_registration",
+        "test_all_c08_world_check_map_area_input_evidence_is_exact",
+        "test_world_check_map_area_state",
+        "test_reference_graph_and_actual_c08_world_check_map_area"
+      ],
+      "runtime_proof": "/root/C08WorldCheckMapAreaProof"
+    },
+    "source_world_check_map_area_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_check_map_area_state",
+      "godot_symbol": "source_world_check_map_area_result.ops",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.checkMapArea(int, int, int, int)",
+      "java_expr": "                build.checkAllowUpdate();",
+      "rule": "check_allow_update ops [team_index, build_index] in visited order.",
+      "tests": [
+        "test_c08_world_check_map_area_registration",
+        "test_all_c08_world_check_map_area_input_evidence_is_exact",
+        "test_world_check_map_area_state",
+        "test_reference_graph_and_actual_c08_world_check_map_area"
+      ],
+      "runtime_proof": "/root/C08WorldCheckMapAreaProof"
+    },
+    "source_world_filter_context_apply_filters_input.filters": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_filter_context_apply_filters_state",
+      "godot_symbol": "source_world_filter_context_apply_filters_input.filters",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.FilterContext.applyFilters()",
+      "java_expr": "            Seq<GenerateFilter> filters = map.filters();",
+      "rule": "Filter tokens in map.filters() order, carried by identity.",
+      "tests": [
+        "test_c08_world_filter_context_apply_filters_registration",
+        "test_all_c08_world_filter_context_apply_filters_input_evidence_is_exact",
+        "test_world_filter_context_apply_filters_state",
+        "test_reference_graph_and_actual_c08_world_filter_context_apply_filters"
+      ],
+      "runtime_proof": "/root/C08WorldFilterContextApplyFiltersProof"
+    },
+    "source_world_filter_context_apply_filters_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_filter_context_apply_filters_state",
+      "godot_symbol": "source_world_filter_context_apply_filters_input.width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.FilterContext.applyFilters()",
+      "java_expr": "                    input.begin(width(), height(), (x, y) -> tiles.getn(x, y));",
+      "rule": "Outer width() passed to input.begin.",
+      "tests": [
+        "test_c08_world_filter_context_apply_filters_registration",
+        "test_all_c08_world_filter_context_apply_filters_input_evidence_is_exact",
+        "test_world_filter_context_apply_filters_state",
+        "test_reference_graph_and_actual_c08_world_filter_context_apply_filters"
+      ],
+      "runtime_proof": "/root/C08WorldFilterContextApplyFiltersProof"
+    },
+    "source_world_filter_context_apply_filters_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_filter_context_apply_filters_state",
+      "godot_symbol": "source_world_filter_context_apply_filters_input.height",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.FilterContext.applyFilters()",
+      "java_expr": "                    input.begin(width(), height(), (x, y) -> tiles.getn(x, y));",
+      "rule": "Outer height() passed to input.begin.",
+      "tests": [
+        "test_c08_world_filter_context_apply_filters_registration",
+        "test_all_c08_world_filter_context_apply_filters_input_evidence_is_exact",
+        "test_world_filter_context_apply_filters_state",
+        "test_reference_graph_and_actual_c08_world_filter_context_apply_filters"
+      ],
+      "runtime_proof": "/root/C08WorldFilterContextApplyFiltersProof"
+    },
+    "source_world_filter_context_apply_filters_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_filter_context_apply_filters_state",
+      "godot_symbol": "source_world_filter_context_apply_filters_result.ops",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.FilterContext.applyFilters()",
+      "java_expr": "                    filter.randomize();",
+      "rule": "Ops list per filter: [randomize, filter], [begin, width, height], [apply, filter].",
+      "tests": [
+        "test_c08_world_filter_context_apply_filters_registration",
+        "test_all_c08_world_filter_context_apply_filters_input_evidence_is_exact",
+        "test_world_filter_context_apply_filters_state",
+        "test_reference_graph_and_actual_c08_world_filter_context_apply_filters"
+      ],
+      "runtime_proof": "/root/C08WorldFilterContextApplyFiltersProof"
+    },
+    "source_world_filter_context_apply_filters_result.input_created": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_filter_context_apply_filters_state",
+      "godot_symbol": "source_world_filter_context_apply_filters_result.input_created",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.FilterContext.applyFilters()",
+      "java_expr": "                GenerateInput input = new GenerateInput();",
+      "rule": "Whether the GenerateInput was created (filters non-empty).",
+      "tests": [
+        "test_c08_world_filter_context_apply_filters_registration",
+        "test_all_c08_world_filter_context_apply_filters_input_evidence_is_exact",
+        "test_world_filter_context_apply_filters_state",
+        "test_reference_graph_and_actual_c08_world_filter_context_apply_filters"
+      ],
+      "runtime_proof": "/root/C08WorldFilterContextApplyFiltersProof"
     }
   },
   "version": 1

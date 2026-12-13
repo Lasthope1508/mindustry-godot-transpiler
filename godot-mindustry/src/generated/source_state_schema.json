@@ -336878,6 +336878,416 @@
       },
       "runtime_proof": "/root/C08RandomItemFilterApplyProof",
       "rule": "Source-backed RandomItemFilter.apply(Tiles, GenerateInput) state."
+    },
+    "source_base_generator_pass_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_base_generator_pass_state",
+      "source_slice": "N2749",
+      "keys": {
+        "cores": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        Tile core = cores.first();",
+          "rule": "Core tiles as [x, y] pairs; only the first is read, empty throws.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_pass_state"
+          ]
+        },
+        "world_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        core.circle(range, (x, y) -> cons.get(tiles.getn(x, y)));",
+          "rule": "World width the circle clamps to (Tile.circle world.width()).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_pass_state"
+          ]
+        },
+        "world_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        core.circle(range, (x, y) -> cons.get(tiles.getn(x, y)));",
+          "rule": "World height the circle clamps to (Tile.circle world.height()).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_pass_state"
+          ]
+        },
+        "tiles_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        core.circle(range, (x, y) -> cons.get(tiles.getn(x, y)));",
+          "rule": "Tiles width getn bounds-checks against.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_pass_state"
+          ]
+        },
+        "tiles_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        core.circle(range, (x, y) -> cons.get(tiles.getn(x, y)));",
+          "rule": "Tiles height getn bounds-checks against.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_pass_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BaseGeneratorPassProof",
+      "rule": "Source-backed BaseGenerator.pass(Cons<Tile>) state."
+    },
+    "source_base_generator_pass_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_base_generator_pass_state",
+      "source_slice": "N2749",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        core.circle(range, (x, y) -> cons.get(tiles.getn(x, y)));",
+          "rule": "Visited [x, y] coords in dx-outer/dy-inner circle order (prefix kept on throw).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_pass_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        core.circle(range, (x, y) -> cons.get(tiles.getn(x, y)));",
+          "rule": "Visited count.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_pass_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        Tile core = cores.first();",
+          "rule": "True when cores is empty (Seq.first) or getn goes out of bounds mid-walk.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_pass_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BaseGeneratorPassProof",
+      "rule": "Source-backed BaseGenerator.pass(Cons<Tile>) state."
+    },
+    "source_base_generator_set_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_base_generator_set_state",
+      "source_slice": "N2749",
+      "keys": {
+        "item": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "    static void set(Tile tile, Item item){",
+          "rule": "Item token looked up in both maps.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_set_state"
+          ]
+        },
+        "ores": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        if(bases.ores.containsKey(item)){",
+          "rule": "bases.ores map descriptor (item -> overlay token).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_set_state"
+          ]
+        },
+        "ore_floors": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        }else if(bases.oreFloors.containsKey(item)){",
+          "rule": "bases.oreFloors map descriptor (item -> floor token).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BaseGeneratorSetProof",
+      "rule": "Source-backed BaseGenerator.set(Tile, Item) state."
+    },
+    "source_base_generator_set_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_base_generator_set_state",
+      "source_slice": "N2749",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "            tile.setOverlay(bases.ores.get(item));",
+          "rule": "Ops list: [[set_overlay, token]], [[set_floor, token]] or [] when neither map has the item.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BaseGeneratorSetProof",
+      "rule": "Source-backed BaseGenerator.set(Tile, Item) state."
+    },
+    "source_base_generator_overlaps_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_base_generator_overlaps_state",
+      "source_slice": "N2749",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        Tile tile = world.tiles.get(x, y);",
+          "rule": "Tile descriptors keyed \"x,y\"; absent means null tile.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_overlaps_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        Tile tile = world.tiles.get(x, y);",
+          "rule": "Tiles width for the out-of-bounds null leg.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_overlaps_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        Tile tile = world.tiles.get(x, y);",
+          "rule": "Tiles height for the out-of-bounds null leg.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_overlaps_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "    static boolean overlaps(int x, int y){",
+          "rule": "Queried tile x.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_overlaps_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "    static boolean overlaps(int x, int y){",
+          "rule": "Queried tile y.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_overlaps_state"
+          ]
+        },
+        "darkness": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        return tile == null || !tile.block().alwaysReplace || world.getDarkness(x, y) > 0;",
+          "rule": "Precomputed getDarkness(x, y) value; callee body not ported.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_overlaps_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BaseGeneratorOverlapsProof",
+      "rule": "Source-backed BaseGenerator.overlaps(int, int) state."
+    },
+    "source_base_generator_overlaps_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_base_generator_overlaps_state",
+      "source_slice": "N2749",
+      "keys": {
+        "overlaps": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        return tile == null || !tile.block().alwaysReplace || world.getDarkness(x, y) > 0;",
+          "rule": "The Java return value.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_overlaps_state"
+          ]
+        },
+        "darkness_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        return tile == null || !tile.block().alwaysReplace || world.getDarkness(x, y) > 0;",
+          "rule": "Whether the short-circuit reached the getDarkness leg.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_overlaps_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BaseGeneratorOverlapsProof",
+      "rule": "Source-backed BaseGenerator.overlaps(int, int) state."
+    },
+    "source_world_check_map_area_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_check_map_area_state",
+      "source_slice": "N2749",
+      "keys": {
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public void checkMapArea(int x, int y, int w, int h){",
+          "rule": "Map area x.",
+          "used_by": [
+            "SourceWorldState.source_world_check_map_area_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public void checkMapArea(int x, int y, int w, int h){",
+          "rule": "Map area y.",
+          "used_by": [
+            "SourceWorldState.source_world_check_map_area_state"
+          ]
+        },
+        "w": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public void checkMapArea(int x, int y, int w, int h){",
+          "rule": "Map area width.",
+          "used_by": [
+            "SourceWorldState.source_world_check_map_area_state"
+          ]
+        },
+        "h": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public void checkMapArea(int x, int y, int w, int h){",
+          "rule": "Map area height.",
+          "used_by": [
+            "SourceWorldState.source_world_check_map_area_state"
+          ]
+        },
+        "teams": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        for(var team : state.teams.present){",
+          "rule": "Present teams, each an Array of building descriptors in Java order.",
+          "used_by": [
+            "SourceWorldState.source_world_check_map_area_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldCheckMapAreaProof",
+      "rule": "Source-backed World.checkMapArea(int, int, int, int) state."
+    },
+    "source_world_check_map_area_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_check_map_area_state",
+      "source_slice": "N2749",
+      "keys": {
+        "teams": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                    build.enabled = true;",
+          "rule": "Copied teams/buildings with reset enabled flags applied.",
+          "used_by": [
+            "SourceWorldState.source_world_check_map_area_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                build.checkAllowUpdate();",
+          "rule": "check_allow_update ops [team_index, build_index] in visited order.",
+          "used_by": [
+            "SourceWorldState.source_world_check_map_area_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldCheckMapAreaProof",
+      "rule": "Source-backed World.checkMapArea(int, int, int, int) state."
+    },
+    "source_world_filter_context_apply_filters_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_filter_context_apply_filters_state",
+      "source_slice": "N2749",
+      "keys": {
+        "filters": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            Seq<GenerateFilter> filters = map.filters();",
+          "rule": "Filter tokens in map.filters() order, carried by identity.",
+          "used_by": [
+            "SourceWorldState.source_world_filter_context_apply_filters_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                    input.begin(width(), height(), (x, y) -> tiles.getn(x, y));",
+          "rule": "Outer width() passed to input.begin.",
+          "used_by": [
+            "SourceWorldState.source_world_filter_context_apply_filters_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                    input.begin(width(), height(), (x, y) -> tiles.getn(x, y));",
+          "rule": "Outer height() passed to input.begin.",
+          "used_by": [
+            "SourceWorldState.source_world_filter_context_apply_filters_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldFilterContextApplyFiltersProof",
+      "rule": "Source-backed World.FilterContext.applyFilters() state."
+    },
+    "source_world_filter_context_apply_filters_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_filter_context_apply_filters_state",
+      "source_slice": "N2749",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                    filter.randomize();",
+          "rule": "Ops list per filter: [randomize, filter], [begin, width, height], [apply, filter].",
+          "used_by": [
+            "SourceWorldState.source_world_filter_context_apply_filters_state"
+          ]
+        },
+        "input_created": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                GenerateInput input = new GenerateInput();",
+          "rule": "Whether the GenerateInput was created (filters non-empty).",
+          "used_by": [
+            "SourceWorldState.source_world_filter_context_apply_filters_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldFilterContextApplyFiltersProof",
+      "rule": "Source-backed World.FilterContext.applyFilters() state."
     }
   },
   "version": 1
