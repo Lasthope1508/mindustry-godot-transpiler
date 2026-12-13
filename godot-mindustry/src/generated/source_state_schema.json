@@ -330558,6 +330558,844 @@
       },
       "runtime_proof": "/root/C08SchematicSaveProof",
       "rule": "Source-backed Schematic.save() state."
+    },
+    "source_achievement_complete_state_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_achievement_complete_state",
+      "source_slice": "N2738",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "    public void complete(){",
+          "rule": "Achievement enum name() forwarded to the service calls.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_complete_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        if(!isAchieved()){",
+          "rule": "Cached completed flag read by isAchieved().",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_complete_state"
+          ]
+        },
+        "service_achieved": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        if(!isAchieved()){",
+          "rule": "Precomputed service.isAchieved(name()) result, consulted only when the cache is false.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_complete_state"
+          ]
+        },
+        "ui_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "            if(ui != null && ui.consolefrag != null && ui.consolefrag.shown() && !OS.username.equals(\"anuke\") && this != openConsole) return;",
+          "rule": "Whether ui != null in the console guard.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_complete_state"
+          ]
+        },
+        "consolefrag_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "            if(ui != null && ui.consolefrag != null && ui.consolefrag.shown() && !OS.username.equals(\"anuke\") && this != openConsole) return;",
+          "rule": "Whether ui.consolefrag != null in the console guard.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_complete_state"
+          ]
+        },
+        "console_shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "            if(ui != null && ui.consolefrag != null && ui.consolefrag.shown() && !OS.username.equals(\"anuke\") && this != openConsole) return;",
+          "rule": "Precomputed ui.consolefrag.shown() in the console guard.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_complete_state"
+          ]
+        },
+        "username": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "            if(ui != null && ui.consolefrag != null && ui.consolefrag.shown() && !OS.username.equals(\"anuke\") && this != openConsole) return;",
+          "rule": "OS.username token; null throws only when the guard reaches the equals leg.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_complete_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AchievementCompleteProof",
+      "rule": "Source-backed Achievement.complete() state."
+    },
+    "source_achievement_complete_state_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_achievement_complete_state",
+      "source_slice": "N2738",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "    public void complete(){",
+          "rule": "Achievement name echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_complete_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        if(!isAchieved()){",
+          "rule": "Completed cache after the isAchieved() call inside complete(); complete() never sets it true itself.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_complete_state"
+          ]
+        },
+        "achieved": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        if(!isAchieved()){",
+          "rule": "The isAchieved() result gating the body.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_complete_state"
+          ]
+        },
+        "blocked_by_console": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "            if(ui != null && ui.consolefrag != null && ui.consolefrag.shown() && !OS.username.equals(\"anuke\") && this != openConsole) return;",
+          "rule": "True when the dev-console guard returns early.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_complete_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "            if(ui != null && ui.consolefrag != null && ui.consolefrag.shown() && !OS.username.equals(\"anuke\") && this != openConsole) return;",
+          "rule": "True when a null username reaches OS.username.equals (Java NPE).",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_complete_state"
+          ]
+        },
+        "calls": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "            service.completeAchievement(name());",
+          "rule": "Service-call descriptors in Java order: completeAchievement then storeStats, empty when achieved or blocked.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_complete_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AchievementCompleteProof",
+      "rule": "Source-backed Achievement.complete() state."
+    },
+    "source_achievement_uncomplete_state_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_achievement_uncomplete_state",
+      "source_slice": "N2738",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "    public void uncomplete(){",
+          "rule": "Achievement enum name() forwarded to clearAchievement.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_uncomplete_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        if(isAchieved()){",
+          "rule": "Cached completed flag read by isAchieved().",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_uncomplete_state"
+          ]
+        },
+        "service_achieved": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        if(isAchieved()){",
+          "rule": "Precomputed service.isAchieved(name()) result, consulted only when the cache is false.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_uncomplete_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AchievementUncompleteProof",
+      "rule": "Source-backed Achievement.uncomplete() state."
+    },
+    "source_achievement_uncomplete_state_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_achievement_uncomplete_state",
+      "source_slice": "N2738",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "    public void uncomplete(){",
+          "rule": "Achievement name echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_uncomplete_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "            completed = false;",
+          "rule": "Completed cache after uncomplete(): cleared on the achieved leg, untouched otherwise.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_uncomplete_state"
+          ]
+        },
+        "achieved": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        if(isAchieved()){",
+          "rule": "The isAchieved() result gating the body.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_uncomplete_state"
+          ]
+        },
+        "calls": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "            service.clearAchievement(name());",
+          "rule": "Service-call descriptors: clearAchievement on the achieved leg, empty otherwise.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_uncomplete_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AchievementUncompleteProof",
+      "rule": "Source-backed Achievement.uncomplete() state."
+    },
+    "source_achievement_check_completion_state_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "source_slice": "N2738",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "    public void checkCompletion(){",
+          "rule": "Achievement enum name().",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_check_completion_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        if(!isAchieved() && stat != null && stat.get() >= statGoal){",
+          "rule": "Cached completed flag read by isAchieved().",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_check_completion_state"
+          ]
+        },
+        "service_achieved": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        if(!isAchieved() && stat != null && stat.get() >= statGoal){",
+          "rule": "Precomputed service.isAchieved(name()) result.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_check_completion_state"
+          ]
+        },
+        "has_stat": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        if(!isAchieved() && stat != null && stat.get() >= statGoal){",
+          "rule": "Whether the achievement has a stat (stat != null).",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_check_completion_state"
+          ]
+        },
+        "stat_value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        if(!isAchieved() && stat != null && stat.get() >= statGoal){",
+          "rule": "Precomputed stat.get() value.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_check_completion_state"
+          ]
+        },
+        "stat_goal": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        if(!isAchieved() && stat != null && stat.get() >= statGoal){",
+          "rule": "The statGoal threshold.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_check_completion_state"
+          ]
+        },
+        "ui_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "            complete();",
+          "rule": "Whether ui != null for the delegated complete() console guard.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_check_completion_state"
+          ]
+        },
+        "consolefrag_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "            complete();",
+          "rule": "Whether ui.consolefrag != null for the delegated guard.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_check_completion_state"
+          ]
+        },
+        "console_shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "            complete();",
+          "rule": "Precomputed console shown flag for the delegated guard.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_check_completion_state"
+          ]
+        },
+        "username": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "            complete();",
+          "rule": "OS.username token for the delegated guard.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_check_completion_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof",
+      "rule": "Source-backed Achievement.checkCompletion() state."
+    },
+    "source_achievement_check_completion_state_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "source_slice": "N2738",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "    public void checkCompletion(){",
+          "rule": "Achievement name echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_check_completion_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        if(!isAchieved() && stat != null && stat.get() >= statGoal){",
+          "rule": "Completed cache after checkCompletion().",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_check_completion_state"
+          ]
+        },
+        "achieved": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        if(!isAchieved() && stat != null && stat.get() >= statGoal){",
+          "rule": "The isAchieved() result.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_check_completion_state"
+          ]
+        },
+        "stat_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        if(!isAchieved() && stat != null && stat.get() >= statGoal){",
+          "rule": "True when short-circuit evaluation reaches stat.get().",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_check_completion_state"
+          ]
+        },
+        "triggered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "            complete();",
+          "rule": "True when complete() is invoked.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_check_completion_state"
+          ]
+        },
+        "blocked_by_console": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "            complete();",
+          "rule": "True when the delegated complete() is blocked by the console guard.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_check_completion_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "            complete();",
+          "rule": "True when the delegated complete() throws on a null username.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_check_completion_state"
+          ]
+        },
+        "calls": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "            complete();",
+          "rule": "Service-call descriptors from the delegated complete(), empty when not triggered.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_check_completion_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof",
+      "rule": "Source-backed Achievement.checkCompletion() state."
+    },
+    "source_achievement_is_achieved_state_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_achievement_is_achieved_state",
+      "source_slice": "N2738",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "    public boolean isAchieved(){",
+          "rule": "Achievement enum name() forwarded to the service.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_is_achieved_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        if(completed){",
+          "rule": "Cached completed flag.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_is_achieved_state"
+          ]
+        },
+        "service_achieved": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        return (completed = service.isAchieved(name()));",
+          "rule": "Precomputed service.isAchieved(name()) result.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_is_achieved_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AchievementIsAchievedProof",
+      "rule": "Source-backed Achievement.isAchieved() state."
+    },
+    "source_achievement_is_achieved_state_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_achievement_is_achieved_state",
+      "source_slice": "N2738",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "    public boolean isAchieved(){",
+          "rule": "Achievement name echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_is_achieved_state"
+          ]
+        },
+        "achieved": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "            return true;",
+          "rule": "The returned achieved flag.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_is_achieved_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        return (completed = service.isAchieved(name()));",
+          "rule": "Completed cache after the call (cache-write on the service leg).",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_is_achieved_state"
+          ]
+        },
+        "service_consulted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        return (completed = service.isAchieved(name()));",
+          "rule": "True only when the cache is false and the service is consulted.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_is_achieved_state"
+          ]
+        },
+        "calls": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/Achievement.java",
+          "java_expr": "        return (completed = service.isAchieved(name()));",
+          "rule": "Service-call descriptors: isAchieved on the service leg, empty on the cache leg.",
+          "used_by": [
+            "SourceGameServiceState.source_achievement_is_achieved_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AchievementIsAchievedProof",
+      "rule": "Source-backed Achievement.isAchieved() state."
+    },
+    "source_sstat_max_state_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_sstat_max_state",
+      "source_slice": "N2738",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "    public void max(int amount){",
+          "rule": "SStat enum name().",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_max_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "    public void max(int amount){",
+          "rule": "Candidate amount.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_max_state"
+          ]
+        },
+        "current_value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        if(amount > get()){",
+          "rule": "Precomputed get() value.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_max_state"
+          ]
+        },
+        "achievements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "            set(amount);",
+          "rule": "Achievement descriptors in Achievement.all visited order for the delegated set().",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_max_state"
+          ]
+        },
+        "ui_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "            set(amount);",
+          "rule": "Whether ui != null for delegated console guards.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_max_state"
+          ]
+        },
+        "consolefrag_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "            set(amount);",
+          "rule": "Whether ui.consolefrag != null for delegated guards.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_max_state"
+          ]
+        },
+        "console_shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "            set(amount);",
+          "rule": "Precomputed console shown flag.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_max_state"
+          ]
+        },
+        "username": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "            set(amount);",
+          "rule": "OS.username token for delegated guards.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_max_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SStatMaxProof",
+      "rule": "Source-backed SStat.max(int) state."
+    },
+    "source_sstat_max_state_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_sstat_max_state",
+      "source_slice": "N2738",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "    public void max(int amount){",
+          "rule": "SStat name echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_max_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "    public void max(int amount){",
+          "rule": "Amount echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_max_state"
+          ]
+        },
+        "current_value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        if(amount > get()){",
+          "rule": "Precomputed get() value echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_max_state"
+          ]
+        },
+        "did_set": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "            set(amount);",
+          "rule": "True when amount > get() and set(amount) runs.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_max_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "            set(amount);",
+          "rule": "True when the delegated set() throws.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_max_state"
+          ]
+        },
+        "calls": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "            set(amount);",
+          "rule": "Service-call descriptors from the delegated set(), empty when not greater.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_max_state"
+          ]
+        },
+        "achievements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "            set(amount);",
+          "rule": "Visited achievement results from the delegated set(), empty when not greater.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_max_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SStatMaxProof",
+      "rule": "Source-backed SStat.max(int) state."
+    },
+    "source_sstat_set_state_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_sstat_set_state",
+      "source_slice": "N2738",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "    public void set(int amount){",
+          "rule": "SStat enum name() forwarded to setStat.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_set_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "    public void set(int amount){",
+          "rule": "Amount written.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_set_state"
+          ]
+        },
+        "achievements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        for(Achievement a : Achievement.all){",
+          "rule": "Achievement descriptors in Achievement.all visited order.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_set_state"
+          ]
+        },
+        "ui_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "            a.checkCompletion();",
+          "rule": "Whether ui != null for delegated console guards.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_set_state"
+          ]
+        },
+        "consolefrag_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "            a.checkCompletion();",
+          "rule": "Whether ui.consolefrag != null for delegated guards.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_set_state"
+          ]
+        },
+        "console_shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "            a.checkCompletion();",
+          "rule": "Precomputed console shown flag.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_set_state"
+          ]
+        },
+        "username": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "            a.checkCompletion();",
+          "rule": "OS.username token for delegated guards.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SStatSetProof",
+      "rule": "Source-backed SStat.set(int) state."
+    },
+    "source_sstat_set_state_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_sstat_set_state",
+      "source_slice": "N2738",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "    public void set(int amount){",
+          "rule": "SStat name echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_set_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        service.setStat(name(), amount);",
+          "rule": "Amount echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_set_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "            a.checkCompletion();",
+          "rule": "True when a checkCompletion leg throws and stops the loop.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_set_state"
+          ]
+        },
+        "calls": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        service.setStat(name(), amount);",
+          "rule": "Service-call descriptors in Java order: setStat, storeStats, then per-achievement complete calls.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_set_state"
+          ]
+        },
+        "achievements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        for(Achievement a : Achievement.all){",
+          "rule": "Visited achievement results in Achievement.all order.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SStatSetProof",
+      "rule": "Source-backed SStat.set(int) state."
     }
   },
   "version": 1

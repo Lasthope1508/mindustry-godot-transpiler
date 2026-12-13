@@ -82,3 +82,88 @@ static func source_game_service_campaign_state(is_campaign: bool) -> Dictionary:
 # no SStat GD function existed before.
 static func source_sstat_get_state(stat_value: int) -> Dictionary:
 	return {"value": stat_value}
+
+# Achievement.complete() (N2738, Achievement.java:132-140):
+# The isAchieved() gate runs first (cache-write
+# faithful); the dev-console guard keeps the exact
+# Java condition and short-circuit order -- a null
+# username throws only when the guard reaches the
+# equals leg. complete() itself never sets the
+# completed cache; only the service calls land.
+static func source_achievement_complete_state(name: String, completed: bool, service_achieved: bool, ui_present: bool, consolefrag_present: bool, console_shown: bool, username) -> Dictionary:
+	var check: Dictionary = source_achievement_is_achieved_state(name, completed, service_achieved)
+	var achieved: bool = check["achieved"]
+	var cache: bool = check["completed"]
+	if achieved:
+		return {"name": name, "completed": cache, "achieved": true, "blocked_by_console": false, "throws": false, "calls": []}
+	if ui_present and consolefrag_present and console_shown:
+		if username == null:
+			return {"name": name, "completed": cache, "achieved": false, "blocked_by_console": false, "throws": true, "calls": []}
+		if username != "anuke" and name != "openConsole":
+			return {"name": name, "completed": cache, "achieved": false, "blocked_by_console": true, "throws": false, "calls": []}
+	return {"name": name, "completed": cache, "achieved": false, "blocked_by_console": false, "throws": false, "calls": [["complete_achievement", name], ["store_stats"]]}
+
+# Achievement.uncomplete() (N2738, Achievement.java:142-147):
+# Only the achieved leg clears the service entry
+# and the completed cache.
+static func source_achievement_uncomplete_state(name: String, completed: bool, service_achieved: bool) -> Dictionary:
+	var check: Dictionary = source_achievement_is_achieved_state(name, completed, service_achieved)
+	if check["achieved"]:
+		return {"name": name, "completed": false, "achieved": true, "calls": [["clear_achievement", name]]}
+	return {"name": name, "completed": check["completed"], "achieved": false, "calls": []}
+
+# Achievement.checkCompletion() (N2738,
+# Achievement.java:149-153): short-circuit order
+# pins stat_evaluated; the triggered leg delegates
+# to the sibling complete() port above.
+static func source_achievement_check_completion_state(name: String, completed: bool, service_achieved: bool, has_stat: bool, stat_value: int, stat_goal: int, ui_present: bool, consolefrag_present: bool, console_shown: bool, username) -> Dictionary:
+	var check: Dictionary = source_achievement_is_achieved_state(name, completed, service_achieved)
+	var achieved: bool = check["achieved"]
+	var stat_evaluated: bool = not achieved and has_stat
+	var triggered: bool = stat_evaluated and stat_value >= stat_goal
+	if not triggered:
+		return {"name": name, "completed": check["completed"], "achieved": achieved, "stat_evaluated": stat_evaluated, "triggered": false, "blocked_by_console": false, "throws": false, "calls": []}
+	var done: Dictionary = source_achievement_complete_state(name, check["completed"], service_achieved, ui_present, consolefrag_present, console_shown, username)
+	return {"name": name, "completed": done["completed"], "achieved": achieved, "stat_evaluated": true, "triggered": true, "blocked_by_console": done["blocked_by_console"], "throws": done["throws"], "calls": done["calls"]}
+
+# Achievement.isAchieved() (N2738,
+# Achievement.java:155-160): a true cache returns
+# without consulting the service; a false cache is
+# overwritten by the service result (cache-write).
+static func source_achievement_is_achieved_state(name: String, completed: bool, service_achieved: bool) -> Dictionary:
+	if completed:
+		return {"name": name, "achieved": true, "completed": true, "service_consulted": false, "calls": []}
+	return {"name": name, "achieved": service_achieved, "completed": service_achieved, "service_consulted": true, "calls": [["is_achieved", name]]}
+
+# SStat.max(int) (N2738, SStat.java:33-37): strict
+# greater-than against the precomputed get(); the
+# set leg delegates to the sibling set() port.
+static func source_sstat_max_state(name: String, amount: int, current_value: int, achievements: Array, ui_present: bool, consolefrag_present: bool, console_shown: bool, username) -> Dictionary:
+	if amount > current_value:
+		var done: Dictionary = source_sstat_set_state(name, amount, achievements, ui_present, consolefrag_present, console_shown, username)
+		return {"name": name, "amount": amount, "current_value": current_value, "did_set": true, "throws": done["throws"], "calls": done["calls"], "achievements": done["achievements"]}
+	return {"name": name, "amount": amount, "current_value": current_value, "did_set": false, "throws": false, "calls": [], "achievements": []}
+
+# SStat.set(int) (N2738, SStat.java:39-46):
+# setStat/storeStats precede every checkCompletion
+# in Achievement.all visited order; an achievement
+# whose stat is this stat sees the new amount, the
+# rest keep their frame value. A throwing leg
+# stops the loop (Java propagation). The input
+# descriptors are read only, never mutated.
+static func source_sstat_set_state(name: String, amount: int, achievements: Array, ui_present: bool, consolefrag_present: bool, console_shown: bool, username) -> Dictionary:
+	var calls: Array = [["set_stat", name, amount], ["store_stats"]]
+	var visited: Array = []
+	var throws: bool = false
+	for entry in achievements:
+		var descriptor: Dictionary = entry
+		var stat_value: int = int(descriptor.get("stat_value", 0))
+		if descriptor.get("has_stat", false) and descriptor.get("stat_name", "") == name:
+			stat_value = amount
+		var result: Dictionary = source_achievement_check_completion_state(descriptor.get("name", ""), descriptor.get("completed", false), descriptor.get("service_achieved", false), descriptor.get("has_stat", false), stat_value, int(descriptor.get("stat_goal", 0)), ui_present, consolefrag_present, console_shown, username)
+		visited.append({"name": result["name"], "completed": result["completed"], "achieved": result["achieved"], "stat_evaluated": result["stat_evaluated"], "triggered": result["triggered"], "blocked_by_console": result["blocked_by_console"], "throws": result["throws"], "calls": result["calls"]})
+		calls.append_array(result["calls"].duplicate())
+		if result["throws"]:
+			throws = true
+			break
+	return {"name": name, "amount": amount, "throws": throws, "calls": calls, "achievements": visited}

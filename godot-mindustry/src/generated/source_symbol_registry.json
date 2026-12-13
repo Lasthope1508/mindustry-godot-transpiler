@@ -266762,6 +266762,1174 @@
         "test_reference_graph_and_actual_c08_schematic_save"
       ],
       "runtime_proof": "/root/C08SchematicSaveProof"
+    },
+    "source_achievement_complete_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_complete_state",
+      "godot_symbol": "source_achievement_complete_state_input.name",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.complete()",
+      "java_expr": "    public void complete(){",
+      "rule": "Achievement enum name() forwarded to the service calls.",
+      "tests": [
+        "test_c08_achievement_complete_registration",
+        "test_all_c08_achievement_complete_input_evidence_is_exact",
+        "test_achievement_complete_state",
+        "test_reference_graph_and_actual_c08_achievement_complete"
+      ],
+      "runtime_proof": "/root/C08AchievementCompleteProof"
+    },
+    "source_achievement_complete_state_input.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_complete_state",
+      "godot_symbol": "source_achievement_complete_state_input.completed",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.complete()",
+      "java_expr": "        if(!isAchieved()){",
+      "rule": "Cached completed flag read by isAchieved().",
+      "tests": [
+        "test_c08_achievement_complete_registration",
+        "test_all_c08_achievement_complete_input_evidence_is_exact",
+        "test_achievement_complete_state",
+        "test_reference_graph_and_actual_c08_achievement_complete"
+      ],
+      "runtime_proof": "/root/C08AchievementCompleteProof"
+    },
+    "source_achievement_complete_state_input.service_achieved": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_complete_state",
+      "godot_symbol": "source_achievement_complete_state_input.service_achieved",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.complete()",
+      "java_expr": "        if(!isAchieved()){",
+      "rule": "Precomputed service.isAchieved(name()) result, consulted only when the cache is false.",
+      "tests": [
+        "test_c08_achievement_complete_registration",
+        "test_all_c08_achievement_complete_input_evidence_is_exact",
+        "test_achievement_complete_state",
+        "test_reference_graph_and_actual_c08_achievement_complete"
+      ],
+      "runtime_proof": "/root/C08AchievementCompleteProof"
+    },
+    "source_achievement_complete_state_input.ui_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_complete_state",
+      "godot_symbol": "source_achievement_complete_state_input.ui_present",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.complete()",
+      "java_expr": "            if(ui != null && ui.consolefrag != null && ui.consolefrag.shown() && !OS.username.equals(\"anuke\") && this != openConsole) return;",
+      "rule": "Whether ui != null in the console guard.",
+      "tests": [
+        "test_c08_achievement_complete_registration",
+        "test_all_c08_achievement_complete_input_evidence_is_exact",
+        "test_achievement_complete_state",
+        "test_reference_graph_and_actual_c08_achievement_complete"
+      ],
+      "runtime_proof": "/root/C08AchievementCompleteProof"
+    },
+    "source_achievement_complete_state_input.consolefrag_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_complete_state",
+      "godot_symbol": "source_achievement_complete_state_input.consolefrag_present",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.complete()",
+      "java_expr": "            if(ui != null && ui.consolefrag != null && ui.consolefrag.shown() && !OS.username.equals(\"anuke\") && this != openConsole) return;",
+      "rule": "Whether ui.consolefrag != null in the console guard.",
+      "tests": [
+        "test_c08_achievement_complete_registration",
+        "test_all_c08_achievement_complete_input_evidence_is_exact",
+        "test_achievement_complete_state",
+        "test_reference_graph_and_actual_c08_achievement_complete"
+      ],
+      "runtime_proof": "/root/C08AchievementCompleteProof"
+    },
+    "source_achievement_complete_state_input.console_shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_complete_state",
+      "godot_symbol": "source_achievement_complete_state_input.console_shown",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.complete()",
+      "java_expr": "            if(ui != null && ui.consolefrag != null && ui.consolefrag.shown() && !OS.username.equals(\"anuke\") && this != openConsole) return;",
+      "rule": "Precomputed ui.consolefrag.shown() in the console guard.",
+      "tests": [
+        "test_c08_achievement_complete_registration",
+        "test_all_c08_achievement_complete_input_evidence_is_exact",
+        "test_achievement_complete_state",
+        "test_reference_graph_and_actual_c08_achievement_complete"
+      ],
+      "runtime_proof": "/root/C08AchievementCompleteProof"
+    },
+    "source_achievement_complete_state_input.username": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_complete_state",
+      "godot_symbol": "source_achievement_complete_state_input.username",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.complete()",
+      "java_expr": "            if(ui != null && ui.consolefrag != null && ui.consolefrag.shown() && !OS.username.equals(\"anuke\") && this != openConsole) return;",
+      "rule": "OS.username token; null throws only when the guard reaches the equals leg.",
+      "tests": [
+        "test_c08_achievement_complete_registration",
+        "test_all_c08_achievement_complete_input_evidence_is_exact",
+        "test_achievement_complete_state",
+        "test_reference_graph_and_actual_c08_achievement_complete"
+      ],
+      "runtime_proof": "/root/C08AchievementCompleteProof"
+    },
+    "source_achievement_complete_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_complete_state",
+      "godot_symbol": "source_achievement_complete_state_result.name",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.complete()",
+      "java_expr": "    public void complete(){",
+      "rule": "Achievement name echoed.",
+      "tests": [
+        "test_c08_achievement_complete_registration",
+        "test_all_c08_achievement_complete_input_evidence_is_exact",
+        "test_achievement_complete_state",
+        "test_reference_graph_and_actual_c08_achievement_complete"
+      ],
+      "runtime_proof": "/root/C08AchievementCompleteProof"
+    },
+    "source_achievement_complete_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_complete_state",
+      "godot_symbol": "source_achievement_complete_state_result.completed",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.complete()",
+      "java_expr": "        if(!isAchieved()){",
+      "rule": "Completed cache after the isAchieved() call inside complete(); complete() never sets it true itself.",
+      "tests": [
+        "test_c08_achievement_complete_registration",
+        "test_all_c08_achievement_complete_input_evidence_is_exact",
+        "test_achievement_complete_state",
+        "test_reference_graph_and_actual_c08_achievement_complete"
+      ],
+      "runtime_proof": "/root/C08AchievementCompleteProof"
+    },
+    "source_achievement_complete_state_result.achieved": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_complete_state",
+      "godot_symbol": "source_achievement_complete_state_result.achieved",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.complete()",
+      "java_expr": "        if(!isAchieved()){",
+      "rule": "The isAchieved() result gating the body.",
+      "tests": [
+        "test_c08_achievement_complete_registration",
+        "test_all_c08_achievement_complete_input_evidence_is_exact",
+        "test_achievement_complete_state",
+        "test_reference_graph_and_actual_c08_achievement_complete"
+      ],
+      "runtime_proof": "/root/C08AchievementCompleteProof"
+    },
+    "source_achievement_complete_state_result.blocked_by_console": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_complete_state",
+      "godot_symbol": "source_achievement_complete_state_result.blocked_by_console",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.complete()",
+      "java_expr": "            if(ui != null && ui.consolefrag != null && ui.consolefrag.shown() && !OS.username.equals(\"anuke\") && this != openConsole) return;",
+      "rule": "True when the dev-console guard returns early.",
+      "tests": [
+        "test_c08_achievement_complete_registration",
+        "test_all_c08_achievement_complete_input_evidence_is_exact",
+        "test_achievement_complete_state",
+        "test_reference_graph_and_actual_c08_achievement_complete"
+      ],
+      "runtime_proof": "/root/C08AchievementCompleteProof"
+    },
+    "source_achievement_complete_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_complete_state",
+      "godot_symbol": "source_achievement_complete_state_result.throws",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.complete()",
+      "java_expr": "            if(ui != null && ui.consolefrag != null && ui.consolefrag.shown() && !OS.username.equals(\"anuke\") && this != openConsole) return;",
+      "rule": "True when a null username reaches OS.username.equals (Java NPE).",
+      "tests": [
+        "test_c08_achievement_complete_registration",
+        "test_all_c08_achievement_complete_input_evidence_is_exact",
+        "test_achievement_complete_state",
+        "test_reference_graph_and_actual_c08_achievement_complete"
+      ],
+      "runtime_proof": "/root/C08AchievementCompleteProof"
+    },
+    "source_achievement_complete_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_complete_state",
+      "godot_symbol": "source_achievement_complete_state_result.calls",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.complete()",
+      "java_expr": "            service.completeAchievement(name());",
+      "rule": "Service-call descriptors in Java order: completeAchievement then storeStats, empty when achieved or blocked.",
+      "tests": [
+        "test_c08_achievement_complete_registration",
+        "test_all_c08_achievement_complete_input_evidence_is_exact",
+        "test_achievement_complete_state",
+        "test_reference_graph_and_actual_c08_achievement_complete"
+      ],
+      "runtime_proof": "/root/C08AchievementCompleteProof"
+    },
+    "source_achievement_uncomplete_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_uncomplete_state",
+      "godot_symbol": "source_achievement_uncomplete_state_input.name",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.uncomplete()",
+      "java_expr": "    public void uncomplete(){",
+      "rule": "Achievement enum name() forwarded to clearAchievement.",
+      "tests": [
+        "test_c08_achievement_uncomplete_registration",
+        "test_all_c08_achievement_uncomplete_input_evidence_is_exact",
+        "test_achievement_uncomplete_state",
+        "test_reference_graph_and_actual_c08_achievement_uncomplete"
+      ],
+      "runtime_proof": "/root/C08AchievementUncompleteProof"
+    },
+    "source_achievement_uncomplete_state_input.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_uncomplete_state",
+      "godot_symbol": "source_achievement_uncomplete_state_input.completed",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.uncomplete()",
+      "java_expr": "        if(isAchieved()){",
+      "rule": "Cached completed flag read by isAchieved().",
+      "tests": [
+        "test_c08_achievement_uncomplete_registration",
+        "test_all_c08_achievement_uncomplete_input_evidence_is_exact",
+        "test_achievement_uncomplete_state",
+        "test_reference_graph_and_actual_c08_achievement_uncomplete"
+      ],
+      "runtime_proof": "/root/C08AchievementUncompleteProof"
+    },
+    "source_achievement_uncomplete_state_input.service_achieved": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_uncomplete_state",
+      "godot_symbol": "source_achievement_uncomplete_state_input.service_achieved",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.uncomplete()",
+      "java_expr": "        if(isAchieved()){",
+      "rule": "Precomputed service.isAchieved(name()) result, consulted only when the cache is false.",
+      "tests": [
+        "test_c08_achievement_uncomplete_registration",
+        "test_all_c08_achievement_uncomplete_input_evidence_is_exact",
+        "test_achievement_uncomplete_state",
+        "test_reference_graph_and_actual_c08_achievement_uncomplete"
+      ],
+      "runtime_proof": "/root/C08AchievementUncompleteProof"
+    },
+    "source_achievement_uncomplete_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_uncomplete_state",
+      "godot_symbol": "source_achievement_uncomplete_state_result.name",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.uncomplete()",
+      "java_expr": "    public void uncomplete(){",
+      "rule": "Achievement name echoed.",
+      "tests": [
+        "test_c08_achievement_uncomplete_registration",
+        "test_all_c08_achievement_uncomplete_input_evidence_is_exact",
+        "test_achievement_uncomplete_state",
+        "test_reference_graph_and_actual_c08_achievement_uncomplete"
+      ],
+      "runtime_proof": "/root/C08AchievementUncompleteProof"
+    },
+    "source_achievement_uncomplete_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_uncomplete_state",
+      "godot_symbol": "source_achievement_uncomplete_state_result.completed",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.uncomplete()",
+      "java_expr": "            completed = false;",
+      "rule": "Completed cache after uncomplete(): cleared on the achieved leg, untouched otherwise.",
+      "tests": [
+        "test_c08_achievement_uncomplete_registration",
+        "test_all_c08_achievement_uncomplete_input_evidence_is_exact",
+        "test_achievement_uncomplete_state",
+        "test_reference_graph_and_actual_c08_achievement_uncomplete"
+      ],
+      "runtime_proof": "/root/C08AchievementUncompleteProof"
+    },
+    "source_achievement_uncomplete_state_result.achieved": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_uncomplete_state",
+      "godot_symbol": "source_achievement_uncomplete_state_result.achieved",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.uncomplete()",
+      "java_expr": "        if(isAchieved()){",
+      "rule": "The isAchieved() result gating the body.",
+      "tests": [
+        "test_c08_achievement_uncomplete_registration",
+        "test_all_c08_achievement_uncomplete_input_evidence_is_exact",
+        "test_achievement_uncomplete_state",
+        "test_reference_graph_and_actual_c08_achievement_uncomplete"
+      ],
+      "runtime_proof": "/root/C08AchievementUncompleteProof"
+    },
+    "source_achievement_uncomplete_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_uncomplete_state",
+      "godot_symbol": "source_achievement_uncomplete_state_result.calls",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.uncomplete()",
+      "java_expr": "            service.clearAchievement(name());",
+      "rule": "Service-call descriptors: clearAchievement on the achieved leg, empty otherwise.",
+      "tests": [
+        "test_c08_achievement_uncomplete_registration",
+        "test_all_c08_achievement_uncomplete_input_evidence_is_exact",
+        "test_achievement_uncomplete_state",
+        "test_reference_graph_and_actual_c08_achievement_uncomplete"
+      ],
+      "runtime_proof": "/root/C08AchievementUncompleteProof"
+    },
+    "source_achievement_check_completion_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "godot_symbol": "source_achievement_check_completion_state_input.name",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.checkCompletion()",
+      "java_expr": "    public void checkCompletion(){",
+      "rule": "Achievement enum name().",
+      "tests": [
+        "test_c08_achievement_check_completion_registration",
+        "test_all_c08_achievement_check_completion_input_evidence_is_exact",
+        "test_achievement_check_completion_state",
+        "test_reference_graph_and_actual_c08_achievement_check_completion"
+      ],
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof"
+    },
+    "source_achievement_check_completion_state_input.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "godot_symbol": "source_achievement_check_completion_state_input.completed",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.checkCompletion()",
+      "java_expr": "        if(!isAchieved() && stat != null && stat.get() >= statGoal){",
+      "rule": "Cached completed flag read by isAchieved().",
+      "tests": [
+        "test_c08_achievement_check_completion_registration",
+        "test_all_c08_achievement_check_completion_input_evidence_is_exact",
+        "test_achievement_check_completion_state",
+        "test_reference_graph_and_actual_c08_achievement_check_completion"
+      ],
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof"
+    },
+    "source_achievement_check_completion_state_input.service_achieved": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "godot_symbol": "source_achievement_check_completion_state_input.service_achieved",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.checkCompletion()",
+      "java_expr": "        if(!isAchieved() && stat != null && stat.get() >= statGoal){",
+      "rule": "Precomputed service.isAchieved(name()) result.",
+      "tests": [
+        "test_c08_achievement_check_completion_registration",
+        "test_all_c08_achievement_check_completion_input_evidence_is_exact",
+        "test_achievement_check_completion_state",
+        "test_reference_graph_and_actual_c08_achievement_check_completion"
+      ],
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof"
+    },
+    "source_achievement_check_completion_state_input.has_stat": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "godot_symbol": "source_achievement_check_completion_state_input.has_stat",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.checkCompletion()",
+      "java_expr": "        if(!isAchieved() && stat != null && stat.get() >= statGoal){",
+      "rule": "Whether the achievement has a stat (stat != null).",
+      "tests": [
+        "test_c08_achievement_check_completion_registration",
+        "test_all_c08_achievement_check_completion_input_evidence_is_exact",
+        "test_achievement_check_completion_state",
+        "test_reference_graph_and_actual_c08_achievement_check_completion"
+      ],
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof"
+    },
+    "source_achievement_check_completion_state_input.stat_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "godot_symbol": "source_achievement_check_completion_state_input.stat_value",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.checkCompletion()",
+      "java_expr": "        if(!isAchieved() && stat != null && stat.get() >= statGoal){",
+      "rule": "Precomputed stat.get() value.",
+      "tests": [
+        "test_c08_achievement_check_completion_registration",
+        "test_all_c08_achievement_check_completion_input_evidence_is_exact",
+        "test_achievement_check_completion_state",
+        "test_reference_graph_and_actual_c08_achievement_check_completion"
+      ],
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof"
+    },
+    "source_achievement_check_completion_state_input.stat_goal": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "godot_symbol": "source_achievement_check_completion_state_input.stat_goal",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.checkCompletion()",
+      "java_expr": "        if(!isAchieved() && stat != null && stat.get() >= statGoal){",
+      "rule": "The statGoal threshold.",
+      "tests": [
+        "test_c08_achievement_check_completion_registration",
+        "test_all_c08_achievement_check_completion_input_evidence_is_exact",
+        "test_achievement_check_completion_state",
+        "test_reference_graph_and_actual_c08_achievement_check_completion"
+      ],
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof"
+    },
+    "source_achievement_check_completion_state_input.ui_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "godot_symbol": "source_achievement_check_completion_state_input.ui_present",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.checkCompletion()",
+      "java_expr": "            complete();",
+      "rule": "Whether ui != null for the delegated complete() console guard.",
+      "tests": [
+        "test_c08_achievement_check_completion_registration",
+        "test_all_c08_achievement_check_completion_input_evidence_is_exact",
+        "test_achievement_check_completion_state",
+        "test_reference_graph_and_actual_c08_achievement_check_completion"
+      ],
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof"
+    },
+    "source_achievement_check_completion_state_input.consolefrag_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "godot_symbol": "source_achievement_check_completion_state_input.consolefrag_present",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.checkCompletion()",
+      "java_expr": "            complete();",
+      "rule": "Whether ui.consolefrag != null for the delegated guard.",
+      "tests": [
+        "test_c08_achievement_check_completion_registration",
+        "test_all_c08_achievement_check_completion_input_evidence_is_exact",
+        "test_achievement_check_completion_state",
+        "test_reference_graph_and_actual_c08_achievement_check_completion"
+      ],
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof"
+    },
+    "source_achievement_check_completion_state_input.console_shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "godot_symbol": "source_achievement_check_completion_state_input.console_shown",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.checkCompletion()",
+      "java_expr": "            complete();",
+      "rule": "Precomputed console shown flag for the delegated guard.",
+      "tests": [
+        "test_c08_achievement_check_completion_registration",
+        "test_all_c08_achievement_check_completion_input_evidence_is_exact",
+        "test_achievement_check_completion_state",
+        "test_reference_graph_and_actual_c08_achievement_check_completion"
+      ],
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof"
+    },
+    "source_achievement_check_completion_state_input.username": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "godot_symbol": "source_achievement_check_completion_state_input.username",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.checkCompletion()",
+      "java_expr": "            complete();",
+      "rule": "OS.username token for the delegated guard.",
+      "tests": [
+        "test_c08_achievement_check_completion_registration",
+        "test_all_c08_achievement_check_completion_input_evidence_is_exact",
+        "test_achievement_check_completion_state",
+        "test_reference_graph_and_actual_c08_achievement_check_completion"
+      ],
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof"
+    },
+    "source_achievement_check_completion_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "godot_symbol": "source_achievement_check_completion_state_result.name",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.checkCompletion()",
+      "java_expr": "    public void checkCompletion(){",
+      "rule": "Achievement name echoed.",
+      "tests": [
+        "test_c08_achievement_check_completion_registration",
+        "test_all_c08_achievement_check_completion_input_evidence_is_exact",
+        "test_achievement_check_completion_state",
+        "test_reference_graph_and_actual_c08_achievement_check_completion"
+      ],
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof"
+    },
+    "source_achievement_check_completion_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "godot_symbol": "source_achievement_check_completion_state_result.completed",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.checkCompletion()",
+      "java_expr": "        if(!isAchieved() && stat != null && stat.get() >= statGoal){",
+      "rule": "Completed cache after checkCompletion().",
+      "tests": [
+        "test_c08_achievement_check_completion_registration",
+        "test_all_c08_achievement_check_completion_input_evidence_is_exact",
+        "test_achievement_check_completion_state",
+        "test_reference_graph_and_actual_c08_achievement_check_completion"
+      ],
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof"
+    },
+    "source_achievement_check_completion_state_result.achieved": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "godot_symbol": "source_achievement_check_completion_state_result.achieved",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.checkCompletion()",
+      "java_expr": "        if(!isAchieved() && stat != null && stat.get() >= statGoal){",
+      "rule": "The isAchieved() result.",
+      "tests": [
+        "test_c08_achievement_check_completion_registration",
+        "test_all_c08_achievement_check_completion_input_evidence_is_exact",
+        "test_achievement_check_completion_state",
+        "test_reference_graph_and_actual_c08_achievement_check_completion"
+      ],
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof"
+    },
+    "source_achievement_check_completion_state_result.stat_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "godot_symbol": "source_achievement_check_completion_state_result.stat_evaluated",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.checkCompletion()",
+      "java_expr": "        if(!isAchieved() && stat != null && stat.get() >= statGoal){",
+      "rule": "True when short-circuit evaluation reaches stat.get().",
+      "tests": [
+        "test_c08_achievement_check_completion_registration",
+        "test_all_c08_achievement_check_completion_input_evidence_is_exact",
+        "test_achievement_check_completion_state",
+        "test_reference_graph_and_actual_c08_achievement_check_completion"
+      ],
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof"
+    },
+    "source_achievement_check_completion_state_result.triggered": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "godot_symbol": "source_achievement_check_completion_state_result.triggered",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.checkCompletion()",
+      "java_expr": "            complete();",
+      "rule": "True when complete() is invoked.",
+      "tests": [
+        "test_c08_achievement_check_completion_registration",
+        "test_all_c08_achievement_check_completion_input_evidence_is_exact",
+        "test_achievement_check_completion_state",
+        "test_reference_graph_and_actual_c08_achievement_check_completion"
+      ],
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof"
+    },
+    "source_achievement_check_completion_state_result.blocked_by_console": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "godot_symbol": "source_achievement_check_completion_state_result.blocked_by_console",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.checkCompletion()",
+      "java_expr": "            complete();",
+      "rule": "True when the delegated complete() is blocked by the console guard.",
+      "tests": [
+        "test_c08_achievement_check_completion_registration",
+        "test_all_c08_achievement_check_completion_input_evidence_is_exact",
+        "test_achievement_check_completion_state",
+        "test_reference_graph_and_actual_c08_achievement_check_completion"
+      ],
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof"
+    },
+    "source_achievement_check_completion_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "godot_symbol": "source_achievement_check_completion_state_result.throws",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.checkCompletion()",
+      "java_expr": "            complete();",
+      "rule": "True when the delegated complete() throws on a null username.",
+      "tests": [
+        "test_c08_achievement_check_completion_registration",
+        "test_all_c08_achievement_check_completion_input_evidence_is_exact",
+        "test_achievement_check_completion_state",
+        "test_reference_graph_and_actual_c08_achievement_check_completion"
+      ],
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof"
+    },
+    "source_achievement_check_completion_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_check_completion_state",
+      "godot_symbol": "source_achievement_check_completion_state_result.calls",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.checkCompletion()",
+      "java_expr": "            complete();",
+      "rule": "Service-call descriptors from the delegated complete(), empty when not triggered.",
+      "tests": [
+        "test_c08_achievement_check_completion_registration",
+        "test_all_c08_achievement_check_completion_input_evidence_is_exact",
+        "test_achievement_check_completion_state",
+        "test_reference_graph_and_actual_c08_achievement_check_completion"
+      ],
+      "runtime_proof": "/root/C08AchievementCheckCompletionProof"
+    },
+    "source_achievement_is_achieved_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_is_achieved_state",
+      "godot_symbol": "source_achievement_is_achieved_state_input.name",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.isAchieved()",
+      "java_expr": "    public boolean isAchieved(){",
+      "rule": "Achievement enum name() forwarded to the service.",
+      "tests": [
+        "test_c08_achievement_is_achieved_registration",
+        "test_all_c08_achievement_is_achieved_input_evidence_is_exact",
+        "test_achievement_is_achieved_state",
+        "test_reference_graph_and_actual_c08_achievement_is_achieved"
+      ],
+      "runtime_proof": "/root/C08AchievementIsAchievedProof"
+    },
+    "source_achievement_is_achieved_state_input.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_is_achieved_state",
+      "godot_symbol": "source_achievement_is_achieved_state_input.completed",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.isAchieved()",
+      "java_expr": "        if(completed){",
+      "rule": "Cached completed flag.",
+      "tests": [
+        "test_c08_achievement_is_achieved_registration",
+        "test_all_c08_achievement_is_achieved_input_evidence_is_exact",
+        "test_achievement_is_achieved_state",
+        "test_reference_graph_and_actual_c08_achievement_is_achieved"
+      ],
+      "runtime_proof": "/root/C08AchievementIsAchievedProof"
+    },
+    "source_achievement_is_achieved_state_input.service_achieved": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_is_achieved_state",
+      "godot_symbol": "source_achievement_is_achieved_state_input.service_achieved",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.isAchieved()",
+      "java_expr": "        return (completed = service.isAchieved(name()));",
+      "rule": "Precomputed service.isAchieved(name()) result.",
+      "tests": [
+        "test_c08_achievement_is_achieved_registration",
+        "test_all_c08_achievement_is_achieved_input_evidence_is_exact",
+        "test_achievement_is_achieved_state",
+        "test_reference_graph_and_actual_c08_achievement_is_achieved"
+      ],
+      "runtime_proof": "/root/C08AchievementIsAchievedProof"
+    },
+    "source_achievement_is_achieved_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_is_achieved_state",
+      "godot_symbol": "source_achievement_is_achieved_state_result.name",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.isAchieved()",
+      "java_expr": "    public boolean isAchieved(){",
+      "rule": "Achievement name echoed.",
+      "tests": [
+        "test_c08_achievement_is_achieved_registration",
+        "test_all_c08_achievement_is_achieved_input_evidence_is_exact",
+        "test_achievement_is_achieved_state",
+        "test_reference_graph_and_actual_c08_achievement_is_achieved"
+      ],
+      "runtime_proof": "/root/C08AchievementIsAchievedProof"
+    },
+    "source_achievement_is_achieved_state_result.achieved": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_is_achieved_state",
+      "godot_symbol": "source_achievement_is_achieved_state_result.achieved",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.isAchieved()",
+      "java_expr": "            return true;",
+      "rule": "The returned achieved flag.",
+      "tests": [
+        "test_c08_achievement_is_achieved_registration",
+        "test_all_c08_achievement_is_achieved_input_evidence_is_exact",
+        "test_achievement_is_achieved_state",
+        "test_reference_graph_and_actual_c08_achievement_is_achieved"
+      ],
+      "runtime_proof": "/root/C08AchievementIsAchievedProof"
+    },
+    "source_achievement_is_achieved_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_is_achieved_state",
+      "godot_symbol": "source_achievement_is_achieved_state_result.completed",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.isAchieved()",
+      "java_expr": "        return (completed = service.isAchieved(name()));",
+      "rule": "Completed cache after the call (cache-write on the service leg).",
+      "tests": [
+        "test_c08_achievement_is_achieved_registration",
+        "test_all_c08_achievement_is_achieved_input_evidence_is_exact",
+        "test_achievement_is_achieved_state",
+        "test_reference_graph_and_actual_c08_achievement_is_achieved"
+      ],
+      "runtime_proof": "/root/C08AchievementIsAchievedProof"
+    },
+    "source_achievement_is_achieved_state_result.service_consulted": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_is_achieved_state",
+      "godot_symbol": "source_achievement_is_achieved_state_result.service_consulted",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.isAchieved()",
+      "java_expr": "        return (completed = service.isAchieved(name()));",
+      "rule": "True only when the cache is false and the service is consulted.",
+      "tests": [
+        "test_c08_achievement_is_achieved_registration",
+        "test_all_c08_achievement_is_achieved_input_evidence_is_exact",
+        "test_achievement_is_achieved_state",
+        "test_reference_graph_and_actual_c08_achievement_is_achieved"
+      ],
+      "runtime_proof": "/root/C08AchievementIsAchievedProof"
+    },
+    "source_achievement_is_achieved_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_achievement_is_achieved_state",
+      "godot_symbol": "source_achievement_is_achieved_state_result.calls",
+      "java_source": "core/src/mindustry/service/Achievement.java",
+      "java_method": "Achievement.isAchieved()",
+      "java_expr": "        return (completed = service.isAchieved(name()));",
+      "rule": "Service-call descriptors: isAchieved on the service leg, empty on the cache leg.",
+      "tests": [
+        "test_c08_achievement_is_achieved_registration",
+        "test_all_c08_achievement_is_achieved_input_evidence_is_exact",
+        "test_achievement_is_achieved_state",
+        "test_reference_graph_and_actual_c08_achievement_is_achieved"
+      ],
+      "runtime_proof": "/root/C08AchievementIsAchievedProof"
+    },
+    "source_sstat_max_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_max_state",
+      "godot_symbol": "source_sstat_max_state_input.name",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.max(int)",
+      "java_expr": "    public void max(int amount){",
+      "rule": "SStat enum name().",
+      "tests": [
+        "test_c08_sstat_max_registration",
+        "test_all_c08_sstat_max_input_evidence_is_exact",
+        "test_sstat_max_state",
+        "test_reference_graph_and_actual_c08_sstat_max"
+      ],
+      "runtime_proof": "/root/C08SStatMaxProof"
+    },
+    "source_sstat_max_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_max_state",
+      "godot_symbol": "source_sstat_max_state_input.amount",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.max(int)",
+      "java_expr": "    public void max(int amount){",
+      "rule": "Candidate amount.",
+      "tests": [
+        "test_c08_sstat_max_registration",
+        "test_all_c08_sstat_max_input_evidence_is_exact",
+        "test_sstat_max_state",
+        "test_reference_graph_and_actual_c08_sstat_max"
+      ],
+      "runtime_proof": "/root/C08SStatMaxProof"
+    },
+    "source_sstat_max_state_input.current_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_max_state",
+      "godot_symbol": "source_sstat_max_state_input.current_value",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.max(int)",
+      "java_expr": "        if(amount > get()){",
+      "rule": "Precomputed get() value.",
+      "tests": [
+        "test_c08_sstat_max_registration",
+        "test_all_c08_sstat_max_input_evidence_is_exact",
+        "test_sstat_max_state",
+        "test_reference_graph_and_actual_c08_sstat_max"
+      ],
+      "runtime_proof": "/root/C08SStatMaxProof"
+    },
+    "source_sstat_max_state_input.achievements": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_max_state",
+      "godot_symbol": "source_sstat_max_state_input.achievements",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.max(int)",
+      "java_expr": "            set(amount);",
+      "rule": "Achievement descriptors in Achievement.all visited order for the delegated set().",
+      "tests": [
+        "test_c08_sstat_max_registration",
+        "test_all_c08_sstat_max_input_evidence_is_exact",
+        "test_sstat_max_state",
+        "test_reference_graph_and_actual_c08_sstat_max"
+      ],
+      "runtime_proof": "/root/C08SStatMaxProof"
+    },
+    "source_sstat_max_state_input.ui_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_max_state",
+      "godot_symbol": "source_sstat_max_state_input.ui_present",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.max(int)",
+      "java_expr": "            set(amount);",
+      "rule": "Whether ui != null for delegated console guards.",
+      "tests": [
+        "test_c08_sstat_max_registration",
+        "test_all_c08_sstat_max_input_evidence_is_exact",
+        "test_sstat_max_state",
+        "test_reference_graph_and_actual_c08_sstat_max"
+      ],
+      "runtime_proof": "/root/C08SStatMaxProof"
+    },
+    "source_sstat_max_state_input.consolefrag_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_max_state",
+      "godot_symbol": "source_sstat_max_state_input.consolefrag_present",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.max(int)",
+      "java_expr": "            set(amount);",
+      "rule": "Whether ui.consolefrag != null for delegated guards.",
+      "tests": [
+        "test_c08_sstat_max_registration",
+        "test_all_c08_sstat_max_input_evidence_is_exact",
+        "test_sstat_max_state",
+        "test_reference_graph_and_actual_c08_sstat_max"
+      ],
+      "runtime_proof": "/root/C08SStatMaxProof"
+    },
+    "source_sstat_max_state_input.console_shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_max_state",
+      "godot_symbol": "source_sstat_max_state_input.console_shown",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.max(int)",
+      "java_expr": "            set(amount);",
+      "rule": "Precomputed console shown flag.",
+      "tests": [
+        "test_c08_sstat_max_registration",
+        "test_all_c08_sstat_max_input_evidence_is_exact",
+        "test_sstat_max_state",
+        "test_reference_graph_and_actual_c08_sstat_max"
+      ],
+      "runtime_proof": "/root/C08SStatMaxProof"
+    },
+    "source_sstat_max_state_input.username": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_max_state",
+      "godot_symbol": "source_sstat_max_state_input.username",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.max(int)",
+      "java_expr": "            set(amount);",
+      "rule": "OS.username token for delegated guards.",
+      "tests": [
+        "test_c08_sstat_max_registration",
+        "test_all_c08_sstat_max_input_evidence_is_exact",
+        "test_sstat_max_state",
+        "test_reference_graph_and_actual_c08_sstat_max"
+      ],
+      "runtime_proof": "/root/C08SStatMaxProof"
+    },
+    "source_sstat_max_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_max_state",
+      "godot_symbol": "source_sstat_max_state_result.name",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.max(int)",
+      "java_expr": "    public void max(int amount){",
+      "rule": "SStat name echoed.",
+      "tests": [
+        "test_c08_sstat_max_registration",
+        "test_all_c08_sstat_max_input_evidence_is_exact",
+        "test_sstat_max_state",
+        "test_reference_graph_and_actual_c08_sstat_max"
+      ],
+      "runtime_proof": "/root/C08SStatMaxProof"
+    },
+    "source_sstat_max_state_result.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_max_state",
+      "godot_symbol": "source_sstat_max_state_result.amount",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.max(int)",
+      "java_expr": "    public void max(int amount){",
+      "rule": "Amount echoed.",
+      "tests": [
+        "test_c08_sstat_max_registration",
+        "test_all_c08_sstat_max_input_evidence_is_exact",
+        "test_sstat_max_state",
+        "test_reference_graph_and_actual_c08_sstat_max"
+      ],
+      "runtime_proof": "/root/C08SStatMaxProof"
+    },
+    "source_sstat_max_state_result.current_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_max_state",
+      "godot_symbol": "source_sstat_max_state_result.current_value",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.max(int)",
+      "java_expr": "        if(amount > get()){",
+      "rule": "Precomputed get() value echoed.",
+      "tests": [
+        "test_c08_sstat_max_registration",
+        "test_all_c08_sstat_max_input_evidence_is_exact",
+        "test_sstat_max_state",
+        "test_reference_graph_and_actual_c08_sstat_max"
+      ],
+      "runtime_proof": "/root/C08SStatMaxProof"
+    },
+    "source_sstat_max_state_result.did_set": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_max_state",
+      "godot_symbol": "source_sstat_max_state_result.did_set",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.max(int)",
+      "java_expr": "            set(amount);",
+      "rule": "True when amount > get() and set(amount) runs.",
+      "tests": [
+        "test_c08_sstat_max_registration",
+        "test_all_c08_sstat_max_input_evidence_is_exact",
+        "test_sstat_max_state",
+        "test_reference_graph_and_actual_c08_sstat_max"
+      ],
+      "runtime_proof": "/root/C08SStatMaxProof"
+    },
+    "source_sstat_max_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_max_state",
+      "godot_symbol": "source_sstat_max_state_result.throws",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.max(int)",
+      "java_expr": "            set(amount);",
+      "rule": "True when the delegated set() throws.",
+      "tests": [
+        "test_c08_sstat_max_registration",
+        "test_all_c08_sstat_max_input_evidence_is_exact",
+        "test_sstat_max_state",
+        "test_reference_graph_and_actual_c08_sstat_max"
+      ],
+      "runtime_proof": "/root/C08SStatMaxProof"
+    },
+    "source_sstat_max_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_max_state",
+      "godot_symbol": "source_sstat_max_state_result.calls",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.max(int)",
+      "java_expr": "            set(amount);",
+      "rule": "Service-call descriptors from the delegated set(), empty when not greater.",
+      "tests": [
+        "test_c08_sstat_max_registration",
+        "test_all_c08_sstat_max_input_evidence_is_exact",
+        "test_sstat_max_state",
+        "test_reference_graph_and_actual_c08_sstat_max"
+      ],
+      "runtime_proof": "/root/C08SStatMaxProof"
+    },
+    "source_sstat_max_state_result.achievements": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_max_state",
+      "godot_symbol": "source_sstat_max_state_result.achievements",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.max(int)",
+      "java_expr": "            set(amount);",
+      "rule": "Visited achievement results from the delegated set(), empty when not greater.",
+      "tests": [
+        "test_c08_sstat_max_registration",
+        "test_all_c08_sstat_max_input_evidence_is_exact",
+        "test_sstat_max_state",
+        "test_reference_graph_and_actual_c08_sstat_max"
+      ],
+      "runtime_proof": "/root/C08SStatMaxProof"
+    },
+    "source_sstat_set_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_set_state",
+      "godot_symbol": "source_sstat_set_state_input.name",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.set(int)",
+      "java_expr": "    public void set(int amount){",
+      "rule": "SStat enum name() forwarded to setStat.",
+      "tests": [
+        "test_c08_sstat_set_registration",
+        "test_all_c08_sstat_set_input_evidence_is_exact",
+        "test_sstat_set_state",
+        "test_reference_graph_and_actual_c08_sstat_set"
+      ],
+      "runtime_proof": "/root/C08SStatSetProof"
+    },
+    "source_sstat_set_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_set_state",
+      "godot_symbol": "source_sstat_set_state_input.amount",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.set(int)",
+      "java_expr": "    public void set(int amount){",
+      "rule": "Amount written.",
+      "tests": [
+        "test_c08_sstat_set_registration",
+        "test_all_c08_sstat_set_input_evidence_is_exact",
+        "test_sstat_set_state",
+        "test_reference_graph_and_actual_c08_sstat_set"
+      ],
+      "runtime_proof": "/root/C08SStatSetProof"
+    },
+    "source_sstat_set_state_input.achievements": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_set_state",
+      "godot_symbol": "source_sstat_set_state_input.achievements",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.set(int)",
+      "java_expr": "        for(Achievement a : Achievement.all){",
+      "rule": "Achievement descriptors in Achievement.all visited order.",
+      "tests": [
+        "test_c08_sstat_set_registration",
+        "test_all_c08_sstat_set_input_evidence_is_exact",
+        "test_sstat_set_state",
+        "test_reference_graph_and_actual_c08_sstat_set"
+      ],
+      "runtime_proof": "/root/C08SStatSetProof"
+    },
+    "source_sstat_set_state_input.ui_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_set_state",
+      "godot_symbol": "source_sstat_set_state_input.ui_present",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.set(int)",
+      "java_expr": "            a.checkCompletion();",
+      "rule": "Whether ui != null for delegated console guards.",
+      "tests": [
+        "test_c08_sstat_set_registration",
+        "test_all_c08_sstat_set_input_evidence_is_exact",
+        "test_sstat_set_state",
+        "test_reference_graph_and_actual_c08_sstat_set"
+      ],
+      "runtime_proof": "/root/C08SStatSetProof"
+    },
+    "source_sstat_set_state_input.consolefrag_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_set_state",
+      "godot_symbol": "source_sstat_set_state_input.consolefrag_present",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.set(int)",
+      "java_expr": "            a.checkCompletion();",
+      "rule": "Whether ui.consolefrag != null for delegated guards.",
+      "tests": [
+        "test_c08_sstat_set_registration",
+        "test_all_c08_sstat_set_input_evidence_is_exact",
+        "test_sstat_set_state",
+        "test_reference_graph_and_actual_c08_sstat_set"
+      ],
+      "runtime_proof": "/root/C08SStatSetProof"
+    },
+    "source_sstat_set_state_input.console_shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_set_state",
+      "godot_symbol": "source_sstat_set_state_input.console_shown",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.set(int)",
+      "java_expr": "            a.checkCompletion();",
+      "rule": "Precomputed console shown flag.",
+      "tests": [
+        "test_c08_sstat_set_registration",
+        "test_all_c08_sstat_set_input_evidence_is_exact",
+        "test_sstat_set_state",
+        "test_reference_graph_and_actual_c08_sstat_set"
+      ],
+      "runtime_proof": "/root/C08SStatSetProof"
+    },
+    "source_sstat_set_state_input.username": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_set_state",
+      "godot_symbol": "source_sstat_set_state_input.username",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.set(int)",
+      "java_expr": "            a.checkCompletion();",
+      "rule": "OS.username token for delegated guards.",
+      "tests": [
+        "test_c08_sstat_set_registration",
+        "test_all_c08_sstat_set_input_evidence_is_exact",
+        "test_sstat_set_state",
+        "test_reference_graph_and_actual_c08_sstat_set"
+      ],
+      "runtime_proof": "/root/C08SStatSetProof"
+    },
+    "source_sstat_set_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_set_state",
+      "godot_symbol": "source_sstat_set_state_result.name",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.set(int)",
+      "java_expr": "    public void set(int amount){",
+      "rule": "SStat name echoed.",
+      "tests": [
+        "test_c08_sstat_set_registration",
+        "test_all_c08_sstat_set_input_evidence_is_exact",
+        "test_sstat_set_state",
+        "test_reference_graph_and_actual_c08_sstat_set"
+      ],
+      "runtime_proof": "/root/C08SStatSetProof"
+    },
+    "source_sstat_set_state_result.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_set_state",
+      "godot_symbol": "source_sstat_set_state_result.amount",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.set(int)",
+      "java_expr": "        service.setStat(name(), amount);",
+      "rule": "Amount echoed.",
+      "tests": [
+        "test_c08_sstat_set_registration",
+        "test_all_c08_sstat_set_input_evidence_is_exact",
+        "test_sstat_set_state",
+        "test_reference_graph_and_actual_c08_sstat_set"
+      ],
+      "runtime_proof": "/root/C08SStatSetProof"
+    },
+    "source_sstat_set_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_set_state",
+      "godot_symbol": "source_sstat_set_state_result.throws",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.set(int)",
+      "java_expr": "            a.checkCompletion();",
+      "rule": "True when a checkCompletion leg throws and stops the loop.",
+      "tests": [
+        "test_c08_sstat_set_registration",
+        "test_all_c08_sstat_set_input_evidence_is_exact",
+        "test_sstat_set_state",
+        "test_reference_graph_and_actual_c08_sstat_set"
+      ],
+      "runtime_proof": "/root/C08SStatSetProof"
+    },
+    "source_sstat_set_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_set_state",
+      "godot_symbol": "source_sstat_set_state_result.calls",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.set(int)",
+      "java_expr": "        service.setStat(name(), amount);",
+      "rule": "Service-call descriptors in Java order: setStat, storeStats, then per-achievement complete calls.",
+      "tests": [
+        "test_c08_sstat_set_registration",
+        "test_all_c08_sstat_set_input_evidence_is_exact",
+        "test_sstat_set_state",
+        "test_reference_graph_and_actual_c08_sstat_set"
+      ],
+      "runtime_proof": "/root/C08SStatSetProof"
+    },
+    "source_sstat_set_state_result.achievements": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_set_state",
+      "godot_symbol": "source_sstat_set_state_result.achievements",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.set(int)",
+      "java_expr": "        for(Achievement a : Achievement.all){",
+      "rule": "Visited achievement results in Achievement.all order.",
+      "tests": [
+        "test_c08_sstat_set_registration",
+        "test_all_c08_sstat_set_input_evidence_is_exact",
+        "test_sstat_set_state",
+        "test_reference_graph_and_actual_c08_sstat_set"
+      ],
+      "runtime_proof": "/root/C08SStatSetProof"
     }
   },
   "version": 1
