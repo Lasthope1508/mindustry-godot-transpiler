@@ -335542,6 +335542,354 @@
       },
       "runtime_proof": "/root/C08ContentParserCheckInitProof",
       "rule": "Source-backed ContentParser.checkInit() state."
+    },
+    "source_item_stack_equals_object_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_stack_equals_object_state",
+      "source_slice": "N2746",
+      "keys": {
+        "stack": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "        return this == o || (o instanceof ItemStack stack && stack.amount == amount && item == stack.item);",
+          "rule": "The receiver stack descriptor {item, amount}: item by content name, amount a real int.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_equals_object_state"
+          ]
+        },
+        "other": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "        return this == o || (o instanceof ItemStack stack && stack.amount == amount && item == stack.item);",
+          "rule": "The Object argument descriptor: kind-tagged {kind: item_stack, item, amount} for an ItemStack instance; any other kind, missing kind, null or non-Dictionary fails instanceof.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_equals_object_state"
+          ]
+        },
+        "same_object": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "        return this == o || (o instanceof ItemStack stack && stack.amount == amount && item == stack.item);",
+          "rule": "The precomputed this == o identity leg, checked before instanceof.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_equals_object_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemStackEqualsObjectProof",
+      "rule": "Source-backed ItemStack.equals(Object) state."
+    },
+    "source_item_stack_equals_object_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_stack_equals_object_state",
+      "source_slice": "N2746",
+      "keys": {
+        "equals": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/ItemStack.java",
+          "java_expr": "        return this == o || (o instanceof ItemStack stack && stack.amount == amount && item == stack.item);",
+          "rule": "Identity, or instanceof ItemStack with equal amount and item identity (by content name).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_stack_equals_object_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemStackEqualsObjectProof",
+      "rule": "Source-backed ItemStack.equals(Object) state."
+    },
+    "source_liquid_stack_equals_object_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_stack_equals_object_state",
+      "source_slice": "N2746",
+      "keys": {
+        "stack": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "        return amount == stack.amount && liquid == stack.liquid;",
+          "rule": "The receiver stack descriptor {liquid, amount}: liquid by content name, amount a real float.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_equals_object_state"
+          ]
+        },
+        "other": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "        if(!(o instanceof LiquidStack stack)) return false;",
+          "rule": "The Object argument descriptor: kind-tagged {kind: liquid_stack, liquid, amount} for a LiquidStack instance; any other kind, missing kind, null or non-Dictionary fails instanceof.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_equals_object_state"
+          ]
+        },
+        "same_object": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "        if(this == o) return true;",
+          "rule": "The precomputed this == o identity leg, checked before instanceof.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_equals_object_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidStackEqualsObjectProof",
+      "rule": "Source-backed LiquidStack.equals(Object) state."
+    },
+    "source_liquid_stack_equals_object_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquid_stack_equals_object_state",
+      "source_slice": "N2746",
+      "keys": {
+        "equals": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/LiquidStack.java",
+          "java_expr": "        return amount == stack.amount && liquid == stack.liquid;",
+          "rule": "Identity, or instanceof LiquidStack with equal amount (plain float ==) and liquid identity (by content name).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquid_stack_equals_object_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidStackEqualsObjectProof",
+      "rule": "Source-backed LiquidStack.equals(Object) state."
+    },
+    "source_payload_stack_equals_object_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_stack_equals_object_state",
+      "source_slice": "N2746",
+      "keys": {
+        "stack": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadStack.java",
+          "java_expr": "        return this == o || (o instanceof PayloadStack stack && stack.amount == amount && item == stack.item);",
+          "rule": "The receiver stack descriptor {item, amount}: item the UnlockableContent name, amount a real int.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_stack_equals_object_state"
+          ]
+        },
+        "other": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadStack.java",
+          "java_expr": "        return this == o || (o instanceof PayloadStack stack && stack.amount == amount && item == stack.item);",
+          "rule": "The Object argument descriptor: kind-tagged {kind: payload_stack, item, amount} for a PayloadStack instance; any other kind, missing kind, null or non-Dictionary fails instanceof.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_stack_equals_object_state"
+          ]
+        },
+        "same_object": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadStack.java",
+          "java_expr": "        return this == o || (o instanceof PayloadStack stack && stack.amount == amount && item == stack.item);",
+          "rule": "The precomputed this == o identity leg, checked before instanceof.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_stack_equals_object_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadStackEqualsObjectProof",
+      "rule": "Source-backed PayloadStack.equals(Object) state."
+    },
+    "source_payload_stack_equals_object_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_stack_equals_object_state",
+      "source_slice": "N2746",
+      "keys": {
+        "equals": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadStack.java",
+          "java_expr": "        return this == o || (o instanceof PayloadStack stack && stack.amount == amount && item == stack.item);",
+          "rule": "Identity, or instanceof PayloadStack with equal amount and item identity (by content name).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_stack_equals_object_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadStackEqualsObjectProof",
+      "rule": "Source-backed PayloadStack.equals(Object) state."
+    },
+    "source_planet_save_stats_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_save_stats_state",
+      "source_slice": "N2746",
+      "keys": {
+        "planet_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Core.settings.putJson(name + \"-campaign-stats\", campaignStats);",
+          "rule": "The Planet name field the key is built from.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_save_stats_state"
+          ]
+        },
+        "stat_parent": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(statParent != null && statParent != this){",
+          "rule": "The statParent descriptor: null, or {is_same} where is_same marks statParent == this; a distinct parent takes the delegate leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_save_stats_state"
+          ]
+        },
+        "campaign_stats": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Core.settings.putJson(name + \"-campaign-stats\", campaignStats);",
+          "rule": "The campaignStats descriptor putJson serializes on the own leg; GD passes it by identity, never serializes.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_save_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetSaveStatsProof",
+      "rule": "Source-backed Planet.saveStats() state."
+    },
+    "source_planet_save_stats_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_save_stats_state",
+      "source_slice": "N2746",
+      "keys": {
+        "settings_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            statParent.saveStats();",
+          "rule": "One descriptor op: parent_save_stats for a distinct statParent, else put_json name + -campaign-stats with the campaign_stats descriptor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_save_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetSaveStatsProof",
+      "rule": "Source-backed Planet.saveStats() state."
+    },
+    "source_planet_clear_stats_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_clear_stats_state",
+      "source_slice": "N2746",
+      "keys": {
+        "planet_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            saveStats();",
+          "rule": "The Planet name field the save key is built from.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_clear_stats_state"
+          ]
+        },
+        "stat_parent": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(statParent != null && statParent != this){",
+          "rule": "The statParent descriptor: null, or {is_same} where is_same marks statParent == this; a distinct parent takes the delegate leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_clear_stats_state"
+          ]
+        },
+        "campaign_stats": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            campaignStats = new CampaignStats();",
+          "rule": "The current campaignStats descriptor: kept by identity on the parent leg, replaced by a fresh empty descriptor on the own leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_clear_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetClearStatsProof",
+      "rule": "Source-backed Planet.clearStats() state."
+    },
+    "source_planet_clear_stats_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_clear_stats_state",
+      "source_slice": "N2746",
+      "keys": {
+        "settings_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            statParent.clearStats();",
+          "rule": "One descriptor op: parent_clear_stats for a distinct statParent, else the sibling saveStats put_json of the fresh descriptor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_clear_stats_state"
+          ]
+        },
+        "campaign_stats": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            campaignStats = new CampaignStats();",
+          "rule": "The campaignStats after the call: the input by identity on the parent leg, a fresh empty descriptor on the own leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_clear_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetClearStatsProof",
+      "rule": "Source-backed Planet.clearStats() state."
+    },
+    "source_planet_apply_default_rules_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_apply_default_rules_state",
+      "source_slice": "N2746",
+      "keys": {
+        "campaign_rule_defaults": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        JsonIO.copy(campaignRuleDefaults, rules);",
+          "rule": "The campaignRuleDefaults descriptor JsonIO.copy reads from; GD passes it by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_default_rules_state"
+          ]
+        },
+        "rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        JsonIO.copy(campaignRuleDefaults, rules);",
+          "rule": "The CampaignRules target descriptor JsonIO.copy writes into; GD passes it by identity, copies no fields.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_default_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetApplyDefaultRulesProof",
+      "rule": "Source-backed Planet.applyDefaultRules(CampaignRules) state."
+    },
+    "source_planet_apply_default_rules_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_apply_default_rules_state",
+      "source_slice": "N2746",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        JsonIO.copy(campaignRuleDefaults, rules);",
+          "rule": "One jsonio_copy descriptor op with source and target by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_apply_default_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetApplyDefaultRulesProof",
+      "rule": "Source-backed Planet.applyDefaultRules(CampaignRules) state."
     }
   },
   "version": 1

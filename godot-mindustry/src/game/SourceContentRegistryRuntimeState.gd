@@ -1419,6 +1419,30 @@ static func source_content_compare_to_state(id: int, other_id: int) -> Dictionar
 static func source_item_stack_compare_to_state(item_id: int, other_item_id: int) -> Dictionary:
 	return {"compare_to": source_content_compare_to_state(item_id, other_item_id)["compare_to"]}
 
+# ItemStack.equals(Object) (N2746, ItemStack.java:77-79):
+# identity shortcut first, then instanceof ItemStack
+# with amount and item identity. Frame: stack is the
+# {item, amount} Dictionary of the typed-equals frame
+# (N2585); other is a kind-tagged descriptor
+# {kind: "item_stack", item, amount} -- any other
+# kind, a missing kind, null or a non-Dictionary is
+# NOT an ItemStack instance, exactly the Java
+# instanceof leg (a PayloadStack descriptor carries
+# the same item/amount fields and must not match).
+# same_object is the precomputed this == o identity.
+# The typed equals(ItemStack) overload (N2585) is a
+# different method and is not called here: the Java
+# Object overload inlines the field comparison.
+static func source_item_stack_equals_object_state(stack: Dictionary, other: Variant, same_object: bool) -> Dictionary:
+	if same_object:
+		return {"equals": true}
+	if not (other is Dictionary):
+		return {"equals": false}
+	var other_stack: Dictionary = other
+	if other_stack.get("kind", "") != "item_stack":
+		return {"equals": false}
+	return {"equals": int(other_stack.get("amount", 0)) == int(stack.get("amount", 0)) and stack.get("item", "") == other_stack.get("item", "")}
+
 # LiquidStack.compareTo(LiquidStack) (N2603, LiquidStack.java:62-64):
 #     public int compareTo(LiquidStack liquidStack){
 #         return liquid.compareTo(liquidStack.liquid);
@@ -1434,6 +1458,23 @@ static func source_item_stack_compare_to_state(item_id: int, other_item_id: int)
 # compareTo methods.
 static func source_liquid_stack_compare_to_state(liquid_id: int, other_liquid_id: int) -> Dictionary:
 	return {"compare_to": source_content_compare_to_state(liquid_id, other_liquid_id)["compare_to"]}
+
+# LiquidStack.equals(Object) (N2746,
+# LiquidStack.java:67-71): identity shortcut, then
+# the instanceof guard, then amount and liquid
+# identity. Frame as ItemStack.equals(Object) above
+# with kind "liquid_stack" and a float amount
+# compared with plain == (NaN never equals, -0.0
+# equals 0.0 -- the typed-equals N2585 semantics).
+static func source_liquid_stack_equals_object_state(stack: Dictionary, other: Variant, same_object: bool) -> Dictionary:
+	if same_object:
+		return {"equals": true}
+	if not (other is Dictionary):
+		return {"equals": false}
+	var other_stack: Dictionary = other
+	if other_stack.get("kind", "") != "liquid_stack":
+		return {"equals": false}
+	return {"equals": float(stack.get("amount", 0.0)) == float(other_stack.get("amount", 0.0)) and stack.get("liquid", "") == other_stack.get("liquid", "")}
 
 # PayloadStack.compareTo(PayloadStack) (N2603, PayloadStack.java:40-42):
 #     public int compareTo(PayloadStack stack){
@@ -1451,6 +1492,23 @@ static func source_liquid_stack_compare_to_state(liquid_id: int, other_liquid_id
 # closes the compareTo family.
 static func source_payload_stack_compare_to_state(item_id: int, other_item_id: int) -> Dictionary:
 	return {"compare_to": source_content_compare_to_state(item_id, other_item_id)["compare_to"]}
+
+# PayloadStack.equals(Object) (N2746,
+# PayloadStack.java:45-47): identity shortcut, then
+# instanceof PayloadStack with amount and item
+# identity. Frame as ItemStack.equals(Object) above
+# with kind "payload_stack"; item is the
+# UnlockableContent name. PayloadStack has no typed
+# equals overload in Java.
+static func source_payload_stack_equals_object_state(stack: Dictionary, other: Variant, same_object: bool) -> Dictionary:
+	if same_object:
+		return {"equals": true}
+	if not (other is Dictionary):
+		return {"equals": false}
+	var other_stack: Dictionary = other
+	if other_stack.get("kind", "") != "payload_stack":
+		return {"equals": false}
+	return {"equals": int(other_stack.get("amount", 0)) == int(stack.get("amount", 0)) and stack.get("item", "") == other_stack.get("item", "")}
 
 # PayloadSeq.isEmpty() (N2609, PayloadSeq.java:14-16):
 #     public boolean isEmpty(){
@@ -1977,6 +2035,37 @@ static func source_item_seq_iterator_state(values: Array, item_names: Array) -> 
 static func source_planet_save_rules_state(planet_name: String, campaign_rules: Dictionary) -> Dictionary:
 	return {"settings_ops": [{"op": "put_json", "key": planet_name + "-campaign-rules", "value": campaign_rules}]}
 
+# Planet.saveStats() (N2746, Planet.java:270-276):
+# a distinct statParent delegates the save to the
+# parent; a null or self statParent writes this
+# planet's campaignStats under name +
+# "-campaign-stats". Frame: stat_parent is null or a
+# descriptor {is_same} (is_same marks statParent ==
+# this); the parent leg is one parent_save_stats
+# descriptor op, the own leg one put_json descriptor
+# with campaign_stats passed by identity, GD never
+# serializes (the saveRules N2736 frame). After
+# saveRules (251) in Java order.
+static func source_planet_save_stats_state(planet_name: String, stat_parent: Variant, campaign_stats: Dictionary) -> Dictionary:
+	if stat_parent is Dictionary and not bool(stat_parent.get("is_same", false)):
+		return {"settings_ops": [{"op": "parent_save_stats"}]}
+	return {"settings_ops": [{"op": "put_json", "key": planet_name + "-campaign-stats", "value": campaign_stats}]}
+
+# Planet.clearStats() (N2746, Planet.java:278-285):
+# a distinct statParent delegates the clear to the
+# parent and this planet's campaignStats is kept by
+# identity; a null or self statParent replaces
+# campaignStats with a fresh empty descriptor and
+# saves it through the sibling saveStats above (same
+# slice), so the put_json value is the fresh
+# descriptor itself.
+static func source_planet_clear_stats_state(planet_name: String, stat_parent: Variant, campaign_stats: Dictionary) -> Dictionary:
+	if stat_parent is Dictionary and not bool(stat_parent.get("is_same", false)):
+		return {"settings_ops": [{"op": "parent_clear_stats"}], "campaign_stats": campaign_stats}
+	var fresh_stats: Dictionary = {}
+	var saved: Dictionary = source_planet_save_stats_state(planet_name, stat_parent, fresh_stats)
+	return {"settings_ops": saved.get("settings_ops"), "campaign_stats": fresh_stats}
+
 # Planet.getStartSector() (N2608, Planet.java:287-289):
 #     public @Nullable Sector getStartSector(){
 #         return sectors.size == 0 ? null : sectors.get(startSector);
@@ -2343,6 +2432,17 @@ static func source_planet_apply_rules_custom_state(rules: Dictionary, custom_gam
 		wave_out = res["wave_team_rules"]
 		applied = true
 	return {"rules": out, "wave_team_rules": wave_out, "campaign_applied": applied}
+
+# Planet.applyDefaultRules(CampaignRules) (N2746,
+# Planet.java:308-310): JsonIO.copy of
+# campaignRuleDefaults into rules. Frame: one
+# jsonio_copy descriptor op carrying both
+# descriptors by identity; the JsonIO copy body is
+# F2 frame-pending and is neither ported nor quoted
+# here. After applyRules(Rules, boolean) (296) in
+# Java order.
+static func source_planet_apply_default_rules_state(campaign_rule_defaults: Dictionary, rules: Dictionary) -> Dictionary:
+	return {"ops": [{"op": "jsonio_copy", "source": campaign_rule_defaults, "target": rules}]}
 
 # Planet.preset(int, SectorPreset) (N2701, Planet.java:323-325):
 #     public void preset(int index, SectorPreset preset){

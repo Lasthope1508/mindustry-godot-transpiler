@@ -3997,6 +3997,138 @@
       "rule": "Source-backed ItemStack.copy() state from ItemStack.java.; Source-backed ItemStack.equals(ItemStack) state from ItemStack.java.; Source-backed LiquidStack.copy() state from LiquidStack.java.; Source-backed LiquidStack.equals(LiquidStack) state from LiquidStack.java.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_item_stack_equals_object_state; SourceContentRegistryRuntimeState.source_liquid_stack_equals_object_state; SourceContentRegistryRuntimeState.source_payload_stack_equals_object_state; SourceContentRegistryRuntimeState.source_planet_save_stats_state; SourceContentRegistryRuntimeState.source_planet_clear_stats_state; SourceContentRegistryRuntimeState.source_planet_apply_default_rules_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_stack_equals_object_state; SourceContentRegistryRuntimeState.source_liquid_stack_equals_object_state; SourceContentRegistryRuntimeState.source_payload_stack_equals_object_state; SourceContentRegistryRuntimeState.source_planet_save_stats_state; SourceContentRegistryRuntimeState.source_planet_clear_stats_state; SourceContentRegistryRuntimeState.source_planet_apply_default_rules_state",
+      "status": "active",
+      "source_slice": "N2746",
+      "java_source": "core/src/mindustry/type/ItemStack.java; core/src/mindustry/type/LiquidStack.java; core/src/mindustry/type/PayloadStack.java; core/src/mindustry/type/Planet.java; core/src/mindustry/type/Planet.java; core/src/mindustry/type/Planet.java",
+      "source_method": "ItemStack.equals(Object); LiquidStack.equals(Object); PayloadStack.equals(Object); Planet.saveStats(); Planet.clearStats(); Planet.applyDefaultRules(CampaignRules)",
+      "params": [
+        {
+          "name": "stack",
+          "type": "Dictionary",
+          "schema": "source_item_stack_equals_object_input.stack"
+        },
+        {
+          "name": "other",
+          "type": "Variant",
+          "schema": "source_item_stack_equals_object_input.other"
+        },
+        {
+          "name": "same_object",
+          "type": "bool",
+          "schema": "source_item_stack_equals_object_input.same_object"
+        },
+        {
+          "name": "stack",
+          "type": "Dictionary",
+          "schema": "source_liquid_stack_equals_object_input.stack"
+        },
+        {
+          "name": "other",
+          "type": "Variant",
+          "schema": "source_liquid_stack_equals_object_input.other"
+        },
+        {
+          "name": "same_object",
+          "type": "bool",
+          "schema": "source_liquid_stack_equals_object_input.same_object"
+        },
+        {
+          "name": "stack",
+          "type": "Dictionary",
+          "schema": "source_payload_stack_equals_object_input.stack"
+        },
+        {
+          "name": "other",
+          "type": "Variant",
+          "schema": "source_payload_stack_equals_object_input.other"
+        },
+        {
+          "name": "same_object",
+          "type": "bool",
+          "schema": "source_payload_stack_equals_object_input.same_object"
+        },
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_planet_save_stats_input.planet_name"
+        },
+        {
+          "name": "stat_parent",
+          "type": "Variant",
+          "schema": "source_planet_save_stats_input.stat_parent"
+        },
+        {
+          "name": "campaign_stats",
+          "type": "Dictionary",
+          "schema": "source_planet_save_stats_input.campaign_stats"
+        },
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_planet_clear_stats_input.planet_name"
+        },
+        {
+          "name": "stat_parent",
+          "type": "Variant",
+          "schema": "source_planet_clear_stats_input.stat_parent"
+        },
+        {
+          "name": "campaign_stats",
+          "type": "Dictionary",
+          "schema": "source_planet_clear_stats_input.campaign_stats"
+        },
+        {
+          "name": "campaign_rule_defaults",
+          "type": "Dictionary",
+          "schema": "source_planet_apply_default_rules_input.campaign_rule_defaults"
+        },
+        {
+          "name": "rules",
+          "type": "Dictionary",
+          "schema": "source_planet_apply_default_rules_input.rules"
+        }
+      ],
+      "return_keys": [
+        "equals",
+        "equals",
+        "equals",
+        "settings_ops",
+        "settings_ops",
+        "campaign_stats",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_item_stack_equals_object_registration",
+        "test_all_c08_item_stack_equals_object_input_evidence_is_exact",
+        "test_item_stack_equals_object_state",
+        "test_reference_graph_and_actual_c08_item_stack_equals_object",
+        "test_c08_liquid_stack_equals_object_registration",
+        "test_all_c08_liquid_stack_equals_object_input_evidence_is_exact",
+        "test_liquid_stack_equals_object_state",
+        "test_reference_graph_and_actual_c08_liquid_stack_equals_object",
+        "test_c08_payload_stack_equals_object_registration",
+        "test_all_c08_payload_stack_equals_object_input_evidence_is_exact",
+        "test_payload_stack_equals_object_state",
+        "test_reference_graph_and_actual_c08_payload_stack_equals_object",
+        "test_c08_planet_save_stats_registration",
+        "test_all_c08_planet_save_stats_input_evidence_is_exact",
+        "test_planet_save_stats_state",
+        "test_reference_graph_and_actual_c08_planet_save_stats",
+        "test_c08_planet_clear_stats_registration",
+        "test_all_c08_planet_clear_stats_input_evidence_is_exact",
+        "test_planet_clear_stats_state",
+        "test_reference_graph_and_actual_c08_planet_clear_stats",
+        "test_c08_planet_apply_default_rules_registration",
+        "test_all_c08_planet_apply_default_rules_input_evidence_is_exact",
+        "test_planet_apply_default_rules_state",
+        "test_reference_graph_and_actual_c08_planet_apply_default_rules"
+      ],
+      "runtime_proof": "/root/C08ItemStackEqualsObjectProof; /root/C08LiquidStackEqualsObjectProof; /root/C08PayloadStackEqualsObjectProof; /root/C08PlanetSaveStatsProof; /root/C08PlanetClearStatsProof; /root/C08PlanetApplyDefaultRulesProof",
+      "rule": "Source-backed ItemStack.equals(Object); LiquidStack.equals(Object); PayloadStack.equals(Object); Planet.saveStats(); Planet.clearStats(); Planet.applyDefaultRules(CampaignRules) state.",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_item_stack_set_state; SourceContentRegistryRuntimeState.source_item_stack_mult_state; SourceContentRegistryRuntimeState.source_item_stack_with_state; SourceContentRegistryRuntimeState.source_item_stack_list_state; SourceContentRegistryRuntimeState.source_item_stack_copy_array_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_stack_set_state; SourceContentRegistryRuntimeState.source_item_stack_mult_state; SourceContentRegistryRuntimeState.source_item_stack_with_state; SourceContentRegistryRuntimeState.source_item_stack_list_state; SourceContentRegistryRuntimeState.source_item_stack_copy_array_state",
       "status": "active",
