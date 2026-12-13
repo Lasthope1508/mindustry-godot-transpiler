@@ -125963,6 +125963,340 @@
       ],
       "runtime_proof": "/root/C08SStatSetProof",
       "rule": "Source-backed SStat.set(int) state."
+    },
+    "SourceGameServiceState.source_sstat_add_state": {
+      "status": "active",
+      "source_slice": "N2739",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "source_method": "SStat.add(int)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_sstat_add_state_input.name"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_sstat_add_state_input.amount"
+        },
+        {
+          "name": "current_value",
+          "type": "int",
+          "schema": "source_sstat_add_state_input.current_value"
+        },
+        {
+          "name": "achievements",
+          "type": "Array",
+          "schema": "source_sstat_add_state_input.achievements"
+        },
+        {
+          "name": "ui_present",
+          "type": "bool",
+          "schema": "source_sstat_add_state_input.ui_present"
+        },
+        {
+          "name": "consolefrag_present",
+          "type": "bool",
+          "schema": "source_sstat_add_state_input.consolefrag_present"
+        },
+        {
+          "name": "console_shown",
+          "type": "bool",
+          "schema": "source_sstat_add_state_input.console_shown"
+        },
+        {
+          "name": "username",
+          "type": "Variant",
+          "schema": "source_sstat_add_state_input.username"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "name",
+        "amount",
+        "current_value",
+        "new_value",
+        "throws",
+        "calls",
+        "achievements"
+      ],
+      "tests": [
+        "test_c08_sstat_add_registration",
+        "test_all_c08_sstat_add_input_evidence_is_exact",
+        "test_sstat_add_state",
+        "test_reference_graph_and_actual_c08_sstat_add"
+      ],
+      "runtime_proof": "/root/C08SStatAddProof",
+      "rule": "Source-backed SStat.add(int) state."
+    },
+    "SourceGameServiceState.source_sstat_add_one_state": {
+      "status": "active",
+      "source_slice": "N2739",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "source_method": "SStat.add()",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_sstat_add_one_state_input.name"
+        },
+        {
+          "name": "current_value",
+          "type": "int",
+          "schema": "source_sstat_add_one_state_input.current_value"
+        },
+        {
+          "name": "achievements",
+          "type": "Array",
+          "schema": "source_sstat_add_one_state_input.achievements"
+        },
+        {
+          "name": "ui_present",
+          "type": "bool",
+          "schema": "source_sstat_add_one_state_input.ui_present"
+        },
+        {
+          "name": "consolefrag_present",
+          "type": "bool",
+          "schema": "source_sstat_add_one_state_input.consolefrag_present"
+        },
+        {
+          "name": "console_shown",
+          "type": "bool",
+          "schema": "source_sstat_add_one_state_input.console_shown"
+        },
+        {
+          "name": "username",
+          "type": "Variant",
+          "schema": "source_sstat_add_one_state_input.username"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "name",
+        "amount",
+        "current_value",
+        "new_value",
+        "throws",
+        "calls",
+        "achievements"
+      ],
+      "tests": [
+        "test_c08_sstat_add_one_registration",
+        "test_all_c08_sstat_add_one_input_evidence_is_exact",
+        "test_sstat_add_one_state",
+        "test_reference_graph_and_actual_c08_sstat_add_one"
+      ],
+      "runtime_proof": "/root/C08SStatAddOneProof",
+      "rule": "Source-backed SStat.add() state."
+    },
+    "SourceGameServiceState.source_game_service_init_state": {
+      "status": "active",
+      "source_slice": "N2739",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "source_method": "GameService.init()",
+      "params": [
+        {
+          "name": "client_loaded",
+          "type": "bool",
+          "schema": "source_game_service_init_state_input.client_loaded"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "client_loaded",
+        "registered_now",
+        "waits_for_client_load",
+        "calls"
+      ],
+      "tests": [
+        "test_c08_game_service_init_registration",
+        "test_all_c08_game_service_init_input_evidence_is_exact",
+        "test_game_service_init_state",
+        "test_reference_graph_and_actual_c08_game_service_init"
+      ],
+      "runtime_proof": "/root/C08GameServiceInitProof",
+      "rule": "Source-backed GameService.init() state."
+    },
+    "SourceGameServiceState.source_game_service_check_all_blocks_state": {
+      "status": "active",
+      "source_slice": "N2739",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "source_method": "GameService.checkAllBlocks(Achievement, Block[])",
+      "params": [
+        {
+          "name": "achievement_name",
+          "type": "String",
+          "schema": "source_game_service_check_all_blocks_state_input.achievement_name"
+        },
+        {
+          "name": "completed",
+          "type": "bool",
+          "schema": "source_game_service_check_all_blocks_state_input.completed"
+        },
+        {
+          "name": "service_achieved",
+          "type": "bool",
+          "schema": "source_game_service_check_all_blocks_state_input.service_achieved"
+        },
+        {
+          "name": "blocks",
+          "type": "Array",
+          "schema": "source_game_service_check_all_blocks_state_input.blocks"
+        },
+        {
+          "name": "blocks_built",
+          "type": "Array",
+          "schema": "source_game_service_check_all_blocks_state_input.blocks_built"
+        },
+        {
+          "name": "ui_present",
+          "type": "bool",
+          "schema": "source_game_service_check_all_blocks_state_input.ui_present"
+        },
+        {
+          "name": "consolefrag_present",
+          "type": "bool",
+          "schema": "source_game_service_check_all_blocks_state_input.consolefrag_present"
+        },
+        {
+          "name": "console_shown",
+          "type": "bool",
+          "schema": "source_game_service_check_all_blocks_state_input.console_shown"
+        },
+        {
+          "name": "username",
+          "type": "Variant",
+          "schema": "source_game_service_check_all_blocks_state_input.username"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "achievement",
+        "all_built",
+        "missing",
+        "scanned",
+        "complete_called",
+        "completed",
+        "blocked_by_console",
+        "throws",
+        "calls"
+      ],
+      "tests": [
+        "test_c08_game_service_check_all_blocks_registration",
+        "test_all_c08_game_service_check_all_blocks_input_evidence_is_exact",
+        "test_game_service_check_all_blocks_state",
+        "test_reference_graph_and_actual_c08_game_service_check_all_blocks"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof",
+      "rule": "Source-backed GameService.checkAllBlocks(Achievement, Block[]) state."
+    },
+    "SourceGameServiceState.source_game_service_save_state": {
+      "status": "active",
+      "source_slice": "N2739",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "source_method": "GameService.save()",
+      "params": [
+        {
+          "name": "units_built",
+          "type": "Array",
+          "schema": "source_game_service_save_state_input.units_built"
+        },
+        {
+          "name": "blocks_built",
+          "type": "Array",
+          "schema": "source_game_service_save_state_input.blocks_built"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "units_built",
+        "blocks_built",
+        "calls"
+      ],
+      "tests": [
+        "test_c08_game_service_save_registration",
+        "test_all_c08_game_service_save_input_evidence_is_exact",
+        "test_game_service_save_state",
+        "test_reference_graph_and_actual_c08_game_service_save"
+      ],
+      "runtime_proof": "/root/C08GameServiceSaveProof",
+      "rule": "Source-backed GameService.save() state."
+    },
+    "SourceGameServiceState.source_game_service_trigger_state": {
+      "status": "active",
+      "source_slice": "N2739",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "source_method": "GameService.trigger(Trigger, Achievement)",
+      "params": [
+        {
+          "name": "trigger",
+          "type": "String",
+          "schema": "source_game_service_trigger_state_input.trigger"
+        },
+        {
+          "name": "achievement_name",
+          "type": "String",
+          "schema": "source_game_service_trigger_state_input.achievement_name"
+        },
+        {
+          "name": "completed",
+          "type": "bool",
+          "schema": "source_game_service_trigger_state_input.completed"
+        },
+        {
+          "name": "service_achieved",
+          "type": "bool",
+          "schema": "source_game_service_trigger_state_input.service_achieved"
+        },
+        {
+          "name": "campaign",
+          "type": "bool",
+          "schema": "source_game_service_trigger_state_input.campaign"
+        },
+        {
+          "name": "ui_present",
+          "type": "bool",
+          "schema": "source_game_service_trigger_state_input.ui_present"
+        },
+        {
+          "name": "consolefrag_present",
+          "type": "bool",
+          "schema": "source_game_service_trigger_state_input.consolefrag_present"
+        },
+        {
+          "name": "console_shown",
+          "type": "bool",
+          "schema": "source_game_service_trigger_state_input.console_shown"
+        },
+        {
+          "name": "username",
+          "type": "Variant",
+          "schema": "source_game_service_trigger_state_input.username"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "trigger",
+        "achievement",
+        "registered",
+        "campaign",
+        "complete_called",
+        "completed",
+        "blocked_by_console",
+        "throws",
+        "registration",
+        "calls"
+      ],
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof",
+      "rule": "Source-backed GameService.trigger(Trigger, Achievement) state."
     }
   },
   "policy": {

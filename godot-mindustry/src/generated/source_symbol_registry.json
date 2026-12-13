@@ -267930,6 +267930,1222 @@
         "test_reference_graph_and_actual_c08_sstat_set"
       ],
       "runtime_proof": "/root/C08SStatSetProof"
+    },
+    "source_sstat_add_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_state",
+      "godot_symbol": "source_sstat_add_state_input.name",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add(int)",
+      "java_expr": "    public void add(int amount){",
+      "rule": "SStat enum name() forwarded to setStat.",
+      "tests": [
+        "test_c08_sstat_add_registration",
+        "test_all_c08_sstat_add_input_evidence_is_exact",
+        "test_sstat_add_state",
+        "test_reference_graph_and_actual_c08_sstat_add"
+      ],
+      "runtime_proof": "/root/C08SStatAddProof"
+    },
+    "source_sstat_add_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_state",
+      "godot_symbol": "source_sstat_add_state_input.amount",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add(int)",
+      "java_expr": "    public void add(int amount){",
+      "rule": "Amount added to the current stat value.",
+      "tests": [
+        "test_c08_sstat_add_registration",
+        "test_all_c08_sstat_add_input_evidence_is_exact",
+        "test_sstat_add_state",
+        "test_reference_graph_and_actual_c08_sstat_add"
+      ],
+      "runtime_proof": "/root/C08SStatAddProof"
+    },
+    "source_sstat_add_state_input.current_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_state",
+      "godot_symbol": "source_sstat_add_state_input.current_value",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add(int)",
+      "java_expr": "        set(get() + amount);",
+      "rule": "Precomputed get() result before the addition.",
+      "tests": [
+        "test_c08_sstat_add_registration",
+        "test_all_c08_sstat_add_input_evidence_is_exact",
+        "test_sstat_add_state",
+        "test_reference_graph_and_actual_c08_sstat_add"
+      ],
+      "runtime_proof": "/root/C08SStatAddProof"
+    },
+    "source_sstat_add_state_input.achievements": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_state",
+      "godot_symbol": "source_sstat_add_state_input.achievements",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add(int)",
+      "java_expr": "        set(get() + amount);",
+      "rule": "Achievement descriptors in Achievement.all visited order for the delegated set().",
+      "tests": [
+        "test_c08_sstat_add_registration",
+        "test_all_c08_sstat_add_input_evidence_is_exact",
+        "test_sstat_add_state",
+        "test_reference_graph_and_actual_c08_sstat_add"
+      ],
+      "runtime_proof": "/root/C08SStatAddProof"
+    },
+    "source_sstat_add_state_input.ui_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_state",
+      "godot_symbol": "source_sstat_add_state_input.ui_present",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add(int)",
+      "java_expr": "        set(get() + amount);",
+      "rule": "Whether ui != null for delegated console guards.",
+      "tests": [
+        "test_c08_sstat_add_registration",
+        "test_all_c08_sstat_add_input_evidence_is_exact",
+        "test_sstat_add_state",
+        "test_reference_graph_and_actual_c08_sstat_add"
+      ],
+      "runtime_proof": "/root/C08SStatAddProof"
+    },
+    "source_sstat_add_state_input.consolefrag_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_state",
+      "godot_symbol": "source_sstat_add_state_input.consolefrag_present",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add(int)",
+      "java_expr": "        set(get() + amount);",
+      "rule": "Whether ui.consolefrag != null for delegated guards.",
+      "tests": [
+        "test_c08_sstat_add_registration",
+        "test_all_c08_sstat_add_input_evidence_is_exact",
+        "test_sstat_add_state",
+        "test_reference_graph_and_actual_c08_sstat_add"
+      ],
+      "runtime_proof": "/root/C08SStatAddProof"
+    },
+    "source_sstat_add_state_input.console_shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_state",
+      "godot_symbol": "source_sstat_add_state_input.console_shown",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add(int)",
+      "java_expr": "        set(get() + amount);",
+      "rule": "Precomputed console shown flag.",
+      "tests": [
+        "test_c08_sstat_add_registration",
+        "test_all_c08_sstat_add_input_evidence_is_exact",
+        "test_sstat_add_state",
+        "test_reference_graph_and_actual_c08_sstat_add"
+      ],
+      "runtime_proof": "/root/C08SStatAddProof"
+    },
+    "source_sstat_add_state_input.username": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_state",
+      "godot_symbol": "source_sstat_add_state_input.username",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add(int)",
+      "java_expr": "        set(get() + amount);",
+      "rule": "OS.username token for delegated guards.",
+      "tests": [
+        "test_c08_sstat_add_registration",
+        "test_all_c08_sstat_add_input_evidence_is_exact",
+        "test_sstat_add_state",
+        "test_reference_graph_and_actual_c08_sstat_add"
+      ],
+      "runtime_proof": "/root/C08SStatAddProof"
+    },
+    "source_sstat_add_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_state",
+      "godot_symbol": "source_sstat_add_state_result.name",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add(int)",
+      "java_expr": "    public void add(int amount){",
+      "rule": "SStat name echoed.",
+      "tests": [
+        "test_c08_sstat_add_registration",
+        "test_all_c08_sstat_add_input_evidence_is_exact",
+        "test_sstat_add_state",
+        "test_reference_graph_and_actual_c08_sstat_add"
+      ],
+      "runtime_proof": "/root/C08SStatAddProof"
+    },
+    "source_sstat_add_state_result.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_state",
+      "godot_symbol": "source_sstat_add_state_result.amount",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add(int)",
+      "java_expr": "    public void add(int amount){",
+      "rule": "Amount echoed.",
+      "tests": [
+        "test_c08_sstat_add_registration",
+        "test_all_c08_sstat_add_input_evidence_is_exact",
+        "test_sstat_add_state",
+        "test_reference_graph_and_actual_c08_sstat_add"
+      ],
+      "runtime_proof": "/root/C08SStatAddProof"
+    },
+    "source_sstat_add_state_result.current_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_state",
+      "godot_symbol": "source_sstat_add_state_result.current_value",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add(int)",
+      "java_expr": "        set(get() + amount);",
+      "rule": "Precomputed get() echoed.",
+      "tests": [
+        "test_c08_sstat_add_registration",
+        "test_all_c08_sstat_add_input_evidence_is_exact",
+        "test_sstat_add_state",
+        "test_reference_graph_and_actual_c08_sstat_add"
+      ],
+      "runtime_proof": "/root/C08SStatAddProof"
+    },
+    "source_sstat_add_state_result.new_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_state",
+      "godot_symbol": "source_sstat_add_state_result.new_value",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add(int)",
+      "java_expr": "        set(get() + amount);",
+      "rule": "Int32-wrapped get() + amount handed to set().",
+      "tests": [
+        "test_c08_sstat_add_registration",
+        "test_all_c08_sstat_add_input_evidence_is_exact",
+        "test_sstat_add_state",
+        "test_reference_graph_and_actual_c08_sstat_add"
+      ],
+      "runtime_proof": "/root/C08SStatAddProof"
+    },
+    "source_sstat_add_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_state",
+      "godot_symbol": "source_sstat_add_state_result.throws",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add(int)",
+      "java_expr": "        set(get() + amount);",
+      "rule": "True when a delegated checkCompletion leg throws and stops the loop.",
+      "tests": [
+        "test_c08_sstat_add_registration",
+        "test_all_c08_sstat_add_input_evidence_is_exact",
+        "test_sstat_add_state",
+        "test_reference_graph_and_actual_c08_sstat_add"
+      ],
+      "runtime_proof": "/root/C08SStatAddProof"
+    },
+    "source_sstat_add_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_state",
+      "godot_symbol": "source_sstat_add_state_result.calls",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add(int)",
+      "java_expr": "        set(get() + amount);",
+      "rule": "Service-call descriptors from the delegated set() in Java order.",
+      "tests": [
+        "test_c08_sstat_add_registration",
+        "test_all_c08_sstat_add_input_evidence_is_exact",
+        "test_sstat_add_state",
+        "test_reference_graph_and_actual_c08_sstat_add"
+      ],
+      "runtime_proof": "/root/C08SStatAddProof"
+    },
+    "source_sstat_add_state_result.achievements": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_state",
+      "godot_symbol": "source_sstat_add_state_result.achievements",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add(int)",
+      "java_expr": "        set(get() + amount);",
+      "rule": "Visited achievement results from the delegated set().",
+      "tests": [
+        "test_c08_sstat_add_registration",
+        "test_all_c08_sstat_add_input_evidence_is_exact",
+        "test_sstat_add_state",
+        "test_reference_graph_and_actual_c08_sstat_add"
+      ],
+      "runtime_proof": "/root/C08SStatAddProof"
+    },
+    "source_sstat_add_one_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_one_state",
+      "godot_symbol": "source_sstat_add_one_state_input.name",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add()",
+      "java_expr": "    public void add(){",
+      "rule": "SStat enum name() forwarded through add(int).",
+      "tests": [
+        "test_c08_sstat_add_one_registration",
+        "test_all_c08_sstat_add_one_input_evidence_is_exact",
+        "test_sstat_add_one_state",
+        "test_reference_graph_and_actual_c08_sstat_add_one"
+      ],
+      "runtime_proof": "/root/C08SStatAddOneProof"
+    },
+    "source_sstat_add_one_state_input.current_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_one_state",
+      "godot_symbol": "source_sstat_add_one_state_input.current_value",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add()",
+      "java_expr": "        add(1);",
+      "rule": "Precomputed get() result before the addition.",
+      "tests": [
+        "test_c08_sstat_add_one_registration",
+        "test_all_c08_sstat_add_one_input_evidence_is_exact",
+        "test_sstat_add_one_state",
+        "test_reference_graph_and_actual_c08_sstat_add_one"
+      ],
+      "runtime_proof": "/root/C08SStatAddOneProof"
+    },
+    "source_sstat_add_one_state_input.achievements": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_one_state",
+      "godot_symbol": "source_sstat_add_one_state_input.achievements",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add()",
+      "java_expr": "        add(1);",
+      "rule": "Achievement descriptors in Achievement.all visited order for the delegated set().",
+      "tests": [
+        "test_c08_sstat_add_one_registration",
+        "test_all_c08_sstat_add_one_input_evidence_is_exact",
+        "test_sstat_add_one_state",
+        "test_reference_graph_and_actual_c08_sstat_add_one"
+      ],
+      "runtime_proof": "/root/C08SStatAddOneProof"
+    },
+    "source_sstat_add_one_state_input.ui_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_one_state",
+      "godot_symbol": "source_sstat_add_one_state_input.ui_present",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add()",
+      "java_expr": "        add(1);",
+      "rule": "Whether ui != null for delegated console guards.",
+      "tests": [
+        "test_c08_sstat_add_one_registration",
+        "test_all_c08_sstat_add_one_input_evidence_is_exact",
+        "test_sstat_add_one_state",
+        "test_reference_graph_and_actual_c08_sstat_add_one"
+      ],
+      "runtime_proof": "/root/C08SStatAddOneProof"
+    },
+    "source_sstat_add_one_state_input.consolefrag_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_one_state",
+      "godot_symbol": "source_sstat_add_one_state_input.consolefrag_present",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add()",
+      "java_expr": "        add(1);",
+      "rule": "Whether ui.consolefrag != null for delegated guards.",
+      "tests": [
+        "test_c08_sstat_add_one_registration",
+        "test_all_c08_sstat_add_one_input_evidence_is_exact",
+        "test_sstat_add_one_state",
+        "test_reference_graph_and_actual_c08_sstat_add_one"
+      ],
+      "runtime_proof": "/root/C08SStatAddOneProof"
+    },
+    "source_sstat_add_one_state_input.console_shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_one_state",
+      "godot_symbol": "source_sstat_add_one_state_input.console_shown",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add()",
+      "java_expr": "        add(1);",
+      "rule": "Precomputed console shown flag.",
+      "tests": [
+        "test_c08_sstat_add_one_registration",
+        "test_all_c08_sstat_add_one_input_evidence_is_exact",
+        "test_sstat_add_one_state",
+        "test_reference_graph_and_actual_c08_sstat_add_one"
+      ],
+      "runtime_proof": "/root/C08SStatAddOneProof"
+    },
+    "source_sstat_add_one_state_input.username": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_one_state",
+      "godot_symbol": "source_sstat_add_one_state_input.username",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add()",
+      "java_expr": "        add(1);",
+      "rule": "OS.username token for delegated guards.",
+      "tests": [
+        "test_c08_sstat_add_one_registration",
+        "test_all_c08_sstat_add_one_input_evidence_is_exact",
+        "test_sstat_add_one_state",
+        "test_reference_graph_and_actual_c08_sstat_add_one"
+      ],
+      "runtime_proof": "/root/C08SStatAddOneProof"
+    },
+    "source_sstat_add_one_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_one_state",
+      "godot_symbol": "source_sstat_add_one_state_result.name",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add()",
+      "java_expr": "    public void add(){",
+      "rule": "SStat name echoed.",
+      "tests": [
+        "test_c08_sstat_add_one_registration",
+        "test_all_c08_sstat_add_one_input_evidence_is_exact",
+        "test_sstat_add_one_state",
+        "test_reference_graph_and_actual_c08_sstat_add_one"
+      ],
+      "runtime_proof": "/root/C08SStatAddOneProof"
+    },
+    "source_sstat_add_one_state_result.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_one_state",
+      "godot_symbol": "source_sstat_add_one_state_result.amount",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add()",
+      "java_expr": "        add(1);",
+      "rule": "The hard-coded amount 1 echoed.",
+      "tests": [
+        "test_c08_sstat_add_one_registration",
+        "test_all_c08_sstat_add_one_input_evidence_is_exact",
+        "test_sstat_add_one_state",
+        "test_reference_graph_and_actual_c08_sstat_add_one"
+      ],
+      "runtime_proof": "/root/C08SStatAddOneProof"
+    },
+    "source_sstat_add_one_state_result.current_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_one_state",
+      "godot_symbol": "source_sstat_add_one_state_result.current_value",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add()",
+      "java_expr": "        add(1);",
+      "rule": "Precomputed get() echoed.",
+      "tests": [
+        "test_c08_sstat_add_one_registration",
+        "test_all_c08_sstat_add_one_input_evidence_is_exact",
+        "test_sstat_add_one_state",
+        "test_reference_graph_and_actual_c08_sstat_add_one"
+      ],
+      "runtime_proof": "/root/C08SStatAddOneProof"
+    },
+    "source_sstat_add_one_state_result.new_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_one_state",
+      "godot_symbol": "source_sstat_add_one_state_result.new_value",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add()",
+      "java_expr": "        add(1);",
+      "rule": "Int32-wrapped get() + 1 handed to set().",
+      "tests": [
+        "test_c08_sstat_add_one_registration",
+        "test_all_c08_sstat_add_one_input_evidence_is_exact",
+        "test_sstat_add_one_state",
+        "test_reference_graph_and_actual_c08_sstat_add_one"
+      ],
+      "runtime_proof": "/root/C08SStatAddOneProof"
+    },
+    "source_sstat_add_one_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_one_state",
+      "godot_symbol": "source_sstat_add_one_state_result.throws",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add()",
+      "java_expr": "        add(1);",
+      "rule": "True when a delegated checkCompletion leg throws and stops the loop.",
+      "tests": [
+        "test_c08_sstat_add_one_registration",
+        "test_all_c08_sstat_add_one_input_evidence_is_exact",
+        "test_sstat_add_one_state",
+        "test_reference_graph_and_actual_c08_sstat_add_one"
+      ],
+      "runtime_proof": "/root/C08SStatAddOneProof"
+    },
+    "source_sstat_add_one_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_one_state",
+      "godot_symbol": "source_sstat_add_one_state_result.calls",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add()",
+      "java_expr": "        add(1);",
+      "rule": "Service-call descriptors from the delegated add(int)/set() in Java order.",
+      "tests": [
+        "test_c08_sstat_add_one_registration",
+        "test_all_c08_sstat_add_one_input_evidence_is_exact",
+        "test_sstat_add_one_state",
+        "test_reference_graph_and_actual_c08_sstat_add_one"
+      ],
+      "runtime_proof": "/root/C08SStatAddOneProof"
+    },
+    "source_sstat_add_one_state_result.achievements": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_sstat_add_one_state",
+      "godot_symbol": "source_sstat_add_one_state_result.achievements",
+      "java_source": "core/src/mindustry/service/SStat.java",
+      "java_method": "SStat.add()",
+      "java_expr": "        add(1);",
+      "rule": "Visited achievement results from the delegated set().",
+      "tests": [
+        "test_c08_sstat_add_one_registration",
+        "test_all_c08_sstat_add_one_input_evidence_is_exact",
+        "test_sstat_add_one_state",
+        "test_reference_graph_and_actual_c08_sstat_add_one"
+      ],
+      "runtime_proof": "/root/C08SStatAddOneProof"
+    },
+    "source_game_service_init_state_input.client_loaded": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_init_state",
+      "godot_symbol": "source_game_service_init_state_input.client_loaded",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.init()",
+      "java_expr": "        if(clientLoaded){",
+      "rule": "Precomputed Vars.clientLoaded flag.",
+      "tests": [
+        "test_c08_game_service_init_registration",
+        "test_all_c08_game_service_init_input_evidence_is_exact",
+        "test_game_service_init_state",
+        "test_reference_graph_and_actual_c08_game_service_init"
+      ],
+      "runtime_proof": "/root/C08GameServiceInitProof"
+    },
+    "source_game_service_init_state_result.client_loaded": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_init_state",
+      "godot_symbol": "source_game_service_init_state_result.client_loaded",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.init()",
+      "java_expr": "        if(clientLoaded){",
+      "rule": "Flag echoed.",
+      "tests": [
+        "test_c08_game_service_init_registration",
+        "test_all_c08_game_service_init_input_evidence_is_exact",
+        "test_game_service_init_state",
+        "test_reference_graph_and_actual_c08_game_service_init"
+      ],
+      "runtime_proof": "/root/C08GameServiceInitProof"
+    },
+    "source_game_service_init_state_result.registered_now": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_init_state",
+      "godot_symbol": "source_game_service_init_state_result.registered_now",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.init()",
+      "java_expr": "            registerEvents();",
+      "rule": "True when registerEvents runs immediately.",
+      "tests": [
+        "test_c08_game_service_init_registration",
+        "test_all_c08_game_service_init_input_evidence_is_exact",
+        "test_game_service_init_state",
+        "test_reference_graph_and_actual_c08_game_service_init"
+      ],
+      "runtime_proof": "/root/C08GameServiceInitProof"
+    },
+    "source_game_service_init_state_result.waits_for_client_load": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_init_state",
+      "godot_symbol": "source_game_service_init_state_result.waits_for_client_load",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.init()",
+      "java_expr": "            Events.on(ClientLoadEvent.class, e -> registerEvents());",
+      "rule": "True when registration defers to ClientLoadEvent.",
+      "tests": [
+        "test_c08_game_service_init_registration",
+        "test_all_c08_game_service_init_input_evidence_is_exact",
+        "test_game_service_init_state",
+        "test_reference_graph_and_actual_c08_game_service_init"
+      ],
+      "runtime_proof": "/root/C08GameServiceInitProof"
+    },
+    "source_game_service_init_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_init_state",
+      "godot_symbol": "source_game_service_init_state_result.calls",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.init()",
+      "java_expr": "            registerEvents();",
+      "rule": "Branch descriptor: register_events now, or events_on ClientLoadEvent deferring register_events.",
+      "tests": [
+        "test_c08_game_service_init_registration",
+        "test_all_c08_game_service_init_input_evidence_is_exact",
+        "test_game_service_init_state",
+        "test_reference_graph_and_actual_c08_game_service_init"
+      ],
+      "runtime_proof": "/root/C08GameServiceInitProof"
+    },
+    "source_game_service_check_all_blocks_state_input.achievement_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "godot_symbol": "source_game_service_check_all_blocks_state_input.achievement_name",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkAllBlocks(Achievement, Block[])",
+      "java_expr": "    private void checkAllBlocks(Achievement ach, Block[] blocks){",
+      "rule": "Achievement name completed on the all-built leg.",
+      "tests": [
+        "test_c08_game_service_check_all_blocks_registration",
+        "test_all_c08_game_service_check_all_blocks_input_evidence_is_exact",
+        "test_game_service_check_all_blocks_state",
+        "test_reference_graph_and_actual_c08_game_service_check_all_blocks"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof"
+    },
+    "source_game_service_check_all_blocks_state_input.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "godot_symbol": "source_game_service_check_all_blocks_state_input.completed",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkAllBlocks(Achievement, Block[])",
+      "java_expr": "            ach.complete();",
+      "rule": "Achievement completed cache before the call.",
+      "tests": [
+        "test_c08_game_service_check_all_blocks_registration",
+        "test_all_c08_game_service_check_all_blocks_input_evidence_is_exact",
+        "test_game_service_check_all_blocks_state",
+        "test_reference_graph_and_actual_c08_game_service_check_all_blocks"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof"
+    },
+    "source_game_service_check_all_blocks_state_input.service_achieved": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "godot_symbol": "source_game_service_check_all_blocks_state_input.service_achieved",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkAllBlocks(Achievement, Block[])",
+      "java_expr": "            ach.complete();",
+      "rule": "Service isAchieved result for the delegated complete() gate.",
+      "tests": [
+        "test_c08_game_service_check_all_blocks_registration",
+        "test_all_c08_game_service_check_all_blocks_input_evidence_is_exact",
+        "test_game_service_check_all_blocks_state",
+        "test_reference_graph_and_actual_c08_game_service_check_all_blocks"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof"
+    },
+    "source_game_service_check_all_blocks_state_input.blocks": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "godot_symbol": "source_game_service_check_all_blocks_state_input.blocks",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkAllBlocks(Achievement, Block[])",
+      "java_expr": "    private void checkAllBlocks(Achievement ach, Block[] blocks){",
+      "rule": "Block name descriptors in blocks order.",
+      "tests": [
+        "test_c08_game_service_check_all_blocks_registration",
+        "test_all_c08_game_service_check_all_blocks_input_evidence_is_exact",
+        "test_game_service_check_all_blocks_state",
+        "test_reference_graph_and_actual_c08_game_service_check_all_blocks"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof"
+    },
+    "source_game_service_check_all_blocks_state_input.blocks_built": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "godot_symbol": "source_game_service_check_all_blocks_state_input.blocks_built",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkAllBlocks(Achievement, Block[])",
+      "java_expr": "        if(!Structs.contains(blocks, t -> !blocksBuilt.contains(t.name))){",
+      "rule": "Built block name set descriptor.",
+      "tests": [
+        "test_c08_game_service_check_all_blocks_registration",
+        "test_all_c08_game_service_check_all_blocks_input_evidence_is_exact",
+        "test_game_service_check_all_blocks_state",
+        "test_reference_graph_and_actual_c08_game_service_check_all_blocks"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof"
+    },
+    "source_game_service_check_all_blocks_state_input.ui_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "godot_symbol": "source_game_service_check_all_blocks_state_input.ui_present",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkAllBlocks(Achievement, Block[])",
+      "java_expr": "            ach.complete();",
+      "rule": "Whether ui != null for the delegated console guard.",
+      "tests": [
+        "test_c08_game_service_check_all_blocks_registration",
+        "test_all_c08_game_service_check_all_blocks_input_evidence_is_exact",
+        "test_game_service_check_all_blocks_state",
+        "test_reference_graph_and_actual_c08_game_service_check_all_blocks"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof"
+    },
+    "source_game_service_check_all_blocks_state_input.consolefrag_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "godot_symbol": "source_game_service_check_all_blocks_state_input.consolefrag_present",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkAllBlocks(Achievement, Block[])",
+      "java_expr": "            ach.complete();",
+      "rule": "Whether ui.consolefrag != null for the delegated guard.",
+      "tests": [
+        "test_c08_game_service_check_all_blocks_registration",
+        "test_all_c08_game_service_check_all_blocks_input_evidence_is_exact",
+        "test_game_service_check_all_blocks_state",
+        "test_reference_graph_and_actual_c08_game_service_check_all_blocks"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof"
+    },
+    "source_game_service_check_all_blocks_state_input.console_shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "godot_symbol": "source_game_service_check_all_blocks_state_input.console_shown",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkAllBlocks(Achievement, Block[])",
+      "java_expr": "            ach.complete();",
+      "rule": "Precomputed console shown flag.",
+      "tests": [
+        "test_c08_game_service_check_all_blocks_registration",
+        "test_all_c08_game_service_check_all_blocks_input_evidence_is_exact",
+        "test_game_service_check_all_blocks_state",
+        "test_reference_graph_and_actual_c08_game_service_check_all_blocks"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof"
+    },
+    "source_game_service_check_all_blocks_state_input.username": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "godot_symbol": "source_game_service_check_all_blocks_state_input.username",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkAllBlocks(Achievement, Block[])",
+      "java_expr": "            ach.complete();",
+      "rule": "OS.username token for the delegated guard.",
+      "tests": [
+        "test_c08_game_service_check_all_blocks_registration",
+        "test_all_c08_game_service_check_all_blocks_input_evidence_is_exact",
+        "test_game_service_check_all_blocks_state",
+        "test_reference_graph_and_actual_c08_game_service_check_all_blocks"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof"
+    },
+    "source_game_service_check_all_blocks_state_result.achievement": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "godot_symbol": "source_game_service_check_all_blocks_state_result.achievement",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkAllBlocks(Achievement, Block[])",
+      "java_expr": "    private void checkAllBlocks(Achievement ach, Block[] blocks){",
+      "rule": "Achievement name echoed.",
+      "tests": [
+        "test_c08_game_service_check_all_blocks_registration",
+        "test_all_c08_game_service_check_all_blocks_input_evidence_is_exact",
+        "test_game_service_check_all_blocks_state",
+        "test_reference_graph_and_actual_c08_game_service_check_all_blocks"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof"
+    },
+    "source_game_service_check_all_blocks_state_result.all_built": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "godot_symbol": "source_game_service_check_all_blocks_state_result.all_built",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkAllBlocks(Achievement, Block[])",
+      "java_expr": "        if(!Structs.contains(blocks, t -> !blocksBuilt.contains(t.name))){",
+      "rule": "True when no block is missing from the built set.",
+      "tests": [
+        "test_c08_game_service_check_all_blocks_registration",
+        "test_all_c08_game_service_check_all_blocks_input_evidence_is_exact",
+        "test_game_service_check_all_blocks_state",
+        "test_reference_graph_and_actual_c08_game_service_check_all_blocks"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof"
+    },
+    "source_game_service_check_all_blocks_state_result.missing": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "godot_symbol": "source_game_service_check_all_blocks_state_result.missing",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkAllBlocks(Achievement, Block[])",
+      "java_expr": "        if(!Structs.contains(blocks, t -> !blocksBuilt.contains(t.name))){",
+      "rule": "Unbuilt block names in blocks order.",
+      "tests": [
+        "test_c08_game_service_check_all_blocks_registration",
+        "test_all_c08_game_service_check_all_blocks_input_evidence_is_exact",
+        "test_game_service_check_all_blocks_state",
+        "test_reference_graph_and_actual_c08_game_service_check_all_blocks"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof"
+    },
+    "source_game_service_check_all_blocks_state_result.scanned": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "godot_symbol": "source_game_service_check_all_blocks_state_result.scanned",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkAllBlocks(Achievement, Block[])",
+      "java_expr": "        if(!Structs.contains(blocks, t -> !blocksBuilt.contains(t.name))){",
+      "rule": "Contains short-circuit point: first missing index + 1, else the block count.",
+      "tests": [
+        "test_c08_game_service_check_all_blocks_registration",
+        "test_all_c08_game_service_check_all_blocks_input_evidence_is_exact",
+        "test_game_service_check_all_blocks_state",
+        "test_reference_graph_and_actual_c08_game_service_check_all_blocks"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof"
+    },
+    "source_game_service_check_all_blocks_state_result.complete_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "godot_symbol": "source_game_service_check_all_blocks_state_result.complete_called",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkAllBlocks(Achievement, Block[])",
+      "java_expr": "            ach.complete();",
+      "rule": "True when the complete() leg runs.",
+      "tests": [
+        "test_c08_game_service_check_all_blocks_registration",
+        "test_all_c08_game_service_check_all_blocks_input_evidence_is_exact",
+        "test_game_service_check_all_blocks_state",
+        "test_reference_graph_and_actual_c08_game_service_check_all_blocks"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof"
+    },
+    "source_game_service_check_all_blocks_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "godot_symbol": "source_game_service_check_all_blocks_state_result.completed",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkAllBlocks(Achievement, Block[])",
+      "java_expr": "            ach.complete();",
+      "rule": "Completed cache after the call.",
+      "tests": [
+        "test_c08_game_service_check_all_blocks_registration",
+        "test_all_c08_game_service_check_all_blocks_input_evidence_is_exact",
+        "test_game_service_check_all_blocks_state",
+        "test_reference_graph_and_actual_c08_game_service_check_all_blocks"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof"
+    },
+    "source_game_service_check_all_blocks_state_result.blocked_by_console": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "godot_symbol": "source_game_service_check_all_blocks_state_result.blocked_by_console",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkAllBlocks(Achievement, Block[])",
+      "java_expr": "            ach.complete();",
+      "rule": "True when the delegated console guard blocks completion.",
+      "tests": [
+        "test_c08_game_service_check_all_blocks_registration",
+        "test_all_c08_game_service_check_all_blocks_input_evidence_is_exact",
+        "test_game_service_check_all_blocks_state",
+        "test_reference_graph_and_actual_c08_game_service_check_all_blocks"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof"
+    },
+    "source_game_service_check_all_blocks_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "godot_symbol": "source_game_service_check_all_blocks_state_result.throws",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkAllBlocks(Achievement, Block[])",
+      "java_expr": "            ach.complete();",
+      "rule": "True when the delegated guard throws on a null username.",
+      "tests": [
+        "test_c08_game_service_check_all_blocks_registration",
+        "test_all_c08_game_service_check_all_blocks_input_evidence_is_exact",
+        "test_game_service_check_all_blocks_state",
+        "test_reference_graph_and_actual_c08_game_service_check_all_blocks"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof"
+    },
+    "source_game_service_check_all_blocks_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "godot_symbol": "source_game_service_check_all_blocks_state_result.calls",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkAllBlocks(Achievement, Block[])",
+      "java_expr": "            ach.complete();",
+      "rule": "Service-call descriptors from the delegated complete().",
+      "tests": [
+        "test_c08_game_service_check_all_blocks_registration",
+        "test_all_c08_game_service_check_all_blocks_input_evidence_is_exact",
+        "test_game_service_check_all_blocks_state",
+        "test_reference_graph_and_actual_c08_game_service_check_all_blocks"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof"
+    },
+    "source_game_service_save_state_input.units_built": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_save_state",
+      "godot_symbol": "source_game_service_save_state_input.units_built",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.save()",
+      "java_expr": "        Core.settings.putJson(\"units-built\" , String.class, unitsBuilt);",
+      "rule": "Built unit name set descriptor persisted first.",
+      "tests": [
+        "test_c08_game_service_save_registration",
+        "test_all_c08_game_service_save_input_evidence_is_exact",
+        "test_game_service_save_state",
+        "test_reference_graph_and_actual_c08_game_service_save"
+      ],
+      "runtime_proof": "/root/C08GameServiceSaveProof"
+    },
+    "source_game_service_save_state_input.blocks_built": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_save_state",
+      "godot_symbol": "source_game_service_save_state_input.blocks_built",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.save()",
+      "java_expr": "        Core.settings.putJson(\"blocks-built\" , String.class, blocksBuilt);",
+      "rule": "Built block name set descriptor persisted second.",
+      "tests": [
+        "test_c08_game_service_save_registration",
+        "test_all_c08_game_service_save_input_evidence_is_exact",
+        "test_game_service_save_state",
+        "test_reference_graph_and_actual_c08_game_service_save"
+      ],
+      "runtime_proof": "/root/C08GameServiceSaveProof"
+    },
+    "source_game_service_save_state_result.units_built": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_save_state",
+      "godot_symbol": "source_game_service_save_state_result.units_built",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.save()",
+      "java_expr": "        Core.settings.putJson(\"units-built\" , String.class, unitsBuilt);",
+      "rule": "Units set echoed by identity.",
+      "tests": [
+        "test_c08_game_service_save_registration",
+        "test_all_c08_game_service_save_input_evidence_is_exact",
+        "test_game_service_save_state",
+        "test_reference_graph_and_actual_c08_game_service_save"
+      ],
+      "runtime_proof": "/root/C08GameServiceSaveProof"
+    },
+    "source_game_service_save_state_result.blocks_built": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_save_state",
+      "godot_symbol": "source_game_service_save_state_result.blocks_built",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.save()",
+      "java_expr": "        Core.settings.putJson(\"blocks-built\" , String.class, blocksBuilt);",
+      "rule": "Blocks set echoed by identity.",
+      "tests": [
+        "test_c08_game_service_save_registration",
+        "test_all_c08_game_service_save_input_evidence_is_exact",
+        "test_game_service_save_state",
+        "test_reference_graph_and_actual_c08_game_service_save"
+      ],
+      "runtime_proof": "/root/C08GameServiceSaveProof"
+    },
+    "source_game_service_save_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_save_state",
+      "godot_symbol": "source_game_service_save_state_result.calls",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.save()",
+      "java_expr": "        Core.settings.putJson(\"units-built\" , String.class, unitsBuilt);",
+      "rule": "PutJson descriptors in Java order: units-built then blocks-built.",
+      "tests": [
+        "test_c08_game_service_save_registration",
+        "test_all_c08_game_service_save_input_evidence_is_exact",
+        "test_game_service_save_state",
+        "test_reference_graph_and_actual_c08_game_service_save"
+      ],
+      "runtime_proof": "/root/C08GameServiceSaveProof"
+    },
+    "source_game_service_trigger_state_input.trigger": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "godot_symbol": "source_game_service_trigger_state_input.trigger",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.trigger(Trigger, Achievement)",
+      "java_expr": "    private void trigger(Trigger trigger, Achievement ach){",
+      "rule": "Trigger enum name the handler registers on.",
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof"
+    },
+    "source_game_service_trigger_state_input.achievement_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "godot_symbol": "source_game_service_trigger_state_input.achievement_name",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.trigger(Trigger, Achievement)",
+      "java_expr": "    private void trigger(Trigger trigger, Achievement ach){",
+      "rule": "Achievement name completed on the campaign leg.",
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof"
+    },
+    "source_game_service_trigger_state_input.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "godot_symbol": "source_game_service_trigger_state_input.completed",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.trigger(Trigger, Achievement)",
+      "java_expr": "                ach.complete();",
+      "rule": "Achievement completed cache before the handler body.",
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof"
+    },
+    "source_game_service_trigger_state_input.service_achieved": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "godot_symbol": "source_game_service_trigger_state_input.service_achieved",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.trigger(Trigger, Achievement)",
+      "java_expr": "                ach.complete();",
+      "rule": "Service isAchieved result for the delegated complete() gate.",
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof"
+    },
+    "source_game_service_trigger_state_input.campaign": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "godot_symbol": "source_game_service_trigger_state_input.campaign",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.trigger(Trigger, Achievement)",
+      "java_expr": "            if(campaign()){",
+      "rule": "Precomputed campaign() flag for the handler body.",
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof"
+    },
+    "source_game_service_trigger_state_input.ui_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "godot_symbol": "source_game_service_trigger_state_input.ui_present",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.trigger(Trigger, Achievement)",
+      "java_expr": "                ach.complete();",
+      "rule": "Whether ui != null for the delegated console guard.",
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof"
+    },
+    "source_game_service_trigger_state_input.consolefrag_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "godot_symbol": "source_game_service_trigger_state_input.consolefrag_present",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.trigger(Trigger, Achievement)",
+      "java_expr": "                ach.complete();",
+      "rule": "Whether ui.consolefrag != null for the delegated guard.",
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof"
+    },
+    "source_game_service_trigger_state_input.console_shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "godot_symbol": "source_game_service_trigger_state_input.console_shown",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.trigger(Trigger, Achievement)",
+      "java_expr": "                ach.complete();",
+      "rule": "Precomputed console shown flag.",
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof"
+    },
+    "source_game_service_trigger_state_input.username": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "godot_symbol": "source_game_service_trigger_state_input.username",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.trigger(Trigger, Achievement)",
+      "java_expr": "                ach.complete();",
+      "rule": "OS.username token for the delegated guard.",
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof"
+    },
+    "source_game_service_trigger_state_result.trigger": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "godot_symbol": "source_game_service_trigger_state_result.trigger",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.trigger(Trigger, Achievement)",
+      "java_expr": "    private void trigger(Trigger trigger, Achievement ach){",
+      "rule": "Trigger name echoed.",
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof"
+    },
+    "source_game_service_trigger_state_result.achievement": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "godot_symbol": "source_game_service_trigger_state_result.achievement",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.trigger(Trigger, Achievement)",
+      "java_expr": "    private void trigger(Trigger trigger, Achievement ach){",
+      "rule": "Achievement name echoed.",
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof"
+    },
+    "source_game_service_trigger_state_result.registered": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "godot_symbol": "source_game_service_trigger_state_result.registered",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.trigger(Trigger, Achievement)",
+      "java_expr": "        Events.run(trigger, () -> {",
+      "rule": "The handler registration always happens.",
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof"
+    },
+    "source_game_service_trigger_state_result.campaign": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "godot_symbol": "source_game_service_trigger_state_result.campaign",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.trigger(Trigger, Achievement)",
+      "java_expr": "            if(campaign()){",
+      "rule": "Campaign flag echoed.",
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof"
+    },
+    "source_game_service_trigger_state_result.complete_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "godot_symbol": "source_game_service_trigger_state_result.complete_called",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.trigger(Trigger, Achievement)",
+      "java_expr": "                ach.complete();",
+      "rule": "True when the handler body reaches complete().",
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof"
+    },
+    "source_game_service_trigger_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "godot_symbol": "source_game_service_trigger_state_result.completed",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.trigger(Trigger, Achievement)",
+      "java_expr": "                ach.complete();",
+      "rule": "Completed cache after the handler body.",
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof"
+    },
+    "source_game_service_trigger_state_result.blocked_by_console": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "godot_symbol": "source_game_service_trigger_state_result.blocked_by_console",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.trigger(Trigger, Achievement)",
+      "java_expr": "                ach.complete();",
+      "rule": "True when the delegated console guard blocks completion.",
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof"
+    },
+    "source_game_service_trigger_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "godot_symbol": "source_game_service_trigger_state_result.throws",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.trigger(Trigger, Achievement)",
+      "java_expr": "                ach.complete();",
+      "rule": "True when the delegated guard throws on a null username.",
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof"
+    },
+    "source_game_service_trigger_state_result.registration": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "godot_symbol": "source_game_service_trigger_state_result.registration",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.trigger(Trigger, Achievement)",
+      "java_expr": "        Events.run(trigger, () -> {",
+      "rule": "Events.run registration descriptor.",
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof"
+    },
+    "source_game_service_trigger_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "godot_symbol": "source_game_service_trigger_state_result.calls",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.trigger(Trigger, Achievement)",
+      "java_expr": "                ach.complete();",
+      "rule": "Service-call descriptors from the delegated complete().",
+      "tests": [
+        "test_c08_game_service_trigger_registration",
+        "test_all_c08_game_service_trigger_input_evidence_is_exact",
+        "test_game_service_trigger_state",
+        "test_reference_graph_and_actual_c08_game_service_trigger"
+      ],
+      "runtime_proof": "/root/C08GameServiceTriggerProof"
     }
   },
   "version": 1

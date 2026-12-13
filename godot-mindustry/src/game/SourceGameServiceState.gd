@@ -12,6 +12,16 @@ class_name SourceGameServiceState
 # precomputed frame values -- no live service
 # object is read.
 
+# GameService.init() (N2739, GameService.java:42-48):
+# already loaded clients register events now;
+# otherwise registration defers to the
+# ClientLoadEvent listener. Descriptor only --
+# registerEvents itself stays unported.
+static func source_game_service_init_state(client_loaded: bool) -> Dictionary:
+	if client_loaded:
+		return {"client_loaded": true, "registered_now": true, "waits_for_client_load": false, "calls": [["register_events"]]}
+	return {"client_loaded": false, "registered_now": false, "waits_for_client_load": true, "calls": [["events_on", "ClientLoadEvent", "register_events"]]}
+
 # GameService.enabled() (GameService.java:50-52):
 #     public boolean enabled(){
 #         return false;
@@ -52,6 +62,46 @@ static func source_game_service_is_achieved_state() -> Dictionary:
 # order.
 static func source_game_service_get_stat_state(def: int) -> Dictionary:
 	return {"stat": def}
+
+# GameService.checkAllBlocks(Achievement, Block[])
+# (N2739, GameService.java:78-82): complete() fires
+# only when every block name is in the built set
+# (an empty block list completes vacuously).
+# missing keeps blocks order; scanned pins the
+# contains short-circuit at the first missing block.
+# The complete leg delegates to the sibling
+# Achievement.complete() port.
+static func source_game_service_check_all_blocks_state(achievement_name: String, completed: bool, service_achieved: bool, blocks: Array, blocks_built: Array, ui_present: bool, consolefrag_present: bool, console_shown: bool, username) -> Dictionary:
+	var missing: Array = []
+	var scanned: int = blocks.size()
+	for i in blocks.size():
+		if not blocks_built.has(blocks[i]):
+			if missing.is_empty():
+				scanned = i + 1
+			missing.append(blocks[i])
+	if missing.is_empty():
+		var done: Dictionary = source_achievement_complete_state(achievement_name, completed, service_achieved, ui_present, consolefrag_present, console_shown, username)
+		return {"achievement": achievement_name, "all_built": true, "missing": missing, "scanned": scanned, "complete_called": true, "completed": done["completed"], "blocked_by_console": done["blocked_by_console"], "throws": done["throws"], "calls": done["calls"]}
+	return {"achievement": achievement_name, "all_built": false, "missing": missing, "scanned": scanned, "complete_called": false, "completed": completed, "blocked_by_console": false, "throws": false, "calls": []}
+
+# GameService.save() (N2739, GameService.java:582-585):
+# both built sets persist as settings JSON, units
+# before blocks, each tagged with the String class.
+# The set descriptors pass through by identity.
+static func source_game_service_save_state(units_built: Array, blocks_built: Array) -> Dictionary:
+	return {"units_built": units_built, "blocks_built": blocks_built, "calls": [["put_json", "units-built", "String", units_built], ["put_json", "blocks-built", "String", blocks_built]]}
+
+# GameService.trigger(Trigger, Achievement) (N2739,
+# GameService.java:587-593): the event handler is
+# always registered; its body completes the
+# achievement only on the campaign leg, delegating
+# to the sibling Achievement.complete() port.
+static func source_game_service_trigger_state(trigger: String, achievement_name: String, completed: bool, service_achieved: bool, campaign: bool, ui_present: bool, consolefrag_present: bool, console_shown: bool, username) -> Dictionary:
+	var registration: Array = ["events_run", trigger]
+	if campaign:
+		var done: Dictionary = source_achievement_complete_state(achievement_name, completed, service_achieved, ui_present, consolefrag_present, console_shown, username)
+		return {"trigger": trigger, "achievement": achievement_name, "registered": true, "campaign": true, "complete_called": true, "completed": done["completed"], "blocked_by_console": done["blocked_by_console"], "throws": done["throws"], "registration": registration, "calls": done["calls"]}
+	return {"trigger": trigger, "achievement": achievement_name, "registered": true, "campaign": false, "complete_called": false, "completed": completed, "blocked_by_console": false, "throws": false, "registration": registration, "calls": []}
 
 # GameService.campaign() (N2628, GameService.java:595-596):
 #     private boolean campaign(){
@@ -167,3 +217,18 @@ static func source_sstat_set_state(name: String, amount: int, achievements: Arra
 			throws = true
 			break
 	return {"name": name, "amount": amount, "throws": throws, "calls": calls, "achievements": visited}
+
+# SStat.add(int) (N2739, SStat.java:48-50): the
+# precomputed get() plus amount, int32-wrapped like
+# the Java int addition, delegates to the sibling
+# set() port.
+static func source_sstat_add_state(name: String, amount: int, current_value: int, achievements: Array, ui_present: bool, consolefrag_present: bool, console_shown: bool, username) -> Dictionary:
+	var new_value: int = wrapi(current_value + amount, -2147483648, 2147483648)
+	var done: Dictionary = source_sstat_set_state(name, new_value, achievements, ui_present, consolefrag_present, console_shown, username)
+	return {"name": name, "amount": amount, "current_value": current_value, "new_value": new_value, "throws": done["throws"], "calls": done["calls"], "achievements": done["achievements"]}
+
+# SStat.add() (N2739, SStat.java:52-54): delegates
+# to the sibling add(int) port with amount 1; the
+# result passes through unchanged.
+static func source_sstat_add_one_state(name: String, current_value: int, achievements: Array, ui_present: bool, consolefrag_present: bool, console_shown: bool, username) -> Dictionary:
+	return source_sstat_add_state(name, 1, current_value, achievements, ui_present, consolefrag_present, console_shown, username)

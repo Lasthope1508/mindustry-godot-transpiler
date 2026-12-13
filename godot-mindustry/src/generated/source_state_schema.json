@@ -331396,6 +331396,874 @@
       },
       "runtime_proof": "/root/C08SStatSetProof",
       "rule": "Source-backed SStat.set(int) state."
+    },
+    "source_sstat_add_state_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_sstat_add_state",
+      "source_slice": "N2739",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "    public void add(int amount){",
+          "rule": "SStat enum name() forwarded to setStat.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "    public void add(int amount){",
+          "rule": "Amount added to the current stat value.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_state"
+          ]
+        },
+        "current_value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        set(get() + amount);",
+          "rule": "Precomputed get() result before the addition.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_state"
+          ]
+        },
+        "achievements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        set(get() + amount);",
+          "rule": "Achievement descriptors in Achievement.all visited order for the delegated set().",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_state"
+          ]
+        },
+        "ui_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        set(get() + amount);",
+          "rule": "Whether ui != null for delegated console guards.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_state"
+          ]
+        },
+        "consolefrag_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        set(get() + amount);",
+          "rule": "Whether ui.consolefrag != null for delegated guards.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_state"
+          ]
+        },
+        "console_shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        set(get() + amount);",
+          "rule": "Precomputed console shown flag.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_state"
+          ]
+        },
+        "username": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        set(get() + amount);",
+          "rule": "OS.username token for delegated guards.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SStatAddProof",
+      "rule": "Source-backed SStat.add(int) state."
+    },
+    "source_sstat_add_state_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_sstat_add_state",
+      "source_slice": "N2739",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "    public void add(int amount){",
+          "rule": "SStat name echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "    public void add(int amount){",
+          "rule": "Amount echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_state"
+          ]
+        },
+        "current_value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        set(get() + amount);",
+          "rule": "Precomputed get() echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_state"
+          ]
+        },
+        "new_value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        set(get() + amount);",
+          "rule": "Int32-wrapped get() + amount handed to set().",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        set(get() + amount);",
+          "rule": "True when a delegated checkCompletion leg throws and stops the loop.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_state"
+          ]
+        },
+        "calls": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        set(get() + amount);",
+          "rule": "Service-call descriptors from the delegated set() in Java order.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_state"
+          ]
+        },
+        "achievements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        set(get() + amount);",
+          "rule": "Visited achievement results from the delegated set().",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SStatAddProof",
+      "rule": "Source-backed SStat.add(int) state."
+    },
+    "source_sstat_add_one_state_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_sstat_add_one_state",
+      "source_slice": "N2739",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "    public void add(){",
+          "rule": "SStat enum name() forwarded through add(int).",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_one_state"
+          ]
+        },
+        "current_value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        add(1);",
+          "rule": "Precomputed get() result before the addition.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_one_state"
+          ]
+        },
+        "achievements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        add(1);",
+          "rule": "Achievement descriptors in Achievement.all visited order for the delegated set().",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_one_state"
+          ]
+        },
+        "ui_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        add(1);",
+          "rule": "Whether ui != null for delegated console guards.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_one_state"
+          ]
+        },
+        "consolefrag_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        add(1);",
+          "rule": "Whether ui.consolefrag != null for delegated guards.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_one_state"
+          ]
+        },
+        "console_shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        add(1);",
+          "rule": "Precomputed console shown flag.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_one_state"
+          ]
+        },
+        "username": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        add(1);",
+          "rule": "OS.username token for delegated guards.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_one_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SStatAddOneProof",
+      "rule": "Source-backed SStat.add() state."
+    },
+    "source_sstat_add_one_state_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_sstat_add_one_state",
+      "source_slice": "N2739",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "    public void add(){",
+          "rule": "SStat name echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_one_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        add(1);",
+          "rule": "The hard-coded amount 1 echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_one_state"
+          ]
+        },
+        "current_value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        add(1);",
+          "rule": "Precomputed get() echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_one_state"
+          ]
+        },
+        "new_value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        add(1);",
+          "rule": "Int32-wrapped get() + 1 handed to set().",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_one_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        add(1);",
+          "rule": "True when a delegated checkCompletion leg throws and stops the loop.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_one_state"
+          ]
+        },
+        "calls": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        add(1);",
+          "rule": "Service-call descriptors from the delegated add(int)/set() in Java order.",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_one_state"
+          ]
+        },
+        "achievements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/SStat.java",
+          "java_expr": "        add(1);",
+          "rule": "Visited achievement results from the delegated set().",
+          "used_by": [
+            "SourceGameServiceState.source_sstat_add_one_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SStatAddOneProof",
+      "rule": "Source-backed SStat.add() state."
+    },
+    "source_game_service_init_state_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_init_state",
+      "source_slice": "N2739",
+      "keys": {
+        "client_loaded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        if(clientLoaded){",
+          "rule": "Precomputed Vars.clientLoaded flag.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceInitProof",
+      "rule": "Source-backed GameService.init() state."
+    },
+    "source_game_service_init_state_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_init_state",
+      "source_slice": "N2739",
+      "keys": {
+        "client_loaded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        if(clientLoaded){",
+          "rule": "Flag echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_init_state"
+          ]
+        },
+        "registered_now": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "            registerEvents();",
+          "rule": "True when registerEvents runs immediately.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_init_state"
+          ]
+        },
+        "waits_for_client_load": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "            Events.on(ClientLoadEvent.class, e -> registerEvents());",
+          "rule": "True when registration defers to ClientLoadEvent.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_init_state"
+          ]
+        },
+        "calls": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "            registerEvents();",
+          "rule": "Branch descriptor: register_events now, or events_on ClientLoadEvent deferring register_events.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceInitProof",
+      "rule": "Source-backed GameService.init() state."
+    },
+    "source_game_service_check_all_blocks_state_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "source_slice": "N2739",
+      "keys": {
+        "achievement_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    private void checkAllBlocks(Achievement ach, Block[] blocks){",
+          "rule": "Achievement name completed on the all-built leg.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_all_blocks_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "            ach.complete();",
+          "rule": "Achievement completed cache before the call.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_all_blocks_state"
+          ]
+        },
+        "service_achieved": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "            ach.complete();",
+          "rule": "Service isAchieved result for the delegated complete() gate.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_all_blocks_state"
+          ]
+        },
+        "blocks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    private void checkAllBlocks(Achievement ach, Block[] blocks){",
+          "rule": "Block name descriptors in blocks order.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_all_blocks_state"
+          ]
+        },
+        "blocks_built": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        if(!Structs.contains(blocks, t -> !blocksBuilt.contains(t.name))){",
+          "rule": "Built block name set descriptor.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_all_blocks_state"
+          ]
+        },
+        "ui_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "            ach.complete();",
+          "rule": "Whether ui != null for the delegated console guard.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_all_blocks_state"
+          ]
+        },
+        "consolefrag_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "            ach.complete();",
+          "rule": "Whether ui.consolefrag != null for the delegated guard.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_all_blocks_state"
+          ]
+        },
+        "console_shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "            ach.complete();",
+          "rule": "Precomputed console shown flag.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_all_blocks_state"
+          ]
+        },
+        "username": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "            ach.complete();",
+          "rule": "OS.username token for the delegated guard.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_all_blocks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof",
+      "rule": "Source-backed GameService.checkAllBlocks(Achievement, Block[]) state."
+    },
+    "source_game_service_check_all_blocks_state_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_check_all_blocks_state",
+      "source_slice": "N2739",
+      "keys": {
+        "achievement": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    private void checkAllBlocks(Achievement ach, Block[] blocks){",
+          "rule": "Achievement name echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_all_blocks_state"
+          ]
+        },
+        "all_built": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        if(!Structs.contains(blocks, t -> !blocksBuilt.contains(t.name))){",
+          "rule": "True when no block is missing from the built set.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_all_blocks_state"
+          ]
+        },
+        "missing": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        if(!Structs.contains(blocks, t -> !blocksBuilt.contains(t.name))){",
+          "rule": "Unbuilt block names in blocks order.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_all_blocks_state"
+          ]
+        },
+        "scanned": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        if(!Structs.contains(blocks, t -> !blocksBuilt.contains(t.name))){",
+          "rule": "Contains short-circuit point: first missing index + 1, else the block count.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_all_blocks_state"
+          ]
+        },
+        "complete_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "            ach.complete();",
+          "rule": "True when the complete() leg runs.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_all_blocks_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "            ach.complete();",
+          "rule": "Completed cache after the call.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_all_blocks_state"
+          ]
+        },
+        "blocked_by_console": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "            ach.complete();",
+          "rule": "True when the delegated console guard blocks completion.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_all_blocks_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "            ach.complete();",
+          "rule": "True when the delegated guard throws on a null username.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_all_blocks_state"
+          ]
+        },
+        "calls": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "            ach.complete();",
+          "rule": "Service-call descriptors from the delegated complete().",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_all_blocks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceCheckAllBlocksProof",
+      "rule": "Source-backed GameService.checkAllBlocks(Achievement, Block[]) state."
+    },
+    "source_game_service_save_state_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_save_state",
+      "source_slice": "N2739",
+      "keys": {
+        "units_built": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        Core.settings.putJson(\"units-built\" , String.class, unitsBuilt);",
+          "rule": "Built unit name set descriptor persisted first.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_save_state"
+          ]
+        },
+        "blocks_built": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        Core.settings.putJson(\"blocks-built\" , String.class, blocksBuilt);",
+          "rule": "Built block name set descriptor persisted second.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_save_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceSaveProof",
+      "rule": "Source-backed GameService.save() state."
+    },
+    "source_game_service_save_state_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_save_state",
+      "source_slice": "N2739",
+      "keys": {
+        "units_built": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        Core.settings.putJson(\"units-built\" , String.class, unitsBuilt);",
+          "rule": "Units set echoed by identity.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_save_state"
+          ]
+        },
+        "blocks_built": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        Core.settings.putJson(\"blocks-built\" , String.class, blocksBuilt);",
+          "rule": "Blocks set echoed by identity.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_save_state"
+          ]
+        },
+        "calls": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        Core.settings.putJson(\"units-built\" , String.class, unitsBuilt);",
+          "rule": "PutJson descriptors in Java order: units-built then blocks-built.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_save_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceSaveProof",
+      "rule": "Source-backed GameService.save() state."
+    },
+    "source_game_service_trigger_state_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "source_slice": "N2739",
+      "keys": {
+        "trigger": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    private void trigger(Trigger trigger, Achievement ach){",
+          "rule": "Trigger enum name the handler registers on.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_trigger_state"
+          ]
+        },
+        "achievement_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    private void trigger(Trigger trigger, Achievement ach){",
+          "rule": "Achievement name completed on the campaign leg.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_trigger_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "                ach.complete();",
+          "rule": "Achievement completed cache before the handler body.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_trigger_state"
+          ]
+        },
+        "service_achieved": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "                ach.complete();",
+          "rule": "Service isAchieved result for the delegated complete() gate.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_trigger_state"
+          ]
+        },
+        "campaign": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "            if(campaign()){",
+          "rule": "Precomputed campaign() flag for the handler body.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_trigger_state"
+          ]
+        },
+        "ui_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "                ach.complete();",
+          "rule": "Whether ui != null for the delegated console guard.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_trigger_state"
+          ]
+        },
+        "consolefrag_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "                ach.complete();",
+          "rule": "Whether ui.consolefrag != null for the delegated guard.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_trigger_state"
+          ]
+        },
+        "console_shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "                ach.complete();",
+          "rule": "Precomputed console shown flag.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_trigger_state"
+          ]
+        },
+        "username": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "                ach.complete();",
+          "rule": "OS.username token for the delegated guard.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_trigger_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceTriggerProof",
+      "rule": "Source-backed GameService.trigger(Trigger, Achievement) state."
+    },
+    "source_game_service_trigger_state_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_trigger_state",
+      "source_slice": "N2739",
+      "keys": {
+        "trigger": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    private void trigger(Trigger trigger, Achievement ach){",
+          "rule": "Trigger name echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_trigger_state"
+          ]
+        },
+        "achievement": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    private void trigger(Trigger trigger, Achievement ach){",
+          "rule": "Achievement name echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_trigger_state"
+          ]
+        },
+        "registered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        Events.run(trigger, () -> {",
+          "rule": "The handler registration always happens.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_trigger_state"
+          ]
+        },
+        "campaign": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "            if(campaign()){",
+          "rule": "Campaign flag echoed.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_trigger_state"
+          ]
+        },
+        "complete_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "                ach.complete();",
+          "rule": "True when the handler body reaches complete().",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_trigger_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "                ach.complete();",
+          "rule": "Completed cache after the handler body.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_trigger_state"
+          ]
+        },
+        "blocked_by_console": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "                ach.complete();",
+          "rule": "True when the delegated console guard blocks completion.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_trigger_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "                ach.complete();",
+          "rule": "True when the delegated guard throws on a null username.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_trigger_state"
+          ]
+        },
+        "registration": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        Events.run(trigger, () -> {",
+          "rule": "Events.run registration descriptor.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_trigger_state"
+          ]
+        },
+        "calls": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "                ach.complete();",
+          "rule": "Service-call descriptors from the delegated complete().",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_trigger_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceTriggerProof",
+      "rule": "Source-backed GameService.trigger(Trigger, Achievement) state."
     }
   },
   "version": 1
