@@ -337608,6 +337608,406 @@
       },
       "runtime_proof": "/root/C08ControlSetInputProof",
       "rule": "Source-backed Control.setInput(InputHandler) state."
+    },
+    "source_administration_allow_action_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_allow_action_state",
+      "source_slice": "N2751",
+      "keys": {
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public boolean allowAction(Player player, ActionType type, Tile tile, Cons<PlayerAction> setter){",
+          "rule": "Player descriptor, or null for server actions (always allowed).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allow_action_state"
+          ]
+        },
+        "action_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public boolean allowAction(Player player, ActionType type, Tile tile, Cons<PlayerAction> setter){",
+          "rule": "ActionType descriptor set on the pooled PlayerAction.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allow_action_state"
+          ]
+        },
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return allowAction(player, type, action -> setter.get(action.set(player, type, tile)));",
+          "rule": "Tile descriptor set on the action before the outer setter runs.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allow_action_state"
+          ]
+        },
+        "setter_action": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return allowAction(player, type, action -> setter.get(action.set(player, type, tile)));",
+          "rule": "Fields the outer setter Cons writes on the action, applied after tile.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allow_action_state"
+          ]
+        },
+        "filter_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return allowAction(player, type, action -> setter.get(action.set(player, type, tile)));",
+          "rule": "Precomputed ActionFilter.allow results in actionFilters order; GD applies the short-circuit.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allow_action_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationAllowActionProof",
+      "rule": "Source-backed Administration.allowAction(Player, ActionType, Tile, Cons<PlayerAction>) state from Administration.java."
+    },
+    "source_administration_allow_action_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_allow_action_state",
+      "source_slice": "N2751",
+      "keys": {
+        "allowed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return allowAction(player, type, action -> setter.get(action.set(player, type, tile)));",
+          "rule": "Delegate result: true when every evaluated filter allows, or player is null.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allow_action_state"
+          ]
+        },
+        "setter_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return allowAction(player, type, action -> setter.get(action.set(player, type, tile)));",
+          "rule": "Whether the setter Cons ran (false only for a null player).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allow_action_state"
+          ]
+        },
+        "filters_evaluated": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return allowAction(player, type, action -> setter.get(action.set(player, type, tile)));",
+          "rule": "Number of filters evaluated before the verdict (short-circuit count).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allow_action_state"
+          ]
+        },
+        "action": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return allowAction(player, type, action -> setter.get(action.set(player, type, tile)));",
+          "rule": "The pooled PlayerAction descriptor {player, type, tile, ...setter fields}, or null for a null player.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allow_action_state"
+          ]
+        },
+        "action_freed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return allowAction(player, type, action -> setter.get(action.set(player, type, tile)));",
+          "rule": "Whether Pools.free(act) ran (both verdict paths; false for a null player).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allow_action_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationAllowActionProof",
+      "rule": "Source-backed Administration.allowAction(Player, ActionType, Tile, Cons<PlayerAction>) state from Administration.java."
+    },
+    "source_administration_allow_action_setter_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_allow_action_setter_state",
+      "source_slice": "N2751",
+      "keys": {
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public boolean allowAction(Player player, ActionType type, Cons<PlayerAction> setter){",
+          "rule": "Player descriptor, or null for server actions (always allowed).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allow_action_setter_state"
+          ]
+        },
+        "action_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        act.type = type;",
+          "rule": "ActionType descriptor assigned to act.type before the setter runs.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allow_action_setter_state"
+          ]
+        },
+        "setter_action": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        setter.get(act);",
+          "rule": "Fields the setter Cons writes on the pooled action, applied over {player, type}.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allow_action_setter_state"
+          ]
+        },
+        "filter_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            if(!filter.allow(act)){",
+          "rule": "Precomputed ActionFilter.allow results in actionFilters order; GD applies the short-circuit.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allow_action_setter_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationAllowActionSetterProof",
+      "rule": "Source-backed Administration.allowAction(Player, ActionType, Cons<PlayerAction>) state from Administration.java."
+    },
+    "source_administration_allow_action_setter_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_allow_action_setter_state",
+      "source_slice": "N2751",
+      "keys": {
+        "allowed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return true;",
+          "rule": "True when every evaluated filter allows, or player is null; false at the first rejecting filter.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allow_action_setter_state"
+          ]
+        },
+        "setter_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        setter.get(act);",
+          "rule": "Whether setter.get(act) ran (false only for a null player).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allow_action_setter_state"
+          ]
+        },
+        "filters_evaluated": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        for(ActionFilter filter : actionFilters){",
+          "rule": "Number of filters evaluated before the verdict (short-circuit count).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allow_action_setter_state"
+          ]
+        },
+        "action": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        PlayerAction act = Pools.obtain(PlayerAction.class, PlayerAction::new);",
+          "rule": "The pooled PlayerAction descriptor after the setter, or null for a null player.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allow_action_setter_state"
+          ]
+        },
+        "action_freed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "                Pools.free(act);",
+          "rule": "Whether Pools.free(act) ran (both verdict paths; false for a null player).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_allow_action_setter_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationAllowActionSetterProof",
+      "rule": "Source-backed Administration.allowAction(Player, ActionType, Cons<PlayerAction>) state from Administration.java."
+    },
+    "source_administration_filter_message_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_filter_message_state",
+      "source_slice": "N2751",
+      "keys": {
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public @Nullable String filterMessage(Player player, String message){",
+          "rule": "Player descriptor passed to every chat filter; identity passthrough.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_filter_message_state"
+          ]
+        },
+        "message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        String current = message;",
+          "rule": "Initial message (String or null).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_filter_message_state"
+          ]
+        },
+        "filter_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            current = f.filter(player, current);",
+          "rule": "Precomputed ChatFilter results in chatFilters order; a null entry suppresses.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_filter_message_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationFilterMessageProof",
+      "rule": "Source-backed Administration.filterMessage(Player, String) state from Administration.java."
+    },
+    "source_administration_filter_message_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_filter_message_state",
+      "source_slice": "N2751",
+      "keys": {
+        "message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        return current;",
+          "rule": "Final filtered message, or null when a filter suppressed it.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_filter_message_state"
+          ]
+        },
+        "filters_evaluated": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        for(ChatFilter f : chatFilters){",
+          "rule": "Number of filters evaluated before return (null-suppress short-circuit count).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_filter_message_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            current = f.filter(player, current);",
+          "rule": "The player descriptor, identity passthrough.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_filter_message_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationFilterMessageProof",
+      "rule": "Source-backed Administration.filterMessage(Player, String) state from Administration.java."
+    },
+    "source_administration_set_player_limit_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_set_player_limit_state",
+      "source_slice": "N2751",
+      "keys": {
+        "limit": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public void setPlayerLimit(int limit){",
+          "rule": "Player limit stored under the playerlimit settings key.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_set_player_limit_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationSetPlayerLimitProof",
+      "rule": "Source-backed Administration.setPlayerLimit(int) state from Administration.java."
+    },
+    "source_administration_set_player_limit_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_set_player_limit_state",
+      "source_slice": "N2751",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        Core.settings.put(\"playerlimit\", limit);",
+          "rule": "Settings ops in Java order: one [put, playerlimit, limit] entry.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_set_player_limit_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationSetPlayerLimitProof",
+      "rule": "Source-backed Administration.setPlayerLimit(int) state from Administration.java."
+    },
+    "source_administration_config_set_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_set_state",
+      "source_slice": "N2751",
+      "keys": {
+        "key": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            Core.settings.put(key, value);",
+          "rule": "Config settings key.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_set_state"
+          ]
+        },
+        "value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        public void set(Object value){",
+          "rule": "Value stored under the key, identity passthrough, null allowed.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigSetProof",
+      "rule": "Source-backed Administration.Config.set(Object) state from Administration.java."
+    },
+    "source_administration_config_set_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_config_set_state",
+      "source_slice": "N2751",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            Core.settings.put(key, value);",
+          "rule": "Ops in Java order: [put, key, value] then [changed].",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_set_state"
+          ]
+        },
+        "changed_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            changed.run();",
+          "rule": "Whether the changed callback ran (always, after the put).",
+          "used_by": [
+            "SourceAdministrationState.source_administration_config_set_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationConfigSetProof",
+      "rule": "Source-backed Administration.Config.set(Object) state from Administration.java."
     }
   },
   "version": 1

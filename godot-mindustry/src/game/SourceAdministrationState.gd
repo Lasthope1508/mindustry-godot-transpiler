@@ -80,6 +80,29 @@ static func source_administration_add_chat_filter_state(chat_filters: Array, fil
 	updated.append(filter)
 	return {"chat_filters": updated}
 
+# Administration.filterMessage(Player, String) (N2751, Administration.java:152-159):
+#     public @Nullable String filterMessage(Player player, String message){
+#         String current = message;
+#         for(ChatFilter f : chatFilters){
+#             current = f.filter(player, current);
+#             if(current == null) return null;
+#         }
+#         return current;
+#     }
+# Frame: filter_results holds each ChatFilter result precomputed in
+# chatFilters order; GD walks it in order and a null result suppresses
+# the message immediately (later filters not evaluated). No filters
+# returns the message unchanged; an empty string is not suppression.
+static func source_administration_filter_message_state(player: Variant, message: Variant, filter_results: Array) -> Dictionary:
+	var current: Variant = message
+	var evaluated := 0
+	for result in filter_results:
+		evaluated += 1
+		current = result
+		if current == null:
+			return {"message": null, "filters_evaluated": evaluated, "player": player}
+	return {"message": current, "filters_evaluated": evaluated, "player": player}
+
 # Administration.addActionFilter(ActionFilter) (N2684, Administration.java):
 #     public void addActionFilter(ActionFilter filter){
 #         actionFilters.add(filter);
@@ -88,6 +111,54 @@ static func source_administration_add_action_filter_state(action_filters: Array,
 	var updated: Array = action_filters.duplicate()
 	updated.append(filter)
 	return {"action_filters": updated}
+
+# Administration.allowAction(Player, ActionType, Tile, Cons<PlayerAction>) (N2751, Administration.java:167-169):
+#     public boolean allowAction(Player player, ActionType type, Tile tile, Cons<PlayerAction> setter){
+#         return allowAction(player, type, action -> setter.get(action.set(player, type, tile)));
+#     }
+# Frame: delegates the sibling allowAction/3 of this slice; tile is set
+# on the action before the outer setter runs (Java order), so the outer
+# setter fields merge over {tile} and may overwrite it.
+static func source_administration_allow_action_state(player: Variant, action_type: Variant, tile: Variant, setter_action: Dictionary, filter_results: Array) -> Dictionary:
+	var merged: Dictionary = {"tile": tile}
+	for field in setter_action:
+		merged[field] = setter_action[field]
+	return source_administration_allow_action_setter_state(player, action_type, merged, filter_results)
+
+# Administration.allowAction(Player, ActionType, Cons<PlayerAction>) (N2751, Administration.java:172-188):
+#     public boolean allowAction(Player player, ActionType type, Cons<PlayerAction> setter){
+#         if(player == null) return true;
+#         PlayerAction act = Pools.obtain(PlayerAction.class, PlayerAction::new);
+#         act.player = player;
+#         act.type = type;
+#         setter.get(act);
+#         for(ActionFilter filter : actionFilters){
+#             if(!filter.allow(act)){
+#                 Pools.free(act);
+#                 return false;
+#             }
+#         }
+#         Pools.free(act);
+#         return true;
+#     }
+# Frame: null player is always allowed (setter not called, no filter
+# evaluated, no pooled action); otherwise GD builds the action
+# {player, type}, applies the setter fields over it (the setter may
+# overwrite player/type), then walks the precomputed filter results in
+# order, short-circuiting on the first false. Pools.free runs on both
+# verdict paths.
+static func source_administration_allow_action_setter_state(player: Variant, action_type: Variant, setter_action: Dictionary, filter_results: Array) -> Dictionary:
+	if player == null:
+		return {"allowed": true, "setter_called": false, "filters_evaluated": 0, "action": null, "action_freed": false}
+	var act: Dictionary = {"player": player, "type": action_type}
+	for field in setter_action:
+		act[field] = setter_action[field]
+	var evaluated := 0
+	for allowed in filter_results:
+		evaluated += 1
+		if not allowed:
+			return {"allowed": false, "setter_called": true, "filters_evaluated": evaluated, "action": act, "action_freed": true}
+	return {"allowed": true, "setter_called": true, "filters_evaluated": evaluated, "action": act, "action_freed": true}
 
 # Administration.getPlayerLimit() (Administration.java:190-192):
 #     public int getPlayerLimit(){
@@ -99,6 +170,16 @@ static func source_administration_add_action_filter_state(action_filters: Array,
 # 0 otherwise).
 static func source_administration_get_player_limit_state(stored_present: bool, stored_value: int, headless: bool) -> Dictionary:
 	return {"player_limit": stored_value if stored_present else (30 if headless else 0)}
+
+# Administration.setPlayerLimit(int) (N2751, Administration.java:194-196):
+#     public void setPlayerLimit(int limit){
+#         Core.settings.put("playerlimit", limit);
+#     }
+# Frame: settings-put descriptor; GD emits the single op
+# [put, playerlimit, limit] with the key literal built in GD. No
+# clamping: zero and negative limits pass through as Java does.
+static func source_administration_set_player_limit_state(limit: int) -> Dictionary:
+	return {"ops": [["put", "playerlimit", limit]]}
 
 # Administration.isStrict() (Administration.java:198-200):
 #     public boolean isStrict(){
@@ -442,6 +523,17 @@ static func source_administration_config_num_state(stored_present: bool, stored_
 # on a wrong-typed default; that is out of frame.
 static func source_administration_config_string_state(stored_present: bool, stored_value: String, default_value: String) -> Dictionary:
 	return {"string_value": stored_value if stored_present else default_value}
+
+# Administration.Config.set(Object) (N2751, Administration.java:602-605):
+#         public void set(Object value){
+#             Core.settings.put(key, value);
+#             changed.run();
+#         }
+# Frame: settings-put descriptor + changed-callback flag; GD emits ops
+# [put, key, value] then [changed] in Java order (the put runs before
+# changed.run()). The value passes by identity, null included.
+static func source_administration_config_set_state(key: String, value: Variant) -> Dictionary:
+	return {"ops": [["put", key, value], ["changed"]], "changed_called": true}
 
 # Administration.Config.isDefault() (Administration.java:607-609):
 #         public boolean isDefault(){

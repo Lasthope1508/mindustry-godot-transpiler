@@ -275882,6 +275882,502 @@
         "test_reference_graph_and_actual_c08_control_set_input"
       ],
       "runtime_proof": "/root/C08ControlSetInputProof"
+    },
+    "source_administration_allow_action_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_allow_action_state",
+      "godot_symbol": "source_administration_allow_action_input.player",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.allowAction(Player, ActionType, Tile, Cons<PlayerAction>)",
+      "java_expr": "    public boolean allowAction(Player player, ActionType type, Tile tile, Cons<PlayerAction> setter){",
+      "rule": "Player descriptor, or null for server actions (always allowed).",
+      "tests": [
+        "test_c08_administration_allow_action_registration",
+        "test_all_c08_administration_allow_action_input_evidence_is_exact",
+        "test_allow_action_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionProof"
+    },
+    "source_administration_allow_action_input.action_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_allow_action_state",
+      "godot_symbol": "source_administration_allow_action_input.action_type",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.allowAction(Player, ActionType, Tile, Cons<PlayerAction>)",
+      "java_expr": "    public boolean allowAction(Player player, ActionType type, Tile tile, Cons<PlayerAction> setter){",
+      "rule": "ActionType descriptor set on the pooled PlayerAction.",
+      "tests": [
+        "test_c08_administration_allow_action_registration",
+        "test_all_c08_administration_allow_action_input_evidence_is_exact",
+        "test_allow_action_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionProof"
+    },
+    "source_administration_allow_action_input.tile": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_allow_action_state",
+      "godot_symbol": "source_administration_allow_action_input.tile",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.allowAction(Player, ActionType, Tile, Cons<PlayerAction>)",
+      "java_expr": "        return allowAction(player, type, action -> setter.get(action.set(player, type, tile)));",
+      "rule": "Tile descriptor set on the action before the outer setter runs.",
+      "tests": [
+        "test_c08_administration_allow_action_registration",
+        "test_all_c08_administration_allow_action_input_evidence_is_exact",
+        "test_allow_action_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionProof"
+    },
+    "source_administration_allow_action_input.setter_action": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_allow_action_state",
+      "godot_symbol": "source_administration_allow_action_input.setter_action",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.allowAction(Player, ActionType, Tile, Cons<PlayerAction>)",
+      "java_expr": "        return allowAction(player, type, action -> setter.get(action.set(player, type, tile)));",
+      "rule": "Fields the outer setter Cons writes on the action, applied after tile.",
+      "tests": [
+        "test_c08_administration_allow_action_registration",
+        "test_all_c08_administration_allow_action_input_evidence_is_exact",
+        "test_allow_action_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionProof"
+    },
+    "source_administration_allow_action_input.filter_results": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_allow_action_state",
+      "godot_symbol": "source_administration_allow_action_input.filter_results",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.allowAction(Player, ActionType, Tile, Cons<PlayerAction>)",
+      "java_expr": "        return allowAction(player, type, action -> setter.get(action.set(player, type, tile)));",
+      "rule": "Precomputed ActionFilter.allow results in actionFilters order; GD applies the short-circuit.",
+      "tests": [
+        "test_c08_administration_allow_action_registration",
+        "test_all_c08_administration_allow_action_input_evidence_is_exact",
+        "test_allow_action_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionProof"
+    },
+    "source_administration_allow_action_result.allowed": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_allow_action_state",
+      "godot_symbol": "source_administration_allow_action_result.allowed",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.allowAction(Player, ActionType, Tile, Cons<PlayerAction>)",
+      "java_expr": "        return allowAction(player, type, action -> setter.get(action.set(player, type, tile)));",
+      "rule": "Delegate result: true when every evaluated filter allows, or player is null.",
+      "tests": [
+        "test_c08_administration_allow_action_registration",
+        "test_all_c08_administration_allow_action_input_evidence_is_exact",
+        "test_allow_action_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionProof"
+    },
+    "source_administration_allow_action_result.setter_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_allow_action_state",
+      "godot_symbol": "source_administration_allow_action_result.setter_called",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.allowAction(Player, ActionType, Tile, Cons<PlayerAction>)",
+      "java_expr": "        return allowAction(player, type, action -> setter.get(action.set(player, type, tile)));",
+      "rule": "Whether the setter Cons ran (false only for a null player).",
+      "tests": [
+        "test_c08_administration_allow_action_registration",
+        "test_all_c08_administration_allow_action_input_evidence_is_exact",
+        "test_allow_action_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionProof"
+    },
+    "source_administration_allow_action_result.filters_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_allow_action_state",
+      "godot_symbol": "source_administration_allow_action_result.filters_evaluated",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.allowAction(Player, ActionType, Tile, Cons<PlayerAction>)",
+      "java_expr": "        return allowAction(player, type, action -> setter.get(action.set(player, type, tile)));",
+      "rule": "Number of filters evaluated before the verdict (short-circuit count).",
+      "tests": [
+        "test_c08_administration_allow_action_registration",
+        "test_all_c08_administration_allow_action_input_evidence_is_exact",
+        "test_allow_action_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionProof"
+    },
+    "source_administration_allow_action_result.action": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_allow_action_state",
+      "godot_symbol": "source_administration_allow_action_result.action",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.allowAction(Player, ActionType, Tile, Cons<PlayerAction>)",
+      "java_expr": "        return allowAction(player, type, action -> setter.get(action.set(player, type, tile)));",
+      "rule": "The pooled PlayerAction descriptor {player, type, tile, ...setter fields}, or null for a null player.",
+      "tests": [
+        "test_c08_administration_allow_action_registration",
+        "test_all_c08_administration_allow_action_input_evidence_is_exact",
+        "test_allow_action_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionProof"
+    },
+    "source_administration_allow_action_result.action_freed": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_allow_action_state",
+      "godot_symbol": "source_administration_allow_action_result.action_freed",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.allowAction(Player, ActionType, Tile, Cons<PlayerAction>)",
+      "java_expr": "        return allowAction(player, type, action -> setter.get(action.set(player, type, tile)));",
+      "rule": "Whether Pools.free(act) ran (both verdict paths; false for a null player).",
+      "tests": [
+        "test_c08_administration_allow_action_registration",
+        "test_all_c08_administration_allow_action_input_evidence_is_exact",
+        "test_allow_action_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionProof"
+    },
+    "source_administration_allow_action_setter_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_allow_action_setter_state",
+      "godot_symbol": "source_administration_allow_action_setter_input.player",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.allowAction(Player, ActionType, Cons<PlayerAction>)",
+      "java_expr": "    public boolean allowAction(Player player, ActionType type, Cons<PlayerAction> setter){",
+      "rule": "Player descriptor, or null for server actions (always allowed).",
+      "tests": [
+        "test_c08_administration_allow_action_setter_registration",
+        "test_all_c08_administration_allow_action_setter_input_evidence_is_exact",
+        "test_allow_action_setter_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action_setter"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionSetterProof"
+    },
+    "source_administration_allow_action_setter_input.action_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_allow_action_setter_state",
+      "godot_symbol": "source_administration_allow_action_setter_input.action_type",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.allowAction(Player, ActionType, Cons<PlayerAction>)",
+      "java_expr": "        act.type = type;",
+      "rule": "ActionType descriptor assigned to act.type before the setter runs.",
+      "tests": [
+        "test_c08_administration_allow_action_setter_registration",
+        "test_all_c08_administration_allow_action_setter_input_evidence_is_exact",
+        "test_allow_action_setter_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action_setter"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionSetterProof"
+    },
+    "source_administration_allow_action_setter_input.setter_action": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_allow_action_setter_state",
+      "godot_symbol": "source_administration_allow_action_setter_input.setter_action",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.allowAction(Player, ActionType, Cons<PlayerAction>)",
+      "java_expr": "        setter.get(act);",
+      "rule": "Fields the setter Cons writes on the pooled action, applied over {player, type}.",
+      "tests": [
+        "test_c08_administration_allow_action_setter_registration",
+        "test_all_c08_administration_allow_action_setter_input_evidence_is_exact",
+        "test_allow_action_setter_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action_setter"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionSetterProof"
+    },
+    "source_administration_allow_action_setter_input.filter_results": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_allow_action_setter_state",
+      "godot_symbol": "source_administration_allow_action_setter_input.filter_results",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.allowAction(Player, ActionType, Cons<PlayerAction>)",
+      "java_expr": "            if(!filter.allow(act)){",
+      "rule": "Precomputed ActionFilter.allow results in actionFilters order; GD applies the short-circuit.",
+      "tests": [
+        "test_c08_administration_allow_action_setter_registration",
+        "test_all_c08_administration_allow_action_setter_input_evidence_is_exact",
+        "test_allow_action_setter_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action_setter"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionSetterProof"
+    },
+    "source_administration_allow_action_setter_result.allowed": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_allow_action_setter_state",
+      "godot_symbol": "source_administration_allow_action_setter_result.allowed",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.allowAction(Player, ActionType, Cons<PlayerAction>)",
+      "java_expr": "        return true;",
+      "rule": "True when every evaluated filter allows, or player is null; false at the first rejecting filter.",
+      "tests": [
+        "test_c08_administration_allow_action_setter_registration",
+        "test_all_c08_administration_allow_action_setter_input_evidence_is_exact",
+        "test_allow_action_setter_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action_setter"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionSetterProof"
+    },
+    "source_administration_allow_action_setter_result.setter_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_allow_action_setter_state",
+      "godot_symbol": "source_administration_allow_action_setter_result.setter_called",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.allowAction(Player, ActionType, Cons<PlayerAction>)",
+      "java_expr": "        setter.get(act);",
+      "rule": "Whether setter.get(act) ran (false only for a null player).",
+      "tests": [
+        "test_c08_administration_allow_action_setter_registration",
+        "test_all_c08_administration_allow_action_setter_input_evidence_is_exact",
+        "test_allow_action_setter_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action_setter"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionSetterProof"
+    },
+    "source_administration_allow_action_setter_result.filters_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_allow_action_setter_state",
+      "godot_symbol": "source_administration_allow_action_setter_result.filters_evaluated",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.allowAction(Player, ActionType, Cons<PlayerAction>)",
+      "java_expr": "        for(ActionFilter filter : actionFilters){",
+      "rule": "Number of filters evaluated before the verdict (short-circuit count).",
+      "tests": [
+        "test_c08_administration_allow_action_setter_registration",
+        "test_all_c08_administration_allow_action_setter_input_evidence_is_exact",
+        "test_allow_action_setter_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action_setter"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionSetterProof"
+    },
+    "source_administration_allow_action_setter_result.action": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_allow_action_setter_state",
+      "godot_symbol": "source_administration_allow_action_setter_result.action",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.allowAction(Player, ActionType, Cons<PlayerAction>)",
+      "java_expr": "        PlayerAction act = Pools.obtain(PlayerAction.class, PlayerAction::new);",
+      "rule": "The pooled PlayerAction descriptor after the setter, or null for a null player.",
+      "tests": [
+        "test_c08_administration_allow_action_setter_registration",
+        "test_all_c08_administration_allow_action_setter_input_evidence_is_exact",
+        "test_allow_action_setter_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action_setter"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionSetterProof"
+    },
+    "source_administration_allow_action_setter_result.action_freed": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_allow_action_setter_state",
+      "godot_symbol": "source_administration_allow_action_setter_result.action_freed",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.allowAction(Player, ActionType, Cons<PlayerAction>)",
+      "java_expr": "                Pools.free(act);",
+      "rule": "Whether Pools.free(act) ran (both verdict paths; false for a null player).",
+      "tests": [
+        "test_c08_administration_allow_action_setter_registration",
+        "test_all_c08_administration_allow_action_setter_input_evidence_is_exact",
+        "test_allow_action_setter_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action_setter"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionSetterProof"
+    },
+    "source_administration_filter_message_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_filter_message_state",
+      "godot_symbol": "source_administration_filter_message_input.player",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.filterMessage(Player, String)",
+      "java_expr": "    public @Nullable String filterMessage(Player player, String message){",
+      "rule": "Player descriptor passed to every chat filter; identity passthrough.",
+      "tests": [
+        "test_c08_administration_filter_message_registration",
+        "test_all_c08_administration_filter_message_input_evidence_is_exact",
+        "test_filter_message_state",
+        "test_reference_graph_and_actual_c08_administration_filter_message"
+      ],
+      "runtime_proof": "/root/C08AdministrationFilterMessageProof"
+    },
+    "source_administration_filter_message_input.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_filter_message_state",
+      "godot_symbol": "source_administration_filter_message_input.message",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.filterMessage(Player, String)",
+      "java_expr": "        String current = message;",
+      "rule": "Initial message (String or null).",
+      "tests": [
+        "test_c08_administration_filter_message_registration",
+        "test_all_c08_administration_filter_message_input_evidence_is_exact",
+        "test_filter_message_state",
+        "test_reference_graph_and_actual_c08_administration_filter_message"
+      ],
+      "runtime_proof": "/root/C08AdministrationFilterMessageProof"
+    },
+    "source_administration_filter_message_input.filter_results": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_filter_message_state",
+      "godot_symbol": "source_administration_filter_message_input.filter_results",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.filterMessage(Player, String)",
+      "java_expr": "            current = f.filter(player, current);",
+      "rule": "Precomputed ChatFilter results in chatFilters order; a null entry suppresses.",
+      "tests": [
+        "test_c08_administration_filter_message_registration",
+        "test_all_c08_administration_filter_message_input_evidence_is_exact",
+        "test_filter_message_state",
+        "test_reference_graph_and_actual_c08_administration_filter_message"
+      ],
+      "runtime_proof": "/root/C08AdministrationFilterMessageProof"
+    },
+    "source_administration_filter_message_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_filter_message_state",
+      "godot_symbol": "source_administration_filter_message_result.message",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.filterMessage(Player, String)",
+      "java_expr": "        return current;",
+      "rule": "Final filtered message, or null when a filter suppressed it.",
+      "tests": [
+        "test_c08_administration_filter_message_registration",
+        "test_all_c08_administration_filter_message_input_evidence_is_exact",
+        "test_filter_message_state",
+        "test_reference_graph_and_actual_c08_administration_filter_message"
+      ],
+      "runtime_proof": "/root/C08AdministrationFilterMessageProof"
+    },
+    "source_administration_filter_message_result.filters_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_filter_message_state",
+      "godot_symbol": "source_administration_filter_message_result.filters_evaluated",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.filterMessage(Player, String)",
+      "java_expr": "        for(ChatFilter f : chatFilters){",
+      "rule": "Number of filters evaluated before return (null-suppress short-circuit count).",
+      "tests": [
+        "test_c08_administration_filter_message_registration",
+        "test_all_c08_administration_filter_message_input_evidence_is_exact",
+        "test_filter_message_state",
+        "test_reference_graph_and_actual_c08_administration_filter_message"
+      ],
+      "runtime_proof": "/root/C08AdministrationFilterMessageProof"
+    },
+    "source_administration_filter_message_result.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_filter_message_state",
+      "godot_symbol": "source_administration_filter_message_result.player",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.filterMessage(Player, String)",
+      "java_expr": "            current = f.filter(player, current);",
+      "rule": "The player descriptor, identity passthrough.",
+      "tests": [
+        "test_c08_administration_filter_message_registration",
+        "test_all_c08_administration_filter_message_input_evidence_is_exact",
+        "test_filter_message_state",
+        "test_reference_graph_and_actual_c08_administration_filter_message"
+      ],
+      "runtime_proof": "/root/C08AdministrationFilterMessageProof"
+    },
+    "source_administration_set_player_limit_input.limit": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_set_player_limit_state",
+      "godot_symbol": "source_administration_set_player_limit_input.limit",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.setPlayerLimit(int)",
+      "java_expr": "    public void setPlayerLimit(int limit){",
+      "rule": "Player limit stored under the playerlimit settings key.",
+      "tests": [
+        "test_c08_administration_set_player_limit_registration",
+        "test_all_c08_administration_set_player_limit_input_evidence_is_exact",
+        "test_set_player_limit_state",
+        "test_reference_graph_and_actual_c08_administration_set_player_limit"
+      ],
+      "runtime_proof": "/root/C08AdministrationSetPlayerLimitProof"
+    },
+    "source_administration_set_player_limit_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_set_player_limit_state",
+      "godot_symbol": "source_administration_set_player_limit_result.ops",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.setPlayerLimit(int)",
+      "java_expr": "        Core.settings.put(\"playerlimit\", limit);",
+      "rule": "Settings ops in Java order: one [put, playerlimit, limit] entry.",
+      "tests": [
+        "test_c08_administration_set_player_limit_registration",
+        "test_all_c08_administration_set_player_limit_input_evidence_is_exact",
+        "test_set_player_limit_state",
+        "test_reference_graph_and_actual_c08_administration_set_player_limit"
+      ],
+      "runtime_proof": "/root/C08AdministrationSetPlayerLimitProof"
+    },
+    "source_administration_config_set_input.key": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_set_state",
+      "godot_symbol": "source_administration_config_set_input.key",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.set(Object)",
+      "java_expr": "            Core.settings.put(key, value);",
+      "rule": "Config settings key.",
+      "tests": [
+        "test_c08_administration_config_set_registration",
+        "test_all_c08_administration_config_set_input_evidence_is_exact",
+        "test_config_set_state",
+        "test_reference_graph_and_actual_c08_administration_config_set"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigSetProof"
+    },
+    "source_administration_config_set_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_set_state",
+      "godot_symbol": "source_administration_config_set_input.value",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.set(Object)",
+      "java_expr": "        public void set(Object value){",
+      "rule": "Value stored under the key, identity passthrough, null allowed.",
+      "tests": [
+        "test_c08_administration_config_set_registration",
+        "test_all_c08_administration_config_set_input_evidence_is_exact",
+        "test_config_set_state",
+        "test_reference_graph_and_actual_c08_administration_config_set"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigSetProof"
+    },
+    "source_administration_config_set_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_set_state",
+      "godot_symbol": "source_administration_config_set_result.ops",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.set(Object)",
+      "java_expr": "            Core.settings.put(key, value);",
+      "rule": "Ops in Java order: [put, key, value] then [changed].",
+      "tests": [
+        "test_c08_administration_config_set_registration",
+        "test_all_c08_administration_config_set_input_evidence_is_exact",
+        "test_config_set_state",
+        "test_reference_graph_and_actual_c08_administration_config_set"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigSetProof"
+    },
+    "source_administration_config_set_result.changed_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_config_set_state",
+      "godot_symbol": "source_administration_config_set_result.changed_called",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.Config.set(Object)",
+      "java_expr": "            changed.run();",
+      "rule": "Whether the changed callback ran (always, after the put).",
+      "tests": [
+        "test_c08_administration_config_set_registration",
+        "test_all_c08_administration_config_set_input_evidence_is_exact",
+        "test_config_set_state",
+        "test_reference_graph_and_actual_c08_administration_config_set"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigSetProof"
     }
   },
   "version": 1

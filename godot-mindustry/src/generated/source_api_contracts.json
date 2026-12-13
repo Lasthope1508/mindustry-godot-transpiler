@@ -128950,6 +128950,192 @@
       ],
       "runtime_proof": "/root/C08ControlSetInputProof",
       "rule": "Source-backed Control.setInput(InputHandler) state."
+    },
+    "SourceAdministrationState.source_administration_allow_action_state": {
+      "status": "active",
+      "source_slice": "N2751",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.allowAction(Player, ActionType, Tile, Cons<PlayerAction>)",
+      "params": [
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_administration_allow_action_input.player"
+        },
+        {
+          "name": "action_type",
+          "type": "Variant",
+          "schema": "source_administration_allow_action_input.action_type"
+        },
+        {
+          "name": "tile",
+          "type": "Variant",
+          "schema": "source_administration_allow_action_input.tile"
+        },
+        {
+          "name": "setter_action",
+          "type": "Dictionary",
+          "schema": "source_administration_allow_action_input.setter_action"
+        },
+        {
+          "name": "filter_results",
+          "type": "Array",
+          "schema": "source_administration_allow_action_input.filter_results"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "allowed",
+        "setter_called",
+        "filters_evaluated",
+        "action",
+        "action_freed"
+      ],
+      "tests": [
+        "test_c08_administration_allow_action_registration",
+        "test_all_c08_administration_allow_action_input_evidence_is_exact",
+        "test_allow_action_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionProof",
+      "rule": "Source-backed Administration.allowAction(Player, ActionType, Tile, Cons<PlayerAction>) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_allow_action_setter_state": {
+      "status": "active",
+      "source_slice": "N2751",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.allowAction(Player, ActionType, Cons<PlayerAction>)",
+      "params": [
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_administration_allow_action_setter_input.player"
+        },
+        {
+          "name": "action_type",
+          "type": "Variant",
+          "schema": "source_administration_allow_action_setter_input.action_type"
+        },
+        {
+          "name": "setter_action",
+          "type": "Dictionary",
+          "schema": "source_administration_allow_action_setter_input.setter_action"
+        },
+        {
+          "name": "filter_results",
+          "type": "Array",
+          "schema": "source_administration_allow_action_setter_input.filter_results"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "allowed",
+        "setter_called",
+        "filters_evaluated",
+        "action",
+        "action_freed"
+      ],
+      "tests": [
+        "test_c08_administration_allow_action_setter_registration",
+        "test_all_c08_administration_allow_action_setter_input_evidence_is_exact",
+        "test_allow_action_setter_state",
+        "test_reference_graph_and_actual_c08_administration_allow_action_setter"
+      ],
+      "runtime_proof": "/root/C08AdministrationAllowActionSetterProof",
+      "rule": "Source-backed Administration.allowAction(Player, ActionType, Cons<PlayerAction>) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_filter_message_state": {
+      "status": "active",
+      "source_slice": "N2751",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.filterMessage(Player, String)",
+      "params": [
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_administration_filter_message_input.player"
+        },
+        {
+          "name": "message",
+          "type": "Variant",
+          "schema": "source_administration_filter_message_input.message"
+        },
+        {
+          "name": "filter_results",
+          "type": "Array",
+          "schema": "source_administration_filter_message_input.filter_results"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "message",
+        "filters_evaluated",
+        "player"
+      ],
+      "tests": [
+        "test_c08_administration_filter_message_registration",
+        "test_all_c08_administration_filter_message_input_evidence_is_exact",
+        "test_filter_message_state",
+        "test_reference_graph_and_actual_c08_administration_filter_message"
+      ],
+      "runtime_proof": "/root/C08AdministrationFilterMessageProof",
+      "rule": "Source-backed Administration.filterMessage(Player, String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_set_player_limit_state": {
+      "status": "active",
+      "source_slice": "N2751",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.setPlayerLimit(int)",
+      "params": [
+        {
+          "name": "limit",
+          "type": "int",
+          "schema": "source_administration_set_player_limit_input.limit"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_administration_set_player_limit_registration",
+        "test_all_c08_administration_set_player_limit_input_evidence_is_exact",
+        "test_set_player_limit_state",
+        "test_reference_graph_and_actual_c08_administration_set_player_limit"
+      ],
+      "runtime_proof": "/root/C08AdministrationSetPlayerLimitProof",
+      "rule": "Source-backed Administration.setPlayerLimit(int) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_config_set_state": {
+      "status": "active",
+      "source_slice": "N2751",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.Config.set(Object)",
+      "params": [
+        {
+          "name": "key",
+          "type": "String",
+          "schema": "source_administration_config_set_input.key"
+        },
+        {
+          "name": "value",
+          "type": "Variant",
+          "schema": "source_administration_config_set_input.value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "changed_called"
+      ],
+      "tests": [
+        "test_c08_administration_config_set_registration",
+        "test_all_c08_administration_config_set_input_evidence_is_exact",
+        "test_config_set_state",
+        "test_reference_graph_and_actual_c08_administration_config_set"
+      ],
+      "runtime_proof": "/root/C08AdministrationConfigSetProof",
+      "rule": "Source-backed Administration.Config.set(Object) state from Administration.java."
     }
   },
   "policy": {
