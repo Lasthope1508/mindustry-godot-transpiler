@@ -127308,6 +127308,210 @@
       ],
       "runtime_proof": "/root/C08SavesSaveSlotExportFileProof",
       "rule": "Source-backed Saves.SaveSlot.exportFile(Fi) state."
+    },
+    "SourceMapState.source_map_set_high_score_state": {
+      "status": "active",
+      "source_slice": "N2744",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.setHighScore(int)",
+      "params": [
+        {
+          "name": "file_name_without_extension",
+          "type": "String",
+          "schema": "source_map_set_high_score_state_input.file_name_without_extension"
+        },
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_map_set_high_score_state_input.tags"
+        },
+        {
+          "name": "score",
+          "type": "int",
+          "schema": "source_map_set_high_score_state_input.score"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "settings_key",
+        "score",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_map_set_high_score_registration",
+        "test_all_c08_map_set_high_score_input_evidence_is_exact",
+        "test_map_set_high_score_state",
+        "test_reference_graph_and_actual_c08_map_set_high_score"
+      ],
+      "runtime_proof": "/root/C08MapSetHighScoreProof",
+      "rule": "Source-backed Map.setHighScore(int) state."
+    },
+    "SourceMapState.source_map_apply_rules_state": {
+      "status": "active",
+      "source_slice": "N2744",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.applyRules(Gamemode)",
+      "params": [
+        {
+          "name": "mode",
+          "type": "String",
+          "schema": "source_map_apply_rules_state_input.mode"
+        },
+        {
+          "name": "rules_result",
+          "type": "Dictionary",
+          "schema": "source_map_apply_rules_state_input.rules_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "mode",
+        "ops",
+        "rules"
+      ],
+      "tests": [
+        "test_c08_map_apply_rules_registration",
+        "test_all_c08_map_apply_rules_input_evidence_is_exact",
+        "test_map_apply_rules_state",
+        "test_reference_graph_and_actual_c08_map_apply_rules"
+      ],
+      "runtime_proof": "/root/C08MapApplyRulesProof",
+      "rule": "Source-backed Map.applyRules(Gamemode) state."
+    },
+    "SourceMapState.source_map_filters_state": {
+      "status": "active",
+      "source_slice": "N2744",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.filters()",
+      "params": [
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_map_filters_state_input.tags"
+        },
+        {
+          "name": "read_filters_result",
+          "type": "Array",
+          "schema": "source_map_filters_state_input.read_filters_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "filters",
+        "legacy_empty",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_map_filters_registration",
+        "test_all_c08_map_filters_input_evidence_is_exact",
+        "test_map_filters_state",
+        "test_reference_graph_and_actual_c08_map_filters"
+      ],
+      "runtime_proof": "/root/C08MapFiltersProof",
+      "rule": "Source-backed Map.filters() state."
+    },
+    "SourceMapsState.source_maps_remove_map_state": {
+      "status": "active",
+      "source_slice": "N2744",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.removeMap(Map)",
+      "params": [
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_remove_map_state_input.maps"
+        },
+        {
+          "name": "map",
+          "type": "Dictionary",
+          "schema": "source_maps_remove_map_state_input.map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "maps",
+        "removed",
+        "texture_disposed",
+        "map",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_maps_remove_map_registration",
+        "test_all_c08_maps_remove_map_input_evidence_is_exact",
+        "test_maps_remove_map_state",
+        "test_reference_graph_and_actual_c08_maps_remove_map"
+      ],
+      "runtime_proof": "/root/C08MapsRemoveMapProof",
+      "rule": "Source-backed Maps.removeMap(Map) state."
+    },
+    "SourceMapsState.source_maps_queue_new_preview_state": {
+      "status": "active",
+      "source_slice": "N2744",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.queueNewPreview(Map)",
+      "params": [
+        {
+          "name": "preview_list",
+          "type": "Array",
+          "schema": "source_maps_queue_new_preview_state_input.preview_list"
+        },
+        {
+          "name": "map",
+          "type": "Dictionary",
+          "schema": "source_maps_queue_new_preview_state_input.map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "preview_list",
+        "queued",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_maps_queue_new_preview_registration",
+        "test_all_c08_maps_queue_new_preview_input_evidence_is_exact",
+        "test_maps_queue_new_preview_state",
+        "test_reference_graph_and_actual_c08_maps_queue_new_preview"
+      ],
+      "runtime_proof": "/root/C08MapsQueueNewPreviewProof",
+      "rule": "Source-backed Maps.queueNewPreview(Map) state."
+    },
+    "SourceMapsState.source_maps_find_file_state": {
+      "status": "active",
+      "source_slice": "N2744",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.findFile(String)",
+      "params": [
+        {
+          "name": "unsanitized_name",
+          "type": "String",
+          "schema": "source_maps_find_file_state_input.unsanitized_name"
+        },
+        {
+          "name": "custom_map_directory",
+          "type": "String",
+          "schema": "source_maps_find_file_state_input.custom_map_directory"
+        },
+        {
+          "name": "existing",
+          "type": "Array",
+          "schema": "source_maps_find_file_state_input.existing"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file",
+        "name",
+        "index"
+      ],
+      "tests": [
+        "test_c08_maps_find_file_registration",
+        "test_all_c08_maps_find_file_input_evidence_is_exact",
+        "test_maps_find_file_state",
+        "test_reference_graph_and_actual_c08_maps_find_file"
+      ],
+      "runtime_proof": "/root/C08MapsFindFileProof",
+      "rule": "Source-backed Maps.findFile(String) state."
     }
   },
   "policy": {

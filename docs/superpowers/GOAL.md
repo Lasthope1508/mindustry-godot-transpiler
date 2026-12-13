@@ -974,6 +974,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2741 `C08MapObjectivesTextureHolderWriteProof` + `C08MapObjectivesEachProof` + `C08MapObjectivesIteratorProof` + `C08MapObjectivesEachRunningPredProof` + `C08MapObjectivesMapObjectiveDoneProof` + `C08MapObjectivesObjectiveMarkerWriteProof` — Linux GREEN 2026-12-13 (8 key each). First commit: 767675eb.
 - [ ] N2742 `C08UniverseGetLoadoutProof` + `C08UniverseSetSecondsProof` + `C08UniverseSaveProof` + `C08SchematicsSaveChangesProof` + `C08SchematicsAddProof` + `C08SchematicsRemoveProof` — Linux GREEN 2026-12-13 (8 key each). First commit: d40ae10a.
 - [ ] N2743 `C08SavesAddSaveProof` + `C08SavesDeleteAllProof` + `C08SavesSaveSlotSaveProof` + `C08SavesSaveSlotCautiousLoadProof` + `C08SavesSaveSlotImportFileProof` + `C08SavesSaveSlotExportFileProof` — Linux GREEN 2026-12-13 (8 key each). First commit: e2729f48.
+- [ ] N2744 `C08MapSetHighScoreProof` + `C08MapApplyRulesProof` + `C08MapFiltersProof` + `C08MapsRemoveMapProof` + `C08MapsQueueNewPreviewProof` + `C08MapsFindFileProof` — Linux GREEN 2026-12-13 (8 key each). First commit: 2100a840.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

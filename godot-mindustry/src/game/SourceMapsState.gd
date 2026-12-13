@@ -162,6 +162,30 @@ static func source_maps_by_name_state(map_name: String, maps: Array) -> Dictiona
 			return {"map": entry}
 	return {"map": null}
 
+# Maps.removeMap(Map) (N2744, Maps.java:312-320): texture
+# disposed and nulled only when present, first identity
+# occurrence removed from the list, file delete op last;
+# inputs are not mutated. Between byName (105) and
+# addDefaultOres (352) in Java order.
+static func source_maps_remove_map_state(maps: Array, map: Dictionary) -> Dictionary:
+	var ops: Array = []
+	var disposed: bool = map.get("texture") != null
+	if disposed:
+		ops.append(["texture_dispose"])
+		ops.append(["texture_null"])
+	var remaining: Array = []
+	var removed: bool = false
+	for entry in maps:
+		if not removed and is_same(entry, map):
+			removed = true
+		else:
+			remaining.append(entry)
+	ops.append(["maps_remove"])
+	ops.append(["file_delete", map.get("file")])
+	var map_out: Dictionary = map.duplicate()
+	map_out["texture"] = null
+	return {"maps": remaining, "removed": removed, "texture_disposed": disposed, "map": map_out, "ops": ops}
+
 # Maps.addDefaultOres(Seq<GenerateFilter>) (N2719,
 # Maps.java:352-359): appends one OreFilter per
 # block that is an overlay AND oreDefault, in
@@ -205,6 +229,45 @@ static func source_maps_add_default_ores_state(blocks: Array, filters: Array) ->
 # N2651 bundled methods (Maps.java:513), after byName
 # (Maps.java:105) and before ShuffleMode.next
 # (Maps.java:521) in Java order. B5's Map.compareTo
+# Maps.queueNewPreview(Map) (N2744, Maps.java:412-414): the
+# preview-list add is deferred via an app post, so the list is
+# unchanged now; the queued map and post op are reported.
+# Between addDefaultOres (352) and findFile (462) in Java order.
+static func source_maps_queue_new_preview_state(preview_list: Array, map: Dictionary) -> Dictionary:
+	return {"preview_list": preview_list.duplicate(), "queued": map, "ops": [["app_post", "preview_list_add"]]}
+
+# Maps.findFile(String) (N2744, Maps.java:462-475): sanitize in
+# GD with the arc Strings.sanitizeFilename rules (dot names,
+# reserved Windows names prefixed, unsafe chars to underscore),
+# blank fallback, exists-list index suffix, msav extension.
+# Between queueNewPreview (412) and ShuffleMode.valid (513).
+static func source_maps_find_file_state(unsanitized_name: String, custom_map_directory: String, existing: Array) -> Dictionary:
+	var name: String = unsanitized_name
+	if name == ".":
+		name = "_"
+	elif name == "..":
+		name = "__"
+	else:
+		var base: String = name.split(".")[0].to_upper()
+		var reserved: bool = base in ["CON", "AUX", "PRN", "NUL"]
+		if not reserved and base.length() == 4 and (base.begins_with("COM") or base.begins_with("LPT")) and base[3].is_valid_int():
+			reserved = true
+		if reserved:
+			name = "_" + name
+		var cleaned: String = ""
+		for i in name.length():
+			var ch: String = name[i]
+			cleaned += "_" if ch in ["/", "\"", "<", ">", "|", ":", "*", "?", "\\"] else ch
+		name = cleaned
+	if name.is_empty():
+		name = "blank"
+	var index: int = 0
+	var file: String = custom_map_directory + "/" + name + ".msav"
+	while file in existing:
+		index += 1
+		file = custom_map_directory + "/" + name + "_" + str(index) + ".msav"
+	return {"file": file, "name": name, "index": index}
+
 # depends on this.
 static func source_maps_shuffle_mode_valid_state(mode_name: String, map_custom: bool, map_file_name: String, pvp_maps: Array) -> Dictionary:
 	var pvp: bool = not map_custom and pvp_maps.has(map_file_name)

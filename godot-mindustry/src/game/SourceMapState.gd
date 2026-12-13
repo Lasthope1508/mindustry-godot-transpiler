@@ -15,6 +15,32 @@ class_name SourceMapState
 static func source_map_get_hight_score_state(settings_key: String, value: int) -> Dictionary:
 	return {"hight_score": value}
 
+# Map.setHighScore(int) (N2744, Map.java:82-84): settings-put
+# descriptor; GD builds the hiscore key from the file name
+# without extension plus the steamid tag (empty default).
+# Between getHightScore (66) and applyRules (87) in Java order.
+static func source_map_set_high_score_state(file_name_without_extension: String, tags: Dictionary, score: int) -> Dictionary:
+	var key: String = "hiscore" + file_name_without_extension + str(tags.get("steamid", ""))
+	return {"settings_key": key, "score": score, "ops": [["settings_put", key, score]]}
+
+# Map.applyRules(Gamemode) (N2744, Map.java:87-94): fresh Rules,
+# mode defaults applied first, then the rules(out) callee result
+# descriptor is returned with identity; the callee body is not
+# ported. Between setHighScore (82) and filters (121).
+static func source_map_apply_rules_state(mode: String, rules_result: Dictionary) -> Dictionary:
+	return {"mode": mode, "ops": [["mode_apply", mode], ["rules"]], "rules": rules_result}
+
+# Map.filters() (N2744, Map.java:121-126): the build-version /
+# genfilters condition verbatim; legacy maps get the empty list,
+# otherwise the precomputed readFilters result descriptor.
+# Between applyRules (87) and name (128) in Java order.
+static func source_map_filters_state(tags: Dictionary, read_filters_result: Array) -> Dictionary:
+	var build: int = int(tags.get("build", -1))
+	var genfilters: String = str(tags.get("genfilters", ""))
+	if build < 83 and build != -1 and genfilters.is_empty():
+		return {"filters": [], "legacy_empty": true, "ops": []}
+	return {"filters": read_filters_result, "legacy_empty": false, "ops": [["read_filters", genfilters]]}
+
 # Map.name() (N2589, Map.java:128-130):
 #     public String name(){
 #         return tag("name");

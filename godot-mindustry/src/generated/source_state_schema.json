@@ -334566,6 +334566,454 @@
       },
       "runtime_proof": "/root/C08SavesSaveSlotExportFileProof",
       "rule": "Source-backed Saves.SaveSlot.exportFile(Fi) state."
+    },
+    "source_map_set_high_score_state_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_set_high_score_state",
+      "source_slice": "N2744",
+      "keys": {
+        "file_name_without_extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        Core.settings.put(\"hiscore\" + file.nameWithoutExtension() + tags.get(\"steamid\", \"\"), score);",
+          "rule": "File name without extension, precomputed from the map file.",
+          "used_by": [
+            "SourceMapState.source_map_set_high_score_state"
+          ]
+        },
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        Core.settings.put(\"hiscore\" + file.nameWithoutExtension() + tags.get(\"steamid\", \"\"), score);",
+          "rule": "Tag map; only the steamid entry is read, empty-string default.",
+          "used_by": [
+            "SourceMapState.source_map_set_high_score_state"
+          ]
+        },
+        "score": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "    public void setHighScore(int score){",
+          "rule": "Score written to settings.",
+          "used_by": [
+            "SourceMapState.source_map_set_high_score_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapSetHighScoreProof",
+      "rule": "Source-backed Map.setHighScore(int) state."
+    },
+    "source_map_set_high_score_state_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_set_high_score_state",
+      "source_slice": "N2744",
+      "keys": {
+        "settings_key": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        Core.settings.put(\"hiscore\" + file.nameWithoutExtension() + tags.get(\"steamid\", \"\"), score);",
+          "rule": "Built hiscore settings key.",
+          "used_by": [
+            "SourceMapState.source_map_set_high_score_state"
+          ]
+        },
+        "score": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        Core.settings.put(\"hiscore\" + file.nameWithoutExtension() + tags.get(\"steamid\", \"\"), score);",
+          "rule": "Score echoed for the put.",
+          "used_by": [
+            "SourceMapState.source_map_set_high_score_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        Core.settings.put(\"hiscore\" + file.nameWithoutExtension() + tags.get(\"steamid\", \"\"), score);",
+          "rule": "Settings put op descriptor.",
+          "used_by": [
+            "SourceMapState.source_map_set_high_score_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapSetHighScoreProof",
+      "rule": "Source-backed Map.setHighScore(int) state."
+    },
+    "source_map_apply_rules_state_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_apply_rules_state",
+      "source_slice": "N2744",
+      "keys": {
+        "mode": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "    public Rules applyRules(Gamemode mode){",
+          "rule": "Gamemode name whose defaults are applied to the fresh Rules.",
+          "used_by": [
+            "SourceMapState.source_map_apply_rules_state"
+          ]
+        },
+        "rules_result": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return rules(out);",
+          "rule": "Precomputed rules(out) callee result descriptor.",
+          "used_by": [
+            "SourceMapState.source_map_apply_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapApplyRulesProof",
+      "rule": "Source-backed Map.applyRules(Gamemode) state."
+    },
+    "source_map_apply_rules_state_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_apply_rules_state",
+      "source_slice": "N2744",
+      "keys": {
+        "mode": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        mode.apply(out);",
+          "rule": "Mode echoed.",
+          "used_by": [
+            "SourceMapState.source_map_apply_rules_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        mode.apply(out);",
+          "rule": "Ops in Java order: mode apply, then rules(out).",
+          "used_by": [
+            "SourceMapState.source_map_apply_rules_state"
+          ]
+        },
+        "rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return rules(out);",
+          "rule": "rules(out) result, identity kept.",
+          "used_by": [
+            "SourceMapState.source_map_apply_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapApplyRulesProof",
+      "rule": "Source-backed Map.applyRules(Gamemode) state."
+    },
+    "source_map_filters_state_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_filters_state",
+      "source_slice": "N2744",
+      "keys": {
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        if(tags.getInt(\"build\", -1) < 83 && tags.getInt(\"build\", -1) != -1 && tags.get(\"genfilters\", \"\").isEmpty()){",
+          "rule": "Tag map; build int and genfilters string are read with Java defaults.",
+          "used_by": [
+            "SourceMapState.source_map_filters_state"
+          ]
+        },
+        "read_filters_result": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return maps.readFilters(tags.get(\"genfilters\", \"\"));",
+          "rule": "Precomputed maps.readFilters callee result.",
+          "used_by": [
+            "SourceMapState.source_map_filters_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapFiltersProof",
+      "rule": "Source-backed Map.filters() state."
+    },
+    "source_map_filters_state_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_filters_state",
+      "source_slice": "N2744",
+      "keys": {
+        "filters": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "            return Seq.with();",
+          "rule": "Empty legacy list or the readFilters result.",
+          "used_by": [
+            "SourceMapState.source_map_filters_state"
+          ]
+        },
+        "legacy_empty": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        if(tags.getInt(\"build\", -1) < 83 && tags.getInt(\"build\", -1) != -1 && tags.get(\"genfilters\", \"\").isEmpty()){",
+          "rule": "Whether the legacy empty branch was taken.",
+          "used_by": [
+            "SourceMapState.source_map_filters_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return maps.readFilters(tags.get(\"genfilters\", \"\"));",
+          "rule": "readFilters op descriptor on the non-legacy branch.",
+          "used_by": [
+            "SourceMapState.source_map_filters_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapFiltersProof",
+      "rule": "Source-backed Map.filters() state."
+    },
+    "source_maps_remove_map_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_remove_map_state",
+      "source_slice": "N2744",
+      "keys": {
+        "maps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        maps.remove(map);",
+          "rule": "Map descriptor list.",
+          "used_by": [
+            "SourceMapsState.source_maps_remove_map_state"
+          ]
+        },
+        "map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public void removeMap(Map map){",
+          "rule": "Map descriptor with file and texture entries.",
+          "used_by": [
+            "SourceMapsState.source_maps_remove_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsRemoveMapProof",
+      "rule": "Source-backed Maps.removeMap(Map) state."
+    },
+    "source_maps_remove_map_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_remove_map_state",
+      "source_slice": "N2744",
+      "keys": {
+        "maps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        maps.remove(map);",
+          "rule": "Remaining maps after removal.",
+          "used_by": [
+            "SourceMapsState.source_maps_remove_map_state"
+          ]
+        },
+        "removed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        maps.remove(map);",
+          "rule": "Whether the map was present and removed.",
+          "used_by": [
+            "SourceMapsState.source_maps_remove_map_state"
+          ]
+        },
+        "texture_disposed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            map.texture.dispose();",
+          "rule": "Whether a texture was disposed.",
+          "used_by": [
+            "SourceMapsState.source_maps_remove_map_state"
+          ]
+        },
+        "map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            map.texture = null;",
+          "rule": "Map descriptor with texture nulled.",
+          "used_by": [
+            "SourceMapsState.source_maps_remove_map_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        map.file.delete();",
+          "rule": "Ops in Java order: dispose, null, remove, file delete.",
+          "used_by": [
+            "SourceMapsState.source_maps_remove_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsRemoveMapProof",
+      "rule": "Source-backed Maps.removeMap(Map) state."
+    },
+    "source_maps_queue_new_preview_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_queue_new_preview_state",
+      "source_slice": "N2744",
+      "keys": {
+        "preview_list": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        Core.app.post(() -> previewList.add(map));",
+          "rule": "Current preview list descriptors.",
+          "used_by": [
+            "SourceMapsState.source_maps_queue_new_preview_state"
+          ]
+        },
+        "map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public void queueNewPreview(Map map){",
+          "rule": "Map descriptor queued for preview.",
+          "used_by": [
+            "SourceMapsState.source_maps_queue_new_preview_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsQueueNewPreviewProof",
+      "rule": "Source-backed Maps.queueNewPreview(Map) state."
+    },
+    "source_maps_queue_new_preview_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_queue_new_preview_state",
+      "source_slice": "N2744",
+      "keys": {
+        "preview_list": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        Core.app.post(() -> previewList.add(map));",
+          "rule": "Preview list copy, add not yet applied.",
+          "used_by": [
+            "SourceMapsState.source_maps_queue_new_preview_state"
+          ]
+        },
+        "queued": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        Core.app.post(() -> previewList.add(map));",
+          "rule": "Queued map, identity kept.",
+          "used_by": [
+            "SourceMapsState.source_maps_queue_new_preview_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        Core.app.post(() -> previewList.add(map));",
+          "rule": "App post op descriptor.",
+          "used_by": [
+            "SourceMapsState.source_maps_queue_new_preview_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsQueueNewPreviewProof",
+      "rule": "Source-backed Maps.queueNewPreview(Map) state."
+    },
+    "source_maps_find_file_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_find_file_state",
+      "source_slice": "N2744",
+      "keys": {
+        "unsanitized_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        String name = Strings.sanitizeFilename(unsanitizedName);",
+          "rule": "Raw requested map name.",
+          "used_by": [
+            "SourceMapsState.source_maps_find_file_state"
+          ]
+        },
+        "custom_map_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            result = customMapDirectory.child(name + (index == 0 ? \"\" : \"_\" + index) + \".\" + mapExtension);",
+          "rule": "Custom map directory path descriptor.",
+          "used_by": [
+            "SourceMapsState.source_maps_find_file_state"
+          ]
+        },
+        "existing": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        while(result == null || result.exists()){",
+          "rule": "Existing child paths that force the index suffix.",
+          "used_by": [
+            "SourceMapsState.source_maps_find_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsFindFileProof",
+      "rule": "Source-backed Maps.findFile(String) state."
+    },
+    "source_maps_find_file_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_find_file_state",
+      "source_slice": "N2744",
+      "keys": {
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            result = customMapDirectory.child(name + (index == 0 ? \"\" : \"_\" + index) + \".\" + mapExtension);",
+          "rule": "Chosen child path.",
+          "used_by": [
+            "SourceMapsState.source_maps_find_file_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        String name = Strings.sanitizeFilename(unsanitizedName);",
+          "rule": "Sanitized base name.",
+          "used_by": [
+            "SourceMapsState.source_maps_find_file_state"
+          ]
+        },
+        "index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        while(result == null || result.exists()){",
+          "rule": "Index suffix used, 0 for none.",
+          "used_by": [
+            "SourceMapsState.source_maps_find_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsFindFileProof",
+      "rule": "Source-backed Maps.findFile(String) state."
     }
   },
   "version": 1
