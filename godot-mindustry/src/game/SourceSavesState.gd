@@ -65,6 +65,19 @@ static func source_saves_get_sector_file_state(save_dir: String, planet_name: St
 	return {"sector_file": save_dir + "/sector-" + planet_name + "-" + str(sector_id) + "." + extension}
 
 
+# Saves.addSave(String) (Saves.java:265-271, N2743):
+# Frame: getNextSlotFile and setName are ported siblings;
+# the slot is a descriptor Dictionary, appended to a copy
+# of saves, then slot.save is an op descriptor. Between
+# getSectorFile (249) and getNextSlotFile (284).
+static func source_saves_add_save_state(save_dir: String, extension: String, existing_files: Array, saves: Array, name: Variant) -> Dictionary:
+	var file: String = source_saves_get_next_slot_file_state(save_dir, extension, existing_files).get("file")
+	var slot: Dictionary = {"file": file, "name": name}
+	var settings_ops: Array = source_saves_save_slot_set_name_state(file, name).get("settings_ops")
+	var next_saves: Array = saves.duplicate()
+	next_saves.append(slot)
+	return {"slot": slot, "saves": next_saves, "settings_ops": settings_ops, "ops": [["set_name", file, name], ["add_to_saves", file], ["slot_save", file]]}
+
 # Saves.getNextSlotFile() (Saves.java:284-291, N2730):
 # Frame: exists-list precomputed, Fi.child by
 # concatenation. Between getSectorFile and
@@ -84,6 +97,23 @@ static func source_saves_get_save_slots_state(save_slot_ids: Array) -> Dictionar
 	return {"save_slots": save_slot_ids}
 
 
+# Saves.deleteAll() (Saves.java:297-303, N2743):
+# Frame: slot descriptors carry file + is_sector; GD
+# iterates a copy like saves.copy(), deletes every
+# non-sector slot, input list is not mutated. After
+# getSaveSlots (293).
+static func source_saves_delete_all_state(slots: Array) -> Dictionary:
+	var remaining: Array = []
+	var deleted: Array = []
+	var ops: Array = []
+	for slot in slots.duplicate():
+		if not slot.get("is_sector", false):
+			deleted.append(slot)
+			ops.append(["delete", slot.get("file")])
+		else:
+			remaining.append(slot)
+	return {"saves": remaining, "deleted": deleted, "ops": ops}
+
 # Saves.SaveSlot family (N2632, batch C8-31
 # SLOT-A14 -- Tier A). Fifteen accessors of
 # mindustry.game.Saves.SaveSlot (Saves.java:305):
@@ -97,6 +127,16 @@ static func source_saves_get_save_slots_state(save_slot_ids: Array) -> Dictionar
 # save object is read. Function order follows
 # the Java order within the family.
 
+
+# Saves.SaveSlot.save() (Saves.java:330-341, N2743):
+# Frame: SaveIO.save/getMeta and savePreview are op
+# descriptors, meta arrives precomputed with identity;
+# totalPlaytime is restored to the pre-save value, and
+# current becomes this slot only when is_game. Before
+# index (369) in Java order.
+static func source_saves_save_slot_save_state(slot: Dictionary, file: String, total_playtime: int, meta: Dictionary, is_game: bool, current: Variant) -> Dictionary:
+	var next_current: Variant = slot if is_game else current
+	return {"meta": meta, "current": next_current, "total_playtime": total_playtime, "ops": [["save_io_save", file], ["get_meta", file], ["save_preview", file]]}
 
 # Saves.SaveSlot.index() (Saves.java:369-371):
 #     private String index(){
@@ -169,6 +209,26 @@ static func source_saves_save_slot_get_date_state(formatted_date: String) -> Dic
 static func source_saves_save_slot_get_map_state(map_name: Variant) -> Dictionary:
 	return {"map": map_name}
 
+
+# Saves.SaveSlot.cautiousLoad(Runnable) (Saves.java:401-410, N2743):
+# Frame: GD filters meta_mods against the precomputed
+# installed list itself (removeAll semantics, duplicates
+# of missing mods kept); the confirm text joins missing
+# mods with newlines into the bundle template. Between
+# getMap (397) and getName (412).
+static func source_saves_save_slot_cautious_load_state(meta_mods: Array, installed_mods: Array, bundle_template: String) -> Dictionary:
+	var missing: Array = []
+	for mod_name in meta_mods:
+		if not installed_mods.has(mod_name):
+			missing.append(mod_name)
+	if not missing.is_empty():
+		var joined: String = ""
+		for i in missing.size():
+			if i > 0:
+				joined += "\n"
+			joined += str(missing[i])
+		return {"missing": missing, "confirmed": true, "ops": [["show_confirm", "@warning", bundle_template.replace("{0}", joined)]]}
+	return {"missing": missing, "confirmed": false, "ops": [["run"]]}
 
 # Saves.SaveSlot.getName() (Saves.java:412-414):
 #     public String getName(){
@@ -276,3 +336,30 @@ static func source_saves_save_slot_is_being_played_state(is_current: bool) -> Di
 # Frame: meta.tags is a plain tag map read; no live meta object is read.
 static func source_saves_save_slot_has_external_assets_state(has_external: bool) -> Dictionary:
 	return {"has_external_assets": has_external}
+
+# Saves.SaveSlot.importFile(Fi) (Saves.java:461-471, N2743):
+# Frame: copy and preview-delete are op descriptors; a
+# copy throw wraps as IOException and skips the preview
+# leg entirely, requested_preview resets only when a
+# preview existed. After hasExternalAssets (457).
+static func source_saves_save_slot_import_file_state(from_file: String, file: String, preview_file: String, preview_exists: bool, requested_preview: bool, copy_throws: bool, error: String) -> Dictionary:
+	var ops: Array = [["copy_to", from_file, file]]
+	if copy_throws:
+		return {"ops": ops, "requested_preview": requested_preview, "throws": true, "error": "IOException: " + error}
+	var next_requested: bool = requested_preview
+	if preview_exists:
+		next_requested = false
+		ops.append(["delete_preview", preview_file])
+	return {"ops": ops, "requested_preview": next_requested, "throws": false, "error": ""}
+
+
+# Saves.SaveSlot.exportFile(Fi) (Saves.java:473-485, N2743):
+# Frame: the embed-assets write branch needs both
+# is_being_played and has_external (Java short-circuit);
+# otherwise a plain copy op. A throw wraps as IOException.
+static func source_saves_save_slot_export_file_state(file: String, to_file: String, is_being_played: bool, has_external: bool, op_throws: bool, error: String) -> Dictionary:
+	var embed: bool = is_being_played and has_external
+	var ops: Array = [["save_io_write", to_file, true]] if embed else [["copy_to", file, to_file]]
+	if op_throws:
+		return {"ops": ops, "embed_assets": embed, "throws": true, "error": "IOException: " + error}
+	return {"ops": ops, "embed_assets": embed, "throws": false, "error": ""}

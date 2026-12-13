@@ -127032,6 +127032,282 @@
       ],
       "runtime_proof": "/root/C08SchematicsRemoveProof",
       "rule": "Source-backed Schematics.remove(Schematic) state."
+    },
+    "SourceSavesState.source_saves_add_save_state": {
+      "status": "active",
+      "source_slice": "N2743",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.addSave(String)",
+      "params": [
+        {
+          "name": "save_dir",
+          "type": "String",
+          "schema": "source_saves_add_save_state_input.save_dir"
+        },
+        {
+          "name": "extension",
+          "type": "String",
+          "schema": "source_saves_add_save_state_input.extension"
+        },
+        {
+          "name": "existing_files",
+          "type": "Array",
+          "schema": "source_saves_add_save_state_input.existing_files"
+        },
+        {
+          "name": "saves",
+          "type": "Array",
+          "schema": "source_saves_add_save_state_input.saves"
+        },
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_saves_add_save_state_input.name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "slot",
+        "saves",
+        "settings_ops",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_saves_add_save_registration",
+        "test_all_c08_saves_add_save_input_evidence_is_exact",
+        "test_saves_add_save_state",
+        "test_reference_graph_and_actual_c08_saves_add_save"
+      ],
+      "runtime_proof": "/root/C08SavesAddSaveProof",
+      "rule": "Source-backed Saves.addSave(String) state."
+    },
+    "SourceSavesState.source_saves_delete_all_state": {
+      "status": "active",
+      "source_slice": "N2743",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.deleteAll()",
+      "params": [
+        {
+          "name": "slots",
+          "type": "Array",
+          "schema": "source_saves_delete_all_state_input.slots"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "saves",
+        "deleted",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_saves_delete_all_registration",
+        "test_all_c08_saves_delete_all_input_evidence_is_exact",
+        "test_saves_delete_all_state",
+        "test_reference_graph_and_actual_c08_saves_delete_all"
+      ],
+      "runtime_proof": "/root/C08SavesDeleteAllProof",
+      "rule": "Source-backed Saves.deleteAll() state."
+    },
+    "SourceSavesState.source_saves_save_slot_save_state": {
+      "status": "active",
+      "source_slice": "N2743",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.SaveSlot.save()",
+      "params": [
+        {
+          "name": "slot",
+          "type": "Dictionary",
+          "schema": "source_saves_save_slot_save_state_input.slot"
+        },
+        {
+          "name": "file",
+          "type": "String",
+          "schema": "source_saves_save_slot_save_state_input.file"
+        },
+        {
+          "name": "total_playtime",
+          "type": "int",
+          "schema": "source_saves_save_slot_save_state_input.total_playtime"
+        },
+        {
+          "name": "meta",
+          "type": "Dictionary",
+          "schema": "source_saves_save_slot_save_state_input.meta"
+        },
+        {
+          "name": "is_game",
+          "type": "bool",
+          "schema": "source_saves_save_slot_save_state_input.is_game"
+        },
+        {
+          "name": "current",
+          "type": "Variant",
+          "schema": "source_saves_save_slot_save_state_input.current"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "meta",
+        "current",
+        "total_playtime",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_saves_save_slot_save_registration",
+        "test_all_c08_saves_save_slot_save_input_evidence_is_exact",
+        "test_saves_save_slot_save_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_save"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotSaveProof",
+      "rule": "Source-backed Saves.SaveSlot.save() state."
+    },
+    "SourceSavesState.source_saves_save_slot_cautious_load_state": {
+      "status": "active",
+      "source_slice": "N2743",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.SaveSlot.cautiousLoad(Runnable)",
+      "params": [
+        {
+          "name": "meta_mods",
+          "type": "Array",
+          "schema": "source_saves_save_slot_cautious_load_state_input.meta_mods"
+        },
+        {
+          "name": "installed_mods",
+          "type": "Array",
+          "schema": "source_saves_save_slot_cautious_load_state_input.installed_mods"
+        },
+        {
+          "name": "bundle_template",
+          "type": "String",
+          "schema": "source_saves_save_slot_cautious_load_state_input.bundle_template"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "missing",
+        "confirmed",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_saves_save_slot_cautious_load_registration",
+        "test_all_c08_saves_save_slot_cautious_load_input_evidence_is_exact",
+        "test_saves_save_slot_cautious_load_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_cautious_load"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotCautiousLoadProof",
+      "rule": "Source-backed Saves.SaveSlot.cautiousLoad(Runnable) state."
+    },
+    "SourceSavesState.source_saves_save_slot_import_file_state": {
+      "status": "active",
+      "source_slice": "N2743",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.SaveSlot.importFile(Fi)",
+      "params": [
+        {
+          "name": "from_file",
+          "type": "String",
+          "schema": "source_saves_save_slot_import_file_state_input.from_file"
+        },
+        {
+          "name": "file",
+          "type": "String",
+          "schema": "source_saves_save_slot_import_file_state_input.file"
+        },
+        {
+          "name": "preview_file",
+          "type": "String",
+          "schema": "source_saves_save_slot_import_file_state_input.preview_file"
+        },
+        {
+          "name": "preview_exists",
+          "type": "bool",
+          "schema": "source_saves_save_slot_import_file_state_input.preview_exists"
+        },
+        {
+          "name": "requested_preview",
+          "type": "bool",
+          "schema": "source_saves_save_slot_import_file_state_input.requested_preview"
+        },
+        {
+          "name": "copy_throws",
+          "type": "bool",
+          "schema": "source_saves_save_slot_import_file_state_input.copy_throws"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_saves_save_slot_import_file_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "requested_preview",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_saves_save_slot_import_file_registration",
+        "test_all_c08_saves_save_slot_import_file_input_evidence_is_exact",
+        "test_saves_save_slot_import_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_import_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotImportFileProof",
+      "rule": "Source-backed Saves.SaveSlot.importFile(Fi) state."
+    },
+    "SourceSavesState.source_saves_save_slot_export_file_state": {
+      "status": "active",
+      "source_slice": "N2743",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.SaveSlot.exportFile(Fi)",
+      "params": [
+        {
+          "name": "file",
+          "type": "String",
+          "schema": "source_saves_save_slot_export_file_state_input.file"
+        },
+        {
+          "name": "to_file",
+          "type": "String",
+          "schema": "source_saves_save_slot_export_file_state_input.to_file"
+        },
+        {
+          "name": "is_being_played",
+          "type": "bool",
+          "schema": "source_saves_save_slot_export_file_state_input.is_being_played"
+        },
+        {
+          "name": "has_external",
+          "type": "bool",
+          "schema": "source_saves_save_slot_export_file_state_input.has_external"
+        },
+        {
+          "name": "op_throws",
+          "type": "bool",
+          "schema": "source_saves_save_slot_export_file_state_input.op_throws"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_saves_save_slot_export_file_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "embed_assets",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_saves_save_slot_export_file_registration",
+        "test_all_c08_saves_save_slot_export_file_input_evidence_is_exact",
+        "test_saves_save_slot_export_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_export_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotExportFileProof",
+      "rule": "Source-backed Saves.SaveSlot.exportFile(Fi) state."
     }
   },
   "policy": {

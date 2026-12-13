@@ -333958,6 +333958,614 @@
       },
       "runtime_proof": "/root/C08SchematicsRemoveProof",
       "rule": "Source-backed Schematics.remove(Schematic) state."
+    },
+    "source_saves_add_save_state_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_add_save_state",
+      "source_slice": "N2743",
+      "keys": {
+        "save_dir": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        SaveSlot slot = new SaveSlot(getNextSlotFile());",
+          "rule": "Save directory path for the getNextSlotFile sibling.",
+          "used_by": [
+            "SourceSavesState.source_saves_add_save_state"
+          ]
+        },
+        "extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        SaveSlot slot = new SaveSlot(getNextSlotFile());",
+          "rule": "Save extension for the getNextSlotFile sibling.",
+          "used_by": [
+            "SourceSavesState.source_saves_add_save_state"
+          ]
+        },
+        "existing_files": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        SaveSlot slot = new SaveSlot(getNextSlotFile());",
+          "rule": "Precomputed exists-list of slot files.",
+          "used_by": [
+            "SourceSavesState.source_saves_add_save_state"
+          ]
+        },
+        "saves": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        saves.add(slot);",
+          "rule": "Current slot descriptors.",
+          "used_by": [
+            "SourceSavesState.source_saves_add_save_state"
+          ]
+        },
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        slot.setName(name);",
+          "rule": "Slot name, nullable like the Java String.",
+          "used_by": [
+            "SourceSavesState.source_saves_add_save_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesAddSaveProof",
+      "rule": "Source-backed Saves.addSave(String) state."
+    },
+    "source_saves_add_save_state_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_add_save_state",
+      "source_slice": "N2743",
+      "keys": {
+        "slot": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        return slot;",
+          "rule": "New slot descriptor, same object appended to saves.",
+          "used_by": [
+            "SourceSavesState.source_saves_add_save_state"
+          ]
+        },
+        "saves": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        saves.add(slot);",
+          "rule": "Slot list copy with the new slot appended.",
+          "used_by": [
+            "SourceSavesState.source_saves_add_save_state"
+          ]
+        },
+        "settings_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        slot.setName(name);",
+          "rule": "Settings put from the setName sibling.",
+          "used_by": [
+            "SourceSavesState.source_saves_add_save_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        slot.save();",
+          "rule": "set_name, add_to_saves, slot_save ops in Java order.",
+          "used_by": [
+            "SourceSavesState.source_saves_add_save_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesAddSaveProof",
+      "rule": "Source-backed Saves.addSave(String) state."
+    },
+    "source_saves_delete_all_state_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_delete_all_state",
+      "source_slice": "N2743",
+      "keys": {
+        "slots": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        for(SaveSlot slot : saves.copy()){",
+          "rule": "Slot descriptors with file and is_sector flag.",
+          "used_by": [
+            "SourceSavesState.source_saves_delete_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesDeleteAllProof",
+      "rule": "Source-backed Saves.deleteAll() state."
+    },
+    "source_saves_delete_all_state_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_delete_all_state",
+      "source_slice": "N2743",
+      "keys": {
+        "saves": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            if(!slot.isSector()){",
+          "rule": "Remaining sector slots after deletion.",
+          "used_by": [
+            "SourceSavesState.source_saves_delete_all_state"
+          ]
+        },
+        "deleted": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                slot.delete();",
+          "rule": "Deleted non-sector slots in iteration order.",
+          "used_by": [
+            "SourceSavesState.source_saves_delete_all_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                slot.delete();",
+          "rule": "Delete ops in Java iteration order.",
+          "used_by": [
+            "SourceSavesState.source_saves_delete_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesDeleteAllProof",
+      "rule": "Source-backed Saves.deleteAll() state."
+    },
+    "source_saves_save_slot_save_state_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_save_state",
+      "source_slice": "N2743",
+      "keys": {
+        "slot": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            if(state.isGame()){",
+          "rule": "This slot descriptor.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_save_state"
+          ]
+        },
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            SaveIO.save(file);",
+          "rule": "Slot file path.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_save_state"
+          ]
+        },
+        "total_playtime": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            long prev = totalPlaytime;",
+          "rule": "Playtime before save, restored after.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_save_state"
+          ]
+        },
+        "meta": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            meta = SaveIO.getMeta(file);",
+          "rule": "Precomputed SaveIO.getMeta result.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_save_state"
+          ]
+        },
+        "is_game": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            if(state.isGame()){",
+          "rule": "Precomputed state.isGame result.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_save_state"
+          ]
+        },
+        "current": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            if(state.isGame()){",
+          "rule": "Current slot before save, nullable.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_save_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotSaveProof",
+      "rule": "Source-backed Saves.SaveSlot.save() state."
+    },
+    "source_saves_save_slot_save_state_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_save_state",
+      "source_slice": "N2743",
+      "keys": {
+        "meta": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            meta = SaveIO.getMeta(file);",
+          "rule": "Meta assigned from getMeta, identity kept.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_save_state"
+          ]
+        },
+        "current": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            if(state.isGame()){",
+          "rule": "This slot when in game, else previous current.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_save_state"
+          ]
+        },
+        "total_playtime": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            totalPlaytime = prev;",
+          "rule": "Restored pre-save playtime.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_save_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            savePreview();",
+          "rule": "save_io_save, get_meta, save_preview ops in Java order.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_save_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotSaveProof",
+      "rule": "Source-backed Saves.SaveSlot.save() state."
+    },
+    "source_saves_save_slot_cautious_load_state_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_cautious_load_state",
+      "source_slice": "N2743",
+      "keys": {
+        "meta_mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            Seq<String> mods = Seq.with(getMods());",
+          "rule": "Mod strings recorded in meta.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_cautious_load_state"
+          ]
+        },
+        "installed_mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            mods.removeAll(Vars.mods.getModStrings());",
+          "rule": "Precomputed Vars.mods.getModStrings result.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_cautious_load_state"
+          ]
+        },
+        "bundle_template": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                ui.showConfirm(\"@warning\", Core.bundle.format(\"mod.missing\", mods.toString(\"\\n\")), run);",
+          "rule": "Precomputed mod.missing bundle template with {0}.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_cautious_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotCautiousLoadProof",
+      "rule": "Source-backed Saves.SaveSlot.cautiousLoad(Runnable) state."
+    },
+    "source_saves_save_slot_cautious_load_state_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_cautious_load_state",
+      "source_slice": "N2743",
+      "keys": {
+        "missing": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            mods.removeAll(Vars.mods.getModStrings());",
+          "rule": "Mods left after removing installed ones.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_cautious_load_state"
+          ]
+        },
+        "confirmed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            if(!mods.isEmpty()){",
+          "rule": "Whether the confirm dialog branch was taken.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_cautious_load_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                run.run();",
+          "rule": "show_confirm or run op.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_cautious_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotCautiousLoadProof",
+      "rule": "Source-backed Saves.SaveSlot.cautiousLoad(Runnable) state."
+    },
+    "source_saves_save_slot_import_file_state_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_import_file_state",
+      "source_slice": "N2743",
+      "keys": {
+        "from_file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                from.copyTo(file);",
+          "rule": "Source file path.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_import_file_state"
+          ]
+        },
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                from.copyTo(file);",
+          "rule": "Slot file path.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_import_file_state"
+          ]
+        },
+        "preview_file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                    previewFile().delete();",
+          "rule": "Precomputed previewFile path.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_import_file_state"
+          ]
+        },
+        "preview_exists": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                if(previewFile().exists()){",
+          "rule": "Precomputed previewFile().exists result.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_import_file_state"
+          ]
+        },
+        "requested_preview": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                    requestedPreview = false;",
+          "rule": "Requested-preview flag before import.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_import_file_state"
+          ]
+        },
+        "copy_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            }catch(Exception e){",
+          "rule": "Whether copyTo throws.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_import_file_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                throw new IOException(e);",
+          "rule": "Caught exception text.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_import_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotImportFileProof",
+      "rule": "Source-backed Saves.SaveSlot.importFile(Fi) state."
+    },
+    "source_saves_save_slot_import_file_state_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_import_file_state",
+      "source_slice": "N2743",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                from.copyTo(file);",
+          "rule": "copy_to then delete_preview ops in Java order.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_import_file_state"
+          ]
+        },
+        "requested_preview": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                    requestedPreview = false;",
+          "rule": "Reset only when a preview existed.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_import_file_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                throw new IOException(e);",
+          "rule": "Whether IOException propagates.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_import_file_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                throw new IOException(e);",
+          "rule": "Wrapped IOException text, empty on success.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_import_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotImportFileProof",
+      "rule": "Source-backed Saves.SaveSlot.importFile(Fi) state."
+    },
+    "source_saves_save_slot_export_file_state_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_export_file_state",
+      "source_slice": "N2743",
+      "keys": {
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                    file.copyTo(to);",
+          "rule": "Slot file path.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_export_file_state"
+          ]
+        },
+        "to_file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                    SaveIO.write(to, new SaveOptions(){{",
+          "rule": "Destination file path.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_export_file_state"
+          ]
+        },
+        "is_being_played": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                if(isBeingPlayed() && hasExternalAssets()){",
+          "rule": "Precomputed isBeingPlayed result.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_export_file_state"
+          ]
+        },
+        "has_external": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                if(isBeingPlayed() && hasExternalAssets()){",
+          "rule": "Precomputed hasExternalAssets result, short-circuited.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_export_file_state"
+          ]
+        },
+        "op_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            }catch(Exception e){",
+          "rule": "Whether the write/copy throws.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_export_file_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                throw new IOException(e);",
+          "rule": "Caught exception text.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_export_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotExportFileProof",
+      "rule": "Source-backed Saves.SaveSlot.exportFile(Fi) state."
+    },
+    "source_saves_save_slot_export_file_state_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_export_file_state",
+      "source_slice": "N2743",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                    file.copyTo(to);",
+          "rule": "save_io_write with embed flag, or copy_to op.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_export_file_state"
+          ]
+        },
+        "embed_assets": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                        embedAssets = true;",
+          "rule": "Whether the embed-assets branch was taken.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_export_file_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                throw new IOException(e);",
+          "rule": "Whether IOException propagates.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_export_file_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                throw new IOException(e);",
+          "rule": "Wrapped IOException text, empty on success.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_export_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotExportFileProof",
+      "rule": "Source-backed Saves.SaveSlot.exportFile(Fi) state."
     }
   },
   "version": 1

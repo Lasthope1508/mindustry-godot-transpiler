@@ -271338,6 +271338,806 @@
         "test_reference_graph_and_actual_c08_schematics_remove"
       ],
       "runtime_proof": "/root/C08SchematicsRemoveProof"
+    },
+    "source_saves_add_save_state_input.save_dir": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_add_save_state",
+      "godot_symbol": "source_saves_add_save_state_input.save_dir",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.addSave(String)",
+      "java_expr": "        SaveSlot slot = new SaveSlot(getNextSlotFile());",
+      "rule": "Save directory path for the getNextSlotFile sibling.",
+      "tests": [
+        "test_c08_saves_add_save_registration",
+        "test_all_c08_saves_add_save_input_evidence_is_exact",
+        "test_saves_add_save_state",
+        "test_reference_graph_and_actual_c08_saves_add_save"
+      ],
+      "runtime_proof": "/root/C08SavesAddSaveProof"
+    },
+    "source_saves_add_save_state_input.extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_add_save_state",
+      "godot_symbol": "source_saves_add_save_state_input.extension",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.addSave(String)",
+      "java_expr": "        SaveSlot slot = new SaveSlot(getNextSlotFile());",
+      "rule": "Save extension for the getNextSlotFile sibling.",
+      "tests": [
+        "test_c08_saves_add_save_registration",
+        "test_all_c08_saves_add_save_input_evidence_is_exact",
+        "test_saves_add_save_state",
+        "test_reference_graph_and_actual_c08_saves_add_save"
+      ],
+      "runtime_proof": "/root/C08SavesAddSaveProof"
+    },
+    "source_saves_add_save_state_input.existing_files": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_add_save_state",
+      "godot_symbol": "source_saves_add_save_state_input.existing_files",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.addSave(String)",
+      "java_expr": "        SaveSlot slot = new SaveSlot(getNextSlotFile());",
+      "rule": "Precomputed exists-list of slot files.",
+      "tests": [
+        "test_c08_saves_add_save_registration",
+        "test_all_c08_saves_add_save_input_evidence_is_exact",
+        "test_saves_add_save_state",
+        "test_reference_graph_and_actual_c08_saves_add_save"
+      ],
+      "runtime_proof": "/root/C08SavesAddSaveProof"
+    },
+    "source_saves_add_save_state_input.saves": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_add_save_state",
+      "godot_symbol": "source_saves_add_save_state_input.saves",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.addSave(String)",
+      "java_expr": "        saves.add(slot);",
+      "rule": "Current slot descriptors.",
+      "tests": [
+        "test_c08_saves_add_save_registration",
+        "test_all_c08_saves_add_save_input_evidence_is_exact",
+        "test_saves_add_save_state",
+        "test_reference_graph_and_actual_c08_saves_add_save"
+      ],
+      "runtime_proof": "/root/C08SavesAddSaveProof"
+    },
+    "source_saves_add_save_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_add_save_state",
+      "godot_symbol": "source_saves_add_save_state_input.name",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.addSave(String)",
+      "java_expr": "        slot.setName(name);",
+      "rule": "Slot name, nullable like the Java String.",
+      "tests": [
+        "test_c08_saves_add_save_registration",
+        "test_all_c08_saves_add_save_input_evidence_is_exact",
+        "test_saves_add_save_state",
+        "test_reference_graph_and_actual_c08_saves_add_save"
+      ],
+      "runtime_proof": "/root/C08SavesAddSaveProof"
+    },
+    "source_saves_add_save_state_result.slot": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_add_save_state",
+      "godot_symbol": "source_saves_add_save_state_result.slot",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.addSave(String)",
+      "java_expr": "        return slot;",
+      "rule": "New slot descriptor, same object appended to saves.",
+      "tests": [
+        "test_c08_saves_add_save_registration",
+        "test_all_c08_saves_add_save_input_evidence_is_exact",
+        "test_saves_add_save_state",
+        "test_reference_graph_and_actual_c08_saves_add_save"
+      ],
+      "runtime_proof": "/root/C08SavesAddSaveProof"
+    },
+    "source_saves_add_save_state_result.saves": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_add_save_state",
+      "godot_symbol": "source_saves_add_save_state_result.saves",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.addSave(String)",
+      "java_expr": "        saves.add(slot);",
+      "rule": "Slot list copy with the new slot appended.",
+      "tests": [
+        "test_c08_saves_add_save_registration",
+        "test_all_c08_saves_add_save_input_evidence_is_exact",
+        "test_saves_add_save_state",
+        "test_reference_graph_and_actual_c08_saves_add_save"
+      ],
+      "runtime_proof": "/root/C08SavesAddSaveProof"
+    },
+    "source_saves_add_save_state_result.settings_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_add_save_state",
+      "godot_symbol": "source_saves_add_save_state_result.settings_ops",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.addSave(String)",
+      "java_expr": "        slot.setName(name);",
+      "rule": "Settings put from the setName sibling.",
+      "tests": [
+        "test_c08_saves_add_save_registration",
+        "test_all_c08_saves_add_save_input_evidence_is_exact",
+        "test_saves_add_save_state",
+        "test_reference_graph_and_actual_c08_saves_add_save"
+      ],
+      "runtime_proof": "/root/C08SavesAddSaveProof"
+    },
+    "source_saves_add_save_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_add_save_state",
+      "godot_symbol": "source_saves_add_save_state_result.ops",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.addSave(String)",
+      "java_expr": "        slot.save();",
+      "rule": "set_name, add_to_saves, slot_save ops in Java order.",
+      "tests": [
+        "test_c08_saves_add_save_registration",
+        "test_all_c08_saves_add_save_input_evidence_is_exact",
+        "test_saves_add_save_state",
+        "test_reference_graph_and_actual_c08_saves_add_save"
+      ],
+      "runtime_proof": "/root/C08SavesAddSaveProof"
+    },
+    "source_saves_delete_all_state_input.slots": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_delete_all_state",
+      "godot_symbol": "source_saves_delete_all_state_input.slots",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.deleteAll()",
+      "java_expr": "        for(SaveSlot slot : saves.copy()){",
+      "rule": "Slot descriptors with file and is_sector flag.",
+      "tests": [
+        "test_c08_saves_delete_all_registration",
+        "test_all_c08_saves_delete_all_input_evidence_is_exact",
+        "test_saves_delete_all_state",
+        "test_reference_graph_and_actual_c08_saves_delete_all"
+      ],
+      "runtime_proof": "/root/C08SavesDeleteAllProof"
+    },
+    "source_saves_delete_all_state_result.saves": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_delete_all_state",
+      "godot_symbol": "source_saves_delete_all_state_result.saves",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.deleteAll()",
+      "java_expr": "            if(!slot.isSector()){",
+      "rule": "Remaining sector slots after deletion.",
+      "tests": [
+        "test_c08_saves_delete_all_registration",
+        "test_all_c08_saves_delete_all_input_evidence_is_exact",
+        "test_saves_delete_all_state",
+        "test_reference_graph_and_actual_c08_saves_delete_all"
+      ],
+      "runtime_proof": "/root/C08SavesDeleteAllProof"
+    },
+    "source_saves_delete_all_state_result.deleted": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_delete_all_state",
+      "godot_symbol": "source_saves_delete_all_state_result.deleted",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.deleteAll()",
+      "java_expr": "                slot.delete();",
+      "rule": "Deleted non-sector slots in iteration order.",
+      "tests": [
+        "test_c08_saves_delete_all_registration",
+        "test_all_c08_saves_delete_all_input_evidence_is_exact",
+        "test_saves_delete_all_state",
+        "test_reference_graph_and_actual_c08_saves_delete_all"
+      ],
+      "runtime_proof": "/root/C08SavesDeleteAllProof"
+    },
+    "source_saves_delete_all_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_delete_all_state",
+      "godot_symbol": "source_saves_delete_all_state_result.ops",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.deleteAll()",
+      "java_expr": "                slot.delete();",
+      "rule": "Delete ops in Java iteration order.",
+      "tests": [
+        "test_c08_saves_delete_all_registration",
+        "test_all_c08_saves_delete_all_input_evidence_is_exact",
+        "test_saves_delete_all_state",
+        "test_reference_graph_and_actual_c08_saves_delete_all"
+      ],
+      "runtime_proof": "/root/C08SavesDeleteAllProof"
+    },
+    "source_saves_save_slot_save_state_input.slot": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_save_state",
+      "godot_symbol": "source_saves_save_slot_save_state_input.slot",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.save()",
+      "java_expr": "            if(state.isGame()){",
+      "rule": "This slot descriptor.",
+      "tests": [
+        "test_c08_saves_save_slot_save_registration",
+        "test_all_c08_saves_save_slot_save_input_evidence_is_exact",
+        "test_saves_save_slot_save_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_save"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotSaveProof"
+    },
+    "source_saves_save_slot_save_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_save_state",
+      "godot_symbol": "source_saves_save_slot_save_state_input.file",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.save()",
+      "java_expr": "            SaveIO.save(file);",
+      "rule": "Slot file path.",
+      "tests": [
+        "test_c08_saves_save_slot_save_registration",
+        "test_all_c08_saves_save_slot_save_input_evidence_is_exact",
+        "test_saves_save_slot_save_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_save"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotSaveProof"
+    },
+    "source_saves_save_slot_save_state_input.total_playtime": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_save_state",
+      "godot_symbol": "source_saves_save_slot_save_state_input.total_playtime",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.save()",
+      "java_expr": "            long prev = totalPlaytime;",
+      "rule": "Playtime before save, restored after.",
+      "tests": [
+        "test_c08_saves_save_slot_save_registration",
+        "test_all_c08_saves_save_slot_save_input_evidence_is_exact",
+        "test_saves_save_slot_save_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_save"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotSaveProof"
+    },
+    "source_saves_save_slot_save_state_input.meta": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_save_state",
+      "godot_symbol": "source_saves_save_slot_save_state_input.meta",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.save()",
+      "java_expr": "            meta = SaveIO.getMeta(file);",
+      "rule": "Precomputed SaveIO.getMeta result.",
+      "tests": [
+        "test_c08_saves_save_slot_save_registration",
+        "test_all_c08_saves_save_slot_save_input_evidence_is_exact",
+        "test_saves_save_slot_save_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_save"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotSaveProof"
+    },
+    "source_saves_save_slot_save_state_input.is_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_save_state",
+      "godot_symbol": "source_saves_save_slot_save_state_input.is_game",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.save()",
+      "java_expr": "            if(state.isGame()){",
+      "rule": "Precomputed state.isGame result.",
+      "tests": [
+        "test_c08_saves_save_slot_save_registration",
+        "test_all_c08_saves_save_slot_save_input_evidence_is_exact",
+        "test_saves_save_slot_save_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_save"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotSaveProof"
+    },
+    "source_saves_save_slot_save_state_input.current": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_save_state",
+      "godot_symbol": "source_saves_save_slot_save_state_input.current",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.save()",
+      "java_expr": "            if(state.isGame()){",
+      "rule": "Current slot before save, nullable.",
+      "tests": [
+        "test_c08_saves_save_slot_save_registration",
+        "test_all_c08_saves_save_slot_save_input_evidence_is_exact",
+        "test_saves_save_slot_save_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_save"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotSaveProof"
+    },
+    "source_saves_save_slot_save_state_result.meta": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_save_state",
+      "godot_symbol": "source_saves_save_slot_save_state_result.meta",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.save()",
+      "java_expr": "            meta = SaveIO.getMeta(file);",
+      "rule": "Meta assigned from getMeta, identity kept.",
+      "tests": [
+        "test_c08_saves_save_slot_save_registration",
+        "test_all_c08_saves_save_slot_save_input_evidence_is_exact",
+        "test_saves_save_slot_save_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_save"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotSaveProof"
+    },
+    "source_saves_save_slot_save_state_result.current": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_save_state",
+      "godot_symbol": "source_saves_save_slot_save_state_result.current",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.save()",
+      "java_expr": "            if(state.isGame()){",
+      "rule": "This slot when in game, else previous current.",
+      "tests": [
+        "test_c08_saves_save_slot_save_registration",
+        "test_all_c08_saves_save_slot_save_input_evidence_is_exact",
+        "test_saves_save_slot_save_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_save"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotSaveProof"
+    },
+    "source_saves_save_slot_save_state_result.total_playtime": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_save_state",
+      "godot_symbol": "source_saves_save_slot_save_state_result.total_playtime",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.save()",
+      "java_expr": "            totalPlaytime = prev;",
+      "rule": "Restored pre-save playtime.",
+      "tests": [
+        "test_c08_saves_save_slot_save_registration",
+        "test_all_c08_saves_save_slot_save_input_evidence_is_exact",
+        "test_saves_save_slot_save_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_save"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotSaveProof"
+    },
+    "source_saves_save_slot_save_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_save_state",
+      "godot_symbol": "source_saves_save_slot_save_state_result.ops",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.save()",
+      "java_expr": "            savePreview();",
+      "rule": "save_io_save, get_meta, save_preview ops in Java order.",
+      "tests": [
+        "test_c08_saves_save_slot_save_registration",
+        "test_all_c08_saves_save_slot_save_input_evidence_is_exact",
+        "test_saves_save_slot_save_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_save"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotSaveProof"
+    },
+    "source_saves_save_slot_cautious_load_state_input.meta_mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_cautious_load_state",
+      "godot_symbol": "source_saves_save_slot_cautious_load_state_input.meta_mods",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.cautiousLoad(Runnable)",
+      "java_expr": "            Seq<String> mods = Seq.with(getMods());",
+      "rule": "Mod strings recorded in meta.",
+      "tests": [
+        "test_c08_saves_save_slot_cautious_load_registration",
+        "test_all_c08_saves_save_slot_cautious_load_input_evidence_is_exact",
+        "test_saves_save_slot_cautious_load_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_cautious_load"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotCautiousLoadProof"
+    },
+    "source_saves_save_slot_cautious_load_state_input.installed_mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_cautious_load_state",
+      "godot_symbol": "source_saves_save_slot_cautious_load_state_input.installed_mods",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.cautiousLoad(Runnable)",
+      "java_expr": "            mods.removeAll(Vars.mods.getModStrings());",
+      "rule": "Precomputed Vars.mods.getModStrings result.",
+      "tests": [
+        "test_c08_saves_save_slot_cautious_load_registration",
+        "test_all_c08_saves_save_slot_cautious_load_input_evidence_is_exact",
+        "test_saves_save_slot_cautious_load_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_cautious_load"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotCautiousLoadProof"
+    },
+    "source_saves_save_slot_cautious_load_state_input.bundle_template": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_cautious_load_state",
+      "godot_symbol": "source_saves_save_slot_cautious_load_state_input.bundle_template",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.cautiousLoad(Runnable)",
+      "java_expr": "                ui.showConfirm(\"@warning\", Core.bundle.format(\"mod.missing\", mods.toString(\"\\n\")), run);",
+      "rule": "Precomputed mod.missing bundle template with {0}.",
+      "tests": [
+        "test_c08_saves_save_slot_cautious_load_registration",
+        "test_all_c08_saves_save_slot_cautious_load_input_evidence_is_exact",
+        "test_saves_save_slot_cautious_load_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_cautious_load"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotCautiousLoadProof"
+    },
+    "source_saves_save_slot_cautious_load_state_result.missing": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_cautious_load_state",
+      "godot_symbol": "source_saves_save_slot_cautious_load_state_result.missing",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.cautiousLoad(Runnable)",
+      "java_expr": "            mods.removeAll(Vars.mods.getModStrings());",
+      "rule": "Mods left after removing installed ones.",
+      "tests": [
+        "test_c08_saves_save_slot_cautious_load_registration",
+        "test_all_c08_saves_save_slot_cautious_load_input_evidence_is_exact",
+        "test_saves_save_slot_cautious_load_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_cautious_load"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotCautiousLoadProof"
+    },
+    "source_saves_save_slot_cautious_load_state_result.confirmed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_cautious_load_state",
+      "godot_symbol": "source_saves_save_slot_cautious_load_state_result.confirmed",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.cautiousLoad(Runnable)",
+      "java_expr": "            if(!mods.isEmpty()){",
+      "rule": "Whether the confirm dialog branch was taken.",
+      "tests": [
+        "test_c08_saves_save_slot_cautious_load_registration",
+        "test_all_c08_saves_save_slot_cautious_load_input_evidence_is_exact",
+        "test_saves_save_slot_cautious_load_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_cautious_load"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotCautiousLoadProof"
+    },
+    "source_saves_save_slot_cautious_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_cautious_load_state",
+      "godot_symbol": "source_saves_save_slot_cautious_load_state_result.ops",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.cautiousLoad(Runnable)",
+      "java_expr": "                run.run();",
+      "rule": "show_confirm or run op.",
+      "tests": [
+        "test_c08_saves_save_slot_cautious_load_registration",
+        "test_all_c08_saves_save_slot_cautious_load_input_evidence_is_exact",
+        "test_saves_save_slot_cautious_load_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_cautious_load"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotCautiousLoadProof"
+    },
+    "source_saves_save_slot_import_file_state_input.from_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_import_file_state",
+      "godot_symbol": "source_saves_save_slot_import_file_state_input.from_file",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.importFile(Fi)",
+      "java_expr": "                from.copyTo(file);",
+      "rule": "Source file path.",
+      "tests": [
+        "test_c08_saves_save_slot_import_file_registration",
+        "test_all_c08_saves_save_slot_import_file_input_evidence_is_exact",
+        "test_saves_save_slot_import_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_import_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotImportFileProof"
+    },
+    "source_saves_save_slot_import_file_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_import_file_state",
+      "godot_symbol": "source_saves_save_slot_import_file_state_input.file",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.importFile(Fi)",
+      "java_expr": "                from.copyTo(file);",
+      "rule": "Slot file path.",
+      "tests": [
+        "test_c08_saves_save_slot_import_file_registration",
+        "test_all_c08_saves_save_slot_import_file_input_evidence_is_exact",
+        "test_saves_save_slot_import_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_import_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotImportFileProof"
+    },
+    "source_saves_save_slot_import_file_state_input.preview_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_import_file_state",
+      "godot_symbol": "source_saves_save_slot_import_file_state_input.preview_file",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.importFile(Fi)",
+      "java_expr": "                    previewFile().delete();",
+      "rule": "Precomputed previewFile path.",
+      "tests": [
+        "test_c08_saves_save_slot_import_file_registration",
+        "test_all_c08_saves_save_slot_import_file_input_evidence_is_exact",
+        "test_saves_save_slot_import_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_import_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotImportFileProof"
+    },
+    "source_saves_save_slot_import_file_state_input.preview_exists": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_import_file_state",
+      "godot_symbol": "source_saves_save_slot_import_file_state_input.preview_exists",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.importFile(Fi)",
+      "java_expr": "                if(previewFile().exists()){",
+      "rule": "Precomputed previewFile().exists result.",
+      "tests": [
+        "test_c08_saves_save_slot_import_file_registration",
+        "test_all_c08_saves_save_slot_import_file_input_evidence_is_exact",
+        "test_saves_save_slot_import_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_import_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotImportFileProof"
+    },
+    "source_saves_save_slot_import_file_state_input.requested_preview": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_import_file_state",
+      "godot_symbol": "source_saves_save_slot_import_file_state_input.requested_preview",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.importFile(Fi)",
+      "java_expr": "                    requestedPreview = false;",
+      "rule": "Requested-preview flag before import.",
+      "tests": [
+        "test_c08_saves_save_slot_import_file_registration",
+        "test_all_c08_saves_save_slot_import_file_input_evidence_is_exact",
+        "test_saves_save_slot_import_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_import_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotImportFileProof"
+    },
+    "source_saves_save_slot_import_file_state_input.copy_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_import_file_state",
+      "godot_symbol": "source_saves_save_slot_import_file_state_input.copy_throws",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.importFile(Fi)",
+      "java_expr": "            }catch(Exception e){",
+      "rule": "Whether copyTo throws.",
+      "tests": [
+        "test_c08_saves_save_slot_import_file_registration",
+        "test_all_c08_saves_save_slot_import_file_input_evidence_is_exact",
+        "test_saves_save_slot_import_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_import_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotImportFileProof"
+    },
+    "source_saves_save_slot_import_file_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_import_file_state",
+      "godot_symbol": "source_saves_save_slot_import_file_state_input.error",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.importFile(Fi)",
+      "java_expr": "                throw new IOException(e);",
+      "rule": "Caught exception text.",
+      "tests": [
+        "test_c08_saves_save_slot_import_file_registration",
+        "test_all_c08_saves_save_slot_import_file_input_evidence_is_exact",
+        "test_saves_save_slot_import_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_import_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotImportFileProof"
+    },
+    "source_saves_save_slot_import_file_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_import_file_state",
+      "godot_symbol": "source_saves_save_slot_import_file_state_result.ops",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.importFile(Fi)",
+      "java_expr": "                from.copyTo(file);",
+      "rule": "copy_to then delete_preview ops in Java order.",
+      "tests": [
+        "test_c08_saves_save_slot_import_file_registration",
+        "test_all_c08_saves_save_slot_import_file_input_evidence_is_exact",
+        "test_saves_save_slot_import_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_import_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotImportFileProof"
+    },
+    "source_saves_save_slot_import_file_state_result.requested_preview": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_import_file_state",
+      "godot_symbol": "source_saves_save_slot_import_file_state_result.requested_preview",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.importFile(Fi)",
+      "java_expr": "                    requestedPreview = false;",
+      "rule": "Reset only when a preview existed.",
+      "tests": [
+        "test_c08_saves_save_slot_import_file_registration",
+        "test_all_c08_saves_save_slot_import_file_input_evidence_is_exact",
+        "test_saves_save_slot_import_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_import_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotImportFileProof"
+    },
+    "source_saves_save_slot_import_file_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_import_file_state",
+      "godot_symbol": "source_saves_save_slot_import_file_state_result.throws",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.importFile(Fi)",
+      "java_expr": "                throw new IOException(e);",
+      "rule": "Whether IOException propagates.",
+      "tests": [
+        "test_c08_saves_save_slot_import_file_registration",
+        "test_all_c08_saves_save_slot_import_file_input_evidence_is_exact",
+        "test_saves_save_slot_import_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_import_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotImportFileProof"
+    },
+    "source_saves_save_slot_import_file_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_import_file_state",
+      "godot_symbol": "source_saves_save_slot_import_file_state_result.error",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.importFile(Fi)",
+      "java_expr": "                throw new IOException(e);",
+      "rule": "Wrapped IOException text, empty on success.",
+      "tests": [
+        "test_c08_saves_save_slot_import_file_registration",
+        "test_all_c08_saves_save_slot_import_file_input_evidence_is_exact",
+        "test_saves_save_slot_import_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_import_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotImportFileProof"
+    },
+    "source_saves_save_slot_export_file_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_export_file_state",
+      "godot_symbol": "source_saves_save_slot_export_file_state_input.file",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.exportFile(Fi)",
+      "java_expr": "                    file.copyTo(to);",
+      "rule": "Slot file path.",
+      "tests": [
+        "test_c08_saves_save_slot_export_file_registration",
+        "test_all_c08_saves_save_slot_export_file_input_evidence_is_exact",
+        "test_saves_save_slot_export_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_export_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotExportFileProof"
+    },
+    "source_saves_save_slot_export_file_state_input.to_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_export_file_state",
+      "godot_symbol": "source_saves_save_slot_export_file_state_input.to_file",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.exportFile(Fi)",
+      "java_expr": "                    SaveIO.write(to, new SaveOptions(){{",
+      "rule": "Destination file path.",
+      "tests": [
+        "test_c08_saves_save_slot_export_file_registration",
+        "test_all_c08_saves_save_slot_export_file_input_evidence_is_exact",
+        "test_saves_save_slot_export_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_export_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotExportFileProof"
+    },
+    "source_saves_save_slot_export_file_state_input.is_being_played": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_export_file_state",
+      "godot_symbol": "source_saves_save_slot_export_file_state_input.is_being_played",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.exportFile(Fi)",
+      "java_expr": "                if(isBeingPlayed() && hasExternalAssets()){",
+      "rule": "Precomputed isBeingPlayed result.",
+      "tests": [
+        "test_c08_saves_save_slot_export_file_registration",
+        "test_all_c08_saves_save_slot_export_file_input_evidence_is_exact",
+        "test_saves_save_slot_export_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_export_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotExportFileProof"
+    },
+    "source_saves_save_slot_export_file_state_input.has_external": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_export_file_state",
+      "godot_symbol": "source_saves_save_slot_export_file_state_input.has_external",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.exportFile(Fi)",
+      "java_expr": "                if(isBeingPlayed() && hasExternalAssets()){",
+      "rule": "Precomputed hasExternalAssets result, short-circuited.",
+      "tests": [
+        "test_c08_saves_save_slot_export_file_registration",
+        "test_all_c08_saves_save_slot_export_file_input_evidence_is_exact",
+        "test_saves_save_slot_export_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_export_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotExportFileProof"
+    },
+    "source_saves_save_slot_export_file_state_input.op_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_export_file_state",
+      "godot_symbol": "source_saves_save_slot_export_file_state_input.op_throws",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.exportFile(Fi)",
+      "java_expr": "            }catch(Exception e){",
+      "rule": "Whether the write/copy throws.",
+      "tests": [
+        "test_c08_saves_save_slot_export_file_registration",
+        "test_all_c08_saves_save_slot_export_file_input_evidence_is_exact",
+        "test_saves_save_slot_export_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_export_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotExportFileProof"
+    },
+    "source_saves_save_slot_export_file_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_export_file_state",
+      "godot_symbol": "source_saves_save_slot_export_file_state_input.error",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.exportFile(Fi)",
+      "java_expr": "                throw new IOException(e);",
+      "rule": "Caught exception text.",
+      "tests": [
+        "test_c08_saves_save_slot_export_file_registration",
+        "test_all_c08_saves_save_slot_export_file_input_evidence_is_exact",
+        "test_saves_save_slot_export_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_export_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotExportFileProof"
+    },
+    "source_saves_save_slot_export_file_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_export_file_state",
+      "godot_symbol": "source_saves_save_slot_export_file_state_result.ops",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.exportFile(Fi)",
+      "java_expr": "                    file.copyTo(to);",
+      "rule": "save_io_write with embed flag, or copy_to op.",
+      "tests": [
+        "test_c08_saves_save_slot_export_file_registration",
+        "test_all_c08_saves_save_slot_export_file_input_evidence_is_exact",
+        "test_saves_save_slot_export_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_export_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotExportFileProof"
+    },
+    "source_saves_save_slot_export_file_state_result.embed_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_export_file_state",
+      "godot_symbol": "source_saves_save_slot_export_file_state_result.embed_assets",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.exportFile(Fi)",
+      "java_expr": "                        embedAssets = true;",
+      "rule": "Whether the embed-assets branch was taken.",
+      "tests": [
+        "test_c08_saves_save_slot_export_file_registration",
+        "test_all_c08_saves_save_slot_export_file_input_evidence_is_exact",
+        "test_saves_save_slot_export_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_export_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotExportFileProof"
+    },
+    "source_saves_save_slot_export_file_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_export_file_state",
+      "godot_symbol": "source_saves_save_slot_export_file_state_result.throws",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.exportFile(Fi)",
+      "java_expr": "                throw new IOException(e);",
+      "rule": "Whether IOException propagates.",
+      "tests": [
+        "test_c08_saves_save_slot_export_file_registration",
+        "test_all_c08_saves_save_slot_export_file_input_evidence_is_exact",
+        "test_saves_save_slot_export_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_export_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotExportFileProof"
+    },
+    "source_saves_save_slot_export_file_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_export_file_state",
+      "godot_symbol": "source_saves_save_slot_export_file_state_result.error",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.exportFile(Fi)",
+      "java_expr": "                throw new IOException(e);",
+      "rule": "Wrapped IOException text, empty on success.",
+      "tests": [
+        "test_c08_saves_save_slot_export_file_registration",
+        "test_all_c08_saves_save_slot_export_file_input_evidence_is_exact",
+        "test_saves_save_slot_export_file_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_export_file"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotExportFileProof"
     }
   },
   "version": 1
