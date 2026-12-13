@@ -129247,6 +129247,141 @@
       ],
       "runtime_proof": "/root/C08ControlPlayNewSectorFullProof",
       "rule": "Source-backed Control.playNewSector(Sector, Sector, WorldReloader, WorldParams, Runnable) state from Control.java."
+    },
+    "SourceNetState.source_net_server_vote_session_vote_state": {
+      "status": "active",
+      "source_slice": "N2753",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.VoteSession.vote(Player, int)",
+      "params": [
+        {
+          "name": "voted",
+          "type": "Dictionary",
+          "schema": "source_net_server_vote_session_vote_state_input.voted"
+        },
+        {
+          "name": "votes",
+          "type": "int",
+          "schema": "source_net_server_vote_session_vote_state_input.votes"
+        },
+        {
+          "name": "player_uuid",
+          "type": "String",
+          "schema": "source_net_server_vote_session_vote_state_input.player_uuid"
+        },
+        {
+          "name": "player_last_ip",
+          "type": "String",
+          "schema": "source_net_server_vote_session_vote_state_input.player_last_ip"
+        },
+        {
+          "name": "player_name",
+          "type": "String",
+          "schema": "source_net_server_vote_session_vote_state_input.player_name"
+        },
+        {
+          "name": "target_name",
+          "type": "String",
+          "schema": "source_net_server_vote_session_vote_state_input.target_name"
+        },
+        {
+          "name": "target_uuid",
+          "type": "String",
+          "schema": "source_net_server_vote_session_vote_state_input.target_uuid"
+        },
+        {
+          "name": "d",
+          "type": "int",
+          "schema": "source_net_server_vote_session_vote_state_input.d"
+        },
+        {
+          "name": "player_count",
+          "type": "int",
+          "schema": "source_net_server_vote_session_vote_state_input.player_count"
+        },
+        {
+          "name": "players",
+          "type": "Array",
+          "schema": "source_net_server_vote_session_vote_state_input.players"
+        },
+        {
+          "name": "kick_duration",
+          "type": "int",
+          "schema": "source_net_server_vote_session_vote_state_input.kick_duration"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "voted",
+        "votes",
+        "message",
+        "passed",
+        "ops",
+        "currently_kicking_cleared",
+        "task_cancelled"
+      ],
+      "tests": [
+        "test_c08_net_server_vote_session_vote_registration",
+        "test_all_c08_net_server_vote_session_vote_input_evidence_is_exact",
+        "test_net_server_vote_session_vote_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_vote"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof",
+      "rule": "Source-backed NetServer.VoteSession.vote(Player, int) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_vote_session_check_pass_state": {
+      "status": "active",
+      "source_slice": "N2753",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.VoteSession.checkPass()",
+      "params": [
+        {
+          "name": "votes",
+          "type": "int",
+          "schema": "source_net_server_vote_session_check_pass_state_input.votes"
+        },
+        {
+          "name": "player_count",
+          "type": "int",
+          "schema": "source_net_server_vote_session_check_pass_state_input.player_count"
+        },
+        {
+          "name": "target_name",
+          "type": "String",
+          "schema": "source_net_server_vote_session_check_pass_state_input.target_name"
+        },
+        {
+          "name": "target_uuid",
+          "type": "String",
+          "schema": "source_net_server_vote_session_check_pass_state_input.target_uuid"
+        },
+        {
+          "name": "players",
+          "type": "Array",
+          "schema": "source_net_server_vote_session_check_pass_state_input.players"
+        },
+        {
+          "name": "kick_duration",
+          "type": "int",
+          "schema": "source_net_server_vote_session_check_pass_state_input.kick_duration"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "passed",
+        "message",
+        "ops",
+        "currently_kicking_cleared",
+        "task_cancelled"
+      ],
+      "tests": [
+        "test_c08_net_server_vote_session_check_pass_registration",
+        "test_all_c08_net_server_vote_session_check_pass_input_evidence_is_exact",
+        "test_net_server_vote_session_check_pass_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_check_pass"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionCheckPassProof",
+      "rule": "Source-backed NetServer.VoteSession.checkPass() state from NetServer.java."
     }
   },
   "policy": {

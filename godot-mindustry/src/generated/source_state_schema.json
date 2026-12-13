@@ -338254,6 +338254,332 @@
       },
       "runtime_proof": "/root/C08ControlPlayNewSectorFullProof",
       "rule": "Source-backed Control.playNewSector(Sector, Sector, WorldReloader, WorldParams, Runnable) state from Control.java."
+    },
+    "source_net_server_vote_session_vote_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "source_slice": "N2753",
+      "keys": {
+        "voted": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        ObjectIntMap<String> voted = new ObjectIntMap<>();",
+          "rule": "Session voted map keyed by uuid and lastIP strings.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_vote_state"
+          ]
+        },
+        "votes": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        int votes;",
+          "rule": "Current vote total before this vote.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_vote_state"
+          ]
+        },
+        "player_uuid": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            int lastVote = voted.get(player.uuid(), 0) | voted.get(admins.getInfo(player.uuid()).lastIP, 0);",
+          "rule": "Voting player uuid key.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_vote_state"
+          ]
+        },
+        "player_last_ip": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            int lastVote = voted.get(player.uuid(), 0) | voted.get(admins.getInfo(player.uuid()).lastIP, 0);",
+          "rule": "Voting player lastIP key from admins.getInfo.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_vote_state"
+          ]
+        },
+        "player_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            player.name, target.name, votes, votesRequired()));",
+          "rule": "Voting player name for the message.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_vote_state"
+          ]
+        },
+        "target_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            player.name, target.name, votes, votesRequired()));",
+          "rule": "Target player name for the message.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_vote_state"
+          ]
+        },
+        "target_uuid": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                Groups.player.each(p -> p.uuid().equals(target.uuid()), p -> p.kick(KickReason.vote, kickDuration * 1000));",
+          "rule": "Target uuid for the checkPass delegate kick matching.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_vote_state"
+          ]
+        },
+        "d": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        void vote(Player player, int d){",
+          "rule": "Vote delta, typically 1 or -1.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_vote_state"
+          ]
+        },
+        "player_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            player.name, target.name, votes, votesRequired()));",
+          "rule": "Groups.player.size() for the votesRequired sibling delegate.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_vote_state"
+          ]
+        },
+        "players": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                Groups.player.each(p -> p.uuid().equals(target.uuid()), p -> p.kick(KickReason.vote, kickDuration * 1000));",
+          "rule": "Player uuid list for the checkPass delegate.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_vote_state"
+          ]
+        },
+        "kick_duration": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                Groups.player.each(p -> p.uuid().equals(target.uuid()), p -> p.kick(KickReason.vote, kickDuration * 1000));",
+          "rule": "kickDuration seconds for the checkPass delegate.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_vote_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof",
+      "rule": "Source-backed NetServer.VoteSession.vote(Player, int) state from NetServer.java."
+    },
+    "source_net_server_vote_session_vote_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "source_slice": "N2753",
+      "keys": {
+        "voted": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            voted.put(player.uuid(), d);",
+          "rule": "Updated voted map copy with both keys storing d.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_vote_state"
+          ]
+        },
+        "votes": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            votes += d;",
+          "rule": "Vote total after subtracting lastVote and adding d.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_vote_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            Call.sendMessage(Strings.format(\"[lightgray]@[lightgray] has voted on kicking[orange] @[lightgray].[accent] (@/@)\\n[lightgray]Type[orange] /vote <y/n>[] to agree.\",",
+          "rule": "Vote message text built in GD.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_vote_state"
+          ]
+        },
+        "passed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            checkPass();",
+          "rule": "checkPass delegate result.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_vote_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            checkPass();",
+          "rule": "Kick ops from the checkPass delegate.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_vote_state"
+          ]
+        },
+        "currently_kicking_cleared": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            checkPass();",
+          "rule": "currentlyKicking cleared flag from the checkPass delegate.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_vote_state"
+          ]
+        },
+        "task_cancelled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            checkPass();",
+          "rule": "Task cancel flag from the checkPass delegate.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_vote_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof",
+      "rule": "Source-backed NetServer.VoteSession.vote(Player, int) state from NetServer.java."
+    },
+    "source_net_server_vote_session_check_pass_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_vote_session_check_pass_state",
+      "source_slice": "N2753",
+      "keys": {
+        "votes": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        int votes;",
+          "rule": "Current vote total.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_check_pass_state"
+          ]
+        },
+        "player_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            if(votes >= votesRequired()){",
+          "rule": "Groups.player.size() for the votesRequired sibling delegate.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_check_pass_state"
+          ]
+        },
+        "target_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                Call.sendMessage(Strings.format(\"[orange]Vote passed.[scarlet] @[orange] will be banned from the server for @ minutes.\", target.name, (kickDuration / 60)));",
+          "rule": "Target player name for the pass message.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_check_pass_state"
+          ]
+        },
+        "target_uuid": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                Groups.player.each(p -> p.uuid().equals(target.uuid()), p -> p.kick(KickReason.vote, kickDuration * 1000));",
+          "rule": "Target uuid matched against the player list.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_check_pass_state"
+          ]
+        },
+        "players": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                Groups.player.each(p -> p.uuid().equals(target.uuid()), p -> p.kick(KickReason.vote, kickDuration * 1000));",
+          "rule": "Player uuid list in Groups.player order.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_check_pass_state"
+          ]
+        },
+        "kick_duration": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                Groups.player.each(p -> p.uuid().equals(target.uuid()), p -> p.kick(KickReason.vote, kickDuration * 1000));",
+          "rule": "kickDuration seconds; message uses /60, kick uses *1000 ms.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_check_pass_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerVoteSessionCheckPassProof",
+      "rule": "Source-backed NetServer.VoteSession.checkPass() state from NetServer.java."
+    },
+    "source_net_server_vote_session_check_pass_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_vote_session_check_pass_state",
+      "source_slice": "N2753",
+      "keys": {
+        "passed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                return true;",
+          "rule": "True when votes reached the threshold.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_check_pass_state"
+          ]
+        },
+        "message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                Call.sendMessage(Strings.format(\"[orange]Vote passed.[scarlet] @[orange] will be banned from the server for @ minutes.\", target.name, (kickDuration / 60)));",
+          "rule": "Pass message text built in GD, null below threshold.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_check_pass_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                Groups.player.each(p -> p.uuid().equals(target.uuid()), p -> p.kick(KickReason.vote, kickDuration * 1000));",
+          "rule": "Kick ops [kick, uuid, vote, duration_ms] in list order.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_check_pass_state"
+          ]
+        },
+        "currently_kicking_cleared": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                currentlyKicking = null;",
+          "rule": "currentlyKicking cleared on pass.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_check_pass_state"
+          ]
+        },
+        "task_cancelled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                task.cancel();",
+          "rule": "Session task cancelled on pass.",
+          "used_by": [
+            "SourceNetState.source_net_server_vote_session_check_pass_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerVoteSessionCheckPassProof",
+      "rule": "Source-backed NetServer.VoteSession.checkPass() state from NetServer.java."
     }
   },
   "version": 1

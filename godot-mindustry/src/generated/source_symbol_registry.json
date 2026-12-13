@@ -276714,6 +276714,470 @@
         "test_reference_graph_and_actual_c08_control_play_new_sector_full"
       ],
       "runtime_proof": "/root/C08ControlPlayNewSectorFullProof"
+    },
+    "source_net_server_vote_session_vote_state_input.voted": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "godot_symbol": "source_net_server_vote_session_vote_state_input.voted",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.vote(Player, int)",
+      "java_expr": "        ObjectIntMap<String> voted = new ObjectIntMap<>();",
+      "rule": "Session voted map keyed by uuid and lastIP strings.",
+      "tests": [
+        "test_c08_net_server_vote_session_vote_registration",
+        "test_all_c08_net_server_vote_session_vote_input_evidence_is_exact",
+        "test_net_server_vote_session_vote_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_vote"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof"
+    },
+    "source_net_server_vote_session_vote_state_input.votes": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "godot_symbol": "source_net_server_vote_session_vote_state_input.votes",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.vote(Player, int)",
+      "java_expr": "        int votes;",
+      "rule": "Current vote total before this vote.",
+      "tests": [
+        "test_c08_net_server_vote_session_vote_registration",
+        "test_all_c08_net_server_vote_session_vote_input_evidence_is_exact",
+        "test_net_server_vote_session_vote_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_vote"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof"
+    },
+    "source_net_server_vote_session_vote_state_input.player_uuid": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "godot_symbol": "source_net_server_vote_session_vote_state_input.player_uuid",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.vote(Player, int)",
+      "java_expr": "            int lastVote = voted.get(player.uuid(), 0) | voted.get(admins.getInfo(player.uuid()).lastIP, 0);",
+      "rule": "Voting player uuid key.",
+      "tests": [
+        "test_c08_net_server_vote_session_vote_registration",
+        "test_all_c08_net_server_vote_session_vote_input_evidence_is_exact",
+        "test_net_server_vote_session_vote_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_vote"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof"
+    },
+    "source_net_server_vote_session_vote_state_input.player_last_ip": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "godot_symbol": "source_net_server_vote_session_vote_state_input.player_last_ip",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.vote(Player, int)",
+      "java_expr": "            int lastVote = voted.get(player.uuid(), 0) | voted.get(admins.getInfo(player.uuid()).lastIP, 0);",
+      "rule": "Voting player lastIP key from admins.getInfo.",
+      "tests": [
+        "test_c08_net_server_vote_session_vote_registration",
+        "test_all_c08_net_server_vote_session_vote_input_evidence_is_exact",
+        "test_net_server_vote_session_vote_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_vote"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof"
+    },
+    "source_net_server_vote_session_vote_state_input.player_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "godot_symbol": "source_net_server_vote_session_vote_state_input.player_name",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.vote(Player, int)",
+      "java_expr": "            player.name, target.name, votes, votesRequired()));",
+      "rule": "Voting player name for the message.",
+      "tests": [
+        "test_c08_net_server_vote_session_vote_registration",
+        "test_all_c08_net_server_vote_session_vote_input_evidence_is_exact",
+        "test_net_server_vote_session_vote_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_vote"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof"
+    },
+    "source_net_server_vote_session_vote_state_input.target_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "godot_symbol": "source_net_server_vote_session_vote_state_input.target_name",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.vote(Player, int)",
+      "java_expr": "            player.name, target.name, votes, votesRequired()));",
+      "rule": "Target player name for the message.",
+      "tests": [
+        "test_c08_net_server_vote_session_vote_registration",
+        "test_all_c08_net_server_vote_session_vote_input_evidence_is_exact",
+        "test_net_server_vote_session_vote_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_vote"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof"
+    },
+    "source_net_server_vote_session_vote_state_input.target_uuid": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "godot_symbol": "source_net_server_vote_session_vote_state_input.target_uuid",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.vote(Player, int)",
+      "java_expr": "                Groups.player.each(p -> p.uuid().equals(target.uuid()), p -> p.kick(KickReason.vote, kickDuration * 1000));",
+      "rule": "Target uuid for the checkPass delegate kick matching.",
+      "tests": [
+        "test_c08_net_server_vote_session_vote_registration",
+        "test_all_c08_net_server_vote_session_vote_input_evidence_is_exact",
+        "test_net_server_vote_session_vote_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_vote"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof"
+    },
+    "source_net_server_vote_session_vote_state_input.d": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "godot_symbol": "source_net_server_vote_session_vote_state_input.d",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.vote(Player, int)",
+      "java_expr": "        void vote(Player player, int d){",
+      "rule": "Vote delta, typically 1 or -1.",
+      "tests": [
+        "test_c08_net_server_vote_session_vote_registration",
+        "test_all_c08_net_server_vote_session_vote_input_evidence_is_exact",
+        "test_net_server_vote_session_vote_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_vote"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof"
+    },
+    "source_net_server_vote_session_vote_state_input.player_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "godot_symbol": "source_net_server_vote_session_vote_state_input.player_count",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.vote(Player, int)",
+      "java_expr": "            player.name, target.name, votes, votesRequired()));",
+      "rule": "Groups.player.size() for the votesRequired sibling delegate.",
+      "tests": [
+        "test_c08_net_server_vote_session_vote_registration",
+        "test_all_c08_net_server_vote_session_vote_input_evidence_is_exact",
+        "test_net_server_vote_session_vote_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_vote"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof"
+    },
+    "source_net_server_vote_session_vote_state_input.players": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "godot_symbol": "source_net_server_vote_session_vote_state_input.players",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.vote(Player, int)",
+      "java_expr": "                Groups.player.each(p -> p.uuid().equals(target.uuid()), p -> p.kick(KickReason.vote, kickDuration * 1000));",
+      "rule": "Player uuid list for the checkPass delegate.",
+      "tests": [
+        "test_c08_net_server_vote_session_vote_registration",
+        "test_all_c08_net_server_vote_session_vote_input_evidence_is_exact",
+        "test_net_server_vote_session_vote_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_vote"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof"
+    },
+    "source_net_server_vote_session_vote_state_input.kick_duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "godot_symbol": "source_net_server_vote_session_vote_state_input.kick_duration",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.vote(Player, int)",
+      "java_expr": "                Groups.player.each(p -> p.uuid().equals(target.uuid()), p -> p.kick(KickReason.vote, kickDuration * 1000));",
+      "rule": "kickDuration seconds for the checkPass delegate.",
+      "tests": [
+        "test_c08_net_server_vote_session_vote_registration",
+        "test_all_c08_net_server_vote_session_vote_input_evidence_is_exact",
+        "test_net_server_vote_session_vote_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_vote"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof"
+    },
+    "source_net_server_vote_session_vote_state_result.voted": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "godot_symbol": "source_net_server_vote_session_vote_state_result.voted",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.vote(Player, int)",
+      "java_expr": "            voted.put(player.uuid(), d);",
+      "rule": "Updated voted map copy with both keys storing d.",
+      "tests": [
+        "test_c08_net_server_vote_session_vote_registration",
+        "test_all_c08_net_server_vote_session_vote_input_evidence_is_exact",
+        "test_net_server_vote_session_vote_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_vote"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof"
+    },
+    "source_net_server_vote_session_vote_state_result.votes": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "godot_symbol": "source_net_server_vote_session_vote_state_result.votes",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.vote(Player, int)",
+      "java_expr": "            votes += d;",
+      "rule": "Vote total after subtracting lastVote and adding d.",
+      "tests": [
+        "test_c08_net_server_vote_session_vote_registration",
+        "test_all_c08_net_server_vote_session_vote_input_evidence_is_exact",
+        "test_net_server_vote_session_vote_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_vote"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof"
+    },
+    "source_net_server_vote_session_vote_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "godot_symbol": "source_net_server_vote_session_vote_state_result.message",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.vote(Player, int)",
+      "java_expr": "            Call.sendMessage(Strings.format(\"[lightgray]@[lightgray] has voted on kicking[orange] @[lightgray].[accent] (@/@)\\n[lightgray]Type[orange] /vote <y/n>[] to agree.\",",
+      "rule": "Vote message text built in GD.",
+      "tests": [
+        "test_c08_net_server_vote_session_vote_registration",
+        "test_all_c08_net_server_vote_session_vote_input_evidence_is_exact",
+        "test_net_server_vote_session_vote_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_vote"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof"
+    },
+    "source_net_server_vote_session_vote_state_result.passed": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "godot_symbol": "source_net_server_vote_session_vote_state_result.passed",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.vote(Player, int)",
+      "java_expr": "            checkPass();",
+      "rule": "checkPass delegate result.",
+      "tests": [
+        "test_c08_net_server_vote_session_vote_registration",
+        "test_all_c08_net_server_vote_session_vote_input_evidence_is_exact",
+        "test_net_server_vote_session_vote_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_vote"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof"
+    },
+    "source_net_server_vote_session_vote_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "godot_symbol": "source_net_server_vote_session_vote_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.vote(Player, int)",
+      "java_expr": "            checkPass();",
+      "rule": "Kick ops from the checkPass delegate.",
+      "tests": [
+        "test_c08_net_server_vote_session_vote_registration",
+        "test_all_c08_net_server_vote_session_vote_input_evidence_is_exact",
+        "test_net_server_vote_session_vote_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_vote"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof"
+    },
+    "source_net_server_vote_session_vote_state_result.currently_kicking_cleared": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "godot_symbol": "source_net_server_vote_session_vote_state_result.currently_kicking_cleared",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.vote(Player, int)",
+      "java_expr": "            checkPass();",
+      "rule": "currentlyKicking cleared flag from the checkPass delegate.",
+      "tests": [
+        "test_c08_net_server_vote_session_vote_registration",
+        "test_all_c08_net_server_vote_session_vote_input_evidence_is_exact",
+        "test_net_server_vote_session_vote_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_vote"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof"
+    },
+    "source_net_server_vote_session_vote_state_result.task_cancelled": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_vote_state",
+      "godot_symbol": "source_net_server_vote_session_vote_state_result.task_cancelled",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.vote(Player, int)",
+      "java_expr": "            checkPass();",
+      "rule": "Task cancel flag from the checkPass delegate.",
+      "tests": [
+        "test_c08_net_server_vote_session_vote_registration",
+        "test_all_c08_net_server_vote_session_vote_input_evidence_is_exact",
+        "test_net_server_vote_session_vote_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_vote"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionVoteProof"
+    },
+    "source_net_server_vote_session_check_pass_state_input.votes": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_check_pass_state",
+      "godot_symbol": "source_net_server_vote_session_check_pass_state_input.votes",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.checkPass()",
+      "java_expr": "        int votes;",
+      "rule": "Current vote total.",
+      "tests": [
+        "test_c08_net_server_vote_session_check_pass_registration",
+        "test_all_c08_net_server_vote_session_check_pass_input_evidence_is_exact",
+        "test_net_server_vote_session_check_pass_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_check_pass"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionCheckPassProof"
+    },
+    "source_net_server_vote_session_check_pass_state_input.player_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_check_pass_state",
+      "godot_symbol": "source_net_server_vote_session_check_pass_state_input.player_count",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.checkPass()",
+      "java_expr": "            if(votes >= votesRequired()){",
+      "rule": "Groups.player.size() for the votesRequired sibling delegate.",
+      "tests": [
+        "test_c08_net_server_vote_session_check_pass_registration",
+        "test_all_c08_net_server_vote_session_check_pass_input_evidence_is_exact",
+        "test_net_server_vote_session_check_pass_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_check_pass"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionCheckPassProof"
+    },
+    "source_net_server_vote_session_check_pass_state_input.target_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_check_pass_state",
+      "godot_symbol": "source_net_server_vote_session_check_pass_state_input.target_name",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.checkPass()",
+      "java_expr": "                Call.sendMessage(Strings.format(\"[orange]Vote passed.[scarlet] @[orange] will be banned from the server for @ minutes.\", target.name, (kickDuration / 60)));",
+      "rule": "Target player name for the pass message.",
+      "tests": [
+        "test_c08_net_server_vote_session_check_pass_registration",
+        "test_all_c08_net_server_vote_session_check_pass_input_evidence_is_exact",
+        "test_net_server_vote_session_check_pass_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_check_pass"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionCheckPassProof"
+    },
+    "source_net_server_vote_session_check_pass_state_input.target_uuid": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_check_pass_state",
+      "godot_symbol": "source_net_server_vote_session_check_pass_state_input.target_uuid",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.checkPass()",
+      "java_expr": "                Groups.player.each(p -> p.uuid().equals(target.uuid()), p -> p.kick(KickReason.vote, kickDuration * 1000));",
+      "rule": "Target uuid matched against the player list.",
+      "tests": [
+        "test_c08_net_server_vote_session_check_pass_registration",
+        "test_all_c08_net_server_vote_session_check_pass_input_evidence_is_exact",
+        "test_net_server_vote_session_check_pass_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_check_pass"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionCheckPassProof"
+    },
+    "source_net_server_vote_session_check_pass_state_input.players": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_check_pass_state",
+      "godot_symbol": "source_net_server_vote_session_check_pass_state_input.players",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.checkPass()",
+      "java_expr": "                Groups.player.each(p -> p.uuid().equals(target.uuid()), p -> p.kick(KickReason.vote, kickDuration * 1000));",
+      "rule": "Player uuid list in Groups.player order.",
+      "tests": [
+        "test_c08_net_server_vote_session_check_pass_registration",
+        "test_all_c08_net_server_vote_session_check_pass_input_evidence_is_exact",
+        "test_net_server_vote_session_check_pass_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_check_pass"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionCheckPassProof"
+    },
+    "source_net_server_vote_session_check_pass_state_input.kick_duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_check_pass_state",
+      "godot_symbol": "source_net_server_vote_session_check_pass_state_input.kick_duration",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.checkPass()",
+      "java_expr": "                Groups.player.each(p -> p.uuid().equals(target.uuid()), p -> p.kick(KickReason.vote, kickDuration * 1000));",
+      "rule": "kickDuration seconds; message uses /60, kick uses *1000 ms.",
+      "tests": [
+        "test_c08_net_server_vote_session_check_pass_registration",
+        "test_all_c08_net_server_vote_session_check_pass_input_evidence_is_exact",
+        "test_net_server_vote_session_check_pass_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_check_pass"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionCheckPassProof"
+    },
+    "source_net_server_vote_session_check_pass_state_result.passed": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_check_pass_state",
+      "godot_symbol": "source_net_server_vote_session_check_pass_state_result.passed",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.checkPass()",
+      "java_expr": "                return true;",
+      "rule": "True when votes reached the threshold.",
+      "tests": [
+        "test_c08_net_server_vote_session_check_pass_registration",
+        "test_all_c08_net_server_vote_session_check_pass_input_evidence_is_exact",
+        "test_net_server_vote_session_check_pass_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_check_pass"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionCheckPassProof"
+    },
+    "source_net_server_vote_session_check_pass_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_check_pass_state",
+      "godot_symbol": "source_net_server_vote_session_check_pass_state_result.message",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.checkPass()",
+      "java_expr": "                Call.sendMessage(Strings.format(\"[orange]Vote passed.[scarlet] @[orange] will be banned from the server for @ minutes.\", target.name, (kickDuration / 60)));",
+      "rule": "Pass message text built in GD, null below threshold.",
+      "tests": [
+        "test_c08_net_server_vote_session_check_pass_registration",
+        "test_all_c08_net_server_vote_session_check_pass_input_evidence_is_exact",
+        "test_net_server_vote_session_check_pass_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_check_pass"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionCheckPassProof"
+    },
+    "source_net_server_vote_session_check_pass_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_check_pass_state",
+      "godot_symbol": "source_net_server_vote_session_check_pass_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.checkPass()",
+      "java_expr": "                Groups.player.each(p -> p.uuid().equals(target.uuid()), p -> p.kick(KickReason.vote, kickDuration * 1000));",
+      "rule": "Kick ops [kick, uuid, vote, duration_ms] in list order.",
+      "tests": [
+        "test_c08_net_server_vote_session_check_pass_registration",
+        "test_all_c08_net_server_vote_session_check_pass_input_evidence_is_exact",
+        "test_net_server_vote_session_check_pass_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_check_pass"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionCheckPassProof"
+    },
+    "source_net_server_vote_session_check_pass_state_result.currently_kicking_cleared": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_check_pass_state",
+      "godot_symbol": "source_net_server_vote_session_check_pass_state_result.currently_kicking_cleared",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.checkPass()",
+      "java_expr": "                currentlyKicking = null;",
+      "rule": "currentlyKicking cleared on pass.",
+      "tests": [
+        "test_c08_net_server_vote_session_check_pass_registration",
+        "test_all_c08_net_server_vote_session_check_pass_input_evidence_is_exact",
+        "test_net_server_vote_session_check_pass_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_check_pass"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionCheckPassProof"
+    },
+    "source_net_server_vote_session_check_pass_state_result.task_cancelled": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_vote_session_check_pass_state",
+      "godot_symbol": "source_net_server_vote_session_check_pass_state_result.task_cancelled",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.VoteSession.checkPass()",
+      "java_expr": "                task.cancel();",
+      "rule": "Session task cancelled on pass.",
+      "tests": [
+        "test_c08_net_server_vote_session_check_pass_registration",
+        "test_all_c08_net_server_vote_session_check_pass_input_evidence_is_exact",
+        "test_net_server_vote_session_check_pass_state",
+        "test_reference_graph_and_actual_c08_net_server_vote_session_check_pass"
+      ],
+      "runtime_proof": "/root/C08NetServerVoteSessionCheckPassProof"
     }
   },
   "version": 1

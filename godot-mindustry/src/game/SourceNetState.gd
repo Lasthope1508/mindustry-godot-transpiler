@@ -1426,3 +1426,45 @@ static func source_arc_net_provider_is_local_state(any_local: bool, loopback: bo
 # Array by identity, no copy.
 static func source_arc_net_provider_get_connections_state(connections: Array) -> Dictionary:
 	return {"connections": connections}
+
+
+# NetServer.VoteSession.vote(Player, int) (NetServer.java:1321-1333):
+# Frame: voted is the session ObjectIntMap as a Dictionary keyed by uuid
+# and lastIP strings; lastVote is the bitwise OR of the uuid and lastIP
+# entries (missing = 0), votes -= lastVote then += d, and both keys
+# store d. The frame returns an updated copy; the input map is not
+# mutated. The sendMessage text is built in GD with the votesRequired
+# sibling delegate for the threshold, and checkPass is delegated to the
+# same-slice sibling below. NetServer Tier A/B stays on the VM line;
+# this method was slotted in research C8-36 and is not part of the net
+# Tier-C transfer to the Windows line.
+static func source_net_server_vote_session_vote_state(voted: Dictionary, votes: int, player_uuid: String, player_last_ip: String, player_name: String, target_name: String, target_uuid: String, d: int, player_count: int, players: Array, kick_duration: int) -> Dictionary:
+	var last_vote: int = int(voted.get(player_uuid, 0)) | int(voted.get(player_last_ip, 0))
+	var new_votes: int = votes - last_vote + d
+	var new_voted: Dictionary = voted.duplicate()
+	new_voted[player_uuid] = d
+	new_voted[player_last_ip] = d
+	var required: int = int(source_net_server_votes_required_state(player_count).get("votes_required", 0))
+	var message: String = "[lightgray]" + player_name + "[lightgray] has voted on kicking[orange] " + target_name + "[lightgray].[accent] (" + str(new_votes) + "/" + str(required) + ")\n[lightgray]Type[orange] /vote <y/n>[] to agree."
+	var pass_result: Dictionary = source_net_server_vote_session_check_pass_state(new_votes, player_count, target_name, target_uuid, players, kick_duration)
+	return {"voted": new_voted, "votes": new_votes, "message": message, "passed": pass_result.get("passed", false), "ops": pass_result.get("ops", []), "currently_kicking_cleared": pass_result.get("currently_kicking_cleared", false), "task_cancelled": pass_result.get("task_cancelled", false)}
+
+
+# NetServer.VoteSession.checkPass() (NetServer.java:1335-1344):
+# Frame: passes when votes >= votesRequired (sibling delegate); on pass
+# the message is built in GD (kick_duration / 60 truncating int
+# division), every player uuid equal to the target uuid emits a kick op
+# with reason vote and kick_duration * 1000 ms in list order, and the
+# currentlyKicking clear + task cancel are flags. Below threshold the
+# message is null and there are no ops. NetServer Tier A/B stays on the
+# VM line; not part of the net Tier-C transfer.
+static func source_net_server_vote_session_check_pass_state(votes: int, player_count: int, target_name: String, target_uuid: String, players: Array, kick_duration: int) -> Dictionary:
+	var required: int = int(source_net_server_votes_required_state(player_count).get("votes_required", 0))
+	if votes >= required:
+		var ops: Array = []
+		for uuid in players:
+			if uuid == target_uuid:
+				ops.append(["kick", uuid, "vote", kick_duration * 1000])
+		var message: String = "[orange]Vote passed.[scarlet] " + target_name + "[orange] will be banned from the server for " + str(kick_duration / 60) + " minutes."
+		return {"passed": true, "message": message, "ops": ops, "currently_kicking_cleared": true, "task_cancelled": true}
+	return {"passed": false, "message": null, "ops": [], "currently_kicking_cleared": false, "task_cancelled": false}
