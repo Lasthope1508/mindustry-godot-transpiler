@@ -129382,6 +129382,386 @@
       ],
       "runtime_proof": "/root/C08NetServerVoteSessionCheckPassProof",
       "rule": "Source-backed NetServer.VoteSession.checkPass() state from NetServer.java."
+    },
+    "SourceModsState.source_mods_get_config_folder_state": {
+      "status": "active",
+      "source_slice": "N2754",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.getConfigFolder(Mod)",
+      "params": [
+        {
+          "name": "load_name",
+          "type": "Variant",
+          "schema": "source_mods_get_config_folder_state_input.load_name"
+        },
+        {
+          "name": "mod_directory",
+          "type": "String",
+          "schema": "source_mods_get_config_folder_state_input.mod_directory"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "folder",
+        "ops",
+        "throws",
+        "message"
+      ],
+      "tests": [
+        "test_c08_mods_get_config_folder_registration",
+        "test_all_c08_mods_get_config_folder_input_evidence_is_exact",
+        "test_mods_get_config_folder_state",
+        "test_reference_graph_and_actual_c08_mods_get_config_folder"
+      ],
+      "runtime_proof": "/root/C08ModsGetConfigFolderProof",
+      "rule": "Source-backed Mods.getConfigFolder(Mod) state from Mods.java."
+    },
+    "SourceModsState.source_mods_list_files_state": {
+      "status": "active",
+      "source_slice": "N2754",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.listFiles(String, Cons2<LoadedMod, Fi>)",
+      "params": [
+        {
+          "name": "directory",
+          "type": "String",
+          "schema": "source_mods_list_files_state_input.directory"
+        },
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_mods_list_files_state_input.mods"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited"
+      ],
+      "tests": [
+        "test_c08_mods_list_files_registration",
+        "test_all_c08_mods_list_files_input_evidence_is_exact",
+        "test_mods_list_files_state",
+        "test_reference_graph_and_actual_c08_mods_list_files"
+      ],
+      "runtime_proof": "/root/C08ModsListFilesProof",
+      "rule": "Source-backed Mods.listFiles(String, Cons2<LoadedMod, Fi>) state from Mods.java."
+    },
+    "SourceModsState.source_mods_resolve_root_state": {
+      "status": "active",
+      "source_slice": "N2754",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.resolveRoot(Fi)",
+      "params": [
+        {
+          "name": "is_mac",
+          "type": "bool",
+          "schema": "source_mods_resolve_root_state_input.is_mac"
+        },
+        {
+          "name": "is_zip",
+          "type": "bool",
+          "schema": "source_mods_resolve_root_state_input.is_zip"
+        },
+        {
+          "name": "fi",
+          "type": "Variant",
+          "schema": "source_mods_resolve_root_state_input.fi"
+        },
+        {
+          "name": "files",
+          "type": "Array",
+          "schema": "source_mods_resolve_root_state_input.files"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "root",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_mods_resolve_root_registration",
+        "test_all_c08_mods_resolve_root_input_evidence_is_exact",
+        "test_mods_resolve_root_state",
+        "test_reference_graph_and_actual_c08_mods_resolve_root"
+      ],
+      "runtime_proof": "/root/C08ModsResolveRootProof",
+      "rule": "Source-backed Mods.resolveRoot(Fi) state from Mods.java."
+    },
+    "SourceModsState.source_mods_wait_for_main_state": {
+      "status": "active",
+      "source_slice": "N2754",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.waitForMain(Runnable)",
+      "params": [
+        {
+          "name": "run_throws",
+          "type": "bool",
+          "schema": "source_mods_wait_for_main_state_input.run_throws"
+        },
+        {
+          "name": "interrupted",
+          "type": "bool",
+          "schema": "source_mods_wait_for_main_state_input.interrupted"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws",
+        "blocked"
+      ],
+      "tests": [
+        "test_c08_mods_wait_for_main_registration",
+        "test_all_c08_mods_wait_for_main_input_evidence_is_exact",
+        "test_mods_wait_for_main_state",
+        "test_reference_graph_and_actual_c08_mods_wait_for_main"
+      ],
+      "runtime_proof": "/root/C08ModsWaitForMainProof",
+      "rule": "Source-backed Mods.waitForMain(Runnable) state from Mods.java."
+    },
+    "SourceModsState.source_mods_get_scripts_state": {
+      "status": "active",
+      "source_slice": "N2754",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.getScripts()",
+      "params": [
+        {
+          "name": "scripts",
+          "type": "Variant",
+          "schema": "source_mods_get_scripts_state_input.scripts"
+        },
+        {
+          "name": "created_scripts",
+          "type": "Variant",
+          "schema": "source_mods_get_scripts_state_input.created_scripts"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "scripts",
+        "created"
+      ],
+      "tests": [
+        "test_c08_mods_get_scripts_registration",
+        "test_all_c08_mods_get_scripts_input_evidence_is_exact",
+        "test_mods_get_scripts_state",
+        "test_reference_graph_and_actual_c08_mods_get_scripts"
+      ],
+      "runtime_proof": "/root/C08ModsGetScriptsProof",
+      "rule": "Source-backed Mods.getScripts() state from Mods.java."
+    },
+    "SourceModsState.source_mods_download_dependencies_state": {
+      "status": "active",
+      "source_slice": "N2754",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.downloadDependencies(Seq<String>)",
+      "params": [
+        {
+          "name": "to_import",
+          "type": "Array",
+          "schema": "source_mods_download_dependencies_state_input.to_import"
+        },
+        {
+          "name": "remaining_after_import",
+          "type": "Array",
+          "schema": "source_mods_download_dependencies_state_input.remaining_after_import"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "remaining",
+        "success",
+        "requires_reload",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_mods_download_dependencies_registration",
+        "test_all_c08_mods_download_dependencies_input_evidence_is_exact",
+        "test_mods_download_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_download_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsDownloadDependenciesProof",
+      "rule": "Source-backed Mods.downloadDependencies(Seq<String>) state from Mods.java."
+    },
+    "SourceModsState.source_mods_reload_state": {
+      "status": "active",
+      "source_slice": "N2754",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.reload()",
+      "params": [
+        {
+          "name": "new_imports",
+          "type": "Array",
+          "schema": "source_mods_reload_state_input.new_imports"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "remaining",
+        "check_dependencies"
+      ],
+      "tests": [
+        "test_c08_mods_reload_registration",
+        "test_all_c08_mods_reload_input_evidence_is_exact",
+        "test_mods_reload_state",
+        "test_reference_graph_and_actual_c08_mods_reload"
+      ],
+      "runtime_proof": "/root/C08ModsReloadProof",
+      "rule": "Source-backed Mods.reload() state from Mods.java."
+    },
+    "SourceModsState.source_data_bundle_loader_unload_state": {
+      "status": "active",
+      "source_slice": "N2754",
+      "java_source": "core/src/mindustry/mod/DataBundleLoader.java",
+      "source_method": "DataBundleLoader.unload()",
+      "params": [
+        {
+          "name": "original_properties",
+          "type": "Array",
+          "schema": "source_data_bundle_loader_unload_state_input.original_properties"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "cleared"
+      ],
+      "tests": [
+        "test_c08_data_bundle_loader_unload_registration",
+        "test_all_c08_data_bundle_loader_unload_input_evidence_is_exact",
+        "test_data_bundle_loader_unload_state",
+        "test_reference_graph_and_actual_c08_data_bundle_loader_unload"
+      ],
+      "runtime_proof": "/root/C08DataBundleLoaderUnloadProof",
+      "rule": "Source-backed DataBundleLoader.unload() state from DataBundleLoader.java."
+    },
+    "SourceModsState.source_mods_set_enabled_state": {
+      "status": "active",
+      "source_slice": "N2754",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.setEnabled(LoadedMod, boolean)",
+      "params": [
+        {
+          "name": "mod_name",
+          "type": "String",
+          "schema": "source_mods_set_enabled_state_input.mod_name"
+        },
+        {
+          "name": "mod_state",
+          "type": "String",
+          "schema": "source_mods_set_enabled_state_input.mod_state"
+        },
+        {
+          "name": "enabled",
+          "type": "bool",
+          "schema": "source_mods_set_enabled_state_input.enabled"
+        },
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_mods_set_enabled_state_input.mods"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "changed",
+        "ops",
+        "state",
+        "requires_reload",
+        "sorted_mods"
+      ],
+      "tests": [
+        "test_c08_mods_set_enabled_registration",
+        "test_all_c08_mods_set_enabled_input_evidence_is_exact",
+        "test_mods_set_enabled_state",
+        "test_reference_graph_and_actual_c08_mods_set_enabled"
+      ],
+      "runtime_proof": "/root/C08ModsSetEnabledProof",
+      "rule": "Source-backed Mods.setEnabled(LoadedMod, boolean) state from Mods.java."
+    },
+    "SourceModsState.source_mods_each_class_state": {
+      "status": "active",
+      "source_slice": "N2754",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.eachClass(Cons<Mod>)",
+      "params": [
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_mods_each_class_state_input.mods"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited",
+        "throws",
+        "message"
+      ],
+      "tests": [
+        "test_c08_mods_each_class_registration",
+        "test_all_c08_mods_each_class_input_evidence_is_exact",
+        "test_mods_each_class_state",
+        "test_reference_graph_and_actual_c08_mods_each_class"
+      ],
+      "runtime_proof": "/root/C08ModsEachClassProof",
+      "rule": "Source-backed Mods.eachClass(Cons<Mod>) state from Mods.java."
+    },
+    "SourceModsState.source_mods_each_enabled_state": {
+      "status": "active",
+      "source_slice": "N2754",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.eachEnabled(Cons<LoadedMod>)",
+      "params": [
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_mods_each_enabled_state_input.mods"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "visited"
+      ],
+      "tests": [
+        "test_c08_mods_each_enabled_registration",
+        "test_all_c08_mods_each_enabled_input_evidence_is_exact",
+        "test_mods_each_enabled_state",
+        "test_reference_graph_and_actual_c08_mods_each_enabled"
+      ],
+      "runtime_proof": "/root/C08ModsEachEnabledProof",
+      "rule": "Source-backed Mods.eachEnabled(Cons<LoadedMod>) state from Mods.java."
+    },
+    "SourceModsState.source_mods_context_run_state": {
+      "status": "active",
+      "source_slice": "N2754",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.contextRun(LoadedMod, Runnable)",
+      "params": [
+        {
+          "name": "meta_name",
+          "type": "String",
+          "schema": "source_mods_context_run_state_input.meta_name"
+        },
+        {
+          "name": "run_throws",
+          "type": "bool",
+          "schema": "source_mods_context_run_state_input.run_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "throws",
+        "message"
+      ],
+      "tests": [
+        "test_c08_mods_context_run_registration",
+        "test_all_c08_mods_context_run_input_evidence_is_exact",
+        "test_mods_context_run_state",
+        "test_reference_graph_and_actual_c08_mods_context_run"
+      ],
+      "runtime_proof": "/root/C08ModsContextRunProof",
+      "rule": "Source-backed Mods.contextRun(LoadedMod, Runnable) state from Mods.java."
     }
   },
   "policy": {

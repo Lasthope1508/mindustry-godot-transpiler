@@ -57,6 +57,19 @@ static func source_mods_main_loader_state(main_loader: Variant) -> Dictionary:
 	return {"main_loader": main_loader}
 
 
+# Mods.getConfigFolder(Mod) (N2754, Mods.java:64-70):
+# Frame: load_name is the metas.get(mod.getClass())
+# result name precomputed (null when absent); GD
+# throws the exact IllegalArgumentException message,
+# else builds modDirectory + "/" + load.name and
+# emits the mkdirs op. Before getConfig (74), which
+# delegates here in Java, in Java order.
+static func source_mods_get_config_folder_state(load_name: Variant, mod_directory: String) -> Dictionary:
+	if load_name == null:
+		return {"folder": null, "ops": [], "throws": true, "message": "Mod is not loaded yet (or missing)!"}
+	var folder: String = mod_directory + "/" + String(load_name)
+	return {"folder": folder, "ops": [["mkdirs", folder]], "throws": false, "message": null}
+
 # Mods.getConfig() (Mods.java:74-75):
 #     public Fi getConfig(Mod mod){
 #         return getConfigFolder(mod).child("config.json");
@@ -67,6 +80,26 @@ static func source_mods_main_loader_state(main_loader: Variant) -> Dictionary:
 static func source_mods_get_config_state(config_folder_path: String) -> Dictionary:
 	return {"config": config_folder_path + "/config.json"}
 
+
+# Mods.listFiles(String, Cons2) (N2754,
+# Mods.java:79-90): Frame: mods arrive in
+# orderedMods order with root_exists and child
+# descriptors precomputed; GD applies the eachEnabled
+# filter through the LoadedMod.enabled sibling, skips
+# missing roots, and visits only non-directory
+# children in list order. Between getConfig (74) and
+# getMod (93) in Java order.
+static func source_mods_list_files_state(directory: String, mods: Array) -> Dictionary:
+	var visited: Array = []
+	for entry in mods:
+		if not source_loaded_mod_enabled_state(String(entry.get("state", ""))).get("enabled", false):
+			continue
+		if not entry.get("root_exists", false):
+			continue
+		for child in entry.get("children", []):
+			if not child.get("is_directory", false):
+				visited.append([entry.get("name"), child.get("name")])
+	return {"visited": visited}
 
 # Mods.getMod(String) — Mods.java:93-95:
 #     public @Nullable LoadedMod getMod(String name){
@@ -91,6 +124,19 @@ static func source_mods_get_mod_by_class_state(mods: Array, mod_type: Variant) -
 			return {"mod": entry.get("name")}
 	return {"mod": null}
 
+# Mods.waitForMain(Runnable) (N2754,
+# Mods.java:416-427): Frame: run/interrupt outcomes
+# are precomputed flags; GD emits post then
+# count-down ops, models the run-throws path as
+# blocked (countDown is skipped in Java, so
+# latch.await() never returns), and the interrupted
+# await as a RuntimeException throw. Between
+# getMod(Class) (98) and getPage (434) in Java order.
+static func source_mods_wait_for_main_state(run_throws: bool, interrupted: bool) -> Dictionary:
+	if run_throws:
+		return {"ops": [["post_run"]], "throws": false, "blocked": true}
+	return {"ops": [["post_run"], ["count_down"]], "throws": interrupted, "blocked": false}
+
 # Mods.getPage(Fi) (N2651, Mods.java:434-441):
 #     private PageType getPage(Fi file){
 #         String path = file.path();
@@ -114,6 +160,17 @@ static func source_mods_get_page_state(path: String) -> Dictionary:
 		return {"page": "ui"}
 	return {"page": "main"}
 
+
+# Mods.getScripts() (N2754, Mods.java:482-485):
+# Frame: scripts field and platform.createScripts()
+# result arrive as descriptors; GD applies the
+# lazy-create null branch with identity passthrough.
+# Between getPage (434) and hasScripts (488) in Java
+# order.
+static func source_mods_get_scripts_state(scripts: Variant, created_scripts: Variant) -> Dictionary:
+	if scripts == null:
+		return {"scripts": created_scripts, "created": true}
+	return {"scripts": scripts, "created": false}
 
 # Mods.hasScripts() — Mods.java:488-490:
 #     public boolean hasScripts(){
@@ -249,6 +306,69 @@ static func source_mods_locate_mod_state(found_name: Variant) -> Dictionary:
 	return {"mod": found_name}
 
 
+# Mods.downloadDependencies(Seq) (N2754,
+# Mods.java:768-775): Frame:
+# remaining_after_import is what
+# ui.mods.importDependencies left in the remaining
+# copy; GD applies arc Seq.removeAll semantics
+# (first occurrence per remaining entry) to derive
+# success, sets requiresReload only when success is
+# non-empty, and emits the status-display op with
+# (remaining, success). Between locateMod (610) and
+# reload (831) in Java order.
+static func source_mods_download_dependencies_state(to_import: Array, remaining_after_import: Array) -> Dictionary:
+	var remaining: Array = remaining_after_import.duplicate()
+	var success: Array = to_import.duplicate()
+	for entry in remaining:
+		success.erase(entry)
+	var ops: Array = [["import_dependencies", to_import.duplicate()], ["display_status", remaining.duplicate(), success.duplicate()]]
+	return {"remaining": remaining, "success": success, "requires_reload": not success.is_empty(), "ops": ops}
+
+
+# Mods.reload() (N2754, Mods.java:831-843): Frame:
+# new_imports descriptors carry the
+# post-updateDependencies dependency lists; GD emits
+# one update op per import, removes imports with
+# both lists empty, then either checks dependencies
+# (hasSoft computed over the remaining imports only)
+# or emits the reload-exit info op. Between
+# downloadDependencies (768) and hasContentErrors
+# (845) in Java order.
+static func source_mods_reload_state(new_imports: Array) -> Dictionary:
+	var ops: Array = []
+	for entry in new_imports:
+		ops.append(["update_dependencies", entry.get("name")])
+	var remaining: Array = []
+	var has_soft: bool = false
+	for entry in new_imports:
+		if entry.get("missing_dependencies", []).is_empty() and entry.get("soft_dependencies", []).is_empty():
+			continue
+		remaining.append(entry.get("name"))
+		if not entry.get("soft_dependencies", []).is_empty():
+			has_soft = true
+	if not remaining.is_empty():
+		ops.append(["check_dependencies", remaining.duplicate(), has_soft])
+		return {"ops": ops, "remaining": remaining, "check_dependencies": true}
+	ops.append(["show_info_on_hidden", "@mods.reloadexit", "Exiting to reload mods."])
+	return {"ops": ops, "remaining": remaining, "check_dependencies": false}
+
+
+# DataBundleLoader.unload() (N2754,
+# DataBundleLoader.java:44-47): Frame:
+# original_properties entries arrive in ObjectMap
+# iteration order as {bundle, properties}
+# descriptors; GD emits one restore op per entry
+# with identity passthrough, then the clear op.
+# DataBundleLoader is its own Java file; the
+# function lives here with the rest of the mod
+# package, after reload (831).
+static func source_data_bundle_loader_unload_state(original_properties: Array) -> Dictionary:
+	var ops: Array = []
+	for entry in original_properties:
+		ops.append(["set_properties", entry.get("bundle"), entry.get("properties")])
+	ops.append(["clear"])
+	return {"ops": ops, "cleared": true}
+
 # Mods.hasContentErrors() — Mods.java:845-847:
 #     public boolean hasContentErrors(){
 #         return mods.contains(LoadedMod::hasContentErrors) || (scripts != null && scripts.hasErrored());
@@ -314,6 +434,32 @@ static func source_mods_get_mod_strings_state(mods: Array) -> Dictionary:
 	return {"mod_strings": mod_strings}
 
 
+# Mods.setEnabled(LoadedMod, boolean) (N2754,
+# Mods.java:995-1003): Frame: enabled() is read
+# through the LoadedMod.enabled sibling
+# (contentErrors counts as enabled); on change GD
+# builds the mod-<name>-enabled settings key, sets
+# state before sorting, emits update ops for every
+# mod, and delegates sortMods to its sibling with
+# the target ordinal updated first. Between
+# getModStrings (990) and getIncompatibility (1007)
+# in Java order.
+static func source_mods_set_enabled_state(mod_name: String, mod_state: String, enabled: bool, mods: Array) -> Dictionary:
+	var currently_enabled: bool = source_loaded_mod_enabled_state(mod_state).get("enabled", false)
+	if currently_enabled == enabled:
+		return {"changed": false, "ops": [], "state": mod_state, "requires_reload": false, "sorted_mods": null}
+	var new_state: String = "enabled" if enabled else "disabled"
+	var ops: Array = [["put", "mod-" + mod_name + "-enabled", enabled]]
+	var sort_input: Array = []
+	for entry in mods:
+		ops.append(["update_dependencies", entry.get("name")])
+		var copy: Dictionary = entry.duplicate()
+		if entry.get("name") == mod_name:
+			copy["state_ordinal"] = 0 if enabled else 6
+		sort_input.append(copy)
+	var sorted_mods: Array = source_mods_sort_mods_state(sort_input).get("mods", [])
+	return {"changed": true, "ops": ops, "state": new_state, "requires_reload": true, "sorted_mods": sorted_mods}
+
 # Mods.getIncompatibility(Seq) (Mods.java:1007-1016):
 #     public Seq<String> getIncompatibility(Seq<String> out){
 #         Seq<String> mods = getModStrings();
@@ -347,6 +493,49 @@ static func source_mods_get_incompatibility_state(mods: Array, out: Array) -> Di
 static func source_mods_list_state(mods: Array) -> Dictionary:
 	return {"mods": mods}
 
+
+# Mods.eachClass(Cons) (N2754, Mods.java:1023-1025):
+# Frame: mods arrive in orderedMods order; GD visits
+# only non-null mains and delegates each visit to
+# the same-slice contextRun sibling, stopping at the
+# first wrapped throw with the visited prefix kept.
+# Between list (1018) and eachEnabled (1028) in Java
+# order.
+static func source_mods_each_class_state(mods: Array) -> Dictionary:
+	var visited: Array = []
+	for entry in mods:
+		if entry.get("main") == null:
+			continue
+		visited.append(entry.get("main"))
+		var result: Dictionary = source_mods_context_run_state(String(entry.get("meta_name", "")), bool(entry.get("cons_throws", false)))
+		if result.get("throws", false):
+			return {"visited": visited, "throws": true, "message": result.get("message")}
+	return {"visited": visited, "throws": false, "message": null}
+
+
+# Mods.eachEnabled(Cons) (N2754,
+# Mods.java:1028-1030): Frame: mods arrive in
+# orderedMods order; GD filters through the
+# LoadedMod.enabled sibling (enabled and
+# contentErrors) preserving order. Between eachClass
+# (1023) and contextRun (1032) in Java order.
+static func source_mods_each_enabled_state(mods: Array) -> Dictionary:
+	var visited: Array = []
+	for entry in mods:
+		if source_loaded_mod_enabled_state(String(entry.get("state", ""))).get("enabled", false):
+			visited.append(entry.get("name"))
+	return {"visited": visited}
+
+
+# Mods.contextRun(LoadedMod, Runnable) (N2754,
+# Mods.java:1032-1038): Frame: run outcome is a
+# precomputed flag; GD builds the exact wrap message
+# only on throw. Between eachEnabled (1028) and
+# resolveDependencies (1059) in Java order.
+static func source_mods_context_run_state(meta_name: String, run_throws: bool) -> Dictionary:
+	if run_throws:
+		return {"throws": true, "message": "Error loading mod " + meta_name}
+	return {"throws": false, "message": null}
 
 # Mods.resolveDependencies(Seq) — Mods.java:1059-1087:
 #     public OrderedMap<String, ModState> resolveDependencies(Seq<ModMeta> metas){
@@ -471,6 +660,21 @@ static func source_mods_resolve_state(element: String, context: Dictionary, sett
 		context["ordered"].append(element)
 	return {"result": true, "context": context}
 
+
+# Mods.resolveRoot(Fi) (N2754, Mods.java:1114-1118):
+# Frame: is_mac/is_zip and the fi.list() descriptors
+# are precomputed; GD emits the mac .DS_Store delete
+# op only for non-zip roots and applies the
+# single-directory-child rule with identity
+# passthrough. Between resolve (1089) and the Mod
+# inner-class section in Java order.
+static func source_mods_resolve_root_state(is_mac: bool, is_zip: bool, fi: Variant, files: Array) -> Dictionary:
+	var ops: Array = []
+	if is_mac and not is_zip:
+		ops.append(["delete", ".DS_Store"])
+	if files.size() == 1 and files[0].get("is_directory", false):
+		return {"root": files[0].get("file"), "ops": ops}
+	return {"root": fi, "ops": ops}
 
 # Mod.getConfigFolder() (Mod.java:11-12):
 #     public Fi getConfigFolder(){

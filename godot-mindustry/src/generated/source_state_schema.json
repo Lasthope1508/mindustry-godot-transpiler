@@ -338580,6 +338580,782 @@
       },
       "runtime_proof": "/root/C08NetServerVoteSessionCheckPassProof",
       "rule": "Source-backed NetServer.VoteSession.checkPass() state from NetServer.java."
+    },
+    "source_mods_get_config_folder_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_config_folder_state",
+      "source_slice": "N2754",
+      "keys": {
+        "load_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        ModMeta load = metas.get(mod.getClass());",
+          "rule": "ModMeta from metas.get(mod.getClass()), or null when the mod class is not loaded.",
+          "used_by": [
+            "SourceModsState.source_mods_get_config_folder_state"
+          ]
+        },
+        "mod_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        Fi result = modDirectory.child(load.name);",
+          "rule": "Vars.modDirectory path the config folder is created under.",
+          "used_by": [
+            "SourceModsState.source_mods_get_config_folder_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetConfigFolderProof",
+      "rule": "Source-backed Mods.getConfigFolder(Mod) state from Mods.java."
+    },
+    "source_mods_get_config_folder_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_config_folder_state",
+      "source_slice": "N2754",
+      "keys": {
+        "folder": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return result;",
+          "rule": "Config folder path modDirectory/load.name, or null when it throws.",
+          "used_by": [
+            "SourceModsState.source_mods_get_config_folder_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        result.mkdirs();",
+          "rule": "mkdirs descriptor op for the created folder.",
+          "used_by": [
+            "SourceModsState.source_mods_get_config_folder_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(load == null) throw new IllegalArgumentException(\"Mod is not loaded yet (or missing)!\");",
+          "rule": "True when load is null and IllegalArgumentException is thrown.",
+          "used_by": [
+            "SourceModsState.source_mods_get_config_folder_state"
+          ]
+        },
+        "message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(load == null) throw new IllegalArgumentException(\"Mod is not loaded yet (or missing)!\");",
+          "rule": "Exception message built in GD, or null on success.",
+          "used_by": [
+            "SourceModsState.source_mods_get_config_folder_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetConfigFolderProof",
+      "rule": "Source-backed Mods.getConfigFolder(Mod) state from Mods.java."
+    },
+    "source_mods_list_files_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_list_files_state",
+      "source_slice": "N2754",
+      "keys": {
+        "directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    public void listFiles(String directory, Cons2<LoadedMod, Fi> cons){",
+          "rule": "Subdirectory name resolved under each enabled mod root.",
+          "used_by": [
+            "SourceModsState.source_mods_list_files_state"
+          ]
+        },
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        eachEnabled(mod -> {",
+          "rule": "Ordered mod descriptors {name, state, root_exists, children:[{name, is_directory}]} in orderedMods order; root_exists is mod.root.child(directory).exists() precomputed.",
+          "used_by": [
+            "SourceModsState.source_mods_list_files_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsListFilesProof",
+      "rule": "Source-backed Mods.listFiles(String, Cons2<LoadedMod, Fi>) state from Mods.java."
+    },
+    "source_mods_list_files_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_list_files_state",
+      "source_slice": "N2754",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                        cons.get(mod, child);",
+          "rule": "[mod_name, child_name] pairs handed to cons, in visit order.",
+          "used_by": [
+            "SourceModsState.source_mods_list_files_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsListFilesProof",
+      "rule": "Source-backed Mods.listFiles(String, Cons2<LoadedMod, Fi>) state from Mods.java."
+    },
+    "source_mods_resolve_root_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_resolve_root_state",
+      "source_slice": "N2754",
+      "keys": {
+        "is_mac": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(OS.isMac && (!(fi instanceof ZipFi))) fi.child(\".DS_Store\").delete();",
+          "rule": "OS.isMac precomputed.",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_root_state"
+          ]
+        },
+        "is_zip": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(OS.isMac && (!(fi instanceof ZipFi))) fi.child(\".DS_Store\").delete();",
+          "rule": "fi instanceof ZipFi precomputed.",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_root_state"
+          ]
+        },
+        "fi": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return files.length == 1 && files[0].isDirectory() ? files[0] : fi;",
+          "rule": "The candidate root Fi descriptor, identity passthrough.",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_root_state"
+          ]
+        },
+        "files": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        Fi[] files = fi.list();",
+          "rule": "fi.list() descriptors {file, is_directory} precomputed.",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_root_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsResolveRootProof",
+      "rule": "Source-backed Mods.resolveRoot(Fi) state from Mods.java."
+    },
+    "source_mods_resolve_root_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_resolve_root_state",
+      "source_slice": "N2754",
+      "keys": {
+        "root": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return files.length == 1 && files[0].isDirectory() ? files[0] : fi;",
+          "rule": "Single directory child when files has exactly one directory, else fi itself.",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_root_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(OS.isMac && (!(fi instanceof ZipFi))) fi.child(\".DS_Store\").delete();",
+          "rule": ".DS_Store delete descriptor op on mac non-zip roots.",
+          "used_by": [
+            "SourceModsState.source_mods_resolve_root_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsResolveRootProof",
+      "rule": "Source-backed Mods.resolveRoot(Fi) state from Mods.java."
+    },
+    "source_mods_wait_for_main_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_wait_for_main_state",
+      "source_slice": "N2754",
+      "keys": {
+        "run_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            run.run();",
+          "rule": "Whether run.run() throws inside the posted lambda.",
+          "used_by": [
+            "SourceModsState.source_mods_wait_for_main_state"
+          ]
+        },
+        "interrupted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        }catch(InterruptedException e){",
+          "rule": "Whether latch.await() is interrupted.",
+          "used_by": [
+            "SourceModsState.source_mods_wait_for_main_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsWaitForMainProof",
+      "rule": "Source-backed Mods.waitForMain(Runnable) state from Mods.java."
+    },
+    "source_mods_wait_for_main_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_wait_for_main_state",
+      "source_slice": "N2754",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        Core.app.post(() -> {",
+          "rule": "Post/count-down descriptor ops in Java order.",
+          "used_by": [
+            "SourceModsState.source_mods_wait_for_main_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            throw new RuntimeException(e);",
+          "rule": "True when await is interrupted and RuntimeException wraps it.",
+          "used_by": [
+            "SourceModsState.source_mods_wait_for_main_state"
+          ]
+        },
+        "blocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            latch.countDown();",
+          "rule": "True when run throws before countDown, so await never returns.",
+          "used_by": [
+            "SourceModsState.source_mods_wait_for_main_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsWaitForMainProof",
+      "rule": "Source-backed Mods.waitForMain(Runnable) state from Mods.java."
+    },
+    "source_mods_get_scripts_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_scripts_state",
+      "source_slice": "N2754",
+      "keys": {
+        "scripts": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(scripts == null) scripts = platform.createScripts();",
+          "rule": "Current scripts field descriptor, or null when not yet created.",
+          "used_by": [
+            "SourceModsState.source_mods_get_scripts_state"
+          ]
+        },
+        "created_scripts": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(scripts == null) scripts = platform.createScripts();",
+          "rule": "platform.createScripts() result descriptor.",
+          "used_by": [
+            "SourceModsState.source_mods_get_scripts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetScriptsProof",
+      "rule": "Source-backed Mods.getScripts() state from Mods.java."
+    },
+    "source_mods_get_scripts_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_get_scripts_state",
+      "source_slice": "N2754",
+      "keys": {
+        "scripts": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        return scripts;",
+          "rule": "Existing or newly created scripts descriptor, identity passthrough.",
+          "used_by": [
+            "SourceModsState.source_mods_get_scripts_state"
+          ]
+        },
+        "created": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(scripts == null) scripts = platform.createScripts();",
+          "rule": "True when the lazy create branch ran.",
+          "used_by": [
+            "SourceModsState.source_mods_get_scripts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsGetScriptsProof",
+      "rule": "Source-backed Mods.getScripts() state from Mods.java."
+    },
+    "source_mods_download_dependencies_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_download_dependencies_state",
+      "source_slice": "N2754",
+      "keys": {
+        "to_import": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    private void downloadDependencies(Seq<String> toImport){",
+          "rule": "Dependency names to import, in Seq order.",
+          "used_by": [
+            "SourceModsState.source_mods_download_dependencies_state"
+          ]
+        },
+        "remaining_after_import": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        ui.mods.importDependencies(remaining, () -> {",
+          "rule": "What importDependencies left in remaining (the failures) when the callback runs.",
+          "used_by": [
+            "SourceModsState.source_mods_download_dependencies_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsDownloadDependenciesProof",
+      "rule": "Source-backed Mods.downloadDependencies(Seq<String>) state from Mods.java."
+    },
+    "source_mods_download_dependencies_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_download_dependencies_state",
+      "source_slice": "N2754",
+      "keys": {
+        "remaining": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        Seq<String> remaining = toImport.copy();",
+          "rule": "The remaining copy handed to importDependencies, after import.",
+          "used_by": [
+            "SourceModsState.source_mods_download_dependencies_state"
+          ]
+        },
+        "success": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            toImport.removeAll(remaining);",
+          "rule": "toImport after removeAll(remaining): the imported names.",
+          "used_by": [
+            "SourceModsState.source_mods_download_dependencies_state"
+          ]
+        },
+        "requires_reload": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(toImport.any()) requiresReload = true;",
+          "rule": "True when at least one dependency imported.",
+          "used_by": [
+            "SourceModsState.source_mods_download_dependencies_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            displayDependencyImportStatus(remaining, toImport);",
+          "rule": "Import and status-display descriptor ops in Java order.",
+          "used_by": [
+            "SourceModsState.source_mods_download_dependencies_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsDownloadDependenciesProof",
+      "rule": "Source-backed Mods.downloadDependencies(Seq<String>) state from Mods.java."
+    },
+    "source_mods_reload_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_reload_state",
+      "source_slice": "N2754",
+      "keys": {
+        "new_imports": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        newImports.each(this::updateDependencies);",
+          "rule": "New import descriptors {name, missing_dependencies, soft_dependencies} after updateDependencies ran.",
+          "used_by": [
+            "SourceModsState.source_mods_reload_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsReloadProof",
+      "rule": "Source-backed Mods.reload() state from Mods.java."
+    },
+    "source_mods_reload_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_reload_state",
+      "source_slice": "N2754",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            checkDependencies(newImports, newImports.contains(m -> m.softDependencies.any()));",
+          "rule": "Update-dependencies, check-dependencies or exit descriptor ops in Java order.",
+          "used_by": [
+            "SourceModsState.source_mods_reload_state"
+          ]
+        },
+        "remaining": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        newImports.removeAll(m -> m.missingDependencies.isEmpty() && m.softDependencies.isEmpty());",
+          "rule": "Names still in newImports after the satisfied ones are removed.",
+          "used_by": [
+            "SourceModsState.source_mods_reload_state"
+          ]
+        },
+        "check_dependencies": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(newImports.any()){",
+          "rule": "True when remaining imports go through checkDependencies instead of exit.",
+          "used_by": [
+            "SourceModsState.source_mods_reload_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsReloadProof",
+      "rule": "Source-backed Mods.reload() state from Mods.java."
+    },
+    "source_data_bundle_loader_unload_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_data_bundle_loader_unload_state",
+      "source_slice": "N2754",
+      "keys": {
+        "original_properties": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataBundleLoader.java",
+          "java_expr": "        originalProperties.each((bundle, properties) -> bundle.getProperties().set(properties));",
+          "rule": "Saved {bundle, properties} entries in ObjectMap iteration order.",
+          "used_by": [
+            "SourceModsState.source_data_bundle_loader_unload_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataBundleLoaderUnloadProof",
+      "rule": "Source-backed DataBundleLoader.unload() state from DataBundleLoader.java."
+    },
+    "source_data_bundle_loader_unload_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_data_bundle_loader_unload_state",
+      "source_slice": "N2754",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataBundleLoader.java",
+          "java_expr": "        originalProperties.each((bundle, properties) -> bundle.getProperties().set(properties));",
+          "rule": "Restore descriptor ops per bundle, then clear, in Java order.",
+          "used_by": [
+            "SourceModsState.source_data_bundle_loader_unload_state"
+          ]
+        },
+        "cleared": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataBundleLoader.java",
+          "java_expr": "        originalProperties.clear();",
+          "rule": "True after originalProperties.clear() runs.",
+          "used_by": [
+            "SourceModsState.source_data_bundle_loader_unload_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataBundleLoaderUnloadProof",
+      "rule": "Source-backed DataBundleLoader.unload() state from DataBundleLoader.java."
+    },
+    "source_mods_set_enabled_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_set_enabled_state",
+      "source_slice": "N2754",
+      "keys": {
+        "mod_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            Core.settings.put(\"mod-\" + mod.name + \"-enabled\", enabled);",
+          "rule": "LoadedMod.name for the settings key.",
+          "used_by": [
+            "SourceModsState.source_mods_set_enabled_state"
+          ]
+        },
+        "mod_state": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(mod.enabled() != enabled){",
+          "rule": "Current ModState name, read through enabled().",
+          "used_by": [
+            "SourceModsState.source_mods_set_enabled_state"
+          ]
+        },
+        "enabled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    public void setEnabled(LoadedMod mod, boolean enabled){",
+          "rule": "Requested enabled flag.",
+          "used_by": [
+            "SourceModsState.source_mods_set_enabled_state"
+          ]
+        },
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            mods.each(this::updateDependencies);",
+          "rule": "All mod descriptors {name, state_ordinal} for updateDependencies and sortMods.",
+          "used_by": [
+            "SourceModsState.source_mods_set_enabled_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsSetEnabledProof",
+      "rule": "Source-backed Mods.setEnabled(LoadedMod, boolean) state from Mods.java."
+    },
+    "source_mods_set_enabled_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_set_enabled_state",
+      "source_slice": "N2754",
+      "keys": {
+        "changed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(mod.enabled() != enabled){",
+          "rule": "True when enabled() differed and the body ran.",
+          "used_by": [
+            "SourceModsState.source_mods_set_enabled_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            Core.settings.put(\"mod-\" + mod.name + \"-enabled\", enabled);",
+          "rule": "Settings-put and update-dependencies descriptor ops in Java order.",
+          "used_by": [
+            "SourceModsState.source_mods_set_enabled_state"
+          ]
+        },
+        "state": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            mod.state = enabled ? ModState.enabled : ModState.disabled;",
+          "rule": "ModState name after the call.",
+          "used_by": [
+            "SourceModsState.source_mods_set_enabled_state"
+          ]
+        },
+        "requires_reload": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            requiresReload = true;",
+          "rule": "True when requiresReload was set.",
+          "used_by": [
+            "SourceModsState.source_mods_set_enabled_state"
+          ]
+        },
+        "sorted_mods": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            sortMods();",
+          "rule": "sortMods sibling result, or null when unchanged.",
+          "used_by": [
+            "SourceModsState.source_mods_set_enabled_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsSetEnabledProof",
+      "rule": "Source-backed Mods.setEnabled(LoadedMod, boolean) state from Mods.java."
+    },
+    "source_mods_each_class_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_each_class_state",
+      "source_slice": "N2754",
+      "keys": {
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        orderedMods().each(p -> p.main != null, p -> contextRun(p, () -> cons.get(p.main)));",
+          "rule": "Ordered mod descriptors {name, meta_name, main, cons_throws} in orderedMods order.",
+          "used_by": [
+            "SourceModsState.source_mods_each_class_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsEachClassProof",
+      "rule": "Source-backed Mods.eachClass(Cons<Mod>) state from Mods.java."
+    },
+    "source_mods_each_class_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_each_class_state",
+      "source_slice": "N2754",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        orderedMods().each(p -> p.main != null, p -> contextRun(p, () -> cons.get(p.main)));",
+          "rule": "Main descriptors handed to cons, in visit order.",
+          "used_by": [
+            "SourceModsState.source_mods_each_class_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        orderedMods().each(p -> p.main != null, p -> contextRun(p, () -> cons.get(p.main)));",
+          "rule": "True when contextRun wrapped a cons throw.",
+          "used_by": [
+            "SourceModsState.source_mods_each_class_state"
+          ]
+        },
+        "message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        orderedMods().each(p -> p.main != null, p -> contextRun(p, () -> cons.get(p.main)));",
+          "rule": "Wrapped RuntimeException message, or null.",
+          "used_by": [
+            "SourceModsState.source_mods_each_class_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsEachClassProof",
+      "rule": "Source-backed Mods.eachClass(Cons<Mod>) state from Mods.java."
+    },
+    "source_mods_each_enabled_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_each_enabled_state",
+      "source_slice": "N2754",
+      "keys": {
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        orderedMods().each(LoadedMod::enabled, cons);",
+          "rule": "Ordered mod descriptors {name, state} in orderedMods order.",
+          "used_by": [
+            "SourceModsState.source_mods_each_enabled_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsEachEnabledProof",
+      "rule": "Source-backed Mods.eachEnabled(Cons<LoadedMod>) state from Mods.java."
+    },
+    "source_mods_each_enabled_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_each_enabled_state",
+      "source_slice": "N2754",
+      "keys": {
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        orderedMods().each(LoadedMod::enabled, cons);",
+          "rule": "Enabled mod names handed to cons, in visit order.",
+          "used_by": [
+            "SourceModsState.source_mods_each_enabled_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsEachEnabledProof",
+      "rule": "Source-backed Mods.eachEnabled(Cons<LoadedMod>) state from Mods.java."
+    },
+    "source_mods_context_run_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_context_run_state",
+      "source_slice": "N2754",
+      "keys": {
+        "meta_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            throw new RuntimeException(\"Error loading mod \" + mod.meta.name, t);",
+          "rule": "mod.meta.name for the wrapped message.",
+          "used_by": [
+            "SourceModsState.source_mods_context_run_state"
+          ]
+        },
+        "run_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            run.run();",
+          "rule": "Whether run.run() throws.",
+          "used_by": [
+            "SourceModsState.source_mods_context_run_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsContextRunProof",
+      "rule": "Source-backed Mods.contextRun(LoadedMod, Runnable) state from Mods.java."
+    },
+    "source_mods_context_run_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_context_run_state",
+      "source_slice": "N2754",
+      "keys": {
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            throw new RuntimeException(\"Error loading mod \" + mod.meta.name, t);",
+          "rule": "True when the throw was wrapped in RuntimeException.",
+          "used_by": [
+            "SourceModsState.source_mods_context_run_state"
+          ]
+        },
+        "message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            throw new RuntimeException(\"Error loading mod \" + mod.meta.name, t);",
+          "rule": "Wrapped message built in GD, or null on success.",
+          "used_by": [
+            "SourceModsState.source_mods_context_run_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsContextRunProof",
+      "rule": "Source-backed Mods.contextRun(LoadedMod, Runnable) state from Mods.java."
     }
   },
   "version": 1
