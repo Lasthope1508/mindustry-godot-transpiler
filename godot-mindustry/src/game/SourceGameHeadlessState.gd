@@ -2,6 +2,7 @@ extends RefCounted
 class_name SourceGameHeadlessState
 
 const source_runtime_owner_registry := preload("res://src/game/SourceRuntimeOwnerRegistry.gd")
+const source_content_registry_runtime_state := preload("res://src/game/SourceContentRegistryRuntimeState.gd")
 
 # Vars.headless (Vars.java:208-209):
 # `/** whether the game is running on a headless server */`
@@ -37,6 +38,88 @@ static func source_game_headless_state(game: Object) -> Dictionary:
 	# Java default.
 	result["headless"] = game.get("headless") == true
 	return result
+
+# Control.forcePlaceAll() (Control.java:301-309, N2750):
+# Frame: building descriptor list visited-order;
+# delegates sibling placeLandBuild per building and
+# sibling configurePlaced once, then clears
+# toBePlaced. Before configurePlaced (311).
+static func source_control_force_place_all_state(to_be_placed: Array, to_be_placed_configs: Array) -> Dictionary:
+	var ops: Array = []
+	for build in to_be_placed:
+		ops.append_array(source_control_place_land_build_state(build).get("ops"))
+	var configured: Dictionary = source_control_configure_placed_state(to_be_placed_configs)
+	ops.append_array(configured.get("ops"))
+	return {"ops": ops, "to_be_placed_cleared": true, "to_be_placed_configs_cleared": configured.get("cleared")}
+
+# Control.configurePlaced() (Control.java:311-318,
+# N2750): Frame: [build, config] descriptor pairs
+# visited-order, config identity incl. null;
+# configureAny is an op descriptor. Clears
+# unconditionally. Before placeLandBuild (320).
+static func source_control_configure_placed_state(to_be_placed_configs: Array) -> Dictionary:
+	var ops: Array = []
+	for pair in to_be_placed_configs:
+		ops.append(["configure_any", pair[0], pair[1]])
+	return {"ops": ops, "cleared": true}
+
+# Control.placeLandBuild(Building) (Control.java:
+# 320-326, N2750): Frame: building descriptor
+# {block, team, rotation, x, y, block_size} by
+# identity; setBlock supplier () -> build is the
+# build itself; dropped/effects are op descriptors.
+# Before checkAutoUnlocks (350).
+static func source_control_place_land_build_state(build: Dictionary) -> Dictionary:
+	return {"ops": [
+		["set_block", build.get("block"), build.get("team"), build.get("rotation"), build],
+		["dropped", build],
+		["core_build_block_effect", build.get("x"), build.get("y"), 0.0, build.get("block")],
+		["place_effect", build.get("x"), build.get("y"), build.get("block_size")],
+	]}
+
+# Control.checkAutoUnlocks() (Control.java:350-358,
+# N2750): Frame: net_client is the precomputed
+# Net.client() bool (callee body not quoted); node
+# descriptors in TechTree.all order, condition
+# verbatim with short-circuit objectives leg;
+# unlock() delegates the N2747 sibling cross-home.
+# Before setInput (385).
+static func source_control_check_auto_unlocks_state(net_client: bool, nodes: Array) -> Dictionary:
+	if net_client:
+		return {"unlocked_names": [], "unlock_results": [], "objectives_evaluated": 0, "visited": 0}
+	var unlocked_names: Array = []
+	var unlock_results: Array = []
+	var objectives_evaluated := 0
+	for node in nodes:
+		if node.get("content_unlocked") == true:
+			continue
+		if node.get("has_parent") == true and node.get("parent_unlocked") != true:
+			continue
+		if int(node.get("requirements_count")) != 0:
+			continue
+		objectives_evaluated += 1
+		var has_incomplete := false
+		for complete in node.get("objectives_complete"):
+			if complete != true:
+				has_incomplete = true
+				break
+		if has_incomplete:
+			continue
+		unlocked_names.append(node.get("name"))
+		unlock_results.append(source_content_registry_runtime_state.source_unlockable_content_unlock_state(node.get("name"), node.get("unlocked") == true, node.get("always_unlocked") == true))
+	return {"unlocked_names": unlocked_names, "unlock_results": unlock_results, "objectives_evaluated": objectives_evaluated, "visited": nodes.size()}
+
+# Control.setInput(InputHandler) (Control.java:
+# 385-394, N2750): Frame: processor_present is the
+# precomputed contains(old) flag; block carries
+# over by identity incl. null; remove unconditional,
+# add only when processor_present. Before playMap
+# (396).
+static func source_control_set_input_state(old_input: Variant, new_input: Variant, block: Variant, processor_present: bool) -> Dictionary:
+	var ops: Array = [["remove", old_input]]
+	if processor_present:
+		ops.append(["add", new_input])
+	return {"input": new_input, "block": block, "ops": ops}
 
 # Control.playMap(Map, Rules) (Control.java:396-398, N2737):
 # Frame: map/rules descriptors by identity; the

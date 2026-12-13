@@ -128792,6 +128792,164 @@
       ],
       "runtime_proof": "/root/C08WorldFilterContextApplyFiltersProof",
       "rule": "Source-backed World.FilterContext.applyFilters() state."
+    },
+    "SourceGameHeadlessState.source_control_force_place_all_state": {
+      "status": "active",
+      "source_slice": "N2750",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.forcePlaceAll()",
+      "params": [
+        {
+          "name": "to_be_placed",
+          "type": "Array",
+          "schema": "source_control_force_place_all_input.to_be_placed"
+        },
+        {
+          "name": "to_be_placed_configs",
+          "type": "Array",
+          "schema": "source_control_force_place_all_input.to_be_placed_configs"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "to_be_placed_cleared",
+        "to_be_placed_configs_cleared"
+      ],
+      "tests": [
+        "test_c08_control_force_place_all_registration",
+        "test_all_c08_control_force_place_all_input_evidence_is_exact",
+        "test_control_force_place_all_state",
+        "test_reference_graph_and_actual_c08_control_force_place_all"
+      ],
+      "runtime_proof": "/root/C08ControlForcePlaceAllProof",
+      "rule": "Source-backed Control.forcePlaceAll() state."
+    },
+    "SourceGameHeadlessState.source_control_configure_placed_state": {
+      "status": "active",
+      "source_slice": "N2750",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.configurePlaced()",
+      "params": [
+        {
+          "name": "to_be_placed_configs",
+          "type": "Array",
+          "schema": "source_control_configure_placed_input.to_be_placed_configs"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "cleared"
+      ],
+      "tests": [
+        "test_c08_control_configure_placed_registration",
+        "test_all_c08_control_configure_placed_input_evidence_is_exact",
+        "test_control_configure_placed_state",
+        "test_reference_graph_and_actual_c08_control_configure_placed"
+      ],
+      "runtime_proof": "/root/C08ControlConfigurePlacedProof",
+      "rule": "Source-backed Control.configurePlaced() state."
+    },
+    "SourceGameHeadlessState.source_control_place_land_build_state": {
+      "status": "active",
+      "source_slice": "N2750",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.placeLandBuild(Building)",
+      "params": [
+        {
+          "name": "build",
+          "type": "Dictionary",
+          "schema": "source_control_place_land_build_input.build"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_control_place_land_build_registration",
+        "test_all_c08_control_place_land_build_input_evidence_is_exact",
+        "test_control_place_land_build_state",
+        "test_reference_graph_and_actual_c08_control_place_land_build"
+      ],
+      "runtime_proof": "/root/C08ControlPlaceLandBuildProof",
+      "rule": "Source-backed Control.placeLandBuild(Building) state."
+    },
+    "SourceGameHeadlessState.source_control_check_auto_unlocks_state": {
+      "status": "active",
+      "source_slice": "N2750",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.checkAutoUnlocks()",
+      "params": [
+        {
+          "name": "net_client",
+          "type": "bool",
+          "schema": "source_control_check_auto_unlocks_input.net_client"
+        },
+        {
+          "name": "nodes",
+          "type": "Array",
+          "schema": "source_control_check_auto_unlocks_input.nodes"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "unlocked_names",
+        "unlock_results",
+        "objectives_evaluated",
+        "visited"
+      ],
+      "tests": [
+        "test_c08_control_check_auto_unlocks_registration",
+        "test_all_c08_control_check_auto_unlocks_input_evidence_is_exact",
+        "test_control_check_auto_unlocks_state",
+        "test_reference_graph_and_actual_c08_control_check_auto_unlocks"
+      ],
+      "runtime_proof": "/root/C08ControlCheckAutoUnlocksProof",
+      "rule": "Source-backed Control.checkAutoUnlocks() state."
+    },
+    "SourceGameHeadlessState.source_control_set_input_state": {
+      "status": "active",
+      "source_slice": "N2750",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.setInput(InputHandler)",
+      "params": [
+        {
+          "name": "old_input",
+          "type": "Variant",
+          "schema": "source_control_set_input_input.old_input"
+        },
+        {
+          "name": "new_input",
+          "type": "Variant",
+          "schema": "source_control_set_input_input.new_input"
+        },
+        {
+          "name": "block",
+          "type": "Variant",
+          "schema": "source_control_set_input_input.block"
+        },
+        {
+          "name": "processor_present",
+          "type": "bool",
+          "schema": "source_control_set_input_input.processor_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "input",
+        "block",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_control_set_input_registration",
+        "test_all_c08_control_set_input_input_evidence_is_exact",
+        "test_control_set_input_state",
+        "test_reference_graph_and_actual_c08_control_set_input"
+      ],
+      "runtime_proof": "/root/C08ControlSetInputProof",
+      "rule": "Source-backed Control.setInput(InputHandler) state."
     }
   },
   "policy": {

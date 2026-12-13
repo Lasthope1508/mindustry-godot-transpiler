@@ -275514,6 +275514,374 @@
         "test_reference_graph_and_actual_c08_world_filter_context_apply_filters"
       ],
       "runtime_proof": "/root/C08WorldFilterContextApplyFiltersProof"
+    },
+    "source_control_force_place_all_input.to_be_placed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_force_place_all_state",
+      "godot_symbol": "source_control_force_place_all_input.to_be_placed",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.forcePlaceAll()",
+      "java_expr": "        for(var build : toBePlaced){",
+      "rule": "Buildings queued in toBePlaced, Java iteration order.",
+      "tests": [
+        "test_c08_control_force_place_all_registration",
+        "test_all_c08_control_force_place_all_input_evidence_is_exact",
+        "test_control_force_place_all_state",
+        "test_reference_graph_and_actual_c08_control_force_place_all"
+      ],
+      "runtime_proof": "/root/C08ControlForcePlaceAllProof"
+    },
+    "source_control_force_place_all_input.to_be_placed_configs": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_force_place_all_state",
+      "godot_symbol": "source_control_force_place_all_input.to_be_placed_configs",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.forcePlaceAll()",
+      "java_expr": "        configurePlaced();",
+      "rule": "Config pairs consumed by the sibling configurePlaced delegate.",
+      "tests": [
+        "test_c08_control_force_place_all_registration",
+        "test_all_c08_control_force_place_all_input_evidence_is_exact",
+        "test_control_force_place_all_state",
+        "test_reference_graph_and_actual_c08_control_force_place_all"
+      ],
+      "runtime_proof": "/root/C08ControlForcePlaceAllProof"
+    },
+    "source_control_force_place_all_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_force_place_all_state",
+      "godot_symbol": "source_control_force_place_all_result.ops",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.forcePlaceAll()",
+      "java_expr": "            placeLandBuild(build);",
+      "rule": "Place ops per building then configure ops, Java order.",
+      "tests": [
+        "test_c08_control_force_place_all_registration",
+        "test_all_c08_control_force_place_all_input_evidence_is_exact",
+        "test_control_force_place_all_state",
+        "test_reference_graph_and_actual_c08_control_force_place_all"
+      ],
+      "runtime_proof": "/root/C08ControlForcePlaceAllProof"
+    },
+    "source_control_force_place_all_result.to_be_placed_cleared": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_force_place_all_state",
+      "godot_symbol": "source_control_force_place_all_result.to_be_placed_cleared",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.forcePlaceAll()",
+      "java_expr": "        toBePlaced.clear();",
+      "rule": "toBePlaced cleared after configurePlaced.",
+      "tests": [
+        "test_c08_control_force_place_all_registration",
+        "test_all_c08_control_force_place_all_input_evidence_is_exact",
+        "test_control_force_place_all_state",
+        "test_reference_graph_and_actual_c08_control_force_place_all"
+      ],
+      "runtime_proof": "/root/C08ControlForcePlaceAllProof"
+    },
+    "source_control_force_place_all_result.to_be_placed_configs_cleared": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_force_place_all_state",
+      "godot_symbol": "source_control_force_place_all_result.to_be_placed_configs_cleared",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.forcePlaceAll()",
+      "java_expr": "        configurePlaced();",
+      "rule": "toBePlacedConfigs cleared inside configurePlaced.",
+      "tests": [
+        "test_c08_control_force_place_all_registration",
+        "test_all_c08_control_force_place_all_input_evidence_is_exact",
+        "test_control_force_place_all_state",
+        "test_reference_graph_and_actual_c08_control_force_place_all"
+      ],
+      "runtime_proof": "/root/C08ControlForcePlaceAllProof"
+    },
+    "source_control_configure_placed_input.to_be_placed_configs": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_configure_placed_state",
+      "godot_symbol": "source_control_configure_placed_input.to_be_placed_configs",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.configurePlaced()",
+      "java_expr": "        for(Object[] obj : toBePlacedConfigs){",
+      "rule": "[build, config] pairs in Java iteration order; config identity incl. null.",
+      "tests": [
+        "test_c08_control_configure_placed_registration",
+        "test_all_c08_control_configure_placed_input_evidence_is_exact",
+        "test_control_configure_placed_state",
+        "test_reference_graph_and_actual_c08_control_configure_placed"
+      ],
+      "runtime_proof": "/root/C08ControlConfigurePlacedProof"
+    },
+    "source_control_configure_placed_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_configure_placed_state",
+      "godot_symbol": "source_control_configure_placed_result.ops",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.configurePlaced()",
+      "java_expr": "            build.configureAny(config);",
+      "rule": "configure_any ops [build, config] in visited order.",
+      "tests": [
+        "test_c08_control_configure_placed_registration",
+        "test_all_c08_control_configure_placed_input_evidence_is_exact",
+        "test_control_configure_placed_state",
+        "test_reference_graph_and_actual_c08_control_configure_placed"
+      ],
+      "runtime_proof": "/root/C08ControlConfigurePlacedProof"
+    },
+    "source_control_configure_placed_result.cleared": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_configure_placed_state",
+      "godot_symbol": "source_control_configure_placed_result.cleared",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.configurePlaced()",
+      "java_expr": "        toBePlacedConfigs.clear();",
+      "rule": "toBePlacedConfigs cleared unconditionally.",
+      "tests": [
+        "test_c08_control_configure_placed_registration",
+        "test_all_c08_control_configure_placed_input_evidence_is_exact",
+        "test_control_configure_placed_state",
+        "test_reference_graph_and_actual_c08_control_configure_placed"
+      ],
+      "runtime_proof": "/root/C08ControlConfigurePlacedProof"
+    },
+    "source_control_place_land_build_input.build": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_place_land_build_state",
+      "godot_symbol": "source_control_place_land_build_input.build",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.placeLandBuild(Building)",
+      "java_expr": "    private void placeLandBuild(Building build){",
+      "rule": "Building descriptor {block, team, rotation, x, y, block_size} by identity.",
+      "tests": [
+        "test_c08_control_place_land_build_registration",
+        "test_all_c08_control_place_land_build_input_evidence_is_exact",
+        "test_control_place_land_build_state",
+        "test_reference_graph_and_actual_c08_control_place_land_build"
+      ],
+      "runtime_proof": "/root/C08ControlPlaceLandBuildProof"
+    },
+    "source_control_place_land_build_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_place_land_build_state",
+      "godot_symbol": "source_control_place_land_build_result.ops",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.placeLandBuild(Building)",
+      "java_expr": "        build.dropped();",
+      "rule": "set_block/dropped/effect ops in Java order.",
+      "tests": [
+        "test_c08_control_place_land_build_registration",
+        "test_all_c08_control_place_land_build_input_evidence_is_exact",
+        "test_control_place_land_build_state",
+        "test_reference_graph_and_actual_c08_control_place_land_build"
+      ],
+      "runtime_proof": "/root/C08ControlPlaceLandBuildProof"
+    },
+    "source_control_check_auto_unlocks_input.net_client": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_check_auto_unlocks_state",
+      "godot_symbol": "source_control_check_auto_unlocks_input.net_client",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.checkAutoUnlocks()",
+      "java_expr": "        if(net.client()) return;",
+      "rule": "Precomputed Net.client() bool; callee body (twin N804) NOT ported or quoted.",
+      "tests": [
+        "test_c08_control_check_auto_unlocks_registration",
+        "test_all_c08_control_check_auto_unlocks_input_evidence_is_exact",
+        "test_control_check_auto_unlocks_state",
+        "test_reference_graph_and_actual_c08_control_check_auto_unlocks"
+      ],
+      "runtime_proof": "/root/C08ControlCheckAutoUnlocksProof"
+    },
+    "source_control_check_auto_unlocks_input.nodes": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_check_auto_unlocks_state",
+      "godot_symbol": "source_control_check_auto_unlocks_input.nodes",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.checkAutoUnlocks()",
+      "java_expr": "        for(TechNode node : TechTree.all){",
+      "rule": "TechNode descriptors {name, unlocked, always_unlocked, content_unlocked, has_parent, parent_unlocked, requirements_count, objectives_complete} in TechTree.all order.",
+      "tests": [
+        "test_c08_control_check_auto_unlocks_registration",
+        "test_all_c08_control_check_auto_unlocks_input_evidence_is_exact",
+        "test_control_check_auto_unlocks_state",
+        "test_reference_graph_and_actual_c08_control_check_auto_unlocks"
+      ],
+      "runtime_proof": "/root/C08ControlCheckAutoUnlocksProof"
+    },
+    "source_control_check_auto_unlocks_result.unlocked_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_check_auto_unlocks_state",
+      "godot_symbol": "source_control_check_auto_unlocks_result.unlocked_names",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.checkAutoUnlocks()",
+      "java_expr": "                node.content.unlock();",
+      "rule": "Names unlocked, visited order.",
+      "tests": [
+        "test_c08_control_check_auto_unlocks_registration",
+        "test_all_c08_control_check_auto_unlocks_input_evidence_is_exact",
+        "test_control_check_auto_unlocks_state",
+        "test_reference_graph_and_actual_c08_control_check_auto_unlocks"
+      ],
+      "runtime_proof": "/root/C08ControlCheckAutoUnlocksProof"
+    },
+    "source_control_check_auto_unlocks_result.unlock_results": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_check_auto_unlocks_state",
+      "godot_symbol": "source_control_check_auto_unlocks_result.unlock_results",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.checkAutoUnlocks()",
+      "java_expr": "                node.content.unlock();",
+      "rule": "Sibling unlock() results (N2747 delegate) per unlocked node.",
+      "tests": [
+        "test_c08_control_check_auto_unlocks_registration",
+        "test_all_c08_control_check_auto_unlocks_input_evidence_is_exact",
+        "test_control_check_auto_unlocks_state",
+        "test_reference_graph_and_actual_c08_control_check_auto_unlocks"
+      ],
+      "runtime_proof": "/root/C08ControlCheckAutoUnlocksProof"
+    },
+    "source_control_check_auto_unlocks_result.objectives_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_check_auto_unlocks_state",
+      "godot_symbol": "source_control_check_auto_unlocks_result.objectives_evaluated",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.checkAutoUnlocks()",
+      "java_expr": "            if(!node.content.unlocked() && (node.parent == null || node.parent.content.unlocked()) && node.requirements.length == 0 && !node.objectives.contains(o -> !o.complete())){",
+      "rule": "Nodes reaching the objectives leg (short-circuit pin).",
+      "tests": [
+        "test_c08_control_check_auto_unlocks_registration",
+        "test_all_c08_control_check_auto_unlocks_input_evidence_is_exact",
+        "test_control_check_auto_unlocks_state",
+        "test_reference_graph_and_actual_c08_control_check_auto_unlocks"
+      ],
+      "runtime_proof": "/root/C08ControlCheckAutoUnlocksProof"
+    },
+    "source_control_check_auto_unlocks_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_check_auto_unlocks_state",
+      "godot_symbol": "source_control_check_auto_unlocks_result.visited",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.checkAutoUnlocks()",
+      "java_expr": "        for(TechNode node : TechTree.all){",
+      "rule": "Nodes visited; 0 on net-client early return.",
+      "tests": [
+        "test_c08_control_check_auto_unlocks_registration",
+        "test_all_c08_control_check_auto_unlocks_input_evidence_is_exact",
+        "test_control_check_auto_unlocks_state",
+        "test_reference_graph_and_actual_c08_control_check_auto_unlocks"
+      ],
+      "runtime_proof": "/root/C08ControlCheckAutoUnlocksProof"
+    },
+    "source_control_set_input_input.old_input": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_set_input_state",
+      "godot_symbol": "source_control_set_input_input.old_input",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.setInput(InputHandler)",
+      "java_expr": "        Block block = input.block;",
+      "rule": "Current input handler descriptor by identity.",
+      "tests": [
+        "test_c08_control_set_input_registration",
+        "test_all_c08_control_set_input_input_evidence_is_exact",
+        "test_control_set_input_state",
+        "test_reference_graph_and_actual_c08_control_set_input"
+      ],
+      "runtime_proof": "/root/C08ControlSetInputProof"
+    },
+    "source_control_set_input_input.new_input": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_set_input_state",
+      "godot_symbol": "source_control_set_input_input.new_input",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.setInput(InputHandler)",
+      "java_expr": "    public void setInput(InputHandler newInput){",
+      "rule": "Replacement input handler descriptor by identity.",
+      "tests": [
+        "test_c08_control_set_input_registration",
+        "test_all_c08_control_set_input_input_evidence_is_exact",
+        "test_control_set_input_state",
+        "test_reference_graph_and_actual_c08_control_set_input"
+      ],
+      "runtime_proof": "/root/C08ControlSetInputProof"
+    },
+    "source_control_set_input_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_set_input_state",
+      "godot_symbol": "source_control_set_input_input.block",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.setInput(InputHandler)",
+      "java_expr": "        Block block = input.block;",
+      "rule": "Block carried over from old input, identity incl. null.",
+      "tests": [
+        "test_c08_control_set_input_registration",
+        "test_all_c08_control_set_input_input_evidence_is_exact",
+        "test_control_set_input_state",
+        "test_reference_graph_and_actual_c08_control_set_input"
+      ],
+      "runtime_proof": "/root/C08ControlSetInputProof"
+    },
+    "source_control_set_input_input.processor_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_set_input_state",
+      "godot_symbol": "source_control_set_input_input.processor_present",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.setInput(InputHandler)",
+      "java_expr": "        boolean added = Core.input.getInputProcessors().contains(input);",
+      "rule": "Precomputed contains(input) flag for the old handler.",
+      "tests": [
+        "test_c08_control_set_input_registration",
+        "test_all_c08_control_set_input_input_evidence_is_exact",
+        "test_control_set_input_state",
+        "test_reference_graph_and_actual_c08_control_set_input"
+      ],
+      "runtime_proof": "/root/C08ControlSetInputProof"
+    },
+    "source_control_set_input_result.input": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_set_input_state",
+      "godot_symbol": "source_control_set_input_result.input",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.setInput(InputHandler)",
+      "java_expr": "        this.input = newInput;",
+      "rule": "The new input handler.",
+      "tests": [
+        "test_c08_control_set_input_registration",
+        "test_all_c08_control_set_input_input_evidence_is_exact",
+        "test_control_set_input_state",
+        "test_reference_graph_and_actual_c08_control_set_input"
+      ],
+      "runtime_proof": "/root/C08ControlSetInputProof"
+    },
+    "source_control_set_input_result.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_set_input_state",
+      "godot_symbol": "source_control_set_input_result.block",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.setInput(InputHandler)",
+      "java_expr": "        newInput.block = block;",
+      "rule": "Carried-over block assigned to the new handler.",
+      "tests": [
+        "test_c08_control_set_input_registration",
+        "test_all_c08_control_set_input_input_evidence_is_exact",
+        "test_control_set_input_state",
+        "test_reference_graph_and_actual_c08_control_set_input"
+      ],
+      "runtime_proof": "/root/C08ControlSetInputProof"
+    },
+    "source_control_set_input_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_set_input_state",
+      "godot_symbol": "source_control_set_input_result.ops",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.setInput(InputHandler)",
+      "java_expr": "            newInput.add();",
+      "rule": "remove/add ops in Java order; add only when processor_present.",
+      "tests": [
+        "test_c08_control_set_input_registration",
+        "test_all_c08_control_set_input_input_evidence_is_exact",
+        "test_control_set_input_state",
+        "test_reference_graph_and_actual_c08_control_set_input"
+      ],
+      "runtime_proof": "/root/C08ControlSetInputProof"
     }
   },
   "version": 1

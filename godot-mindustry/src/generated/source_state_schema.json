@@ -337288,6 +337288,326 @@
       },
       "runtime_proof": "/root/C08WorldFilterContextApplyFiltersProof",
       "rule": "Source-backed World.FilterContext.applyFilters() state."
+    },
+    "source_control_force_place_all_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_force_place_all_state",
+      "source_slice": "N2750",
+      "keys": {
+        "to_be_placed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        for(var build : toBePlaced){",
+          "rule": "Buildings queued in toBePlaced, Java iteration order.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_force_place_all_state"
+          ]
+        },
+        "to_be_placed_configs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        configurePlaced();",
+          "rule": "Config pairs consumed by the sibling configurePlaced delegate.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_force_place_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlForcePlaceAllProof",
+      "rule": "Source-backed Control.forcePlaceAll() state."
+    },
+    "source_control_force_place_all_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_force_place_all_state",
+      "source_slice": "N2750",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            placeLandBuild(build);",
+          "rule": "Place ops per building then configure ops, Java order.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_force_place_all_state"
+          ]
+        },
+        "to_be_placed_cleared": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        toBePlaced.clear();",
+          "rule": "toBePlaced cleared after configurePlaced.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_force_place_all_state"
+          ]
+        },
+        "to_be_placed_configs_cleared": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        configurePlaced();",
+          "rule": "toBePlacedConfigs cleared inside configurePlaced.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_force_place_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlForcePlaceAllProof",
+      "rule": "Source-backed Control.forcePlaceAll() state."
+    },
+    "source_control_configure_placed_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_configure_placed_state",
+      "source_slice": "N2750",
+      "keys": {
+        "to_be_placed_configs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        for(Object[] obj : toBePlacedConfigs){",
+          "rule": "[build, config] pairs in Java iteration order; config identity incl. null.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_configure_placed_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlConfigurePlacedProof",
+      "rule": "Source-backed Control.configurePlaced() state."
+    },
+    "source_control_configure_placed_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_configure_placed_state",
+      "source_slice": "N2750",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            build.configureAny(config);",
+          "rule": "configure_any ops [build, config] in visited order.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_configure_placed_state"
+          ]
+        },
+        "cleared": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        toBePlacedConfigs.clear();",
+          "rule": "toBePlacedConfigs cleared unconditionally.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_configure_placed_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlConfigurePlacedProof",
+      "rule": "Source-backed Control.configurePlaced() state."
+    },
+    "source_control_place_land_build_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_place_land_build_state",
+      "source_slice": "N2750",
+      "keys": {
+        "build": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    private void placeLandBuild(Building build){",
+          "rule": "Building descriptor {block, team, rotation, x, y, block_size} by identity.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_place_land_build_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlPlaceLandBuildProof",
+      "rule": "Source-backed Control.placeLandBuild(Building) state."
+    },
+    "source_control_place_land_build_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_place_land_build_state",
+      "source_slice": "N2750",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        build.dropped();",
+          "rule": "set_block/dropped/effect ops in Java order.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_place_land_build_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlPlaceLandBuildProof",
+      "rule": "Source-backed Control.placeLandBuild(Building) state."
+    },
+    "source_control_check_auto_unlocks_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_check_auto_unlocks_state",
+      "source_slice": "N2750",
+      "keys": {
+        "net_client": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(net.client()) return;",
+          "rule": "Precomputed Net.client() bool; callee body (twin N804) NOT ported or quoted.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_check_auto_unlocks_state"
+          ]
+        },
+        "nodes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        for(TechNode node : TechTree.all){",
+          "rule": "TechNode descriptors {name, unlocked, always_unlocked, content_unlocked, has_parent, parent_unlocked, requirements_count, objectives_complete} in TechTree.all order.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_check_auto_unlocks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlCheckAutoUnlocksProof",
+      "rule": "Source-backed Control.checkAutoUnlocks() state."
+    },
+    "source_control_check_auto_unlocks_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_check_auto_unlocks_state",
+      "source_slice": "N2750",
+      "keys": {
+        "unlocked_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                node.content.unlock();",
+          "rule": "Names unlocked, visited order.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_check_auto_unlocks_state"
+          ]
+        },
+        "unlock_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                node.content.unlock();",
+          "rule": "Sibling unlock() results (N2747 delegate) per unlocked node.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_check_auto_unlocks_state"
+          ]
+        },
+        "objectives_evaluated": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(!node.content.unlocked() && (node.parent == null || node.parent.content.unlocked()) && node.requirements.length == 0 && !node.objectives.contains(o -> !o.complete())){",
+          "rule": "Nodes reaching the objectives leg (short-circuit pin).",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_check_auto_unlocks_state"
+          ]
+        },
+        "visited": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        for(TechNode node : TechTree.all){",
+          "rule": "Nodes visited; 0 on net-client early return.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_check_auto_unlocks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlCheckAutoUnlocksProof",
+      "rule": "Source-backed Control.checkAutoUnlocks() state."
+    },
+    "source_control_set_input_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_set_input_state",
+      "source_slice": "N2750",
+      "keys": {
+        "old_input": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        Block block = input.block;",
+          "rule": "Current input handler descriptor by identity.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_set_input_state"
+          ]
+        },
+        "new_input": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void setInput(InputHandler newInput){",
+          "rule": "Replacement input handler descriptor by identity.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_set_input_state"
+          ]
+        },
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        Block block = input.block;",
+          "rule": "Block carried over from old input, identity incl. null.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_set_input_state"
+          ]
+        },
+        "processor_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        boolean added = Core.input.getInputProcessors().contains(input);",
+          "rule": "Precomputed contains(input) flag for the old handler.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_set_input_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlSetInputProof",
+      "rule": "Source-backed Control.setInput(InputHandler) state."
+    },
+    "source_control_set_input_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_set_input_state",
+      "source_slice": "N2750",
+      "keys": {
+        "input": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        this.input = newInput;",
+          "rule": "The new input handler.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_set_input_state"
+          ]
+        },
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        newInput.block = block;",
+          "rule": "Carried-over block assigned to the new handler.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_set_input_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            newInput.add();",
+          "rule": "remove/add ops in Java order; add only when processor_present.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_set_input_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlSetInputProof",
+      "rule": "Source-backed Control.setInput(InputHandler) state."
     }
   },
   "version": 1
