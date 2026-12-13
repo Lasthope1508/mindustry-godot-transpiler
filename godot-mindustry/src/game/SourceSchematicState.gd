@@ -103,6 +103,14 @@ static func source_schematic_description_state(tags: Dictionary) -> Dictionary:
 	return {"description": tags.get("description", "")}
 
 
+# Schematic.save() (Schematic.java:71-73, N2737):
+# Frame: the schematic descriptor (Java this) by
+# identity to the saveChanges delegate descriptor.
+# After description (67), before steamTag (103).
+static func source_schematic_save_state(schematic: Variant) -> Dictionary:
+	return {"delegate": "save_changes", "schematic": schematic}
+
+
 # Schematic.steamTag() (Schematic.java:103-105):
 #     public String steamTag(){
 #         return "schematic";

@@ -266042,6 +266042,726 @@
         "test_reference_graph_and_actual_c08_sector_set_name"
       ],
       "runtime_proof": "/root/C08SectorSetNameProof"
+    },
+    "source_control_play_map_input.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_map_state",
+      "godot_symbol": "source_control_play_map_input.map",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playMap(Map, Rules)",
+      "java_expr": "    public void playMap(Map map, Rules rules){",
+      "rule": "The Map descriptor handed to the three-arg callee; GD passes it through by identity.",
+      "tests": [
+        "test_c08_control_play_map_registration",
+        "test_all_c08_control_play_map_input_evidence_is_exact",
+        "test_control_play_map_state",
+        "test_reference_graph_and_actual_c08_control_play_map"
+      ],
+      "runtime_proof": "/root/C08ControlPlayMapProof"
+    },
+    "source_control_play_map_input.rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_map_state",
+      "godot_symbol": "source_control_play_map_input.rules",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playMap(Map, Rules)",
+      "java_expr": "    public void playMap(Map map, Rules rules){",
+      "rule": "The Rules descriptor handed to the three-arg callee; GD passes it through by identity.",
+      "tests": [
+        "test_c08_control_play_map_registration",
+        "test_all_c08_control_play_map_input_evidence_is_exact",
+        "test_control_play_map_state",
+        "test_reference_graph_and_actual_c08_control_play_map"
+      ],
+      "runtime_proof": "/root/C08ControlPlayMapProof"
+    },
+    "source_control_play_map_result.delegate": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_map_state",
+      "godot_symbol": "source_control_play_map_result.delegate",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playMap(Map, Rules)",
+      "java_expr": "        playMap(map, rules, false);",
+      "rule": "The three-arg playMap callee descriptor; its body is not ported here.",
+      "tests": [
+        "test_c08_control_play_map_registration",
+        "test_all_c08_control_play_map_input_evidence_is_exact",
+        "test_control_play_map_state",
+        "test_reference_graph_and_actual_c08_control_play_map"
+      ],
+      "runtime_proof": "/root/C08ControlPlayMapProof"
+    },
+    "source_control_play_map_result.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_map_state",
+      "godot_symbol": "source_control_play_map_result.map",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playMap(Map, Rules)",
+      "java_expr": "        playMap(map, rules, false);",
+      "rule": "The map argument, identity preserved.",
+      "tests": [
+        "test_c08_control_play_map_registration",
+        "test_all_c08_control_play_map_input_evidence_is_exact",
+        "test_control_play_map_state",
+        "test_reference_graph_and_actual_c08_control_play_map"
+      ],
+      "runtime_proof": "/root/C08ControlPlayMapProof"
+    },
+    "source_control_play_map_result.rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_map_state",
+      "godot_symbol": "source_control_play_map_result.rules",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playMap(Map, Rules)",
+      "java_expr": "        playMap(map, rules, false);",
+      "rule": "The rules argument, identity preserved.",
+      "tests": [
+        "test_c08_control_play_map_registration",
+        "test_all_c08_control_play_map_input_evidence_is_exact",
+        "test_control_play_map_state",
+        "test_reference_graph_and_actual_c08_control_play_map"
+      ],
+      "runtime_proof": "/root/C08ControlPlayMapProof"
+    },
+    "source_control_play_map_result.playtest": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_map_state",
+      "godot_symbol": "source_control_play_map_result.playtest",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playMap(Map, Rules)",
+      "java_expr": "        playMap(map, rules, false);",
+      "rule": "The hardcoded false playtest flag.",
+      "tests": [
+        "test_c08_control_play_map_registration",
+        "test_all_c08_control_play_map_input_evidence_is_exact",
+        "test_control_play_map_state",
+        "test_reference_graph_and_actual_c08_control_play_map"
+      ],
+      "runtime_proof": "/root/C08ControlPlayMapProof"
+    },
+    "source_control_play_sector_single_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_sector_single_state",
+      "godot_symbol": "source_control_play_sector_single_input.sector",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playSector(Sector)",
+      "java_expr": "    public void playSector(Sector sector){",
+      "rule": "The Sector descriptor used as both origin and sector; GD passes it through by identity.",
+      "tests": [
+        "test_c08_control_play_sector_single_registration",
+        "test_all_c08_control_play_sector_single_input_evidence_is_exact",
+        "test_control_play_sector_single_state",
+        "test_reference_graph_and_actual_c08_control_play_sector_single"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorSingleProof"
+    },
+    "source_control_play_sector_single_result.delegate": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_sector_single_state",
+      "godot_symbol": "source_control_play_sector_single_result.delegate",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playSector(Sector)",
+      "java_expr": "        playSector(sector, sector);",
+      "rule": "The two-arg playSector callee descriptor; its body is a sibling of this slice.",
+      "tests": [
+        "test_c08_control_play_sector_single_registration",
+        "test_all_c08_control_play_sector_single_input_evidence_is_exact",
+        "test_control_play_sector_single_state",
+        "test_reference_graph_and_actual_c08_control_play_sector_single"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorSingleProof"
+    },
+    "source_control_play_sector_single_result.origin": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_sector_single_state",
+      "godot_symbol": "source_control_play_sector_single_result.origin",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playSector(Sector)",
+      "java_expr": "        playSector(sector, sector);",
+      "rule": "The origin argument: the same sector object.",
+      "tests": [
+        "test_c08_control_play_sector_single_registration",
+        "test_all_c08_control_play_sector_single_input_evidence_is_exact",
+        "test_control_play_sector_single_state",
+        "test_reference_graph_and_actual_c08_control_play_sector_single"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorSingleProof"
+    },
+    "source_control_play_sector_single_result.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_sector_single_state",
+      "godot_symbol": "source_control_play_sector_single_result.sector",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playSector(Sector)",
+      "java_expr": "        playSector(sector, sector);",
+      "rule": "The sector argument, identity preserved.",
+      "tests": [
+        "test_c08_control_play_sector_single_registration",
+        "test_all_c08_control_play_sector_single_input_evidence_is_exact",
+        "test_control_play_sector_single_state",
+        "test_reference_graph_and_actual_c08_control_play_sector_single"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorSingleProof"
+    },
+    "source_control_play_sector_input.origin": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_sector_state",
+      "godot_symbol": "source_control_play_sector_input.origin",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playSector(Sector, Sector)",
+      "java_expr": "    public void playSector(@Nullable Sector origin, Sector sector){",
+      "rule": "The nullable origin Sector descriptor; GD passes it through by identity, null included.",
+      "tests": [
+        "test_c08_control_play_sector_registration",
+        "test_all_c08_control_play_sector_input_evidence_is_exact",
+        "test_control_play_sector_state",
+        "test_reference_graph_and_actual_c08_control_play_sector"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorProof"
+    },
+    "source_control_play_sector_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_sector_state",
+      "godot_symbol": "source_control_play_sector_input.sector",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playSector(Sector, Sector)",
+      "java_expr": "    public void playSector(@Nullable Sector origin, Sector sector){",
+      "rule": "The Sector descriptor; GD passes it through by identity.",
+      "tests": [
+        "test_c08_control_play_sector_registration",
+        "test_all_c08_control_play_sector_input_evidence_is_exact",
+        "test_control_play_sector_state",
+        "test_reference_graph_and_actual_c08_control_play_sector"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorProof"
+    },
+    "source_control_play_sector_result.delegate": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_sector_state",
+      "godot_symbol": "source_control_play_sector_result.delegate",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playSector(Sector, Sector)",
+      "java_expr": "        playSector(origin, sector, new WorldReloader());",
+      "rule": "The three-arg playSector callee descriptor; its body is not ported here.",
+      "tests": [
+        "test_c08_control_play_sector_registration",
+        "test_all_c08_control_play_sector_input_evidence_is_exact",
+        "test_control_play_sector_state",
+        "test_reference_graph_and_actual_c08_control_play_sector"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorProof"
+    },
+    "source_control_play_sector_result.origin": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_sector_state",
+      "godot_symbol": "source_control_play_sector_result.origin",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playSector(Sector, Sector)",
+      "java_expr": "        playSector(origin, sector, new WorldReloader());",
+      "rule": "The origin argument, identity preserved.",
+      "tests": [
+        "test_c08_control_play_sector_registration",
+        "test_all_c08_control_play_sector_input_evidence_is_exact",
+        "test_control_play_sector_state",
+        "test_reference_graph_and_actual_c08_control_play_sector"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorProof"
+    },
+    "source_control_play_sector_result.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_sector_state",
+      "godot_symbol": "source_control_play_sector_result.sector",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playSector(Sector, Sector)",
+      "java_expr": "        playSector(origin, sector, new WorldReloader());",
+      "rule": "The sector argument, identity preserved.",
+      "tests": [
+        "test_c08_control_play_sector_registration",
+        "test_all_c08_control_play_sector_input_evidence_is_exact",
+        "test_control_play_sector_state",
+        "test_reference_graph_and_actual_c08_control_play_sector"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorProof"
+    },
+    "source_control_play_sector_result.reloader_new": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_sector_state",
+      "godot_symbol": "source_control_play_sector_result.reloader_new",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playSector(Sector, Sector)",
+      "java_expr": "        playSector(origin, sector, new WorldReloader());",
+      "rule": "A fresh WorldReloader is constructed per call.",
+      "tests": [
+        "test_c08_control_play_sector_registration",
+        "test_all_c08_control_play_sector_input_evidence_is_exact",
+        "test_control_play_sector_state",
+        "test_reference_graph_and_actual_c08_control_play_sector"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorProof"
+    },
+    "source_control_play_new_sector_input.origin": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_state",
+      "godot_symbol": "source_control_play_new_sector_input.origin",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader)",
+      "java_expr": "    public void playNewSector(@Nullable Sector origin, Sector sector, WorldReloader reloader){",
+      "rule": "The nullable origin Sector descriptor; GD passes it through by identity.",
+      "tests": [
+        "test_c08_control_play_new_sector_registration",
+        "test_all_c08_control_play_new_sector_input_evidence_is_exact",
+        "test_control_play_new_sector_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorProof"
+    },
+    "source_control_play_new_sector_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_state",
+      "godot_symbol": "source_control_play_new_sector_input.sector",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader)",
+      "java_expr": "    public void playNewSector(@Nullable Sector origin, Sector sector, WorldReloader reloader){",
+      "rule": "The Sector descriptor; GD passes it through by identity.",
+      "tests": [
+        "test_c08_control_play_new_sector_registration",
+        "test_all_c08_control_play_new_sector_input_evidence_is_exact",
+        "test_control_play_new_sector_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorProof"
+    },
+    "source_control_play_new_sector_input.reloader": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_state",
+      "godot_symbol": "source_control_play_new_sector_input.reloader",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader)",
+      "java_expr": "    public void playNewSector(@Nullable Sector origin, Sector sector, WorldReloader reloader){",
+      "rule": "The WorldReloader descriptor; GD passes it through by identity.",
+      "tests": [
+        "test_c08_control_play_new_sector_registration",
+        "test_all_c08_control_play_new_sector_input_evidence_is_exact",
+        "test_control_play_new_sector_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorProof"
+    },
+    "source_control_play_new_sector_result.delegate": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_state",
+      "godot_symbol": "source_control_play_new_sector_result.delegate",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader)",
+      "java_expr": "        playNewSector(origin, sector, reloader, new WorldParams(), null);",
+      "rule": "The five-arg playNewSector callee descriptor; its body is not ported here.",
+      "tests": [
+        "test_c08_control_play_new_sector_registration",
+        "test_all_c08_control_play_new_sector_input_evidence_is_exact",
+        "test_control_play_new_sector_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorProof"
+    },
+    "source_control_play_new_sector_result.origin": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_state",
+      "godot_symbol": "source_control_play_new_sector_result.origin",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader)",
+      "java_expr": "        playNewSector(origin, sector, reloader, new WorldParams(), null);",
+      "rule": "The origin argument, identity preserved.",
+      "tests": [
+        "test_c08_control_play_new_sector_registration",
+        "test_all_c08_control_play_new_sector_input_evidence_is_exact",
+        "test_control_play_new_sector_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorProof"
+    },
+    "source_control_play_new_sector_result.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_state",
+      "godot_symbol": "source_control_play_new_sector_result.sector",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader)",
+      "java_expr": "        playNewSector(origin, sector, reloader, new WorldParams(), null);",
+      "rule": "The sector argument, identity preserved.",
+      "tests": [
+        "test_c08_control_play_new_sector_registration",
+        "test_all_c08_control_play_new_sector_input_evidence_is_exact",
+        "test_control_play_new_sector_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorProof"
+    },
+    "source_control_play_new_sector_result.reloader": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_state",
+      "godot_symbol": "source_control_play_new_sector_result.reloader",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader)",
+      "java_expr": "        playNewSector(origin, sector, reloader, new WorldParams(), null);",
+      "rule": "The reloader argument, identity preserved.",
+      "tests": [
+        "test_c08_control_play_new_sector_registration",
+        "test_all_c08_control_play_new_sector_input_evidence_is_exact",
+        "test_control_play_new_sector_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorProof"
+    },
+    "source_control_play_new_sector_result.params_new": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_state",
+      "godot_symbol": "source_control_play_new_sector_result.params_new",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader)",
+      "java_expr": "        playNewSector(origin, sector, reloader, new WorldParams(), null);",
+      "rule": "A fresh WorldParams is constructed per call.",
+      "tests": [
+        "test_c08_control_play_new_sector_registration",
+        "test_all_c08_control_play_new_sector_input_evidence_is_exact",
+        "test_control_play_new_sector_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorProof"
+    },
+    "source_control_play_new_sector_result.before_play": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_new_sector_state",
+      "godot_symbol": "source_control_play_new_sector_result.before_play",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playNewSector(Sector, Sector, WorldReloader)",
+      "java_expr": "        playNewSector(origin, sector, reloader, new WorldParams(), null);",
+      "rule": "The hardcoded null beforePlay runnable.",
+      "tests": [
+        "test_c08_control_play_new_sector_registration",
+        "test_all_c08_control_play_new_sector_input_evidence_is_exact",
+        "test_control_play_new_sector_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorProof"
+    },
+    "source_world_begin_map_load_result.generating": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_begin_map_load_state",
+      "godot_symbol": "source_world_begin_map_load_result.generating",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.beginMapLoad()",
+      "java_expr": "        generating = true;",
+      "rule": "The generating field is set true before the event fires.",
+      "tests": [
+        "test_c08_world_begin_map_load_registration",
+        "test_all_c08_world_begin_map_load_input_evidence_is_exact",
+        "test_world_begin_map_load_state",
+        "test_reference_graph_and_actual_c08_world_begin_map_load"
+      ],
+      "runtime_proof": "/root/C08WorldBeginMapLoadProof"
+    },
+    "source_world_begin_map_load_result.event": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_begin_map_load_state",
+      "godot_symbol": "source_world_begin_map_load_result.event",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.beginMapLoad()",
+      "java_expr": "        Events.fire(new WorldLoadBeginEvent());",
+      "rule": "The WorldLoadBeginEvent fired on the event bus; the bus itself is not ported.",
+      "tests": [
+        "test_c08_world_begin_map_load_registration",
+        "test_all_c08_world_begin_map_load_input_evidence_is_exact",
+        "test_world_begin_map_load_state",
+        "test_reference_graph_and_actual_c08_world_begin_map_load"
+      ],
+      "runtime_proof": "/root/C08WorldBeginMapLoadProof"
+    },
+    "source_world_context_begin_result.delegate": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_begin_state",
+      "godot_symbol": "source_world_context_begin_result.delegate",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.begin()",
+      "java_expr": "            beginMapLoad();",
+      "rule": "The outer beginMapLoad callee, a sibling of this slice.",
+      "tests": [
+        "test_c08_world_context_begin_registration",
+        "test_all_c08_world_context_begin_input_evidence_is_exact",
+        "test_world_context_begin_state",
+        "test_reference_graph_and_actual_c08_world_context_begin"
+      ],
+      "runtime_proof": "/root/C08WorldContextBeginProof"
+    },
+    "source_world_context_begin_result.generating": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_begin_state",
+      "godot_symbol": "source_world_context_begin_result.generating",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.begin()",
+      "java_expr": "            beginMapLoad();",
+      "rule": "The generating=true write of the sibling callee.",
+      "tests": [
+        "test_c08_world_context_begin_registration",
+        "test_all_c08_world_context_begin_input_evidence_is_exact",
+        "test_world_context_begin_state",
+        "test_reference_graph_and_actual_c08_world_context_begin"
+      ],
+      "runtime_proof": "/root/C08WorldContextBeginProof"
+    },
+    "source_world_context_begin_result.event": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_begin_state",
+      "godot_symbol": "source_world_context_begin_result.event",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.begin()",
+      "java_expr": "            beginMapLoad();",
+      "rule": "The WorldLoadBeginEvent of the sibling callee.",
+      "tests": [
+        "test_c08_world_context_begin_registration",
+        "test_all_c08_world_context_begin_input_evidence_is_exact",
+        "test_world_context_begin_state",
+        "test_reference_graph_and_actual_c08_world_context_begin"
+      ],
+      "runtime_proof": "/root/C08WorldContextBeginProof"
+    },
+    "source_world_context_end_result.delegate": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_end_state",
+      "godot_symbol": "source_world_context_end_result.delegate",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.end()",
+      "java_expr": "            endMapLoad();",
+      "rule": "The outer endMapLoad callee descriptor; its body is not ported here.",
+      "tests": [
+        "test_c08_world_context_end_registration",
+        "test_all_c08_world_context_end_input_evidence_is_exact",
+        "test_world_context_end_state",
+        "test_reference_graph_and_actual_c08_world_context_end"
+      ],
+      "runtime_proof": "/root/C08WorldContextEndProof"
+    },
+    "source_world_context_resize_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_resize_state",
+      "godot_symbol": "source_world_context_resize_input.width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.resize(int, int)",
+      "java_expr": "        public void resize(int width, int height){",
+      "rule": "The new tile width handed to the outer resize.",
+      "tests": [
+        "test_c08_world_context_resize_registration",
+        "test_all_c08_world_context_resize_input_evidence_is_exact",
+        "test_world_context_resize_state",
+        "test_reference_graph_and_actual_c08_world_context_resize"
+      ],
+      "runtime_proof": "/root/C08WorldContextResizeProof"
+    },
+    "source_world_context_resize_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_resize_state",
+      "godot_symbol": "source_world_context_resize_input.height",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.resize(int, int)",
+      "java_expr": "        public void resize(int width, int height){",
+      "rule": "The new tile height handed to the outer resize.",
+      "tests": [
+        "test_c08_world_context_resize_registration",
+        "test_all_c08_world_context_resize_input_evidence_is_exact",
+        "test_world_context_resize_state",
+        "test_reference_graph_and_actual_c08_world_context_resize"
+      ],
+      "runtime_proof": "/root/C08WorldContextResizeProof"
+    },
+    "source_world_context_resize_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_resize_state",
+      "godot_symbol": "source_world_context_resize_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.resize(int, int)",
+      "java_expr": "            World.this.resize(width, height);",
+      "rule": "The Tiles descriptor the outer resize sibling operates on.",
+      "tests": [
+        "test_c08_world_context_resize_registration",
+        "test_all_c08_world_context_resize_input_evidence_is_exact",
+        "test_world_context_resize_state",
+        "test_reference_graph_and_actual_c08_world_context_resize"
+      ],
+      "runtime_proof": "/root/C08WorldContextResizeProof"
+    },
+    "source_world_context_resize_result.delegate": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_resize_state",
+      "godot_symbol": "source_world_context_resize_result.delegate",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.resize(int, int)",
+      "java_expr": "            World.this.resize(width, height);",
+      "rule": "The outer World.resize callee, already ported as a sibling.",
+      "tests": [
+        "test_c08_world_context_resize_registration",
+        "test_all_c08_world_context_resize_input_evidence_is_exact",
+        "test_world_context_resize_state",
+        "test_reference_graph_and_actual_c08_world_context_resize"
+      ],
+      "runtime_proof": "/root/C08WorldContextResizeProof"
+    },
+    "source_world_context_resize_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_resize_state",
+      "godot_symbol": "source_world_context_resize_result.result",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.resize(int, int)",
+      "java_expr": "            World.this.resize(width, height);",
+      "rule": "The outer resize sibling envelope, passed through.",
+      "tests": [
+        "test_c08_world_context_resize_registration",
+        "test_all_c08_world_context_resize_input_evidence_is_exact",
+        "test_world_context_resize_state",
+        "test_reference_graph_and_actual_c08_world_context_resize"
+      ],
+      "runtime_proof": "/root/C08WorldContextResizeProof"
+    },
+    "source_world_context_tile_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_tile_state",
+      "godot_symbol": "source_world_context_tile_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.tile(int)",
+      "java_expr": "            return tiles.geti(index);",
+      "rule": "The Tiles backing array descriptor; GD indexes it directly, never mutates it.",
+      "tests": [
+        "test_c08_world_context_tile_registration",
+        "test_all_c08_world_context_tile_input_evidence_is_exact",
+        "test_world_context_tile_state",
+        "test_reference_graph_and_actual_c08_world_context_tile"
+      ],
+      "runtime_proof": "/root/C08WorldContextTileProof"
+    },
+    "source_world_context_tile_input.index": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_tile_state",
+      "godot_symbol": "source_world_context_tile_input.index",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.tile(int)",
+      "java_expr": "        public Tile tile(int index){",
+      "rule": "The iteration index into the backing array.",
+      "tests": [
+        "test_c08_world_context_tile_registration",
+        "test_all_c08_world_context_tile_input_evidence_is_exact",
+        "test_world_context_tile_state",
+        "test_reference_graph_and_actual_c08_world_context_tile"
+      ],
+      "runtime_proof": "/root/C08WorldContextTileProof"
+    },
+    "source_world_context_tile_result.tile": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_tile_state",
+      "godot_symbol": "source_world_context_tile_result.tile",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.tile(int)",
+      "java_expr": "            return tiles.geti(index);",
+      "rule": "The tile at the index, identity preserved; null when out of bounds.",
+      "tests": [
+        "test_c08_world_context_tile_registration",
+        "test_all_c08_world_context_tile_input_evidence_is_exact",
+        "test_world_context_tile_state",
+        "test_reference_graph_and_actual_c08_world_context_tile"
+      ],
+      "runtime_proof": "/root/C08WorldContextTileProof"
+    },
+    "source_world_context_tile_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_tile_state",
+      "godot_symbol": "source_world_context_tile_result.throws",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.tile(int)",
+      "java_expr": "            return tiles.geti(index);",
+      "rule": "True when the index is out of bounds: Java array access throws.",
+      "tests": [
+        "test_c08_world_context_tile_registration",
+        "test_all_c08_world_context_tile_input_evidence_is_exact",
+        "test_world_context_tile_state",
+        "test_reference_graph_and_actual_c08_world_context_tile"
+      ],
+      "runtime_proof": "/root/C08WorldContextTileProof"
+    },
+    "source_world_filter_context_end_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_filter_context_end_state",
+      "godot_symbol": "source_world_filter_context_end_result.ops",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.FilterContext.end()",
+      "java_expr": "            applyFilters();",
+      "rule": "The two legs in Java order: applyFilters first, then the super end.",
+      "tests": [
+        "test_c08_world_filter_context_end_registration",
+        "test_all_c08_world_filter_context_end_input_evidence_is_exact",
+        "test_world_filter_context_end_state",
+        "test_reference_graph_and_actual_c08_world_filter_context_end"
+      ],
+      "runtime_proof": "/root/C08WorldFilterContextEndProof"
+    },
+    "source_world_filter_context_end_result.delegate": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_filter_context_end_state",
+      "godot_symbol": "source_world_filter_context_end_result.delegate",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.FilterContext.end()",
+      "java_expr": "            super.end();",
+      "rule": "The super Context.end leg, which delegates to endMapLoad.",
+      "tests": [
+        "test_c08_world_filter_context_end_registration",
+        "test_all_c08_world_filter_context_end_input_evidence_is_exact",
+        "test_world_filter_context_end_state",
+        "test_reference_graph_and_actual_c08_world_filter_context_end"
+      ],
+      "runtime_proof": "/root/C08WorldFilterContextEndProof"
+    },
+    "source_schematic_save_input.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_save_state",
+      "godot_symbol": "source_schematic_save_input.schematic",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.save()",
+      "java_expr": "        schematics.saveChanges(this);",
+      "rule": "The Schematic descriptor (Java this); GD passes it through by identity.",
+      "tests": [
+        "test_c08_schematic_save_registration",
+        "test_all_c08_schematic_save_input_evidence_is_exact",
+        "test_schematic_save_state",
+        "test_reference_graph_and_actual_c08_schematic_save"
+      ],
+      "runtime_proof": "/root/C08SchematicSaveProof"
+    },
+    "source_schematic_save_result.delegate": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_save_state",
+      "godot_symbol": "source_schematic_save_result.delegate",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.save()",
+      "java_expr": "        schematics.saveChanges(this);",
+      "rule": "The Schematics.saveChanges callee descriptor; its body is not ported here.",
+      "tests": [
+        "test_c08_schematic_save_registration",
+        "test_all_c08_schematic_save_input_evidence_is_exact",
+        "test_schematic_save_state",
+        "test_reference_graph_and_actual_c08_schematic_save"
+      ],
+      "runtime_proof": "/root/C08SchematicSaveProof"
+    },
+    "source_schematic_save_result.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_save_state",
+      "godot_symbol": "source_schematic_save_result.schematic",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.save()",
+      "java_expr": "        schematics.saveChanges(this);",
+      "rule": "The schematic argument, identity preserved.",
+      "tests": [
+        "test_c08_schematic_save_registration",
+        "test_all_c08_schematic_save_input_evidence_is_exact",
+        "test_schematic_save_state",
+        "test_reference_graph_and_actual_c08_schematic_save"
+      ],
+      "runtime_proof": "/root/C08SchematicSaveProof"
     }
   },
   "version": 1

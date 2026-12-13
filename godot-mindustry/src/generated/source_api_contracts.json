@@ -125318,6 +125318,312 @@
       ],
       "runtime_proof": "/root/C08ServerGroupSetHiddenProof; /root/C08ServerGroupSetFavoriteProof; /root/C08SavesSaveSlotSetNameProof; /root/C08SavesSaveSlotSetAutosaveProof; /root/C08LoadedModSetRepoProof; /root/C08LoadedModAddSteamIdProof; /root/C08LoadedModRemoveSteamIdProof; /root/C08PlanetSaveRulesProof; /root/C08PlanetSetLastSectorProof; /root/C08SectorClearInfoProof; /root/C08SectorSetNameProof",
       "rule": "Source-backed ServerGroup.setHidden(boolean); ServerGroup.setFavorite(boolean); Saves.SaveSlot.setName(String); Saves.SaveSlot.setAutosave(boolean); Mods.LoadedMod.setRepo(String); Mods.LoadedMod.addSteamID(String); Mods.LoadedMod.removeSteamID(); Planet.saveRules(); Planet.setLastSector(Sector); Sector.clearInfo(); Sector.setName(String) state."
+    },
+    "SourceGameHeadlessState.source_control_play_map_state": {
+      "status": "active",
+      "source_slice": "N2737",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.playMap(Map, Rules)",
+      "params": [
+        {
+          "name": "map",
+          "type": "Variant",
+          "schema": "source_control_play_map_input.map"
+        },
+        {
+          "name": "rules",
+          "type": "Variant",
+          "schema": "source_control_play_map_input.rules"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "delegate",
+        "map",
+        "rules",
+        "playtest"
+      ],
+      "tests": [
+        "test_c08_control_play_map_registration",
+        "test_all_c08_control_play_map_input_evidence_is_exact",
+        "test_control_play_map_state",
+        "test_reference_graph_and_actual_c08_control_play_map"
+      ],
+      "runtime_proof": "/root/C08ControlPlayMapProof",
+      "rule": "Source-backed Control.playMap(Map, Rules) state."
+    },
+    "SourceGameHeadlessState.source_control_play_sector_single_state": {
+      "status": "active",
+      "source_slice": "N2737",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.playSector(Sector)",
+      "params": [
+        {
+          "name": "sector",
+          "type": "Variant",
+          "schema": "source_control_play_sector_single_input.sector"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "delegate",
+        "origin",
+        "sector"
+      ],
+      "tests": [
+        "test_c08_control_play_sector_single_registration",
+        "test_all_c08_control_play_sector_single_input_evidence_is_exact",
+        "test_control_play_sector_single_state",
+        "test_reference_graph_and_actual_c08_control_play_sector_single"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorSingleProof",
+      "rule": "Source-backed Control.playSector(Sector) state."
+    },
+    "SourceGameHeadlessState.source_control_play_sector_state": {
+      "status": "active",
+      "source_slice": "N2737",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.playSector(Sector, Sector)",
+      "params": [
+        {
+          "name": "origin",
+          "type": "Variant",
+          "schema": "source_control_play_sector_input.origin"
+        },
+        {
+          "name": "sector",
+          "type": "Variant",
+          "schema": "source_control_play_sector_input.sector"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "delegate",
+        "origin",
+        "sector",
+        "reloader_new"
+      ],
+      "tests": [
+        "test_c08_control_play_sector_registration",
+        "test_all_c08_control_play_sector_input_evidence_is_exact",
+        "test_control_play_sector_state",
+        "test_reference_graph_and_actual_c08_control_play_sector"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorProof",
+      "rule": "Source-backed Control.playSector(Sector, Sector) state."
+    },
+    "SourceGameHeadlessState.source_control_play_new_sector_state": {
+      "status": "active",
+      "source_slice": "N2737",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.playNewSector(Sector, Sector, WorldReloader)",
+      "params": [
+        {
+          "name": "origin",
+          "type": "Variant",
+          "schema": "source_control_play_new_sector_input.origin"
+        },
+        {
+          "name": "sector",
+          "type": "Variant",
+          "schema": "source_control_play_new_sector_input.sector"
+        },
+        {
+          "name": "reloader",
+          "type": "Variant",
+          "schema": "source_control_play_new_sector_input.reloader"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "delegate",
+        "origin",
+        "sector",
+        "reloader",
+        "params_new",
+        "before_play"
+      ],
+      "tests": [
+        "test_c08_control_play_new_sector_registration",
+        "test_all_c08_control_play_new_sector_input_evidence_is_exact",
+        "test_control_play_new_sector_state",
+        "test_reference_graph_and_actual_c08_control_play_new_sector"
+      ],
+      "runtime_proof": "/root/C08ControlPlayNewSectorProof",
+      "rule": "Source-backed Control.playNewSector(Sector, Sector, WorldReloader) state."
+    },
+    "SourceWorldState.source_world_begin_map_load_state": {
+      "status": "active",
+      "source_slice": "N2737",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.beginMapLoad()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "generating",
+        "event"
+      ],
+      "tests": [
+        "test_c08_world_begin_map_load_registration",
+        "test_all_c08_world_begin_map_load_input_evidence_is_exact",
+        "test_world_begin_map_load_state",
+        "test_reference_graph_and_actual_c08_world_begin_map_load"
+      ],
+      "runtime_proof": "/root/C08WorldBeginMapLoadProof",
+      "rule": "Source-backed World.beginMapLoad() state."
+    },
+    "SourceWorldState.source_world_context_begin_state": {
+      "status": "active",
+      "source_slice": "N2737",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.Context.begin()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "delegate",
+        "generating",
+        "event"
+      ],
+      "tests": [
+        "test_c08_world_context_begin_registration",
+        "test_all_c08_world_context_begin_input_evidence_is_exact",
+        "test_world_context_begin_state",
+        "test_reference_graph_and_actual_c08_world_context_begin"
+      ],
+      "runtime_proof": "/root/C08WorldContextBeginProof",
+      "rule": "Source-backed World.Context.begin() state."
+    },
+    "SourceWorldState.source_world_context_end_state": {
+      "status": "active",
+      "source_slice": "N2737",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.Context.end()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "delegate"
+      ],
+      "tests": [
+        "test_c08_world_context_end_registration",
+        "test_all_c08_world_context_end_input_evidence_is_exact",
+        "test_world_context_end_state",
+        "test_reference_graph_and_actual_c08_world_context_end"
+      ],
+      "runtime_proof": "/root/C08WorldContextEndProof",
+      "rule": "Source-backed World.Context.end() state."
+    },
+    "SourceWorldState.source_world_context_resize_state": {
+      "status": "active",
+      "source_slice": "N2737",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.Context.resize(int, int)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_world_context_resize_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_world_context_resize_input.height"
+        },
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_world_context_resize_input.tiles"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "delegate",
+        "result"
+      ],
+      "tests": [
+        "test_c08_world_context_resize_registration",
+        "test_all_c08_world_context_resize_input_evidence_is_exact",
+        "test_world_context_resize_state",
+        "test_reference_graph_and_actual_c08_world_context_resize"
+      ],
+      "runtime_proof": "/root/C08WorldContextResizeProof",
+      "rule": "Source-backed World.Context.resize(int, int) state."
+    },
+    "SourceWorldState.source_world_context_tile_state": {
+      "status": "active",
+      "source_slice": "N2737",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.Context.tile(int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_world_context_tile_input.tiles"
+        },
+        {
+          "name": "index",
+          "type": "int",
+          "schema": "source_world_context_tile_input.index"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tile",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_world_context_tile_registration",
+        "test_all_c08_world_context_tile_input_evidence_is_exact",
+        "test_world_context_tile_state",
+        "test_reference_graph_and_actual_c08_world_context_tile"
+      ],
+      "runtime_proof": "/root/C08WorldContextTileProof",
+      "rule": "Source-backed World.Context.tile(int) state."
+    },
+    "SourceWorldState.source_world_filter_context_end_state": {
+      "status": "active",
+      "source_slice": "N2737",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.FilterContext.end()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "delegate"
+      ],
+      "tests": [
+        "test_c08_world_filter_context_end_registration",
+        "test_all_c08_world_filter_context_end_input_evidence_is_exact",
+        "test_world_filter_context_end_state",
+        "test_reference_graph_and_actual_c08_world_filter_context_end"
+      ],
+      "runtime_proof": "/root/C08WorldFilterContextEndProof",
+      "rule": "Source-backed World.FilterContext.end() state."
+    },
+    "SourceSchematicState.source_schematic_save_state": {
+      "status": "active",
+      "source_slice": "N2737",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.save()",
+      "params": [
+        {
+          "name": "schematic",
+          "type": "Variant",
+          "schema": "source_schematic_save_input.schematic"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "delegate",
+        "schematic"
+      ],
+      "tests": [
+        "test_c08_schematic_save_registration",
+        "test_all_c08_schematic_save_input_evidence_is_exact",
+        "test_schematic_save_state",
+        "test_reference_graph_and_actual_c08_schematic_save"
+      ],
+      "runtime_proof": "/root/C08SchematicSaveProof",
+      "rule": "Source-backed Schematic.save() state."
     }
   },
   "policy": {

@@ -329946,6 +329946,618 @@
       },
       "runtime_proof": "/root/C08SectorSetNameProof",
       "rule": "Source-backed Sector.setName(String) state."
+    },
+    "source_control_play_map_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_play_map_state",
+      "source_slice": "N2737",
+      "keys": {
+        "map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void playMap(Map map, Rules rules){",
+          "rule": "The Map descriptor handed to the three-arg callee; GD passes it through by identity.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_map_state"
+          ]
+        },
+        "rules": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void playMap(Map map, Rules rules){",
+          "rule": "The Rules descriptor handed to the three-arg callee; GD passes it through by identity.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlPlayMapProof",
+      "rule": "Source-backed Control.playMap(Map, Rules) state."
+    },
+    "source_control_play_map_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_play_map_state",
+      "source_slice": "N2737",
+      "keys": {
+        "delegate": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        playMap(map, rules, false);",
+          "rule": "The three-arg playMap callee descriptor; its body is not ported here.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_map_state"
+          ]
+        },
+        "map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        playMap(map, rules, false);",
+          "rule": "The map argument, identity preserved.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_map_state"
+          ]
+        },
+        "rules": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        playMap(map, rules, false);",
+          "rule": "The rules argument, identity preserved.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_map_state"
+          ]
+        },
+        "playtest": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        playMap(map, rules, false);",
+          "rule": "The hardcoded false playtest flag.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlPlayMapProof",
+      "rule": "Source-backed Control.playMap(Map, Rules) state."
+    },
+    "source_control_play_sector_single_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_play_sector_single_state",
+      "source_slice": "N2737",
+      "keys": {
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void playSector(Sector sector){",
+          "rule": "The Sector descriptor used as both origin and sector; GD passes it through by identity.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_sector_single_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlPlaySectorSingleProof",
+      "rule": "Source-backed Control.playSector(Sector) state."
+    },
+    "source_control_play_sector_single_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_play_sector_single_state",
+      "source_slice": "N2737",
+      "keys": {
+        "delegate": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        playSector(sector, sector);",
+          "rule": "The two-arg playSector callee descriptor; its body is a sibling of this slice.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_sector_single_state"
+          ]
+        },
+        "origin": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        playSector(sector, sector);",
+          "rule": "The origin argument: the same sector object.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_sector_single_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        playSector(sector, sector);",
+          "rule": "The sector argument, identity preserved.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_sector_single_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlPlaySectorSingleProof",
+      "rule": "Source-backed Control.playSector(Sector) state."
+    },
+    "source_control_play_sector_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_play_sector_state",
+      "source_slice": "N2737",
+      "keys": {
+        "origin": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void playSector(@Nullable Sector origin, Sector sector){",
+          "rule": "The nullable origin Sector descriptor; GD passes it through by identity, null included.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_sector_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void playSector(@Nullable Sector origin, Sector sector){",
+          "rule": "The Sector descriptor; GD passes it through by identity.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlPlaySectorProof",
+      "rule": "Source-backed Control.playSector(Sector, Sector) state."
+    },
+    "source_control_play_sector_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_play_sector_state",
+      "source_slice": "N2737",
+      "keys": {
+        "delegate": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        playSector(origin, sector, new WorldReloader());",
+          "rule": "The three-arg playSector callee descriptor; its body is not ported here.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_sector_state"
+          ]
+        },
+        "origin": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        playSector(origin, sector, new WorldReloader());",
+          "rule": "The origin argument, identity preserved.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_sector_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        playSector(origin, sector, new WorldReloader());",
+          "rule": "The sector argument, identity preserved.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_sector_state"
+          ]
+        },
+        "reloader_new": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        playSector(origin, sector, new WorldReloader());",
+          "rule": "A fresh WorldReloader is constructed per call.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlPlaySectorProof",
+      "rule": "Source-backed Control.playSector(Sector, Sector) state."
+    },
+    "source_control_play_new_sector_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_play_new_sector_state",
+      "source_slice": "N2737",
+      "keys": {
+        "origin": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void playNewSector(@Nullable Sector origin, Sector sector, WorldReloader reloader){",
+          "rule": "The nullable origin Sector descriptor; GD passes it through by identity.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void playNewSector(@Nullable Sector origin, Sector sector, WorldReloader reloader){",
+          "rule": "The Sector descriptor; GD passes it through by identity.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_state"
+          ]
+        },
+        "reloader": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void playNewSector(@Nullable Sector origin, Sector sector, WorldReloader reloader){",
+          "rule": "The WorldReloader descriptor; GD passes it through by identity.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlPlayNewSectorProof",
+      "rule": "Source-backed Control.playNewSector(Sector, Sector, WorldReloader) state."
+    },
+    "source_control_play_new_sector_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_play_new_sector_state",
+      "source_slice": "N2737",
+      "keys": {
+        "delegate": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        playNewSector(origin, sector, reloader, new WorldParams(), null);",
+          "rule": "The five-arg playNewSector callee descriptor; its body is not ported here.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_state"
+          ]
+        },
+        "origin": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        playNewSector(origin, sector, reloader, new WorldParams(), null);",
+          "rule": "The origin argument, identity preserved.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        playNewSector(origin, sector, reloader, new WorldParams(), null);",
+          "rule": "The sector argument, identity preserved.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_state"
+          ]
+        },
+        "reloader": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        playNewSector(origin, sector, reloader, new WorldParams(), null);",
+          "rule": "The reloader argument, identity preserved.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_state"
+          ]
+        },
+        "params_new": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        playNewSector(origin, sector, reloader, new WorldParams(), null);",
+          "rule": "A fresh WorldParams is constructed per call.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_state"
+          ]
+        },
+        "before_play": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        playNewSector(origin, sector, reloader, new WorldParams(), null);",
+          "rule": "The hardcoded null beforePlay runnable.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_new_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlPlayNewSectorProof",
+      "rule": "Source-backed Control.playNewSector(Sector, Sector, WorldReloader) state."
+    },
+    "source_world_begin_map_load_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_begin_map_load_state",
+      "source_slice": "N2737",
+      "keys": {
+        "generating": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        generating = true;",
+          "rule": "The generating field is set true before the event fires.",
+          "used_by": [
+            "SourceWorldState.source_world_begin_map_load_state"
+          ]
+        },
+        "event": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        Events.fire(new WorldLoadBeginEvent());",
+          "rule": "The WorldLoadBeginEvent fired on the event bus; the bus itself is not ported.",
+          "used_by": [
+            "SourceWorldState.source_world_begin_map_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldBeginMapLoadProof",
+      "rule": "Source-backed World.beginMapLoad() state."
+    },
+    "source_world_context_begin_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_context_begin_state",
+      "source_slice": "N2737",
+      "keys": {
+        "delegate": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            beginMapLoad();",
+          "rule": "The outer beginMapLoad callee, a sibling of this slice.",
+          "used_by": [
+            "SourceWorldState.source_world_context_begin_state"
+          ]
+        },
+        "generating": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            beginMapLoad();",
+          "rule": "The generating=true write of the sibling callee.",
+          "used_by": [
+            "SourceWorldState.source_world_context_begin_state"
+          ]
+        },
+        "event": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            beginMapLoad();",
+          "rule": "The WorldLoadBeginEvent of the sibling callee.",
+          "used_by": [
+            "SourceWorldState.source_world_context_begin_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldContextBeginProof",
+      "rule": "Source-backed World.Context.begin() state."
+    },
+    "source_world_context_end_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_context_end_state",
+      "source_slice": "N2737",
+      "keys": {
+        "delegate": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            endMapLoad();",
+          "rule": "The outer endMapLoad callee descriptor; its body is not ported here.",
+          "used_by": [
+            "SourceWorldState.source_world_context_end_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldContextEndProof",
+      "rule": "Source-backed World.Context.end() state."
+    },
+    "source_world_context_resize_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_context_resize_state",
+      "source_slice": "N2737",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        public void resize(int width, int height){",
+          "rule": "The new tile width handed to the outer resize.",
+          "used_by": [
+            "SourceWorldState.source_world_context_resize_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        public void resize(int width, int height){",
+          "rule": "The new tile height handed to the outer resize.",
+          "used_by": [
+            "SourceWorldState.source_world_context_resize_state"
+          ]
+        },
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            World.this.resize(width, height);",
+          "rule": "The Tiles descriptor the outer resize sibling operates on.",
+          "used_by": [
+            "SourceWorldState.source_world_context_resize_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldContextResizeProof",
+      "rule": "Source-backed World.Context.resize(int, int) state."
+    },
+    "source_world_context_resize_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_context_resize_state",
+      "source_slice": "N2737",
+      "keys": {
+        "delegate": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            World.this.resize(width, height);",
+          "rule": "The outer World.resize callee, already ported as a sibling.",
+          "used_by": [
+            "SourceWorldState.source_world_context_resize_state"
+          ]
+        },
+        "result": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            World.this.resize(width, height);",
+          "rule": "The outer resize sibling envelope, passed through.",
+          "used_by": [
+            "SourceWorldState.source_world_context_resize_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldContextResizeProof",
+      "rule": "Source-backed World.Context.resize(int, int) state."
+    },
+    "source_world_context_tile_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_context_tile_state",
+      "source_slice": "N2737",
+      "keys": {
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            return tiles.geti(index);",
+          "rule": "The Tiles backing array descriptor; GD indexes it directly, never mutates it.",
+          "used_by": [
+            "SourceWorldState.source_world_context_tile_state"
+          ]
+        },
+        "index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        public Tile tile(int index){",
+          "rule": "The iteration index into the backing array.",
+          "used_by": [
+            "SourceWorldState.source_world_context_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldContextTileProof",
+      "rule": "Source-backed World.Context.tile(int) state."
+    },
+    "source_world_context_tile_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_context_tile_state",
+      "source_slice": "N2737",
+      "keys": {
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            return tiles.geti(index);",
+          "rule": "The tile at the index, identity preserved; null when out of bounds.",
+          "used_by": [
+            "SourceWorldState.source_world_context_tile_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            return tiles.geti(index);",
+          "rule": "True when the index is out of bounds: Java array access throws.",
+          "used_by": [
+            "SourceWorldState.source_world_context_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldContextTileProof",
+      "rule": "Source-backed World.Context.tile(int) state."
+    },
+    "source_world_filter_context_end_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_filter_context_end_state",
+      "source_slice": "N2737",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            applyFilters();",
+          "rule": "The two legs in Java order: applyFilters first, then the super end.",
+          "used_by": [
+            "SourceWorldState.source_world_filter_context_end_state"
+          ]
+        },
+        "delegate": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            super.end();",
+          "rule": "The super Context.end leg, which delegates to endMapLoad.",
+          "used_by": [
+            "SourceWorldState.source_world_filter_context_end_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldFilterContextEndProof",
+      "rule": "Source-backed World.FilterContext.end() state."
+    },
+    "source_schematic_save_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_save_state",
+      "source_slice": "N2737",
+      "keys": {
+        "schematic": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        schematics.saveChanges(this);",
+          "rule": "The Schematic descriptor (Java this); GD passes it through by identity.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_save_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicSaveProof",
+      "rule": "Source-backed Schematic.save() state."
+    },
+    "source_schematic_save_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_save_state",
+      "source_slice": "N2737",
+      "keys": {
+        "delegate": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        schematics.saveChanges(this);",
+          "rule": "The Schematics.saveChanges callee descriptor; its body is not ported here.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_save_state"
+          ]
+        },
+        "schematic": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        schematics.saveChanges(this);",
+          "rule": "The schematic argument, identity preserved.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_save_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicSaveProof",
+      "rule": "Source-backed Schematic.save() state."
     }
   },
   "version": 1

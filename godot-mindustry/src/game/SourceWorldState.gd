@@ -417,6 +417,14 @@ static func source_world_resize_state(width: int, height: int, tiles: Dictionary
 		return {"tiles": {"width": width, "height": height, "tiles": empty}, "resized": true, "removed_builds": cleared.get("removed_builds"), "throws": false}
 	return {"tiles": {"width": tiles.get("width"), "height": tiles.get("height"), "tiles": cleared.get("tiles")}, "resized": false, "removed_builds": cleared.get("removed_builds"), "throws": false}
 
+# World.beginMapLoad() (World.java:208-211, N2737):
+# Frame: no inputs; generating=true field write
+# plus the WorldLoadBeginEvent descriptor, in
+# Java order (field first, event second). After
+# resize (194), before getQuadBounds (240).
+static func source_world_begin_map_load_state() -> Dictionary:
+	return {"generating": true, "event": "WorldLoadBeginEvent"}
+
 # World.getQuadBounds(Rect) (N2627, World.java:240-242):
 #     public Rect getQuadBounds(Rect in){
 #         return in.set(-finalWorldBounds, -finalWorldBounds, width() * tilesize + finalWorldBounds * 2, height() * tilesize + finalWorldBounds * 2);
@@ -675,6 +683,27 @@ static func source_world_raycast_state(x1: int, y1: int, x2: int, y2: int, accep
 static func source_world_make_sector_context_state(sector_id: int) -> Dictionary:
 	return {"context": {"kind": "sector", "sector": sector_id}}
 
+# World.Context.tile(int) (World.java:595-597,
+# N2737): Frame: Tiles backing array plus index;
+# GD does the raw array lookup itself (geti is
+# array[idx], no clamping), out-of-bounds is the
+# throws leg, a null slot passes through. After
+# makeSectorContext (581), before Context.resize
+# (600).
+static func source_world_context_tile_state(tiles: Array, index: int) -> Dictionary:
+	if index < 0 or index >= tiles.size():
+		return {"tile": null, "throws": true}
+	return {"tile": tiles[index], "throws": false}
+
+# World.Context.resize(int, int)
+# (World.java:600-602, N2737): Frame: width/height
+# plus Tiles descriptor; forwards to the outer
+# resize sibling already ported, envelope wrapped
+# with the delegate tag. Before
+# Context.isGenerating (612).
+static func source_world_context_resize_state(width: int, height: int, tiles: Dictionary) -> Dictionary:
+	return {"delegate": "world_resize", "result": source_world_resize_state(width, height, tiles)}
+
 # World.Context.isGenerating() (N2628, World.java:612-613):
 #     private class Context implements WorldContext{
 #         @Override
@@ -693,6 +722,23 @@ static func source_world_make_sector_context_state(sector_id: int) -> Dictionary
 static func source_world_context_is_generating_state(generating: bool) -> Dictionary:
 	return {"is_generating": generating}
 
+# World.Context.begin() (World.java:617-619,
+# N2737): Frame: no inputs; calls the beginMapLoad
+# sibling of this slice and wraps its envelope
+# with the delegate tag. After
+# Context.isGenerating (612), before Context.end
+# (622).
+static func source_world_context_begin_state() -> Dictionary:
+	var sibling: Dictionary = source_world_begin_map_load_state()
+	return {"delegate": "begin_map_load", "generating": sibling.get("generating"), "event": sibling.get("event")}
+
+# World.Context.end() (World.java:622-624, N2737):
+# Frame: no inputs; endMapLoad delegate descriptor
+# only, callee body stays unported. Before
+# Context.getSector (628).
+static func source_world_context_end_state() -> Dictionary:
+	return {"delegate": "end_map_load"}
+
 # World.Context.getSector() (N2628, World.java:628-629):
 #     private class Context implements WorldContext{
 #         @Nullable
@@ -710,3 +756,11 @@ static func source_world_context_is_generating_state(generating: bool) -> Dictio
 # in Java order.
 static func source_world_context_get_sector_state(sector_id) -> Dictionary:
 	return {"sector": sector_id}
+
+# World.FilterContext.end() (World.java:642-646,
+# N2737): Frame: no inputs; ordered op list
+# apply_filters then super_end (filters BEFORE
+# the super endMapLoad leg) plus the delegate of
+# the super leg. After Context.getSector (628).
+static func source_world_filter_context_end_state() -> Dictionary:
+	return {"ops": ["apply_filters", "super_end"], "delegate": "end_map_load"}

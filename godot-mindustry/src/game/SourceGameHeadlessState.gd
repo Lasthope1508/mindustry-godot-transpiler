@@ -38,6 +38,37 @@ static func source_game_headless_state(game: Object) -> Dictionary:
 	result["headless"] = game.get("headless") == true
 	return result
 
+# Control.playMap(Map, Rules) (Control.java:396-398, N2737):
+# Frame: map/rules descriptors by identity; the
+# three-arg callee is a delegate descriptor with
+# the hardcoded playtest=false. Before playSector
+# (425).
+static func source_control_play_map_state(map: Variant, rules: Variant) -> Dictionary:
+	return {"delegate": "play_map", "map": map, "rules": rules, "playtest": false}
+
+# Control.playSector(Sector) (Control.java:425-427,
+# N2737): Frame: the sector descriptor is BOTH
+# origin and sector of the two-arg callee, same
+# object twice. Before playSector (429).
+static func source_control_play_sector_single_state(sector: Variant) -> Dictionary:
+	return {"delegate": "play_sector", "origin": sector, "sector": sector}
+
+# Control.playSector(Sector, Sector)
+# (Control.java:429-431, N2737): Frame:
+# origin/sector descriptors by identity, origin
+# nullable; fresh WorldReloader flag for the
+# three-arg callee. Before playNewSector (565).
+static func source_control_play_sector_state(origin: Variant, sector: Variant) -> Dictionary:
+	return {"delegate": "play_sector_reloader", "origin": origin, "sector": sector, "reloader_new": true}
+
+# Control.playNewSector(Sector, Sector,
+# WorldReloader) (Control.java:565-567, N2737):
+# Frame: descriptors by identity; five-arg callee
+# with fresh WorldParams and hardcoded null
+# beforePlay. Before isHighScore (589).
+static func source_control_play_new_sector_state(origin: Variant, sector: Variant, reloader: Variant) -> Dictionary:
+	return {"delegate": "play_new_sector", "origin": origin, "sector": sector, "reloader": reloader, "params_new": true, "before_play": null}
+
 # Control.isHighScore() (Control.java:589-591, N2610):
 #     public boolean isHighScore(){
 #         return hiscore;
