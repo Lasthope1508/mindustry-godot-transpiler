@@ -131328,6 +131328,243 @@
       ],
       "runtime_proof": "/root/C08PlanetGeneratorBeforeSaveWriteProof; /root/C08SerpuloPlanetGeneratorBeforeSaveWriteProof; /root/C08SchematicCreateSteamFolderProof; /root/C08SchematicCreateSteamPreviewProof; /root/C08MapCreateSteamFolderProof; /root/C08MapCreateSteamPreviewProof; /root/C08MapPrePublishProof; /root/C08LoadedModPrePublishProof; /root/C08SectorSaveInfoProof; /root/C08SectorLoadInfoProof; /root/C08TantrosPlanetGeneratorAddWeatherProof",
       "rule": "Source-backed PlanetGenerator.beforeSaveWrite(Sector); SerpuloPlanetGenerator.beforeSaveWrite(Sector); Schematic.createSteamFolder(String); Schematic.createSteamPreview(String); Map.createSteamFolder(String); Map.createSteamPreview(String); Map.prePublish(); LoadedMod.prePublish(); Sector.saveInfo(); Sector.loadInfo(); TantrosPlanetGenerator.addWeather(Sector, Rules) state."
+    },
+    "SourceDataManagerState.source_data_manager_reload_content_state": {
+      "status": "active",
+      "source_slice": "N2758",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.reloadContent(boolean)",
+      "params": [
+        {
+          "name": "reload_arrays",
+          "type": "bool",
+          "schema": "source_data_manager_reload_content_state_input.reload_arrays"
+        },
+        {
+          "name": "patches",
+          "type": "Array",
+          "schema": "source_data_manager_reload_content_state_input.patches"
+        },
+        {
+          "name": "content",
+          "type": "Array",
+          "schema": "source_data_manager_reload_content_state_input.content"
+        },
+        {
+          "name": "types",
+          "type": "Array",
+          "schema": "source_data_manager_reload_content_state_input.types"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "ordered_assets",
+        "ordered_external_assets"
+      ],
+      "tests": [
+        "test_c08_data_manager_reload_content_registration",
+        "test_all_c08_data_manager_reload_content_input_evidence_is_exact",
+        "test_data_manager_reload_content_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_content"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadContentProof",
+      "rule": "Source-backed DataManager.reloadContent(boolean) state from DataManager.java."
+    },
+    "SourceDataManagerState.source_data_manager_reload_patches_state": {
+      "status": "active",
+      "source_slice": "N2758",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.reloadPatches(Seq<PatchAsset>)",
+      "params": [
+        {
+          "name": "patches",
+          "type": "Array",
+          "schema": "source_data_manager_reload_patches_state_input.patches"
+        },
+        {
+          "name": "current_patches",
+          "type": "Array",
+          "schema": "source_data_manager_reload_patches_state_input.current_patches"
+        },
+        {
+          "name": "content",
+          "type": "Array",
+          "schema": "source_data_manager_reload_patches_state_input.content"
+        },
+        {
+          "name": "types",
+          "type": "Array",
+          "schema": "source_data_manager_reload_patches_state_input.types"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "set_applied",
+        "current_patches",
+        "ordered_assets",
+        "ordered_external_assets"
+      ],
+      "tests": [
+        "test_c08_data_manager_reload_patches_registration",
+        "test_all_c08_data_manager_reload_patches_input_evidence_is_exact",
+        "test_data_manager_reload_patches_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_patches"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadPatchesProof",
+      "rule": "Source-backed DataManager.reloadPatches(Seq<PatchAsset>) state from DataManager.java."
+    },
+    "SourceDataManagerState.source_data_manager_reload_images_state": {
+      "status": "active",
+      "source_slice": "N2758",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.reloadImages()",
+      "params": [
+        {
+          "name": "images",
+          "type": "Array",
+          "schema": "source_data_manager_reload_images_state_input.images"
+        },
+        {
+          "name": "types",
+          "type": "Array",
+          "schema": "source_data_manager_reload_images_state_input.types"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "ordered_assets",
+        "ordered_external_assets"
+      ],
+      "tests": [
+        "test_c08_data_manager_reload_images_registration",
+        "test_all_c08_data_manager_reload_images_input_evidence_is_exact",
+        "test_data_manager_reload_images_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_images"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadImagesProof",
+      "rule": "Source-backed DataManager.reloadImages() state from DataManager.java."
+    },
+    "SourceDataManagerState.source_data_manager_reload_images_list_state": {
+      "status": "active",
+      "source_slice": "N2758",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.reloadImages(Seq<ImageAsset>)",
+      "params": [
+        {
+          "name": "images",
+          "type": "Array",
+          "schema": "source_data_manager_reload_images_list_state_input.images"
+        },
+        {
+          "name": "current_images",
+          "type": "Array",
+          "schema": "source_data_manager_reload_images_list_state_input.current_images"
+        },
+        {
+          "name": "types",
+          "type": "Array",
+          "schema": "source_data_manager_reload_images_list_state_input.types"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "set_applied",
+        "current_images",
+        "ordered_assets",
+        "ordered_external_assets"
+      ],
+      "tests": [
+        "test_c08_data_manager_reload_images_list_registration",
+        "test_all_c08_data_manager_reload_images_list_input_evidence_is_exact",
+        "test_data_manager_reload_images_list_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_images_list"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadImagesListProof",
+      "rule": "Source-backed DataManager.reloadImages(Seq<ImageAsset>) state from DataManager.java."
+    },
+    "SourceDataManagerState.source_data_manager_reload_audio_state": {
+      "status": "active",
+      "source_slice": "N2758",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.reloadAudio()",
+      "params": [
+        {
+          "name": "sounds",
+          "type": "Array",
+          "schema": "source_data_manager_reload_audio_state_input.sounds"
+        },
+        {
+          "name": "music",
+          "type": "Array",
+          "schema": "source_data_manager_reload_audio_state_input.music"
+        },
+        {
+          "name": "types",
+          "type": "Array",
+          "schema": "source_data_manager_reload_audio_state_input.types"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "ordered_assets",
+        "ordered_external_assets"
+      ],
+      "tests": [
+        "test_c08_data_manager_reload_audio_registration",
+        "test_all_c08_data_manager_reload_audio_input_evidence_is_exact",
+        "test_data_manager_reload_audio_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_audio"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadAudioProof",
+      "rule": "Source-backed DataManager.reloadAudio() state from DataManager.java."
+    },
+    "SourceDataManagerState.source_data_manager_unload_state": {
+      "status": "active",
+      "source_slice": "N2758",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.unload()",
+      "params": [
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_data_manager_unload_state_input.headless"
+        },
+        {
+          "name": "assets",
+          "type": "Array",
+          "schema": "source_data_manager_unload_state_input.assets"
+        },
+        {
+          "name": "ordered_assets",
+          "type": "Array",
+          "schema": "source_data_manager_unload_state_input.ordered_assets"
+        },
+        {
+          "name": "ordered_external_assets",
+          "type": "Array",
+          "schema": "source_data_manager_unload_state_input.ordered_external_assets"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "assets",
+        "ordered_assets",
+        "ordered_external_assets"
+      ],
+      "tests": [
+        "test_c08_data_manager_unload_registration",
+        "test_all_c08_data_manager_unload_input_evidence_is_exact",
+        "test_data_manager_unload_state",
+        "test_reference_graph_and_actual_c08_data_manager_unload"
+      ],
+      "runtime_proof": "/root/C08DataManagerUnloadProof",
+      "rule": "Source-backed DataManager.unload() state from DataManager.java."
     }
   },
   "policy": {

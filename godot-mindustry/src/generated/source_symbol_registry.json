@@ -283113,6 +283113,694 @@
         "test_reference_graph_and_actual_c08_tantros_planet_generator_add_weather"
       ],
       "runtime_proof": "/root/C08TantrosPlanetGeneratorAddWeatherProof"
+    },
+    "source_data_manager_reload_content_state_input.reload_arrays": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_content_state",
+      "godot_symbol": "source_data_manager_reload_content_state_input.reload_arrays",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadContent(boolean)",
+      "java_expr": "    public void reloadContent(boolean reloadArrays){",
+      "rule": "The reloadArrays flag passed to unapply/apply.",
+      "tests": [
+        "test_c08_data_manager_reload_content_registration",
+        "test_all_c08_data_manager_reload_content_input_evidence_is_exact",
+        "test_data_manager_reload_content_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_content"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadContentProof"
+    },
+    "source_data_manager_reload_content_state_input.patches": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_content_state",
+      "godot_symbol": "source_data_manager_reload_content_state_input.patches",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadContent(boolean)",
+      "java_expr": "        patcher.apply(getPatches(), getContent(), reloadArrays);",
+      "rule": "The getPatches() list, identity passthrough.",
+      "tests": [
+        "test_c08_data_manager_reload_content_registration",
+        "test_all_c08_data_manager_reload_content_input_evidence_is_exact",
+        "test_data_manager_reload_content_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_content"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadContentProof"
+    },
+    "source_data_manager_reload_content_state_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_content_state",
+      "godot_symbol": "source_data_manager_reload_content_state_input.content",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadContent(boolean)",
+      "java_expr": "        patcher.apply(getPatches(), getContent(), reloadArrays);",
+      "rule": "The getContent() list, identity passthrough.",
+      "tests": [
+        "test_c08_data_manager_reload_content_registration",
+        "test_all_c08_data_manager_reload_content_input_evidence_is_exact",
+        "test_data_manager_reload_content_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_content"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadContentProof"
+    },
+    "source_data_manager_reload_content_state_input.types": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_content_state",
+      "godot_symbol": "source_data_manager_reload_content_state_input.types",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadContent(boolean)",
+      "java_expr": "        rebuildOrderedAssets();",
+      "rule": "Per-type descriptors {embedded, has_seq, assets} for the rebuildOrderedAssets sibling.",
+      "tests": [
+        "test_c08_data_manager_reload_content_registration",
+        "test_all_c08_data_manager_reload_content_input_evidence_is_exact",
+        "test_data_manager_reload_content_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_content"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadContentProof"
+    },
+    "source_data_manager_reload_content_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_content_state",
+      "godot_symbol": "source_data_manager_reload_content_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadContent(boolean)",
+      "java_expr": "        patcher.unapply(reloadArrays);",
+      "rule": "Patcher unapply/apply and rebuild descriptor ops in Java order.",
+      "tests": [
+        "test_c08_data_manager_reload_content_registration",
+        "test_all_c08_data_manager_reload_content_input_evidence_is_exact",
+        "test_data_manager_reload_content_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_content"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadContentProof"
+    },
+    "source_data_manager_reload_content_state_result.ordered_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_content_state",
+      "godot_symbol": "source_data_manager_reload_content_state_result.ordered_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadContent(boolean)",
+      "java_expr": "        rebuildOrderedAssets();",
+      "rule": "Ordered assets from the rebuildOrderedAssets sibling.",
+      "tests": [
+        "test_c08_data_manager_reload_content_registration",
+        "test_all_c08_data_manager_reload_content_input_evidence_is_exact",
+        "test_data_manager_reload_content_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_content"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadContentProof"
+    },
+    "source_data_manager_reload_content_state_result.ordered_external_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_content_state",
+      "godot_symbol": "source_data_manager_reload_content_state_result.ordered_external_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadContent(boolean)",
+      "java_expr": "        rebuildOrderedAssets();",
+      "rule": "Ordered external assets from the rebuildOrderedAssets sibling.",
+      "tests": [
+        "test_c08_data_manager_reload_content_registration",
+        "test_all_c08_data_manager_reload_content_input_evidence_is_exact",
+        "test_data_manager_reload_content_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_content"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadContentProof"
+    },
+    "source_data_manager_reload_patches_state_input.patches": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_patches_state",
+      "godot_symbol": "source_data_manager_reload_patches_state_input.patches",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadPatches(Seq<PatchAsset>)",
+      "java_expr": "    public void reloadPatches(Seq<PatchAsset> patches){",
+      "rule": "The patches param list, identity passthrough to apply.",
+      "tests": [
+        "test_c08_data_manager_reload_patches_registration",
+        "test_all_c08_data_manager_reload_patches_input_evidence_is_exact",
+        "test_data_manager_reload_patches_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_patches"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadPatchesProof"
+    },
+    "source_data_manager_reload_patches_state_input.current_patches": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_patches_state",
+      "godot_symbol": "source_data_manager_reload_patches_state_input.current_patches",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadPatches(Seq<PatchAsset>)",
+      "java_expr": "        if(patches != getPatches()) getPatches().set(patches);",
+      "rule": "The current getPatches() list for the identity check.",
+      "tests": [
+        "test_c08_data_manager_reload_patches_registration",
+        "test_all_c08_data_manager_reload_patches_input_evidence_is_exact",
+        "test_data_manager_reload_patches_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_patches"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadPatchesProof"
+    },
+    "source_data_manager_reload_patches_state_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_patches_state",
+      "godot_symbol": "source_data_manager_reload_patches_state_input.content",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadPatches(Seq<PatchAsset>)",
+      "java_expr": "        patcher.apply(patches, getContent());",
+      "rule": "The getContent() list, identity passthrough.",
+      "tests": [
+        "test_c08_data_manager_reload_patches_registration",
+        "test_all_c08_data_manager_reload_patches_input_evidence_is_exact",
+        "test_data_manager_reload_patches_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_patches"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadPatchesProof"
+    },
+    "source_data_manager_reload_patches_state_input.types": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_patches_state",
+      "godot_symbol": "source_data_manager_reload_patches_state_input.types",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadPatches(Seq<PatchAsset>)",
+      "java_expr": "        rebuildOrderedAssets();",
+      "rule": "Per-type descriptors {embedded, has_seq, assets} for the rebuildOrderedAssets sibling.",
+      "tests": [
+        "test_c08_data_manager_reload_patches_registration",
+        "test_all_c08_data_manager_reload_patches_input_evidence_is_exact",
+        "test_data_manager_reload_patches_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_patches"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadPatchesProof"
+    },
+    "source_data_manager_reload_patches_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_patches_state",
+      "godot_symbol": "source_data_manager_reload_patches_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadPatches(Seq<PatchAsset>)",
+      "java_expr": "        patcher.unapply();",
+      "rule": "Optional set, patcher unapply/apply and rebuild descriptor ops in Java order.",
+      "tests": [
+        "test_c08_data_manager_reload_patches_registration",
+        "test_all_c08_data_manager_reload_patches_input_evidence_is_exact",
+        "test_data_manager_reload_patches_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_patches"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadPatchesProof"
+    },
+    "source_data_manager_reload_patches_state_result.set_applied": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_patches_state",
+      "godot_symbol": "source_data_manager_reload_patches_state_result.set_applied",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadPatches(Seq<PatchAsset>)",
+      "java_expr": "        if(patches != getPatches()) getPatches().set(patches);",
+      "rule": "True when patches is not the current list and the set ran.",
+      "tests": [
+        "test_c08_data_manager_reload_patches_registration",
+        "test_all_c08_data_manager_reload_patches_input_evidence_is_exact",
+        "test_data_manager_reload_patches_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_patches"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadPatchesProof"
+    },
+    "source_data_manager_reload_patches_state_result.current_patches": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_patches_state",
+      "godot_symbol": "source_data_manager_reload_patches_state_result.current_patches",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadPatches(Seq<PatchAsset>)",
+      "java_expr": "        if(patches != getPatches()) getPatches().set(patches);",
+      "rule": "The getPatches() list after the optional set copy.",
+      "tests": [
+        "test_c08_data_manager_reload_patches_registration",
+        "test_all_c08_data_manager_reload_patches_input_evidence_is_exact",
+        "test_data_manager_reload_patches_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_patches"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadPatchesProof"
+    },
+    "source_data_manager_reload_patches_state_result.ordered_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_patches_state",
+      "godot_symbol": "source_data_manager_reload_patches_state_result.ordered_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadPatches(Seq<PatchAsset>)",
+      "java_expr": "        rebuildOrderedAssets();",
+      "rule": "Ordered assets from the rebuildOrderedAssets sibling.",
+      "tests": [
+        "test_c08_data_manager_reload_patches_registration",
+        "test_all_c08_data_manager_reload_patches_input_evidence_is_exact",
+        "test_data_manager_reload_patches_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_patches"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadPatchesProof"
+    },
+    "source_data_manager_reload_patches_state_result.ordered_external_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_patches_state",
+      "godot_symbol": "source_data_manager_reload_patches_state_result.ordered_external_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadPatches(Seq<PatchAsset>)",
+      "java_expr": "        rebuildOrderedAssets();",
+      "rule": "Ordered external assets from the rebuildOrderedAssets sibling.",
+      "tests": [
+        "test_c08_data_manager_reload_patches_registration",
+        "test_all_c08_data_manager_reload_patches_input_evidence_is_exact",
+        "test_data_manager_reload_patches_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_patches"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadPatchesProof"
+    },
+    "source_data_manager_reload_images_state_input.images": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_images_state",
+      "godot_symbol": "source_data_manager_reload_images_state_input.images",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadImages()",
+      "java_expr": "        packer.pack(getImages());",
+      "rule": "The getImages() list, identity passthrough.",
+      "tests": [
+        "test_c08_data_manager_reload_images_registration",
+        "test_all_c08_data_manager_reload_images_input_evidence_is_exact",
+        "test_data_manager_reload_images_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_images"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadImagesProof"
+    },
+    "source_data_manager_reload_images_state_input.types": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_images_state",
+      "godot_symbol": "source_data_manager_reload_images_state_input.types",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadImages()",
+      "java_expr": "        rebuildOrderedAssets();",
+      "rule": "Per-type descriptors {embedded, has_seq, assets} for the rebuildOrderedAssets sibling.",
+      "tests": [
+        "test_c08_data_manager_reload_images_registration",
+        "test_all_c08_data_manager_reload_images_input_evidence_is_exact",
+        "test_data_manager_reload_images_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_images"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadImagesProof"
+    },
+    "source_data_manager_reload_images_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_images_state",
+      "godot_symbol": "source_data_manager_reload_images_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadImages()",
+      "java_expr": "        packer.unload();",
+      "rule": "Packer unload/pack and rebuild descriptor ops in Java order.",
+      "tests": [
+        "test_c08_data_manager_reload_images_registration",
+        "test_all_c08_data_manager_reload_images_input_evidence_is_exact",
+        "test_data_manager_reload_images_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_images"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadImagesProof"
+    },
+    "source_data_manager_reload_images_state_result.ordered_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_images_state",
+      "godot_symbol": "source_data_manager_reload_images_state_result.ordered_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadImages()",
+      "java_expr": "        rebuildOrderedAssets();",
+      "rule": "Ordered assets from the rebuildOrderedAssets sibling.",
+      "tests": [
+        "test_c08_data_manager_reload_images_registration",
+        "test_all_c08_data_manager_reload_images_input_evidence_is_exact",
+        "test_data_manager_reload_images_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_images"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadImagesProof"
+    },
+    "source_data_manager_reload_images_state_result.ordered_external_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_images_state",
+      "godot_symbol": "source_data_manager_reload_images_state_result.ordered_external_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadImages()",
+      "java_expr": "        rebuildOrderedAssets();",
+      "rule": "Ordered external assets from the rebuildOrderedAssets sibling.",
+      "tests": [
+        "test_c08_data_manager_reload_images_registration",
+        "test_all_c08_data_manager_reload_images_input_evidence_is_exact",
+        "test_data_manager_reload_images_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_images"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadImagesProof"
+    },
+    "source_data_manager_reload_images_list_state_input.images": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_images_list_state",
+      "godot_symbol": "source_data_manager_reload_images_list_state_input.images",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadImages(Seq<ImageAsset>)",
+      "java_expr": "    public void reloadImages(Seq<ImageAsset> images){",
+      "rule": "The images param list.",
+      "tests": [
+        "test_c08_data_manager_reload_images_list_registration",
+        "test_all_c08_data_manager_reload_images_list_input_evidence_is_exact",
+        "test_data_manager_reload_images_list_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_images_list"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadImagesListProof"
+    },
+    "source_data_manager_reload_images_list_state_input.current_images": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_images_list_state",
+      "godot_symbol": "source_data_manager_reload_images_list_state_input.current_images",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadImages(Seq<ImageAsset>)",
+      "java_expr": "        if(images != getImages()) getImages().set(images);",
+      "rule": "The current getImages() list for the identity check.",
+      "tests": [
+        "test_c08_data_manager_reload_images_list_registration",
+        "test_all_c08_data_manager_reload_images_list_input_evidence_is_exact",
+        "test_data_manager_reload_images_list_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_images_list"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadImagesListProof"
+    },
+    "source_data_manager_reload_images_list_state_input.types": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_images_list_state",
+      "godot_symbol": "source_data_manager_reload_images_list_state_input.types",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadImages(Seq<ImageAsset>)",
+      "java_expr": "        reloadImages();",
+      "rule": "Per-type descriptors {embedded, has_seq, assets} for the rebuildOrderedAssets sibling.",
+      "tests": [
+        "test_c08_data_manager_reload_images_list_registration",
+        "test_all_c08_data_manager_reload_images_list_input_evidence_is_exact",
+        "test_data_manager_reload_images_list_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_images_list"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadImagesListProof"
+    },
+    "source_data_manager_reload_images_list_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_images_list_state",
+      "godot_symbol": "source_data_manager_reload_images_list_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadImages(Seq<ImageAsset>)",
+      "java_expr": "        reloadImages();",
+      "rule": "Optional set op followed by the reloadImages() sibling ops.",
+      "tests": [
+        "test_c08_data_manager_reload_images_list_registration",
+        "test_all_c08_data_manager_reload_images_list_input_evidence_is_exact",
+        "test_data_manager_reload_images_list_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_images_list"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadImagesListProof"
+    },
+    "source_data_manager_reload_images_list_state_result.set_applied": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_images_list_state",
+      "godot_symbol": "source_data_manager_reload_images_list_state_result.set_applied",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadImages(Seq<ImageAsset>)",
+      "java_expr": "        if(images != getImages()) getImages().set(images);",
+      "rule": "True when images is not the current list and the set ran.",
+      "tests": [
+        "test_c08_data_manager_reload_images_list_registration",
+        "test_all_c08_data_manager_reload_images_list_input_evidence_is_exact",
+        "test_data_manager_reload_images_list_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_images_list"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadImagesListProof"
+    },
+    "source_data_manager_reload_images_list_state_result.current_images": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_images_list_state",
+      "godot_symbol": "source_data_manager_reload_images_list_state_result.current_images",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadImages(Seq<ImageAsset>)",
+      "java_expr": "        if(images != getImages()) getImages().set(images);",
+      "rule": "The getImages() list after the optional set copy.",
+      "tests": [
+        "test_c08_data_manager_reload_images_list_registration",
+        "test_all_c08_data_manager_reload_images_list_input_evidence_is_exact",
+        "test_data_manager_reload_images_list_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_images_list"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadImagesListProof"
+    },
+    "source_data_manager_reload_images_list_state_result.ordered_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_images_list_state",
+      "godot_symbol": "source_data_manager_reload_images_list_state_result.ordered_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadImages(Seq<ImageAsset>)",
+      "java_expr": "        reloadImages();",
+      "rule": "Ordered assets from the reloadImages() sibling.",
+      "tests": [
+        "test_c08_data_manager_reload_images_list_registration",
+        "test_all_c08_data_manager_reload_images_list_input_evidence_is_exact",
+        "test_data_manager_reload_images_list_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_images_list"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadImagesListProof"
+    },
+    "source_data_manager_reload_images_list_state_result.ordered_external_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_images_list_state",
+      "godot_symbol": "source_data_manager_reload_images_list_state_result.ordered_external_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadImages(Seq<ImageAsset>)",
+      "java_expr": "        reloadImages();",
+      "rule": "Ordered external assets from the reloadImages() sibling.",
+      "tests": [
+        "test_c08_data_manager_reload_images_list_registration",
+        "test_all_c08_data_manager_reload_images_list_input_evidence_is_exact",
+        "test_data_manager_reload_images_list_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_images_list"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadImagesListProof"
+    },
+    "source_data_manager_reload_audio_state_input.sounds": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_audio_state",
+      "godot_symbol": "source_data_manager_reload_audio_state_input.sounds",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadAudio()",
+      "java_expr": "        soundLoader.load(getSounds(), getMusic());",
+      "rule": "The getSounds() list, identity passthrough.",
+      "tests": [
+        "test_c08_data_manager_reload_audio_registration",
+        "test_all_c08_data_manager_reload_audio_input_evidence_is_exact",
+        "test_data_manager_reload_audio_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_audio"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadAudioProof"
+    },
+    "source_data_manager_reload_audio_state_input.music": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_audio_state",
+      "godot_symbol": "source_data_manager_reload_audio_state_input.music",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadAudio()",
+      "java_expr": "        soundLoader.load(getSounds(), getMusic());",
+      "rule": "The getMusic() list, identity passthrough.",
+      "tests": [
+        "test_c08_data_manager_reload_audio_registration",
+        "test_all_c08_data_manager_reload_audio_input_evidence_is_exact",
+        "test_data_manager_reload_audio_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_audio"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadAudioProof"
+    },
+    "source_data_manager_reload_audio_state_input.types": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_audio_state",
+      "godot_symbol": "source_data_manager_reload_audio_state_input.types",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadAudio()",
+      "java_expr": "        rebuildOrderedAssets();",
+      "rule": "Per-type descriptors {embedded, has_seq, assets} for the rebuildOrderedAssets sibling.",
+      "tests": [
+        "test_c08_data_manager_reload_audio_registration",
+        "test_all_c08_data_manager_reload_audio_input_evidence_is_exact",
+        "test_data_manager_reload_audio_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_audio"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadAudioProof"
+    },
+    "source_data_manager_reload_audio_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_audio_state",
+      "godot_symbol": "source_data_manager_reload_audio_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadAudio()",
+      "java_expr": "        soundLoader.unload();",
+      "rule": "Sound loader unload/load and rebuild descriptor ops in Java order.",
+      "tests": [
+        "test_c08_data_manager_reload_audio_registration",
+        "test_all_c08_data_manager_reload_audio_input_evidence_is_exact",
+        "test_data_manager_reload_audio_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_audio"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadAudioProof"
+    },
+    "source_data_manager_reload_audio_state_result.ordered_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_audio_state",
+      "godot_symbol": "source_data_manager_reload_audio_state_result.ordered_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadAudio()",
+      "java_expr": "        rebuildOrderedAssets();",
+      "rule": "Ordered assets from the rebuildOrderedAssets sibling.",
+      "tests": [
+        "test_c08_data_manager_reload_audio_registration",
+        "test_all_c08_data_manager_reload_audio_input_evidence_is_exact",
+        "test_data_manager_reload_audio_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_audio"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadAudioProof"
+    },
+    "source_data_manager_reload_audio_state_result.ordered_external_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_reload_audio_state",
+      "godot_symbol": "source_data_manager_reload_audio_state_result.ordered_external_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.reloadAudio()",
+      "java_expr": "        rebuildOrderedAssets();",
+      "rule": "Ordered external assets from the rebuildOrderedAssets sibling.",
+      "tests": [
+        "test_c08_data_manager_reload_audio_registration",
+        "test_all_c08_data_manager_reload_audio_input_evidence_is_exact",
+        "test_data_manager_reload_audio_state",
+        "test_reference_graph_and_actual_c08_data_manager_reload_audio"
+      ],
+      "runtime_proof": "/root/C08DataManagerReloadAudioProof"
+    },
+    "source_data_manager_unload_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_unload_state",
+      "godot_symbol": "source_data_manager_unload_state_input.headless",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.unload()",
+      "java_expr": "        if(!Vars.headless){",
+      "rule": "The Vars.headless flag guarding bundle/packer unload.",
+      "tests": [
+        "test_c08_data_manager_unload_registration",
+        "test_all_c08_data_manager_unload_input_evidence_is_exact",
+        "test_data_manager_unload_state",
+        "test_reference_graph_and_actual_c08_data_manager_unload"
+      ],
+      "runtime_proof": "/root/C08DataManagerUnloadProof"
+    },
+    "source_data_manager_unload_state_input.assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_unload_state",
+      "godot_symbol": "source_data_manager_unload_state_input.assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.unload()",
+      "java_expr": "        assets.clear();",
+      "rule": "The live assets list, cleared in place.",
+      "tests": [
+        "test_c08_data_manager_unload_registration",
+        "test_all_c08_data_manager_unload_input_evidence_is_exact",
+        "test_data_manager_unload_state",
+        "test_reference_graph_and_actual_c08_data_manager_unload"
+      ],
+      "runtime_proof": "/root/C08DataManagerUnloadProof"
+    },
+    "source_data_manager_unload_state_input.ordered_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_unload_state",
+      "godot_symbol": "source_data_manager_unload_state_input.ordered_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.unload()",
+      "java_expr": "        orderedAssets.clear();",
+      "rule": "The live orderedAssets list, cleared in place.",
+      "tests": [
+        "test_c08_data_manager_unload_registration",
+        "test_all_c08_data_manager_unload_input_evidence_is_exact",
+        "test_data_manager_unload_state",
+        "test_reference_graph_and_actual_c08_data_manager_unload"
+      ],
+      "runtime_proof": "/root/C08DataManagerUnloadProof"
+    },
+    "source_data_manager_unload_state_input.ordered_external_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_unload_state",
+      "godot_symbol": "source_data_manager_unload_state_input.ordered_external_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.unload()",
+      "java_expr": "        orderedExternalAssets.clear();",
+      "rule": "The live orderedExternalAssets list, cleared in place.",
+      "tests": [
+        "test_c08_data_manager_unload_registration",
+        "test_all_c08_data_manager_unload_input_evidence_is_exact",
+        "test_data_manager_unload_state",
+        "test_reference_graph_and_actual_c08_data_manager_unload"
+      ],
+      "runtime_proof": "/root/C08DataManagerUnloadProof"
+    },
+    "source_data_manager_unload_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_unload_state",
+      "godot_symbol": "source_data_manager_unload_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.unload()",
+      "java_expr": "        patcher.unapply();",
+      "rule": "Unapply/unload/clear descriptor ops in Java order.",
+      "tests": [
+        "test_c08_data_manager_unload_registration",
+        "test_all_c08_data_manager_unload_input_evidence_is_exact",
+        "test_data_manager_unload_state",
+        "test_reference_graph_and_actual_c08_data_manager_unload"
+      ],
+      "runtime_proof": "/root/C08DataManagerUnloadProof"
+    },
+    "source_data_manager_unload_state_result.assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_unload_state",
+      "godot_symbol": "source_data_manager_unload_state_result.assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.unload()",
+      "java_expr": "        assets.clear();",
+      "rule": "The same assets list, emptied.",
+      "tests": [
+        "test_c08_data_manager_unload_registration",
+        "test_all_c08_data_manager_unload_input_evidence_is_exact",
+        "test_data_manager_unload_state",
+        "test_reference_graph_and_actual_c08_data_manager_unload"
+      ],
+      "runtime_proof": "/root/C08DataManagerUnloadProof"
+    },
+    "source_data_manager_unload_state_result.ordered_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_unload_state",
+      "godot_symbol": "source_data_manager_unload_state_result.ordered_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.unload()",
+      "java_expr": "        orderedAssets.clear();",
+      "rule": "The same orderedAssets list, emptied.",
+      "tests": [
+        "test_c08_data_manager_unload_registration",
+        "test_all_c08_data_manager_unload_input_evidence_is_exact",
+        "test_data_manager_unload_state",
+        "test_reference_graph_and_actual_c08_data_manager_unload"
+      ],
+      "runtime_proof": "/root/C08DataManagerUnloadProof"
+    },
+    "source_data_manager_unload_state_result.ordered_external_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_unload_state",
+      "godot_symbol": "source_data_manager_unload_state_result.ordered_external_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.unload()",
+      "java_expr": "        orderedExternalAssets.clear();",
+      "rule": "The same orderedExternalAssets list, emptied.",
+      "tests": [
+        "test_c08_data_manager_unload_registration",
+        "test_all_c08_data_manager_unload_input_evidence_is_exact",
+        "test_data_manager_unload_state",
+        "test_reference_graph_and_actual_c08_data_manager_unload"
+      ],
+      "runtime_proof": "/root/C08DataManagerUnloadProof"
     }
   },
   "version": 1

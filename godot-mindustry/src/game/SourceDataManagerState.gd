@@ -3,6 +3,103 @@ class_name SourceDataManagerState
 
 const source_data_asset_state := preload("res://src/game/SourceDataAssetState.gd")
 
+# DataManager reload family (N2758, batch C8-56,
+# research C8-37 SLOT-B1 -- Tier B). The six
+# functions below sit in Java order before
+# rebuildOrderedAssets (228): reloadContent (24),
+# reloadPatches (165), reloadImages (174),
+# reloadImages(Seq) (181), reloadAudio (187),
+# unload (215). Frame: patcher/packer/soundLoader
+# descriptor ops in Java order, list identity
+# passthrough, identity checks pinned with is_same,
+# rebuildOrderedAssets delegated to the N2723
+# sibling below.
+
+# DataManager.reloadContent(boolean) (N2758,
+# DataManager.java:24-30): unapply then apply with
+# the reloadArrays flag, then rebuild. Frame:
+# patches/content are the getPatches()/getContent()
+# lists precomputed; types feeds the sibling.
+static func source_data_manager_reload_content_state(reload_arrays: bool, patches: Array, content: Array, types: Array) -> Dictionary:
+	var rebuilt: Dictionary = source_data_manager_rebuild_ordered_assets_state(types)
+	return {"ops": [["patcher_unapply", reload_arrays], ["patcher_apply", patches, content, reload_arrays], ["rebuild_ordered_assets"]], "ordered_assets": rebuilt.get("ordered_assets"), "ordered_external_assets": rebuilt.get("ordered_external_assets")}
+
+
+# DataManager.reloadPatches(Seq<PatchAsset>)
+# (N2758, DataManager.java:165-172): a patches list
+# that is not the current getPatches() list is
+# copied in with set first; apply always receives
+# the patches param. Frame: current_patches is the
+# getPatches() list precomputed; the set copy keeps
+# the elements but not the param identity.
+static func source_data_manager_reload_patches_state(patches: Array, current_patches: Array, content: Array, types: Array) -> Dictionary:
+	var ops: Array = []
+	var set_applied: bool = not is_same(patches, current_patches)
+	var effective: Array = current_patches
+	if set_applied:
+		effective = patches.duplicate()
+		ops.append(["set_patches", patches])
+	ops.append(["patcher_unapply"])
+	ops.append(["patcher_apply", patches, content])
+	ops.append(["rebuild_ordered_assets"])
+	var rebuilt: Dictionary = source_data_manager_rebuild_ordered_assets_state(types)
+	return {"ops": ops, "set_applied": set_applied, "current_patches": effective, "ordered_assets": rebuilt.get("ordered_assets"), "ordered_external_assets": rebuilt.get("ordered_external_assets")}
+
+
+# DataManager.reloadImages() (N2758,
+# DataManager.java:174-179): packer unload then
+# pack the getImages() list, then rebuild.
+static func source_data_manager_reload_images_state(images: Array, types: Array) -> Dictionary:
+	var rebuilt: Dictionary = source_data_manager_rebuild_ordered_assets_state(types)
+	return {"ops": [["packer_unload"], ["packer_pack", images], ["rebuild_ordered_assets"]], "ordered_assets": rebuilt.get("ordered_assets"), "ordered_external_assets": rebuilt.get("ordered_external_assets")}
+
+
+# DataManager.reloadImages(Seq<ImageAsset>)
+# (N2758, DataManager.java:181-185): a images list
+# that is not the current getImages() list is
+# copied in with set first, then the no-arg
+# reloadImages() sibling above runs over the
+# effective list.
+static func source_data_manager_reload_images_list_state(images: Array, current_images: Array, types: Array) -> Dictionary:
+	var ops: Array = []
+	var set_applied: bool = not is_same(images, current_images)
+	var effective: Array = current_images
+	if set_applied:
+		effective = images.duplicate()
+		ops.append(["set_images", images])
+	var reloaded: Dictionary = source_data_manager_reload_images_state(effective, types)
+	ops.append_array(reloaded.get("ops"))
+	return {"ops": ops, "set_applied": set_applied, "current_images": effective, "ordered_assets": reloaded.get("ordered_assets"), "ordered_external_assets": reloaded.get("ordered_external_assets")}
+
+
+# DataManager.reloadAudio() (N2758,
+# DataManager.java:187-192): soundLoader unload
+# then load sounds/music, then rebuild.
+static func source_data_manager_reload_audio_state(sounds: Array, music: Array, types: Array) -> Dictionary:
+	var rebuilt: Dictionary = source_data_manager_rebuild_ordered_assets_state(types)
+	return {"ops": [["sound_loader_unload"], ["sound_loader_load", sounds, music], ["rebuild_ordered_assets"]], "ordered_assets": rebuilt.get("ordered_assets"), "ordered_external_assets": rebuilt.get("ordered_external_assets")}
+
+
+# DataManager.unload() (N2758,
+# DataManager.java:215-226): patcher unapply,
+# bundle/packer unload only when not headless,
+# soundLoader unload, then all three lists cleared
+# in place (identity kept).
+static func source_data_manager_unload_state(headless: bool, assets: Array, ordered_assets: Array, ordered_external_assets: Array) -> Dictionary:
+	var ops: Array = [["patcher_unapply"]]
+	if not headless:
+		ops.append(["bundle_loader_unload"])
+		ops.append(["packer_unload"])
+	ops.append(["sound_loader_unload"])
+	assets.clear()
+	ordered_assets.clear()
+	ordered_external_assets.clear()
+	ops.append(["clear_assets"])
+	ops.append(["clear_ordered_assets"])
+	ops.append(["clear_ordered_external_assets"])
+	return {"ops": ops, "assets": assets, "ordered_assets": ordered_assets, "ordered_external_assets": ordered_external_assets}
+
+
 # DataManager.rebuildOrderedAssets() (N2723,
 # DataManager.java:228-237): clears both ordered lists,
 # then walks DataAssetType.all in ordinal order,

@@ -342266,6 +342266,544 @@
       },
       "runtime_proof": "/root/C08TantrosPlanetGeneratorAddWeatherProof",
       "rule": "Source-backed TantrosPlanetGenerator.addWeather(Sector, Rules) state."
+    },
+    "source_data_manager_reload_content_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_reload_content_state",
+      "source_slice": "N2758",
+      "keys": {
+        "reload_arrays": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "    public void reloadContent(boolean reloadArrays){",
+          "rule": "The reloadArrays flag passed to unapply/apply.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_content_state"
+          ]
+        },
+        "patches": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        patcher.apply(getPatches(), getContent(), reloadArrays);",
+          "rule": "The getPatches() list, identity passthrough.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_content_state"
+          ]
+        },
+        "content": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        patcher.apply(getPatches(), getContent(), reloadArrays);",
+          "rule": "The getContent() list, identity passthrough.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_content_state"
+          ]
+        },
+        "types": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        rebuildOrderedAssets();",
+          "rule": "Per-type descriptors {embedded, has_seq, assets} for the rebuildOrderedAssets sibling.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerReloadContentProof",
+      "rule": "Source-backed DataManager.reloadContent(boolean) state from DataManager.java."
+    },
+    "source_data_manager_reload_content_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_reload_content_state",
+      "source_slice": "N2758",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        patcher.unapply(reloadArrays);",
+          "rule": "Patcher unapply/apply and rebuild descriptor ops in Java order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_content_state"
+          ]
+        },
+        "ordered_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        rebuildOrderedAssets();",
+          "rule": "Ordered assets from the rebuildOrderedAssets sibling.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_content_state"
+          ]
+        },
+        "ordered_external_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        rebuildOrderedAssets();",
+          "rule": "Ordered external assets from the rebuildOrderedAssets sibling.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerReloadContentProof",
+      "rule": "Source-backed DataManager.reloadContent(boolean) state from DataManager.java."
+    },
+    "source_data_manager_reload_patches_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_reload_patches_state",
+      "source_slice": "N2758",
+      "keys": {
+        "patches": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "    public void reloadPatches(Seq<PatchAsset> patches){",
+          "rule": "The patches param list, identity passthrough to apply.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_patches_state"
+          ]
+        },
+        "current_patches": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        if(patches != getPatches()) getPatches().set(patches);",
+          "rule": "The current getPatches() list for the identity check.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_patches_state"
+          ]
+        },
+        "content": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        patcher.apply(patches, getContent());",
+          "rule": "The getContent() list, identity passthrough.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_patches_state"
+          ]
+        },
+        "types": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        rebuildOrderedAssets();",
+          "rule": "Per-type descriptors {embedded, has_seq, assets} for the rebuildOrderedAssets sibling.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_patches_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerReloadPatchesProof",
+      "rule": "Source-backed DataManager.reloadPatches(Seq<PatchAsset>) state from DataManager.java."
+    },
+    "source_data_manager_reload_patches_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_reload_patches_state",
+      "source_slice": "N2758",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        patcher.unapply();",
+          "rule": "Optional set, patcher unapply/apply and rebuild descriptor ops in Java order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_patches_state"
+          ]
+        },
+        "set_applied": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        if(patches != getPatches()) getPatches().set(patches);",
+          "rule": "True when patches is not the current list and the set ran.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_patches_state"
+          ]
+        },
+        "current_patches": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        if(patches != getPatches()) getPatches().set(patches);",
+          "rule": "The getPatches() list after the optional set copy.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_patches_state"
+          ]
+        },
+        "ordered_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        rebuildOrderedAssets();",
+          "rule": "Ordered assets from the rebuildOrderedAssets sibling.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_patches_state"
+          ]
+        },
+        "ordered_external_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        rebuildOrderedAssets();",
+          "rule": "Ordered external assets from the rebuildOrderedAssets sibling.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_patches_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerReloadPatchesProof",
+      "rule": "Source-backed DataManager.reloadPatches(Seq<PatchAsset>) state from DataManager.java."
+    },
+    "source_data_manager_reload_images_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_reload_images_state",
+      "source_slice": "N2758",
+      "keys": {
+        "images": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        packer.pack(getImages());",
+          "rule": "The getImages() list, identity passthrough.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_images_state"
+          ]
+        },
+        "types": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        rebuildOrderedAssets();",
+          "rule": "Per-type descriptors {embedded, has_seq, assets} for the rebuildOrderedAssets sibling.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_images_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerReloadImagesProof",
+      "rule": "Source-backed DataManager.reloadImages() state from DataManager.java."
+    },
+    "source_data_manager_reload_images_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_reload_images_state",
+      "source_slice": "N2758",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        packer.unload();",
+          "rule": "Packer unload/pack and rebuild descriptor ops in Java order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_images_state"
+          ]
+        },
+        "ordered_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        rebuildOrderedAssets();",
+          "rule": "Ordered assets from the rebuildOrderedAssets sibling.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_images_state"
+          ]
+        },
+        "ordered_external_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        rebuildOrderedAssets();",
+          "rule": "Ordered external assets from the rebuildOrderedAssets sibling.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_images_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerReloadImagesProof",
+      "rule": "Source-backed DataManager.reloadImages() state from DataManager.java."
+    },
+    "source_data_manager_reload_images_list_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_reload_images_list_state",
+      "source_slice": "N2758",
+      "keys": {
+        "images": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "    public void reloadImages(Seq<ImageAsset> images){",
+          "rule": "The images param list.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_images_list_state"
+          ]
+        },
+        "current_images": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        if(images != getImages()) getImages().set(images);",
+          "rule": "The current getImages() list for the identity check.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_images_list_state"
+          ]
+        },
+        "types": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        reloadImages();",
+          "rule": "Per-type descriptors {embedded, has_seq, assets} for the rebuildOrderedAssets sibling.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_images_list_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerReloadImagesListProof",
+      "rule": "Source-backed DataManager.reloadImages(Seq<ImageAsset>) state from DataManager.java."
+    },
+    "source_data_manager_reload_images_list_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_reload_images_list_state",
+      "source_slice": "N2758",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        reloadImages();",
+          "rule": "Optional set op followed by the reloadImages() sibling ops.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_images_list_state"
+          ]
+        },
+        "set_applied": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        if(images != getImages()) getImages().set(images);",
+          "rule": "True when images is not the current list and the set ran.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_images_list_state"
+          ]
+        },
+        "current_images": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        if(images != getImages()) getImages().set(images);",
+          "rule": "The getImages() list after the optional set copy.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_images_list_state"
+          ]
+        },
+        "ordered_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        reloadImages();",
+          "rule": "Ordered assets from the reloadImages() sibling.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_images_list_state"
+          ]
+        },
+        "ordered_external_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        reloadImages();",
+          "rule": "Ordered external assets from the reloadImages() sibling.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_images_list_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerReloadImagesListProof",
+      "rule": "Source-backed DataManager.reloadImages(Seq<ImageAsset>) state from DataManager.java."
+    },
+    "source_data_manager_reload_audio_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_reload_audio_state",
+      "source_slice": "N2758",
+      "keys": {
+        "sounds": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        soundLoader.load(getSounds(), getMusic());",
+          "rule": "The getSounds() list, identity passthrough.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_audio_state"
+          ]
+        },
+        "music": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        soundLoader.load(getSounds(), getMusic());",
+          "rule": "The getMusic() list, identity passthrough.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_audio_state"
+          ]
+        },
+        "types": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        rebuildOrderedAssets();",
+          "rule": "Per-type descriptors {embedded, has_seq, assets} for the rebuildOrderedAssets sibling.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_audio_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerReloadAudioProof",
+      "rule": "Source-backed DataManager.reloadAudio() state from DataManager.java."
+    },
+    "source_data_manager_reload_audio_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_reload_audio_state",
+      "source_slice": "N2758",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        soundLoader.unload();",
+          "rule": "Sound loader unload/load and rebuild descriptor ops in Java order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_audio_state"
+          ]
+        },
+        "ordered_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        rebuildOrderedAssets();",
+          "rule": "Ordered assets from the rebuildOrderedAssets sibling.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_audio_state"
+          ]
+        },
+        "ordered_external_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        rebuildOrderedAssets();",
+          "rule": "Ordered external assets from the rebuildOrderedAssets sibling.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_reload_audio_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerReloadAudioProof",
+      "rule": "Source-backed DataManager.reloadAudio() state from DataManager.java."
+    },
+    "source_data_manager_unload_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_unload_state",
+      "source_slice": "N2758",
+      "keys": {
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        if(!Vars.headless){",
+          "rule": "The Vars.headless flag guarding bundle/packer unload.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_unload_state"
+          ]
+        },
+        "assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        assets.clear();",
+          "rule": "The live assets list, cleared in place.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_unload_state"
+          ]
+        },
+        "ordered_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        orderedAssets.clear();",
+          "rule": "The live orderedAssets list, cleared in place.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_unload_state"
+          ]
+        },
+        "ordered_external_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        orderedExternalAssets.clear();",
+          "rule": "The live orderedExternalAssets list, cleared in place.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_unload_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerUnloadProof",
+      "rule": "Source-backed DataManager.unload() state from DataManager.java."
+    },
+    "source_data_manager_unload_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_unload_state",
+      "source_slice": "N2758",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        patcher.unapply();",
+          "rule": "Unapply/unload/clear descriptor ops in Java order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_unload_state"
+          ]
+        },
+        "assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        assets.clear();",
+          "rule": "The same assets list, emptied.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_unload_state"
+          ]
+        },
+        "ordered_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        orderedAssets.clear();",
+          "rule": "The same orderedAssets list, emptied.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_unload_state"
+          ]
+        },
+        "ordered_external_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        orderedExternalAssets.clear();",
+          "rule": "The same orderedExternalAssets list, emptied.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_unload_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerUnloadProof",
+      "rule": "Source-backed DataManager.unload() state from DataManager.java."
     }
   },
   "version": 1
