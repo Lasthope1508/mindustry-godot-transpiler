@@ -340749,6 +340749,755 @@
       },
       "runtime_proof": "/root/C08AdministrationUnbanPlayerIdProof",
       "rule": "Source-backed unban state projection; no generated/live closure claim."
+    },
+    "source_game_service_complete_achievement_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_complete_achievement_state",
+      "source_slice": "N2756",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    public void completeAchievement(String name){",
+          "rule": "Achievement name descriptor; the base body ignores it.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_complete_achievement_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceCompleteAchievementProof",
+      "rule": "Source-backed GameService.completeAchievement(String) state from GameService.java."
+    },
+    "source_game_service_complete_achievement_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_complete_achievement_state",
+      "source_slice": "N2756",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    public void completeAchievement(String name){",
+          "rule": "The same name descriptor passed through by identity.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_complete_achievement_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    public void completeAchievement(String name){",
+          "rule": "Empty ops: the base body is empty, no side effect.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_complete_achievement_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceCompleteAchievementProof",
+      "rule": "Source-backed GameService.completeAchievement(String) state from GameService.java."
+    },
+    "source_game_service_clear_achievement_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_clear_achievement_state",
+      "source_slice": "N2756",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    public void clearAchievement(String name){",
+          "rule": "Achievement name descriptor; the base body ignores it.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_clear_achievement_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceClearAchievementProof",
+      "rule": "Source-backed GameService.clearAchievement(String) state from GameService.java."
+    },
+    "source_game_service_clear_achievement_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_clear_achievement_state",
+      "source_slice": "N2756",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    public void clearAchievement(String name){",
+          "rule": "The same name descriptor passed through by identity.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_clear_achievement_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    public void clearAchievement(String name){",
+          "rule": "Empty ops: the base body is empty, no side effect.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_clear_achievement_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceClearAchievementProof",
+      "rule": "Source-backed GameService.clearAchievement(String) state from GameService.java."
+    },
+    "source_game_service_set_stat_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_set_stat_state",
+      "source_slice": "N2756",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    public void setStat(String name, int amount){",
+          "rule": "Stat name descriptor; the base body ignores it.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_set_stat_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    public void setStat(String name, int amount){",
+          "rule": "Stat amount; the base body ignores it.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_set_stat_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceSetStatProof",
+      "rule": "Source-backed GameService.setStat(String, int) state from GameService.java."
+    },
+    "source_game_service_set_stat_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_set_stat_state",
+      "source_slice": "N2756",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    public void setStat(String name, int amount){",
+          "rule": "The same name descriptor passed through by identity.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_set_stat_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    public void setStat(String name, int amount){",
+          "rule": "The amount passed through unchanged.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_set_stat_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    public void setStat(String name, int amount){",
+          "rule": "Empty ops: the base body is empty, no side effect.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_set_stat_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceSetStatProof",
+      "rule": "Source-backed GameService.setStat(String, int) state from GameService.java."
+    },
+    "source_game_service_store_stats_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_store_stats_state",
+      "source_slice": "N2756",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    public void storeStats(){",
+          "rule": "Empty ops: the base body is empty, no side effect.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_store_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceStoreStatsProof",
+      "rule": "Source-backed GameService.storeStats() state from GameService.java."
+    },
+    "source_perf_counter_begin_input": {
+      "status": "active",
+      "owner": "SourcePerfCounterState.source_perf_counter_begin_state",
+      "source_slice": "N2756",
+      "keys": {
+        "now_nanos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "        beginTime = Time.nanos();",
+          "rule": "Precomputed Time.nanos() value stored as beginTime.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_begin_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PerfCounterBeginProof",
+      "rule": "Source-backed PerfCounter.begin() state from PerfCounter.java."
+    },
+    "source_perf_counter_begin_result": {
+      "status": "active",
+      "owner": "SourcePerfCounterState.source_perf_counter_begin_state",
+      "source_slice": "N2756",
+      "keys": {
+        "began": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "        began = true;",
+          "rule": "began is set true unconditionally.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_begin_state"
+          ]
+        },
+        "begin_time": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "        beginTime = Time.nanos();",
+          "rule": "The stored beginTime, the precomputed nanos value.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_begin_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PerfCounterBeginProof",
+      "rule": "Source-backed PerfCounter.begin() state from PerfCounter.java."
+    },
+    "source_perf_counter_end_input": {
+      "status": "active",
+      "owner": "SourcePerfCounterState.source_perf_counter_end_state",
+      "source_slice": "N2756",
+      "keys": {
+        "began": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "        if(!began) return;",
+          "rule": "The began flag; false returns before any mean add.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_end_state"
+          ]
+        },
+        "begin_time": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "        mean.add(Time.timeSinceNanos(beginTime));",
+          "rule": "The stored beginTime in nanos.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_end_state"
+          ]
+        },
+        "now_nanos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "        mean.add(Time.timeSinceNanos(beginTime));",
+          "rule": "Precomputed Time.nanos() for timeSinceNanos.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_end_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PerfCounterEndProof",
+      "rule": "Source-backed PerfCounter.end() state from PerfCounter.java."
+    },
+    "source_perf_counter_end_result": {
+      "status": "active",
+      "owner": "SourcePerfCounterState.source_perf_counter_end_state",
+      "source_slice": "N2756",
+      "keys": {
+        "began": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "        began = false;",
+          "rule": "began cleared on the add leg; stays false on the early return.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_end_state"
+          ]
+        },
+        "mean_added": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "        mean.add(Time.timeSinceNanos(beginTime));",
+          "rule": "Whether mean.add ran.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_end_state"
+          ]
+        },
+        "delta_nanos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "        mean.add(Time.timeSinceNanos(beginTime));",
+          "rule": "now_nanos - begin_time on the add leg, 0 on the early return.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_end_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "        mean.add(Time.timeSinceNanos(beginTime));",
+          "rule": "mean_add descriptor with the delta, empty on the early return.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_end_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PerfCounterEndProof",
+      "rule": "Source-backed PerfCounter.end() state from PerfCounter.java."
+    },
+    "source_perf_counter_value_ms_input": {
+      "status": "active",
+      "owner": "SourcePerfCounterState.source_perf_counter_value_ms_state",
+      "source_slice": "N2756",
+      "keys": {
+        "value_refresh_time": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "        if(Time.timeSinceMillis(valueRefreshTime) > refreshTimeMillis){",
+          "rule": "The stored valueRefreshTime in millis.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_value_ms_state"
+          ]
+        },
+        "now_millis": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "            valueRefreshTime = Time.millis();",
+          "rule": "Precomputed Time.millis().",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_value_ms_state"
+          ]
+        },
+        "refresh_value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "        return refreshValue;",
+          "rule": "The stored refreshValue float.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_value_ms_state"
+          ]
+        },
+        "raw_mean_ns": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "            refreshValue = rawValueMs();",
+          "rule": "Precomputed WindowedMean rawMean in nanos for the rawValueMs sibling delegate.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_value_ms_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PerfCounterValueMsProof",
+      "rule": "Source-backed PerfCounter.valueMs() state from PerfCounter.java."
+    },
+    "source_perf_counter_value_ms_result": {
+      "status": "active",
+      "owner": "SourcePerfCounterState.source_perf_counter_value_ms_state",
+      "source_slice": "N2756",
+      "keys": {
+        "value_ms": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "        return refreshValue;",
+          "rule": "The returned refreshValue after the refresh-window check.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_value_ms_state"
+          ]
+        },
+        "refresh_value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "            refreshValue = rawValueMs();",
+          "rule": "refreshValue after the call, float32-rounded on the refresh leg.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_value_ms_state"
+          ]
+        },
+        "value_refresh_time": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "            valueRefreshTime = Time.millis();",
+          "rule": "valueRefreshTime after the call; now_millis only on the refresh leg.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_value_ms_state"
+          ]
+        },
+        "refreshed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/PerfCounter.java",
+          "java_expr": "        if(Time.timeSinceMillis(valueRefreshTime) > refreshTimeMillis){",
+          "rule": "Whether the strict >100ms refresh leg ran.",
+          "used_by": [
+            "SourcePerfCounterState.source_perf_counter_value_ms_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PerfCounterValueMsProof",
+      "rule": "Source-backed PerfCounter.valueMs() state from PerfCounter.java."
+    },
+    "source_net_server_request_debug_status_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_request_debug_status_state",
+      "source_slice": "N2756",
+      "keys": {
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void requestDebugStatus(Player player){",
+          "rule": "Player descriptor; identity passthrough into both Call ops.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_debug_status_state"
+          ]
+        },
+        "has_disconnected": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        (player.con.hasDisconnected ? 1 : 0) |",
+          "rule": "player.con.hasDisconnected, flag bit 1.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_debug_status_state"
+          ]
+        },
+        "has_connected": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        (player.con.hasConnected ? 2 : 0) |",
+          "rule": "player.con.hasConnected, flag bit 2.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_debug_status_state"
+          ]
+        },
+        "is_added": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        (player.isAdded() ? 4 : 0) |",
+          "rule": "player.isAdded() precomputed, flag bit 4.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_debug_status_state"
+          ]
+        },
+        "has_begun_connecting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        (player.con.hasBegunConnecting ? 8 : 0);",
+          "rule": "player.con.hasBegunConnecting, flag bit 8.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_debug_status_state"
+          ]
+        },
+        "last_received_client_snapshot": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        Call.debugStatusClient(player.con, flags, player.con.lastReceivedClientSnapshot, player.con.snapshotsSent);",
+          "rule": "player.con.lastReceivedClientSnapshot passthrough.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_debug_status_state"
+          ]
+        },
+        "snapshots_sent": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        Call.debugStatusClientUnreliable(player.con, flags, player.con.lastReceivedClientSnapshot, player.con.snapshotsSent);",
+          "rule": "player.con.snapshotsSent passthrough.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_debug_status_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerRequestDebugStatusProof",
+      "rule": "Source-backed NetServer.requestDebugStatus(Player) state from NetServer.java."
+    },
+    "source_net_server_request_debug_status_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_request_debug_status_state",
+      "source_slice": "N2756",
+      "keys": {
+        "flags": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        int flags =",
+          "rule": "The bitmask computed in GD: 1|2|4|8 legs in Java order.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_debug_status_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        Call.debugStatusClient(player.con, flags, player.con.lastReceivedClientSnapshot, player.con.snapshotsSent);",
+          "rule": "debug_status_client then debug_status_client_unreliable descriptors, same flags/snapshot fields.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_debug_status_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerRequestDebugStatusProof",
+      "rule": "Source-backed NetServer.requestDebugStatus(Player) state from NetServer.java."
+    },
+    "source_net_server_request_world_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_request_world_state",
+      "source_slice": "N2756",
+      "keys": {
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void requestWorld(Player player){",
+          "rule": "Player descriptor; identity passthrough into the send op.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_world_state"
+          ]
+        },
+        "has_begun_connecting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(!player.con.hasBegunConnecting || player.con.determiningAssets || !player.con.receivingAssets || player.con.hasConnected) return;",
+          "rule": "player.con.hasBegunConnecting; false trips the guard.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_world_state"
+          ]
+        },
+        "determining_assets": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(!player.con.hasBegunConnecting || player.con.determiningAssets || !player.con.receivingAssets || player.con.hasConnected) return;",
+          "rule": "player.con.determiningAssets; true trips the guard.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_world_state"
+          ]
+        },
+        "receiving_assets": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        player.con.receivingAssets = false;",
+          "rule": "player.con.receivingAssets; false trips the guard, cleared on the send leg.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_world_state"
+          ]
+        },
+        "has_connected": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(!player.con.hasBegunConnecting || player.con.determiningAssets || !player.con.receivingAssets || player.con.hasConnected) return;",
+          "rule": "player.con.hasConnected; true trips the guard.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_world_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerRequestWorldProof",
+      "rule": "Source-backed NetServer.requestWorld(Player) state from NetServer.java."
+    },
+    "source_net_server_request_world_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_request_world_state",
+      "source_slice": "N2756",
+      "keys": {
+        "requested": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        netServer.sendWorldData(player);",
+          "rule": "Whether the guard passed and sendWorldData fired.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_world_state"
+          ]
+        },
+        "receiving_assets": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        player.con.receivingAssets = false;",
+          "rule": "receivingAssets after the call: false on the send leg, unchanged on the guard leg.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_world_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        netServer.sendWorldData(player);",
+          "rule": "send_world_data descriptor on the send leg, empty on the guard leg.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_world_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerRequestWorldProof",
+      "rule": "Source-backed NetServer.requestWorld(Player) state from NetServer.java."
+    },
+    "source_net_server_build_health_update_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_build_health_update_state",
+      "source_slice": "N2756",
+      "keys": {
+        "build": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public void buildHealthUpdate(Building build){",
+          "rule": "Building descriptor; identity passthrough.",
+          "used_by": [
+            "SourceNetState.source_net_server_build_health_update_state"
+          ]
+        },
+        "build_pos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        buildHealthChanged.add(build.pos());",
+          "rule": "Precomputed build.pos() packed position.",
+          "used_by": [
+            "SourceNetState.source_net_server_build_health_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerBuildHealthUpdateProof",
+      "rule": "Source-backed NetServer.buildHealthUpdate(Building) state from NetServer.java."
+    },
+    "source_net_server_build_health_update_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_build_health_update_state",
+      "source_slice": "N2756",
+      "keys": {
+        "build": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public void buildHealthUpdate(Building build){",
+          "rule": "The same building descriptor by identity.",
+          "used_by": [
+            "SourceNetState.source_net_server_build_health_update_state"
+          ]
+        },
+        "pos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        buildHealthChanged.add(build.pos());",
+          "rule": "The packed position added to buildHealthChanged.",
+          "used_by": [
+            "SourceNetState.source_net_server_build_health_update_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        buildHealthChanged.add(build.pos());",
+          "rule": "build_health_changed_add descriptor with the pos.",
+          "used_by": [
+            "SourceNetState.source_net_server_build_health_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerBuildHealthUpdateProof",
+      "rule": "Source-backed NetServer.buildHealthUpdate(Building) state from NetServer.java."
+    },
+    "source_net_server_kick_all_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_kick_all_state",
+      "source_slice": "N2756",
+      "keys": {
+        "connections": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        for(NetConnection con : net.getConnections()){",
+          "rule": "Connection descriptor list in visited order.",
+          "used_by": [
+            "SourceNetState.source_net_server_kick_all_state"
+          ]
+        },
+        "reason": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            con.kick(reason);",
+          "rule": "KickReason descriptor; identity passthrough into every kick op.",
+          "used_by": [
+            "SourceNetState.source_net_server_kick_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerKickAllProof",
+      "rule": "Source-backed NetServer.kickAll(KickReason) state from NetServer.java."
+    },
+    "source_net_server_kick_all_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_kick_all_state",
+      "source_slice": "N2756",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            con.kick(reason);",
+          "rule": "One kick descriptor per connection in visited order, duplicates kept.",
+          "used_by": [
+            "SourceNetState.source_net_server_kick_all_state"
+          ]
+        },
+        "kicked": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        for(NetConnection con : net.getConnections()){",
+          "rule": "Number of connections kicked.",
+          "used_by": [
+            "SourceNetState.source_net_server_kick_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerKickAllProof",
+      "rule": "Source-backed NetServer.kickAll(KickReason) state from NetServer.java."
     }
   },
   "version": 1

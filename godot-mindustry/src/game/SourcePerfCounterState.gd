@@ -1,6 +1,41 @@
 extends RefCounted
 class_name SourcePerfCounterState
 
+# PerfCounter.begin() (N2756, PerfCounter.java:28-31):
+# nanos precomputed -- began set true and
+# beginTime stored unconditionally. Java order
+# before end/valueMs/rawValueMs.
+static func source_perf_counter_begin_state(now_nanos: int) -> Dictionary:
+	return {"began": true, "begin_time": now_nanos}
+
+# PerfCounter.end() (N2756, PerfCounter.java:33-37):
+# !began returns before any mean add; otherwise
+# began clears and the mean_add descriptor carries
+# delta = now_nanos - begin_time computed in GD
+# (Time.timeSinceNanos). After begin in Java order.
+static func source_perf_counter_end_state(began: bool, begin_time: int, now_nanos: int) -> Dictionary:
+	if not began:
+		return {"began": false, "mean_added": false, "delta_nanos": 0, "ops": []}
+	var delta: int = now_nanos - begin_time
+	return {"began": false, "mean_added": true, "delta_nanos": delta, "ops": [["mean_add", delta]]}
+
+# PerfCounter.valueMs() (N2756, PerfCounter.java:40-46):
+# refresh only when now_millis - value_refresh_time
+# > 100 (strict, refreshTimeMillis); the refresh
+# leg delegates the rawValueMs sibling (N2600) and
+# float32-rounds refreshValue (Java float field);
+# the stale leg returns the stored value and time
+# untouched. After end in Java order.
+static func source_perf_counter_value_ms_state(value_refresh_time: int, now_millis: int, refresh_value: float, raw_mean_ns: float) -> Dictionary:
+	if now_millis - value_refresh_time > 100:
+		var raw: float = _perf_counter_f32(source_perf_counter_raw_value_ms_state(raw_mean_ns)["raw_value_ms"])
+		return {"value_ms": raw, "refresh_value": raw, "value_refresh_time": now_millis, "refreshed": true}
+	return {"value_ms": refresh_value, "refresh_value": refresh_value, "value_refresh_time": value_refresh_time, "refreshed": false}
+
+static func _perf_counter_f32(value: float) -> float:
+	var packed := PackedFloat32Array([value])
+	return packed[0]
+
 # PerfCounter.rawValueMs() (N2600, PerfCounter.java:49-51):
 #     public float rawValueMs(){
 #         return mean.rawMean() / Time.nanosPerMilli;

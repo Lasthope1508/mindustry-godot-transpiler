@@ -130322,6 +130322,382 @@
       ],
       "runtime_proof": "/root/C08AdministrationUnbanPlayerIdProof",
       "rule": "State adapter only; generated receiver and live Events.fire are deferred."
+    },
+    "SourceGameServiceState.source_game_service_complete_achievement_state": {
+      "status": "active",
+      "source_slice": "N2756",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "source_method": "GameService.completeAchievement(String)",
+      "params": [
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_game_service_complete_achievement_input.name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "name",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_game_service_complete_achievement_registration",
+        "test_all_c08_game_service_complete_achievement_input_evidence_is_exact",
+        "test_game_service_complete_achievement_state",
+        "test_reference_graph_and_actual_c08_game_service_complete_achievement"
+      ],
+      "runtime_proof": "/root/C08GameServiceCompleteAchievementProof",
+      "rule": "Source-backed GameService.completeAchievement(String) state from GameService.java."
+    },
+    "SourceGameServiceState.source_game_service_clear_achievement_state": {
+      "status": "active",
+      "source_slice": "N2756",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "source_method": "GameService.clearAchievement(String)",
+      "params": [
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_game_service_clear_achievement_input.name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "name",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_game_service_clear_achievement_registration",
+        "test_all_c08_game_service_clear_achievement_input_evidence_is_exact",
+        "test_game_service_clear_achievement_state",
+        "test_reference_graph_and_actual_c08_game_service_clear_achievement"
+      ],
+      "runtime_proof": "/root/C08GameServiceClearAchievementProof",
+      "rule": "Source-backed GameService.clearAchievement(String) state from GameService.java."
+    },
+    "SourceGameServiceState.source_game_service_set_stat_state": {
+      "status": "active",
+      "source_slice": "N2756",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "source_method": "GameService.setStat(String, int)",
+      "params": [
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_game_service_set_stat_input.name"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_game_service_set_stat_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "name",
+        "amount",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_game_service_set_stat_registration",
+        "test_all_c08_game_service_set_stat_input_evidence_is_exact",
+        "test_game_service_set_stat_state",
+        "test_reference_graph_and_actual_c08_game_service_set_stat"
+      ],
+      "runtime_proof": "/root/C08GameServiceSetStatProof",
+      "rule": "Source-backed GameService.setStat(String, int) state from GameService.java."
+    },
+    "SourceGameServiceState.source_game_service_store_stats_state": {
+      "status": "active",
+      "source_slice": "N2756",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "source_method": "GameService.storeStats()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_game_service_store_stats_registration",
+        "test_all_c08_game_service_store_stats_input_evidence_is_exact",
+        "test_game_service_store_stats_state",
+        "test_reference_graph_and_actual_c08_game_service_store_stats"
+      ],
+      "runtime_proof": "/root/C08GameServiceStoreStatsProof",
+      "rule": "Source-backed GameService.storeStats() state from GameService.java."
+    },
+    "SourcePerfCounterState.source_perf_counter_begin_state": {
+      "status": "active",
+      "source_slice": "N2756",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "source_method": "PerfCounter.begin()",
+      "params": [
+        {
+          "name": "now_nanos",
+          "type": "int",
+          "schema": "source_perf_counter_begin_input.now_nanos"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "began",
+        "begin_time"
+      ],
+      "tests": [
+        "test_c08_perf_counter_begin_registration",
+        "test_all_c08_perf_counter_begin_input_evidence_is_exact",
+        "test_perf_counter_begin_state",
+        "test_reference_graph_and_actual_c08_perf_counter_begin"
+      ],
+      "runtime_proof": "/root/C08PerfCounterBeginProof",
+      "rule": "Source-backed PerfCounter.begin() state from PerfCounter.java."
+    },
+    "SourcePerfCounterState.source_perf_counter_end_state": {
+      "status": "active",
+      "source_slice": "N2756",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "source_method": "PerfCounter.end()",
+      "params": [
+        {
+          "name": "began",
+          "type": "bool",
+          "schema": "source_perf_counter_end_input.began"
+        },
+        {
+          "name": "begin_time",
+          "type": "int",
+          "schema": "source_perf_counter_end_input.begin_time"
+        },
+        {
+          "name": "now_nanos",
+          "type": "int",
+          "schema": "source_perf_counter_end_input.now_nanos"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "began",
+        "mean_added",
+        "delta_nanos",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_perf_counter_end_registration",
+        "test_all_c08_perf_counter_end_input_evidence_is_exact",
+        "test_perf_counter_end_state",
+        "test_reference_graph_and_actual_c08_perf_counter_end"
+      ],
+      "runtime_proof": "/root/C08PerfCounterEndProof",
+      "rule": "Source-backed PerfCounter.end() state from PerfCounter.java."
+    },
+    "SourcePerfCounterState.source_perf_counter_value_ms_state": {
+      "status": "active",
+      "source_slice": "N2756",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "source_method": "PerfCounter.valueMs()",
+      "params": [
+        {
+          "name": "value_refresh_time",
+          "type": "int",
+          "schema": "source_perf_counter_value_ms_input.value_refresh_time"
+        },
+        {
+          "name": "now_millis",
+          "type": "int",
+          "schema": "source_perf_counter_value_ms_input.now_millis"
+        },
+        {
+          "name": "refresh_value",
+          "type": "float",
+          "schema": "source_perf_counter_value_ms_input.refresh_value"
+        },
+        {
+          "name": "raw_mean_ns",
+          "type": "float",
+          "schema": "source_perf_counter_value_ms_input.raw_mean_ns"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "value_ms",
+        "refresh_value",
+        "value_refresh_time",
+        "refreshed"
+      ],
+      "tests": [
+        "test_c08_perf_counter_value_ms_registration",
+        "test_all_c08_perf_counter_value_ms_input_evidence_is_exact",
+        "test_perf_counter_value_ms_state",
+        "test_reference_graph_and_actual_c08_perf_counter_value_ms"
+      ],
+      "runtime_proof": "/root/C08PerfCounterValueMsProof",
+      "rule": "Source-backed PerfCounter.valueMs() state from PerfCounter.java."
+    },
+    "SourceNetState.source_net_server_request_debug_status_state": {
+      "status": "active",
+      "source_slice": "N2756",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.requestDebugStatus(Player)",
+      "params": [
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_server_request_debug_status_input.player"
+        },
+        {
+          "name": "has_disconnected",
+          "type": "bool",
+          "schema": "source_net_server_request_debug_status_input.has_disconnected"
+        },
+        {
+          "name": "has_connected",
+          "type": "bool",
+          "schema": "source_net_server_request_debug_status_input.has_connected"
+        },
+        {
+          "name": "is_added",
+          "type": "bool",
+          "schema": "source_net_server_request_debug_status_input.is_added"
+        },
+        {
+          "name": "has_begun_connecting",
+          "type": "bool",
+          "schema": "source_net_server_request_debug_status_input.has_begun_connecting"
+        },
+        {
+          "name": "last_received_client_snapshot",
+          "type": "int",
+          "schema": "source_net_server_request_debug_status_input.last_received_client_snapshot"
+        },
+        {
+          "name": "snapshots_sent",
+          "type": "int",
+          "schema": "source_net_server_request_debug_status_input.snapshots_sent"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "flags",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_net_server_request_debug_status_registration",
+        "test_all_c08_net_server_request_debug_status_input_evidence_is_exact",
+        "test_net_server_request_debug_status_state",
+        "test_reference_graph_and_actual_c08_net_server_request_debug_status"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestDebugStatusProof",
+      "rule": "Source-backed NetServer.requestDebugStatus(Player) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_request_world_state": {
+      "status": "active",
+      "source_slice": "N2756",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.requestWorld(Player)",
+      "params": [
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_server_request_world_input.player"
+        },
+        {
+          "name": "has_begun_connecting",
+          "type": "bool",
+          "schema": "source_net_server_request_world_input.has_begun_connecting"
+        },
+        {
+          "name": "determining_assets",
+          "type": "bool",
+          "schema": "source_net_server_request_world_input.determining_assets"
+        },
+        {
+          "name": "receiving_assets",
+          "type": "bool",
+          "schema": "source_net_server_request_world_input.receiving_assets"
+        },
+        {
+          "name": "has_connected",
+          "type": "bool",
+          "schema": "source_net_server_request_world_input.has_connected"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "requested",
+        "receiving_assets",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_net_server_request_world_registration",
+        "test_all_c08_net_server_request_world_input_evidence_is_exact",
+        "test_net_server_request_world_state",
+        "test_reference_graph_and_actual_c08_net_server_request_world"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestWorldProof",
+      "rule": "Source-backed NetServer.requestWorld(Player) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_build_health_update_state": {
+      "status": "active",
+      "source_slice": "N2756",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.buildHealthUpdate(Building)",
+      "params": [
+        {
+          "name": "build",
+          "type": "Variant",
+          "schema": "source_net_server_build_health_update_input.build"
+        },
+        {
+          "name": "build_pos",
+          "type": "int",
+          "schema": "source_net_server_build_health_update_input.build_pos"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "build",
+        "pos",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_net_server_build_health_update_registration",
+        "test_all_c08_net_server_build_health_update_input_evidence_is_exact",
+        "test_net_server_build_health_update_state",
+        "test_reference_graph_and_actual_c08_net_server_build_health_update"
+      ],
+      "runtime_proof": "/root/C08NetServerBuildHealthUpdateProof",
+      "rule": "Source-backed NetServer.buildHealthUpdate(Building) state from NetServer.java."
+    },
+    "SourceNetState.source_net_server_kick_all_state": {
+      "status": "active",
+      "source_slice": "N2756",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.kickAll(KickReason)",
+      "params": [
+        {
+          "name": "connections",
+          "type": "Array",
+          "schema": "source_net_server_kick_all_input.connections"
+        },
+        {
+          "name": "reason",
+          "type": "Variant",
+          "schema": "source_net_server_kick_all_input.reason"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "kicked"
+      ],
+      "tests": [
+        "test_c08_net_server_kick_all_registration",
+        "test_all_c08_net_server_kick_all_input_evidence_is_exact",
+        "test_net_server_kick_all_state",
+        "test_reference_graph_and_actual_c08_net_server_kick_all"
+      ],
+      "runtime_proof": "/root/C08NetServerKickAllProof",
+      "rule": "Source-backed NetServer.kickAll(KickReason) state from NetServer.java."
     }
   },
   "policy": {

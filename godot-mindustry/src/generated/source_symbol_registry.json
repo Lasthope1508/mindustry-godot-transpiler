@@ -281305,6 +281305,902 @@
         "test_actual_godot"
       ],
       "runtime_proof": "/root/C08AdministrationUnbanPlayerIdProof"
+    },
+    "source_game_service_complete_achievement_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_complete_achievement_state",
+      "godot_symbol": "source_game_service_complete_achievement_input.name",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.completeAchievement(String)",
+      "java_expr": "    public void completeAchievement(String name){",
+      "rule": "Achievement name descriptor; the base body ignores it.",
+      "tests": [
+        "test_c08_game_service_complete_achievement_registration",
+        "test_all_c08_game_service_complete_achievement_input_evidence_is_exact",
+        "test_game_service_complete_achievement_state",
+        "test_reference_graph_and_actual_c08_game_service_complete_achievement"
+      ],
+      "runtime_proof": "/root/C08GameServiceCompleteAchievementProof"
+    },
+    "source_game_service_complete_achievement_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_complete_achievement_state",
+      "godot_symbol": "source_game_service_complete_achievement_result.name",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.completeAchievement(String)",
+      "java_expr": "    public void completeAchievement(String name){",
+      "rule": "The same name descriptor passed through by identity.",
+      "tests": [
+        "test_c08_game_service_complete_achievement_registration",
+        "test_all_c08_game_service_complete_achievement_input_evidence_is_exact",
+        "test_game_service_complete_achievement_state",
+        "test_reference_graph_and_actual_c08_game_service_complete_achievement"
+      ],
+      "runtime_proof": "/root/C08GameServiceCompleteAchievementProof"
+    },
+    "source_game_service_complete_achievement_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_complete_achievement_state",
+      "godot_symbol": "source_game_service_complete_achievement_result.ops",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.completeAchievement(String)",
+      "java_expr": "    public void completeAchievement(String name){",
+      "rule": "Empty ops: the base body is empty, no side effect.",
+      "tests": [
+        "test_c08_game_service_complete_achievement_registration",
+        "test_all_c08_game_service_complete_achievement_input_evidence_is_exact",
+        "test_game_service_complete_achievement_state",
+        "test_reference_graph_and_actual_c08_game_service_complete_achievement"
+      ],
+      "runtime_proof": "/root/C08GameServiceCompleteAchievementProof"
+    },
+    "source_game_service_clear_achievement_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_clear_achievement_state",
+      "godot_symbol": "source_game_service_clear_achievement_input.name",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.clearAchievement(String)",
+      "java_expr": "    public void clearAchievement(String name){",
+      "rule": "Achievement name descriptor; the base body ignores it.",
+      "tests": [
+        "test_c08_game_service_clear_achievement_registration",
+        "test_all_c08_game_service_clear_achievement_input_evidence_is_exact",
+        "test_game_service_clear_achievement_state",
+        "test_reference_graph_and_actual_c08_game_service_clear_achievement"
+      ],
+      "runtime_proof": "/root/C08GameServiceClearAchievementProof"
+    },
+    "source_game_service_clear_achievement_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_clear_achievement_state",
+      "godot_symbol": "source_game_service_clear_achievement_result.name",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.clearAchievement(String)",
+      "java_expr": "    public void clearAchievement(String name){",
+      "rule": "The same name descriptor passed through by identity.",
+      "tests": [
+        "test_c08_game_service_clear_achievement_registration",
+        "test_all_c08_game_service_clear_achievement_input_evidence_is_exact",
+        "test_game_service_clear_achievement_state",
+        "test_reference_graph_and_actual_c08_game_service_clear_achievement"
+      ],
+      "runtime_proof": "/root/C08GameServiceClearAchievementProof"
+    },
+    "source_game_service_clear_achievement_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_clear_achievement_state",
+      "godot_symbol": "source_game_service_clear_achievement_result.ops",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.clearAchievement(String)",
+      "java_expr": "    public void clearAchievement(String name){",
+      "rule": "Empty ops: the base body is empty, no side effect.",
+      "tests": [
+        "test_c08_game_service_clear_achievement_registration",
+        "test_all_c08_game_service_clear_achievement_input_evidence_is_exact",
+        "test_game_service_clear_achievement_state",
+        "test_reference_graph_and_actual_c08_game_service_clear_achievement"
+      ],
+      "runtime_proof": "/root/C08GameServiceClearAchievementProof"
+    },
+    "source_game_service_set_stat_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_set_stat_state",
+      "godot_symbol": "source_game_service_set_stat_input.name",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.setStat(String, int)",
+      "java_expr": "    public void setStat(String name, int amount){",
+      "rule": "Stat name descriptor; the base body ignores it.",
+      "tests": [
+        "test_c08_game_service_set_stat_registration",
+        "test_all_c08_game_service_set_stat_input_evidence_is_exact",
+        "test_game_service_set_stat_state",
+        "test_reference_graph_and_actual_c08_game_service_set_stat"
+      ],
+      "runtime_proof": "/root/C08GameServiceSetStatProof"
+    },
+    "source_game_service_set_stat_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_set_stat_state",
+      "godot_symbol": "source_game_service_set_stat_input.amount",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.setStat(String, int)",
+      "java_expr": "    public void setStat(String name, int amount){",
+      "rule": "Stat amount; the base body ignores it.",
+      "tests": [
+        "test_c08_game_service_set_stat_registration",
+        "test_all_c08_game_service_set_stat_input_evidence_is_exact",
+        "test_game_service_set_stat_state",
+        "test_reference_graph_and_actual_c08_game_service_set_stat"
+      ],
+      "runtime_proof": "/root/C08GameServiceSetStatProof"
+    },
+    "source_game_service_set_stat_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_set_stat_state",
+      "godot_symbol": "source_game_service_set_stat_result.name",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.setStat(String, int)",
+      "java_expr": "    public void setStat(String name, int amount){",
+      "rule": "The same name descriptor passed through by identity.",
+      "tests": [
+        "test_c08_game_service_set_stat_registration",
+        "test_all_c08_game_service_set_stat_input_evidence_is_exact",
+        "test_game_service_set_stat_state",
+        "test_reference_graph_and_actual_c08_game_service_set_stat"
+      ],
+      "runtime_proof": "/root/C08GameServiceSetStatProof"
+    },
+    "source_game_service_set_stat_result.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_set_stat_state",
+      "godot_symbol": "source_game_service_set_stat_result.amount",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.setStat(String, int)",
+      "java_expr": "    public void setStat(String name, int amount){",
+      "rule": "The amount passed through unchanged.",
+      "tests": [
+        "test_c08_game_service_set_stat_registration",
+        "test_all_c08_game_service_set_stat_input_evidence_is_exact",
+        "test_game_service_set_stat_state",
+        "test_reference_graph_and_actual_c08_game_service_set_stat"
+      ],
+      "runtime_proof": "/root/C08GameServiceSetStatProof"
+    },
+    "source_game_service_set_stat_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_set_stat_state",
+      "godot_symbol": "source_game_service_set_stat_result.ops",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.setStat(String, int)",
+      "java_expr": "    public void setStat(String name, int amount){",
+      "rule": "Empty ops: the base body is empty, no side effect.",
+      "tests": [
+        "test_c08_game_service_set_stat_registration",
+        "test_all_c08_game_service_set_stat_input_evidence_is_exact",
+        "test_game_service_set_stat_state",
+        "test_reference_graph_and_actual_c08_game_service_set_stat"
+      ],
+      "runtime_proof": "/root/C08GameServiceSetStatProof"
+    },
+    "source_game_service_store_stats_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_store_stats_state",
+      "godot_symbol": "source_game_service_store_stats_result.ops",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.storeStats()",
+      "java_expr": "    public void storeStats(){",
+      "rule": "Empty ops: the base body is empty, no side effect.",
+      "tests": [
+        "test_c08_game_service_store_stats_registration",
+        "test_all_c08_game_service_store_stats_input_evidence_is_exact",
+        "test_game_service_store_stats_state",
+        "test_reference_graph_and_actual_c08_game_service_store_stats"
+      ],
+      "runtime_proof": "/root/C08GameServiceStoreStatsProof"
+    },
+    "source_perf_counter_begin_input.now_nanos": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_begin_state",
+      "godot_symbol": "source_perf_counter_begin_input.now_nanos",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.begin()",
+      "java_expr": "        beginTime = Time.nanos();",
+      "rule": "Precomputed Time.nanos() value stored as beginTime.",
+      "tests": [
+        "test_c08_perf_counter_begin_registration",
+        "test_all_c08_perf_counter_begin_input_evidence_is_exact",
+        "test_perf_counter_begin_state",
+        "test_reference_graph_and_actual_c08_perf_counter_begin"
+      ],
+      "runtime_proof": "/root/C08PerfCounterBeginProof"
+    },
+    "source_perf_counter_begin_result.began": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_begin_state",
+      "godot_symbol": "source_perf_counter_begin_result.began",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.begin()",
+      "java_expr": "        began = true;",
+      "rule": "began is set true unconditionally.",
+      "tests": [
+        "test_c08_perf_counter_begin_registration",
+        "test_all_c08_perf_counter_begin_input_evidence_is_exact",
+        "test_perf_counter_begin_state",
+        "test_reference_graph_and_actual_c08_perf_counter_begin"
+      ],
+      "runtime_proof": "/root/C08PerfCounterBeginProof"
+    },
+    "source_perf_counter_begin_result.begin_time": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_begin_state",
+      "godot_symbol": "source_perf_counter_begin_result.begin_time",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.begin()",
+      "java_expr": "        beginTime = Time.nanos();",
+      "rule": "The stored beginTime, the precomputed nanos value.",
+      "tests": [
+        "test_c08_perf_counter_begin_registration",
+        "test_all_c08_perf_counter_begin_input_evidence_is_exact",
+        "test_perf_counter_begin_state",
+        "test_reference_graph_and_actual_c08_perf_counter_begin"
+      ],
+      "runtime_proof": "/root/C08PerfCounterBeginProof"
+    },
+    "source_perf_counter_end_input.began": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_end_state",
+      "godot_symbol": "source_perf_counter_end_input.began",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.end()",
+      "java_expr": "        if(!began) return;",
+      "rule": "The began flag; false returns before any mean add.",
+      "tests": [
+        "test_c08_perf_counter_end_registration",
+        "test_all_c08_perf_counter_end_input_evidence_is_exact",
+        "test_perf_counter_end_state",
+        "test_reference_graph_and_actual_c08_perf_counter_end"
+      ],
+      "runtime_proof": "/root/C08PerfCounterEndProof"
+    },
+    "source_perf_counter_end_input.begin_time": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_end_state",
+      "godot_symbol": "source_perf_counter_end_input.begin_time",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.end()",
+      "java_expr": "        mean.add(Time.timeSinceNanos(beginTime));",
+      "rule": "The stored beginTime in nanos.",
+      "tests": [
+        "test_c08_perf_counter_end_registration",
+        "test_all_c08_perf_counter_end_input_evidence_is_exact",
+        "test_perf_counter_end_state",
+        "test_reference_graph_and_actual_c08_perf_counter_end"
+      ],
+      "runtime_proof": "/root/C08PerfCounterEndProof"
+    },
+    "source_perf_counter_end_input.now_nanos": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_end_state",
+      "godot_symbol": "source_perf_counter_end_input.now_nanos",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.end()",
+      "java_expr": "        mean.add(Time.timeSinceNanos(beginTime));",
+      "rule": "Precomputed Time.nanos() for timeSinceNanos.",
+      "tests": [
+        "test_c08_perf_counter_end_registration",
+        "test_all_c08_perf_counter_end_input_evidence_is_exact",
+        "test_perf_counter_end_state",
+        "test_reference_graph_and_actual_c08_perf_counter_end"
+      ],
+      "runtime_proof": "/root/C08PerfCounterEndProof"
+    },
+    "source_perf_counter_end_result.began": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_end_state",
+      "godot_symbol": "source_perf_counter_end_result.began",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.end()",
+      "java_expr": "        began = false;",
+      "rule": "began cleared on the add leg; stays false on the early return.",
+      "tests": [
+        "test_c08_perf_counter_end_registration",
+        "test_all_c08_perf_counter_end_input_evidence_is_exact",
+        "test_perf_counter_end_state",
+        "test_reference_graph_and_actual_c08_perf_counter_end"
+      ],
+      "runtime_proof": "/root/C08PerfCounterEndProof"
+    },
+    "source_perf_counter_end_result.mean_added": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_end_state",
+      "godot_symbol": "source_perf_counter_end_result.mean_added",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.end()",
+      "java_expr": "        mean.add(Time.timeSinceNanos(beginTime));",
+      "rule": "Whether mean.add ran.",
+      "tests": [
+        "test_c08_perf_counter_end_registration",
+        "test_all_c08_perf_counter_end_input_evidence_is_exact",
+        "test_perf_counter_end_state",
+        "test_reference_graph_and_actual_c08_perf_counter_end"
+      ],
+      "runtime_proof": "/root/C08PerfCounterEndProof"
+    },
+    "source_perf_counter_end_result.delta_nanos": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_end_state",
+      "godot_symbol": "source_perf_counter_end_result.delta_nanos",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.end()",
+      "java_expr": "        mean.add(Time.timeSinceNanos(beginTime));",
+      "rule": "now_nanos - begin_time on the add leg, 0 on the early return.",
+      "tests": [
+        "test_c08_perf_counter_end_registration",
+        "test_all_c08_perf_counter_end_input_evidence_is_exact",
+        "test_perf_counter_end_state",
+        "test_reference_graph_and_actual_c08_perf_counter_end"
+      ],
+      "runtime_proof": "/root/C08PerfCounterEndProof"
+    },
+    "source_perf_counter_end_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_end_state",
+      "godot_symbol": "source_perf_counter_end_result.ops",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.end()",
+      "java_expr": "        mean.add(Time.timeSinceNanos(beginTime));",
+      "rule": "mean_add descriptor with the delta, empty on the early return.",
+      "tests": [
+        "test_c08_perf_counter_end_registration",
+        "test_all_c08_perf_counter_end_input_evidence_is_exact",
+        "test_perf_counter_end_state",
+        "test_reference_graph_and_actual_c08_perf_counter_end"
+      ],
+      "runtime_proof": "/root/C08PerfCounterEndProof"
+    },
+    "source_perf_counter_value_ms_input.value_refresh_time": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_value_ms_state",
+      "godot_symbol": "source_perf_counter_value_ms_input.value_refresh_time",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.valueMs()",
+      "java_expr": "        if(Time.timeSinceMillis(valueRefreshTime) > refreshTimeMillis){",
+      "rule": "The stored valueRefreshTime in millis.",
+      "tests": [
+        "test_c08_perf_counter_value_ms_registration",
+        "test_all_c08_perf_counter_value_ms_input_evidence_is_exact",
+        "test_perf_counter_value_ms_state",
+        "test_reference_graph_and_actual_c08_perf_counter_value_ms"
+      ],
+      "runtime_proof": "/root/C08PerfCounterValueMsProof"
+    },
+    "source_perf_counter_value_ms_input.now_millis": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_value_ms_state",
+      "godot_symbol": "source_perf_counter_value_ms_input.now_millis",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.valueMs()",
+      "java_expr": "            valueRefreshTime = Time.millis();",
+      "rule": "Precomputed Time.millis().",
+      "tests": [
+        "test_c08_perf_counter_value_ms_registration",
+        "test_all_c08_perf_counter_value_ms_input_evidence_is_exact",
+        "test_perf_counter_value_ms_state",
+        "test_reference_graph_and_actual_c08_perf_counter_value_ms"
+      ],
+      "runtime_proof": "/root/C08PerfCounterValueMsProof"
+    },
+    "source_perf_counter_value_ms_input.refresh_value": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_value_ms_state",
+      "godot_symbol": "source_perf_counter_value_ms_input.refresh_value",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.valueMs()",
+      "java_expr": "        return refreshValue;",
+      "rule": "The stored refreshValue float.",
+      "tests": [
+        "test_c08_perf_counter_value_ms_registration",
+        "test_all_c08_perf_counter_value_ms_input_evidence_is_exact",
+        "test_perf_counter_value_ms_state",
+        "test_reference_graph_and_actual_c08_perf_counter_value_ms"
+      ],
+      "runtime_proof": "/root/C08PerfCounterValueMsProof"
+    },
+    "source_perf_counter_value_ms_input.raw_mean_ns": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_value_ms_state",
+      "godot_symbol": "source_perf_counter_value_ms_input.raw_mean_ns",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.valueMs()",
+      "java_expr": "            refreshValue = rawValueMs();",
+      "rule": "Precomputed WindowedMean rawMean in nanos for the rawValueMs sibling delegate.",
+      "tests": [
+        "test_c08_perf_counter_value_ms_registration",
+        "test_all_c08_perf_counter_value_ms_input_evidence_is_exact",
+        "test_perf_counter_value_ms_state",
+        "test_reference_graph_and_actual_c08_perf_counter_value_ms"
+      ],
+      "runtime_proof": "/root/C08PerfCounterValueMsProof"
+    },
+    "source_perf_counter_value_ms_result.value_ms": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_value_ms_state",
+      "godot_symbol": "source_perf_counter_value_ms_result.value_ms",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.valueMs()",
+      "java_expr": "        return refreshValue;",
+      "rule": "The returned refreshValue after the refresh-window check.",
+      "tests": [
+        "test_c08_perf_counter_value_ms_registration",
+        "test_all_c08_perf_counter_value_ms_input_evidence_is_exact",
+        "test_perf_counter_value_ms_state",
+        "test_reference_graph_and_actual_c08_perf_counter_value_ms"
+      ],
+      "runtime_proof": "/root/C08PerfCounterValueMsProof"
+    },
+    "source_perf_counter_value_ms_result.refresh_value": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_value_ms_state",
+      "godot_symbol": "source_perf_counter_value_ms_result.refresh_value",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.valueMs()",
+      "java_expr": "            refreshValue = rawValueMs();",
+      "rule": "refreshValue after the call, float32-rounded on the refresh leg.",
+      "tests": [
+        "test_c08_perf_counter_value_ms_registration",
+        "test_all_c08_perf_counter_value_ms_input_evidence_is_exact",
+        "test_perf_counter_value_ms_state",
+        "test_reference_graph_and_actual_c08_perf_counter_value_ms"
+      ],
+      "runtime_proof": "/root/C08PerfCounterValueMsProof"
+    },
+    "source_perf_counter_value_ms_result.value_refresh_time": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_value_ms_state",
+      "godot_symbol": "source_perf_counter_value_ms_result.value_refresh_time",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.valueMs()",
+      "java_expr": "            valueRefreshTime = Time.millis();",
+      "rule": "valueRefreshTime after the call; now_millis only on the refresh leg.",
+      "tests": [
+        "test_c08_perf_counter_value_ms_registration",
+        "test_all_c08_perf_counter_value_ms_input_evidence_is_exact",
+        "test_perf_counter_value_ms_state",
+        "test_reference_graph_and_actual_c08_perf_counter_value_ms"
+      ],
+      "runtime_proof": "/root/C08PerfCounterValueMsProof"
+    },
+    "source_perf_counter_value_ms_result.refreshed": {
+      "status": "source-backed",
+      "godot_owner": "SourcePerfCounterState.source_perf_counter_value_ms_state",
+      "godot_symbol": "source_perf_counter_value_ms_result.refreshed",
+      "java_source": "core/src/mindustry/core/PerfCounter.java",
+      "java_method": "PerfCounter.valueMs()",
+      "java_expr": "        if(Time.timeSinceMillis(valueRefreshTime) > refreshTimeMillis){",
+      "rule": "Whether the strict >100ms refresh leg ran.",
+      "tests": [
+        "test_c08_perf_counter_value_ms_registration",
+        "test_all_c08_perf_counter_value_ms_input_evidence_is_exact",
+        "test_perf_counter_value_ms_state",
+        "test_reference_graph_and_actual_c08_perf_counter_value_ms"
+      ],
+      "runtime_proof": "/root/C08PerfCounterValueMsProof"
+    },
+    "source_net_server_request_debug_status_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_debug_status_state",
+      "godot_symbol": "source_net_server_request_debug_status_input.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestDebugStatus(Player)",
+      "java_expr": "    public static void requestDebugStatus(Player player){",
+      "rule": "Player descriptor; identity passthrough into both Call ops.",
+      "tests": [
+        "test_c08_net_server_request_debug_status_registration",
+        "test_all_c08_net_server_request_debug_status_input_evidence_is_exact",
+        "test_net_server_request_debug_status_state",
+        "test_reference_graph_and_actual_c08_net_server_request_debug_status"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestDebugStatusProof"
+    },
+    "source_net_server_request_debug_status_input.has_disconnected": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_debug_status_state",
+      "godot_symbol": "source_net_server_request_debug_status_input.has_disconnected",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestDebugStatus(Player)",
+      "java_expr": "        (player.con.hasDisconnected ? 1 : 0) |",
+      "rule": "player.con.hasDisconnected, flag bit 1.",
+      "tests": [
+        "test_c08_net_server_request_debug_status_registration",
+        "test_all_c08_net_server_request_debug_status_input_evidence_is_exact",
+        "test_net_server_request_debug_status_state",
+        "test_reference_graph_and_actual_c08_net_server_request_debug_status"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestDebugStatusProof"
+    },
+    "source_net_server_request_debug_status_input.has_connected": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_debug_status_state",
+      "godot_symbol": "source_net_server_request_debug_status_input.has_connected",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestDebugStatus(Player)",
+      "java_expr": "        (player.con.hasConnected ? 2 : 0) |",
+      "rule": "player.con.hasConnected, flag bit 2.",
+      "tests": [
+        "test_c08_net_server_request_debug_status_registration",
+        "test_all_c08_net_server_request_debug_status_input_evidence_is_exact",
+        "test_net_server_request_debug_status_state",
+        "test_reference_graph_and_actual_c08_net_server_request_debug_status"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestDebugStatusProof"
+    },
+    "source_net_server_request_debug_status_input.is_added": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_debug_status_state",
+      "godot_symbol": "source_net_server_request_debug_status_input.is_added",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestDebugStatus(Player)",
+      "java_expr": "        (player.isAdded() ? 4 : 0) |",
+      "rule": "player.isAdded() precomputed, flag bit 4.",
+      "tests": [
+        "test_c08_net_server_request_debug_status_registration",
+        "test_all_c08_net_server_request_debug_status_input_evidence_is_exact",
+        "test_net_server_request_debug_status_state",
+        "test_reference_graph_and_actual_c08_net_server_request_debug_status"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestDebugStatusProof"
+    },
+    "source_net_server_request_debug_status_input.has_begun_connecting": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_debug_status_state",
+      "godot_symbol": "source_net_server_request_debug_status_input.has_begun_connecting",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestDebugStatus(Player)",
+      "java_expr": "        (player.con.hasBegunConnecting ? 8 : 0);",
+      "rule": "player.con.hasBegunConnecting, flag bit 8.",
+      "tests": [
+        "test_c08_net_server_request_debug_status_registration",
+        "test_all_c08_net_server_request_debug_status_input_evidence_is_exact",
+        "test_net_server_request_debug_status_state",
+        "test_reference_graph_and_actual_c08_net_server_request_debug_status"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestDebugStatusProof"
+    },
+    "source_net_server_request_debug_status_input.last_received_client_snapshot": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_debug_status_state",
+      "godot_symbol": "source_net_server_request_debug_status_input.last_received_client_snapshot",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestDebugStatus(Player)",
+      "java_expr": "        Call.debugStatusClient(player.con, flags, player.con.lastReceivedClientSnapshot, player.con.snapshotsSent);",
+      "rule": "player.con.lastReceivedClientSnapshot passthrough.",
+      "tests": [
+        "test_c08_net_server_request_debug_status_registration",
+        "test_all_c08_net_server_request_debug_status_input_evidence_is_exact",
+        "test_net_server_request_debug_status_state",
+        "test_reference_graph_and_actual_c08_net_server_request_debug_status"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestDebugStatusProof"
+    },
+    "source_net_server_request_debug_status_input.snapshots_sent": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_debug_status_state",
+      "godot_symbol": "source_net_server_request_debug_status_input.snapshots_sent",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestDebugStatus(Player)",
+      "java_expr": "        Call.debugStatusClientUnreliable(player.con, flags, player.con.lastReceivedClientSnapshot, player.con.snapshotsSent);",
+      "rule": "player.con.snapshotsSent passthrough.",
+      "tests": [
+        "test_c08_net_server_request_debug_status_registration",
+        "test_all_c08_net_server_request_debug_status_input_evidence_is_exact",
+        "test_net_server_request_debug_status_state",
+        "test_reference_graph_and_actual_c08_net_server_request_debug_status"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestDebugStatusProof"
+    },
+    "source_net_server_request_debug_status_result.flags": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_debug_status_state",
+      "godot_symbol": "source_net_server_request_debug_status_result.flags",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestDebugStatus(Player)",
+      "java_expr": "        int flags =",
+      "rule": "The bitmask computed in GD: 1|2|4|8 legs in Java order.",
+      "tests": [
+        "test_c08_net_server_request_debug_status_registration",
+        "test_all_c08_net_server_request_debug_status_input_evidence_is_exact",
+        "test_net_server_request_debug_status_state",
+        "test_reference_graph_and_actual_c08_net_server_request_debug_status"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestDebugStatusProof"
+    },
+    "source_net_server_request_debug_status_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_debug_status_state",
+      "godot_symbol": "source_net_server_request_debug_status_result.ops",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestDebugStatus(Player)",
+      "java_expr": "        Call.debugStatusClient(player.con, flags, player.con.lastReceivedClientSnapshot, player.con.snapshotsSent);",
+      "rule": "debug_status_client then debug_status_client_unreliable descriptors, same flags/snapshot fields.",
+      "tests": [
+        "test_c08_net_server_request_debug_status_registration",
+        "test_all_c08_net_server_request_debug_status_input_evidence_is_exact",
+        "test_net_server_request_debug_status_state",
+        "test_reference_graph_and_actual_c08_net_server_request_debug_status"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestDebugStatusProof"
+    },
+    "source_net_server_request_world_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_world_state",
+      "godot_symbol": "source_net_server_request_world_input.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestWorld(Player)",
+      "java_expr": "    public static void requestWorld(Player player){",
+      "rule": "Player descriptor; identity passthrough into the send op.",
+      "tests": [
+        "test_c08_net_server_request_world_registration",
+        "test_all_c08_net_server_request_world_input_evidence_is_exact",
+        "test_net_server_request_world_state",
+        "test_reference_graph_and_actual_c08_net_server_request_world"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestWorldProof"
+    },
+    "source_net_server_request_world_input.has_begun_connecting": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_world_state",
+      "godot_symbol": "source_net_server_request_world_input.has_begun_connecting",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestWorld(Player)",
+      "java_expr": "        if(!player.con.hasBegunConnecting || player.con.determiningAssets || !player.con.receivingAssets || player.con.hasConnected) return;",
+      "rule": "player.con.hasBegunConnecting; false trips the guard.",
+      "tests": [
+        "test_c08_net_server_request_world_registration",
+        "test_all_c08_net_server_request_world_input_evidence_is_exact",
+        "test_net_server_request_world_state",
+        "test_reference_graph_and_actual_c08_net_server_request_world"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestWorldProof"
+    },
+    "source_net_server_request_world_input.determining_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_world_state",
+      "godot_symbol": "source_net_server_request_world_input.determining_assets",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestWorld(Player)",
+      "java_expr": "        if(!player.con.hasBegunConnecting || player.con.determiningAssets || !player.con.receivingAssets || player.con.hasConnected) return;",
+      "rule": "player.con.determiningAssets; true trips the guard.",
+      "tests": [
+        "test_c08_net_server_request_world_registration",
+        "test_all_c08_net_server_request_world_input_evidence_is_exact",
+        "test_net_server_request_world_state",
+        "test_reference_graph_and_actual_c08_net_server_request_world"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestWorldProof"
+    },
+    "source_net_server_request_world_input.receiving_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_world_state",
+      "godot_symbol": "source_net_server_request_world_input.receiving_assets",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestWorld(Player)",
+      "java_expr": "        player.con.receivingAssets = false;",
+      "rule": "player.con.receivingAssets; false trips the guard, cleared on the send leg.",
+      "tests": [
+        "test_c08_net_server_request_world_registration",
+        "test_all_c08_net_server_request_world_input_evidence_is_exact",
+        "test_net_server_request_world_state",
+        "test_reference_graph_and_actual_c08_net_server_request_world"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestWorldProof"
+    },
+    "source_net_server_request_world_input.has_connected": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_world_state",
+      "godot_symbol": "source_net_server_request_world_input.has_connected",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestWorld(Player)",
+      "java_expr": "        if(!player.con.hasBegunConnecting || player.con.determiningAssets || !player.con.receivingAssets || player.con.hasConnected) return;",
+      "rule": "player.con.hasConnected; true trips the guard.",
+      "tests": [
+        "test_c08_net_server_request_world_registration",
+        "test_all_c08_net_server_request_world_input_evidence_is_exact",
+        "test_net_server_request_world_state",
+        "test_reference_graph_and_actual_c08_net_server_request_world"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestWorldProof"
+    },
+    "source_net_server_request_world_result.requested": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_world_state",
+      "godot_symbol": "source_net_server_request_world_result.requested",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestWorld(Player)",
+      "java_expr": "        netServer.sendWorldData(player);",
+      "rule": "Whether the guard passed and sendWorldData fired.",
+      "tests": [
+        "test_c08_net_server_request_world_registration",
+        "test_all_c08_net_server_request_world_input_evidence_is_exact",
+        "test_net_server_request_world_state",
+        "test_reference_graph_and_actual_c08_net_server_request_world"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestWorldProof"
+    },
+    "source_net_server_request_world_result.receiving_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_world_state",
+      "godot_symbol": "source_net_server_request_world_result.receiving_assets",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestWorld(Player)",
+      "java_expr": "        player.con.receivingAssets = false;",
+      "rule": "receivingAssets after the call: false on the send leg, unchanged on the guard leg.",
+      "tests": [
+        "test_c08_net_server_request_world_registration",
+        "test_all_c08_net_server_request_world_input_evidence_is_exact",
+        "test_net_server_request_world_state",
+        "test_reference_graph_and_actual_c08_net_server_request_world"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestWorldProof"
+    },
+    "source_net_server_request_world_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_world_state",
+      "godot_symbol": "source_net_server_request_world_result.ops",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestWorld(Player)",
+      "java_expr": "        netServer.sendWorldData(player);",
+      "rule": "send_world_data descriptor on the send leg, empty on the guard leg.",
+      "tests": [
+        "test_c08_net_server_request_world_registration",
+        "test_all_c08_net_server_request_world_input_evidence_is_exact",
+        "test_net_server_request_world_state",
+        "test_reference_graph_and_actual_c08_net_server_request_world"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestWorldProof"
+    },
+    "source_net_server_build_health_update_input.build": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_build_health_update_state",
+      "godot_symbol": "source_net_server_build_health_update_input.build",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.buildHealthUpdate(Building)",
+      "java_expr": "    public void buildHealthUpdate(Building build){",
+      "rule": "Building descriptor; identity passthrough.",
+      "tests": [
+        "test_c08_net_server_build_health_update_registration",
+        "test_all_c08_net_server_build_health_update_input_evidence_is_exact",
+        "test_net_server_build_health_update_state",
+        "test_reference_graph_and_actual_c08_net_server_build_health_update"
+      ],
+      "runtime_proof": "/root/C08NetServerBuildHealthUpdateProof"
+    },
+    "source_net_server_build_health_update_input.build_pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_build_health_update_state",
+      "godot_symbol": "source_net_server_build_health_update_input.build_pos",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.buildHealthUpdate(Building)",
+      "java_expr": "        buildHealthChanged.add(build.pos());",
+      "rule": "Precomputed build.pos() packed position.",
+      "tests": [
+        "test_c08_net_server_build_health_update_registration",
+        "test_all_c08_net_server_build_health_update_input_evidence_is_exact",
+        "test_net_server_build_health_update_state",
+        "test_reference_graph_and_actual_c08_net_server_build_health_update"
+      ],
+      "runtime_proof": "/root/C08NetServerBuildHealthUpdateProof"
+    },
+    "source_net_server_build_health_update_result.build": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_build_health_update_state",
+      "godot_symbol": "source_net_server_build_health_update_result.build",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.buildHealthUpdate(Building)",
+      "java_expr": "    public void buildHealthUpdate(Building build){",
+      "rule": "The same building descriptor by identity.",
+      "tests": [
+        "test_c08_net_server_build_health_update_registration",
+        "test_all_c08_net_server_build_health_update_input_evidence_is_exact",
+        "test_net_server_build_health_update_state",
+        "test_reference_graph_and_actual_c08_net_server_build_health_update"
+      ],
+      "runtime_proof": "/root/C08NetServerBuildHealthUpdateProof"
+    },
+    "source_net_server_build_health_update_result.pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_build_health_update_state",
+      "godot_symbol": "source_net_server_build_health_update_result.pos",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.buildHealthUpdate(Building)",
+      "java_expr": "        buildHealthChanged.add(build.pos());",
+      "rule": "The packed position added to buildHealthChanged.",
+      "tests": [
+        "test_c08_net_server_build_health_update_registration",
+        "test_all_c08_net_server_build_health_update_input_evidence_is_exact",
+        "test_net_server_build_health_update_state",
+        "test_reference_graph_and_actual_c08_net_server_build_health_update"
+      ],
+      "runtime_proof": "/root/C08NetServerBuildHealthUpdateProof"
+    },
+    "source_net_server_build_health_update_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_build_health_update_state",
+      "godot_symbol": "source_net_server_build_health_update_result.ops",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.buildHealthUpdate(Building)",
+      "java_expr": "        buildHealthChanged.add(build.pos());",
+      "rule": "build_health_changed_add descriptor with the pos.",
+      "tests": [
+        "test_c08_net_server_build_health_update_registration",
+        "test_all_c08_net_server_build_health_update_input_evidence_is_exact",
+        "test_net_server_build_health_update_state",
+        "test_reference_graph_and_actual_c08_net_server_build_health_update"
+      ],
+      "runtime_proof": "/root/C08NetServerBuildHealthUpdateProof"
+    },
+    "source_net_server_kick_all_input.connections": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_kick_all_state",
+      "godot_symbol": "source_net_server_kick_all_input.connections",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.kickAll(KickReason)",
+      "java_expr": "        for(NetConnection con : net.getConnections()){",
+      "rule": "Connection descriptor list in visited order.",
+      "tests": [
+        "test_c08_net_server_kick_all_registration",
+        "test_all_c08_net_server_kick_all_input_evidence_is_exact",
+        "test_net_server_kick_all_state",
+        "test_reference_graph_and_actual_c08_net_server_kick_all"
+      ],
+      "runtime_proof": "/root/C08NetServerKickAllProof"
+    },
+    "source_net_server_kick_all_input.reason": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_kick_all_state",
+      "godot_symbol": "source_net_server_kick_all_input.reason",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.kickAll(KickReason)",
+      "java_expr": "            con.kick(reason);",
+      "rule": "KickReason descriptor; identity passthrough into every kick op.",
+      "tests": [
+        "test_c08_net_server_kick_all_registration",
+        "test_all_c08_net_server_kick_all_input_evidence_is_exact",
+        "test_net_server_kick_all_state",
+        "test_reference_graph_and_actual_c08_net_server_kick_all"
+      ],
+      "runtime_proof": "/root/C08NetServerKickAllProof"
+    },
+    "source_net_server_kick_all_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_kick_all_state",
+      "godot_symbol": "source_net_server_kick_all_result.ops",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.kickAll(KickReason)",
+      "java_expr": "            con.kick(reason);",
+      "rule": "One kick descriptor per connection in visited order, duplicates kept.",
+      "tests": [
+        "test_c08_net_server_kick_all_registration",
+        "test_all_c08_net_server_kick_all_input_evidence_is_exact",
+        "test_net_server_kick_all_state",
+        "test_reference_graph_and_actual_c08_net_server_kick_all"
+      ],
+      "runtime_proof": "/root/C08NetServerKickAllProof"
+    },
+    "source_net_server_kick_all_result.kicked": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_kick_all_state",
+      "godot_symbol": "source_net_server_kick_all_result.kicked",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.kickAll(KickReason)",
+      "java_expr": "        for(NetConnection con : net.getConnections()){",
+      "rule": "Number of connections kicked.",
+      "tests": [
+        "test_c08_net_server_kick_all_registration",
+        "test_all_c08_net_server_kick_all_input_evidence_is_exact",
+        "test_net_server_kick_all_state",
+        "test_reference_graph_and_actual_c08_net_server_kick_all"
+      ],
+      "runtime_proof": "/root/C08NetServerKickAllProof"
     }
   },
   "version": 1

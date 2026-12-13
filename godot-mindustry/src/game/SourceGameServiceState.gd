@@ -34,6 +34,21 @@ static func source_game_service_init_state(client_loaded: bool) -> Dictionary:
 static func source_game_service_enabled_state() -> Dictionary:
 	return {"enabled": false}
 
+# GameService.completeAchievement(String) (N2756,
+# GameService.java:54-56): empty base body -- the
+# Steam subclass overrides it. Name identity
+# passthrough, ops empty. After enabled (50) in
+# Java order.
+static func source_game_service_complete_achievement_state(name: Variant) -> Dictionary:
+	return {"name": name, "ops": []}
+
+# GameService.clearAchievement(String) (N2756,
+# GameService.java:58-60): empty base body. Name
+# identity passthrough, ops empty. After
+# completeAchievement (54) in Java order.
+static func source_game_service_clear_achievement_state(name: Variant) -> Dictionary:
+	return {"name": name, "ops": []}
+
 # GameService.isAchieved(String) (N2628, GameService.java:62-63):
 #     public boolean isAchieved(String name){
 #         return false;
@@ -62,6 +77,20 @@ static func source_game_service_is_achieved_state() -> Dictionary:
 # order.
 static func source_game_service_get_stat_state(def: int) -> Dictionary:
 	return {"stat": def}
+
+# GameService.setStat(String, int) (N2756,
+# GameService.java:70-72): empty base body. Name
+# identity + amount passthrough, ops empty. After
+# getStat (66) in Java order.
+static func source_game_service_set_stat_state(name: Variant, amount: int) -> Dictionary:
+	return {"name": name, "amount": amount, "ops": []}
+
+# GameService.storeStats() (N2756,
+# GameService.java:74-76): empty base body,
+# zero-param. Ops empty, fresh Array per call.
+# After setStat (70) in Java order.
+static func source_game_service_store_stats_state() -> Dictionary:
+	return {"ops": []}
 
 # GameService.checkAllBlocks(Achievement, Block[])
 # (N2739, GameService.java:78-82): complete() fires

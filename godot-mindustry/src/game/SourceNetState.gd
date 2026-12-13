@@ -1297,6 +1297,17 @@ static func source_net_server_add_logic_data_handler_state(logic_client_data_han
 # in GD, plan snapshot as a dispatch
 # descriptor behind the null-player guard.
 
+# NetServer.requestDebugStatus(Player) (N2756,
+# NetServer.java:595-604): flag bitmask computed
+# in GD (1 disconnected, 2 connected, 4 added,
+# 8 begun-connecting); Call reliable then
+# unreliable descriptors with identical fields,
+# player identity. Before debugStatusClient
+# (607) in Java order.
+static func source_net_server_request_debug_status_state(player: Variant, has_disconnected: bool, has_connected: bool, is_added: bool, has_begun_connecting: bool, last_received_client_snapshot: int, snapshots_sent: int) -> Dictionary:
+	var flags: int = (1 if has_disconnected else 0) | (2 if has_connected else 0) | (4 if is_added else 0) | (8 if has_begun_connecting else 0)
+	return {"flags": flags, "ops": [["debug_status_client", player, flags, last_received_client_snapshot, snapshots_sent], ["debug_status_client_unreliable", player, flags, last_received_client_snapshot, snapshots_sent]]}
+
 # NetServer.debugStatusClient(int, int, int)
 # (NetServer.java:607-609, N2733): reliable
 # variant delegating to logClientStatus below.
@@ -1410,6 +1421,37 @@ static func source_net_server_client_plan_snapshot_state(player: Variant, group_
 static func source_net_server_client_plan_snapshot_received_state(player: Variant, group_id: int, plans: Variant) -> Dictionary:
 	return source_net_server_client_plan_snapshot_state(player, group_id, plans)
 
+
+# NetServer.requestWorld(Player) (N2756,
+# NetServer.java:910-915): 4-flag guard verbatim
+# (!begun || determining || !receiving ||
+# connected returns); the send leg clears
+# receiving_assets then emits the send_world_data
+# descriptor, player identity.
+static func source_net_server_request_world_state(player: Variant, has_begun_connecting: bool, determining_assets: bool, receiving_assets: bool, has_connected: bool) -> Dictionary:
+	if not has_begun_connecting or determining_assets or not receiving_assets or has_connected:
+		return {"requested": false, "receiving_assets": receiving_assets, "ops": []}
+	return {"requested": true, "receiving_assets": false, "ops": [["send_world_data", player]]}
+
+# NetServer.buildHealthUpdate(Building) (N2756,
+# NetServer.java:1030-1032): pos precomputed,
+# build identity passthrough,
+# build_health_changed_add descriptor with pos.
+# After requestWorld in Java order.
+static func source_net_server_build_health_update_state(build: Variant, build_pos: int) -> Dictionary:
+	return {"build": build, "pos": build_pos, "ops": [["build_health_changed_add", build_pos]]}
+
+# NetServer.kickAll(KickReason) (N2756,
+# NetServer.java:1048-1052): connection list
+# visited-order, one kick descriptor per
+# connection, duplicates kept, reason identity;
+# empty list no ops. After buildHealthUpdate in
+# Java order.
+static func source_net_server_kick_all_state(connections: Array, reason: Variant) -> Dictionary:
+	var ops: Array = []
+	for con in connections:
+		ops.append(["kick", con, reason])
+	return {"ops": ops, "kicked": connections.size()}
 
 # NetConnection.kick() (NetConnection.java):
 # public void kick(){
