@@ -332264,6 +332264,744 @@
       },
       "runtime_proof": "/root/C08GameServiceTriggerProof",
       "rule": "Source-backed GameService.trigger(Trigger, Achievement) state."
+    },
+    "source_fog_control_stop_state_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_stop_state",
+      "source_slice": "N2740",
+      "keys": {
+        "static_thread_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(staticFogThread != null){",
+          "rule": "Whether staticFogThread != null.",
+          "used_by": [
+            "SourceGameState.source_fog_control_stop_state"
+          ]
+        },
+        "dynamic_thread_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(dynamicFogThread != null){",
+          "rule": "Whether dynamicFogThread != null.",
+          "used_by": [
+            "SourceGameState.source_fog_control_stop_state"
+          ]
+        },
+        "static_events": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        staticEvents.clear();",
+          "rule": "Queued static fog events before stop.",
+          "used_by": [
+            "SourceGameState.source_fog_control_stop_state"
+          ]
+        },
+        "dynamic_events": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        dynamicEvents.clear();",
+          "rule": "Queued dynamic fog events before stop.",
+          "used_by": [
+            "SourceGameState.source_fog_control_stop_state"
+          ]
+        },
+        "last_entity_update_index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        lastEntityUpdateIndex = 0;",
+          "rule": "Entity update cursor before stop.",
+          "used_by": [
+            "SourceGameState.source_fog_control_stop_state"
+          ]
+        },
+        "fog_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        fog = null;",
+          "rule": "Whether fog != null before stop.",
+          "used_by": [
+            "SourceGameState.source_fog_control_stop_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlStopProof",
+      "rule": "Source-backed FogControl.stop() state."
+    },
+    "source_fog_control_stop_state_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_stop_state",
+      "source_slice": "N2740",
+      "keys": {
+        "last_entity_update_index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        lastEntityUpdateIndex = 0;",
+          "rule": "Cursor reset to 0.",
+          "used_by": [
+            "SourceGameState.source_fog_control_stop_state"
+          ]
+        },
+        "fog": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        fog = null;",
+          "rule": "Fog array nulled.",
+          "used_by": [
+            "SourceGameState.source_fog_control_stop_state"
+          ]
+        },
+        "fog_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        fog = null;",
+          "rule": "Fog presence after stop.",
+          "used_by": [
+            "SourceGameState.source_fog_control_stop_state"
+          ]
+        },
+        "static_events": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        staticEvents.clear();",
+          "rule": "Static queue cleared.",
+          "used_by": [
+            "SourceGameState.source_fog_control_stop_state"
+          ]
+        },
+        "dynamic_events": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        dynamicEvents.clear();",
+          "rule": "Dynamic queue cleared.",
+          "used_by": [
+            "SourceGameState.source_fog_control_stop_state"
+          ]
+        },
+        "static_thread_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            staticFogThread = null;",
+          "rule": "Static thread reference nulled.",
+          "used_by": [
+            "SourceGameState.source_fog_control_stop_state"
+          ]
+        },
+        "dynamic_thread_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            dynamicFogThread = null;",
+          "rule": "Dynamic thread reference nulled.",
+          "used_by": [
+            "SourceGameState.source_fog_control_stop_state"
+          ]
+        },
+        "interrupted": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            staticFogThread.interrupt();",
+          "rule": "Thread names interrupted, Java order static then dynamic.",
+          "used_by": [
+            "SourceGameState.source_fog_control_stop_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    void stop(){",
+          "rule": "Ordered operation descriptors in Java order.",
+          "used_by": [
+            "SourceGameState.source_fog_control_stop_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlStopProof",
+      "rule": "Source-backed FogControl.stop() state."
+    },
+    "source_fog_control_push_event_state_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_push_event_state",
+      "source_slice": "N2740",
+      "keys": {
+        "event": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    void pushEvent(long event, boolean skipRender){",
+          "rule": "Packed FogEvent long (x16 y16 radius16 team8).",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_event_state"
+          ]
+        },
+        "skip_render": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    void pushEvent(long event, boolean skipRender){",
+          "rule": "skipRender flag.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_event_state"
+          ]
+        },
+        "static_fog": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(!state.rules.staticFog) return;",
+          "rule": "Precomputed state.rules.staticFog.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_event_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(!skipRender && !headless && FogEvent.team(event) == Vars.player.team().id){",
+          "rule": "Precomputed headless flag.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_event_state"
+          ]
+        },
+        "player_team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(!skipRender && !headless && FogEvent.team(event) == Vars.player.team().id){",
+          "rule": "Precomputed Vars.player.team().id.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_event_state"
+          ]
+        },
+        "static_events": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        staticEvents.add(event);",
+          "rule": "Queued static events before the push.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_event_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlPushEventProof",
+      "rule": "Source-backed FogControl.pushEvent(long, boolean) state."
+    },
+    "source_fog_control_push_event_state_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_push_event_state",
+      "source_slice": "N2740",
+      "keys": {
+        "event": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        staticEvents.add(event);",
+          "rule": "Packed event echoed.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_event_state"
+          ]
+        },
+        "event_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    void pushEvent(long event, boolean skipRender){",
+          "rule": "FogEvent.x unpacked in GD (bits 0-15).",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_event_state"
+          ]
+        },
+        "event_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    void pushEvent(long event, boolean skipRender){",
+          "rule": "FogEvent.y unpacked in GD (bits 16-31).",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_event_state"
+          ]
+        },
+        "event_radius": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    void pushEvent(long event, boolean skipRender){",
+          "rule": "FogEvent.radius unpacked in GD (bits 32-47).",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_event_state"
+          ]
+        },
+        "event_team": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(!skipRender && !headless && FogEvent.team(event) == Vars.player.team().id){",
+          "rule": "FogEvent.team unpacked in GD (bits 48-55).",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_event_state"
+          ]
+        },
+        "added": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        staticEvents.add(event);",
+          "rule": "True when the event was queued.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_event_state"
+          ]
+        },
+        "handled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            renderer.fog.handleEvent(event);",
+          "rule": "True when renderer.fog.handleEvent fires.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_event_state"
+          ]
+        },
+        "static_events": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        staticEvents.add(event);",
+          "rule": "Static queue after the push.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_event_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlPushEventProof",
+      "rule": "Source-backed FogControl.pushEvent(long, boolean) state."
+    },
+    "source_fog_control_force_update_state_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_force_update_state",
+      "source_slice": "N2740",
+      "keys": {
+        "team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    public void forceUpdate(Team team, Building build){",
+          "rule": "Team.id of the team argument.",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        },
+        "build_team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                    pushEvent(FogEvent.get(build.tile.x, build.tile.y, Mathf.round(build.fogRadius()), build.team.id), false);",
+          "rule": "build.team.id packed into the event.",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        },
+        "tile_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                    pushEvent(FogEvent.get(build.tile.x, build.tile.y, Mathf.round(build.fogRadius()), build.team.id), false);",
+          "rule": "build.tile.x.",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        },
+        "tile_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                    pushEvent(FogEvent.get(build.tile.x, build.tile.y, Mathf.round(build.fogRadius()), build.team.id), false);",
+          "rule": "build.tile.y.",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        },
+        "fog_radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                    pushEvent(FogEvent.get(build.tile.x, build.tile.y, Mathf.round(build.fogRadius()), build.team.id), false);",
+          "rule": "build.fogRadius() before Mathf.round.",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        },
+        "rules_fog": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(state.rules.fog && fog[team.id] != null){",
+          "rule": "Precomputed state.rules.fog.",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        },
+        "rules_static_fog": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            if(state.rules.staticFog){",
+          "rule": "Precomputed state.rules.staticFog.",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                    pushEvent(FogEvent.get(build.tile.x, build.tile.y, Mathf.round(build.fogRadius()), build.team.id), false);",
+          "rule": "Headless flag for the delegated pushEvent.",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        },
+        "player_team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                    pushEvent(FogEvent.get(build.tile.x, build.tile.y, Mathf.round(build.fogRadius()), build.team.id), false);",
+          "rule": "Player team id for the delegated pushEvent.",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        },
+        "fog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(state.rules.fog && fog[team.id] != null){",
+          "rule": "Fog Dictionary team_id -> FogData descriptor.",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        },
+        "fog_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(state.rules.fog && fog[team.id] != null){",
+          "rule": "Whether fog != null.",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        },
+        "static_events": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                synchronized(staticEvents){",
+          "rule": "Queued static events before the push.",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlForceUpdateProof",
+      "rule": "Source-backed FogControl.forceUpdate(Team, Building) state."
+    },
+    "source_fog_control_force_update_state_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_force_update_state",
+      "source_slice": "N2740",
+      "keys": {
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(state.rules.fog && fog[team.id] != null){",
+          "rule": "True when fog is null under rules.fog (Java NPE).",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        },
+        "dynamic_updated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            fog[team.id].dynamicUpdated = true;",
+          "rule": "True when dynamicUpdated was set.",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        },
+        "pushed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                    pushEvent(FogEvent.get(build.tile.x, build.tile.y, Mathf.round(build.fogRadius()), build.team.id), false);",
+          "rule": "True when pushEvent queued the event.",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        },
+        "event": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                    pushEvent(FogEvent.get(build.tile.x, build.tile.y, Mathf.round(build.fogRadius()), build.team.id), false);",
+          "rule": "Packed FogEvent built in GD, 0 when not built.",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        },
+        "handled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                    pushEvent(FogEvent.get(build.tile.x, build.tile.y, Mathf.round(build.fogRadius()), build.team.id), false);",
+          "rule": "Renderer handle result from the delegated pushEvent.",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        },
+        "fog": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            fog[team.id].dynamicUpdated = true;",
+          "rule": "Fog Dictionary after the update, null when absent.",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        },
+        "fog_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(state.rules.fog && fog[team.id] != null){",
+          "rule": "Fog presence echoed.",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        },
+        "static_events": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                synchronized(staticEvents){",
+          "rule": "Static queue after the push.",
+          "used_by": [
+            "SourceGameState.source_fog_control_force_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlForceUpdateProof",
+      "rule": "Source-backed FogControl.forceUpdate(Team, Building) state."
+    },
+    "source_map_markers_write_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_markers_write_state",
+      "source_slice": "N2740",
+      "keys": {
+        "map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        JsonIO.writeBytes(map, ObjectiveMarker.class, (DataOutputStream)stream);",
+          "rule": "Marker map id -> marker descriptor handed to JsonIO.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapMarkersWriteProof",
+      "rule": "Source-backed MapMarkers.write(DataOutput) state."
+    },
+    "source_map_markers_write_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_markers_write_state",
+      "source_slice": "N2740",
+      "keys": {
+        "calls": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        JsonIO.writeBytes(map, ObjectiveMarker.class, (DataOutputStream)stream);",
+          "rule": "JsonIO write descriptor (callee result frame, F2 body not ported).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_write_state"
+          ]
+        },
+        "map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        JsonIO.writeBytes(map, ObjectiveMarker.class, (DataOutputStream)stream);",
+          "rule": "The same map object handed over, identity preserved.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_write_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        JsonIO.writeBytes(map, ObjectiveMarker.class, (DataOutputStream)stream);",
+          "rule": "Marker count in the map.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_write_state"
+          ]
+        },
+        "marker_class": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        JsonIO.writeBytes(map, ObjectiveMarker.class, (DataOutputStream)stream);",
+          "rule": "ObjectiveMarker class token.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapMarkersWriteProof",
+      "rule": "Source-backed MapMarkers.write(DataOutput) state."
+    },
+    "source_map_markers_read_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_markers_read_state",
+      "source_slice": "N2740",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        for(var entry : map.entries()){",
+          "rule": "Precomputed JsonIO.readBytes entries [id, marker] in IntMap iteration order (F2 callee result).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_read_state"
+          ]
+        },
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        all.clear();",
+          "rule": "Previous sequential marker list, cleared by read.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_read_state"
+          ]
+        },
+        "map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        map = JsonIO.readBytes(IntMap.class, ObjectiveMarker.class, (DataInputStream)stream);",
+          "rule": "Previous marker map, replaced by read.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapMarkersReadProof",
+      "rule": "Source-backed MapMarkers.read(DataInput) state."
+    },
+    "source_map_markers_read_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_markers_read_state",
+      "source_slice": "N2740",
+      "keys": {
+        "map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        map = JsonIO.readBytes(IntMap.class, ObjectiveMarker.class, (DataInputStream)stream);",
+          "rule": "New marker map built from the entries.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_read_state"
+          ]
+        },
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "            all.add(entry.value);",
+          "rule": "New sequential list in entries order.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_read_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "            entry.value.arrayIndex = all.size - 1;",
+          "rule": "Marker count after read.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapMarkersReadProof",
+      "rule": "Source-backed MapMarkers.read(DataInput) state."
+    },
+    "source_map_markers_iterator_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_markers_iterator_state",
+      "source_slice": "N2740",
+      "keys": {
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        return all.iterator();",
+          "rule": "Sequential marker list iterated in order.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_iterator_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapMarkersIteratorProof",
+      "rule": "Source-backed MapMarkers.iterator() state."
+    },
+    "source_map_markers_iterator_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_markers_iterator_state",
+      "source_slice": "N2740",
+      "keys": {
+        "markers": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        return all.iterator();",
+          "rule": "Markers in iteration (all) order.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_iterator_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapMarkers.java",
+          "java_expr": "        return all.iterator();",
+          "rule": "Marker count.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_markers_iterator_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapMarkersIteratorProof",
+      "rule": "Source-backed MapMarkers.iterator() state."
     }
   },
   "version": 1

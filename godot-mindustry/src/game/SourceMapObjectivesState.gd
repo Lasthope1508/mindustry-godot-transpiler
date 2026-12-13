@@ -87,6 +87,41 @@ static func source_map_markers_size_state(count: int) -> Dictionary:
 	return {"size": count}
 
 
+# MapMarkers.write(DataOutput) (MapMarkers.java:56-58):
+# Frame: the map Dictionary is handed to JsonIO as-is;
+# the JsonIO body is F2 and stays a call descriptor.
+# The same map object is echoed, identity preserved.
+static func source_map_markers_write_state(map: Dictionary) -> Dictionary:
+	return {"calls": [["json_io_write_bytes", "ObjectiveMarker"]], "map": map, "count": map.size(), "marker_class": "ObjectiveMarker"}
+
+
+# MapMarkers.read(DataInput) (MapMarkers.java:60-67):
+# Frame: entries is the precomputed JsonIO.readBytes
+# result as [id, marker] pairs in IntMap iteration
+# order (F2 callee result, body not ported). Java
+# clears all, replaces map, then appends each entry
+# value assigning arrayIndex in GD. A duplicate id
+# overwrites the map slot but both markers land in
+# all, as in Java. Marker descriptors are copied
+# before array_index is assigned.
+static func source_map_markers_read_state(entries: Array, all: Array, map: Dictionary) -> Dictionary:
+	var new_map: Dictionary = {}
+	var new_all: Array = []
+	for entry in entries:
+		var marker: Dictionary = entry[1].duplicate()
+		new_map[entry[0]] = marker
+		new_all.append(marker)
+		marker["array_index"] = new_all.size() - 1
+	return {"map": new_map, "all": new_all, "count": new_all.size()}
+
+
+# MapMarkers.iterator() (MapMarkers.java:70-72):
+# Frame: iteration order is the sequential all order;
+# element identity is preserved in the returned copy.
+static func source_map_markers_iterator_state(all: Array) -> Dictionary:
+	return {"markers": all.duplicate(), "count": all.size()}
+
+
 # MapObjectives registry + flatten (N2706, batch C8-46
 # SLOT-B8 -- Tier B). Six methods of
 # mindustry.game.MapObjectives (MapObjectives.java):

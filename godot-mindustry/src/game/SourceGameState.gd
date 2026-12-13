@@ -333,6 +333,80 @@ static func source_fog_control_data_state(fog: Dictionary, fog_present: bool, te
 	return {"data": fog[team_id]}
 
 
+# FogControl.stop() (FogControl.java:133-148):
+# Frame: thread-present flags plus event-queue Arrays.
+# Java order is pinned in ops: cursor reset, fog nulled,
+# static queue cleared and its thread interrupted/nulled,
+# then the dynamic queue and thread the same way. Input
+# queues are not mutated; cleared copies are returned.
+static func source_fog_control_stop_state(static_thread_present: bool, dynamic_thread_present: bool, static_events: Array, dynamic_events: Array, last_entity_update_index: int, fog_present: bool) -> Dictionary:
+	var ops: Array = ["reset_last_entity_update_index", "clear_fog", "clear_static_events"]
+	var interrupted: Array = []
+	if static_thread_present:
+		ops.append("interrupt_static_thread")
+		ops.append("clear_static_thread")
+		interrupted.append("static")
+	ops.append("clear_dynamic_events")
+	if dynamic_thread_present:
+		ops.append("interrupt_dynamic_thread")
+		ops.append("clear_dynamic_thread")
+		interrupted.append("dynamic")
+	return {"last_entity_update_index": 0, "fog": null, "fog_present": false, "static_events": [], "dynamic_events": [], "static_thread_present": false, "dynamic_thread_present": false, "interrupted": interrupted, "ops": ops}
+
+
+# FogControl.pushEvent(long, boolean) (FogControl.java:168-175):
+# Frame: static_fog/headless/player_team_id precomputed.
+# The packed FogEvent long is unpacked in GD with the
+# generated struct layout x16 y16 radius16 team8 (field
+# declaration order, offsets 0/16/32/48). Without static
+# fog the method returns before queueing or handling.
+static func source_fog_control_push_event_state(event: int, skip_render: bool, static_fog: bool, headless: bool, player_team_id: int, static_events: Array) -> Dictionary:
+	var event_team: int = (event >> 48) & 0xFF
+	var result: Dictionary = {"event": event, "event_x": event & 0xFFFF, "event_y": (event >> 16) & 0xFFFF, "event_radius": (event >> 32) & 0xFFFF, "event_team": event_team, "added": false, "handled": false, "static_events": static_events.duplicate()}
+	if not static_fog:
+		return result
+	var queue: Array = static_events.duplicate()
+	queue.append(event)
+	result["static_events"] = queue
+	result["added"] = true
+	result["handled"] = not skip_render and not headless and event_team == player_team_id
+	return result
+
+
+# FogControl.forceUpdate(Team, Building) (FogControl.java:177-187):
+# Frame: fog Dictionary team_id -> FogData descriptor,
+# fog_present models fog != null, fog_radius is the
+# precomputed build.fogRadius() before arc Mathf.round
+# (floor(v + 0.5)). A null fog under rules.fog is the
+# Java NullPointerException at the fog[team.id] read.
+# The event is packed in GD and pushed through the
+# pushEvent function above, as Java does.
+static func source_fog_control_force_update_state(team_id: int, build_team_id: int, tile_x: int, tile_y: int, fog_radius: float, rules_fog: bool, rules_static_fog: bool, headless: bool, player_team_id: int, fog: Dictionary, fog_present: bool, static_events: Array) -> Dictionary:
+	var result: Dictionary = {"throws": false, "dynamic_updated": false, "pushed": false, "event": 0, "handled": false, "fog": fog if fog_present else null, "fog_present": fog_present, "static_events": static_events.duplicate()}
+	if not rules_fog:
+		return result
+	if not fog_present:
+		result["throws"] = true
+		return result
+	if not fog.has(team_id):
+		return result
+	var new_fog: Dictionary = fog.duplicate()
+	var entry: Dictionary = fog[team_id].duplicate()
+	entry["dynamic_updated"] = true
+	new_fog[team_id] = entry
+	result["fog"] = new_fog
+	result["dynamic_updated"] = true
+	if rules_static_fog:
+		var radius: int = int(floor(fog_radius + 0.5))
+		var event: int = (tile_x & 0xFFFF) | ((tile_y & 0xFFFF) << 16) | ((radius & 0xFFFF) << 32) | ((build_team_id & 0xFF) << 48)
+		var pushed: Dictionary = source_fog_control_push_event_state(event, false, rules_static_fog, headless, player_team_id, static_events)
+		result["event"] = event
+		result["pushed"] = pushed.get("added")
+		result["handled"] = pushed.get("handled")
+		result["static_events"] = pushed.get("static_events")
+	return result
+
+
 # FogControl.shouldWrite() (FogControl.java:509-512):
 # Frame: rules_fog/rules_static_fog bools, fog_present models fog != null.
 static func source_fog_control_should_write_state(rules_fog: bool, rules_static_fog: bool, fog_present: bool) -> Dictionary:

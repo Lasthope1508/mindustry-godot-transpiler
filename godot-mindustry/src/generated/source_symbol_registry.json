@@ -269146,6 +269146,1014 @@
         "test_reference_graph_and_actual_c08_game_service_trigger"
       ],
       "runtime_proof": "/root/C08GameServiceTriggerProof"
+    },
+    "source_fog_control_stop_state_input.static_thread_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_stop_state",
+      "godot_symbol": "source_fog_control_stop_state_input.static_thread_present",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.stop()",
+      "java_expr": "        if(staticFogThread != null){",
+      "rule": "Whether staticFogThread != null.",
+      "tests": [
+        "test_c08_fog_control_stop_registration",
+        "test_all_c08_fog_control_stop_input_evidence_is_exact",
+        "test_fog_control_stop_state",
+        "test_reference_graph_and_actual_c08_fog_control_stop"
+      ],
+      "runtime_proof": "/root/C08FogControlStopProof"
+    },
+    "source_fog_control_stop_state_input.dynamic_thread_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_stop_state",
+      "godot_symbol": "source_fog_control_stop_state_input.dynamic_thread_present",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.stop()",
+      "java_expr": "        if(dynamicFogThread != null){",
+      "rule": "Whether dynamicFogThread != null.",
+      "tests": [
+        "test_c08_fog_control_stop_registration",
+        "test_all_c08_fog_control_stop_input_evidence_is_exact",
+        "test_fog_control_stop_state",
+        "test_reference_graph_and_actual_c08_fog_control_stop"
+      ],
+      "runtime_proof": "/root/C08FogControlStopProof"
+    },
+    "source_fog_control_stop_state_input.static_events": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_stop_state",
+      "godot_symbol": "source_fog_control_stop_state_input.static_events",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.stop()",
+      "java_expr": "        staticEvents.clear();",
+      "rule": "Queued static fog events before stop.",
+      "tests": [
+        "test_c08_fog_control_stop_registration",
+        "test_all_c08_fog_control_stop_input_evidence_is_exact",
+        "test_fog_control_stop_state",
+        "test_reference_graph_and_actual_c08_fog_control_stop"
+      ],
+      "runtime_proof": "/root/C08FogControlStopProof"
+    },
+    "source_fog_control_stop_state_input.dynamic_events": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_stop_state",
+      "godot_symbol": "source_fog_control_stop_state_input.dynamic_events",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.stop()",
+      "java_expr": "        dynamicEvents.clear();",
+      "rule": "Queued dynamic fog events before stop.",
+      "tests": [
+        "test_c08_fog_control_stop_registration",
+        "test_all_c08_fog_control_stop_input_evidence_is_exact",
+        "test_fog_control_stop_state",
+        "test_reference_graph_and_actual_c08_fog_control_stop"
+      ],
+      "runtime_proof": "/root/C08FogControlStopProof"
+    },
+    "source_fog_control_stop_state_input.last_entity_update_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_stop_state",
+      "godot_symbol": "source_fog_control_stop_state_input.last_entity_update_index",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.stop()",
+      "java_expr": "        lastEntityUpdateIndex = 0;",
+      "rule": "Entity update cursor before stop.",
+      "tests": [
+        "test_c08_fog_control_stop_registration",
+        "test_all_c08_fog_control_stop_input_evidence_is_exact",
+        "test_fog_control_stop_state",
+        "test_reference_graph_and_actual_c08_fog_control_stop"
+      ],
+      "runtime_proof": "/root/C08FogControlStopProof"
+    },
+    "source_fog_control_stop_state_input.fog_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_stop_state",
+      "godot_symbol": "source_fog_control_stop_state_input.fog_present",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.stop()",
+      "java_expr": "        fog = null;",
+      "rule": "Whether fog != null before stop.",
+      "tests": [
+        "test_c08_fog_control_stop_registration",
+        "test_all_c08_fog_control_stop_input_evidence_is_exact",
+        "test_fog_control_stop_state",
+        "test_reference_graph_and_actual_c08_fog_control_stop"
+      ],
+      "runtime_proof": "/root/C08FogControlStopProof"
+    },
+    "source_fog_control_stop_state_result.last_entity_update_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_stop_state",
+      "godot_symbol": "source_fog_control_stop_state_result.last_entity_update_index",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.stop()",
+      "java_expr": "        lastEntityUpdateIndex = 0;",
+      "rule": "Cursor reset to 0.",
+      "tests": [
+        "test_c08_fog_control_stop_registration",
+        "test_all_c08_fog_control_stop_input_evidence_is_exact",
+        "test_fog_control_stop_state",
+        "test_reference_graph_and_actual_c08_fog_control_stop"
+      ],
+      "runtime_proof": "/root/C08FogControlStopProof"
+    },
+    "source_fog_control_stop_state_result.fog": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_stop_state",
+      "godot_symbol": "source_fog_control_stop_state_result.fog",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.stop()",
+      "java_expr": "        fog = null;",
+      "rule": "Fog array nulled.",
+      "tests": [
+        "test_c08_fog_control_stop_registration",
+        "test_all_c08_fog_control_stop_input_evidence_is_exact",
+        "test_fog_control_stop_state",
+        "test_reference_graph_and_actual_c08_fog_control_stop"
+      ],
+      "runtime_proof": "/root/C08FogControlStopProof"
+    },
+    "source_fog_control_stop_state_result.fog_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_stop_state",
+      "godot_symbol": "source_fog_control_stop_state_result.fog_present",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.stop()",
+      "java_expr": "        fog = null;",
+      "rule": "Fog presence after stop.",
+      "tests": [
+        "test_c08_fog_control_stop_registration",
+        "test_all_c08_fog_control_stop_input_evidence_is_exact",
+        "test_fog_control_stop_state",
+        "test_reference_graph_and_actual_c08_fog_control_stop"
+      ],
+      "runtime_proof": "/root/C08FogControlStopProof"
+    },
+    "source_fog_control_stop_state_result.static_events": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_stop_state",
+      "godot_symbol": "source_fog_control_stop_state_result.static_events",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.stop()",
+      "java_expr": "        staticEvents.clear();",
+      "rule": "Static queue cleared.",
+      "tests": [
+        "test_c08_fog_control_stop_registration",
+        "test_all_c08_fog_control_stop_input_evidence_is_exact",
+        "test_fog_control_stop_state",
+        "test_reference_graph_and_actual_c08_fog_control_stop"
+      ],
+      "runtime_proof": "/root/C08FogControlStopProof"
+    },
+    "source_fog_control_stop_state_result.dynamic_events": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_stop_state",
+      "godot_symbol": "source_fog_control_stop_state_result.dynamic_events",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.stop()",
+      "java_expr": "        dynamicEvents.clear();",
+      "rule": "Dynamic queue cleared.",
+      "tests": [
+        "test_c08_fog_control_stop_registration",
+        "test_all_c08_fog_control_stop_input_evidence_is_exact",
+        "test_fog_control_stop_state",
+        "test_reference_graph_and_actual_c08_fog_control_stop"
+      ],
+      "runtime_proof": "/root/C08FogControlStopProof"
+    },
+    "source_fog_control_stop_state_result.static_thread_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_stop_state",
+      "godot_symbol": "source_fog_control_stop_state_result.static_thread_present",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.stop()",
+      "java_expr": "            staticFogThread = null;",
+      "rule": "Static thread reference nulled.",
+      "tests": [
+        "test_c08_fog_control_stop_registration",
+        "test_all_c08_fog_control_stop_input_evidence_is_exact",
+        "test_fog_control_stop_state",
+        "test_reference_graph_and_actual_c08_fog_control_stop"
+      ],
+      "runtime_proof": "/root/C08FogControlStopProof"
+    },
+    "source_fog_control_stop_state_result.dynamic_thread_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_stop_state",
+      "godot_symbol": "source_fog_control_stop_state_result.dynamic_thread_present",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.stop()",
+      "java_expr": "            dynamicFogThread = null;",
+      "rule": "Dynamic thread reference nulled.",
+      "tests": [
+        "test_c08_fog_control_stop_registration",
+        "test_all_c08_fog_control_stop_input_evidence_is_exact",
+        "test_fog_control_stop_state",
+        "test_reference_graph_and_actual_c08_fog_control_stop"
+      ],
+      "runtime_proof": "/root/C08FogControlStopProof"
+    },
+    "source_fog_control_stop_state_result.interrupted": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_stop_state",
+      "godot_symbol": "source_fog_control_stop_state_result.interrupted",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.stop()",
+      "java_expr": "            staticFogThread.interrupt();",
+      "rule": "Thread names interrupted, Java order static then dynamic.",
+      "tests": [
+        "test_c08_fog_control_stop_registration",
+        "test_all_c08_fog_control_stop_input_evidence_is_exact",
+        "test_fog_control_stop_state",
+        "test_reference_graph_and_actual_c08_fog_control_stop"
+      ],
+      "runtime_proof": "/root/C08FogControlStopProof"
+    },
+    "source_fog_control_stop_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_stop_state",
+      "godot_symbol": "source_fog_control_stop_state_result.ops",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.stop()",
+      "java_expr": "    void stop(){",
+      "rule": "Ordered operation descriptors in Java order.",
+      "tests": [
+        "test_c08_fog_control_stop_registration",
+        "test_all_c08_fog_control_stop_input_evidence_is_exact",
+        "test_fog_control_stop_state",
+        "test_reference_graph_and_actual_c08_fog_control_stop"
+      ],
+      "runtime_proof": "/root/C08FogControlStopProof"
+    },
+    "source_fog_control_push_event_state_input.event": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_push_event_state",
+      "godot_symbol": "source_fog_control_push_event_state_input.event",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.pushEvent(long, boolean)",
+      "java_expr": "    void pushEvent(long event, boolean skipRender){",
+      "rule": "Packed FogEvent long (x16 y16 radius16 team8).",
+      "tests": [
+        "test_c08_fog_control_push_event_registration",
+        "test_all_c08_fog_control_push_event_input_evidence_is_exact",
+        "test_fog_control_push_event_state",
+        "test_reference_graph_and_actual_c08_fog_control_push_event"
+      ],
+      "runtime_proof": "/root/C08FogControlPushEventProof"
+    },
+    "source_fog_control_push_event_state_input.skip_render": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_push_event_state",
+      "godot_symbol": "source_fog_control_push_event_state_input.skip_render",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.pushEvent(long, boolean)",
+      "java_expr": "    void pushEvent(long event, boolean skipRender){",
+      "rule": "skipRender flag.",
+      "tests": [
+        "test_c08_fog_control_push_event_registration",
+        "test_all_c08_fog_control_push_event_input_evidence_is_exact",
+        "test_fog_control_push_event_state",
+        "test_reference_graph_and_actual_c08_fog_control_push_event"
+      ],
+      "runtime_proof": "/root/C08FogControlPushEventProof"
+    },
+    "source_fog_control_push_event_state_input.static_fog": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_push_event_state",
+      "godot_symbol": "source_fog_control_push_event_state_input.static_fog",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.pushEvent(long, boolean)",
+      "java_expr": "        if(!state.rules.staticFog) return;",
+      "rule": "Precomputed state.rules.staticFog.",
+      "tests": [
+        "test_c08_fog_control_push_event_registration",
+        "test_all_c08_fog_control_push_event_input_evidence_is_exact",
+        "test_fog_control_push_event_state",
+        "test_reference_graph_and_actual_c08_fog_control_push_event"
+      ],
+      "runtime_proof": "/root/C08FogControlPushEventProof"
+    },
+    "source_fog_control_push_event_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_push_event_state",
+      "godot_symbol": "source_fog_control_push_event_state_input.headless",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.pushEvent(long, boolean)",
+      "java_expr": "        if(!skipRender && !headless && FogEvent.team(event) == Vars.player.team().id){",
+      "rule": "Precomputed headless flag.",
+      "tests": [
+        "test_c08_fog_control_push_event_registration",
+        "test_all_c08_fog_control_push_event_input_evidence_is_exact",
+        "test_fog_control_push_event_state",
+        "test_reference_graph_and_actual_c08_fog_control_push_event"
+      ],
+      "runtime_proof": "/root/C08FogControlPushEventProof"
+    },
+    "source_fog_control_push_event_state_input.player_team_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_push_event_state",
+      "godot_symbol": "source_fog_control_push_event_state_input.player_team_id",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.pushEvent(long, boolean)",
+      "java_expr": "        if(!skipRender && !headless && FogEvent.team(event) == Vars.player.team().id){",
+      "rule": "Precomputed Vars.player.team().id.",
+      "tests": [
+        "test_c08_fog_control_push_event_registration",
+        "test_all_c08_fog_control_push_event_input_evidence_is_exact",
+        "test_fog_control_push_event_state",
+        "test_reference_graph_and_actual_c08_fog_control_push_event"
+      ],
+      "runtime_proof": "/root/C08FogControlPushEventProof"
+    },
+    "source_fog_control_push_event_state_input.static_events": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_push_event_state",
+      "godot_symbol": "source_fog_control_push_event_state_input.static_events",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.pushEvent(long, boolean)",
+      "java_expr": "        staticEvents.add(event);",
+      "rule": "Queued static events before the push.",
+      "tests": [
+        "test_c08_fog_control_push_event_registration",
+        "test_all_c08_fog_control_push_event_input_evidence_is_exact",
+        "test_fog_control_push_event_state",
+        "test_reference_graph_and_actual_c08_fog_control_push_event"
+      ],
+      "runtime_proof": "/root/C08FogControlPushEventProof"
+    },
+    "source_fog_control_push_event_state_result.event": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_push_event_state",
+      "godot_symbol": "source_fog_control_push_event_state_result.event",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.pushEvent(long, boolean)",
+      "java_expr": "        staticEvents.add(event);",
+      "rule": "Packed event echoed.",
+      "tests": [
+        "test_c08_fog_control_push_event_registration",
+        "test_all_c08_fog_control_push_event_input_evidence_is_exact",
+        "test_fog_control_push_event_state",
+        "test_reference_graph_and_actual_c08_fog_control_push_event"
+      ],
+      "runtime_proof": "/root/C08FogControlPushEventProof"
+    },
+    "source_fog_control_push_event_state_result.event_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_push_event_state",
+      "godot_symbol": "source_fog_control_push_event_state_result.event_x",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.pushEvent(long, boolean)",
+      "java_expr": "    void pushEvent(long event, boolean skipRender){",
+      "rule": "FogEvent.x unpacked in GD (bits 0-15).",
+      "tests": [
+        "test_c08_fog_control_push_event_registration",
+        "test_all_c08_fog_control_push_event_input_evidence_is_exact",
+        "test_fog_control_push_event_state",
+        "test_reference_graph_and_actual_c08_fog_control_push_event"
+      ],
+      "runtime_proof": "/root/C08FogControlPushEventProof"
+    },
+    "source_fog_control_push_event_state_result.event_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_push_event_state",
+      "godot_symbol": "source_fog_control_push_event_state_result.event_y",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.pushEvent(long, boolean)",
+      "java_expr": "    void pushEvent(long event, boolean skipRender){",
+      "rule": "FogEvent.y unpacked in GD (bits 16-31).",
+      "tests": [
+        "test_c08_fog_control_push_event_registration",
+        "test_all_c08_fog_control_push_event_input_evidence_is_exact",
+        "test_fog_control_push_event_state",
+        "test_reference_graph_and_actual_c08_fog_control_push_event"
+      ],
+      "runtime_proof": "/root/C08FogControlPushEventProof"
+    },
+    "source_fog_control_push_event_state_result.event_radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_push_event_state",
+      "godot_symbol": "source_fog_control_push_event_state_result.event_radius",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.pushEvent(long, boolean)",
+      "java_expr": "    void pushEvent(long event, boolean skipRender){",
+      "rule": "FogEvent.radius unpacked in GD (bits 32-47).",
+      "tests": [
+        "test_c08_fog_control_push_event_registration",
+        "test_all_c08_fog_control_push_event_input_evidence_is_exact",
+        "test_fog_control_push_event_state",
+        "test_reference_graph_and_actual_c08_fog_control_push_event"
+      ],
+      "runtime_proof": "/root/C08FogControlPushEventProof"
+    },
+    "source_fog_control_push_event_state_result.event_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_push_event_state",
+      "godot_symbol": "source_fog_control_push_event_state_result.event_team",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.pushEvent(long, boolean)",
+      "java_expr": "        if(!skipRender && !headless && FogEvent.team(event) == Vars.player.team().id){",
+      "rule": "FogEvent.team unpacked in GD (bits 48-55).",
+      "tests": [
+        "test_c08_fog_control_push_event_registration",
+        "test_all_c08_fog_control_push_event_input_evidence_is_exact",
+        "test_fog_control_push_event_state",
+        "test_reference_graph_and_actual_c08_fog_control_push_event"
+      ],
+      "runtime_proof": "/root/C08FogControlPushEventProof"
+    },
+    "source_fog_control_push_event_state_result.added": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_push_event_state",
+      "godot_symbol": "source_fog_control_push_event_state_result.added",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.pushEvent(long, boolean)",
+      "java_expr": "        staticEvents.add(event);",
+      "rule": "True when the event was queued.",
+      "tests": [
+        "test_c08_fog_control_push_event_registration",
+        "test_all_c08_fog_control_push_event_input_evidence_is_exact",
+        "test_fog_control_push_event_state",
+        "test_reference_graph_and_actual_c08_fog_control_push_event"
+      ],
+      "runtime_proof": "/root/C08FogControlPushEventProof"
+    },
+    "source_fog_control_push_event_state_result.handled": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_push_event_state",
+      "godot_symbol": "source_fog_control_push_event_state_result.handled",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.pushEvent(long, boolean)",
+      "java_expr": "            renderer.fog.handleEvent(event);",
+      "rule": "True when renderer.fog.handleEvent fires.",
+      "tests": [
+        "test_c08_fog_control_push_event_registration",
+        "test_all_c08_fog_control_push_event_input_evidence_is_exact",
+        "test_fog_control_push_event_state",
+        "test_reference_graph_and_actual_c08_fog_control_push_event"
+      ],
+      "runtime_proof": "/root/C08FogControlPushEventProof"
+    },
+    "source_fog_control_push_event_state_result.static_events": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_push_event_state",
+      "godot_symbol": "source_fog_control_push_event_state_result.static_events",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.pushEvent(long, boolean)",
+      "java_expr": "        staticEvents.add(event);",
+      "rule": "Static queue after the push.",
+      "tests": [
+        "test_c08_fog_control_push_event_registration",
+        "test_all_c08_fog_control_push_event_input_evidence_is_exact",
+        "test_fog_control_push_event_state",
+        "test_reference_graph_and_actual_c08_fog_control_push_event"
+      ],
+      "runtime_proof": "/root/C08FogControlPushEventProof"
+    },
+    "source_fog_control_force_update_state_input.team_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_input.team_id",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "    public void forceUpdate(Team team, Building build){",
+      "rule": "Team.id of the team argument.",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_fog_control_force_update_state_input.build_team_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_input.build_team_id",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "                    pushEvent(FogEvent.get(build.tile.x, build.tile.y, Mathf.round(build.fogRadius()), build.team.id), false);",
+      "rule": "build.team.id packed into the event.",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_fog_control_force_update_state_input.tile_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_input.tile_x",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "                    pushEvent(FogEvent.get(build.tile.x, build.tile.y, Mathf.round(build.fogRadius()), build.team.id), false);",
+      "rule": "build.tile.x.",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_fog_control_force_update_state_input.tile_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_input.tile_y",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "                    pushEvent(FogEvent.get(build.tile.x, build.tile.y, Mathf.round(build.fogRadius()), build.team.id), false);",
+      "rule": "build.tile.y.",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_fog_control_force_update_state_input.fog_radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_input.fog_radius",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "                    pushEvent(FogEvent.get(build.tile.x, build.tile.y, Mathf.round(build.fogRadius()), build.team.id), false);",
+      "rule": "build.fogRadius() before Mathf.round.",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_fog_control_force_update_state_input.rules_fog": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_input.rules_fog",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "        if(state.rules.fog && fog[team.id] != null){",
+      "rule": "Precomputed state.rules.fog.",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_fog_control_force_update_state_input.rules_static_fog": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_input.rules_static_fog",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "            if(state.rules.staticFog){",
+      "rule": "Precomputed state.rules.staticFog.",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_fog_control_force_update_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_input.headless",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "                    pushEvent(FogEvent.get(build.tile.x, build.tile.y, Mathf.round(build.fogRadius()), build.team.id), false);",
+      "rule": "Headless flag for the delegated pushEvent.",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_fog_control_force_update_state_input.player_team_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_input.player_team_id",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "                    pushEvent(FogEvent.get(build.tile.x, build.tile.y, Mathf.round(build.fogRadius()), build.team.id), false);",
+      "rule": "Player team id for the delegated pushEvent.",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_fog_control_force_update_state_input.fog": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_input.fog",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "        if(state.rules.fog && fog[team.id] != null){",
+      "rule": "Fog Dictionary team_id -> FogData descriptor.",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_fog_control_force_update_state_input.fog_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_input.fog_present",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "        if(state.rules.fog && fog[team.id] != null){",
+      "rule": "Whether fog != null.",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_fog_control_force_update_state_input.static_events": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_input.static_events",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "                synchronized(staticEvents){",
+      "rule": "Queued static events before the push.",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_fog_control_force_update_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_result.throws",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "        if(state.rules.fog && fog[team.id] != null){",
+      "rule": "True when fog is null under rules.fog (Java NPE).",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_fog_control_force_update_state_result.dynamic_updated": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_result.dynamic_updated",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "            fog[team.id].dynamicUpdated = true;",
+      "rule": "True when dynamicUpdated was set.",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_fog_control_force_update_state_result.pushed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_result.pushed",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "                    pushEvent(FogEvent.get(build.tile.x, build.tile.y, Mathf.round(build.fogRadius()), build.team.id), false);",
+      "rule": "True when pushEvent queued the event.",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_fog_control_force_update_state_result.event": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_result.event",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "                    pushEvent(FogEvent.get(build.tile.x, build.tile.y, Mathf.round(build.fogRadius()), build.team.id), false);",
+      "rule": "Packed FogEvent built in GD, 0 when not built.",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_fog_control_force_update_state_result.handled": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_result.handled",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "                    pushEvent(FogEvent.get(build.tile.x, build.tile.y, Mathf.round(build.fogRadius()), build.team.id), false);",
+      "rule": "Renderer handle result from the delegated pushEvent.",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_fog_control_force_update_state_result.fog": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_result.fog",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "            fog[team.id].dynamicUpdated = true;",
+      "rule": "Fog Dictionary after the update, null when absent.",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_fog_control_force_update_state_result.fog_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_result.fog_present",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "        if(state.rules.fog && fog[team.id] != null){",
+      "rule": "Fog presence echoed.",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_fog_control_force_update_state_result.static_events": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_force_update_state",
+      "godot_symbol": "source_fog_control_force_update_state_result.static_events",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.forceUpdate(Team, Building)",
+      "java_expr": "                synchronized(staticEvents){",
+      "rule": "Static queue after the push.",
+      "tests": [
+        "test_c08_fog_control_force_update_registration",
+        "test_all_c08_fog_control_force_update_input_evidence_is_exact",
+        "test_fog_control_force_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_force_update"
+      ],
+      "runtime_proof": "/root/C08FogControlForceUpdateProof"
+    },
+    "source_map_markers_write_state_input.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_write_state",
+      "godot_symbol": "source_map_markers_write_state_input.map",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.write(DataOutput)",
+      "java_expr": "        JsonIO.writeBytes(map, ObjectiveMarker.class, (DataOutputStream)stream);",
+      "rule": "Marker map id -> marker descriptor handed to JsonIO.",
+      "tests": [
+        "test_c08_map_markers_write_registration",
+        "test_all_c08_map_markers_write_input_evidence_is_exact",
+        "test_map_markers_write_state",
+        "test_reference_graph_and_actual_c08_map_markers_write"
+      ],
+      "runtime_proof": "/root/C08MapMarkersWriteProof"
+    },
+    "source_map_markers_write_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_write_state",
+      "godot_symbol": "source_map_markers_write_state_result.calls",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.write(DataOutput)",
+      "java_expr": "        JsonIO.writeBytes(map, ObjectiveMarker.class, (DataOutputStream)stream);",
+      "rule": "JsonIO write descriptor (callee result frame, F2 body not ported).",
+      "tests": [
+        "test_c08_map_markers_write_registration",
+        "test_all_c08_map_markers_write_input_evidence_is_exact",
+        "test_map_markers_write_state",
+        "test_reference_graph_and_actual_c08_map_markers_write"
+      ],
+      "runtime_proof": "/root/C08MapMarkersWriteProof"
+    },
+    "source_map_markers_write_state_result.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_write_state",
+      "godot_symbol": "source_map_markers_write_state_result.map",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.write(DataOutput)",
+      "java_expr": "        JsonIO.writeBytes(map, ObjectiveMarker.class, (DataOutputStream)stream);",
+      "rule": "The same map object handed over, identity preserved.",
+      "tests": [
+        "test_c08_map_markers_write_registration",
+        "test_all_c08_map_markers_write_input_evidence_is_exact",
+        "test_map_markers_write_state",
+        "test_reference_graph_and_actual_c08_map_markers_write"
+      ],
+      "runtime_proof": "/root/C08MapMarkersWriteProof"
+    },
+    "source_map_markers_write_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_write_state",
+      "godot_symbol": "source_map_markers_write_state_result.count",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.write(DataOutput)",
+      "java_expr": "        JsonIO.writeBytes(map, ObjectiveMarker.class, (DataOutputStream)stream);",
+      "rule": "Marker count in the map.",
+      "tests": [
+        "test_c08_map_markers_write_registration",
+        "test_all_c08_map_markers_write_input_evidence_is_exact",
+        "test_map_markers_write_state",
+        "test_reference_graph_and_actual_c08_map_markers_write"
+      ],
+      "runtime_proof": "/root/C08MapMarkersWriteProof"
+    },
+    "source_map_markers_write_state_result.marker_class": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_write_state",
+      "godot_symbol": "source_map_markers_write_state_result.marker_class",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.write(DataOutput)",
+      "java_expr": "        JsonIO.writeBytes(map, ObjectiveMarker.class, (DataOutputStream)stream);",
+      "rule": "ObjectiveMarker class token.",
+      "tests": [
+        "test_c08_map_markers_write_registration",
+        "test_all_c08_map_markers_write_input_evidence_is_exact",
+        "test_map_markers_write_state",
+        "test_reference_graph_and_actual_c08_map_markers_write"
+      ],
+      "runtime_proof": "/root/C08MapMarkersWriteProof"
+    },
+    "source_map_markers_read_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_read_state",
+      "godot_symbol": "source_map_markers_read_state_input.entries",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.read(DataInput)",
+      "java_expr": "        for(var entry : map.entries()){",
+      "rule": "Precomputed JsonIO.readBytes entries [id, marker] in IntMap iteration order (F2 callee result).",
+      "tests": [
+        "test_c08_map_markers_read_registration",
+        "test_all_c08_map_markers_read_input_evidence_is_exact",
+        "test_map_markers_read_state",
+        "test_reference_graph_and_actual_c08_map_markers_read"
+      ],
+      "runtime_proof": "/root/C08MapMarkersReadProof"
+    },
+    "source_map_markers_read_state_input.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_read_state",
+      "godot_symbol": "source_map_markers_read_state_input.all",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.read(DataInput)",
+      "java_expr": "        all.clear();",
+      "rule": "Previous sequential marker list, cleared by read.",
+      "tests": [
+        "test_c08_map_markers_read_registration",
+        "test_all_c08_map_markers_read_input_evidence_is_exact",
+        "test_map_markers_read_state",
+        "test_reference_graph_and_actual_c08_map_markers_read"
+      ],
+      "runtime_proof": "/root/C08MapMarkersReadProof"
+    },
+    "source_map_markers_read_state_input.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_read_state",
+      "godot_symbol": "source_map_markers_read_state_input.map",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.read(DataInput)",
+      "java_expr": "        map = JsonIO.readBytes(IntMap.class, ObjectiveMarker.class, (DataInputStream)stream);",
+      "rule": "Previous marker map, replaced by read.",
+      "tests": [
+        "test_c08_map_markers_read_registration",
+        "test_all_c08_map_markers_read_input_evidence_is_exact",
+        "test_map_markers_read_state",
+        "test_reference_graph_and_actual_c08_map_markers_read"
+      ],
+      "runtime_proof": "/root/C08MapMarkersReadProof"
+    },
+    "source_map_markers_read_state_result.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_read_state",
+      "godot_symbol": "source_map_markers_read_state_result.map",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.read(DataInput)",
+      "java_expr": "        map = JsonIO.readBytes(IntMap.class, ObjectiveMarker.class, (DataInputStream)stream);",
+      "rule": "New marker map built from the entries.",
+      "tests": [
+        "test_c08_map_markers_read_registration",
+        "test_all_c08_map_markers_read_input_evidence_is_exact",
+        "test_map_markers_read_state",
+        "test_reference_graph_and_actual_c08_map_markers_read"
+      ],
+      "runtime_proof": "/root/C08MapMarkersReadProof"
+    },
+    "source_map_markers_read_state_result.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_read_state",
+      "godot_symbol": "source_map_markers_read_state_result.all",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.read(DataInput)",
+      "java_expr": "            all.add(entry.value);",
+      "rule": "New sequential list in entries order.",
+      "tests": [
+        "test_c08_map_markers_read_registration",
+        "test_all_c08_map_markers_read_input_evidence_is_exact",
+        "test_map_markers_read_state",
+        "test_reference_graph_and_actual_c08_map_markers_read"
+      ],
+      "runtime_proof": "/root/C08MapMarkersReadProof"
+    },
+    "source_map_markers_read_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_read_state",
+      "godot_symbol": "source_map_markers_read_state_result.count",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.read(DataInput)",
+      "java_expr": "            entry.value.arrayIndex = all.size - 1;",
+      "rule": "Marker count after read.",
+      "tests": [
+        "test_c08_map_markers_read_registration",
+        "test_all_c08_map_markers_read_input_evidence_is_exact",
+        "test_map_markers_read_state",
+        "test_reference_graph_and_actual_c08_map_markers_read"
+      ],
+      "runtime_proof": "/root/C08MapMarkersReadProof"
+    },
+    "source_map_markers_iterator_state_input.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_iterator_state",
+      "godot_symbol": "source_map_markers_iterator_state_input.all",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.iterator()",
+      "java_expr": "        return all.iterator();",
+      "rule": "Sequential marker list iterated in order.",
+      "tests": [
+        "test_c08_map_markers_iterator_registration",
+        "test_all_c08_map_markers_iterator_input_evidence_is_exact",
+        "test_map_markers_iterator_state",
+        "test_reference_graph_and_actual_c08_map_markers_iterator"
+      ],
+      "runtime_proof": "/root/C08MapMarkersIteratorProof"
+    },
+    "source_map_markers_iterator_state_result.markers": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_iterator_state",
+      "godot_symbol": "source_map_markers_iterator_state_result.markers",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.iterator()",
+      "java_expr": "        return all.iterator();",
+      "rule": "Markers in iteration (all) order.",
+      "tests": [
+        "test_c08_map_markers_iterator_registration",
+        "test_all_c08_map_markers_iterator_input_evidence_is_exact",
+        "test_map_markers_iterator_state",
+        "test_reference_graph_and_actual_c08_map_markers_iterator"
+      ],
+      "runtime_proof": "/root/C08MapMarkersIteratorProof"
+    },
+    "source_map_markers_iterator_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_markers_iterator_state",
+      "godot_symbol": "source_map_markers_iterator_state_result.count",
+      "java_source": "core/src/mindustry/game/MapMarkers.java",
+      "java_method": "MapMarkers.iterator()",
+      "java_expr": "        return all.iterator();",
+      "rule": "Marker count.",
+      "tests": [
+        "test_c08_map_markers_iterator_registration",
+        "test_all_c08_map_markers_iterator_input_evidence_is_exact",
+        "test_map_markers_iterator_state",
+        "test_reference_graph_and_actual_c08_map_markers_iterator"
+      ],
+      "runtime_proof": "/root/C08MapMarkersIteratorProof"
     }
   },
   "version": 1
