@@ -8029,6 +8029,247 @@
       "rule": "Source-backed ServerGroup.setHidden(boolean); ServerGroup.setFavorite(boolean); Saves.SaveSlot.setName(String); Saves.SaveSlot.setAutosave(boolean); Mods.LoadedMod.setRepo(String); Mods.LoadedMod.addSteamID(String); Mods.LoadedMod.removeSteamID(); Planet.saveRules(); Planet.setLastSector(Sector); Sector.clearInfo(); Sector.setName(String) state.",
       "return_type": "Dictionary"
     },
+    "SourcePlanetGeneratorState.source_planet_generator_before_save_write_state; SourcePlanetGeneratorState.source_serpulo_planet_generator_before_save_write_state; SourceSchematicState.source_schematic_create_steam_folder_state; SourceSchematicState.source_schematic_create_steam_preview_state; SourceMapState.source_map_create_steam_folder_state; SourceMapState.source_map_create_steam_preview_state; SourceMapState.source_map_pre_publish_state; SourceModsState.source_loaded_mod_pre_publish_state; SourceContentRegistryRuntimeState.source_sector_save_info_state; SourceContentRegistryRuntimeState.source_sector_load_info_state; SourcePlanetGeneratorState.source_tantros_planet_generator_add_weather_state": {
+      "canonical_contract": "source_api_contracts.SourcePlanetGeneratorState.source_planet_generator_before_save_write_state; SourcePlanetGeneratorState.source_serpulo_planet_generator_before_save_write_state; SourceSchematicState.source_schematic_create_steam_folder_state; SourceSchematicState.source_schematic_create_steam_preview_state; SourceMapState.source_map_create_steam_folder_state; SourceMapState.source_map_create_steam_preview_state; SourceMapState.source_map_pre_publish_state; SourceModsState.source_loaded_mod_pre_publish_state; SourceContentRegistryRuntimeState.source_sector_save_info_state; SourceContentRegistryRuntimeState.source_sector_load_info_state; SourcePlanetGeneratorState.source_tantros_planet_generator_add_weather_state",
+      "status": "active",
+      "source_slice": "N2757",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java; core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java; core/src/mindustry/game/Schematic.java; core/src/mindustry/game/Schematic.java; core/src/mindustry/maps/Map.java; core/src/mindustry/maps/Map.java; core/src/mindustry/maps/Map.java; core/src/mindustry/mod/Mods.java; core/src/mindustry/type/Sector.java; core/src/mindustry/type/Sector.java; core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+      "source_method": "PlanetGenerator.beforeSaveWrite(Sector); SerpuloPlanetGenerator.beforeSaveWrite(Sector); Schematic.createSteamFolder(String); Schematic.createSteamPreview(String); Map.createSteamFolder(String); Map.createSteamPreview(String); Map.prePublish(); LoadedMod.prePublish(); Sector.saveInfo(); Sector.loadInfo(); TantrosPlanetGenerator.addWeather(Sector, Rules)",
+      "params": [
+        {
+          "name": "sector",
+          "type": "Variant",
+          "schema": "source_planet_generator_before_save_write_input.sector"
+        },
+        {
+          "name": "sector",
+          "type": "Variant",
+          "schema": "source_serpulo_planet_generator_before_save_write_input.sector"
+        },
+        {
+          "name": "tmp_directory",
+          "type": "String",
+          "schema": "source_schematic_create_steam_folder_input.tmp_directory"
+        },
+        {
+          "name": "id",
+          "type": "String",
+          "schema": "source_schematic_create_steam_folder_input.id"
+        },
+        {
+          "name": "file",
+          "type": "Variant",
+          "schema": "source_schematic_create_steam_folder_input.file"
+        },
+        {
+          "name": "schematic_extension",
+          "type": "String",
+          "schema": "source_schematic_create_steam_folder_input.schematic_extension"
+        },
+        {
+          "name": "tmp_directory",
+          "type": "String",
+          "schema": "source_schematic_create_steam_preview_input.tmp_directory"
+        },
+        {
+          "name": "id",
+          "type": "String",
+          "schema": "source_schematic_create_steam_preview_input.id"
+        },
+        {
+          "name": "schematic",
+          "type": "Variant",
+          "schema": "source_schematic_create_steam_preview_input.schematic"
+        },
+        {
+          "name": "tmp_directory",
+          "type": "String",
+          "schema": "source_map_create_steam_folder_input.tmp_directory"
+        },
+        {
+          "name": "id",
+          "type": "String",
+          "schema": "source_map_create_steam_folder_input.id"
+        },
+        {
+          "name": "file",
+          "type": "Variant",
+          "schema": "source_map_create_steam_folder_input.file"
+        },
+        {
+          "name": "map_preview_directory",
+          "type": "String",
+          "schema": "source_map_create_steam_preview_input.map_preview_directory"
+        },
+        {
+          "name": "workshop",
+          "type": "bool",
+          "schema": "source_map_create_steam_preview_input.workshop"
+        },
+        {
+          "name": "file_parent_exists",
+          "type": "bool",
+          "schema": "source_map_create_steam_preview_input.file_parent_exists"
+        },
+        {
+          "name": "file_parent_ext_png",
+          "type": "bool",
+          "schema": "source_map_create_steam_preview_input.file_parent_ext_png"
+        },
+        {
+          "name": "file_parent_name",
+          "type": "String",
+          "schema": "source_map_create_steam_preview_input.file_parent_name"
+        },
+        {
+          "name": "file_name_without_extension",
+          "type": "String",
+          "schema": "source_map_create_steam_preview_input.file_name_without_extension"
+        },
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_map_pre_publish_input.tags"
+        },
+        {
+          "name": "editor_tags",
+          "type": "Dictionary",
+          "schema": "source_map_pre_publish_input.editor_tags"
+        },
+        {
+          "name": "player_name",
+          "type": "String",
+          "schema": "source_map_pre_publish_input.player_name"
+        },
+        {
+          "name": "is_directory",
+          "type": "bool",
+          "schema": "source_loaded_mod_pre_publish_input.is_directory"
+        },
+        {
+          "name": "preview_exists",
+          "type": "bool",
+          "schema": "source_loaded_mod_pre_publish_input.preview_exists"
+        },
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_sector_save_info_input.planet_name"
+        },
+        {
+          "name": "sector_id",
+          "type": "int",
+          "schema": "source_sector_save_info_input.sector_id"
+        },
+        {
+          "name": "info",
+          "type": "Dictionary",
+          "schema": "source_sector_save_info_input.info"
+        },
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_sector_load_info_input.planet_name"
+        },
+        {
+          "name": "sector_id",
+          "type": "int",
+          "schema": "source_sector_load_info_input.sector_id"
+        },
+        {
+          "name": "loaded_info",
+          "type": "Dictionary",
+          "schema": "source_sector_load_info_input.loaded_info"
+        },
+        {
+          "name": "sector",
+          "type": "Variant",
+          "schema": "source_tantros_planet_generator_add_weather_input.sector"
+        },
+        {
+          "name": "rules",
+          "type": "Variant",
+          "schema": "source_tantros_planet_generator_add_weather_input.rules"
+        }
+      ],
+      "return_keys": [
+        "ops",
+        "sector",
+        "ops",
+        "sector",
+        "directory",
+        "ops",
+        "preview",
+        "ops",
+        "parent",
+        "map_file",
+        "ops",
+        "preview",
+        "parent_name_used",
+        "tags",
+        "editor_tags",
+        "ops",
+        "result",
+        "result",
+        "ops",
+        "preview_evaluated",
+        "settings_ops",
+        "info",
+        "settings_ops",
+        "ops",
+        "sector",
+        "rules"
+      ],
+      "tests": [
+        "test_c08_planet_generator_before_save_write_registration",
+        "test_all_c08_planet_generator_before_save_write_input_evidence_is_exact",
+        "test_planet_generator_before_save_write_state",
+        "test_reference_graph_and_actual_c08_planet_generator_before_save_write",
+        "test_c08_serpulo_planet_generator_before_save_write_registration",
+        "test_all_c08_serpulo_planet_generator_before_save_write_input_evidence_is_exact",
+        "test_serpulo_planet_generator_before_save_write_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_before_save_write",
+        "test_c08_schematic_create_steam_folder_registration",
+        "test_all_c08_schematic_create_steam_folder_input_evidence_is_exact",
+        "test_schematic_create_steam_folder_state",
+        "test_reference_graph_and_actual_c08_schematic_create_steam_folder",
+        "test_c08_schematic_create_steam_preview_registration",
+        "test_all_c08_schematic_create_steam_preview_input_evidence_is_exact",
+        "test_schematic_create_steam_preview_state",
+        "test_reference_graph_and_actual_c08_schematic_create_steam_preview",
+        "test_c08_map_create_steam_folder_registration",
+        "test_all_c08_map_create_steam_folder_input_evidence_is_exact",
+        "test_map_create_steam_folder_state",
+        "test_reference_graph_and_actual_c08_map_create_steam_folder",
+        "test_c08_map_create_steam_preview_registration",
+        "test_all_c08_map_create_steam_preview_input_evidence_is_exact",
+        "test_map_create_steam_preview_state",
+        "test_reference_graph_and_actual_c08_map_create_steam_preview",
+        "test_c08_map_pre_publish_registration",
+        "test_all_c08_map_pre_publish_input_evidence_is_exact",
+        "test_map_pre_publish_state",
+        "test_reference_graph_and_actual_c08_map_pre_publish",
+        "test_c08_loaded_mod_pre_publish_registration",
+        "test_all_c08_loaded_mod_pre_publish_input_evidence_is_exact",
+        "test_loaded_mod_pre_publish_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_pre_publish",
+        "test_c08_sector_save_info_registration",
+        "test_all_c08_sector_save_info_input_evidence_is_exact",
+        "test_sector_save_info_state",
+        "test_reference_graph_and_actual_c08_sector_save_info",
+        "test_c08_sector_load_info_registration",
+        "test_all_c08_sector_load_info_input_evidence_is_exact",
+        "test_sector_load_info_state",
+        "test_reference_graph_and_actual_c08_sector_load_info",
+        "test_c08_tantros_planet_generator_add_weather_registration",
+        "test_all_c08_tantros_planet_generator_add_weather_input_evidence_is_exact",
+        "test_tantros_planet_generator_add_weather_state",
+        "test_reference_graph_and_actual_c08_tantros_planet_generator_add_weather"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorBeforeSaveWriteProof; /root/C08SerpuloPlanetGeneratorBeforeSaveWriteProof; /root/C08SchematicCreateSteamFolderProof; /root/C08SchematicCreateSteamPreviewProof; /root/C08MapCreateSteamFolderProof; /root/C08MapCreateSteamPreviewProof; /root/C08MapPrePublishProof; /root/C08LoadedModPrePublishProof; /root/C08SectorSaveInfoProof; /root/C08SectorLoadInfoProof; /root/C08TantrosPlanetGeneratorAddWeatherProof",
+      "rule": "Source-backed PlanetGenerator.beforeSaveWrite(Sector); SerpuloPlanetGenerator.beforeSaveWrite(Sector); Schematic.createSteamFolder(String); Schematic.createSteamPreview(String); Map.createSteamFolder(String); Map.createSteamPreview(String); Map.prePublish(); LoadedMod.prePublish(); Sector.saveInfo(); Sector.loadInfo(); TantrosPlanetGenerator.addWeather(Sector, Rules) state.",
+      "return_type": "Dictionary"
+    },
     "SourceUnitTypeState.source_unit_type_estimate_dps_state": {
       "canonical_contract": "source_api_contracts.SourceUnitTypeState.source_unit_type_estimate_dps_state",
       "status": "active",

@@ -119,6 +119,24 @@ static func source_schematic_steam_tag_state() -> Dictionary:
 	return {"steam_tag": "schematic"}
 
 
+# Schematic.createSteamFolder(String) (N2757, Schematic.java:108-112):
+# Frame: path built in GD from the precomputed tmp
+# directory and schematic extension; one copy_to
+# descriptor op, file by identity. Returns the
+# directory file path itself. After steamTag
+# (Java 103), before createSteamPreview (115).
+static func source_schematic_create_steam_folder_state(tmp_directory: String, id: String, file: Variant, schematic_extension: String) -> Dictionary:
+	var directory: String = tmp_directory + "/schematic_" + id + "/schematic." + schematic_extension
+	return {"directory": directory, "ops": [{"op": "copy_to", "source": file, "destination": directory}]}
+
+# Schematic.createSteamPreview(String) (N2757, Schematic.java:115-119):
+# Frame: preview path built in GD; one
+# save_preview descriptor op, schematic by
+# identity. Before compareTo (Java 122).
+static func source_schematic_create_steam_preview_state(tmp_directory: String, id: String, schematic: Variant) -> Dictionary:
+	var preview: String = tmp_directory + "/schematic_preview_" + id + ".png"
+	return {"preview": preview, "ops": [{"op": "save_preview", "schematic": schematic, "preview": preview}]}
+
 # Schematic.compareTo(Schematic) (Schematic.java:122-124):
 #     public int compareTo(Schematic schematic){
 #         return name().compareTo(schematic.name());

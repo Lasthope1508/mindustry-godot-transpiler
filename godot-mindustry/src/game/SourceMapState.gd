@@ -312,6 +312,28 @@ static func source_map_steam_tag_state() -> Dictionary:
 static func source_map_preview_file_state(map_preview_directory: String, workshop: bool, file_parent_name: String, file_name_without_extension: String) -> Dictionary:
 	return {"preview_file": map_preview_directory + "/" + (file_parent_name if workshop else file_name_without_extension) + "_v2.png"}
 
+# Map.createSteamFolder(String) (N2757, Map.java:207-211):
+# Frame: paths built in GD; one copy_to descriptor
+# op, file by identity. Returns the PARENT
+# directory, not the map file -- both paths are
+# in the result so the difference is pinned.
+# Before createSteamPreview (Java 214).
+static func source_map_create_steam_folder_state(tmp_directory: String, id: String, file: Variant) -> Dictionary:
+	var parent: String = tmp_directory + "/map_" + id
+	var map_file: String = parent + "/map.msav"
+	return {"parent": parent, "map_file": map_file, "ops": [{"op": "copy_to", "source": file, "destination": map_file}]}
+
+# Map.createSteamPreview(String) (N2757, Map.java:214-217):
+# Frame: GD computes the ternary condition from
+# three precomputed bools and delegates the
+# previewFile sibling with the effective flag;
+# parent_name_used pins which leg fired. Before
+# extraTags (Java 220).
+static func source_map_create_steam_preview_state(map_preview_directory: String, workshop: bool, file_parent_exists: bool, file_parent_ext_png: bool, file_parent_name: String, file_name_without_extension: String) -> Dictionary:
+	var parent_name_used: bool = workshop and file_parent_exists and file_parent_ext_png
+	var preview: String = source_map_preview_file_state(map_preview_directory, parent_name_used, file_parent_name, file_name_without_extension)["preview_file"]
+	return {"preview": preview, "parent_name_used": parent_name_used}
+
 # Map.extraTags() (N2651, Map.java:220-223):
 #     public Seq<String> extraTags(){
 #         Gamemode mode = Gamemode.attack.valid(this) ? Gamemode.attack : Gamemode.survival;
@@ -329,6 +351,19 @@ static func source_map_preview_file_state(map_preview_directory: String, worksho
 # (Map.java:214) in Java order.
 static func source_map_extra_tags_state(attack_valid: bool) -> Dictionary:
 	return {"tags": ["attack"] if attack_valid else ["survival"]}
+
+# Map.prePublish() (N2757, Map.java:226-232):
+# Frame: author put into copies of tags and
+# editor_tags (inputs never mutated); ops in Java
+# order tags_put, editor_tags_put, editor_save;
+# result always true. After extraTags (Java 220),
+# before compareTo (235).
+static func source_map_pre_publish_state(tags: Dictionary, editor_tags: Dictionary, player_name: String) -> Dictionary:
+	var result_tags: Dictionary = tags.duplicate()
+	var result_editor: Dictionary = editor_tags.duplicate()
+	result_tags["author"] = player_name
+	result_editor["author"] = player_name
+	return {"tags": result_tags, "editor_tags": result_editor, "ops": [{"op": "tags_put", "key": "author", "value": player_name}, {"op": "editor_tags_put", "key": "author", "value": player_name}, {"op": "editor_save"}], "result": true}
 
 # Map.compareTo(Map) (N2656, Map.java:235-243):
 #     public int compareTo(Map map){

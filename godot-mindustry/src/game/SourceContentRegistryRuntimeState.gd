@@ -2822,6 +2822,43 @@ static func source_sector_allow_launch_schematics_state(preset_present: bool, pr
 static func source_sector_allow_launch_loadout_state(preset_present: bool, preset_override_launch_defaults: bool, preset_allow_launch_loadout: bool, planet_allow_launch_loadout: bool) -> Dictionary:
 	return {"allow_launch_loadout": preset_allow_launch_loadout if preset_present and preset_override_launch_defaults else planet_allow_launch_loadout}
 
+# Sector.saveInfo() (N2757, Sector.java:101-103):
+# Frame: planet_name/sector_id build the key in
+# GD; one put_json descriptor op, info by
+# identity, GD never serializes. After
+# allowLaunchLoadout (Java 97), before loadInfo
+# (105) in Java order.
+static func source_sector_save_info_state(planet_name: String, sector_id: int, info: Dictionary) -> Dictionary:
+	return {"settings_ops": [{"op": "put_json", "key": planet_name + "-s-" + str(sector_id) + "-info", "value": info}]}
+
+# Sector.loadInfo() (N2757, Sector.java:105-117):
+# Frame: key built in GD, one get_json descriptor
+# op with the fresh-info default marker; loaded
+# resources arrive as {kind, name} entries or
+# null. GD applies the old naming fix in Java
+# order: first block-water entry removed, liquid
+# water appended, then null entries filtered.
+# Input descriptor never mutated. Before
+# clearInfo (Java 120).
+static func source_sector_load_info_state(planet_name: String, sector_id: int, loaded_info: Dictionary) -> Dictionary:
+	var resources: Array = loaded_info.get("resources", []).duplicate()
+	var water_index: int = -1
+	for i in resources.size():
+		var entry: Variant = resources[i]
+		if entry is Dictionary and entry.get("kind") == "block" and entry.get("name") == "water":
+			water_index = i
+			break
+	if water_index >= 0:
+		resources.remove_at(water_index)
+		resources.append({"kind": "liquid", "name": "water"})
+	var filtered: Array = []
+	for entry in resources:
+		if entry != null:
+			filtered.append(entry)
+	var info: Dictionary = loaded_info.duplicate()
+	info["resources"] = filtered
+	return {"info": info, "settings_ops": [{"op": "get_json", "key": planet_name + "-s-" + str(sector_id) + "-info", "default": "sector_info_new"}]}
+
 # Sector.clearInfo() (N2736, Sector.java:120-123):
 # Frame: planet_name/sector_id build the key in GD;
 # info is replaced by a fresh empty descriptor, the

@@ -998,6 +998,19 @@ static func source_loaded_mod_create_steam_preview_state(file_path: String) -> D
 	return {"steam_preview": file_path + "/preview.png"}
 
 
+# LoadedMod.prePublish() (N2757, Mods.java:1395-1407):
+# Frame: two guards in Java order; the directory
+# guard short-circuits before the preview check
+# (preview_evaluated pins it). Error keys are
+# descriptor ops. After createSteamPreview
+# (Java 1390) in Java order.
+static func source_loaded_mod_pre_publish_state(is_directory: bool, preview_exists: bool) -> Dictionary:
+	if not is_directory:
+		return {"result": false, "ops": [{"op": "show_error", "key": "@mod.folder.missing"}], "preview_evaluated": false}
+	if not preview_exists:
+		return {"result": false, "ops": [{"op": "show_error", "key": "@mod.preview.missing"}], "preview_evaluated": true}
+	return {"result": true, "ops": [], "preview_evaluated": true}
+
 # Vars.maxModSubtitleLength (Vars.java:177). The
 # shortDescription frame receives max_len as an input;
 # the proof passes this exact constant value.

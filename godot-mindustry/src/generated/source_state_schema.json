@@ -341498,6 +341498,774 @@
       },
       "runtime_proof": "/root/C08NetServerKickAllProof",
       "rule": "Source-backed NetServer.kickAll(KickReason) state from NetServer.java."
+    },
+    "source_planet_generator_before_save_write_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_planet_generator_before_save_write_state",
+      "source_slice": "N2757",
+      "keys": {
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "    public void beforeSaveWrite(Sector sector){",
+          "rule": "Sector descriptor; identity passthrough, never read by the empty body.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_before_save_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGeneratorBeforeSaveWriteProof",
+      "rule": "Source-backed PlanetGenerator.beforeSaveWrite(Sector) state."
+    },
+    "source_planet_generator_before_save_write_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_planet_generator_before_save_write_state",
+      "source_slice": "N2757",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "    public void beforeSaveWrite(Sector sector){",
+          "rule": "Always a fresh empty Array: the base hook does nothing.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_before_save_write_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "    public void beforeSaveWrite(Sector sector){",
+          "rule": "The sector descriptor returned by identity.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_before_save_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGeneratorBeforeSaveWriteProof",
+      "rule": "Source-backed PlanetGenerator.beforeSaveWrite(Sector) state."
+    },
+    "source_serpulo_planet_generator_before_save_write_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_before_save_write_state",
+      "source_slice": "N2757",
+      "keys": {
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "    public void beforeSaveWrite(Sector sector){",
+          "rule": "Sector descriptor; identity passthrough.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_before_save_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorBeforeSaveWriteProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.beforeSaveWrite(Sector) state."
+    },
+    "source_serpulo_planet_generator_before_save_write_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_before_save_write_state",
+      "source_slice": "N2757",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        sector.planet.reloadMeshAsync();",
+          "rule": "One reload_mesh_async descriptor op.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_before_save_write_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "    public void beforeSaveWrite(Sector sector){",
+          "rule": "The sector descriptor returned by identity.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_before_save_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorBeforeSaveWriteProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.beforeSaveWrite(Sector) state."
+    },
+    "source_schematic_create_steam_folder_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_create_steam_folder_state",
+      "source_slice": "N2757",
+      "keys": {
+        "tmp_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        Fi directory = tmpDirectory.child(\"schematic_\" + id).child(\"schematic.\" + schematicExtension);",
+          "rule": "Vars.tmpDirectory path precomputed.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_create_steam_folder_state"
+          ]
+        },
+        "id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "    public Fi createSteamFolder(String id){",
+          "rule": "Steam item id, concatenated verbatim.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_create_steam_folder_state"
+          ]
+        },
+        "file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        file.copyTo(directory);",
+          "rule": "Schematic file descriptor; identity into the copy_to op.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_create_steam_folder_state"
+          ]
+        },
+        "schematic_extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        Fi directory = tmpDirectory.child(\"schematic_\" + id).child(\"schematic.\" + schematicExtension);",
+          "rule": "Vars.schematicExtension precomputed (\"msch\").",
+          "used_by": [
+            "SourceSchematicState.source_schematic_create_steam_folder_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicCreateSteamFolderProof",
+      "rule": "Source-backed Schematic.createSteamFolder(String) state."
+    },
+    "source_schematic_create_steam_folder_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_create_steam_folder_state",
+      "source_slice": "N2757",
+      "keys": {
+        "directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return directory;",
+          "rule": "The built schematic file path (the return value).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_create_steam_folder_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        file.copyTo(directory);",
+          "rule": "One copy_to descriptor op.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_create_steam_folder_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicCreateSteamFolderProof",
+      "rule": "Source-backed Schematic.createSteamFolder(String) state."
+    },
+    "source_schematic_create_steam_preview_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_create_steam_preview_state",
+      "source_slice": "N2757",
+      "keys": {
+        "tmp_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        Fi preview = tmpDirectory.child(\"schematic_preview_\" + id + \".png\");",
+          "rule": "Vars.tmpDirectory path precomputed.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_create_steam_preview_state"
+          ]
+        },
+        "id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "    public Fi createSteamPreview(String id){",
+          "rule": "Steam item id, concatenated verbatim.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_create_steam_preview_state"
+          ]
+        },
+        "schematic": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        schematics.savePreview(this, preview);",
+          "rule": "This schematic descriptor; identity into the save_preview op.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_create_steam_preview_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicCreateSteamPreviewProof",
+      "rule": "Source-backed Schematic.createSteamPreview(String) state."
+    },
+    "source_schematic_create_steam_preview_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_create_steam_preview_state",
+      "source_slice": "N2757",
+      "keys": {
+        "preview": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return preview;",
+          "rule": "The built preview path (the return value).",
+          "used_by": [
+            "SourceSchematicState.source_schematic_create_steam_preview_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        schematics.savePreview(this, preview);",
+          "rule": "One save_preview descriptor op.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_create_steam_preview_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicCreateSteamPreviewProof",
+      "rule": "Source-backed Schematic.createSteamPreview(String) state."
+    },
+    "source_map_create_steam_folder_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_create_steam_folder_state",
+      "source_slice": "N2757",
+      "keys": {
+        "tmp_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        Fi mapFile = tmpDirectory.child(\"map_\" + id).child(\"map.msav\");",
+          "rule": "Vars.tmpDirectory path precomputed.",
+          "used_by": [
+            "SourceMapState.source_map_create_steam_folder_state"
+          ]
+        },
+        "id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "    public Fi createSteamFolder(String id){",
+          "rule": "Steam item id, concatenated verbatim.",
+          "used_by": [
+            "SourceMapState.source_map_create_steam_folder_state"
+          ]
+        },
+        "file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        file.copyTo(mapFile);",
+          "rule": "Map file descriptor; identity into the copy_to op.",
+          "used_by": [
+            "SourceMapState.source_map_create_steam_folder_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapCreateSteamFolderProof",
+      "rule": "Source-backed Map.createSteamFolder(String) state."
+    },
+    "source_map_create_steam_folder_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_create_steam_folder_state",
+      "source_slice": "N2757",
+      "keys": {
+        "parent": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return mapFile.parent();",
+          "rule": "The parent directory path (the return value).",
+          "used_by": [
+            "SourceMapState.source_map_create_steam_folder_state"
+          ]
+        },
+        "map_file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        Fi mapFile = tmpDirectory.child(\"map_\" + id).child(\"map.msav\");",
+          "rule": "The built map file path, copy destination.",
+          "used_by": [
+            "SourceMapState.source_map_create_steam_folder_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        file.copyTo(mapFile);",
+          "rule": "One copy_to descriptor op.",
+          "used_by": [
+            "SourceMapState.source_map_create_steam_folder_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapCreateSteamFolderProof",
+      "rule": "Source-backed Map.createSteamFolder(String) state."
+    },
+    "source_map_create_steam_preview_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_create_steam_preview_state",
+      "source_slice": "N2757",
+      "keys": {
+        "map_preview_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Vars.mapPreviewDirectory.child((workshop && file.parent().exists() && file.parent().extEquals(\".png\") ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+          "rule": "Vars.mapPreviewDirectory path precomputed.",
+          "used_by": [
+            "SourceMapState.source_map_create_steam_preview_state"
+          ]
+        },
+        "workshop": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Vars.mapPreviewDirectory.child((workshop && file.parent().exists() && file.parent().extEquals(\".png\") ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+          "rule": "Map.workshop flag.",
+          "used_by": [
+            "SourceMapState.source_map_create_steam_preview_state"
+          ]
+        },
+        "file_parent_exists": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Vars.mapPreviewDirectory.child((workshop && file.parent().exists() && file.parent().extEquals(\".png\") ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+          "rule": "file.parent().exists() precomputed.",
+          "used_by": [
+            "SourceMapState.source_map_create_steam_preview_state"
+          ]
+        },
+        "file_parent_ext_png": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Vars.mapPreviewDirectory.child((workshop && file.parent().exists() && file.parent().extEquals(\".png\") ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+          "rule": "file.parent().extEquals(\".png\") precomputed.",
+          "used_by": [
+            "SourceMapState.source_map_create_steam_preview_state"
+          ]
+        },
+        "file_parent_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Vars.mapPreviewDirectory.child((workshop && file.parent().exists() && file.parent().extEquals(\".png\") ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+          "rule": "file.parent().name() precomputed.",
+          "used_by": [
+            "SourceMapState.source_map_create_steam_preview_state"
+          ]
+        },
+        "file_name_without_extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Vars.mapPreviewDirectory.child((workshop && file.parent().exists() && file.parent().extEquals(\".png\") ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+          "rule": "file.nameWithoutExtension() precomputed.",
+          "used_by": [
+            "SourceMapState.source_map_create_steam_preview_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapCreateSteamPreviewProof",
+      "rule": "Source-backed Map.createSteamPreview(String) state."
+    },
+    "source_map_create_steam_preview_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_create_steam_preview_state",
+      "source_slice": "N2757",
+      "keys": {
+        "preview": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Vars.mapPreviewDirectory.child((workshop && file.parent().exists() && file.parent().extEquals(\".png\") ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+          "rule": "The built preview path (the return value), via the previewFile sibling.",
+          "used_by": [
+            "SourceMapState.source_map_create_steam_preview_state"
+          ]
+        },
+        "parent_name_used": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return Vars.mapPreviewDirectory.child((workshop && file.parent().exists() && file.parent().extEquals(\".png\") ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+          "rule": "True exactly when the parent-name ternary leg fired.",
+          "used_by": [
+            "SourceMapState.source_map_create_steam_preview_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapCreateSteamPreviewProof",
+      "rule": "Source-backed Map.createSteamPreview(String) state."
+    },
+    "source_map_pre_publish_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_pre_publish_state",
+      "source_slice": "N2757",
+      "keys": {
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        tags.put(\"author\", player.name);",
+          "rule": "Map tags descriptor; copied, never mutated.",
+          "used_by": [
+            "SourceMapState.source_map_pre_publish_state"
+          ]
+        },
+        "editor_tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        editor.tags.put(\"author\", player.name);",
+          "rule": "Editor tags descriptor; copied, never mutated.",
+          "used_by": [
+            "SourceMapState.source_map_pre_publish_state"
+          ]
+        },
+        "player_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        tags.put(\"author\", player.name);",
+          "rule": "player.name precomputed.",
+          "used_by": [
+            "SourceMapState.source_map_pre_publish_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapPrePublishProof",
+      "rule": "Source-backed Map.prePublish() state."
+    },
+    "source_map_pre_publish_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_pre_publish_state",
+      "source_slice": "N2757",
+      "keys": {
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        tags.put(\"author\", player.name);",
+          "rule": "Tags copy with author put.",
+          "used_by": [
+            "SourceMapState.source_map_pre_publish_state"
+          ]
+        },
+        "editor_tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        editor.tags.put(\"author\", player.name);",
+          "rule": "Editor tags copy with author put.",
+          "used_by": [
+            "SourceMapState.source_map_pre_publish_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        ui.editor.save();",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceMapState.source_map_pre_publish_state"
+          ]
+        },
+        "result": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return true;",
+          "rule": "Always true.",
+          "used_by": [
+            "SourceMapState.source_map_pre_publish_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapPrePublishProof",
+      "rule": "Source-backed Map.prePublish() state."
+    },
+    "source_loaded_mod_pre_publish_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_pre_publish_state",
+      "source_slice": "N2757",
+      "keys": {
+        "is_directory": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(!file.isDirectory()){",
+          "rule": "file.isDirectory() precomputed.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_pre_publish_state"
+          ]
+        },
+        "preview_exists": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(!file.child(\"preview.png\").exists()){",
+          "rule": "file.child(\"preview.png\").exists() precomputed.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_pre_publish_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModPrePublishProof",
+      "rule": "Source-backed LoadedMod.prePublish() state."
+    },
+    "source_loaded_mod_pre_publish_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_pre_publish_state",
+      "source_slice": "N2757",
+      "keys": {
+        "result": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return true;",
+          "rule": "Publish allowed exactly when both guards pass.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_pre_publish_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                ui.showErrorMessage(\"@mod.folder.missing\");",
+          "rule": "Zero or one show_error descriptor op.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_pre_publish_state"
+          ]
+        },
+        "preview_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(!file.child(\"preview.png\").exists()){",
+          "rule": "False when the directory guard short-circuits.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_pre_publish_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModPrePublishProof",
+      "rule": "Source-backed LoadedMod.prePublish() state."
+    },
+    "source_sector_save_info_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_save_info_state",
+      "source_slice": "N2757",
+      "keys": {
+        "planet_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        Core.settings.putJson(planet.name + \"-s-\" + id + \"-info\", info);",
+          "rule": "planet.name precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_save_info_state"
+          ]
+        },
+        "sector_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        Core.settings.putJson(planet.name + \"-s-\" + id + \"-info\", info);",
+          "rule": "Sector id.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_save_info_state"
+          ]
+        },
+        "info": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        Core.settings.putJson(planet.name + \"-s-\" + id + \"-info\", info);",
+          "rule": "SectorInfo descriptor; identity into the put_json op.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_save_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorSaveInfoProof",
+      "rule": "Source-backed Sector.saveInfo() state."
+    },
+    "source_sector_save_info_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_save_info_state",
+      "source_slice": "N2757",
+      "keys": {
+        "settings_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        Core.settings.putJson(planet.name + \"-s-\" + id + \"-info\", info);",
+          "rule": "One put_json descriptor op.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_save_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorSaveInfoProof",
+      "rule": "Source-backed Sector.saveInfo() state."
+    },
+    "source_sector_load_info_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_load_info_state",
+      "source_slice": "N2757",
+      "keys": {
+        "planet_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        info = Core.settings.getJson(planet.name + \"-s-\" + id + \"-info\", SectorInfo.class, SectorInfo::new);",
+          "rule": "planet.name precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_load_info_state"
+          ]
+        },
+        "sector_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        info = Core.settings.getJson(planet.name + \"-s-\" + id + \"-info\", SectorInfo.class, SectorInfo::new);",
+          "rule": "Sector id.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_load_info_state"
+          ]
+        },
+        "loaded_info": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        if(info.resources.contains(Blocks.water)){",
+          "rule": "Loaded SectorInfo descriptor with resources entries; never mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_load_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorLoadInfoProof",
+      "rule": "Source-backed Sector.loadInfo() state."
+    },
+    "source_sector_load_info_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_load_info_state",
+      "source_slice": "N2757",
+      "keys": {
+        "info": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "            info.resources.add(Liquids.water);",
+          "rule": "Info copy with the water fix and null filter applied.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_load_info_state"
+          ]
+        },
+        "settings_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        info = Core.settings.getJson(planet.name + \"-s-\" + id + \"-info\", SectorInfo.class, SectorInfo::new);",
+          "rule": "One get_json descriptor op.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_load_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorLoadInfoProof",
+      "rule": "Source-backed Sector.loadInfo() state."
+    },
+    "source_tantros_planet_generator_add_weather_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_add_weather_state",
+      "source_slice": "N2757",
+      "keys": {
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "    public void addWeather(Sector sector, Rules rules){",
+          "rule": "Sector descriptor; identity passthrough.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_add_weather_state"
+          ]
+        },
+        "rules": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "    public void addWeather(Sector sector, Rules rules){",
+          "rule": "Rules descriptor; identity passthrough.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_add_weather_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorAddWeatherProof",
+      "rule": "Source-backed TantrosPlanetGenerator.addWeather(Sector, Rules) state."
+    },
+    "source_tantros_planet_generator_add_weather_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_add_weather_state",
+      "source_slice": "N2757",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        //no weather... yet",
+          "rule": "Always a fresh empty Array: no weather yet.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_add_weather_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "    public void addWeather(Sector sector, Rules rules){",
+          "rule": "The sector descriptor returned by identity.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_add_weather_state"
+          ]
+        },
+        "rules": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "    public void addWeather(Sector sector, Rules rules){",
+          "rule": "The rules descriptor returned by identity.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_add_weather_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorAddWeatherProof",
+      "rule": "Source-backed TantrosPlanetGenerator.addWeather(Sector, Rules) state."
     }
   },
   "version": 1

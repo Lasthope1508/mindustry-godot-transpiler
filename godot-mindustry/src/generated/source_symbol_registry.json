@@ -282201,6 +282201,918 @@
         "test_reference_graph_and_actual_c08_net_server_kick_all"
       ],
       "runtime_proof": "/root/C08NetServerKickAllProof"
+    },
+    "source_planet_generator_before_save_write_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_before_save_write_state",
+      "godot_symbol": "source_planet_generator_before_save_write_input.sector",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.beforeSaveWrite(Sector)",
+      "java_expr": "    public void beforeSaveWrite(Sector sector){",
+      "rule": "Sector descriptor; identity passthrough, never read by the empty body.",
+      "tests": [
+        "test_c08_planet_generator_before_save_write_registration",
+        "test_all_c08_planet_generator_before_save_write_input_evidence_is_exact",
+        "test_planet_generator_before_save_write_state",
+        "test_reference_graph_and_actual_c08_planet_generator_before_save_write"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorBeforeSaveWriteProof"
+    },
+    "source_planet_generator_before_save_write_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_before_save_write_state",
+      "godot_symbol": "source_planet_generator_before_save_write_result.ops",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.beforeSaveWrite(Sector)",
+      "java_expr": "    public void beforeSaveWrite(Sector sector){",
+      "rule": "Always a fresh empty Array: the base hook does nothing.",
+      "tests": [
+        "test_c08_planet_generator_before_save_write_registration",
+        "test_all_c08_planet_generator_before_save_write_input_evidence_is_exact",
+        "test_planet_generator_before_save_write_state",
+        "test_reference_graph_and_actual_c08_planet_generator_before_save_write"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorBeforeSaveWriteProof"
+    },
+    "source_planet_generator_before_save_write_result.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_before_save_write_state",
+      "godot_symbol": "source_planet_generator_before_save_write_result.sector",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.beforeSaveWrite(Sector)",
+      "java_expr": "    public void beforeSaveWrite(Sector sector){",
+      "rule": "The sector descriptor returned by identity.",
+      "tests": [
+        "test_c08_planet_generator_before_save_write_registration",
+        "test_all_c08_planet_generator_before_save_write_input_evidence_is_exact",
+        "test_planet_generator_before_save_write_state",
+        "test_reference_graph_and_actual_c08_planet_generator_before_save_write"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorBeforeSaveWriteProof"
+    },
+    "source_serpulo_planet_generator_before_save_write_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_before_save_write_state",
+      "godot_symbol": "source_serpulo_planet_generator_before_save_write_input.sector",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.beforeSaveWrite(Sector)",
+      "java_expr": "    public void beforeSaveWrite(Sector sector){",
+      "rule": "Sector descriptor; identity passthrough.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_before_save_write_registration",
+        "test_all_c08_serpulo_planet_generator_before_save_write_input_evidence_is_exact",
+        "test_serpulo_planet_generator_before_save_write_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_before_save_write"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorBeforeSaveWriteProof"
+    },
+    "source_serpulo_planet_generator_before_save_write_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_before_save_write_state",
+      "godot_symbol": "source_serpulo_planet_generator_before_save_write_result.ops",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.beforeSaveWrite(Sector)",
+      "java_expr": "        sector.planet.reloadMeshAsync();",
+      "rule": "One reload_mesh_async descriptor op.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_before_save_write_registration",
+        "test_all_c08_serpulo_planet_generator_before_save_write_input_evidence_is_exact",
+        "test_serpulo_planet_generator_before_save_write_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_before_save_write"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorBeforeSaveWriteProof"
+    },
+    "source_serpulo_planet_generator_before_save_write_result.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_before_save_write_state",
+      "godot_symbol": "source_serpulo_planet_generator_before_save_write_result.sector",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.beforeSaveWrite(Sector)",
+      "java_expr": "    public void beforeSaveWrite(Sector sector){",
+      "rule": "The sector descriptor returned by identity.",
+      "tests": [
+        "test_c08_serpulo_planet_generator_before_save_write_registration",
+        "test_all_c08_serpulo_planet_generator_before_save_write_input_evidence_is_exact",
+        "test_serpulo_planet_generator_before_save_write_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_before_save_write"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorBeforeSaveWriteProof"
+    },
+    "source_schematic_create_steam_folder_input.tmp_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_create_steam_folder_state",
+      "godot_symbol": "source_schematic_create_steam_folder_input.tmp_directory",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.createSteamFolder(String)",
+      "java_expr": "        Fi directory = tmpDirectory.child(\"schematic_\" + id).child(\"schematic.\" + schematicExtension);",
+      "rule": "Vars.tmpDirectory path precomputed.",
+      "tests": [
+        "test_c08_schematic_create_steam_folder_registration",
+        "test_all_c08_schematic_create_steam_folder_input_evidence_is_exact",
+        "test_schematic_create_steam_folder_state",
+        "test_reference_graph_and_actual_c08_schematic_create_steam_folder"
+      ],
+      "runtime_proof": "/root/C08SchematicCreateSteamFolderProof"
+    },
+    "source_schematic_create_steam_folder_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_create_steam_folder_state",
+      "godot_symbol": "source_schematic_create_steam_folder_input.id",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.createSteamFolder(String)",
+      "java_expr": "    public Fi createSteamFolder(String id){",
+      "rule": "Steam item id, concatenated verbatim.",
+      "tests": [
+        "test_c08_schematic_create_steam_folder_registration",
+        "test_all_c08_schematic_create_steam_folder_input_evidence_is_exact",
+        "test_schematic_create_steam_folder_state",
+        "test_reference_graph_and_actual_c08_schematic_create_steam_folder"
+      ],
+      "runtime_proof": "/root/C08SchematicCreateSteamFolderProof"
+    },
+    "source_schematic_create_steam_folder_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_create_steam_folder_state",
+      "godot_symbol": "source_schematic_create_steam_folder_input.file",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.createSteamFolder(String)",
+      "java_expr": "        file.copyTo(directory);",
+      "rule": "Schematic file descriptor; identity into the copy_to op.",
+      "tests": [
+        "test_c08_schematic_create_steam_folder_registration",
+        "test_all_c08_schematic_create_steam_folder_input_evidence_is_exact",
+        "test_schematic_create_steam_folder_state",
+        "test_reference_graph_and_actual_c08_schematic_create_steam_folder"
+      ],
+      "runtime_proof": "/root/C08SchematicCreateSteamFolderProof"
+    },
+    "source_schematic_create_steam_folder_input.schematic_extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_create_steam_folder_state",
+      "godot_symbol": "source_schematic_create_steam_folder_input.schematic_extension",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.createSteamFolder(String)",
+      "java_expr": "        Fi directory = tmpDirectory.child(\"schematic_\" + id).child(\"schematic.\" + schematicExtension);",
+      "rule": "Vars.schematicExtension precomputed (\"msch\").",
+      "tests": [
+        "test_c08_schematic_create_steam_folder_registration",
+        "test_all_c08_schematic_create_steam_folder_input_evidence_is_exact",
+        "test_schematic_create_steam_folder_state",
+        "test_reference_graph_and_actual_c08_schematic_create_steam_folder"
+      ],
+      "runtime_proof": "/root/C08SchematicCreateSteamFolderProof"
+    },
+    "source_schematic_create_steam_folder_result.directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_create_steam_folder_state",
+      "godot_symbol": "source_schematic_create_steam_folder_result.directory",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.createSteamFolder(String)",
+      "java_expr": "        return directory;",
+      "rule": "The built schematic file path (the return value).",
+      "tests": [
+        "test_c08_schematic_create_steam_folder_registration",
+        "test_all_c08_schematic_create_steam_folder_input_evidence_is_exact",
+        "test_schematic_create_steam_folder_state",
+        "test_reference_graph_and_actual_c08_schematic_create_steam_folder"
+      ],
+      "runtime_proof": "/root/C08SchematicCreateSteamFolderProof"
+    },
+    "source_schematic_create_steam_folder_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_create_steam_folder_state",
+      "godot_symbol": "source_schematic_create_steam_folder_result.ops",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.createSteamFolder(String)",
+      "java_expr": "        file.copyTo(directory);",
+      "rule": "One copy_to descriptor op.",
+      "tests": [
+        "test_c08_schematic_create_steam_folder_registration",
+        "test_all_c08_schematic_create_steam_folder_input_evidence_is_exact",
+        "test_schematic_create_steam_folder_state",
+        "test_reference_graph_and_actual_c08_schematic_create_steam_folder"
+      ],
+      "runtime_proof": "/root/C08SchematicCreateSteamFolderProof"
+    },
+    "source_schematic_create_steam_preview_input.tmp_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_create_steam_preview_state",
+      "godot_symbol": "source_schematic_create_steam_preview_input.tmp_directory",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.createSteamPreview(String)",
+      "java_expr": "        Fi preview = tmpDirectory.child(\"schematic_preview_\" + id + \".png\");",
+      "rule": "Vars.tmpDirectory path precomputed.",
+      "tests": [
+        "test_c08_schematic_create_steam_preview_registration",
+        "test_all_c08_schematic_create_steam_preview_input_evidence_is_exact",
+        "test_schematic_create_steam_preview_state",
+        "test_reference_graph_and_actual_c08_schematic_create_steam_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicCreateSteamPreviewProof"
+    },
+    "source_schematic_create_steam_preview_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_create_steam_preview_state",
+      "godot_symbol": "source_schematic_create_steam_preview_input.id",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.createSteamPreview(String)",
+      "java_expr": "    public Fi createSteamPreview(String id){",
+      "rule": "Steam item id, concatenated verbatim.",
+      "tests": [
+        "test_c08_schematic_create_steam_preview_registration",
+        "test_all_c08_schematic_create_steam_preview_input_evidence_is_exact",
+        "test_schematic_create_steam_preview_state",
+        "test_reference_graph_and_actual_c08_schematic_create_steam_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicCreateSteamPreviewProof"
+    },
+    "source_schematic_create_steam_preview_input.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_create_steam_preview_state",
+      "godot_symbol": "source_schematic_create_steam_preview_input.schematic",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.createSteamPreview(String)",
+      "java_expr": "        schematics.savePreview(this, preview);",
+      "rule": "This schematic descriptor; identity into the save_preview op.",
+      "tests": [
+        "test_c08_schematic_create_steam_preview_registration",
+        "test_all_c08_schematic_create_steam_preview_input_evidence_is_exact",
+        "test_schematic_create_steam_preview_state",
+        "test_reference_graph_and_actual_c08_schematic_create_steam_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicCreateSteamPreviewProof"
+    },
+    "source_schematic_create_steam_preview_result.preview": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_create_steam_preview_state",
+      "godot_symbol": "source_schematic_create_steam_preview_result.preview",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.createSteamPreview(String)",
+      "java_expr": "        return preview;",
+      "rule": "The built preview path (the return value).",
+      "tests": [
+        "test_c08_schematic_create_steam_preview_registration",
+        "test_all_c08_schematic_create_steam_preview_input_evidence_is_exact",
+        "test_schematic_create_steam_preview_state",
+        "test_reference_graph_and_actual_c08_schematic_create_steam_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicCreateSteamPreviewProof"
+    },
+    "source_schematic_create_steam_preview_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_create_steam_preview_state",
+      "godot_symbol": "source_schematic_create_steam_preview_result.ops",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.createSteamPreview(String)",
+      "java_expr": "        schematics.savePreview(this, preview);",
+      "rule": "One save_preview descriptor op.",
+      "tests": [
+        "test_c08_schematic_create_steam_preview_registration",
+        "test_all_c08_schematic_create_steam_preview_input_evidence_is_exact",
+        "test_schematic_create_steam_preview_state",
+        "test_reference_graph_and_actual_c08_schematic_create_steam_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicCreateSteamPreviewProof"
+    },
+    "source_map_create_steam_folder_input.tmp_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_create_steam_folder_state",
+      "godot_symbol": "source_map_create_steam_folder_input.tmp_directory",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.createSteamFolder(String)",
+      "java_expr": "        Fi mapFile = tmpDirectory.child(\"map_\" + id).child(\"map.msav\");",
+      "rule": "Vars.tmpDirectory path precomputed.",
+      "tests": [
+        "test_c08_map_create_steam_folder_registration",
+        "test_all_c08_map_create_steam_folder_input_evidence_is_exact",
+        "test_map_create_steam_folder_state",
+        "test_reference_graph_and_actual_c08_map_create_steam_folder"
+      ],
+      "runtime_proof": "/root/C08MapCreateSteamFolderProof"
+    },
+    "source_map_create_steam_folder_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_create_steam_folder_state",
+      "godot_symbol": "source_map_create_steam_folder_input.id",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.createSteamFolder(String)",
+      "java_expr": "    public Fi createSteamFolder(String id){",
+      "rule": "Steam item id, concatenated verbatim.",
+      "tests": [
+        "test_c08_map_create_steam_folder_registration",
+        "test_all_c08_map_create_steam_folder_input_evidence_is_exact",
+        "test_map_create_steam_folder_state",
+        "test_reference_graph_and_actual_c08_map_create_steam_folder"
+      ],
+      "runtime_proof": "/root/C08MapCreateSteamFolderProof"
+    },
+    "source_map_create_steam_folder_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_create_steam_folder_state",
+      "godot_symbol": "source_map_create_steam_folder_input.file",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.createSteamFolder(String)",
+      "java_expr": "        file.copyTo(mapFile);",
+      "rule": "Map file descriptor; identity into the copy_to op.",
+      "tests": [
+        "test_c08_map_create_steam_folder_registration",
+        "test_all_c08_map_create_steam_folder_input_evidence_is_exact",
+        "test_map_create_steam_folder_state",
+        "test_reference_graph_and_actual_c08_map_create_steam_folder"
+      ],
+      "runtime_proof": "/root/C08MapCreateSteamFolderProof"
+    },
+    "source_map_create_steam_folder_result.parent": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_create_steam_folder_state",
+      "godot_symbol": "source_map_create_steam_folder_result.parent",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.createSteamFolder(String)",
+      "java_expr": "        return mapFile.parent();",
+      "rule": "The parent directory path (the return value).",
+      "tests": [
+        "test_c08_map_create_steam_folder_registration",
+        "test_all_c08_map_create_steam_folder_input_evidence_is_exact",
+        "test_map_create_steam_folder_state",
+        "test_reference_graph_and_actual_c08_map_create_steam_folder"
+      ],
+      "runtime_proof": "/root/C08MapCreateSteamFolderProof"
+    },
+    "source_map_create_steam_folder_result.map_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_create_steam_folder_state",
+      "godot_symbol": "source_map_create_steam_folder_result.map_file",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.createSteamFolder(String)",
+      "java_expr": "        Fi mapFile = tmpDirectory.child(\"map_\" + id).child(\"map.msav\");",
+      "rule": "The built map file path, copy destination.",
+      "tests": [
+        "test_c08_map_create_steam_folder_registration",
+        "test_all_c08_map_create_steam_folder_input_evidence_is_exact",
+        "test_map_create_steam_folder_state",
+        "test_reference_graph_and_actual_c08_map_create_steam_folder"
+      ],
+      "runtime_proof": "/root/C08MapCreateSteamFolderProof"
+    },
+    "source_map_create_steam_folder_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_create_steam_folder_state",
+      "godot_symbol": "source_map_create_steam_folder_result.ops",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.createSteamFolder(String)",
+      "java_expr": "        file.copyTo(mapFile);",
+      "rule": "One copy_to descriptor op.",
+      "tests": [
+        "test_c08_map_create_steam_folder_registration",
+        "test_all_c08_map_create_steam_folder_input_evidence_is_exact",
+        "test_map_create_steam_folder_state",
+        "test_reference_graph_and_actual_c08_map_create_steam_folder"
+      ],
+      "runtime_proof": "/root/C08MapCreateSteamFolderProof"
+    },
+    "source_map_create_steam_preview_input.map_preview_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_create_steam_preview_state",
+      "godot_symbol": "source_map_create_steam_preview_input.map_preview_directory",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.createSteamPreview(String)",
+      "java_expr": "        return Vars.mapPreviewDirectory.child((workshop && file.parent().exists() && file.parent().extEquals(\".png\") ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+      "rule": "Vars.mapPreviewDirectory path precomputed.",
+      "tests": [
+        "test_c08_map_create_steam_preview_registration",
+        "test_all_c08_map_create_steam_preview_input_evidence_is_exact",
+        "test_map_create_steam_preview_state",
+        "test_reference_graph_and_actual_c08_map_create_steam_preview"
+      ],
+      "runtime_proof": "/root/C08MapCreateSteamPreviewProof"
+    },
+    "source_map_create_steam_preview_input.workshop": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_create_steam_preview_state",
+      "godot_symbol": "source_map_create_steam_preview_input.workshop",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.createSteamPreview(String)",
+      "java_expr": "        return Vars.mapPreviewDirectory.child((workshop && file.parent().exists() && file.parent().extEquals(\".png\") ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+      "rule": "Map.workshop flag.",
+      "tests": [
+        "test_c08_map_create_steam_preview_registration",
+        "test_all_c08_map_create_steam_preview_input_evidence_is_exact",
+        "test_map_create_steam_preview_state",
+        "test_reference_graph_and_actual_c08_map_create_steam_preview"
+      ],
+      "runtime_proof": "/root/C08MapCreateSteamPreviewProof"
+    },
+    "source_map_create_steam_preview_input.file_parent_exists": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_create_steam_preview_state",
+      "godot_symbol": "source_map_create_steam_preview_input.file_parent_exists",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.createSteamPreview(String)",
+      "java_expr": "        return Vars.mapPreviewDirectory.child((workshop && file.parent().exists() && file.parent().extEquals(\".png\") ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+      "rule": "file.parent().exists() precomputed.",
+      "tests": [
+        "test_c08_map_create_steam_preview_registration",
+        "test_all_c08_map_create_steam_preview_input_evidence_is_exact",
+        "test_map_create_steam_preview_state",
+        "test_reference_graph_and_actual_c08_map_create_steam_preview"
+      ],
+      "runtime_proof": "/root/C08MapCreateSteamPreviewProof"
+    },
+    "source_map_create_steam_preview_input.file_parent_ext_png": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_create_steam_preview_state",
+      "godot_symbol": "source_map_create_steam_preview_input.file_parent_ext_png",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.createSteamPreview(String)",
+      "java_expr": "        return Vars.mapPreviewDirectory.child((workshop && file.parent().exists() && file.parent().extEquals(\".png\") ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+      "rule": "file.parent().extEquals(\".png\") precomputed.",
+      "tests": [
+        "test_c08_map_create_steam_preview_registration",
+        "test_all_c08_map_create_steam_preview_input_evidence_is_exact",
+        "test_map_create_steam_preview_state",
+        "test_reference_graph_and_actual_c08_map_create_steam_preview"
+      ],
+      "runtime_proof": "/root/C08MapCreateSteamPreviewProof"
+    },
+    "source_map_create_steam_preview_input.file_parent_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_create_steam_preview_state",
+      "godot_symbol": "source_map_create_steam_preview_input.file_parent_name",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.createSteamPreview(String)",
+      "java_expr": "        return Vars.mapPreviewDirectory.child((workshop && file.parent().exists() && file.parent().extEquals(\".png\") ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+      "rule": "file.parent().name() precomputed.",
+      "tests": [
+        "test_c08_map_create_steam_preview_registration",
+        "test_all_c08_map_create_steam_preview_input_evidence_is_exact",
+        "test_map_create_steam_preview_state",
+        "test_reference_graph_and_actual_c08_map_create_steam_preview"
+      ],
+      "runtime_proof": "/root/C08MapCreateSteamPreviewProof"
+    },
+    "source_map_create_steam_preview_input.file_name_without_extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_create_steam_preview_state",
+      "godot_symbol": "source_map_create_steam_preview_input.file_name_without_extension",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.createSteamPreview(String)",
+      "java_expr": "        return Vars.mapPreviewDirectory.child((workshop && file.parent().exists() && file.parent().extEquals(\".png\") ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+      "rule": "file.nameWithoutExtension() precomputed.",
+      "tests": [
+        "test_c08_map_create_steam_preview_registration",
+        "test_all_c08_map_create_steam_preview_input_evidence_is_exact",
+        "test_map_create_steam_preview_state",
+        "test_reference_graph_and_actual_c08_map_create_steam_preview"
+      ],
+      "runtime_proof": "/root/C08MapCreateSteamPreviewProof"
+    },
+    "source_map_create_steam_preview_result.preview": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_create_steam_preview_state",
+      "godot_symbol": "source_map_create_steam_preview_result.preview",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.createSteamPreview(String)",
+      "java_expr": "        return Vars.mapPreviewDirectory.child((workshop && file.parent().exists() && file.parent().extEquals(\".png\") ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+      "rule": "The built preview path (the return value), via the previewFile sibling.",
+      "tests": [
+        "test_c08_map_create_steam_preview_registration",
+        "test_all_c08_map_create_steam_preview_input_evidence_is_exact",
+        "test_map_create_steam_preview_state",
+        "test_reference_graph_and_actual_c08_map_create_steam_preview"
+      ],
+      "runtime_proof": "/root/C08MapCreateSteamPreviewProof"
+    },
+    "source_map_create_steam_preview_result.parent_name_used": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_create_steam_preview_state",
+      "godot_symbol": "source_map_create_steam_preview_result.parent_name_used",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.createSteamPreview(String)",
+      "java_expr": "        return Vars.mapPreviewDirectory.child((workshop && file.parent().exists() && file.parent().extEquals(\".png\") ? file.parent().name() : file.nameWithoutExtension()) + \"_v2.png\");",
+      "rule": "True exactly when the parent-name ternary leg fired.",
+      "tests": [
+        "test_c08_map_create_steam_preview_registration",
+        "test_all_c08_map_create_steam_preview_input_evidence_is_exact",
+        "test_map_create_steam_preview_state",
+        "test_reference_graph_and_actual_c08_map_create_steam_preview"
+      ],
+      "runtime_proof": "/root/C08MapCreateSteamPreviewProof"
+    },
+    "source_map_pre_publish_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_pre_publish_state",
+      "godot_symbol": "source_map_pre_publish_input.tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.prePublish()",
+      "java_expr": "        tags.put(\"author\", player.name);",
+      "rule": "Map tags descriptor; copied, never mutated.",
+      "tests": [
+        "test_c08_map_pre_publish_registration",
+        "test_all_c08_map_pre_publish_input_evidence_is_exact",
+        "test_map_pre_publish_state",
+        "test_reference_graph_and_actual_c08_map_pre_publish"
+      ],
+      "runtime_proof": "/root/C08MapPrePublishProof"
+    },
+    "source_map_pre_publish_input.editor_tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_pre_publish_state",
+      "godot_symbol": "source_map_pre_publish_input.editor_tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.prePublish()",
+      "java_expr": "        editor.tags.put(\"author\", player.name);",
+      "rule": "Editor tags descriptor; copied, never mutated.",
+      "tests": [
+        "test_c08_map_pre_publish_registration",
+        "test_all_c08_map_pre_publish_input_evidence_is_exact",
+        "test_map_pre_publish_state",
+        "test_reference_graph_and_actual_c08_map_pre_publish"
+      ],
+      "runtime_proof": "/root/C08MapPrePublishProof"
+    },
+    "source_map_pre_publish_input.player_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_pre_publish_state",
+      "godot_symbol": "source_map_pre_publish_input.player_name",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.prePublish()",
+      "java_expr": "        tags.put(\"author\", player.name);",
+      "rule": "player.name precomputed.",
+      "tests": [
+        "test_c08_map_pre_publish_registration",
+        "test_all_c08_map_pre_publish_input_evidence_is_exact",
+        "test_map_pre_publish_state",
+        "test_reference_graph_and_actual_c08_map_pre_publish"
+      ],
+      "runtime_proof": "/root/C08MapPrePublishProof"
+    },
+    "source_map_pre_publish_result.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_pre_publish_state",
+      "godot_symbol": "source_map_pre_publish_result.tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.prePublish()",
+      "java_expr": "        tags.put(\"author\", player.name);",
+      "rule": "Tags copy with author put.",
+      "tests": [
+        "test_c08_map_pre_publish_registration",
+        "test_all_c08_map_pre_publish_input_evidence_is_exact",
+        "test_map_pre_publish_state",
+        "test_reference_graph_and_actual_c08_map_pre_publish"
+      ],
+      "runtime_proof": "/root/C08MapPrePublishProof"
+    },
+    "source_map_pre_publish_result.editor_tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_pre_publish_state",
+      "godot_symbol": "source_map_pre_publish_result.editor_tags",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.prePublish()",
+      "java_expr": "        editor.tags.put(\"author\", player.name);",
+      "rule": "Editor tags copy with author put.",
+      "tests": [
+        "test_c08_map_pre_publish_registration",
+        "test_all_c08_map_pre_publish_input_evidence_is_exact",
+        "test_map_pre_publish_state",
+        "test_reference_graph_and_actual_c08_map_pre_publish"
+      ],
+      "runtime_proof": "/root/C08MapPrePublishProof"
+    },
+    "source_map_pre_publish_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_pre_publish_state",
+      "godot_symbol": "source_map_pre_publish_result.ops",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.prePublish()",
+      "java_expr": "        ui.editor.save();",
+      "rule": "Descriptor ops in Java order.",
+      "tests": [
+        "test_c08_map_pre_publish_registration",
+        "test_all_c08_map_pre_publish_input_evidence_is_exact",
+        "test_map_pre_publish_state",
+        "test_reference_graph_and_actual_c08_map_pre_publish"
+      ],
+      "runtime_proof": "/root/C08MapPrePublishProof"
+    },
+    "source_map_pre_publish_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_pre_publish_state",
+      "godot_symbol": "source_map_pre_publish_result.result",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.prePublish()",
+      "java_expr": "        return true;",
+      "rule": "Always true.",
+      "tests": [
+        "test_c08_map_pre_publish_registration",
+        "test_all_c08_map_pre_publish_input_evidence_is_exact",
+        "test_map_pre_publish_state",
+        "test_reference_graph_and_actual_c08_map_pre_publish"
+      ],
+      "runtime_proof": "/root/C08MapPrePublishProof"
+    },
+    "source_loaded_mod_pre_publish_input.is_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_pre_publish_state",
+      "godot_symbol": "source_loaded_mod_pre_publish_input.is_directory",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.prePublish()",
+      "java_expr": "            if(!file.isDirectory()){",
+      "rule": "file.isDirectory() precomputed.",
+      "tests": [
+        "test_c08_loaded_mod_pre_publish_registration",
+        "test_all_c08_loaded_mod_pre_publish_input_evidence_is_exact",
+        "test_loaded_mod_pre_publish_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_pre_publish"
+      ],
+      "runtime_proof": "/root/C08LoadedModPrePublishProof"
+    },
+    "source_loaded_mod_pre_publish_input.preview_exists": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_pre_publish_state",
+      "godot_symbol": "source_loaded_mod_pre_publish_input.preview_exists",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.prePublish()",
+      "java_expr": "            if(!file.child(\"preview.png\").exists()){",
+      "rule": "file.child(\"preview.png\").exists() precomputed.",
+      "tests": [
+        "test_c08_loaded_mod_pre_publish_registration",
+        "test_all_c08_loaded_mod_pre_publish_input_evidence_is_exact",
+        "test_loaded_mod_pre_publish_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_pre_publish"
+      ],
+      "runtime_proof": "/root/C08LoadedModPrePublishProof"
+    },
+    "source_loaded_mod_pre_publish_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_pre_publish_state",
+      "godot_symbol": "source_loaded_mod_pre_publish_result.result",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.prePublish()",
+      "java_expr": "            return true;",
+      "rule": "Publish allowed exactly when both guards pass.",
+      "tests": [
+        "test_c08_loaded_mod_pre_publish_registration",
+        "test_all_c08_loaded_mod_pre_publish_input_evidence_is_exact",
+        "test_loaded_mod_pre_publish_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_pre_publish"
+      ],
+      "runtime_proof": "/root/C08LoadedModPrePublishProof"
+    },
+    "source_loaded_mod_pre_publish_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_pre_publish_state",
+      "godot_symbol": "source_loaded_mod_pre_publish_result.ops",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.prePublish()",
+      "java_expr": "                ui.showErrorMessage(\"@mod.folder.missing\");",
+      "rule": "Zero or one show_error descriptor op.",
+      "tests": [
+        "test_c08_loaded_mod_pre_publish_registration",
+        "test_all_c08_loaded_mod_pre_publish_input_evidence_is_exact",
+        "test_loaded_mod_pre_publish_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_pre_publish"
+      ],
+      "runtime_proof": "/root/C08LoadedModPrePublishProof"
+    },
+    "source_loaded_mod_pre_publish_result.preview_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_pre_publish_state",
+      "godot_symbol": "source_loaded_mod_pre_publish_result.preview_evaluated",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "LoadedMod.prePublish()",
+      "java_expr": "            if(!file.child(\"preview.png\").exists()){",
+      "rule": "False when the directory guard short-circuits.",
+      "tests": [
+        "test_c08_loaded_mod_pre_publish_registration",
+        "test_all_c08_loaded_mod_pre_publish_input_evidence_is_exact",
+        "test_loaded_mod_pre_publish_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_pre_publish"
+      ],
+      "runtime_proof": "/root/C08LoadedModPrePublishProof"
+    },
+    "source_sector_save_info_input.planet_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_save_info_state",
+      "godot_symbol": "source_sector_save_info_input.planet_name",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.saveInfo()",
+      "java_expr": "        Core.settings.putJson(planet.name + \"-s-\" + id + \"-info\", info);",
+      "rule": "planet.name precomputed.",
+      "tests": [
+        "test_c08_sector_save_info_registration",
+        "test_all_c08_sector_save_info_input_evidence_is_exact",
+        "test_sector_save_info_state",
+        "test_reference_graph_and_actual_c08_sector_save_info"
+      ],
+      "runtime_proof": "/root/C08SectorSaveInfoProof"
+    },
+    "source_sector_save_info_input.sector_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_save_info_state",
+      "godot_symbol": "source_sector_save_info_input.sector_id",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.saveInfo()",
+      "java_expr": "        Core.settings.putJson(planet.name + \"-s-\" + id + \"-info\", info);",
+      "rule": "Sector id.",
+      "tests": [
+        "test_c08_sector_save_info_registration",
+        "test_all_c08_sector_save_info_input_evidence_is_exact",
+        "test_sector_save_info_state",
+        "test_reference_graph_and_actual_c08_sector_save_info"
+      ],
+      "runtime_proof": "/root/C08SectorSaveInfoProof"
+    },
+    "source_sector_save_info_input.info": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_save_info_state",
+      "godot_symbol": "source_sector_save_info_input.info",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.saveInfo()",
+      "java_expr": "        Core.settings.putJson(planet.name + \"-s-\" + id + \"-info\", info);",
+      "rule": "SectorInfo descriptor; identity into the put_json op.",
+      "tests": [
+        "test_c08_sector_save_info_registration",
+        "test_all_c08_sector_save_info_input_evidence_is_exact",
+        "test_sector_save_info_state",
+        "test_reference_graph_and_actual_c08_sector_save_info"
+      ],
+      "runtime_proof": "/root/C08SectorSaveInfoProof"
+    },
+    "source_sector_save_info_result.settings_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_save_info_state",
+      "godot_symbol": "source_sector_save_info_result.settings_ops",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.saveInfo()",
+      "java_expr": "        Core.settings.putJson(planet.name + \"-s-\" + id + \"-info\", info);",
+      "rule": "One put_json descriptor op.",
+      "tests": [
+        "test_c08_sector_save_info_registration",
+        "test_all_c08_sector_save_info_input_evidence_is_exact",
+        "test_sector_save_info_state",
+        "test_reference_graph_and_actual_c08_sector_save_info"
+      ],
+      "runtime_proof": "/root/C08SectorSaveInfoProof"
+    },
+    "source_sector_load_info_input.planet_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_load_info_state",
+      "godot_symbol": "source_sector_load_info_input.planet_name",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.loadInfo()",
+      "java_expr": "        info = Core.settings.getJson(planet.name + \"-s-\" + id + \"-info\", SectorInfo.class, SectorInfo::new);",
+      "rule": "planet.name precomputed.",
+      "tests": [
+        "test_c08_sector_load_info_registration",
+        "test_all_c08_sector_load_info_input_evidence_is_exact",
+        "test_sector_load_info_state",
+        "test_reference_graph_and_actual_c08_sector_load_info"
+      ],
+      "runtime_proof": "/root/C08SectorLoadInfoProof"
+    },
+    "source_sector_load_info_input.sector_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_load_info_state",
+      "godot_symbol": "source_sector_load_info_input.sector_id",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.loadInfo()",
+      "java_expr": "        info = Core.settings.getJson(planet.name + \"-s-\" + id + \"-info\", SectorInfo.class, SectorInfo::new);",
+      "rule": "Sector id.",
+      "tests": [
+        "test_c08_sector_load_info_registration",
+        "test_all_c08_sector_load_info_input_evidence_is_exact",
+        "test_sector_load_info_state",
+        "test_reference_graph_and_actual_c08_sector_load_info"
+      ],
+      "runtime_proof": "/root/C08SectorLoadInfoProof"
+    },
+    "source_sector_load_info_input.loaded_info": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_load_info_state",
+      "godot_symbol": "source_sector_load_info_input.loaded_info",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.loadInfo()",
+      "java_expr": "        if(info.resources.contains(Blocks.water)){",
+      "rule": "Loaded SectorInfo descriptor with resources entries; never mutated.",
+      "tests": [
+        "test_c08_sector_load_info_registration",
+        "test_all_c08_sector_load_info_input_evidence_is_exact",
+        "test_sector_load_info_state",
+        "test_reference_graph_and_actual_c08_sector_load_info"
+      ],
+      "runtime_proof": "/root/C08SectorLoadInfoProof"
+    },
+    "source_sector_load_info_result.info": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_load_info_state",
+      "godot_symbol": "source_sector_load_info_result.info",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.loadInfo()",
+      "java_expr": "            info.resources.add(Liquids.water);",
+      "rule": "Info copy with the water fix and null filter applied.",
+      "tests": [
+        "test_c08_sector_load_info_registration",
+        "test_all_c08_sector_load_info_input_evidence_is_exact",
+        "test_sector_load_info_state",
+        "test_reference_graph_and_actual_c08_sector_load_info"
+      ],
+      "runtime_proof": "/root/C08SectorLoadInfoProof"
+    },
+    "source_sector_load_info_result.settings_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_load_info_state",
+      "godot_symbol": "source_sector_load_info_result.settings_ops",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.loadInfo()",
+      "java_expr": "        info = Core.settings.getJson(planet.name + \"-s-\" + id + \"-info\", SectorInfo.class, SectorInfo::new);",
+      "rule": "One get_json descriptor op.",
+      "tests": [
+        "test_c08_sector_load_info_registration",
+        "test_all_c08_sector_load_info_input_evidence_is_exact",
+        "test_sector_load_info_state",
+        "test_reference_graph_and_actual_c08_sector_load_info"
+      ],
+      "runtime_proof": "/root/C08SectorLoadInfoProof"
+    },
+    "source_tantros_planet_generator_add_weather_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_add_weather_state",
+      "godot_symbol": "source_tantros_planet_generator_add_weather_input.sector",
+      "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+      "java_method": "TantrosPlanetGenerator.addWeather(Sector, Rules)",
+      "java_expr": "    public void addWeather(Sector sector, Rules rules){",
+      "rule": "Sector descriptor; identity passthrough.",
+      "tests": [
+        "test_c08_tantros_planet_generator_add_weather_registration",
+        "test_all_c08_tantros_planet_generator_add_weather_input_evidence_is_exact",
+        "test_tantros_planet_generator_add_weather_state",
+        "test_reference_graph_and_actual_c08_tantros_planet_generator_add_weather"
+      ],
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorAddWeatherProof"
+    },
+    "source_tantros_planet_generator_add_weather_input.rules": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_add_weather_state",
+      "godot_symbol": "source_tantros_planet_generator_add_weather_input.rules",
+      "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+      "java_method": "TantrosPlanetGenerator.addWeather(Sector, Rules)",
+      "java_expr": "    public void addWeather(Sector sector, Rules rules){",
+      "rule": "Rules descriptor; identity passthrough.",
+      "tests": [
+        "test_c08_tantros_planet_generator_add_weather_registration",
+        "test_all_c08_tantros_planet_generator_add_weather_input_evidence_is_exact",
+        "test_tantros_planet_generator_add_weather_state",
+        "test_reference_graph_and_actual_c08_tantros_planet_generator_add_weather"
+      ],
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorAddWeatherProof"
+    },
+    "source_tantros_planet_generator_add_weather_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_add_weather_state",
+      "godot_symbol": "source_tantros_planet_generator_add_weather_result.ops",
+      "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+      "java_method": "TantrosPlanetGenerator.addWeather(Sector, Rules)",
+      "java_expr": "        //no weather... yet",
+      "rule": "Always a fresh empty Array: no weather yet.",
+      "tests": [
+        "test_c08_tantros_planet_generator_add_weather_registration",
+        "test_all_c08_tantros_planet_generator_add_weather_input_evidence_is_exact",
+        "test_tantros_planet_generator_add_weather_state",
+        "test_reference_graph_and_actual_c08_tantros_planet_generator_add_weather"
+      ],
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorAddWeatherProof"
+    },
+    "source_tantros_planet_generator_add_weather_result.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_add_weather_state",
+      "godot_symbol": "source_tantros_planet_generator_add_weather_result.sector",
+      "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+      "java_method": "TantrosPlanetGenerator.addWeather(Sector, Rules)",
+      "java_expr": "    public void addWeather(Sector sector, Rules rules){",
+      "rule": "The sector descriptor returned by identity.",
+      "tests": [
+        "test_c08_tantros_planet_generator_add_weather_registration",
+        "test_all_c08_tantros_planet_generator_add_weather_input_evidence_is_exact",
+        "test_tantros_planet_generator_add_weather_state",
+        "test_reference_graph_and_actual_c08_tantros_planet_generator_add_weather"
+      ],
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorAddWeatherProof"
+    },
+    "source_tantros_planet_generator_add_weather_result.rules": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_add_weather_state",
+      "godot_symbol": "source_tantros_planet_generator_add_weather_result.rules",
+      "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+      "java_method": "TantrosPlanetGenerator.addWeather(Sector, Rules)",
+      "java_expr": "    public void addWeather(Sector sector, Rules rules){",
+      "rule": "The rules descriptor returned by identity.",
+      "tests": [
+        "test_c08_tantros_planet_generator_add_weather_registration",
+        "test_all_c08_tantros_planet_generator_add_weather_input_evidence_is_exact",
+        "test_tantros_planet_generator_add_weather_state",
+        "test_reference_graph_and_actual_c08_tantros_planet_generator_add_weather"
+      ],
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorAddWeatherProof"
     }
   },
   "version": 1

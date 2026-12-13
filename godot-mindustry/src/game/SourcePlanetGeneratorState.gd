@@ -1,6 +1,15 @@
 extends RefCounted
 class_name SourcePlanetGeneratorState
 
+# PlanetGenerator.beforeSaveWrite(Sector) (N2757, PlanetGenerator.java:42-44):
+# Empty base-class hook. Frame: sector identity
+# passthrough (null included), ops always a fresh
+# empty Array. Before getLockedText (Java 46) in
+# Java order -- now the first function in this
+# file (the getLockedText header note is stale).
+static func source_planet_generator_before_save_write_state(sector: Variant) -> Dictionary:
+	return {"ops": [], "sector": sector}
+
 # PlanetGenerator.getLockedText(Sector, StringBuilder) (N2657, PlanetGenerator.java:46-47):
 #     public void getLockedText(Sector hovered, StringBuilder out){
 #         out.append("[gray]").append(Iconc.lock).append(" ").append(Core.bundle.get("locked"));
@@ -315,6 +324,14 @@ static func source_asteroid_generator_get_sector_size_state() -> Dictionary:
 static func source_erekir_planet_generator_get_size_scl_state() -> Dictionary:
 	return {"size_scl": 2568.0}
 
+# SerpuloPlanetGenerator.beforeSaveWrite(Sector) (N2757, SerpuloPlanetGenerator.java:82-84):
+# Frame: sector identity passthrough plus one
+# reload_mesh_async descriptor op (the planet mesh
+# reload body is not ported). Before isEmissive
+# (Java 87) in Java order.
+static func source_serpulo_planet_generator_before_save_write_state(sector: Variant) -> Dictionary:
+	return {"ops": [{"op": "reload_mesh_async"}], "sector": sector}
+
 # SerpuloPlanetGenerator.isEmissive() (N2594, SerpuloPlanetGenerator.java:87-89):
 #     public boolean isEmissive(){
 #         return true;
@@ -456,6 +473,14 @@ static func source_tantros_planet_generator_get_height_state() -> Dictionary:
 # Tantros getHeight in Java order.
 static func source_tantros_planet_generator_get_size_scl_state() -> Dictionary:
 	return {"size_scl": 2000.0}
+
+# TantrosPlanetGenerator.addWeather(Sector, Rules) (N2757, TantrosPlanetGenerator.java:44-46):
+# Empty override hook. Frame: sector and rules
+# identity passthrough (nulls included), ops
+# always a fresh empty Array. After getSizeScl
+# (Java 39) in Java order.
+static func source_tantros_planet_generator_add_weather_state(sector: Variant, rules: Variant) -> Dictionary:
+	return {"ops": [], "sector": sector, "rules": rules}
 
 # BasicGenerator.median(int) (N2725, BasicGenerator.java:44-46):
 # delegate with percentile exactly 0.5.
