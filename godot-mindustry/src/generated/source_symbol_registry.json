@@ -284553,6 +284553,614 @@
         "test_reference_graph_and_actual_c08_content_parser_field_opt"
       ],
       "runtime_proof": "/root/C08ContentParserFieldOptProof"
+    },
+    "source_weather_create_input.weather": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_state",
+      "godot_symbol": "source_weather_create_input.weather",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.create()",
+      "java_expr": "    public WeatherState create(){",
+      "rule": "Weather descriptor; identity into the entity.",
+      "tests": [
+        "test_c08_weather_create_registration",
+        "test_all_c08_weather_create_input_evidence_is_exact",
+        "test_weather_create_state",
+        "test_reference_graph_and_actual_c08_weather_create"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateProof"
+    },
+    "source_weather_create_input.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_state",
+      "godot_symbol": "source_weather_create_input.duration",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.create()",
+      "java_expr": "        return create(intensity, duration);",
+      "rule": "Weather.duration field precomputed (Weather.java:55-57 delegate leg).",
+      "tests": [
+        "test_c08_weather_create_registration",
+        "test_all_c08_weather_create_input_evidence_is_exact",
+        "test_weather_create_state",
+        "test_reference_graph_and_actual_c08_weather_create"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateProof"
+    },
+    "source_weather_create_input.entity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_state",
+      "godot_symbol": "source_weather_create_input.entity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.create()",
+      "java_expr": "        WeatherState entity = type.get();",
+      "rule": "Entity descriptor {intensity, life, wind} precomputed; mutated and returned by identity.",
+      "tests": [
+        "test_c08_weather_create_registration",
+        "test_all_c08_weather_create_input_evidence_is_exact",
+        "test_weather_create_state",
+        "test_reference_graph_and_actual_c08_weather_create"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateProof"
+    },
+    "source_weather_create_result.entity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_state",
+      "godot_symbol": "source_weather_create_result.entity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.create()",
+      "java_expr": "        return create(1f);",
+      "rule": "The created entity descriptor, by identity.",
+      "tests": [
+        "test_c08_weather_create_registration",
+        "test_all_c08_weather_create_input_evidence_is_exact",
+        "test_weather_create_state",
+        "test_reference_graph_and_actual_c08_weather_create"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateProof"
+    },
+    "source_weather_create_result.entity_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_state",
+      "godot_symbol": "source_weather_create_result.entity_ops",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.create()",
+      "java_expr": "        entity.add();",
+      "rule": "Init/add descriptor ops in Java order.",
+      "tests": [
+        "test_c08_weather_create_registration",
+        "test_all_c08_weather_create_input_evidence_is_exact",
+        "test_weather_create_state",
+        "test_reference_graph_and_actual_c08_weather_create"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateProof"
+    },
+    "source_weather_create_intensity_input.weather": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_intensity_state",
+      "godot_symbol": "source_weather_create_intensity_input.weather",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.create(float)",
+      "java_expr": "    public WeatherState create(float intensity){",
+      "rule": "Weather descriptor; identity into the entity.",
+      "tests": [
+        "test_c08_weather_create_intensity_registration",
+        "test_all_c08_weather_create_intensity_input_evidence_is_exact",
+        "test_weather_create_intensity_state",
+        "test_reference_graph_and_actual_c08_weather_create_intensity"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateIntensityProof"
+    },
+    "source_weather_create_intensity_input.intensity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_intensity_state",
+      "godot_symbol": "source_weather_create_intensity_input.intensity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.create(float)",
+      "java_expr": "        return create(intensity, duration);",
+      "rule": "Requested intensity; clamped in GD by the duration sibling.",
+      "tests": [
+        "test_c08_weather_create_intensity_registration",
+        "test_all_c08_weather_create_intensity_input_evidence_is_exact",
+        "test_weather_create_intensity_state",
+        "test_reference_graph_and_actual_c08_weather_create_intensity"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateIntensityProof"
+    },
+    "source_weather_create_intensity_input.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_intensity_state",
+      "godot_symbol": "source_weather_create_intensity_input.duration",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.create(float)",
+      "java_expr": "        return create(intensity, duration);",
+      "rule": "Weather.duration field precomputed.",
+      "tests": [
+        "test_c08_weather_create_intensity_registration",
+        "test_all_c08_weather_create_intensity_input_evidence_is_exact",
+        "test_weather_create_intensity_state",
+        "test_reference_graph_and_actual_c08_weather_create_intensity"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateIntensityProof"
+    },
+    "source_weather_create_intensity_input.entity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_intensity_state",
+      "godot_symbol": "source_weather_create_intensity_input.entity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.create(float)",
+      "java_expr": "        WeatherState entity = type.get();",
+      "rule": "Entity descriptor precomputed; mutated and returned by identity.",
+      "tests": [
+        "test_c08_weather_create_intensity_registration",
+        "test_all_c08_weather_create_intensity_input_evidence_is_exact",
+        "test_weather_create_intensity_state",
+        "test_reference_graph_and_actual_c08_weather_create_intensity"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateIntensityProof"
+    },
+    "source_weather_create_intensity_result.entity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_intensity_state",
+      "godot_symbol": "source_weather_create_intensity_result.entity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.create(float)",
+      "java_expr": "        return create(intensity, duration);",
+      "rule": "The created entity descriptor, by identity.",
+      "tests": [
+        "test_c08_weather_create_intensity_registration",
+        "test_all_c08_weather_create_intensity_input_evidence_is_exact",
+        "test_weather_create_intensity_state",
+        "test_reference_graph_and_actual_c08_weather_create_intensity"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateIntensityProof"
+    },
+    "source_weather_create_intensity_result.entity_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_intensity_state",
+      "godot_symbol": "source_weather_create_intensity_result.entity_ops",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.create(float)",
+      "java_expr": "        entity.add();",
+      "rule": "Init/add descriptor ops in Java order.",
+      "tests": [
+        "test_c08_weather_create_intensity_registration",
+        "test_all_c08_weather_create_intensity_input_evidence_is_exact",
+        "test_weather_create_intensity_state",
+        "test_reference_graph_and_actual_c08_weather_create_intensity"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateIntensityProof"
+    },
+    "source_weather_create_duration_input.weather": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_duration_state",
+      "godot_symbol": "source_weather_create_duration_input.weather",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.create(float, float)",
+      "java_expr": "        entity.init(this);",
+      "rule": "Weather descriptor; init(this) identity into the entity.",
+      "tests": [
+        "test_c08_weather_create_duration_registration",
+        "test_all_c08_weather_create_duration_input_evidence_is_exact",
+        "test_weather_create_duration_state",
+        "test_reference_graph_and_actual_c08_weather_create_duration"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateDurationProof"
+    },
+    "source_weather_create_duration_input.intensity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_duration_state",
+      "godot_symbol": "source_weather_create_duration_input.intensity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.create(float, float)",
+      "java_expr": "        entity.intensity(Mathf.clamp(intensity));",
+      "rule": "Requested intensity; arc Mathf.clamp(value) to [0,1] in GD, NaN propagates.",
+      "tests": [
+        "test_c08_weather_create_duration_registration",
+        "test_all_c08_weather_create_duration_input_evidence_is_exact",
+        "test_weather_create_duration_state",
+        "test_reference_graph_and_actual_c08_weather_create_duration"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateDurationProof"
+    },
+    "source_weather_create_duration_input.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_duration_state",
+      "godot_symbol": "source_weather_create_duration_input.duration",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.create(float, float)",
+      "java_expr": "        entity.life(duration);",
+      "rule": "Life duration set on the entity.",
+      "tests": [
+        "test_c08_weather_create_duration_registration",
+        "test_all_c08_weather_create_duration_input_evidence_is_exact",
+        "test_weather_create_duration_state",
+        "test_reference_graph_and_actual_c08_weather_create_duration"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateDurationProof"
+    },
+    "source_weather_create_duration_input.entity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_duration_state",
+      "godot_symbol": "source_weather_create_duration_input.entity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.create(float, float)",
+      "java_expr": "        WeatherState entity = type.get();",
+      "rule": "Entity descriptor {intensity, life, wind} precomputed (type.get()); mutated and returned by identity.",
+      "tests": [
+        "test_c08_weather_create_duration_registration",
+        "test_all_c08_weather_create_duration_input_evidence_is_exact",
+        "test_weather_create_duration_state",
+        "test_reference_graph_and_actual_c08_weather_create_duration"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateDurationProof"
+    },
+    "source_weather_create_duration_result.entity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_duration_state",
+      "godot_symbol": "source_weather_create_duration_result.entity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.create(float, float)",
+      "java_expr": "        return entity;",
+      "rule": "The created entity descriptor, by identity.",
+      "tests": [
+        "test_c08_weather_create_duration_registration",
+        "test_all_c08_weather_create_duration_input_evidence_is_exact",
+        "test_weather_create_duration_state",
+        "test_reference_graph_and_actual_c08_weather_create_duration"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateDurationProof"
+    },
+    "source_weather_create_duration_result.entity_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_duration_state",
+      "godot_symbol": "source_weather_create_duration_result.entity_ops",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.create(float, float)",
+      "java_expr": "        entity.add();",
+      "rule": "Init/add descriptor ops in Java order (intensity set, init, life set, add).",
+      "tests": [
+        "test_c08_weather_create_duration_registration",
+        "test_all_c08_weather_create_duration_input_evidence_is_exact",
+        "test_weather_create_duration_state",
+        "test_reference_graph_and_actual_c08_weather_create_duration"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateDurationProof"
+    },
+    "source_weather_instance_input.weather": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_instance_state",
+      "godot_symbol": "source_weather_instance_input.weather",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.instance()",
+      "java_expr": "        return Groups.weather.find(w -> w.weather() == this);",
+      "rule": "Weather descriptor; matched by identity (== this).",
+      "tests": [
+        "test_c08_weather_instance_registration",
+        "test_all_c08_weather_instance_input_evidence_is_exact",
+        "test_weather_instance_state",
+        "test_reference_graph_and_actual_c08_weather_instance"
+      ],
+      "runtime_proof": "/root/C08WeatherInstanceProof"
+    },
+    "source_weather_instance_input.entities": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_instance_state",
+      "godot_symbol": "source_weather_instance_input.entities",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.instance()",
+      "java_expr": "        return Groups.weather.find(w -> w.weather() == this);",
+      "rule": "Groups.weather entity descriptors in group order; find-first.",
+      "tests": [
+        "test_c08_weather_instance_registration",
+        "test_all_c08_weather_instance_input_evidence_is_exact",
+        "test_weather_instance_state",
+        "test_reference_graph_and_actual_c08_weather_instance"
+      ],
+      "runtime_proof": "/root/C08WeatherInstanceProof"
+    },
+    "source_weather_instance_result.entity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_instance_state",
+      "godot_symbol": "source_weather_instance_result.entity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.instance()",
+      "java_expr": "        return Groups.weather.find(w -> w.weather() == this);",
+      "rule": "First matching entity by identity, or null.",
+      "tests": [
+        "test_c08_weather_instance_registration",
+        "test_all_c08_weather_instance_input_evidence_is_exact",
+        "test_weather_instance_state",
+        "test_reference_graph_and_actual_c08_weather_instance"
+      ],
+      "runtime_proof": "/root/C08WeatherInstanceProof"
+    },
+    "source_weather_instance_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_instance_state",
+      "godot_symbol": "source_weather_instance_result.visited",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.instance()",
+      "java_expr": "        return Groups.weather.find(w -> w.weather() == this);",
+      "rule": "Entities examined; pins find-first short-circuit.",
+      "tests": [
+        "test_c08_weather_instance_registration",
+        "test_all_c08_weather_instance_input_evidence_is_exact",
+        "test_weather_instance_state",
+        "test_reference_graph_and_actual_c08_weather_instance"
+      ],
+      "runtime_proof": "/root/C08WeatherInstanceProof"
+    },
+    "source_weather_is_active_input.weather": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_is_active_state",
+      "godot_symbol": "source_weather_is_active_input.weather",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.isActive()",
+      "java_expr": "        return instance() != null;",
+      "rule": "Weather descriptor; identity match via the instance sibling.",
+      "tests": [
+        "test_c08_weather_is_active_registration",
+        "test_all_c08_weather_is_active_input_evidence_is_exact",
+        "test_weather_is_active_state",
+        "test_reference_graph_and_actual_c08_weather_is_active"
+      ],
+      "runtime_proof": "/root/C08WeatherIsActiveProof"
+    },
+    "source_weather_is_active_input.entities": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_is_active_state",
+      "godot_symbol": "source_weather_is_active_input.entities",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.isActive()",
+      "java_expr": "        return Groups.weather.find(w -> w.weather() == this);",
+      "rule": "Groups.weather entity descriptors (instance sibling frame).",
+      "tests": [
+        "test_c08_weather_is_active_registration",
+        "test_all_c08_weather_is_active_input_evidence_is_exact",
+        "test_weather_is_active_state",
+        "test_reference_graph_and_actual_c08_weather_is_active"
+      ],
+      "runtime_proof": "/root/C08WeatherIsActiveProof"
+    },
+    "source_weather_is_active_result.is_active": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_is_active_state",
+      "godot_symbol": "source_weather_is_active_result.is_active",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.isActive()",
+      "java_expr": "        return instance() != null;",
+      "rule": "True exactly when an instance exists.",
+      "tests": [
+        "test_c08_weather_is_active_registration",
+        "test_all_c08_weather_is_active_input_evidence_is_exact",
+        "test_weather_is_active_state",
+        "test_reference_graph_and_actual_c08_weather_is_active"
+      ],
+      "runtime_proof": "/root/C08WeatherIsActiveProof"
+    },
+    "source_weather_is_active_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_is_active_state",
+      "godot_symbol": "source_weather_is_active_result.visited",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.isActive()",
+      "java_expr": "        return Groups.weather.find(w -> w.weather() == this);",
+      "rule": "Entities examined by the instance sibling.",
+      "tests": [
+        "test_c08_weather_is_active_registration",
+        "test_all_c08_weather_is_active_input_evidence_is_exact",
+        "test_weather_is_active_state",
+        "test_reference_graph_and_actual_c08_weather_is_active"
+      ],
+      "runtime_proof": "/root/C08WeatherIsActiveProof"
+    },
+    "source_weather_remove_input.weather": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_remove_state",
+      "godot_symbol": "source_weather_remove_input.weather",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.remove()",
+      "java_expr": "        var e = instance();",
+      "rule": "Weather descriptor; identity match via the instance sibling.",
+      "tests": [
+        "test_c08_weather_remove_registration",
+        "test_all_c08_weather_remove_input_evidence_is_exact",
+        "test_weather_remove_state",
+        "test_reference_graph_and_actual_c08_weather_remove"
+      ],
+      "runtime_proof": "/root/C08WeatherRemoveProof"
+    },
+    "source_weather_remove_input.entities": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_remove_state",
+      "godot_symbol": "source_weather_remove_input.entities",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.remove()",
+      "java_expr": "        return Groups.weather.find(w -> w.weather() == this);",
+      "rule": "Groups.weather entity descriptors (instance sibling frame).",
+      "tests": [
+        "test_c08_weather_remove_registration",
+        "test_all_c08_weather_remove_input_evidence_is_exact",
+        "test_weather_remove_state",
+        "test_reference_graph_and_actual_c08_weather_remove"
+      ],
+      "runtime_proof": "/root/C08WeatherRemoveProof"
+    },
+    "source_weather_remove_result.entity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_remove_state",
+      "godot_symbol": "source_weather_remove_result.entity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.remove()",
+      "java_expr": "        var e = instance();",
+      "rule": "The instance found, or null.",
+      "tests": [
+        "test_c08_weather_remove_registration",
+        "test_all_c08_weather_remove_input_evidence_is_exact",
+        "test_weather_remove_state",
+        "test_reference_graph_and_actual_c08_weather_remove"
+      ],
+      "runtime_proof": "/root/C08WeatherRemoveProof"
+    },
+    "source_weather_remove_result.entity_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_remove_state",
+      "godot_symbol": "source_weather_remove_result.entity_ops",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.remove()",
+      "java_expr": "        if(e != null) e.remove();",
+      "rule": "One remove descriptor op when an instance exists, else empty.",
+      "tests": [
+        "test_c08_weather_remove_registration",
+        "test_all_c08_weather_remove_input_evidence_is_exact",
+        "test_weather_remove_state",
+        "test_reference_graph_and_actual_c08_weather_remove"
+      ],
+      "runtime_proof": "/root/C08WeatherRemoveProof"
+    },
+    "source_weather_remove_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_remove_state",
+      "godot_symbol": "source_weather_remove_result.visited",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.remove()",
+      "java_expr": "        return Groups.weather.find(w -> w.weather() == this);",
+      "rule": "Entities examined by the instance sibling.",
+      "tests": [
+        "test_c08_weather_remove_registration",
+        "test_all_c08_weather_remove_input_evidence_is_exact",
+        "test_weather_remove_state",
+        "test_reference_graph_and_actual_c08_weather_remove"
+      ],
+      "runtime_proof": "/root/C08WeatherRemoveProof"
+    },
+    "source_weather_create_weather_input.weather": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_weather_state",
+      "godot_symbol": "source_weather_create_weather_input.weather",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.createWeather(Weather, float, float, float, float)",
+      "java_expr": "        weather.create(intensity, duration).windVector.set(windX, windY);",
+      "rule": "Weather descriptor; create target by identity.",
+      "tests": [
+        "test_c08_weather_create_weather_registration",
+        "test_all_c08_weather_create_weather_input_evidence_is_exact",
+        "test_weather_create_weather_state",
+        "test_reference_graph_and_actual_c08_weather_create_weather"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateWeatherProof"
+    },
+    "source_weather_create_weather_input.intensity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_weather_state",
+      "godot_symbol": "source_weather_create_weather_input.intensity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.createWeather(Weather, float, float, float, float)",
+      "java_expr": "        weather.create(intensity, duration).windVector.set(windX, windY);",
+      "rule": "Requested intensity; clamped by the create sibling.",
+      "tests": [
+        "test_c08_weather_create_weather_registration",
+        "test_all_c08_weather_create_weather_input_evidence_is_exact",
+        "test_weather_create_weather_state",
+        "test_reference_graph_and_actual_c08_weather_create_weather"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateWeatherProof"
+    },
+    "source_weather_create_weather_input.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_weather_state",
+      "godot_symbol": "source_weather_create_weather_input.duration",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.createWeather(Weather, float, float, float, float)",
+      "java_expr": "        weather.create(intensity, duration).windVector.set(windX, windY);",
+      "rule": "Life duration.",
+      "tests": [
+        "test_c08_weather_create_weather_registration",
+        "test_all_c08_weather_create_weather_input_evidence_is_exact",
+        "test_weather_create_weather_state",
+        "test_reference_graph_and_actual_c08_weather_create_weather"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateWeatherProof"
+    },
+    "source_weather_create_weather_input.wind_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_weather_state",
+      "godot_symbol": "source_weather_create_weather_input.wind_x",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.createWeather(Weather, float, float, float, float)",
+      "java_expr": "        weather.create(intensity, duration).windVector.set(windX, windY);",
+      "rule": "Wind vector x set after create.",
+      "tests": [
+        "test_c08_weather_create_weather_registration",
+        "test_all_c08_weather_create_weather_input_evidence_is_exact",
+        "test_weather_create_weather_state",
+        "test_reference_graph_and_actual_c08_weather_create_weather"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateWeatherProof"
+    },
+    "source_weather_create_weather_input.wind_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_weather_state",
+      "godot_symbol": "source_weather_create_weather_input.wind_y",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.createWeather(Weather, float, float, float, float)",
+      "java_expr": "        weather.create(intensity, duration).windVector.set(windX, windY);",
+      "rule": "Wind vector y set after create.",
+      "tests": [
+        "test_c08_weather_create_weather_registration",
+        "test_all_c08_weather_create_weather_input_evidence_is_exact",
+        "test_weather_create_weather_state",
+        "test_reference_graph_and_actual_c08_weather_create_weather"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateWeatherProof"
+    },
+    "source_weather_create_weather_input.entity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_weather_state",
+      "godot_symbol": "source_weather_create_weather_input.entity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.createWeather(Weather, float, float, float, float)",
+      "java_expr": "        WeatherState entity = type.get();",
+      "rule": "Entity descriptor precomputed; mutated and returned by identity.",
+      "tests": [
+        "test_c08_weather_create_weather_registration",
+        "test_all_c08_weather_create_weather_input_evidence_is_exact",
+        "test_weather_create_weather_state",
+        "test_reference_graph_and_actual_c08_weather_create_weather"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateWeatherProof"
+    },
+    "source_weather_create_weather_result.entity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_weather_state",
+      "godot_symbol": "source_weather_create_weather_result.entity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.createWeather(Weather, float, float, float, float)",
+      "java_expr": "        weather.create(intensity, duration).windVector.set(windX, windY);",
+      "rule": "The created entity descriptor with wind set, by identity.",
+      "tests": [
+        "test_c08_weather_create_weather_registration",
+        "test_all_c08_weather_create_weather_input_evidence_is_exact",
+        "test_weather_create_weather_state",
+        "test_reference_graph_and_actual_c08_weather_create_weather"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateWeatherProof"
+    },
+    "source_weather_create_weather_result.entity_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_create_weather_state",
+      "godot_symbol": "source_weather_create_weather_result.entity_ops",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.createWeather(Weather, float, float, float, float)",
+      "java_expr": "        entity.add();",
+      "rule": "Init/add descriptor ops from the create sibling, before the wind set.",
+      "tests": [
+        "test_c08_weather_create_weather_registration",
+        "test_all_c08_weather_create_weather_input_evidence_is_exact",
+        "test_weather_create_weather_state",
+        "test_reference_graph_and_actual_c08_weather_create_weather"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateWeatherProof"
     }
   },
   "version": 1

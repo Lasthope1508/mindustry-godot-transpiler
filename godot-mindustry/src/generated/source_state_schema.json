@@ -343382,6 +343382,512 @@
       },
       "runtime_proof": "/root/C08ContentParserFieldOptProof",
       "rule": "Source-backed ContentParser.fieldOpt(Class<?>, JsonValue) state from ContentParser.java."
+    },
+    "source_weather_create_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_create_state",
+      "source_slice": "N2760",
+      "keys": {
+        "weather": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public WeatherState create(){",
+          "rule": "Weather descriptor; identity into the entity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_state"
+          ]
+        },
+        "duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        return create(intensity, duration);",
+          "rule": "Weather.duration field precomputed (Weather.java:55-57 delegate leg).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_state"
+          ]
+        },
+        "entity": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        WeatherState entity = type.get();",
+          "rule": "Entity descriptor {intensity, life, wind} precomputed; mutated and returned by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherCreateProof",
+      "rule": "Source-backed Weather.create() state."
+    },
+    "source_weather_create_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_create_state",
+      "source_slice": "N2760",
+      "keys": {
+        "entity": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        return create(1f);",
+          "rule": "The created entity descriptor, by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_state"
+          ]
+        },
+        "entity_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        entity.add();",
+          "rule": "Init/add descriptor ops in Java order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherCreateProof",
+      "rule": "Source-backed Weather.create() state."
+    },
+    "source_weather_create_intensity_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_create_intensity_state",
+      "source_slice": "N2760",
+      "keys": {
+        "weather": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public WeatherState create(float intensity){",
+          "rule": "Weather descriptor; identity into the entity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_intensity_state"
+          ]
+        },
+        "intensity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        return create(intensity, duration);",
+          "rule": "Requested intensity; clamped in GD by the duration sibling.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_intensity_state"
+          ]
+        },
+        "duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        return create(intensity, duration);",
+          "rule": "Weather.duration field precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_intensity_state"
+          ]
+        },
+        "entity": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        WeatherState entity = type.get();",
+          "rule": "Entity descriptor precomputed; mutated and returned by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_intensity_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherCreateIntensityProof",
+      "rule": "Source-backed Weather.create(float) state."
+    },
+    "source_weather_create_intensity_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_create_intensity_state",
+      "source_slice": "N2760",
+      "keys": {
+        "entity": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        return create(intensity, duration);",
+          "rule": "The created entity descriptor, by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_intensity_state"
+          ]
+        },
+        "entity_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        entity.add();",
+          "rule": "Init/add descriptor ops in Java order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_intensity_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherCreateIntensityProof",
+      "rule": "Source-backed Weather.create(float) state."
+    },
+    "source_weather_create_duration_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_create_duration_state",
+      "source_slice": "N2760",
+      "keys": {
+        "weather": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        entity.init(this);",
+          "rule": "Weather descriptor; init(this) identity into the entity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_duration_state"
+          ]
+        },
+        "intensity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        entity.intensity(Mathf.clamp(intensity));",
+          "rule": "Requested intensity; arc Mathf.clamp(value) to [0,1] in GD, NaN propagates.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_duration_state"
+          ]
+        },
+        "duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        entity.life(duration);",
+          "rule": "Life duration set on the entity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_duration_state"
+          ]
+        },
+        "entity": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        WeatherState entity = type.get();",
+          "rule": "Entity descriptor {intensity, life, wind} precomputed (type.get()); mutated and returned by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_duration_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherCreateDurationProof",
+      "rule": "Source-backed Weather.create(float, float) state."
+    },
+    "source_weather_create_duration_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_create_duration_state",
+      "source_slice": "N2760",
+      "keys": {
+        "entity": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        return entity;",
+          "rule": "The created entity descriptor, by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_duration_state"
+          ]
+        },
+        "entity_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        entity.add();",
+          "rule": "Init/add descriptor ops in Java order (intensity set, init, life set, add).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_duration_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherCreateDurationProof",
+      "rule": "Source-backed Weather.create(float, float) state."
+    },
+    "source_weather_instance_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_instance_state",
+      "source_slice": "N2760",
+      "keys": {
+        "weather": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        return Groups.weather.find(w -> w.weather() == this);",
+          "rule": "Weather descriptor; matched by identity (== this).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_instance_state"
+          ]
+        },
+        "entities": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        return Groups.weather.find(w -> w.weather() == this);",
+          "rule": "Groups.weather entity descriptors in group order; find-first.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_instance_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherInstanceProof",
+      "rule": "Source-backed Weather.instance() state."
+    },
+    "source_weather_instance_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_instance_state",
+      "source_slice": "N2760",
+      "keys": {
+        "entity": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        return Groups.weather.find(w -> w.weather() == this);",
+          "rule": "First matching entity by identity, or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_instance_state"
+          ]
+        },
+        "visited": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        return Groups.weather.find(w -> w.weather() == this);",
+          "rule": "Entities examined; pins find-first short-circuit.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_instance_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherInstanceProof",
+      "rule": "Source-backed Weather.instance() state."
+    },
+    "source_weather_is_active_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_is_active_state",
+      "source_slice": "N2760",
+      "keys": {
+        "weather": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        return instance() != null;",
+          "rule": "Weather descriptor; identity match via the instance sibling.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_is_active_state"
+          ]
+        },
+        "entities": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        return Groups.weather.find(w -> w.weather() == this);",
+          "rule": "Groups.weather entity descriptors (instance sibling frame).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_is_active_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherIsActiveProof",
+      "rule": "Source-backed Weather.isActive() state."
+    },
+    "source_weather_is_active_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_is_active_state",
+      "source_slice": "N2760",
+      "keys": {
+        "is_active": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        return instance() != null;",
+          "rule": "True exactly when an instance exists.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_is_active_state"
+          ]
+        },
+        "visited": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        return Groups.weather.find(w -> w.weather() == this);",
+          "rule": "Entities examined by the instance sibling.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_is_active_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherIsActiveProof",
+      "rule": "Source-backed Weather.isActive() state."
+    },
+    "source_weather_remove_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_remove_state",
+      "source_slice": "N2760",
+      "keys": {
+        "weather": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        var e = instance();",
+          "rule": "Weather descriptor; identity match via the instance sibling.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_remove_state"
+          ]
+        },
+        "entities": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        return Groups.weather.find(w -> w.weather() == this);",
+          "rule": "Groups.weather entity descriptors (instance sibling frame).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_remove_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherRemoveProof",
+      "rule": "Source-backed Weather.remove() state."
+    },
+    "source_weather_remove_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_remove_state",
+      "source_slice": "N2760",
+      "keys": {
+        "entity": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        var e = instance();",
+          "rule": "The instance found, or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_remove_state"
+          ]
+        },
+        "entity_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        if(e != null) e.remove();",
+          "rule": "One remove descriptor op when an instance exists, else empty.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_remove_state"
+          ]
+        },
+        "visited": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        return Groups.weather.find(w -> w.weather() == this);",
+          "rule": "Entities examined by the instance sibling.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_remove_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherRemoveProof",
+      "rule": "Source-backed Weather.remove() state."
+    },
+    "source_weather_create_weather_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_create_weather_state",
+      "source_slice": "N2760",
+      "keys": {
+        "weather": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        weather.create(intensity, duration).windVector.set(windX, windY);",
+          "rule": "Weather descriptor; create target by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_weather_state"
+          ]
+        },
+        "intensity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        weather.create(intensity, duration).windVector.set(windX, windY);",
+          "rule": "Requested intensity; clamped by the create sibling.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_weather_state"
+          ]
+        },
+        "duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        weather.create(intensity, duration).windVector.set(windX, windY);",
+          "rule": "Life duration.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_weather_state"
+          ]
+        },
+        "wind_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        weather.create(intensity, duration).windVector.set(windX, windY);",
+          "rule": "Wind vector x set after create.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_weather_state"
+          ]
+        },
+        "wind_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        weather.create(intensity, duration).windVector.set(windX, windY);",
+          "rule": "Wind vector y set after create.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_weather_state"
+          ]
+        },
+        "entity": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        WeatherState entity = type.get();",
+          "rule": "Entity descriptor precomputed; mutated and returned by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_weather_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherCreateWeatherProof",
+      "rule": "Source-backed Weather.createWeather(Weather, float, float, float, float) state."
+    },
+    "source_weather_create_weather_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_create_weather_state",
+      "source_slice": "N2760",
+      "keys": {
+        "entity": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        weather.create(intensity, duration).windVector.set(windX, windY);",
+          "rule": "The created entity descriptor with wind set, by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_weather_state"
+          ]
+        },
+        "entity_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        entity.add();",
+          "rule": "Init/add descriptor ops from the create sibling, before the wind set.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_create_weather_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherCreateWeatherProof",
+      "rule": "Source-backed Weather.createWeather(Weather, float, float, float, float) state."
     }
   },
   "version": 1

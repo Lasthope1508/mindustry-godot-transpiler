@@ -131834,6 +131834,442 @@
       ],
       "runtime_proof": "/root/C08ContentParserFieldOptProof",
       "rule": "Source-backed ContentParser.fieldOpt(Class<?>, JsonValue) state from ContentParser.java."
+    },
+    "SourceContentRegistryRuntimeState.source_weather_create_state": {
+      "status": "active",
+      "source_slice": "N2760",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "source_method": "Weather.create()",
+      "params": [
+        {
+          "name": "weather",
+          "type": "Dictionary",
+          "schema": "source_weather_create_input.weather"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "schema": "source_weather_create_input.duration"
+        },
+        {
+          "name": "entity",
+          "type": "Dictionary",
+          "schema": "source_weather_create_input.entity"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "entity",
+        "entity_ops"
+      ],
+      "tests": [
+        "test_c08_weather_create_registration",
+        "test_all_c08_weather_create_input_evidence_is_exact",
+        "test_weather_create_state",
+        "test_reference_graph_and_actual_c08_weather_create"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateProof",
+      "rule": "Source-backed Weather.create() state."
+    },
+    "SourceContentRegistryRuntimeState.source_weather_create_intensity_state": {
+      "status": "active",
+      "source_slice": "N2760",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "source_method": "Weather.create(float)",
+      "params": [
+        {
+          "name": "weather",
+          "type": "Dictionary",
+          "schema": "source_weather_create_intensity_input.weather"
+        },
+        {
+          "name": "intensity",
+          "type": "float",
+          "schema": "source_weather_create_intensity_input.intensity"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "schema": "source_weather_create_intensity_input.duration"
+        },
+        {
+          "name": "entity",
+          "type": "Dictionary",
+          "schema": "source_weather_create_intensity_input.entity"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "entity",
+        "entity_ops"
+      ],
+      "tests": [
+        "test_c08_weather_create_intensity_registration",
+        "test_all_c08_weather_create_intensity_input_evidence_is_exact",
+        "test_weather_create_intensity_state",
+        "test_reference_graph_and_actual_c08_weather_create_intensity"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateIntensityProof",
+      "rule": "Source-backed Weather.create(float) state."
+    },
+    "SourceContentRegistryRuntimeState.source_weather_create_duration_state": {
+      "status": "active",
+      "source_slice": "N2760",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "source_method": "Weather.create(float, float)",
+      "params": [
+        {
+          "name": "weather",
+          "type": "Dictionary",
+          "schema": "source_weather_create_duration_input.weather"
+        },
+        {
+          "name": "intensity",
+          "type": "float",
+          "schema": "source_weather_create_duration_input.intensity"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "schema": "source_weather_create_duration_input.duration"
+        },
+        {
+          "name": "entity",
+          "type": "Dictionary",
+          "schema": "source_weather_create_duration_input.entity"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "entity",
+        "entity_ops"
+      ],
+      "tests": [
+        "test_c08_weather_create_duration_registration",
+        "test_all_c08_weather_create_duration_input_evidence_is_exact",
+        "test_weather_create_duration_state",
+        "test_reference_graph_and_actual_c08_weather_create_duration"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateDurationProof",
+      "rule": "Source-backed Weather.create(float, float) state."
+    },
+    "SourceContentRegistryRuntimeState.source_weather_instance_state": {
+      "status": "active",
+      "source_slice": "N2760",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "source_method": "Weather.instance()",
+      "params": [
+        {
+          "name": "weather",
+          "type": "Dictionary",
+          "schema": "source_weather_instance_input.weather"
+        },
+        {
+          "name": "entities",
+          "type": "Array",
+          "schema": "source_weather_instance_input.entities"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "entity",
+        "visited"
+      ],
+      "tests": [
+        "test_c08_weather_instance_registration",
+        "test_all_c08_weather_instance_input_evidence_is_exact",
+        "test_weather_instance_state",
+        "test_reference_graph_and_actual_c08_weather_instance"
+      ],
+      "runtime_proof": "/root/C08WeatherInstanceProof",
+      "rule": "Source-backed Weather.instance() state."
+    },
+    "SourceContentRegistryRuntimeState.source_weather_is_active_state": {
+      "status": "active",
+      "source_slice": "N2760",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "source_method": "Weather.isActive()",
+      "params": [
+        {
+          "name": "weather",
+          "type": "Dictionary",
+          "schema": "source_weather_is_active_input.weather"
+        },
+        {
+          "name": "entities",
+          "type": "Array",
+          "schema": "source_weather_is_active_input.entities"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_active",
+        "visited"
+      ],
+      "tests": [
+        "test_c08_weather_is_active_registration",
+        "test_all_c08_weather_is_active_input_evidence_is_exact",
+        "test_weather_is_active_state",
+        "test_reference_graph_and_actual_c08_weather_is_active"
+      ],
+      "runtime_proof": "/root/C08WeatherIsActiveProof",
+      "rule": "Source-backed Weather.isActive() state."
+    },
+    "SourceContentRegistryRuntimeState.source_weather_remove_state": {
+      "status": "active",
+      "source_slice": "N2760",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "source_method": "Weather.remove()",
+      "params": [
+        {
+          "name": "weather",
+          "type": "Dictionary",
+          "schema": "source_weather_remove_input.weather"
+        },
+        {
+          "name": "entities",
+          "type": "Array",
+          "schema": "source_weather_remove_input.entities"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "entity",
+        "entity_ops",
+        "visited"
+      ],
+      "tests": [
+        "test_c08_weather_remove_registration",
+        "test_all_c08_weather_remove_input_evidence_is_exact",
+        "test_weather_remove_state",
+        "test_reference_graph_and_actual_c08_weather_remove"
+      ],
+      "runtime_proof": "/root/C08WeatherRemoveProof",
+      "rule": "Source-backed Weather.remove() state."
+    },
+    "SourceContentRegistryRuntimeState.source_weather_create_weather_state": {
+      "status": "active",
+      "source_slice": "N2760",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "source_method": "Weather.createWeather(Weather, float, float, float, float)",
+      "params": [
+        {
+          "name": "weather",
+          "type": "Dictionary",
+          "schema": "source_weather_create_weather_input.weather"
+        },
+        {
+          "name": "intensity",
+          "type": "float",
+          "schema": "source_weather_create_weather_input.intensity"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "schema": "source_weather_create_weather_input.duration"
+        },
+        {
+          "name": "wind_x",
+          "type": "float",
+          "schema": "source_weather_create_weather_input.wind_x"
+        },
+        {
+          "name": "wind_y",
+          "type": "float",
+          "schema": "source_weather_create_weather_input.wind_y"
+        },
+        {
+          "name": "entity",
+          "type": "Dictionary",
+          "schema": "source_weather_create_weather_input.entity"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "entity",
+        "entity_ops"
+      ],
+      "tests": [
+        "test_c08_weather_create_weather_registration",
+        "test_all_c08_weather_create_weather_input_evidence_is_exact",
+        "test_weather_create_weather_state",
+        "test_reference_graph_and_actual_c08_weather_create_weather"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateWeatherProof",
+      "rule": "Source-backed Weather.createWeather(Weather, float, float, float, float) state."
+    },
+    "SourceContentRegistryRuntimeState.source_weather_create_state; SourceContentRegistryRuntimeState.source_weather_create_intensity_state; SourceContentRegistryRuntimeState.source_weather_create_duration_state; SourceContentRegistryRuntimeState.source_weather_instance_state; SourceContentRegistryRuntimeState.source_weather_is_active_state; SourceContentRegistryRuntimeState.source_weather_remove_state; SourceContentRegistryRuntimeState.source_weather_create_weather_state": {
+      "status": "active",
+      "source_slice": "N2760",
+      "java_source": "core/src/mindustry/type/Weather.java; core/src/mindustry/type/Weather.java; core/src/mindustry/type/Weather.java; core/src/mindustry/type/Weather.java; core/src/mindustry/type/Weather.java; core/src/mindustry/type/Weather.java; core/src/mindustry/type/Weather.java",
+      "source_method": "Weather.create(); Weather.create(float); Weather.create(float, float); Weather.instance(); Weather.isActive(); Weather.remove(); Weather.createWeather(Weather, float, float, float, float)",
+      "params": [
+        {
+          "name": "weather",
+          "type": "Dictionary",
+          "schema": "source_weather_create_input.weather"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "schema": "source_weather_create_input.duration"
+        },
+        {
+          "name": "entity",
+          "type": "Dictionary",
+          "schema": "source_weather_create_input.entity"
+        },
+        {
+          "name": "weather",
+          "type": "Dictionary",
+          "schema": "source_weather_create_intensity_input.weather"
+        },
+        {
+          "name": "intensity",
+          "type": "float",
+          "schema": "source_weather_create_intensity_input.intensity"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "schema": "source_weather_create_intensity_input.duration"
+        },
+        {
+          "name": "entity",
+          "type": "Dictionary",
+          "schema": "source_weather_create_intensity_input.entity"
+        },
+        {
+          "name": "weather",
+          "type": "Dictionary",
+          "schema": "source_weather_create_duration_input.weather"
+        },
+        {
+          "name": "intensity",
+          "type": "float",
+          "schema": "source_weather_create_duration_input.intensity"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "schema": "source_weather_create_duration_input.duration"
+        },
+        {
+          "name": "entity",
+          "type": "Dictionary",
+          "schema": "source_weather_create_duration_input.entity"
+        },
+        {
+          "name": "weather",
+          "type": "Dictionary",
+          "schema": "source_weather_instance_input.weather"
+        },
+        {
+          "name": "entities",
+          "type": "Array",
+          "schema": "source_weather_instance_input.entities"
+        },
+        {
+          "name": "weather",
+          "type": "Dictionary",
+          "schema": "source_weather_is_active_input.weather"
+        },
+        {
+          "name": "entities",
+          "type": "Array",
+          "schema": "source_weather_is_active_input.entities"
+        },
+        {
+          "name": "weather",
+          "type": "Dictionary",
+          "schema": "source_weather_remove_input.weather"
+        },
+        {
+          "name": "entities",
+          "type": "Array",
+          "schema": "source_weather_remove_input.entities"
+        },
+        {
+          "name": "weather",
+          "type": "Dictionary",
+          "schema": "source_weather_create_weather_input.weather"
+        },
+        {
+          "name": "intensity",
+          "type": "float",
+          "schema": "source_weather_create_weather_input.intensity"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "schema": "source_weather_create_weather_input.duration"
+        },
+        {
+          "name": "wind_x",
+          "type": "float",
+          "schema": "source_weather_create_weather_input.wind_x"
+        },
+        {
+          "name": "wind_y",
+          "type": "float",
+          "schema": "source_weather_create_weather_input.wind_y"
+        },
+        {
+          "name": "entity",
+          "type": "Dictionary",
+          "schema": "source_weather_create_weather_input.entity"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "entity",
+        "entity_ops",
+        "entity",
+        "entity_ops",
+        "entity",
+        "entity_ops",
+        "entity",
+        "visited",
+        "is_active",
+        "visited",
+        "entity",
+        "entity_ops",
+        "visited",
+        "entity",
+        "entity_ops"
+      ],
+      "tests": [
+        "test_c08_weather_create_registration",
+        "test_all_c08_weather_create_input_evidence_is_exact",
+        "test_weather_create_state",
+        "test_reference_graph_and_actual_c08_weather_create",
+        "test_c08_weather_create_intensity_registration",
+        "test_all_c08_weather_create_intensity_input_evidence_is_exact",
+        "test_weather_create_intensity_state",
+        "test_reference_graph_and_actual_c08_weather_create_intensity",
+        "test_c08_weather_create_duration_registration",
+        "test_all_c08_weather_create_duration_input_evidence_is_exact",
+        "test_weather_create_duration_state",
+        "test_reference_graph_and_actual_c08_weather_create_duration",
+        "test_c08_weather_instance_registration",
+        "test_all_c08_weather_instance_input_evidence_is_exact",
+        "test_weather_instance_state",
+        "test_reference_graph_and_actual_c08_weather_instance",
+        "test_c08_weather_is_active_registration",
+        "test_all_c08_weather_is_active_input_evidence_is_exact",
+        "test_weather_is_active_state",
+        "test_reference_graph_and_actual_c08_weather_is_active",
+        "test_c08_weather_remove_registration",
+        "test_all_c08_weather_remove_input_evidence_is_exact",
+        "test_weather_remove_state",
+        "test_reference_graph_and_actual_c08_weather_remove",
+        "test_c08_weather_create_weather_registration",
+        "test_all_c08_weather_create_weather_input_evidence_is_exact",
+        "test_weather_create_weather_state",
+        "test_reference_graph_and_actual_c08_weather_create_weather"
+      ],
+      "runtime_proof": "/root/C08WeatherCreateProof; /root/C08WeatherCreateIntensityProof; /root/C08WeatherCreateDurationProof; /root/C08WeatherInstanceProof; /root/C08WeatherIsActiveProof; /root/C08WeatherRemoveProof; /root/C08WeatherCreateWeatherProof",
+      "rule": "Source-backed Weather.create(); Weather.create(float); Weather.create(float, float); Weather.instance(); Weather.isActive(); Weather.remove(); Weather.createWeather(Weather, float, float, float, float) state."
     }
   },
   "policy": {

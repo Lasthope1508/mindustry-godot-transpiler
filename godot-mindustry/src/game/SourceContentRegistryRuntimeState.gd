@@ -417,6 +417,55 @@ static func source_status_effect_is_hidden_state(localized_name_equals_name: boo
 static func source_unit_type_is_hidden_state(hidden: bool) -> Dictionary:
 	return {"is_hidden": hidden}
 
+# Weather.create() (N2760, Weather.java:51-53):
+# Frame: entity-frame confirmed at numbering;
+# delegate sibling create_intensity with 1.0.
+static func source_weather_create_state(weather: Dictionary, duration: float, entity: Dictionary) -> Dictionary:
+	return source_weather_create_intensity_state(weather, 1.0, duration, entity)
+
+# Weather.create(float) (N2760, Weather.java:55-57):
+# Frame: delegate sibling create_duration with
+# the field duration precomputed.
+static func source_weather_create_intensity_state(weather: Dictionary, intensity: float, duration: float, entity: Dictionary) -> Dictionary:
+	return source_weather_create_duration_state(weather, intensity, duration, entity)
+
+# Weather.create(float, float) (N2760,
+# Weather.java:59-66): Frame: entity descriptor
+# {intensity, life, wind} precomputed; clamp
+# intensity in GD (arc clamp [0,1], NaN
+# propagates); entity mutated in place and
+# returned by identity; init/add ops Java order.
+static func source_weather_create_duration_state(weather: Dictionary, intensity: float, duration: float, entity: Dictionary) -> Dictionary:
+	entity["intensity"] = intensity if is_nan(intensity) else maxf(minf(intensity, 1.0), 0.0)
+	entity["weather"] = weather
+	entity["life"] = duration
+	return {"entity": entity, "entity_ops": [{"op": "init", "weather": weather}, {"op": "add"}]}
+
+# Weather.instance() (N2760, Weather.java:69-71):
+# Frame: find-first over entity descriptors by
+# weather identity; visited pins short-circuit.
+static func source_weather_instance_state(weather: Dictionary, entities: Array) -> Dictionary:
+	var visited: int = 0
+	for entry in entities:
+		visited += 1
+		if entry is Dictionary and is_same(entry.get("weather"), weather):
+			return {"entity": entry, "visited": visited}
+	return {"entity": null, "visited": visited}
+
+# Weather.isActive() (N2760, Weather.java:73-75):
+# Frame: delegate sibling instance.
+static func source_weather_is_active_state(weather: Dictionary, entities: Array) -> Dictionary:
+	var found: Dictionary = source_weather_instance_state(weather, entities)
+	return {"is_active": found.get("entity") != null, "visited": found.get("visited")}
+
+# Weather.remove() (N2760, Weather.java:77-80):
+# Frame: delegate sibling instance; remove op
+# only when the instance is non-null.
+static func source_weather_remove_state(weather: Dictionary, entities: Array) -> Dictionary:
+	var found: Dictionary = source_weather_instance_state(weather, entities)
+	var entity: Variant = found.get("entity")
+	return {"entity": entity, "entity_ops": [{"op": "remove", "entity": entity}] if entity != null else [], "visited": found.get("visited")}
+
 # Weather.isHidden() (N2583, Weather.java:268-270):
 #     @Override
 #     public boolean isHidden(){
@@ -431,6 +480,15 @@ static func source_unit_type_is_hidden_state(hidden: bool) -> Dictionary:
 # createWeather/create (live-path).
 static func source_weather_is_hidden_state() -> Dictionary:
 	return {"is_hidden": true}
+
+# Weather.createWeather(Weather, float, float,
+# float, float) (N2760, Weather.java:278-280):
+# Frame: delegate sibling create_duration, then
+# wind set on the entity after create.
+static func source_weather_create_weather_state(weather: Dictionary, intensity: float, duration: float, wind_x: float, wind_y: float, entity: Dictionary) -> Dictionary:
+	var result: Dictionary = source_weather_create_duration_state(weather, intensity, duration, entity)
+	entity["wind"] = Vector2(wind_x, wind_y)
+	return result
 
 # SectorPreset.isHidden() (N2583, SectorPreset.java:123-125):
 #     @Override
