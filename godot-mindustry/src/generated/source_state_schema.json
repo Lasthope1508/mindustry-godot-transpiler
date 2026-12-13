@@ -342804,6 +342804,584 @@
       },
       "runtime_proof": "/root/C08DataManagerUnloadProof",
       "rule": "Source-backed DataManager.unload() state from DataManager.java."
+    },
+    "source_content_parser_make_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_make_state",
+      "source_slice": "N2759",
+      "keys": {
+        "type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    private <T> T make(Class<T> type, String name){",
+          "rule": "The Class<T> type name whose String constructor is looked up.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_make_state"
+          ]
+        },
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            return cons.newInstance(name);",
+          "rule": "The name argument passed to newInstance, identity passthrough, null allowed.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_make_state"
+          ]
+        },
+        "constructor_found": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            Constructor<T> cons = type.getDeclaredConstructor(String.class);",
+          "rule": "Whether getDeclaredConstructor(String.class) found a constructor (false throws, wrapped).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_make_state"
+          ]
+        },
+        "instance": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            return cons.newInstance(name);",
+          "rule": "The precomputed newInstance(name) result, identity passthrough.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_make_state"
+          ]
+        },
+        "instance_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        }catch(Exception e){",
+          "rule": "Whether newInstance(name) throws (wrapped in RuntimeException).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_make_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserMakeProof",
+      "rule": "Source-backed ContentParser.make(Class<T>, String) state from ContentParser.java."
+    },
+    "source_content_parser_make_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_make_state",
+      "source_slice": "N2759",
+      "keys": {
+        "instance": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            return cons.newInstance(name);",
+          "rule": "The constructed instance, null on throw.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_make_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            throw new RuntimeException(e);",
+          "rule": "True when the constructor lookup or newInstance throws.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_make_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            cons.setAccessible(true);",
+          "rule": "Constructor lookup, setAccessible and newInstance descriptor ops in Java order, truncated at the throw point.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_make_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserMakeProof",
+      "rule": "Source-backed ContentParser.make(Class<T>, String) state from ContentParser.java."
+    },
+    "source_content_parser_supply_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_supply_state",
+      "source_slice": "N2759",
+      "keys": {
+        "type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    private <T> Prov<T> supply(Class<T> type){",
+          "rule": "The Class<T> type name whose no-arg constructor is looked up.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_supply_state"
+          ]
+        },
+        "constructor_found": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            Constructor<T> cons = type.getDeclaredConstructor();",
+          "rule": "Whether getDeclaredConstructor() found a constructor (false throws, wrapped).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_supply_state"
+          ]
+        },
+        "instance": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                    return cons.newInstance();",
+          "rule": "The precomputed newInstance() result the provider lambda returns, identity passthrough.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_supply_state"
+          ]
+        },
+        "instance_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                }catch(Exception e){",
+          "rule": "Whether the provider lambda newInstance() throws when invoked (wrapped); provider creation itself still succeeds.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_supply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserSupplyProof",
+      "rule": "Source-backed ContentParser.supply(Class<T>) state from ContentParser.java."
+    },
+    "source_content_parser_supply_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_supply_state",
+      "source_slice": "N2759",
+      "keys": {
+        "provider": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            return () -> {",
+          "rule": "The provider descriptor {type_name, instance, instance_throws}, null on throw.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_supply_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            throw new RuntimeException(e);",
+          "rule": "True only when the constructor lookup throws.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_supply_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            Constructor<T> cons = type.getDeclaredConstructor();",
+          "rule": "Constructor lookup descriptor op; Java supply never calls setAccessible.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_supply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserSupplyProof",
+      "rule": "Source-backed ContentParser.supply(Class<T>) state from ContentParser.java."
+    },
+    "source_content_parser_resolve_controller_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_resolve_controller_state",
+      "source_slice": "N2759",
+      "keys": {
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    Prov<UnitController> resolveController(String type){",
+          "rule": "The controller type name to resolve.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_controller_state"
+          ]
+        },
+        "resolved": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        var controller = supply(resolve(type, FlyingAI.class));",
+          "rule": "The precomputed resolve(type, FlyingAI.class) class descriptor {type_name, constructor_found, instance, instance_throws} fed to the supply sibling.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_controller_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserResolveControllerProof",
+      "rule": "Source-backed ContentParser.resolveController(String) state from ContentParser.java."
+    },
+    "source_content_parser_resolve_controller_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_resolve_controller_state",
+      "source_slice": "N2759",
+      "keys": {
+        "controller": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return controller::get;",
+          "rule": "The controller::get provider descriptor from the supply sibling, null on throw.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_controller_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        var controller = supply(resolve(type, FlyingAI.class));",
+          "rule": "True when the supply sibling constructor lookup throws.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_controller_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        var controller = supply(resolve(type, FlyingAI.class));",
+          "rule": "Resolve descriptor op (FlyingAI default) followed by the supply sibling ops.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_controller_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserResolveControllerProof",
+      "rule": "Source-backed ContentParser.resolveController(String) state from ContentParser.java."
+    },
+    "source_content_parser_field_value_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_field_value_state",
+      "source_slice": "N2759",
+      "keys": {
+        "type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    Object field(Class<?> type, JsonValue value){",
+          "rule": "The Class<?> type name whose static field is read.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_value_state"
+          ]
+        },
+        "simple_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return field(type, value.asString());",
+          "rule": "The type simple name used by the sibling not-found message.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_value_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return field(type, value.asString());",
+          "rule": "The precomputed value.asString() field name.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_value_state"
+          ]
+        },
+        "field_found": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return field(type, value.asString());",
+          "rule": "Whether the sibling getField(name) found the field.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_value_state"
+          ]
+        },
+        "field_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return field(type, value.asString());",
+          "rule": "The precomputed static field value, identity passthrough.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_value_state"
+          ]
+        },
+        "error_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return field(type, value.asString());",
+          "rule": "The precomputed wrapped error message when the field is missing.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_value_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserFieldValueProof",
+      "rule": "Source-backed ContentParser.field(Class<?>, JsonValue) state from ContentParser.java."
+    },
+    "source_content_parser_field_value_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_field_value_state",
+      "source_slice": "N2759",
+      "keys": {
+        "value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return field(type, value.asString());",
+          "rule": "The field value from the sibling, null on throw.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_value_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return field(type, value.asString());",
+          "rule": "True when the sibling throws.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_value_state"
+          ]
+        },
+        "error_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return field(type, value.asString());",
+          "rule": "The sibling error message, null on success.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_value_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return field(type, value.asString());",
+          "rule": "The sibling getField/get descriptor ops.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_value_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserFieldValueProof",
+      "rule": "Source-backed ContentParser.field(Class<?>, JsonValue) state from ContentParser.java."
+    },
+    "source_content_parser_field_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_field_state",
+      "source_slice": "N2759",
+      "keys": {
+        "type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    private Object field(Class<?> type, String name){",
+          "rule": "The Class<?> type name whose static field is read.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_state"
+          ]
+        },
+        "simple_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            if(b == null) throw new IllegalArgumentException(type.getSimpleName() + \": not found: '\" + name + \"'\");",
+          "rule": "The type.getSimpleName() used in the null-field message.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    private Object field(Class<?> type, String name){",
+          "rule": "The static field name.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_state"
+          ]
+        },
+        "field_found": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            Object b = type.getField(name).get(null);",
+          "rule": "Whether getField(name) found the field (false throws, wrapped).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_state"
+          ]
+        },
+        "field_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            Object b = type.getField(name).get(null);",
+          "rule": "The precomputed static field value get(null), identity passthrough.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_state"
+          ]
+        },
+        "error_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        }catch(Exception e){",
+          "rule": "The precomputed wrapped error message when the field is missing.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserFieldProof",
+      "rule": "Source-backed ContentParser.field(Class<?>, String) state from ContentParser.java."
+    },
+    "source_content_parser_field_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_field_state",
+      "source_slice": "N2759",
+      "keys": {
+        "value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            return b;",
+          "rule": "The field value, null on throw.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            throw new RuntimeException(e);",
+          "rule": "True when the field is missing or its value is null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_state"
+          ]
+        },
+        "error_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            if(b == null) throw new IllegalArgumentException(type.getSimpleName() + \": not found: '\" + name + \"'\");",
+          "rule": "GD builds the exact Java not-found message for a null value; a missing field passes the precomputed message through.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            Object b = type.getField(name).get(null);",
+          "rule": "getField and get(null) descriptor ops, truncated when the field is missing.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserFieldProof",
+      "rule": "Source-backed ContentParser.field(Class<?>, String) state from ContentParser.java."
+    },
+    "source_content_parser_field_opt_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_field_opt_state",
+      "source_slice": "N2759",
+      "keys": {
+        "type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    Object fieldOpt(Class<?> type, JsonValue value){",
+          "rule": "The Class<?> type name whose static field is read.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_opt_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            return type.getField(value.asString()).get(null);",
+          "rule": "The precomputed value.asString() field name.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_opt_state"
+          ]
+        },
+        "field_found": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            return type.getField(value.asString()).get(null);",
+          "rule": "Whether getField(name) found the field (false returns null).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_opt_state"
+          ]
+        },
+        "field_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            return type.getField(value.asString()).get(null);",
+          "rule": "The precomputed static field value get(null), identity passthrough, null allowed.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_opt_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserFieldOptProof",
+      "rule": "Source-backed ContentParser.fieldOpt(Class<?>, JsonValue) state from ContentParser.java."
+    },
+    "source_content_parser_field_opt_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_field_opt_state",
+      "source_slice": "N2759",
+      "keys": {
+        "value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            return type.getField(value.asString()).get(null);",
+          "rule": "The field value, null when missing or null-valued.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_opt_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        }catch(Exception e){",
+          "rule": "Always false: Java catches every exception and returns null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_opt_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            return type.getField(value.asString()).get(null);",
+          "rule": "getField and get(null) descriptor ops, truncated when the field is missing.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_field_opt_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserFieldOptProof",
+      "rule": "Source-backed ContentParser.fieldOpt(Class<?>, JsonValue) state from ContentParser.java."
     }
   },
   "version": 1

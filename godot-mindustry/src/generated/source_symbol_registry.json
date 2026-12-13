@@ -283801,6 +283801,758 @@
         "test_reference_graph_and_actual_c08_data_manager_unload"
       ],
       "runtime_proof": "/root/C08DataManagerUnloadProof"
+    },
+    "source_content_parser_make_state_input.type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_make_state",
+      "godot_symbol": "source_content_parser_make_state_input.type_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.make(Class<T>, String)",
+      "java_expr": "    private <T> T make(Class<T> type, String name){",
+      "rule": "The Class<T> type name whose String constructor is looked up.",
+      "tests": [
+        "test_c08_content_parser_make_registration",
+        "test_all_c08_content_parser_make_input_evidence_is_exact",
+        "test_content_parser_make_state",
+        "test_reference_graph_and_actual_c08_content_parser_make"
+      ],
+      "runtime_proof": "/root/C08ContentParserMakeProof"
+    },
+    "source_content_parser_make_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_make_state",
+      "godot_symbol": "source_content_parser_make_state_input.name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.make(Class<T>, String)",
+      "java_expr": "            return cons.newInstance(name);",
+      "rule": "The name argument passed to newInstance, identity passthrough, null allowed.",
+      "tests": [
+        "test_c08_content_parser_make_registration",
+        "test_all_c08_content_parser_make_input_evidence_is_exact",
+        "test_content_parser_make_state",
+        "test_reference_graph_and_actual_c08_content_parser_make"
+      ],
+      "runtime_proof": "/root/C08ContentParserMakeProof"
+    },
+    "source_content_parser_make_state_input.constructor_found": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_make_state",
+      "godot_symbol": "source_content_parser_make_state_input.constructor_found",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.make(Class<T>, String)",
+      "java_expr": "            Constructor<T> cons = type.getDeclaredConstructor(String.class);",
+      "rule": "Whether getDeclaredConstructor(String.class) found a constructor (false throws, wrapped).",
+      "tests": [
+        "test_c08_content_parser_make_registration",
+        "test_all_c08_content_parser_make_input_evidence_is_exact",
+        "test_content_parser_make_state",
+        "test_reference_graph_and_actual_c08_content_parser_make"
+      ],
+      "runtime_proof": "/root/C08ContentParserMakeProof"
+    },
+    "source_content_parser_make_state_input.instance": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_make_state",
+      "godot_symbol": "source_content_parser_make_state_input.instance",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.make(Class<T>, String)",
+      "java_expr": "            return cons.newInstance(name);",
+      "rule": "The precomputed newInstance(name) result, identity passthrough.",
+      "tests": [
+        "test_c08_content_parser_make_registration",
+        "test_all_c08_content_parser_make_input_evidence_is_exact",
+        "test_content_parser_make_state",
+        "test_reference_graph_and_actual_c08_content_parser_make"
+      ],
+      "runtime_proof": "/root/C08ContentParserMakeProof"
+    },
+    "source_content_parser_make_state_input.instance_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_make_state",
+      "godot_symbol": "source_content_parser_make_state_input.instance_throws",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.make(Class<T>, String)",
+      "java_expr": "        }catch(Exception e){",
+      "rule": "Whether newInstance(name) throws (wrapped in RuntimeException).",
+      "tests": [
+        "test_c08_content_parser_make_registration",
+        "test_all_c08_content_parser_make_input_evidence_is_exact",
+        "test_content_parser_make_state",
+        "test_reference_graph_and_actual_c08_content_parser_make"
+      ],
+      "runtime_proof": "/root/C08ContentParserMakeProof"
+    },
+    "source_content_parser_make_state_result.instance": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_make_state",
+      "godot_symbol": "source_content_parser_make_state_result.instance",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.make(Class<T>, String)",
+      "java_expr": "            return cons.newInstance(name);",
+      "rule": "The constructed instance, null on throw.",
+      "tests": [
+        "test_c08_content_parser_make_registration",
+        "test_all_c08_content_parser_make_input_evidence_is_exact",
+        "test_content_parser_make_state",
+        "test_reference_graph_and_actual_c08_content_parser_make"
+      ],
+      "runtime_proof": "/root/C08ContentParserMakeProof"
+    },
+    "source_content_parser_make_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_make_state",
+      "godot_symbol": "source_content_parser_make_state_result.throws",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.make(Class<T>, String)",
+      "java_expr": "            throw new RuntimeException(e);",
+      "rule": "True when the constructor lookup or newInstance throws.",
+      "tests": [
+        "test_c08_content_parser_make_registration",
+        "test_all_c08_content_parser_make_input_evidence_is_exact",
+        "test_content_parser_make_state",
+        "test_reference_graph_and_actual_c08_content_parser_make"
+      ],
+      "runtime_proof": "/root/C08ContentParserMakeProof"
+    },
+    "source_content_parser_make_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_make_state",
+      "godot_symbol": "source_content_parser_make_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.make(Class<T>, String)",
+      "java_expr": "            cons.setAccessible(true);",
+      "rule": "Constructor lookup, setAccessible and newInstance descriptor ops in Java order, truncated at the throw point.",
+      "tests": [
+        "test_c08_content_parser_make_registration",
+        "test_all_c08_content_parser_make_input_evidence_is_exact",
+        "test_content_parser_make_state",
+        "test_reference_graph_and_actual_c08_content_parser_make"
+      ],
+      "runtime_proof": "/root/C08ContentParserMakeProof"
+    },
+    "source_content_parser_supply_state_input.type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_supply_state",
+      "godot_symbol": "source_content_parser_supply_state_input.type_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.supply(Class<T>)",
+      "java_expr": "    private <T> Prov<T> supply(Class<T> type){",
+      "rule": "The Class<T> type name whose no-arg constructor is looked up.",
+      "tests": [
+        "test_c08_content_parser_supply_registration",
+        "test_all_c08_content_parser_supply_input_evidence_is_exact",
+        "test_content_parser_supply_state",
+        "test_reference_graph_and_actual_c08_content_parser_supply"
+      ],
+      "runtime_proof": "/root/C08ContentParserSupplyProof"
+    },
+    "source_content_parser_supply_state_input.constructor_found": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_supply_state",
+      "godot_symbol": "source_content_parser_supply_state_input.constructor_found",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.supply(Class<T>)",
+      "java_expr": "            Constructor<T> cons = type.getDeclaredConstructor();",
+      "rule": "Whether getDeclaredConstructor() found a constructor (false throws, wrapped).",
+      "tests": [
+        "test_c08_content_parser_supply_registration",
+        "test_all_c08_content_parser_supply_input_evidence_is_exact",
+        "test_content_parser_supply_state",
+        "test_reference_graph_and_actual_c08_content_parser_supply"
+      ],
+      "runtime_proof": "/root/C08ContentParserSupplyProof"
+    },
+    "source_content_parser_supply_state_input.instance": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_supply_state",
+      "godot_symbol": "source_content_parser_supply_state_input.instance",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.supply(Class<T>)",
+      "java_expr": "                    return cons.newInstance();",
+      "rule": "The precomputed newInstance() result the provider lambda returns, identity passthrough.",
+      "tests": [
+        "test_c08_content_parser_supply_registration",
+        "test_all_c08_content_parser_supply_input_evidence_is_exact",
+        "test_content_parser_supply_state",
+        "test_reference_graph_and_actual_c08_content_parser_supply"
+      ],
+      "runtime_proof": "/root/C08ContentParserSupplyProof"
+    },
+    "source_content_parser_supply_state_input.instance_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_supply_state",
+      "godot_symbol": "source_content_parser_supply_state_input.instance_throws",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.supply(Class<T>)",
+      "java_expr": "                }catch(Exception e){",
+      "rule": "Whether the provider lambda newInstance() throws when invoked (wrapped); provider creation itself still succeeds.",
+      "tests": [
+        "test_c08_content_parser_supply_registration",
+        "test_all_c08_content_parser_supply_input_evidence_is_exact",
+        "test_content_parser_supply_state",
+        "test_reference_graph_and_actual_c08_content_parser_supply"
+      ],
+      "runtime_proof": "/root/C08ContentParserSupplyProof"
+    },
+    "source_content_parser_supply_state_result.provider": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_supply_state",
+      "godot_symbol": "source_content_parser_supply_state_result.provider",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.supply(Class<T>)",
+      "java_expr": "            return () -> {",
+      "rule": "The provider descriptor {type_name, instance, instance_throws}, null on throw.",
+      "tests": [
+        "test_c08_content_parser_supply_registration",
+        "test_all_c08_content_parser_supply_input_evidence_is_exact",
+        "test_content_parser_supply_state",
+        "test_reference_graph_and_actual_c08_content_parser_supply"
+      ],
+      "runtime_proof": "/root/C08ContentParserSupplyProof"
+    },
+    "source_content_parser_supply_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_supply_state",
+      "godot_symbol": "source_content_parser_supply_state_result.throws",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.supply(Class<T>)",
+      "java_expr": "            throw new RuntimeException(e);",
+      "rule": "True only when the constructor lookup throws.",
+      "tests": [
+        "test_c08_content_parser_supply_registration",
+        "test_all_c08_content_parser_supply_input_evidence_is_exact",
+        "test_content_parser_supply_state",
+        "test_reference_graph_and_actual_c08_content_parser_supply"
+      ],
+      "runtime_proof": "/root/C08ContentParserSupplyProof"
+    },
+    "source_content_parser_supply_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_supply_state",
+      "godot_symbol": "source_content_parser_supply_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.supply(Class<T>)",
+      "java_expr": "            Constructor<T> cons = type.getDeclaredConstructor();",
+      "rule": "Constructor lookup descriptor op; Java supply never calls setAccessible.",
+      "tests": [
+        "test_c08_content_parser_supply_registration",
+        "test_all_c08_content_parser_supply_input_evidence_is_exact",
+        "test_content_parser_supply_state",
+        "test_reference_graph_and_actual_c08_content_parser_supply"
+      ],
+      "runtime_proof": "/root/C08ContentParserSupplyProof"
+    },
+    "source_content_parser_resolve_controller_state_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_resolve_controller_state",
+      "godot_symbol": "source_content_parser_resolve_controller_state_input.type",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.resolveController(String)",
+      "java_expr": "    Prov<UnitController> resolveController(String type){",
+      "rule": "The controller type name to resolve.",
+      "tests": [
+        "test_c08_content_parser_resolve_controller_registration",
+        "test_all_c08_content_parser_resolve_controller_input_evidence_is_exact",
+        "test_content_parser_resolve_controller_state",
+        "test_reference_graph_and_actual_c08_content_parser_resolve_controller"
+      ],
+      "runtime_proof": "/root/C08ContentParserResolveControllerProof"
+    },
+    "source_content_parser_resolve_controller_state_input.resolved": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_resolve_controller_state",
+      "godot_symbol": "source_content_parser_resolve_controller_state_input.resolved",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.resolveController(String)",
+      "java_expr": "        var controller = supply(resolve(type, FlyingAI.class));",
+      "rule": "The precomputed resolve(type, FlyingAI.class) class descriptor {type_name, constructor_found, instance, instance_throws} fed to the supply sibling.",
+      "tests": [
+        "test_c08_content_parser_resolve_controller_registration",
+        "test_all_c08_content_parser_resolve_controller_input_evidence_is_exact",
+        "test_content_parser_resolve_controller_state",
+        "test_reference_graph_and_actual_c08_content_parser_resolve_controller"
+      ],
+      "runtime_proof": "/root/C08ContentParserResolveControllerProof"
+    },
+    "source_content_parser_resolve_controller_state_result.controller": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_resolve_controller_state",
+      "godot_symbol": "source_content_parser_resolve_controller_state_result.controller",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.resolveController(String)",
+      "java_expr": "        return controller::get;",
+      "rule": "The controller::get provider descriptor from the supply sibling, null on throw.",
+      "tests": [
+        "test_c08_content_parser_resolve_controller_registration",
+        "test_all_c08_content_parser_resolve_controller_input_evidence_is_exact",
+        "test_content_parser_resolve_controller_state",
+        "test_reference_graph_and_actual_c08_content_parser_resolve_controller"
+      ],
+      "runtime_proof": "/root/C08ContentParserResolveControllerProof"
+    },
+    "source_content_parser_resolve_controller_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_resolve_controller_state",
+      "godot_symbol": "source_content_parser_resolve_controller_state_result.throws",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.resolveController(String)",
+      "java_expr": "        var controller = supply(resolve(type, FlyingAI.class));",
+      "rule": "True when the supply sibling constructor lookup throws.",
+      "tests": [
+        "test_c08_content_parser_resolve_controller_registration",
+        "test_all_c08_content_parser_resolve_controller_input_evidence_is_exact",
+        "test_content_parser_resolve_controller_state",
+        "test_reference_graph_and_actual_c08_content_parser_resolve_controller"
+      ],
+      "runtime_proof": "/root/C08ContentParserResolveControllerProof"
+    },
+    "source_content_parser_resolve_controller_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_resolve_controller_state",
+      "godot_symbol": "source_content_parser_resolve_controller_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.resolveController(String)",
+      "java_expr": "        var controller = supply(resolve(type, FlyingAI.class));",
+      "rule": "Resolve descriptor op (FlyingAI default) followed by the supply sibling ops.",
+      "tests": [
+        "test_c08_content_parser_resolve_controller_registration",
+        "test_all_c08_content_parser_resolve_controller_input_evidence_is_exact",
+        "test_content_parser_resolve_controller_state",
+        "test_reference_graph_and_actual_c08_content_parser_resolve_controller"
+      ],
+      "runtime_proof": "/root/C08ContentParserResolveControllerProof"
+    },
+    "source_content_parser_field_value_state_input.type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_value_state",
+      "godot_symbol": "source_content_parser_field_value_state_input.type_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, JsonValue)",
+      "java_expr": "    Object field(Class<?> type, JsonValue value){",
+      "rule": "The Class<?> type name whose static field is read.",
+      "tests": [
+        "test_c08_content_parser_field_value_registration",
+        "test_all_c08_content_parser_field_value_input_evidence_is_exact",
+        "test_content_parser_field_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_field_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldValueProof"
+    },
+    "source_content_parser_field_value_state_input.simple_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_value_state",
+      "godot_symbol": "source_content_parser_field_value_state_input.simple_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, JsonValue)",
+      "java_expr": "        return field(type, value.asString());",
+      "rule": "The type simple name used by the sibling not-found message.",
+      "tests": [
+        "test_c08_content_parser_field_value_registration",
+        "test_all_c08_content_parser_field_value_input_evidence_is_exact",
+        "test_content_parser_field_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_field_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldValueProof"
+    },
+    "source_content_parser_field_value_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_value_state",
+      "godot_symbol": "source_content_parser_field_value_state_input.name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, JsonValue)",
+      "java_expr": "        return field(type, value.asString());",
+      "rule": "The precomputed value.asString() field name.",
+      "tests": [
+        "test_c08_content_parser_field_value_registration",
+        "test_all_c08_content_parser_field_value_input_evidence_is_exact",
+        "test_content_parser_field_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_field_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldValueProof"
+    },
+    "source_content_parser_field_value_state_input.field_found": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_value_state",
+      "godot_symbol": "source_content_parser_field_value_state_input.field_found",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, JsonValue)",
+      "java_expr": "        return field(type, value.asString());",
+      "rule": "Whether the sibling getField(name) found the field.",
+      "tests": [
+        "test_c08_content_parser_field_value_registration",
+        "test_all_c08_content_parser_field_value_input_evidence_is_exact",
+        "test_content_parser_field_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_field_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldValueProof"
+    },
+    "source_content_parser_field_value_state_input.field_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_value_state",
+      "godot_symbol": "source_content_parser_field_value_state_input.field_value",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, JsonValue)",
+      "java_expr": "        return field(type, value.asString());",
+      "rule": "The precomputed static field value, identity passthrough.",
+      "tests": [
+        "test_c08_content_parser_field_value_registration",
+        "test_all_c08_content_parser_field_value_input_evidence_is_exact",
+        "test_content_parser_field_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_field_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldValueProof"
+    },
+    "source_content_parser_field_value_state_input.error_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_value_state",
+      "godot_symbol": "source_content_parser_field_value_state_input.error_message",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, JsonValue)",
+      "java_expr": "        return field(type, value.asString());",
+      "rule": "The precomputed wrapped error message when the field is missing.",
+      "tests": [
+        "test_c08_content_parser_field_value_registration",
+        "test_all_c08_content_parser_field_value_input_evidence_is_exact",
+        "test_content_parser_field_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_field_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldValueProof"
+    },
+    "source_content_parser_field_value_state_result.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_value_state",
+      "godot_symbol": "source_content_parser_field_value_state_result.value",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, JsonValue)",
+      "java_expr": "        return field(type, value.asString());",
+      "rule": "The field value from the sibling, null on throw.",
+      "tests": [
+        "test_c08_content_parser_field_value_registration",
+        "test_all_c08_content_parser_field_value_input_evidence_is_exact",
+        "test_content_parser_field_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_field_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldValueProof"
+    },
+    "source_content_parser_field_value_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_value_state",
+      "godot_symbol": "source_content_parser_field_value_state_result.throws",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, JsonValue)",
+      "java_expr": "        return field(type, value.asString());",
+      "rule": "True when the sibling throws.",
+      "tests": [
+        "test_c08_content_parser_field_value_registration",
+        "test_all_c08_content_parser_field_value_input_evidence_is_exact",
+        "test_content_parser_field_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_field_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldValueProof"
+    },
+    "source_content_parser_field_value_state_result.error_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_value_state",
+      "godot_symbol": "source_content_parser_field_value_state_result.error_message",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, JsonValue)",
+      "java_expr": "        return field(type, value.asString());",
+      "rule": "The sibling error message, null on success.",
+      "tests": [
+        "test_c08_content_parser_field_value_registration",
+        "test_all_c08_content_parser_field_value_input_evidence_is_exact",
+        "test_content_parser_field_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_field_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldValueProof"
+    },
+    "source_content_parser_field_value_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_value_state",
+      "godot_symbol": "source_content_parser_field_value_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, JsonValue)",
+      "java_expr": "        return field(type, value.asString());",
+      "rule": "The sibling getField/get descriptor ops.",
+      "tests": [
+        "test_c08_content_parser_field_value_registration",
+        "test_all_c08_content_parser_field_value_input_evidence_is_exact",
+        "test_content_parser_field_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_field_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldValueProof"
+    },
+    "source_content_parser_field_state_input.type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_state",
+      "godot_symbol": "source_content_parser_field_state_input.type_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, String)",
+      "java_expr": "    private Object field(Class<?> type, String name){",
+      "rule": "The Class<?> type name whose static field is read.",
+      "tests": [
+        "test_c08_content_parser_field_registration",
+        "test_all_c08_content_parser_field_input_evidence_is_exact",
+        "test_content_parser_field_state",
+        "test_reference_graph_and_actual_c08_content_parser_field"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldProof"
+    },
+    "source_content_parser_field_state_input.simple_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_state",
+      "godot_symbol": "source_content_parser_field_state_input.simple_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, String)",
+      "java_expr": "            if(b == null) throw new IllegalArgumentException(type.getSimpleName() + \": not found: '\" + name + \"'\");",
+      "rule": "The type.getSimpleName() used in the null-field message.",
+      "tests": [
+        "test_c08_content_parser_field_registration",
+        "test_all_c08_content_parser_field_input_evidence_is_exact",
+        "test_content_parser_field_state",
+        "test_reference_graph_and_actual_c08_content_parser_field"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldProof"
+    },
+    "source_content_parser_field_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_state",
+      "godot_symbol": "source_content_parser_field_state_input.name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, String)",
+      "java_expr": "    private Object field(Class<?> type, String name){",
+      "rule": "The static field name.",
+      "tests": [
+        "test_c08_content_parser_field_registration",
+        "test_all_c08_content_parser_field_input_evidence_is_exact",
+        "test_content_parser_field_state",
+        "test_reference_graph_and_actual_c08_content_parser_field"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldProof"
+    },
+    "source_content_parser_field_state_input.field_found": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_state",
+      "godot_symbol": "source_content_parser_field_state_input.field_found",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, String)",
+      "java_expr": "            Object b = type.getField(name).get(null);",
+      "rule": "Whether getField(name) found the field (false throws, wrapped).",
+      "tests": [
+        "test_c08_content_parser_field_registration",
+        "test_all_c08_content_parser_field_input_evidence_is_exact",
+        "test_content_parser_field_state",
+        "test_reference_graph_and_actual_c08_content_parser_field"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldProof"
+    },
+    "source_content_parser_field_state_input.field_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_state",
+      "godot_symbol": "source_content_parser_field_state_input.field_value",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, String)",
+      "java_expr": "            Object b = type.getField(name).get(null);",
+      "rule": "The precomputed static field value get(null), identity passthrough.",
+      "tests": [
+        "test_c08_content_parser_field_registration",
+        "test_all_c08_content_parser_field_input_evidence_is_exact",
+        "test_content_parser_field_state",
+        "test_reference_graph_and_actual_c08_content_parser_field"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldProof"
+    },
+    "source_content_parser_field_state_input.error_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_state",
+      "godot_symbol": "source_content_parser_field_state_input.error_message",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, String)",
+      "java_expr": "        }catch(Exception e){",
+      "rule": "The precomputed wrapped error message when the field is missing.",
+      "tests": [
+        "test_c08_content_parser_field_registration",
+        "test_all_c08_content_parser_field_input_evidence_is_exact",
+        "test_content_parser_field_state",
+        "test_reference_graph_and_actual_c08_content_parser_field"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldProof"
+    },
+    "source_content_parser_field_state_result.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_state",
+      "godot_symbol": "source_content_parser_field_state_result.value",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, String)",
+      "java_expr": "            return b;",
+      "rule": "The field value, null on throw.",
+      "tests": [
+        "test_c08_content_parser_field_registration",
+        "test_all_c08_content_parser_field_input_evidence_is_exact",
+        "test_content_parser_field_state",
+        "test_reference_graph_and_actual_c08_content_parser_field"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldProof"
+    },
+    "source_content_parser_field_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_state",
+      "godot_symbol": "source_content_parser_field_state_result.throws",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, String)",
+      "java_expr": "            throw new RuntimeException(e);",
+      "rule": "True when the field is missing or its value is null.",
+      "tests": [
+        "test_c08_content_parser_field_registration",
+        "test_all_c08_content_parser_field_input_evidence_is_exact",
+        "test_content_parser_field_state",
+        "test_reference_graph_and_actual_c08_content_parser_field"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldProof"
+    },
+    "source_content_parser_field_state_result.error_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_state",
+      "godot_symbol": "source_content_parser_field_state_result.error_message",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, String)",
+      "java_expr": "            if(b == null) throw new IllegalArgumentException(type.getSimpleName() + \": not found: '\" + name + \"'\");",
+      "rule": "GD builds the exact Java not-found message for a null value; a missing field passes the precomputed message through.",
+      "tests": [
+        "test_c08_content_parser_field_registration",
+        "test_all_c08_content_parser_field_input_evidence_is_exact",
+        "test_content_parser_field_state",
+        "test_reference_graph_and_actual_c08_content_parser_field"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldProof"
+    },
+    "source_content_parser_field_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_state",
+      "godot_symbol": "source_content_parser_field_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.field(Class<?>, String)",
+      "java_expr": "            Object b = type.getField(name).get(null);",
+      "rule": "getField and get(null) descriptor ops, truncated when the field is missing.",
+      "tests": [
+        "test_c08_content_parser_field_registration",
+        "test_all_c08_content_parser_field_input_evidence_is_exact",
+        "test_content_parser_field_state",
+        "test_reference_graph_and_actual_c08_content_parser_field"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldProof"
+    },
+    "source_content_parser_field_opt_state_input.type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_opt_state",
+      "godot_symbol": "source_content_parser_field_opt_state_input.type_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.fieldOpt(Class<?>, JsonValue)",
+      "java_expr": "    Object fieldOpt(Class<?> type, JsonValue value){",
+      "rule": "The Class<?> type name whose static field is read.",
+      "tests": [
+        "test_c08_content_parser_field_opt_registration",
+        "test_all_c08_content_parser_field_opt_input_evidence_is_exact",
+        "test_content_parser_field_opt_state",
+        "test_reference_graph_and_actual_c08_content_parser_field_opt"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldOptProof"
+    },
+    "source_content_parser_field_opt_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_opt_state",
+      "godot_symbol": "source_content_parser_field_opt_state_input.name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.fieldOpt(Class<?>, JsonValue)",
+      "java_expr": "            return type.getField(value.asString()).get(null);",
+      "rule": "The precomputed value.asString() field name.",
+      "tests": [
+        "test_c08_content_parser_field_opt_registration",
+        "test_all_c08_content_parser_field_opt_input_evidence_is_exact",
+        "test_content_parser_field_opt_state",
+        "test_reference_graph_and_actual_c08_content_parser_field_opt"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldOptProof"
+    },
+    "source_content_parser_field_opt_state_input.field_found": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_opt_state",
+      "godot_symbol": "source_content_parser_field_opt_state_input.field_found",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.fieldOpt(Class<?>, JsonValue)",
+      "java_expr": "            return type.getField(value.asString()).get(null);",
+      "rule": "Whether getField(name) found the field (false returns null).",
+      "tests": [
+        "test_c08_content_parser_field_opt_registration",
+        "test_all_c08_content_parser_field_opt_input_evidence_is_exact",
+        "test_content_parser_field_opt_state",
+        "test_reference_graph_and_actual_c08_content_parser_field_opt"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldOptProof"
+    },
+    "source_content_parser_field_opt_state_input.field_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_opt_state",
+      "godot_symbol": "source_content_parser_field_opt_state_input.field_value",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.fieldOpt(Class<?>, JsonValue)",
+      "java_expr": "            return type.getField(value.asString()).get(null);",
+      "rule": "The precomputed static field value get(null), identity passthrough, null allowed.",
+      "tests": [
+        "test_c08_content_parser_field_opt_registration",
+        "test_all_c08_content_parser_field_opt_input_evidence_is_exact",
+        "test_content_parser_field_opt_state",
+        "test_reference_graph_and_actual_c08_content_parser_field_opt"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldOptProof"
+    },
+    "source_content_parser_field_opt_state_result.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_opt_state",
+      "godot_symbol": "source_content_parser_field_opt_state_result.value",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.fieldOpt(Class<?>, JsonValue)",
+      "java_expr": "            return type.getField(value.asString()).get(null);",
+      "rule": "The field value, null when missing or null-valued.",
+      "tests": [
+        "test_c08_content_parser_field_opt_registration",
+        "test_all_c08_content_parser_field_opt_input_evidence_is_exact",
+        "test_content_parser_field_opt_state",
+        "test_reference_graph_and_actual_c08_content_parser_field_opt"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldOptProof"
+    },
+    "source_content_parser_field_opt_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_opt_state",
+      "godot_symbol": "source_content_parser_field_opt_state_result.throws",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.fieldOpt(Class<?>, JsonValue)",
+      "java_expr": "        }catch(Exception e){",
+      "rule": "Always false: Java catches every exception and returns null.",
+      "tests": [
+        "test_c08_content_parser_field_opt_registration",
+        "test_all_c08_content_parser_field_opt_input_evidence_is_exact",
+        "test_content_parser_field_opt_state",
+        "test_reference_graph_and_actual_c08_content_parser_field_opt"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldOptProof"
+    },
+    "source_content_parser_field_opt_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_field_opt_state",
+      "godot_symbol": "source_content_parser_field_opt_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.fieldOpt(Class<?>, JsonValue)",
+      "java_expr": "            return type.getField(value.asString()).get(null);",
+      "rule": "getField and get(null) descriptor ops, truncated when the field is missing.",
+      "tests": [
+        "test_c08_content_parser_field_opt_registration",
+        "test_all_c08_content_parser_field_opt_input_evidence_is_exact",
+        "test_content_parser_field_opt_state",
+        "test_reference_graph_and_actual_c08_content_parser_field_opt"
+      ],
+      "runtime_proof": "/root/C08ContentParserFieldOptProof"
     }
   },
   "version": 1

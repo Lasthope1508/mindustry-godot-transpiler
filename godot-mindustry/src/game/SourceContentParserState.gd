@@ -221,6 +221,92 @@ static func source_content_parser_locate_any_state(name: String, current_mod_nam
 			return {"content": out, "found_type": type_name, "queried_types": queried}
 	return {"content": null, "found_type": null, "queried_types": queried}
 
+# ContentParser reflect small (N2759, batch C8-56,
+# research C8-37 SLOT-B2 -- Tier B). The six
+# functions below sit in Java order after locateAny
+# (1105) and before warn (1462): make (1194),
+# supply (1204), resolveController (1219),
+# field(JsonValue) (1225), field(String) (1230),
+# fieldOpt (1239). Frame: constructor/field lookup
+# results precomputed, descriptor ops in Java order
+# truncated at the throw point, identity passthrough.
+# The anonymous Json resolveClass/newInstance and
+# make(Class) at 1185 are NOT in this slot.
+
+# ContentParser.make(Class<T>, String) (N2759,
+# ContentParser.java:1194-1202): String-constructor
+# lookup, setAccessible, newInstance(name); every
+# failure wraps in RuntimeException. Frame:
+# constructor_found/instance precomputed.
+static func source_content_parser_make_state(type_name: String, name: Variant, constructor_found: bool, instance: Variant, instance_throws: bool) -> Dictionary:
+	var ops: Array = [["get_declared_constructor", type_name, "String"]]
+	if not constructor_found:
+		return {"instance": null, "throws": true, "ops": ops}
+	ops.append(["set_accessible", true])
+	ops.append(["new_instance", name])
+	if instance_throws:
+		return {"instance": null, "throws": true, "ops": ops}
+	return {"instance": instance, "throws": false, "ops": ops}
+
+# ContentParser.supply(Class<T>) (N2759,
+# ContentParser.java:1204-1217): no-arg constructor
+# lookup, then a provider lambda whose newInstance
+# failure wraps when invoked. Unlike make, Java
+# supply never calls setAccessible. Frame: provider
+# descriptor binds the precomputed instance and the
+# lambda instance_throws flag.
+static func source_content_parser_supply_state(type_name: String, constructor_found: bool, instance: Variant, instance_throws: bool) -> Dictionary:
+	var ops: Array = [["get_declared_constructor", type_name]]
+	if not constructor_found:
+		return {"provider": null, "throws": true, "ops": ops}
+	return {"provider": {"type_name": type_name, "instance": instance, "instance_throws": instance_throws}, "throws": false, "ops": ops}
+
+# ContentParser.resolveController(String) (N2759,
+# ContentParser.java:1219-1223): supply the class
+# resolve(type, FlyingAI.class) returns, then hand
+# back controller::get. Frame: the resolve result
+# arrives as a precomputed class descriptor; GD
+# delegates to the supply sibling above.
+static func source_content_parser_resolve_controller_state(type: String, resolved: Dictionary) -> Dictionary:
+	var supplied: Dictionary = source_content_parser_supply_state(resolved.get("type_name", ""), resolved.get("constructor_found", false), resolved.get("instance"), resolved.get("instance_throws", false))
+	var ops: Array = [["resolve", type, "FlyingAI"]]
+	ops.append_array(supplied.get("ops"))
+	return {"controller": supplied.get("provider"), "throws": supplied.get("throws"), "ops": ops}
+
+# ContentParser.field(Class<?>, JsonValue) (N2759,
+# ContentParser.java:1225-1227): delegate to the
+# field(Class, String) sibling with value.asString()
+# precomputed as name.
+static func source_content_parser_field_value_state(type_name: String, simple_name: String, name: String, field_found: bool, field_value: Variant, error_message: Variant) -> Dictionary:
+	return source_content_parser_field_state(type_name, simple_name, name, field_found, field_value, error_message)
+
+# ContentParser.field(Class<?>, String) (N2759,
+# ContentParser.java:1230-1238): static field read;
+# a null value throws IllegalArgumentException with
+# the exact Java message, every failure wraps.
+# Frame: field_found/value precomputed, GD builds
+# the not-found message, a missing field passes the
+# precomputed wrapped message through.
+static func source_content_parser_field_state(type_name: String, simple_name: String, name: String, field_found: bool, field_value: Variant, error_message: Variant) -> Dictionary:
+	var ops: Array = [["get_field", type_name, name]]
+	if not field_found:
+		return {"value": null, "throws": true, "error_message": error_message, "ops": ops}
+	ops.append(["get", null])
+	if field_value == null:
+		return {"value": null, "throws": true, "error_message": simple_name + ": not found: '" + name + "'", "ops": ops}
+	return {"value": field_value, "throws": false, "error_message": null, "ops": ops}
+
+# ContentParser.fieldOpt(Class<?>, JsonValue)
+# (N2759, ContentParser.java:1239-1245): static
+# field read where every failure returns null.
+# Frame: value.asString() and the value precomputed.
+static func source_content_parser_field_opt_state(type_name: String, name: String, field_found: bool, field_value: Variant) -> Dictionary:
+	var ops: Array = [["get_field", type_name, name]]
+	if not field_found:
+		return {"value": null, "throws": false, "ops": ops}
+	ops.append(["get", null])
+	return {"value": field_value, "throws": false, "ops": ops}
+
 # ContentParser.warn(String, Object...) (N2698,
 # ContentParser.java:1462-1464):
 #     void warn(String string, Object... format){
