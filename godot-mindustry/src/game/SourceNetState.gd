@@ -895,6 +895,18 @@ static func source_net_client_client_packet_unreliable_state(custom_packet_handl
 	return source_net_client_client_packet_reliable_state(custom_packet_handlers, type, contents)
 
 
+# NetClient.playMusic(String, boolean)
+# (NetClient.java:246-252, N2755): headless
+# flag and findMusic result precomputed; the
+# null-name/headless guard returns before the
+# find, and a null found music still plays
+# (stop music).
+static func source_net_client_play_music_state(music_name: Variant, interrupt: bool, headless: bool, music: Variant) -> Dictionary:
+	if music_name == null or headless:
+		return {"guarded": true, "find_called": false, "music": null, "interrupt": interrupt, "ops": []}
+	return {"guarded": false, "find_called": true, "music": music, "interrupt": interrupt, "ops": [["play_music", music, interrupt]]}
+
+
 # NetClient.sound(Sound, float, float, float)
 # (NetClient.java:255-259, N2732):
 # Frame: sound token or null, headless and
@@ -948,6 +960,51 @@ static func source_net_client_effect_reliable_state(effect: Variant, x: float, y
 	return source_net_client_effect_state(effect, x, y, rotation, color)
 
 
+# NetClient.sendMessage(String, String, Player)
+# (NetClient.java:288-301, N2755): ui-present
+# flag precomputed; chat add + uiChat sound
+# first, then the sender leg (lastText, fade
+# 1f, chat event) only when sender and
+# unformatted are both non-null.
+static func source_net_client_send_message_sender_state(message: Variant, unformatted: Variant, player: Variant, ui_present: bool) -> Dictionary:
+	var ops: Array = []
+	if ui_present:
+		ops.append(["add_message", message])
+		ops.append(["ui_chat_sound"])
+	if player != null and unformatted != null:
+		ops.append(["last_text", player, unformatted])
+		ops.append(["text_fade_time", player, 1.0])
+		ops.append(["player_chat_event", player, unformatted])
+	return {"ops": ops, "message": message, "unformatted": unformatted, "player": player}
+
+
+# NetClient.sendMessage(String)
+# (NetClient.java:305-310, N2755): no-sender
+# overload; chat add + uiChat sound only.
+static func source_net_client_send_message_state(message: Variant, ui_present: bool) -> Dictionary:
+	var ops: Array = []
+	if ui_present:
+		ops.append(["add_message", message])
+		ops.append(["ui_chat_sound"])
+	return {"ops": ops, "message": message}
+
+
+# NetClient.connect(String, int)
+# (NetClient.java:375-381, N2755): steam flag
+# precomputed; the steam prefix guard runs in
+# GD (null ip throws only when not steam),
+# then disconnectQuietly sibling delegate,
+# logic reset and join connect descriptors.
+static func source_net_client_connect_state(state: Dictionary, steam: bool, ip: Variant, port: int) -> Dictionary:
+	if not steam:
+		if ip == null:
+			return {"throws": true, "guarded": false, "ops": [], "state": state, "ip": ip, "port": port}
+		if ip.begins_with("steam:") or ip.begins_with("steamserver:"):
+			return {"throws": false, "guarded": true, "ops": [], "state": state, "ip": ip, "port": port}
+	source_net_client_disconnect_quietly_state(state)
+	return {"throws": false, "guarded": false, "ops": [["disconnect_quietly"], ["logic_reset"], ["join_connect", ip, port]], "state": state, "ip": ip, "port": port}
+
+
 # NetClient.ping(Player, long)
 # (NetClient.java:384-386, N2732):
 # Frame: player descriptor Dictionary with a
@@ -968,6 +1025,26 @@ static func source_net_client_ping_state(player: Variant, time: int) -> Dictiona
 static func source_net_client_ping_response_state(state: Dictionary, elapsed: int) -> Dictionary:
 	state["ping"] = elapsed
 	return {"state": state, "ping": state["ping"]}
+
+
+# NetClient.traceInfo(Player, TraceInfo)
+# (NetClient.java:394-398, N2755): null player
+# guard; traces show descriptor otherwise.
+static func source_net_client_trace_info_state(player: Variant, info: Variant) -> Dictionary:
+	var ops: Array = []
+	if player != null:
+		ops.append(["traces_show", player, info])
+	return {"ops": ops, "player": player, "info": info}
+
+
+# NetClient.kick(String)
+# (NetClient.java:421-426, N2755):
+# disconnectQuietly sibling delegate, logic
+# reset, showText disconnect key with
+# Align.left (1 << 3 = 8), loadfrag hide.
+static func source_net_client_kick_reason_state(state: Dictionary, reason: Variant) -> Dictionary:
+	source_net_client_disconnect_quietly_state(state)
+	return {"ops": [["disconnect_quietly"], ["logic_reset"], ["show_text", "@disconnect", reason, 8], ["loadfrag_hide"]], "state": state, "reason": reason}
 
 
 # NetClient.setRules(Rules) (NetClient.java):
@@ -1007,6 +1084,33 @@ static func source_net_client_complete_objective_state(objectives: Array, index:
 		objective = objectives[index]
 	return {"done_called": objective != null, "objective": objective}
 
+# NetClient.setPosition(float, float)
+# (NetClient.java:483-487, N2755): dead flag
+# and unit token precomputed; unit set before
+# player set, coordinates float32.
+static func source_net_client_set_position_state(player_dead: bool, player: Variant, unit: Variant, x: float, y: float) -> Dictionary:
+	var fx: float = _net_client_f32(x)
+	var fy: float = _net_client_f32(y)
+	var ops: Array = []
+	if not player_dead:
+		ops.append(["unit_set", unit, fx, fy])
+		ops.append(["player_set", player, fx, fy])
+	return {"ops": ops, "player": player, "unit": unit, "x": fx, "y": fy}
+
+
+# NetClient.setCameraPosition(float, float)
+# (NetClient.java:490-494, N2755): null camera
+# guard; position set descriptor otherwise,
+# coordinates float32.
+static func source_net_client_set_camera_position_state(camera: Variant, x: float, y: float) -> Dictionary:
+	var fx: float = _net_client_f32(x)
+	var fy: float = _net_client_f32(y)
+	var ops: Array = []
+	if camera != null:
+		ops.append(["camera_position_set", camera, fx, fy])
+	return {"ops": ops, "camera": camera, "x": fx, "y": fy}
+
+
 # NetClient.playerDisconnect(int) (NetClient.java:497-502, N2700):
 # Frame: state Dictionary or null (the netClient null check);
 # addRemovedEntity runs only when state is present, while the
@@ -1021,12 +1125,60 @@ static func source_net_client_player_disconnect_state(state: Variant, player_ids
 		player_ids.erase(playerid)
 	return {"state": state, "removed_ids": removed_ids, "player_ids": player_ids, "player_removed": player_removed}
 
+# NetClient.hiddenSnapshot(IntSeq)
+# (NetClient.java:558-566, N2755): found
+# entities precomputed parallel to ids; walk
+# in visited order, skip null misses,
+# duplicates kept.
+static func source_net_client_hidden_snapshot_state(ids: Array, entities: Array) -> Dictionary:
+	var ops: Array = []
+	var visited_ids: Array = []
+	var handled_ids: Array = []
+	for i in range(ids.size()):
+		var id: Variant = ids[i]
+		visited_ids.append(id)
+		var entity: Variant = entities[i] if i < entities.size() else null
+		if entity != null:
+			ops.append(["handle_sync_hidden", entity, id])
+			handled_ids.append(id)
+	return {"ops": ops, "visited_ids": visited_ids, "handled_ids": handled_ids}
+
+
 # NetClient.resetTimeout() (NetClient.java:671-673, N2700):
 # Frame: state Dictionary mutated in place; timeout_time set to
 # exactly 0 regardless of the prior value.
 static func source_net_client_reset_timeout_state(state: Dictionary) -> Dictionary:
 	state["timeout_time"] = 0.0
 	return {"state": state, "timeout_time": state["timeout_time"]}
+
+# NetClient.finishConnecting()
+# (NetClient.java:683-692, N2755): state
+# mutated in place, millis precomputed;
+# descriptors in Java order, task delay 40f.
+static func source_net_client_finish_connecting_state(state: Dictionary, now_millis: int) -> Dictionary:
+	state["connecting"] = false
+	state["last_snapshot_timestamp"] = now_millis
+	var ops: Array = [["set_state_playing"], ["join_hide"], ["set_client_loaded", true], ["post_connect_confirm"], ["run_task", 40.0, "update_rpc"], ["post_loadfrag_hide"]]
+	return {"state": state, "connecting": state["connecting"], "last_snapshot_timestamp": state["last_snapshot_timestamp"], "ops": ops}
+
+
+# NetClient.reset() (NetClient.java:694-706,
+# N2755): state mutated in place, removed ids
+# cleared in place; every field back to its
+# Java literal, descriptors in Java order.
+static func source_net_client_reset_state(state: Dictionary) -> Dictionary:
+	var removed_ids: Array = state.get("removed_ids", [])
+	removed_ids.clear()
+	state["removed_ids"] = removed_ids
+	state["timeout_time"] = 0.0
+	state["connecting"] = true
+	state["quiet_reset"] = false
+	state["quiet"] = false
+	state["last_sent"] = 0
+	state["last_snapshot_timestamp"] = 0
+	var ops: Array = [["set_client_loaded", false], ["groups_clear"], ["chatfrag_clear_messages"]]
+	return {"state": state, "ops": ops, "removed_ids": removed_ids}
+
 
 # NetClient.beginConnecting() (NetClient.java:708-710, N2700):
 # Frame: state Dictionary mutated in place; connecting set true,

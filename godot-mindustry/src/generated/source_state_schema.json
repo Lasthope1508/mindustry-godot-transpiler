@@ -339356,6 +339356,934 @@
       },
       "runtime_proof": "/root/C08ModsContextRunProof",
       "rule": "Source-backed Mods.contextRun(LoadedMod, Runnable) state from Mods.java."
+    },
+    "source_net_client_play_music_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_play_music_state",
+      "source_slice": "N2755",
+      "keys": {
+        "music_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void playMusic(String musicName, boolean interrupt){",
+          "rule": "Music name String, or null (Java guard returns before findMusic).",
+          "used_by": [
+            "SourceNetState.source_net_client_play_music_state"
+          ]
+        },
+        "interrupt": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void playMusic(String musicName, boolean interrupt){",
+          "rule": "Interrupt flag forwarded to the playMusic descriptor.",
+          "used_by": [
+            "SourceNetState.source_net_client_play_music_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(musicName == null || headless) return;",
+          "rule": "Vars.headless precomputed; true guards before findMusic.",
+          "used_by": [
+            "SourceNetState.source_net_client_play_music_state"
+          ]
+        },
+        "music": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        Music music = SoundControl.findMusic(musicName);",
+          "rule": "SoundControl.findMusic result token precomputed, may be null (play null stops music); only read when unguarded.",
+          "used_by": [
+            "SourceNetState.source_net_client_play_music_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientPlayMusicProof",
+      "rule": "Source-backed NetClient.playMusic(String, boolean) state from NetClient.java."
+    },
+    "source_net_client_play_music_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_play_music_state",
+      "source_slice": "N2755",
+      "keys": {
+        "guarded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(musicName == null || headless) return;",
+          "rule": "True when the null-name/headless guard returned early.",
+          "used_by": [
+            "SourceNetState.source_net_client_play_music_state"
+          ]
+        },
+        "find_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        Music music = SoundControl.findMusic(musicName);",
+          "rule": "True when findMusic would run (unguarded only).",
+          "used_by": [
+            "SourceNetState.source_net_client_play_music_state"
+          ]
+        },
+        "music": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        control.sound.playMusic(music, interrupt);",
+          "rule": "The found music token by identity; null when guarded or not found.",
+          "used_by": [
+            "SourceNetState.source_net_client_play_music_state"
+          ]
+        },
+        "interrupt": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        control.sound.playMusic(music, interrupt);",
+          "rule": "The forwarded interrupt flag.",
+          "used_by": [
+            "SourceNetState.source_net_client_play_music_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        control.sound.playMusic(music, interrupt);",
+          "rule": "Ordered descriptor ops: one play_music op when unguarded, empty when guarded.",
+          "used_by": [
+            "SourceNetState.source_net_client_play_music_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientPlayMusicProof",
+      "rule": "Source-backed NetClient.playMusic(String, boolean) state from NetClient.java."
+    },
+    "source_net_client_send_message_sender_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_send_message_sender_state",
+      "source_slice": "N2755",
+      "keys": {
+        "message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            Vars.ui.chatfrag.addMessage(message);",
+          "rule": "Formatted chat message forwarded to addMessage.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_message_sender_state"
+          ]
+        },
+        "unformatted": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(playersender != null && unformatted != null){",
+          "rule": "Raw unformatted text, or null (suppresses the sender leg).",
+          "used_by": [
+            "SourceNetState.source_net_client_send_message_sender_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(playersender != null && unformatted != null){",
+          "rule": "Sender player token by identity, or null.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_message_sender_state"
+          ]
+        },
+        "ui_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(Vars.ui != null){",
+          "rule": "Vars.ui != null precomputed.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_message_sender_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSendMessageSenderProof",
+      "rule": "Source-backed NetClient.sendMessage(String, String, Player) state from NetClient.java."
+    },
+    "source_net_client_send_message_sender_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_send_message_sender_state",
+      "source_slice": "N2755",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            Vars.ui.chatfrag.addMessage(message);",
+          "rule": "Ordered ops: add_message + ui_chat_sound when ui present, then last_text + text_fade_time + player_chat_event when sender and unformatted are non-null.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_message_sender_state"
+          ]
+        },
+        "message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            Vars.ui.chatfrag.addMessage(message);",
+          "rule": "The message forwarded unchanged.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_message_sender_state"
+          ]
+        },
+        "unformatted": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            playersender.lastText(unformatted);",
+          "rule": "The unformatted text forwarded unchanged.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_message_sender_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            Events.fire(new PlayerChatEvent(playersender, unformatted));",
+          "rule": "The sender token by identity.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_message_sender_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSendMessageSenderProof",
+      "rule": "Source-backed NetClient.sendMessage(String, String, Player) state from NetClient.java."
+    },
+    "source_net_client_send_message_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_send_message_state",
+      "source_slice": "N2755",
+      "keys": {
+        "message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            Vars.ui.chatfrag.addMessage(message);",
+          "rule": "Chat message forwarded to addMessage.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_message_state"
+          ]
+        },
+        "ui_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(Vars.ui != null){",
+          "rule": "Vars.ui != null precomputed.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_message_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSendMessageProof",
+      "rule": "Source-backed NetClient.sendMessage(String) state from NetClient.java."
+    },
+    "source_net_client_send_message_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_send_message_state",
+      "source_slice": "N2755",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            Vars.ui.chatfrag.addMessage(message);",
+          "rule": "Ordered ops: add_message + ui_chat_sound when ui present, empty otherwise; no sender leg in this overload.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_message_state"
+          ]
+        },
+        "message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            Vars.ui.chatfrag.addMessage(message);",
+          "rule": "The message forwarded unchanged.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_message_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSendMessageProof",
+      "rule": "Source-backed NetClient.sendMessage(String) state from NetClient.java."
+    },
+    "source_net_client_connect_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_connect_state",
+      "source_slice": "N2755",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        netClient.disconnectQuietly();",
+          "rule": "NetClient state Dictionary mutated in place by the disconnectQuietly sibling delegate.",
+          "used_by": [
+            "SourceNetState.source_net_client_connect_state"
+          ]
+        },
+        "steam": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(!steam && (ip.startsWith(\"steam:\") || ip.startsWith(\"steamserver:\"))) return;",
+          "rule": "Vars.steam precomputed; true skips the steam-prefix guard (and its ip dereference).",
+          "used_by": [
+            "SourceNetState.source_net_client_connect_state"
+          ]
+        },
+        "ip": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void connect(String ip, int port){",
+          "rule": "Target ip String, or null (throws in the guard when not steam).",
+          "used_by": [
+            "SourceNetState.source_net_client_connect_state"
+          ]
+        },
+        "port": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        ui.join.connect(ip, port);",
+          "rule": "Target port forwarded to the join connect descriptor.",
+          "used_by": [
+            "SourceNetState.source_net_client_connect_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientConnectProof",
+      "rule": "Source-backed NetClient.connect(String, int) state from NetClient.java."
+    },
+    "source_net_client_connect_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_connect_state",
+      "source_slice": "N2755",
+      "keys": {
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(!steam && (ip.startsWith(\"steam:\") || ip.startsWith(\"steamserver:\"))) return;",
+          "rule": "True when ip is null and not steam, so ip.startsWith would throw; no ops fire.",
+          "used_by": [
+            "SourceNetState.source_net_client_connect_state"
+          ]
+        },
+        "guarded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(!steam && (ip.startsWith(\"steam:\") || ip.startsWith(\"steamserver:\"))) return;",
+          "rule": "True when the steam-prefix guard returned early.",
+          "used_by": [
+            "SourceNetState.source_net_client_connect_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        ui.join.connect(ip, port);",
+          "rule": "Ordered ops when proceeding: disconnect_quietly, logic_reset, join_connect.",
+          "used_by": [
+            "SourceNetState.source_net_client_connect_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        netClient.disconnectQuietly();",
+          "rule": "The same state Dictionary, quiet/connecting updated by the sibling delegate when proceeding.",
+          "used_by": [
+            "SourceNetState.source_net_client_connect_state"
+          ]
+        },
+        "ip": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        ui.join.connect(ip, port);",
+          "rule": "The ip forwarded unchanged.",
+          "used_by": [
+            "SourceNetState.source_net_client_connect_state"
+          ]
+        },
+        "port": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        ui.join.connect(ip, port);",
+          "rule": "The port forwarded unchanged.",
+          "used_by": [
+            "SourceNetState.source_net_client_connect_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientConnectProof",
+      "rule": "Source-backed NetClient.connect(String, int) state from NetClient.java."
+    },
+    "source_net_client_trace_info_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_trace_info_state",
+      "source_slice": "N2755",
+      "keys": {
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(player != null){",
+          "rule": "Player token by identity, or null (guard returns).",
+          "used_by": [
+            "SourceNetState.source_net_client_trace_info_state"
+          ]
+        },
+        "info": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            ui.traces.show(player, info);",
+          "rule": "TraceInfo token by identity, may be null.",
+          "used_by": [
+            "SourceNetState.source_net_client_trace_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientTraceInfoProof",
+      "rule": "Source-backed NetClient.traceInfo(Player, TraceInfo) state from NetClient.java."
+    },
+    "source_net_client_trace_info_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_trace_info_state",
+      "source_slice": "N2755",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            ui.traces.show(player, info);",
+          "rule": "One traces_show op when player is non-null, empty otherwise.",
+          "used_by": [
+            "SourceNetState.source_net_client_trace_info_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            ui.traces.show(player, info);",
+          "rule": "The player token by identity.",
+          "used_by": [
+            "SourceNetState.source_net_client_trace_info_state"
+          ]
+        },
+        "info": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            ui.traces.show(player, info);",
+          "rule": "The info token by identity.",
+          "used_by": [
+            "SourceNetState.source_net_client_trace_info_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientTraceInfoProof",
+      "rule": "Source-backed NetClient.traceInfo(Player, TraceInfo) state from NetClient.java."
+    },
+    "source_net_client_kick_reason_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_kick_reason_state",
+      "source_slice": "N2755",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        netClient.disconnectQuietly();",
+          "rule": "NetClient state Dictionary mutated in place by the disconnectQuietly sibling delegate.",
+          "used_by": [
+            "SourceNetState.source_net_client_kick_reason_state"
+          ]
+        },
+        "reason": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        ui.showText(\"@disconnect\", reason, Align.left);",
+          "rule": "Kick reason String forwarded to showText, may be null.",
+          "used_by": [
+            "SourceNetState.source_net_client_kick_reason_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientKickReasonProof",
+      "rule": "Source-backed NetClient.kick(String) state from NetClient.java."
+    },
+    "source_net_client_kick_reason_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_kick_reason_state",
+      "source_slice": "N2755",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        ui.showText(\"@disconnect\", reason, Align.left);",
+          "rule": "Ordered ops: disconnect_quietly, logic_reset, show_text with @disconnect key and Align.left (8), loadfrag_hide.",
+          "used_by": [
+            "SourceNetState.source_net_client_kick_reason_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        netClient.disconnectQuietly();",
+          "rule": "The same state Dictionary after the sibling delegate.",
+          "used_by": [
+            "SourceNetState.source_net_client_kick_reason_state"
+          ]
+        },
+        "reason": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        ui.showText(\"@disconnect\", reason, Align.left);",
+          "rule": "The reason forwarded unchanged.",
+          "used_by": [
+            "SourceNetState.source_net_client_kick_reason_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientKickReasonProof",
+      "rule": "Source-backed NetClient.kick(String) state from NetClient.java."
+    },
+    "source_net_client_set_position_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_set_position_state",
+      "source_slice": "N2755",
+      "keys": {
+        "player_dead": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(player.dead()) return;",
+          "rule": "player.dead() precomputed; true guards before both set ops.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_position_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        player.set(x, y);",
+          "rule": "Player token by identity.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_position_state"
+          ]
+        },
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        player.unit().set(x, y);",
+          "rule": "player.unit() token precomputed, by identity.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_position_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void setPosition(float x, float y){",
+          "rule": "Target x, float32.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_position_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void setPosition(float x, float y){",
+          "rule": "Target y, float32.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_position_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSetPositionProof",
+      "rule": "Source-backed NetClient.setPosition(float, float) state from NetClient.java."
+    },
+    "source_net_client_set_position_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_set_position_state",
+      "source_slice": "N2755",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        player.unit().set(x, y);",
+          "rule": "Ordered ops when alive: unit_set then player_set; empty when dead.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_position_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        player.set(x, y);",
+          "rule": "The player token by identity.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_position_state"
+          ]
+        },
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        player.unit().set(x, y);",
+          "rule": "The unit token by identity.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_position_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        player.set(x, y);",
+          "rule": "Target x as float32.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_position_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        player.set(x, y);",
+          "rule": "Target y as float32.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_position_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSetPositionProof",
+      "rule": "Source-backed NetClient.setPosition(float, float) state from NetClient.java."
+    },
+    "source_net_client_set_camera_position_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_set_camera_position_state",
+      "source_slice": "N2755",
+      "keys": {
+        "camera": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(Core.camera != null){",
+          "rule": "Core.camera token by identity, or null (guard).",
+          "used_by": [
+            "SourceNetState.source_net_client_set_camera_position_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void setCameraPosition(float x, float y){",
+          "rule": "Target x, float32.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_camera_position_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void setCameraPosition(float x, float y){",
+          "rule": "Target y, float32.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_camera_position_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSetCameraPositionProof",
+      "rule": "Source-backed NetClient.setCameraPosition(float, float) state from NetClient.java."
+    },
+    "source_net_client_set_camera_position_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_set_camera_position_state",
+      "source_slice": "N2755",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            Core.camera.position.set(x, y);",
+          "rule": "One camera_position_set op when camera is non-null, empty otherwise.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_camera_position_state"
+          ]
+        },
+        "camera": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            Core.camera.position.set(x, y);",
+          "rule": "The camera token by identity.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_camera_position_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            Core.camera.position.set(x, y);",
+          "rule": "Target x as float32.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_camera_position_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            Core.camera.position.set(x, y);",
+          "rule": "Target y as float32.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_camera_position_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSetCameraPositionProof",
+      "rule": "Source-backed NetClient.setCameraPosition(float, float) state from NetClient.java."
+    },
+    "source_net_client_hidden_snapshot_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_hidden_snapshot_state",
+      "source_slice": "N2755",
+      "keys": {
+        "ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        for(int i = 0; i < ids.size; i++){",
+          "rule": "IntSeq ids contents in visited order.",
+          "used_by": [
+            "SourceNetState.source_net_client_hidden_snapshot_state"
+          ]
+        },
+        "entities": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            var entity = Groups.sync.getByID(id);",
+          "rule": "Groups.sync.getByID result per id precomputed, parallel to ids; null entries are misses.",
+          "used_by": [
+            "SourceNetState.source_net_client_hidden_snapshot_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientHiddenSnapshotProof",
+      "rule": "Source-backed NetClient.hiddenSnapshot(IntSeq) state from NetClient.java."
+    },
+    "source_net_client_hidden_snapshot_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_hidden_snapshot_state",
+      "source_slice": "N2755",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "                entity.handleSyncHidden();",
+          "rule": "handle_sync_hidden ops for found entities only, in ids visited order.",
+          "used_by": [
+            "SourceNetState.source_net_client_hidden_snapshot_state"
+          ]
+        },
+        "visited_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            int id = ids.items[i];",
+          "rule": "Every id visited, in order, including misses and duplicates.",
+          "used_by": [
+            "SourceNetState.source_net_client_hidden_snapshot_state"
+          ]
+        },
+        "handled_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "                entity.handleSyncHidden();",
+          "rule": "Ids whose entity was found and handled, in order.",
+          "used_by": [
+            "SourceNetState.source_net_client_hidden_snapshot_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientHiddenSnapshotProof",
+      "rule": "Source-backed NetClient.hiddenSnapshot(IntSeq) state from NetClient.java."
+    },
+    "source_net_client_finish_connecting_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_finish_connecting_state",
+      "source_slice": "N2755",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        connecting = false;",
+          "rule": "NetClient state Dictionary mutated in place (connecting, last_snapshot_timestamp).",
+          "used_by": [
+            "SourceNetState.source_net_client_finish_connecting_state"
+          ]
+        },
+        "now_millis": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        lastSnapshotTimestamp = Time.millis();",
+          "rule": "Time.millis() precomputed.",
+          "used_by": [
+            "SourceNetState.source_net_client_finish_connecting_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientFinishConnectingProof",
+      "rule": "Source-backed NetClient.finishConnecting() state from NetClient.java."
+    },
+    "source_net_client_finish_connecting_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_finish_connecting_state",
+      "source_slice": "N2755",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        connecting = false;",
+          "rule": "The same state Dictionary after mutation.",
+          "used_by": [
+            "SourceNetState.source_net_client_finish_connecting_state"
+          ]
+        },
+        "connecting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        connecting = false;",
+          "rule": "Always false after finishConnecting.",
+          "used_by": [
+            "SourceNetState.source_net_client_finish_connecting_state"
+          ]
+        },
+        "last_snapshot_timestamp": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        lastSnapshotTimestamp = Time.millis();",
+          "rule": "The precomputed millis stored in state.",
+          "used_by": [
+            "SourceNetState.source_net_client_finish_connecting_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        Core.app.post(Call::connectConfirm);",
+          "rule": "Ordered ops: set_state_playing, join_hide, set_client_loaded true, post_connect_confirm, run_task 40 update_rpc, post_loadfrag_hide.",
+          "used_by": [
+            "SourceNetState.source_net_client_finish_connecting_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientFinishConnectingProof",
+      "rule": "Source-backed NetClient.finishConnecting() state from NetClient.java."
+    },
+    "source_net_client_reset_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_reset_state",
+      "source_slice": "N2755",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        removed.clear();",
+          "rule": "NetClient state Dictionary mutated in place; removed_ids Array cleared in place.",
+          "used_by": [
+            "SourceNetState.source_net_client_reset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientResetProof",
+      "rule": "Source-backed NetClient.reset() state from NetClient.java."
+    },
+    "source_net_client_reset_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_reset_state",
+      "source_slice": "N2755",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        connecting = true;",
+          "rule": "The same state Dictionary after every field reset.",
+          "used_by": [
+            "SourceNetState.source_net_client_reset_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        Groups.clear();",
+          "rule": "Ordered ops: set_client_loaded false first, groups_clear, chatfrag_clear_messages last.",
+          "used_by": [
+            "SourceNetState.source_net_client_reset_state"
+          ]
+        },
+        "removed_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        removed.clear();",
+          "rule": "The same removed_ids Array, cleared in place.",
+          "used_by": [
+            "SourceNetState.source_net_client_reset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientResetProof",
+      "rule": "Source-backed NetClient.reset() state from NetClient.java."
     }
   },
   "version": 1

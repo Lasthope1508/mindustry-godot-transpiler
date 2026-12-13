@@ -129762,6 +129762,412 @@
       ],
       "runtime_proof": "/root/C08ModsContextRunProof",
       "rule": "Source-backed Mods.contextRun(LoadedMod, Runnable) state from Mods.java."
+    },
+    "SourceNetState.source_net_client_play_music_state": {
+      "status": "active",
+      "source_slice": "N2755",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.playMusic(String, boolean)",
+      "params": [
+        {
+          "name": "music_name",
+          "type": "Variant",
+          "schema": "source_net_client_play_music_input.music_name"
+        },
+        {
+          "name": "interrupt",
+          "type": "bool",
+          "schema": "source_net_client_play_music_input.interrupt"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_net_client_play_music_input.headless"
+        },
+        {
+          "name": "music",
+          "type": "Variant",
+          "schema": "source_net_client_play_music_input.music"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "guarded",
+        "find_called",
+        "music",
+        "interrupt",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_net_client_play_music_registration",
+        "test_all_c08_net_client_play_music_input_evidence_is_exact",
+        "test_net_client_play_music_state",
+        "test_reference_graph_and_actual_c08_net_client_play_music"
+      ],
+      "runtime_proof": "/root/C08NetClientPlayMusicProof",
+      "rule": "Source-backed NetClient.playMusic(String, boolean) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_send_message_sender_state": {
+      "status": "active",
+      "source_slice": "N2755",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.sendMessage(String, String, Player)",
+      "params": [
+        {
+          "name": "message",
+          "type": "Variant",
+          "schema": "source_net_client_send_message_sender_input.message"
+        },
+        {
+          "name": "unformatted",
+          "type": "Variant",
+          "schema": "source_net_client_send_message_sender_input.unformatted"
+        },
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_client_send_message_sender_input.player"
+        },
+        {
+          "name": "ui_present",
+          "type": "bool",
+          "schema": "source_net_client_send_message_sender_input.ui_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "message",
+        "unformatted",
+        "player"
+      ],
+      "tests": [
+        "test_c08_net_client_send_message_sender_registration",
+        "test_all_c08_net_client_send_message_sender_input_evidence_is_exact",
+        "test_net_client_send_message_sender_state",
+        "test_reference_graph_and_actual_c08_net_client_send_message_sender"
+      ],
+      "runtime_proof": "/root/C08NetClientSendMessageSenderProof",
+      "rule": "Source-backed NetClient.sendMessage(String, String, Player) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_send_message_state": {
+      "status": "active",
+      "source_slice": "N2755",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.sendMessage(String)",
+      "params": [
+        {
+          "name": "message",
+          "type": "Variant",
+          "schema": "source_net_client_send_message_input.message"
+        },
+        {
+          "name": "ui_present",
+          "type": "bool",
+          "schema": "source_net_client_send_message_input.ui_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "message"
+      ],
+      "tests": [
+        "test_c08_net_client_send_message_registration",
+        "test_all_c08_net_client_send_message_input_evidence_is_exact",
+        "test_net_client_send_message_state",
+        "test_reference_graph_and_actual_c08_net_client_send_message"
+      ],
+      "runtime_proof": "/root/C08NetClientSendMessageProof",
+      "rule": "Source-backed NetClient.sendMessage(String) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_connect_state": {
+      "status": "active",
+      "source_slice": "N2755",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.connect(String, int)",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_net_client_connect_input.state"
+        },
+        {
+          "name": "steam",
+          "type": "bool",
+          "schema": "source_net_client_connect_input.steam"
+        },
+        {
+          "name": "ip",
+          "type": "Variant",
+          "schema": "source_net_client_connect_input.ip"
+        },
+        {
+          "name": "port",
+          "type": "int",
+          "schema": "source_net_client_connect_input.port"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "throws",
+        "guarded",
+        "ops",
+        "state",
+        "ip",
+        "port"
+      ],
+      "tests": [
+        "test_c08_net_client_connect_registration",
+        "test_all_c08_net_client_connect_input_evidence_is_exact",
+        "test_net_client_connect_state",
+        "test_reference_graph_and_actual_c08_net_client_connect"
+      ],
+      "runtime_proof": "/root/C08NetClientConnectProof",
+      "rule": "Source-backed NetClient.connect(String, int) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_trace_info_state": {
+      "status": "active",
+      "source_slice": "N2755",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.traceInfo(Player, TraceInfo)",
+      "params": [
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_client_trace_info_input.player"
+        },
+        {
+          "name": "info",
+          "type": "Variant",
+          "schema": "source_net_client_trace_info_input.info"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "player",
+        "info"
+      ],
+      "tests": [
+        "test_c08_net_client_trace_info_registration",
+        "test_all_c08_net_client_trace_info_input_evidence_is_exact",
+        "test_net_client_trace_info_state",
+        "test_reference_graph_and_actual_c08_net_client_trace_info"
+      ],
+      "runtime_proof": "/root/C08NetClientTraceInfoProof",
+      "rule": "Source-backed NetClient.traceInfo(Player, TraceInfo) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_kick_reason_state": {
+      "status": "active",
+      "source_slice": "N2755",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.kick(String)",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_net_client_kick_reason_input.state"
+        },
+        {
+          "name": "reason",
+          "type": "Variant",
+          "schema": "source_net_client_kick_reason_input.reason"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "state",
+        "reason"
+      ],
+      "tests": [
+        "test_c08_net_client_kick_reason_registration",
+        "test_all_c08_net_client_kick_reason_input_evidence_is_exact",
+        "test_net_client_kick_reason_state",
+        "test_reference_graph_and_actual_c08_net_client_kick_reason"
+      ],
+      "runtime_proof": "/root/C08NetClientKickReasonProof",
+      "rule": "Source-backed NetClient.kick(String) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_set_position_state": {
+      "status": "active",
+      "source_slice": "N2755",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.setPosition(float, float)",
+      "params": [
+        {
+          "name": "player_dead",
+          "type": "bool",
+          "schema": "source_net_client_set_position_input.player_dead"
+        },
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_client_set_position_input.player"
+        },
+        {
+          "name": "unit",
+          "type": "Variant",
+          "schema": "source_net_client_set_position_input.unit"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_net_client_set_position_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_net_client_set_position_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "player",
+        "unit",
+        "x",
+        "y"
+      ],
+      "tests": [
+        "test_c08_net_client_set_position_registration",
+        "test_all_c08_net_client_set_position_input_evidence_is_exact",
+        "test_net_client_set_position_state",
+        "test_reference_graph_and_actual_c08_net_client_set_position"
+      ],
+      "runtime_proof": "/root/C08NetClientSetPositionProof",
+      "rule": "Source-backed NetClient.setPosition(float, float) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_set_camera_position_state": {
+      "status": "active",
+      "source_slice": "N2755",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.setCameraPosition(float, float)",
+      "params": [
+        {
+          "name": "camera",
+          "type": "Variant",
+          "schema": "source_net_client_set_camera_position_input.camera"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_net_client_set_camera_position_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_net_client_set_camera_position_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "camera",
+        "x",
+        "y"
+      ],
+      "tests": [
+        "test_c08_net_client_set_camera_position_registration",
+        "test_all_c08_net_client_set_camera_position_input_evidence_is_exact",
+        "test_net_client_set_camera_position_state",
+        "test_reference_graph_and_actual_c08_net_client_set_camera_position"
+      ],
+      "runtime_proof": "/root/C08NetClientSetCameraPositionProof",
+      "rule": "Source-backed NetClient.setCameraPosition(float, float) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_hidden_snapshot_state": {
+      "status": "active",
+      "source_slice": "N2755",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.hiddenSnapshot(IntSeq)",
+      "params": [
+        {
+          "name": "ids",
+          "type": "Array",
+          "schema": "source_net_client_hidden_snapshot_input.ids"
+        },
+        {
+          "name": "entities",
+          "type": "Array",
+          "schema": "source_net_client_hidden_snapshot_input.entities"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "visited_ids",
+        "handled_ids"
+      ],
+      "tests": [
+        "test_c08_net_client_hidden_snapshot_registration",
+        "test_all_c08_net_client_hidden_snapshot_input_evidence_is_exact",
+        "test_net_client_hidden_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_hidden_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientHiddenSnapshotProof",
+      "rule": "Source-backed NetClient.hiddenSnapshot(IntSeq) state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_finish_connecting_state": {
+      "status": "active",
+      "source_slice": "N2755",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.finishConnecting()",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_net_client_finish_connecting_input.state"
+        },
+        {
+          "name": "now_millis",
+          "type": "int",
+          "schema": "source_net_client_finish_connecting_input.now_millis"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "connecting",
+        "last_snapshot_timestamp",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_net_client_finish_connecting_registration",
+        "test_all_c08_net_client_finish_connecting_input_evidence_is_exact",
+        "test_net_client_finish_connecting_state",
+        "test_reference_graph_and_actual_c08_net_client_finish_connecting"
+      ],
+      "runtime_proof": "/root/C08NetClientFinishConnectingProof",
+      "rule": "Source-backed NetClient.finishConnecting() state from NetClient.java."
+    },
+    "SourceNetState.source_net_client_reset_state": {
+      "status": "active",
+      "source_slice": "N2755",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.reset()",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_net_client_reset_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "ops",
+        "removed_ids"
+      ],
+      "tests": [
+        "test_c08_net_client_reset_registration",
+        "test_all_c08_net_client_reset_input_evidence_is_exact",
+        "test_net_client_reset_state",
+        "test_reference_graph_and_actual_c08_net_client_reset"
+      ],
+      "runtime_proof": "/root/C08NetClientResetProof",
+      "rule": "Source-backed NetClient.reset() state from NetClient.java."
     }
   },
   "policy": {
