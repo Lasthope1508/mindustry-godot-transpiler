@@ -335014,6 +335014,534 @@
       },
       "runtime_proof": "/root/C08MapsFindFileProof",
       "rule": "Source-backed Maps.findFile(String) state."
+    },
+    "source_content_parser_find_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_find_state",
+      "source_slice": "N2745",
+      "keys": {
+        "type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    private <T extends Content> T find(ContentType type, String name){",
+          "rule": "ContentType enum name; its Java toString in the throw message.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_find_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    private <T extends Content> T find(ContentType type, String name){",
+          "rule": "Queried content name.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_find_state"
+          ]
+        },
+        "current_mod_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if(c == null && currentMod != null) c = Vars.content.getByName(type, currentMod.name + \"-\" + name);",
+          "rule": "currentMod.name, or null when no mod is parsing.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_find_state"
+          ]
+        },
+        "lookup": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        Content c = Vars.content.getByName(type, name);",
+          "rule": "Precomputed getByName results keyed by queried name; missing or null means not found.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_find_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserFindProof",
+      "rule": "Source-backed ContentParser.find(ContentType, String) state."
+    },
+    "source_content_parser_find_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_find_state",
+      "source_slice": "N2745",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return (T)c;",
+          "rule": "Found content descriptor, identity preserved, or null on the throw leg.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_find_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if(c == null) throw new IllegalArgumentException(\"No \" + type + \" found with name '\" + name + \"'\");",
+          "rule": "Exact Java throw message, or null when found.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_find_state"
+          ]
+        },
+        "queried_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if(c == null && currentMod != null) c = Vars.content.getByName(type, currentMod.name + \"-\" + name);",
+          "rule": "Names queried in Java order; fallback only on first miss with a mod.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_find_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserFindProof",
+      "rule": "Source-backed ContentParser.find(ContentType, String) state."
+    },
+    "source_content_parser_locate_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_locate_state",
+      "source_slice": "N2745",
+      "keys": {
+        "type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    private <T extends MappableContent> T locate(ContentType type, String name){",
+          "rule": "ContentType enum name.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_locate_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    private <T extends MappableContent> T locate(ContentType type, String name){",
+          "rule": "Queried content name.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_locate_state"
+          ]
+        },
+        "current_mod_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return first != null ? first : Vars.content.getByName(type, currentMod == null ? name : currentMod.name + \"-\" + name);",
+          "rule": "currentMod.name, or null when no mod is parsing.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_locate_state"
+          ]
+        },
+        "lookup": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        T first = Vars.content.getByName(type, name); //try vanilla replacement",
+          "rule": "Precomputed getByName results keyed by queried name.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_locate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserLocateProof",
+      "rule": "Source-backed ContentParser.locate(ContentType, String) state."
+    },
+    "source_content_parser_locate_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_locate_state",
+      "source_slice": "N2745",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return first != null ? first : Vars.content.getByName(type, currentMod == null ? name : currentMod.name + \"-\" + name);",
+          "rule": "Located content descriptor or null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_locate_state"
+          ]
+        },
+        "queried_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        T first = Vars.content.getByName(type, name); //try vanilla replacement",
+          "rule": "Names queried in Java order; plain name twice when no mod and first misses.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_locate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserLocateProof",
+      "rule": "Source-backed ContentParser.locate(ContentType, String) state."
+    },
+    "source_content_parser_locate_any_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_locate_any_state",
+      "source_slice": "N2745",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    private <T extends MappableContent> T locateAny(String name){",
+          "rule": "Queried content name.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_locate_any_state"
+          ]
+        },
+        "current_mod_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            var out = locate(t, name);",
+          "rule": "currentMod.name passed through to locate, or null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_locate_any_state"
+          ]
+        },
+        "lookup_by_type": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        for(ContentType t : ContentType.all){",
+          "rule": "Precomputed per-type lookup descriptors keyed by ContentType name.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_locate_any_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserLocateAnyProof",
+      "rule": "Source-backed ContentParser.locateAny(String) state."
+    },
+    "source_content_parser_locate_any_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_locate_any_state",
+      "source_slice": "N2745",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                return (T)out;",
+          "rule": "First located content descriptor, or null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_locate_any_state"
+          ]
+        },
+        "found_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        for(ContentType t : ContentType.all){",
+          "rule": "ContentType name of the first hit, or null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_locate_any_state"
+          ]
+        },
+        "queried_types": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        for(ContentType t : ContentType.all){",
+          "rule": "ContentType names visited in enum order up to the hit.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_locate_any_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserLocateAnyProof",
+      "rule": "Source-backed ContentParser.locateAny(String) state."
+    },
+    "source_content_parser_attempt_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_attempt_state",
+      "source_slice": "N2745",
+      "keys": {
+        "current_content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            markError(currentContent, t);",
+          "rule": "currentContent descriptor, or null when unset.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_attempt_state"
+          ]
+        },
+        "run_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            run.run();",
+          "rule": "Whether the Runnable throws.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_attempt_state"
+          ]
+        },
+        "error": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            markError(currentContent, t);",
+          "rule": "Throwable descriptor handed to markError on the throw leg.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_attempt_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserAttemptProof",
+      "rule": "Source-backed ContentParser.attempt(Runnable) state."
+    },
+    "source_content_parser_attempt_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_attempt_state",
+      "source_slice": "N2745",
+      "keys": {
+        "ran": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            run.run();",
+          "rule": "The Runnable was attempted.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_attempt_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            markError(currentContent, t);",
+          "rule": "True only when markError itself would throw (null currentContent).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_attempt_state"
+          ]
+        },
+        "marked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            markError(currentContent, t);",
+          "rule": "Whether the sibling markError marked the content.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_attempt_state"
+          ]
+        },
+        "dispatch": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            markError(currentContent, t);",
+          "rule": "Log dispatch from the sibling markError, or null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_attempt_state"
+          ]
+        },
+        "log_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            markError(currentContent, t);",
+          "rule": "Log message from the sibling markError, or null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_attempt_state"
+          ]
+        },
+        "minfo": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            markError(currentContent, t);",
+          "rule": "Marked minfo from the sibling, or the untouched minfo.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_attempt_state"
+          ]
+        },
+        "errored_content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            markError(currentContent, t);",
+          "rule": "Errored-content list from the sibling, or null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_attempt_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserAttemptProof",
+      "rule": "Source-backed ContentParser.attempt(Runnable) state."
+    },
+    "source_content_parser_finish_parsing_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_finish_parsing_state",
+      "source_slice": "N2745",
+      "keys": {
+        "reads": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        reads.each(this::attempt);",
+          "rule": "Read queue entry descriptors {name, run_throws, current_content, error}.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_finish_parsing_state"
+          ]
+        },
+        "postreads": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        postreads.each(this::attempt);",
+          "rule": "Postread queue entry descriptors, attempted after reads.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_finish_parsing_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserFinishParsingProof",
+      "rule": "Source-backed ContentParser.finishParsing() state."
+    },
+    "source_content_parser_finish_parsing_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_finish_parsing_state",
+      "source_slice": "N2745",
+      "keys": {
+        "attempted": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        reads.each(this::attempt);",
+          "rule": "Entry names attempted, reads first then postreads.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_finish_parsing_state"
+          ]
+        },
+        "marked": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        postreads.each(this::attempt);",
+          "rule": "Entry names whose attempt marked an error.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_finish_parsing_state"
+          ]
+        },
+        "reads": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        reads.clear();",
+          "rule": "Cleared reads queue.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_finish_parsing_state"
+          ]
+        },
+        "postreads": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        postreads.clear();",
+          "rule": "Cleared postreads queue.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_finish_parsing_state"
+          ]
+        },
+        "to_be_parsed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        toBeParsed.clear();",
+          "rule": "Cleared toBeParsed queue.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_finish_parsing_state"
+          ]
+        },
+        "current_mod": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        currentMod = null;",
+          "rule": "currentMod after finishParsing: null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_finish_parsing_state"
+          ]
+        },
+        "current_file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        currentFile = null;",
+          "rule": "currentFile after finishParsing: null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_finish_parsing_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        reads.clear();",
+          "rule": "Queue op descriptors in Java order.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_finish_parsing_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserFinishParsingProof",
+      "rule": "Source-backed ContentParser.finishParsing() state."
+    },
+    "source_content_parser_check_init_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_check_init_state",
+      "source_slice": "N2745",
+      "keys": {
+        "content_types_empty": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if(contentTypes.isEmpty()){",
+          "rule": "Whether contentTypes is empty.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_check_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserCheckInitProof",
+      "rule": "Source-backed ContentParser.checkInit() state."
+    },
+    "source_content_parser_check_init_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_check_init_state",
+      "source_slice": "N2745",
+      "keys": {
+        "initialized": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            init();",
+          "rule": "Whether init was invoked.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_check_init_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            init();",
+          "rule": "Init op descriptor on the empty leg, empty otherwise.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_check_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserCheckInitProof",
+      "rule": "Source-backed ContentParser.checkInit() state."
     }
   },
   "version": 1

@@ -39,6 +39,21 @@ static func source_content_parser_get_string_state(value: Dictionary, key: Strin
 static func source_content_parser_get_type_state(value: Dictionary) -> Dictionary:
 	return source_content_parser_get_string_state(value, "type")
 
+# ContentParser.find(ContentType, String) (N2745,
+# ContentParser.java:916-921): vanilla name first,
+# mod-name fallback only on miss with a mod, exact
+# Java throw message built in GD on double miss.
+# Frame: lookup descriptor keyed by queried name.
+static func source_content_parser_find_state(type_name: String, name: String, current_mod_name: Variant, lookup: Dictionary) -> Dictionary:
+	var queried: Array = [name]
+	var content: Variant = lookup.get(name)
+	if content == null and current_mod_name != null:
+		queried.append(current_mod_name + "-" + name)
+		content = lookup.get(current_mod_name + "-" + name)
+	if content == null:
+		return {"content": null, "error": "No " + type_name + " found with name '" + name + "'", "queried_names": queried}
+	return {"content": content, "error": null, "queried_names": queried}
+
 # ContentParser.parser(ContentType, Func) (ContentParser.java:923-935):
 #     private <T extends Content> TypeParser<T> parser(ContentType type, Func<String, T> constructor){
 #         return (mod, name, value) -> {
@@ -65,6 +80,43 @@ static func source_content_parser_get_type_state(value: Dictionary) -> Dictionar
 # name (e.g. "Item"); GD never calls it.
 static func source_content_parser_parser_state(type_name: String, constructor_name: String) -> Dictionary:
 	return {"parser": {"content_type": type_name, "constructor": constructor_name}}
+
+# ContentParser.attempt(Runnable) (N2745,
+# ContentParser.java:997-1004): on throw, delegate
+# to the sibling mark_error_content function; a
+# null currentContent rethrows as in Java.
+static func source_content_parser_attempt_state(current_content: Variant, run_throws: bool, error: Dictionary) -> Dictionary:
+	if not run_throws:
+		var minfo: Variant = current_content.get("minfo") if current_content != null else null
+		return {"ran": true, "throws": false, "marked": false, "dispatch": null, "log_message": null, "minfo": minfo, "errored_content": null}
+	if current_content == null:
+		return {"ran": true, "throws": true, "marked": false, "dispatch": null, "log_message": null, "minfo": null, "errored_content": null}
+	var marked: Dictionary = source_content_parser_mark_error_content_state(current_content, error)
+	marked["ran"] = true
+	marked["throws"] = false
+	return marked
+
+# ContentParser.finishParsing() (N2745,
+# ContentParser.java:1006-1014): attempt reads
+# then postreads via the sibling attempt function,
+# clear all three queues, null currentMod/File.
+static func source_content_parser_finish_parsing_state(reads: Array, postreads: Array) -> Dictionary:
+	var attempted: Array = []
+	var marked: Array = []
+	for entry in reads + postreads:
+		attempted.append(entry.get("name"))
+		var result: Dictionary = source_content_parser_attempt_state(entry.get("current_content"), entry.get("run_throws", false), entry.get("error", {}))
+		if result.get("marked"):
+			marked.append(entry.get("name"))
+	return {"attempted": attempted, "marked": marked, "reads": [], "postreads": [], "to_be_parsed": [], "current_mod": null, "current_file": null, "ops": [["reads_each_attempt"], ["postreads_each_attempt"], ["reads_clear"], ["postreads_clear"], ["to_be_parsed_clear"]]}
+
+# ContentParser.checkInit() (N2745,
+# ContentParser.java:1056-1060): init descriptor
+# only when contentTypes is empty.
+static func source_content_parser_check_init_state(content_types_empty: bool) -> Dictionary:
+	if content_types_empty:
+		return {"initialized": true, "ops": [["init"]]}
+	return {"initialized": false, "ops": []}
 
 # ContentParser.markError(Content, LoadedMod, Fi,
 # Throwable) (N2708, ContentParser.java:1062-1072):
@@ -144,6 +196,30 @@ static func source_content_parser_make_error_state(error: Dictionary, file_name:
 			var cause_message: Variant = cause[1]
 			text += "[accent][[" + cause[0].replace("Exception", "") + "][] " + (cause_message.replace("mindustry.", "").replace("arc.", "") if cause_message != null else "") + "\n"
 	return {"error_text": text}
+
+# ContentParser.locate(ContentType, String)
+# (N2745, ContentParser.java:1100-1103): vanilla
+# first; fallback is mod-name, or the plain name
+# again when currentMod is null. Null allowed.
+static func source_content_parser_locate_state(type_name: String, name: String, current_mod_name: Variant, lookup: Dictionary) -> Dictionary:
+	var first: Variant = lookup.get(name)
+	if first != null:
+		return {"content": first, "queried_names": [name]}
+	var fallback: String = name if current_mod_name == null else current_mod_name + "-" + name
+	return {"content": lookup.get(fallback), "queried_names": [name, fallback]}
+
+# ContentParser.locateAny(String) (N2745,
+# ContentParser.java:1105-1113): walk
+# ContentType.all in enum order via the sibling
+# locate function, stop at the first hit.
+static func source_content_parser_locate_any_state(name: String, current_mod_name: Variant, lookup_by_type: Dictionary) -> Dictionary:
+	var queried: Array = []
+	for type_name in ["item", "block", "mech_UNUSED", "bullet", "liquid", "status", "unit", "weather", "effect_UNUSED", "sector", "loadout_UNUSED", "typeid_UNUSED", "error", "planet", "ammo_UNUSED", "team", "unitCommand", "unitStance"]:
+		queried.append(type_name)
+		var out: Variant = source_content_parser_locate_state(type_name, name, current_mod_name, lookup_by_type.get(type_name, {})).get("content")
+		if out != null:
+			return {"content": out, "found_type": type_name, "queried_types": queried}
+	return {"content": null, "found_type": null, "queried_types": queried}
 
 # ContentParser.warn(String, Object...) (N2698,
 # ContentParser.java:1462-1464):

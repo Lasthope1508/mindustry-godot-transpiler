@@ -272682,6 +272682,678 @@
         "test_reference_graph_and_actual_c08_maps_find_file"
       ],
       "runtime_proof": "/root/C08MapsFindFileProof"
+    },
+    "source_content_parser_find_state_input.type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_find_state",
+      "godot_symbol": "source_content_parser_find_state_input.type_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.find(ContentType, String)",
+      "java_expr": "    private <T extends Content> T find(ContentType type, String name){",
+      "rule": "ContentType enum name; its Java toString in the throw message.",
+      "tests": [
+        "test_c08_content_parser_find_registration",
+        "test_all_c08_content_parser_find_input_evidence_is_exact",
+        "test_content_parser_find_state",
+        "test_reference_graph_and_actual_c08_content_parser_find"
+      ],
+      "runtime_proof": "/root/C08ContentParserFindProof"
+    },
+    "source_content_parser_find_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_find_state",
+      "godot_symbol": "source_content_parser_find_state_input.name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.find(ContentType, String)",
+      "java_expr": "    private <T extends Content> T find(ContentType type, String name){",
+      "rule": "Queried content name.",
+      "tests": [
+        "test_c08_content_parser_find_registration",
+        "test_all_c08_content_parser_find_input_evidence_is_exact",
+        "test_content_parser_find_state",
+        "test_reference_graph_and_actual_c08_content_parser_find"
+      ],
+      "runtime_proof": "/root/C08ContentParserFindProof"
+    },
+    "source_content_parser_find_state_input.current_mod_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_find_state",
+      "godot_symbol": "source_content_parser_find_state_input.current_mod_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.find(ContentType, String)",
+      "java_expr": "        if(c == null && currentMod != null) c = Vars.content.getByName(type, currentMod.name + \"-\" + name);",
+      "rule": "currentMod.name, or null when no mod is parsing.",
+      "tests": [
+        "test_c08_content_parser_find_registration",
+        "test_all_c08_content_parser_find_input_evidence_is_exact",
+        "test_content_parser_find_state",
+        "test_reference_graph_and_actual_c08_content_parser_find"
+      ],
+      "runtime_proof": "/root/C08ContentParserFindProof"
+    },
+    "source_content_parser_find_state_input.lookup": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_find_state",
+      "godot_symbol": "source_content_parser_find_state_input.lookup",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.find(ContentType, String)",
+      "java_expr": "        Content c = Vars.content.getByName(type, name);",
+      "rule": "Precomputed getByName results keyed by queried name; missing or null means not found.",
+      "tests": [
+        "test_c08_content_parser_find_registration",
+        "test_all_c08_content_parser_find_input_evidence_is_exact",
+        "test_content_parser_find_state",
+        "test_reference_graph_and_actual_c08_content_parser_find"
+      ],
+      "runtime_proof": "/root/C08ContentParserFindProof"
+    },
+    "source_content_parser_find_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_find_state",
+      "godot_symbol": "source_content_parser_find_state_result.content",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.find(ContentType, String)",
+      "java_expr": "        return (T)c;",
+      "rule": "Found content descriptor, identity preserved, or null on the throw leg.",
+      "tests": [
+        "test_c08_content_parser_find_registration",
+        "test_all_c08_content_parser_find_input_evidence_is_exact",
+        "test_content_parser_find_state",
+        "test_reference_graph_and_actual_c08_content_parser_find"
+      ],
+      "runtime_proof": "/root/C08ContentParserFindProof"
+    },
+    "source_content_parser_find_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_find_state",
+      "godot_symbol": "source_content_parser_find_state_result.error",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.find(ContentType, String)",
+      "java_expr": "        if(c == null) throw new IllegalArgumentException(\"No \" + type + \" found with name '\" + name + \"'\");",
+      "rule": "Exact Java throw message, or null when found.",
+      "tests": [
+        "test_c08_content_parser_find_registration",
+        "test_all_c08_content_parser_find_input_evidence_is_exact",
+        "test_content_parser_find_state",
+        "test_reference_graph_and_actual_c08_content_parser_find"
+      ],
+      "runtime_proof": "/root/C08ContentParserFindProof"
+    },
+    "source_content_parser_find_state_result.queried_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_find_state",
+      "godot_symbol": "source_content_parser_find_state_result.queried_names",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.find(ContentType, String)",
+      "java_expr": "        if(c == null && currentMod != null) c = Vars.content.getByName(type, currentMod.name + \"-\" + name);",
+      "rule": "Names queried in Java order; fallback only on first miss with a mod.",
+      "tests": [
+        "test_c08_content_parser_find_registration",
+        "test_all_c08_content_parser_find_input_evidence_is_exact",
+        "test_content_parser_find_state",
+        "test_reference_graph_and_actual_c08_content_parser_find"
+      ],
+      "runtime_proof": "/root/C08ContentParserFindProof"
+    },
+    "source_content_parser_locate_state_input.type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_locate_state",
+      "godot_symbol": "source_content_parser_locate_state_input.type_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.locate(ContentType, String)",
+      "java_expr": "    private <T extends MappableContent> T locate(ContentType type, String name){",
+      "rule": "ContentType enum name.",
+      "tests": [
+        "test_c08_content_parser_locate_registration",
+        "test_all_c08_content_parser_locate_input_evidence_is_exact",
+        "test_content_parser_locate_state",
+        "test_reference_graph_and_actual_c08_content_parser_locate"
+      ],
+      "runtime_proof": "/root/C08ContentParserLocateProof"
+    },
+    "source_content_parser_locate_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_locate_state",
+      "godot_symbol": "source_content_parser_locate_state_input.name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.locate(ContentType, String)",
+      "java_expr": "    private <T extends MappableContent> T locate(ContentType type, String name){",
+      "rule": "Queried content name.",
+      "tests": [
+        "test_c08_content_parser_locate_registration",
+        "test_all_c08_content_parser_locate_input_evidence_is_exact",
+        "test_content_parser_locate_state",
+        "test_reference_graph_and_actual_c08_content_parser_locate"
+      ],
+      "runtime_proof": "/root/C08ContentParserLocateProof"
+    },
+    "source_content_parser_locate_state_input.current_mod_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_locate_state",
+      "godot_symbol": "source_content_parser_locate_state_input.current_mod_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.locate(ContentType, String)",
+      "java_expr": "        return first != null ? first : Vars.content.getByName(type, currentMod == null ? name : currentMod.name + \"-\" + name);",
+      "rule": "currentMod.name, or null when no mod is parsing.",
+      "tests": [
+        "test_c08_content_parser_locate_registration",
+        "test_all_c08_content_parser_locate_input_evidence_is_exact",
+        "test_content_parser_locate_state",
+        "test_reference_graph_and_actual_c08_content_parser_locate"
+      ],
+      "runtime_proof": "/root/C08ContentParserLocateProof"
+    },
+    "source_content_parser_locate_state_input.lookup": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_locate_state",
+      "godot_symbol": "source_content_parser_locate_state_input.lookup",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.locate(ContentType, String)",
+      "java_expr": "        T first = Vars.content.getByName(type, name); //try vanilla replacement",
+      "rule": "Precomputed getByName results keyed by queried name.",
+      "tests": [
+        "test_c08_content_parser_locate_registration",
+        "test_all_c08_content_parser_locate_input_evidence_is_exact",
+        "test_content_parser_locate_state",
+        "test_reference_graph_and_actual_c08_content_parser_locate"
+      ],
+      "runtime_proof": "/root/C08ContentParserLocateProof"
+    },
+    "source_content_parser_locate_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_locate_state",
+      "godot_symbol": "source_content_parser_locate_state_result.content",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.locate(ContentType, String)",
+      "java_expr": "        return first != null ? first : Vars.content.getByName(type, currentMod == null ? name : currentMod.name + \"-\" + name);",
+      "rule": "Located content descriptor or null.",
+      "tests": [
+        "test_c08_content_parser_locate_registration",
+        "test_all_c08_content_parser_locate_input_evidence_is_exact",
+        "test_content_parser_locate_state",
+        "test_reference_graph_and_actual_c08_content_parser_locate"
+      ],
+      "runtime_proof": "/root/C08ContentParserLocateProof"
+    },
+    "source_content_parser_locate_state_result.queried_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_locate_state",
+      "godot_symbol": "source_content_parser_locate_state_result.queried_names",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.locate(ContentType, String)",
+      "java_expr": "        T first = Vars.content.getByName(type, name); //try vanilla replacement",
+      "rule": "Names queried in Java order; plain name twice when no mod and first misses.",
+      "tests": [
+        "test_c08_content_parser_locate_registration",
+        "test_all_c08_content_parser_locate_input_evidence_is_exact",
+        "test_content_parser_locate_state",
+        "test_reference_graph_and_actual_c08_content_parser_locate"
+      ],
+      "runtime_proof": "/root/C08ContentParserLocateProof"
+    },
+    "source_content_parser_locate_any_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_locate_any_state",
+      "godot_symbol": "source_content_parser_locate_any_state_input.name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.locateAny(String)",
+      "java_expr": "    private <T extends MappableContent> T locateAny(String name){",
+      "rule": "Queried content name.",
+      "tests": [
+        "test_c08_content_parser_locate_any_registration",
+        "test_all_c08_content_parser_locate_any_input_evidence_is_exact",
+        "test_content_parser_locate_any_state",
+        "test_reference_graph_and_actual_c08_content_parser_locate_any"
+      ],
+      "runtime_proof": "/root/C08ContentParserLocateAnyProof"
+    },
+    "source_content_parser_locate_any_state_input.current_mod_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_locate_any_state",
+      "godot_symbol": "source_content_parser_locate_any_state_input.current_mod_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.locateAny(String)",
+      "java_expr": "            var out = locate(t, name);",
+      "rule": "currentMod.name passed through to locate, or null.",
+      "tests": [
+        "test_c08_content_parser_locate_any_registration",
+        "test_all_c08_content_parser_locate_any_input_evidence_is_exact",
+        "test_content_parser_locate_any_state",
+        "test_reference_graph_and_actual_c08_content_parser_locate_any"
+      ],
+      "runtime_proof": "/root/C08ContentParserLocateAnyProof"
+    },
+    "source_content_parser_locate_any_state_input.lookup_by_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_locate_any_state",
+      "godot_symbol": "source_content_parser_locate_any_state_input.lookup_by_type",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.locateAny(String)",
+      "java_expr": "        for(ContentType t : ContentType.all){",
+      "rule": "Precomputed per-type lookup descriptors keyed by ContentType name.",
+      "tests": [
+        "test_c08_content_parser_locate_any_registration",
+        "test_all_c08_content_parser_locate_any_input_evidence_is_exact",
+        "test_content_parser_locate_any_state",
+        "test_reference_graph_and_actual_c08_content_parser_locate_any"
+      ],
+      "runtime_proof": "/root/C08ContentParserLocateAnyProof"
+    },
+    "source_content_parser_locate_any_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_locate_any_state",
+      "godot_symbol": "source_content_parser_locate_any_state_result.content",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.locateAny(String)",
+      "java_expr": "                return (T)out;",
+      "rule": "First located content descriptor, or null.",
+      "tests": [
+        "test_c08_content_parser_locate_any_registration",
+        "test_all_c08_content_parser_locate_any_input_evidence_is_exact",
+        "test_content_parser_locate_any_state",
+        "test_reference_graph_and_actual_c08_content_parser_locate_any"
+      ],
+      "runtime_proof": "/root/C08ContentParserLocateAnyProof"
+    },
+    "source_content_parser_locate_any_state_result.found_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_locate_any_state",
+      "godot_symbol": "source_content_parser_locate_any_state_result.found_type",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.locateAny(String)",
+      "java_expr": "        for(ContentType t : ContentType.all){",
+      "rule": "ContentType name of the first hit, or null.",
+      "tests": [
+        "test_c08_content_parser_locate_any_registration",
+        "test_all_c08_content_parser_locate_any_input_evidence_is_exact",
+        "test_content_parser_locate_any_state",
+        "test_reference_graph_and_actual_c08_content_parser_locate_any"
+      ],
+      "runtime_proof": "/root/C08ContentParserLocateAnyProof"
+    },
+    "source_content_parser_locate_any_state_result.queried_types": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_locate_any_state",
+      "godot_symbol": "source_content_parser_locate_any_state_result.queried_types",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.locateAny(String)",
+      "java_expr": "        for(ContentType t : ContentType.all){",
+      "rule": "ContentType names visited in enum order up to the hit.",
+      "tests": [
+        "test_c08_content_parser_locate_any_registration",
+        "test_all_c08_content_parser_locate_any_input_evidence_is_exact",
+        "test_content_parser_locate_any_state",
+        "test_reference_graph_and_actual_c08_content_parser_locate_any"
+      ],
+      "runtime_proof": "/root/C08ContentParserLocateAnyProof"
+    },
+    "source_content_parser_attempt_state_input.current_content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_attempt_state",
+      "godot_symbol": "source_content_parser_attempt_state_input.current_content",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.attempt(Runnable)",
+      "java_expr": "            markError(currentContent, t);",
+      "rule": "currentContent descriptor, or null when unset.",
+      "tests": [
+        "test_c08_content_parser_attempt_registration",
+        "test_all_c08_content_parser_attempt_input_evidence_is_exact",
+        "test_content_parser_attempt_state",
+        "test_reference_graph_and_actual_c08_content_parser_attempt"
+      ],
+      "runtime_proof": "/root/C08ContentParserAttemptProof"
+    },
+    "source_content_parser_attempt_state_input.run_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_attempt_state",
+      "godot_symbol": "source_content_parser_attempt_state_input.run_throws",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.attempt(Runnable)",
+      "java_expr": "            run.run();",
+      "rule": "Whether the Runnable throws.",
+      "tests": [
+        "test_c08_content_parser_attempt_registration",
+        "test_all_c08_content_parser_attempt_input_evidence_is_exact",
+        "test_content_parser_attempt_state",
+        "test_reference_graph_and_actual_c08_content_parser_attempt"
+      ],
+      "runtime_proof": "/root/C08ContentParserAttemptProof"
+    },
+    "source_content_parser_attempt_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_attempt_state",
+      "godot_symbol": "source_content_parser_attempt_state_input.error",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.attempt(Runnable)",
+      "java_expr": "            markError(currentContent, t);",
+      "rule": "Throwable descriptor handed to markError on the throw leg.",
+      "tests": [
+        "test_c08_content_parser_attempt_registration",
+        "test_all_c08_content_parser_attempt_input_evidence_is_exact",
+        "test_content_parser_attempt_state",
+        "test_reference_graph_and_actual_c08_content_parser_attempt"
+      ],
+      "runtime_proof": "/root/C08ContentParserAttemptProof"
+    },
+    "source_content_parser_attempt_state_result.ran": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_attempt_state",
+      "godot_symbol": "source_content_parser_attempt_state_result.ran",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.attempt(Runnable)",
+      "java_expr": "            run.run();",
+      "rule": "The Runnable was attempted.",
+      "tests": [
+        "test_c08_content_parser_attempt_registration",
+        "test_all_c08_content_parser_attempt_input_evidence_is_exact",
+        "test_content_parser_attempt_state",
+        "test_reference_graph_and_actual_c08_content_parser_attempt"
+      ],
+      "runtime_proof": "/root/C08ContentParserAttemptProof"
+    },
+    "source_content_parser_attempt_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_attempt_state",
+      "godot_symbol": "source_content_parser_attempt_state_result.throws",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.attempt(Runnable)",
+      "java_expr": "            markError(currentContent, t);",
+      "rule": "True only when markError itself would throw (null currentContent).",
+      "tests": [
+        "test_c08_content_parser_attempt_registration",
+        "test_all_c08_content_parser_attempt_input_evidence_is_exact",
+        "test_content_parser_attempt_state",
+        "test_reference_graph_and_actual_c08_content_parser_attempt"
+      ],
+      "runtime_proof": "/root/C08ContentParserAttemptProof"
+    },
+    "source_content_parser_attempt_state_result.marked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_attempt_state",
+      "godot_symbol": "source_content_parser_attempt_state_result.marked",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.attempt(Runnable)",
+      "java_expr": "            markError(currentContent, t);",
+      "rule": "Whether the sibling markError marked the content.",
+      "tests": [
+        "test_c08_content_parser_attempt_registration",
+        "test_all_c08_content_parser_attempt_input_evidence_is_exact",
+        "test_content_parser_attempt_state",
+        "test_reference_graph_and_actual_c08_content_parser_attempt"
+      ],
+      "runtime_proof": "/root/C08ContentParserAttemptProof"
+    },
+    "source_content_parser_attempt_state_result.dispatch": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_attempt_state",
+      "godot_symbol": "source_content_parser_attempt_state_result.dispatch",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.attempt(Runnable)",
+      "java_expr": "            markError(currentContent, t);",
+      "rule": "Log dispatch from the sibling markError, or null.",
+      "tests": [
+        "test_c08_content_parser_attempt_registration",
+        "test_all_c08_content_parser_attempt_input_evidence_is_exact",
+        "test_content_parser_attempt_state",
+        "test_reference_graph_and_actual_c08_content_parser_attempt"
+      ],
+      "runtime_proof": "/root/C08ContentParserAttemptProof"
+    },
+    "source_content_parser_attempt_state_result.log_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_attempt_state",
+      "godot_symbol": "source_content_parser_attempt_state_result.log_message",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.attempt(Runnable)",
+      "java_expr": "            markError(currentContent, t);",
+      "rule": "Log message from the sibling markError, or null.",
+      "tests": [
+        "test_c08_content_parser_attempt_registration",
+        "test_all_c08_content_parser_attempt_input_evidence_is_exact",
+        "test_content_parser_attempt_state",
+        "test_reference_graph_and_actual_c08_content_parser_attempt"
+      ],
+      "runtime_proof": "/root/C08ContentParserAttemptProof"
+    },
+    "source_content_parser_attempt_state_result.minfo": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_attempt_state",
+      "godot_symbol": "source_content_parser_attempt_state_result.minfo",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.attempt(Runnable)",
+      "java_expr": "            markError(currentContent, t);",
+      "rule": "Marked minfo from the sibling, or the untouched minfo.",
+      "tests": [
+        "test_c08_content_parser_attempt_registration",
+        "test_all_c08_content_parser_attempt_input_evidence_is_exact",
+        "test_content_parser_attempt_state",
+        "test_reference_graph_and_actual_c08_content_parser_attempt"
+      ],
+      "runtime_proof": "/root/C08ContentParserAttemptProof"
+    },
+    "source_content_parser_attempt_state_result.errored_content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_attempt_state",
+      "godot_symbol": "source_content_parser_attempt_state_result.errored_content",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.attempt(Runnable)",
+      "java_expr": "            markError(currentContent, t);",
+      "rule": "Errored-content list from the sibling, or null.",
+      "tests": [
+        "test_c08_content_parser_attempt_registration",
+        "test_all_c08_content_parser_attempt_input_evidence_is_exact",
+        "test_content_parser_attempt_state",
+        "test_reference_graph_and_actual_c08_content_parser_attempt"
+      ],
+      "runtime_proof": "/root/C08ContentParserAttemptProof"
+    },
+    "source_content_parser_finish_parsing_state_input.reads": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_finish_parsing_state",
+      "godot_symbol": "source_content_parser_finish_parsing_state_input.reads",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.finishParsing()",
+      "java_expr": "        reads.each(this::attempt);",
+      "rule": "Read queue entry descriptors {name, run_throws, current_content, error}.",
+      "tests": [
+        "test_c08_content_parser_finish_parsing_registration",
+        "test_all_c08_content_parser_finish_parsing_input_evidence_is_exact",
+        "test_content_parser_finish_parsing_state",
+        "test_reference_graph_and_actual_c08_content_parser_finish_parsing"
+      ],
+      "runtime_proof": "/root/C08ContentParserFinishParsingProof"
+    },
+    "source_content_parser_finish_parsing_state_input.postreads": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_finish_parsing_state",
+      "godot_symbol": "source_content_parser_finish_parsing_state_input.postreads",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.finishParsing()",
+      "java_expr": "        postreads.each(this::attempt);",
+      "rule": "Postread queue entry descriptors, attempted after reads.",
+      "tests": [
+        "test_c08_content_parser_finish_parsing_registration",
+        "test_all_c08_content_parser_finish_parsing_input_evidence_is_exact",
+        "test_content_parser_finish_parsing_state",
+        "test_reference_graph_and_actual_c08_content_parser_finish_parsing"
+      ],
+      "runtime_proof": "/root/C08ContentParserFinishParsingProof"
+    },
+    "source_content_parser_finish_parsing_state_result.attempted": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_finish_parsing_state",
+      "godot_symbol": "source_content_parser_finish_parsing_state_result.attempted",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.finishParsing()",
+      "java_expr": "        reads.each(this::attempt);",
+      "rule": "Entry names attempted, reads first then postreads.",
+      "tests": [
+        "test_c08_content_parser_finish_parsing_registration",
+        "test_all_c08_content_parser_finish_parsing_input_evidence_is_exact",
+        "test_content_parser_finish_parsing_state",
+        "test_reference_graph_and_actual_c08_content_parser_finish_parsing"
+      ],
+      "runtime_proof": "/root/C08ContentParserFinishParsingProof"
+    },
+    "source_content_parser_finish_parsing_state_result.marked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_finish_parsing_state",
+      "godot_symbol": "source_content_parser_finish_parsing_state_result.marked",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.finishParsing()",
+      "java_expr": "        postreads.each(this::attempt);",
+      "rule": "Entry names whose attempt marked an error.",
+      "tests": [
+        "test_c08_content_parser_finish_parsing_registration",
+        "test_all_c08_content_parser_finish_parsing_input_evidence_is_exact",
+        "test_content_parser_finish_parsing_state",
+        "test_reference_graph_and_actual_c08_content_parser_finish_parsing"
+      ],
+      "runtime_proof": "/root/C08ContentParserFinishParsingProof"
+    },
+    "source_content_parser_finish_parsing_state_result.reads": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_finish_parsing_state",
+      "godot_symbol": "source_content_parser_finish_parsing_state_result.reads",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.finishParsing()",
+      "java_expr": "        reads.clear();",
+      "rule": "Cleared reads queue.",
+      "tests": [
+        "test_c08_content_parser_finish_parsing_registration",
+        "test_all_c08_content_parser_finish_parsing_input_evidence_is_exact",
+        "test_content_parser_finish_parsing_state",
+        "test_reference_graph_and_actual_c08_content_parser_finish_parsing"
+      ],
+      "runtime_proof": "/root/C08ContentParserFinishParsingProof"
+    },
+    "source_content_parser_finish_parsing_state_result.postreads": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_finish_parsing_state",
+      "godot_symbol": "source_content_parser_finish_parsing_state_result.postreads",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.finishParsing()",
+      "java_expr": "        postreads.clear();",
+      "rule": "Cleared postreads queue.",
+      "tests": [
+        "test_c08_content_parser_finish_parsing_registration",
+        "test_all_c08_content_parser_finish_parsing_input_evidence_is_exact",
+        "test_content_parser_finish_parsing_state",
+        "test_reference_graph_and_actual_c08_content_parser_finish_parsing"
+      ],
+      "runtime_proof": "/root/C08ContentParserFinishParsingProof"
+    },
+    "source_content_parser_finish_parsing_state_result.to_be_parsed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_finish_parsing_state",
+      "godot_symbol": "source_content_parser_finish_parsing_state_result.to_be_parsed",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.finishParsing()",
+      "java_expr": "        toBeParsed.clear();",
+      "rule": "Cleared toBeParsed queue.",
+      "tests": [
+        "test_c08_content_parser_finish_parsing_registration",
+        "test_all_c08_content_parser_finish_parsing_input_evidence_is_exact",
+        "test_content_parser_finish_parsing_state",
+        "test_reference_graph_and_actual_c08_content_parser_finish_parsing"
+      ],
+      "runtime_proof": "/root/C08ContentParserFinishParsingProof"
+    },
+    "source_content_parser_finish_parsing_state_result.current_mod": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_finish_parsing_state",
+      "godot_symbol": "source_content_parser_finish_parsing_state_result.current_mod",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.finishParsing()",
+      "java_expr": "        currentMod = null;",
+      "rule": "currentMod after finishParsing: null.",
+      "tests": [
+        "test_c08_content_parser_finish_parsing_registration",
+        "test_all_c08_content_parser_finish_parsing_input_evidence_is_exact",
+        "test_content_parser_finish_parsing_state",
+        "test_reference_graph_and_actual_c08_content_parser_finish_parsing"
+      ],
+      "runtime_proof": "/root/C08ContentParserFinishParsingProof"
+    },
+    "source_content_parser_finish_parsing_state_result.current_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_finish_parsing_state",
+      "godot_symbol": "source_content_parser_finish_parsing_state_result.current_file",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.finishParsing()",
+      "java_expr": "        currentFile = null;",
+      "rule": "currentFile after finishParsing: null.",
+      "tests": [
+        "test_c08_content_parser_finish_parsing_registration",
+        "test_all_c08_content_parser_finish_parsing_input_evidence_is_exact",
+        "test_content_parser_finish_parsing_state",
+        "test_reference_graph_and_actual_c08_content_parser_finish_parsing"
+      ],
+      "runtime_proof": "/root/C08ContentParserFinishParsingProof"
+    },
+    "source_content_parser_finish_parsing_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_finish_parsing_state",
+      "godot_symbol": "source_content_parser_finish_parsing_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.finishParsing()",
+      "java_expr": "        reads.clear();",
+      "rule": "Queue op descriptors in Java order.",
+      "tests": [
+        "test_c08_content_parser_finish_parsing_registration",
+        "test_all_c08_content_parser_finish_parsing_input_evidence_is_exact",
+        "test_content_parser_finish_parsing_state",
+        "test_reference_graph_and_actual_c08_content_parser_finish_parsing"
+      ],
+      "runtime_proof": "/root/C08ContentParserFinishParsingProof"
+    },
+    "source_content_parser_check_init_state_input.content_types_empty": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_check_init_state",
+      "godot_symbol": "source_content_parser_check_init_state_input.content_types_empty",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.checkInit()",
+      "java_expr": "        if(contentTypes.isEmpty()){",
+      "rule": "Whether contentTypes is empty.",
+      "tests": [
+        "test_c08_content_parser_check_init_registration",
+        "test_all_c08_content_parser_check_init_input_evidence_is_exact",
+        "test_content_parser_check_init_state",
+        "test_reference_graph_and_actual_c08_content_parser_check_init"
+      ],
+      "runtime_proof": "/root/C08ContentParserCheckInitProof"
+    },
+    "source_content_parser_check_init_state_result.initialized": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_check_init_state",
+      "godot_symbol": "source_content_parser_check_init_state_result.initialized",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.checkInit()",
+      "java_expr": "            init();",
+      "rule": "Whether init was invoked.",
+      "tests": [
+        "test_c08_content_parser_check_init_registration",
+        "test_all_c08_content_parser_check_init_input_evidence_is_exact",
+        "test_content_parser_check_init_state",
+        "test_reference_graph_and_actual_c08_content_parser_check_init"
+      ],
+      "runtime_proof": "/root/C08ContentParserCheckInitProof"
+    },
+    "source_content_parser_check_init_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_check_init_state",
+      "godot_symbol": "source_content_parser_check_init_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.checkInit()",
+      "java_expr": "            init();",
+      "rule": "Init op descriptor on the empty leg, empty otherwise.",
+      "tests": [
+        "test_c08_content_parser_check_init_registration",
+        "test_all_c08_content_parser_check_init_input_evidence_is_exact",
+        "test_content_parser_check_init_state",
+        "test_reference_graph_and_actual_c08_content_parser_check_init"
+      ],
+      "runtime_proof": "/root/C08ContentParserCheckInitProof"
     }
   },
   "version": 1

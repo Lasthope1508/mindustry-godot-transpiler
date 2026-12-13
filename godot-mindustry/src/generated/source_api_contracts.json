@@ -127512,6 +127512,230 @@
       ],
       "runtime_proof": "/root/C08MapsFindFileProof",
       "rule": "Source-backed Maps.findFile(String) state."
+    },
+    "SourceContentParserState.source_content_parser_find_state": {
+      "status": "active",
+      "source_slice": "N2745",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.find(ContentType, String)",
+      "params": [
+        {
+          "name": "type_name",
+          "type": "String",
+          "schema": "source_content_parser_find_state_input.type_name"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_content_parser_find_state_input.name"
+        },
+        {
+          "name": "current_mod_name",
+          "type": "Variant",
+          "schema": "source_content_parser_find_state_input.current_mod_name"
+        },
+        {
+          "name": "lookup",
+          "type": "Dictionary",
+          "schema": "source_content_parser_find_state_input.lookup"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content",
+        "error",
+        "queried_names"
+      ],
+      "tests": [
+        "test_c08_content_parser_find_registration",
+        "test_all_c08_content_parser_find_input_evidence_is_exact",
+        "test_content_parser_find_state",
+        "test_reference_graph_and_actual_c08_content_parser_find"
+      ],
+      "runtime_proof": "/root/C08ContentParserFindProof",
+      "rule": "Source-backed ContentParser.find(ContentType, String) state."
+    },
+    "SourceContentParserState.source_content_parser_locate_state": {
+      "status": "active",
+      "source_slice": "N2745",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.locate(ContentType, String)",
+      "params": [
+        {
+          "name": "type_name",
+          "type": "String",
+          "schema": "source_content_parser_locate_state_input.type_name"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_content_parser_locate_state_input.name"
+        },
+        {
+          "name": "current_mod_name",
+          "type": "Variant",
+          "schema": "source_content_parser_locate_state_input.current_mod_name"
+        },
+        {
+          "name": "lookup",
+          "type": "Dictionary",
+          "schema": "source_content_parser_locate_state_input.lookup"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content",
+        "queried_names"
+      ],
+      "tests": [
+        "test_c08_content_parser_locate_registration",
+        "test_all_c08_content_parser_locate_input_evidence_is_exact",
+        "test_content_parser_locate_state",
+        "test_reference_graph_and_actual_c08_content_parser_locate"
+      ],
+      "runtime_proof": "/root/C08ContentParserLocateProof",
+      "rule": "Source-backed ContentParser.locate(ContentType, String) state."
+    },
+    "SourceContentParserState.source_content_parser_locate_any_state": {
+      "status": "active",
+      "source_slice": "N2745",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.locateAny(String)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_content_parser_locate_any_state_input.name"
+        },
+        {
+          "name": "current_mod_name",
+          "type": "Variant",
+          "schema": "source_content_parser_locate_any_state_input.current_mod_name"
+        },
+        {
+          "name": "lookup_by_type",
+          "type": "Dictionary",
+          "schema": "source_content_parser_locate_any_state_input.lookup_by_type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content",
+        "found_type",
+        "queried_types"
+      ],
+      "tests": [
+        "test_c08_content_parser_locate_any_registration",
+        "test_all_c08_content_parser_locate_any_input_evidence_is_exact",
+        "test_content_parser_locate_any_state",
+        "test_reference_graph_and_actual_c08_content_parser_locate_any"
+      ],
+      "runtime_proof": "/root/C08ContentParserLocateAnyProof",
+      "rule": "Source-backed ContentParser.locateAny(String) state."
+    },
+    "SourceContentParserState.source_content_parser_attempt_state": {
+      "status": "active",
+      "source_slice": "N2745",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.attempt(Runnable)",
+      "params": [
+        {
+          "name": "current_content",
+          "type": "Variant",
+          "schema": "source_content_parser_attempt_state_input.current_content"
+        },
+        {
+          "name": "run_throws",
+          "type": "bool",
+          "schema": "source_content_parser_attempt_state_input.run_throws"
+        },
+        {
+          "name": "error",
+          "type": "Dictionary",
+          "schema": "source_content_parser_attempt_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ran",
+        "throws",
+        "marked",
+        "dispatch",
+        "log_message",
+        "minfo",
+        "errored_content"
+      ],
+      "tests": [
+        "test_c08_content_parser_attempt_registration",
+        "test_all_c08_content_parser_attempt_input_evidence_is_exact",
+        "test_content_parser_attempt_state",
+        "test_reference_graph_and_actual_c08_content_parser_attempt"
+      ],
+      "runtime_proof": "/root/C08ContentParserAttemptProof",
+      "rule": "Source-backed ContentParser.attempt(Runnable) state."
+    },
+    "SourceContentParserState.source_content_parser_finish_parsing_state": {
+      "status": "active",
+      "source_slice": "N2745",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.finishParsing()",
+      "params": [
+        {
+          "name": "reads",
+          "type": "Array",
+          "schema": "source_content_parser_finish_parsing_state_input.reads"
+        },
+        {
+          "name": "postreads",
+          "type": "Array",
+          "schema": "source_content_parser_finish_parsing_state_input.postreads"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "attempted",
+        "marked",
+        "reads",
+        "postreads",
+        "to_be_parsed",
+        "current_mod",
+        "current_file",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_content_parser_finish_parsing_registration",
+        "test_all_c08_content_parser_finish_parsing_input_evidence_is_exact",
+        "test_content_parser_finish_parsing_state",
+        "test_reference_graph_and_actual_c08_content_parser_finish_parsing"
+      ],
+      "runtime_proof": "/root/C08ContentParserFinishParsingProof",
+      "rule": "Source-backed ContentParser.finishParsing() state."
+    },
+    "SourceContentParserState.source_content_parser_check_init_state": {
+      "status": "active",
+      "source_slice": "N2745",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.checkInit()",
+      "params": [
+        {
+          "name": "content_types_empty",
+          "type": "bool",
+          "schema": "source_content_parser_check_init_state_input.content_types_empty"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "initialized",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_content_parser_check_init_registration",
+        "test_all_c08_content_parser_check_init_input_evidence_is_exact",
+        "test_content_parser_check_init_state",
+        "test_reference_graph_and_actual_c08_content_parser_check_init"
+      ],
+      "runtime_proof": "/root/C08ContentParserCheckInitProof",
+      "rule": "Source-backed ContentParser.checkInit() state."
     }
   },
   "policy": {
