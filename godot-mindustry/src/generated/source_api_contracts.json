@@ -128073,6 +128073,171 @@
       ],
       "runtime_proof": "/root/C08ItemStackEqualsObjectProof; /root/C08LiquidStackEqualsObjectProof; /root/C08PayloadStackEqualsObjectProof; /root/C08PlanetSaveStatsProof; /root/C08PlanetClearStatsProof; /root/C08PlanetApplyDefaultRulesProof",
       "rule": "Source-backed ItemStack.equals(Object); LiquidStack.equals(Object); PayloadStack.equals(Object); Planet.saveStats(); Planet.clearStats(); Planet.applyDefaultRules(CampaignRules) state."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_unlock_state": {
+      "status": "active",
+      "source_slice": "N2747",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.unlock()",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_unlock_input.name"
+        },
+        {
+          "name": "unlocked",
+          "type": "bool",
+          "schema": "source_unlockable_content_unlock_input.unlocked"
+        },
+        {
+          "name": "always_unlocked",
+          "type": "bool",
+          "schema": "source_unlockable_content_unlock_input.always_unlocked"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "unlocked",
+        "settings_ops",
+        "on_unlock_called",
+        "unlock_event_fired"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_unlock_registration",
+        "test_all_c08_unlockable_content_unlock_input_evidence_is_exact",
+        "test_unlockable_content_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockProof",
+      "rule": "Source-backed UnlockableContent.unlock() state."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_quiet_unlock_state": {
+      "status": "active",
+      "source_slice": "N2747",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.quietUnlock()",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_quiet_unlock_input.name"
+        },
+        {
+          "name": "unlocked",
+          "type": "bool",
+          "schema": "source_unlockable_content_quiet_unlock_input.unlocked"
+        },
+        {
+          "name": "unlocked_now",
+          "type": "bool",
+          "schema": "source_unlockable_content_quiet_unlock_input.unlocked_now"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "unlocked",
+        "settings_ops"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_quiet_unlock_registration",
+        "test_all_c08_unlockable_content_quiet_unlock_input_evidence_is_exact",
+        "test_unlockable_content_quiet_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_quiet_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentQuietUnlockProof",
+      "rule": "Source-backed UnlockableContent.quietUnlock() state."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_clear_unlock_state": {
+      "status": "active",
+      "source_slice": "N2747",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.clearUnlock()",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_clear_unlock_input.name"
+        },
+        {
+          "name": "unlocked",
+          "type": "bool",
+          "schema": "source_unlockable_content_clear_unlock_input.unlocked"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "unlocked",
+        "settings_ops"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_clear_unlock_registration",
+        "test_all_c08_unlockable_content_clear_unlock_input_evidence_is_exact",
+        "test_unlockable_content_clear_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_clear_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentClearUnlockProof",
+      "rule": "Source-backed UnlockableContent.clearUnlock() state."
+    },
+    "SourceTechTreeState.source_tech_node_save_state": {
+      "status": "active",
+      "source_slice": "N2747",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "source_method": "TechTree.TechNode.save()",
+      "params": [
+        {
+          "name": "content_name",
+          "type": "String",
+          "schema": "source_tech_node_save_input.content_name"
+        },
+        {
+          "name": "finished_requirements",
+          "type": "Array",
+          "schema": "source_tech_node_save_input.finished_requirements"
+        },
+        {
+          "name": "settings_current",
+          "type": "Array",
+          "schema": "source_tech_node_save_input.settings_current"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "settings_ops"
+      ],
+      "tests": [
+        "test_c08_tech_node_save_registration",
+        "test_all_c08_tech_node_save_input_evidence_is_exact",
+        "test_tech_node_save_state",
+        "test_reference_graph_and_actual_c08_tech_node_save"
+      ],
+      "runtime_proof": "/root/C08TechNodeSaveProof",
+      "rule": "Source-backed TechTree.TechNode.save() state."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_copy_state": {
+      "status": "active",
+      "source_slice": "N2747",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.copy()",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_content_loader_copy_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "copy"
+      ],
+      "tests": [
+        "test_c08_content_loader_copy_registration",
+        "test_all_c08_content_loader_copy_input_evidence_is_exact",
+        "test_content_loader_copy_state",
+        "test_reference_graph_and_actual_c08_content_loader_copy"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderCopyProof",
+      "rule": "Source-backed ContentLoader.copy() state."
     }
   },
   "policy": {

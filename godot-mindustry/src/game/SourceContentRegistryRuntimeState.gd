@@ -615,6 +615,27 @@ static func source_unlockable_content_is_hidden_state() -> Dictionary:
 static func source_unlockable_content_logic_visible_state() -> Dictionary:
 	return {"logic_visible": not source_unlockable_content_is_hidden_state()["is_hidden"]}
 
+# UnlockableContent.unlock() (N2747, UnlockableContent.java:243-251):
+# guard reads the raw fields !unlocked && !alwaysUnlocked
+# (not unlocked()); body order is field set, settings put,
+# onUnlock hook, UnlockEvent fire -- the last two are flags,
+# their bodies are not ported. An alwaysUnlocked content with
+# unlocked=false stays false and fires nothing.
+static func source_unlockable_content_unlock_state(name: String, unlocked: bool, always_unlocked: bool) -> Dictionary:
+	if not unlocked and not always_unlocked:
+		return {"unlocked": true, "settings_ops": [{"op": "put", "key": name + "-unlocked", "value": true}], "on_unlock_called": true, "unlock_event_fired": true}
+	return {"unlocked": unlocked, "settings_ops": [], "on_unlock_called": false, "unlock_event_fired": false}
+
+# UnlockableContent.quietUnlock() (N2747, UnlockableContent.java:254-259):
+# unlocked_now is the precomputed unlocked() bool (callee body
+# not quoted or ported; locked() stays F4). No onUnlock hook,
+# no UnlockEvent. When unlocked() reads true via alwaysUnlocked
+# while the field is false, the field stays false.
+static func source_unlockable_content_quiet_unlock_state(name: String, unlocked: bool, unlocked_now: bool) -> Dictionary:
+	if not unlocked_now:
+		return {"unlocked": true, "settings_ops": [{"op": "put", "key": name + "-unlocked", "value": true}]}
+	return {"unlocked": unlocked, "settings_ops": []}
+
 # UnlockableContent.unlockedHost() (N2678,
 # UnlockableContent.java:266-270):
 #     public boolean unlockedHost(){
@@ -684,6 +705,14 @@ static func source_unlockable_content_unlocked_state(net_is_client: bool, resear
 	if net_is_client:
 		return {"unlocked": always_unlocked or unlocked or researched_contains}
 	return {"unlocked": unlocked or always_unlocked}
+
+# UnlockableContent.clearUnlock() (N2747, UnlockableContent.java:284-289):
+# only a true unlocked field is cleared and written back as
+# false; alwaysUnlocked is not read, no event or hook fires.
+static func source_unlockable_content_clear_unlock_state(name: String, unlocked: bool) -> Dictionary:
+	if unlocked:
+		return {"unlocked": false, "settings_ops": [{"op": "put", "key": name + "-unlocked", "value": false}]}
+	return {"unlocked": false, "settings_ops": []}
 
 # Content.toString() (N2607, Content.java:74-76):
 #     public String toString(){
@@ -3865,6 +3894,22 @@ static func source_map_locales_get_formatted_state(base_text: String, args: Arra
 # containsProperty (MapLocales.java:64) in Java order.
 static func source_map_locales_current_locale_state(locale_setting: String, default_language: String) -> Dictionary:
 	return {"locale": default_language if locale_setting == "default" else locale_setting}
+
+# ContentLoader.copy() (N2747, ContentLoader.java:43-55):
+# shallow copy -- fresh initialization/name_map/per-type
+# collections holding the same elements, while last_added,
+# current_mod and temporary_mapper are shared by identity.
+# Per-type arrays are indexed by content-type ordinal and
+# assumed parallel, as in Java.
+static func source_content_loader_copy_state(state: Dictionary) -> Dictionary:
+	var content_map: Array = []
+	var content_name_map: Array = []
+	var source_map: Array = state.get("content_map", [])
+	var source_name_map: Array = state.get("content_name_map", [])
+	for i in range(source_map.size()):
+		content_map.append(source_map[i].duplicate())
+		content_name_map.append(source_name_map[i].duplicate())
+	return {"copy": {"initialization": state.get("initialization", []).duplicate(), "last_added": state.get("last_added"), "current_mod": state.get("current_mod"), "temporary_mapper": state.get("temporary_mapper"), "name_map": state.get("name_map", {}).duplicate(), "content_map": content_map, "content_name_map": content_name_map}}
 
 # ContentLoader.logContent() (ContentLoader.java:84-101,
 # N2730): Frame: content descriptors plus type

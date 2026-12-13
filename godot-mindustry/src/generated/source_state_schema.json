@@ -335890,6 +335890,316 @@
       },
       "runtime_proof": "/root/C08PlanetApplyDefaultRulesProof",
       "rule": "Source-backed Planet.applyDefaultRules(CampaignRules) state."
+    },
+    "source_unlockable_content_unlock_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlock_state",
+      "source_slice": "N2747",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            Core.settings.put(name + \"-unlocked\", true);",
+          "rule": "The content name field the settings key is built from.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlock_state"
+          ]
+        },
+        "unlocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        if(!unlocked && !alwaysUnlocked){",
+          "rule": "The unlocked field; the guard reads the field directly, not unlocked().",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlock_state"
+          ]
+        },
+        "always_unlocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        if(!unlocked && !alwaysUnlocked){",
+          "rule": "The alwaysUnlocked field; true suppresses the whole body even when the field is false.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlock_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentUnlockProof",
+      "rule": "Source-backed UnlockableContent.unlock() state."
+    },
+    "source_unlockable_content_unlock_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlock_state",
+      "source_slice": "N2747",
+      "keys": {
+        "unlocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            unlocked = true;",
+          "rule": "The unlocked field after the call: true only when the guard passed, else unchanged.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlock_state"
+          ]
+        },
+        "settings_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            Core.settings.put(name + \"-unlocked\", true);",
+          "rule": "One put descriptor name + -unlocked = true when the guard passes, else empty.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlock_state"
+          ]
+        },
+        "on_unlock_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            onUnlock();",
+          "rule": "Whether the onUnlock() hook ran (after the settings put, Java order).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlock_state"
+          ]
+        },
+        "unlock_event_fired": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            Events.fire(new UnlockEvent(this));",
+          "rule": "Whether UnlockEvent fired (last step, Java order); the event body is not ported.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlock_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentUnlockProof",
+      "rule": "Source-backed UnlockableContent.unlock() state."
+    },
+    "source_unlockable_content_quiet_unlock_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_quiet_unlock_state",
+      "source_slice": "N2747",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            Core.settings.put(name + \"-unlocked\", true);",
+          "rule": "The content name field the settings key is built from.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_quiet_unlock_state"
+          ]
+        },
+        "unlocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            unlocked = true;",
+          "rule": "The unlocked field before the call; unchanged when unlocked() already reads true.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_quiet_unlock_state"
+          ]
+        },
+        "unlocked_now": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        if(!unlocked()){",
+          "rule": "Precomputed unlocked() result (F4-adjacent callee body not quoted or ported); false runs the body.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_quiet_unlock_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentQuietUnlockProof",
+      "rule": "Source-backed UnlockableContent.quietUnlock() state."
+    },
+    "source_unlockable_content_quiet_unlock_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_quiet_unlock_state",
+      "source_slice": "N2747",
+      "keys": {
+        "unlocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            unlocked = true;",
+          "rule": "The unlocked field after the call.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_quiet_unlock_state"
+          ]
+        },
+        "settings_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            Core.settings.put(name + \"-unlocked\", true);",
+          "rule": "One put descriptor name + -unlocked = true when unlocked() read false, else empty.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_quiet_unlock_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentQuietUnlockProof",
+      "rule": "Source-backed UnlockableContent.quietUnlock() state."
+    },
+    "source_unlockable_content_clear_unlock_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_clear_unlock_state",
+      "source_slice": "N2747",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            Core.settings.put(name + \"-unlocked\", false);",
+          "rule": "The content name field the settings key is built from.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_clear_unlock_state"
+          ]
+        },
+        "unlocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        if(unlocked){",
+          "rule": "The unlocked field; only a true field is cleared (alwaysUnlocked is not read).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_clear_unlock_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentClearUnlockProof",
+      "rule": "Source-backed UnlockableContent.clearUnlock() state."
+    },
+    "source_unlockable_content_clear_unlock_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_clear_unlock_state",
+      "source_slice": "N2747",
+      "keys": {
+        "unlocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            unlocked = false;",
+          "rule": "The unlocked field after the call: false in both legs.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_clear_unlock_state"
+          ]
+        },
+        "settings_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            Core.settings.put(name + \"-unlocked\", false);",
+          "rule": "One put descriptor name + -unlocked = false when the field was true, else empty.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_clear_unlock_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentClearUnlockProof",
+      "rule": "Source-backed UnlockableContent.clearUnlock() state."
+    },
+    "source_tech_node_save_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_node_save_state",
+      "source_slice": "N2747",
+      "keys": {
+        "content_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "                String key = \"req-\" + content.name + \"-\" + stack.item.name;",
+          "rule": "The node content name the req- key is built from.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_save_state"
+          ]
+        },
+        "finished_requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            for(ItemStack stack : finishedRequirements){",
+          "rule": "Finished requirement descriptors {item, amount} in Java iteration order.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_save_state"
+          ]
+        },
+        "settings_current": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "                if(Core.settings.getInt(key, 0) != stack.amount) Core.settings.put(key, stack.amount);",
+          "rule": "Precomputed Core.settings.getInt(key, 0) per stack, parallel to finished_requirements; GD updates its copy on each put like the live settings map.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_save_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechNodeSaveProof",
+      "rule": "Source-backed TechTree.TechNode.save() state."
+    },
+    "source_tech_node_save_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_node_save_state",
+      "source_slice": "N2747",
+      "keys": {
+        "settings_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "                if(Core.settings.getInt(key, 0) != stack.amount) Core.settings.put(key, stack.amount);",
+          "rule": "Put descriptors only for stacks whose amount differs from the current settings value, Java order.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_save_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechNodeSaveProof",
+      "rule": "Source-backed TechTree.TechNode.save() state."
+    },
+    "source_content_loader_copy_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_copy_state",
+      "source_slice": "N2747",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        var result = new ContentLoader();",
+          "rule": "Loader state descriptor {initialization, last_added, current_mod, temporary_mapper, name_map, content_map, content_name_map}; per-type arrays indexed by content-type ordinal.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderCopyProof",
+      "rule": "Source-backed ContentLoader.copy() state."
+    },
+    "source_content_loader_copy_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_copy_state",
+      "source_slice": "N2747",
+      "keys": {
+        "copy": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return result;",
+          "rule": "The new loader descriptor: fresh initialization/name_map/per-type collections holding the same elements; last_added/current_mod/temporary_mapper shared by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderCopyProof",
+      "rule": "Source-backed ContentLoader.copy() state."
     }
   },
   "version": 1

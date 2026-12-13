@@ -229,6 +229,23 @@ static func source_tech_node_remove_state(nodes: Array, all: Array, node_index: 
 			out[parent]["children"] = siblings
 	return {"all": out_all, "nodes": out, "removed_from_all": removed_from_all, "removed_from_parent": removed_from_parent}
 
+# TechTree.TechNode.save() (N2747, TechTree.java:194-202):
+# puts req-<content>-<item> only when the finished amount
+# differs from the current settings value; the settings copy
+# is updated on each put, so a duplicate item later in the
+# list reads the just-written amount like Java.
+static func source_tech_node_save_state(content_name: String, finished_requirements: Array, settings_current: Array) -> Dictionary:
+	var current: Dictionary = {}
+	var ops: Array = []
+	for i in range(finished_requirements.size()):
+		var stack: Dictionary = finished_requirements[i]
+		var key: String = "req-" + content_name + "-" + str(stack.get("item", ""))
+		var existing: int = int(current.get(key, settings_current[i] if i < settings_current.size() else 0))
+		if existing != int(stack.get("amount", 0)):
+			ops.append({"op": "put", "key": key, "value": int(stack.get("amount", 0))})
+			current[key] = int(stack.get("amount", 0))
+	return {"settings_ops": ops}
+
 # ErekirTechTree.rebalanceBullet(BulletType) (N2724,
 # ErekirTechTree.java:19-23): first sighting of a
 # bullet id joins the balanced set and scales damage

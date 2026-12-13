@@ -273738,6 +273738,358 @@
         "test_reference_graph_and_actual_c08_planet_apply_default_rules"
       ],
       "runtime_proof": "/root/C08PlanetApplyDefaultRulesProof"
+    },
+    "source_unlockable_content_unlock_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlock_state",
+      "godot_symbol": "source_unlockable_content_unlock_input.name",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlock()",
+      "java_expr": "            Core.settings.put(name + \"-unlocked\", true);",
+      "rule": "The content name field the settings key is built from.",
+      "tests": [
+        "test_c08_unlockable_content_unlock_registration",
+        "test_all_c08_unlockable_content_unlock_input_evidence_is_exact",
+        "test_unlockable_content_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockProof"
+    },
+    "source_unlockable_content_unlock_input.unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlock_state",
+      "godot_symbol": "source_unlockable_content_unlock_input.unlocked",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlock()",
+      "java_expr": "        if(!unlocked && !alwaysUnlocked){",
+      "rule": "The unlocked field; the guard reads the field directly, not unlocked().",
+      "tests": [
+        "test_c08_unlockable_content_unlock_registration",
+        "test_all_c08_unlockable_content_unlock_input_evidence_is_exact",
+        "test_unlockable_content_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockProof"
+    },
+    "source_unlockable_content_unlock_input.always_unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlock_state",
+      "godot_symbol": "source_unlockable_content_unlock_input.always_unlocked",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlock()",
+      "java_expr": "        if(!unlocked && !alwaysUnlocked){",
+      "rule": "The alwaysUnlocked field; true suppresses the whole body even when the field is false.",
+      "tests": [
+        "test_c08_unlockable_content_unlock_registration",
+        "test_all_c08_unlockable_content_unlock_input_evidence_is_exact",
+        "test_unlockable_content_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockProof"
+    },
+    "source_unlockable_content_unlock_result.unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlock_state",
+      "godot_symbol": "source_unlockable_content_unlock_result.unlocked",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlock()",
+      "java_expr": "            unlocked = true;",
+      "rule": "The unlocked field after the call: true only when the guard passed, else unchanged.",
+      "tests": [
+        "test_c08_unlockable_content_unlock_registration",
+        "test_all_c08_unlockable_content_unlock_input_evidence_is_exact",
+        "test_unlockable_content_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockProof"
+    },
+    "source_unlockable_content_unlock_result.settings_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlock_state",
+      "godot_symbol": "source_unlockable_content_unlock_result.settings_ops",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlock()",
+      "java_expr": "            Core.settings.put(name + \"-unlocked\", true);",
+      "rule": "One put descriptor name + -unlocked = true when the guard passes, else empty.",
+      "tests": [
+        "test_c08_unlockable_content_unlock_registration",
+        "test_all_c08_unlockable_content_unlock_input_evidence_is_exact",
+        "test_unlockable_content_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockProof"
+    },
+    "source_unlockable_content_unlock_result.on_unlock_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlock_state",
+      "godot_symbol": "source_unlockable_content_unlock_result.on_unlock_called",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlock()",
+      "java_expr": "            onUnlock();",
+      "rule": "Whether the onUnlock() hook ran (after the settings put, Java order).",
+      "tests": [
+        "test_c08_unlockable_content_unlock_registration",
+        "test_all_c08_unlockable_content_unlock_input_evidence_is_exact",
+        "test_unlockable_content_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockProof"
+    },
+    "source_unlockable_content_unlock_result.unlock_event_fired": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlock_state",
+      "godot_symbol": "source_unlockable_content_unlock_result.unlock_event_fired",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlock()",
+      "java_expr": "            Events.fire(new UnlockEvent(this));",
+      "rule": "Whether UnlockEvent fired (last step, Java order); the event body is not ported.",
+      "tests": [
+        "test_c08_unlockable_content_unlock_registration",
+        "test_all_c08_unlockable_content_unlock_input_evidence_is_exact",
+        "test_unlockable_content_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockProof"
+    },
+    "source_unlockable_content_quiet_unlock_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_quiet_unlock_state",
+      "godot_symbol": "source_unlockable_content_quiet_unlock_input.name",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.quietUnlock()",
+      "java_expr": "            Core.settings.put(name + \"-unlocked\", true);",
+      "rule": "The content name field the settings key is built from.",
+      "tests": [
+        "test_c08_unlockable_content_quiet_unlock_registration",
+        "test_all_c08_unlockable_content_quiet_unlock_input_evidence_is_exact",
+        "test_unlockable_content_quiet_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_quiet_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentQuietUnlockProof"
+    },
+    "source_unlockable_content_quiet_unlock_input.unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_quiet_unlock_state",
+      "godot_symbol": "source_unlockable_content_quiet_unlock_input.unlocked",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.quietUnlock()",
+      "java_expr": "            unlocked = true;",
+      "rule": "The unlocked field before the call; unchanged when unlocked() already reads true.",
+      "tests": [
+        "test_c08_unlockable_content_quiet_unlock_registration",
+        "test_all_c08_unlockable_content_quiet_unlock_input_evidence_is_exact",
+        "test_unlockable_content_quiet_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_quiet_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentQuietUnlockProof"
+    },
+    "source_unlockable_content_quiet_unlock_input.unlocked_now": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_quiet_unlock_state",
+      "godot_symbol": "source_unlockable_content_quiet_unlock_input.unlocked_now",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.quietUnlock()",
+      "java_expr": "        if(!unlocked()){",
+      "rule": "Precomputed unlocked() result (F4-adjacent callee body not quoted or ported); false runs the body.",
+      "tests": [
+        "test_c08_unlockable_content_quiet_unlock_registration",
+        "test_all_c08_unlockable_content_quiet_unlock_input_evidence_is_exact",
+        "test_unlockable_content_quiet_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_quiet_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentQuietUnlockProof"
+    },
+    "source_unlockable_content_quiet_unlock_result.unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_quiet_unlock_state",
+      "godot_symbol": "source_unlockable_content_quiet_unlock_result.unlocked",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.quietUnlock()",
+      "java_expr": "            unlocked = true;",
+      "rule": "The unlocked field after the call.",
+      "tests": [
+        "test_c08_unlockable_content_quiet_unlock_registration",
+        "test_all_c08_unlockable_content_quiet_unlock_input_evidence_is_exact",
+        "test_unlockable_content_quiet_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_quiet_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentQuietUnlockProof"
+    },
+    "source_unlockable_content_quiet_unlock_result.settings_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_quiet_unlock_state",
+      "godot_symbol": "source_unlockable_content_quiet_unlock_result.settings_ops",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.quietUnlock()",
+      "java_expr": "            Core.settings.put(name + \"-unlocked\", true);",
+      "rule": "One put descriptor name + -unlocked = true when unlocked() read false, else empty.",
+      "tests": [
+        "test_c08_unlockable_content_quiet_unlock_registration",
+        "test_all_c08_unlockable_content_quiet_unlock_input_evidence_is_exact",
+        "test_unlockable_content_quiet_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_quiet_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentQuietUnlockProof"
+    },
+    "source_unlockable_content_clear_unlock_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_clear_unlock_state",
+      "godot_symbol": "source_unlockable_content_clear_unlock_input.name",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.clearUnlock()",
+      "java_expr": "            Core.settings.put(name + \"-unlocked\", false);",
+      "rule": "The content name field the settings key is built from.",
+      "tests": [
+        "test_c08_unlockable_content_clear_unlock_registration",
+        "test_all_c08_unlockable_content_clear_unlock_input_evidence_is_exact",
+        "test_unlockable_content_clear_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_clear_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentClearUnlockProof"
+    },
+    "source_unlockable_content_clear_unlock_input.unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_clear_unlock_state",
+      "godot_symbol": "source_unlockable_content_clear_unlock_input.unlocked",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.clearUnlock()",
+      "java_expr": "        if(unlocked){",
+      "rule": "The unlocked field; only a true field is cleared (alwaysUnlocked is not read).",
+      "tests": [
+        "test_c08_unlockable_content_clear_unlock_registration",
+        "test_all_c08_unlockable_content_clear_unlock_input_evidence_is_exact",
+        "test_unlockable_content_clear_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_clear_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentClearUnlockProof"
+    },
+    "source_unlockable_content_clear_unlock_result.unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_clear_unlock_state",
+      "godot_symbol": "source_unlockable_content_clear_unlock_result.unlocked",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.clearUnlock()",
+      "java_expr": "            unlocked = false;",
+      "rule": "The unlocked field after the call: false in both legs.",
+      "tests": [
+        "test_c08_unlockable_content_clear_unlock_registration",
+        "test_all_c08_unlockable_content_clear_unlock_input_evidence_is_exact",
+        "test_unlockable_content_clear_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_clear_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentClearUnlockProof"
+    },
+    "source_unlockable_content_clear_unlock_result.settings_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_clear_unlock_state",
+      "godot_symbol": "source_unlockable_content_clear_unlock_result.settings_ops",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.clearUnlock()",
+      "java_expr": "            Core.settings.put(name + \"-unlocked\", false);",
+      "rule": "One put descriptor name + -unlocked = false when the field was true, else empty.",
+      "tests": [
+        "test_c08_unlockable_content_clear_unlock_registration",
+        "test_all_c08_unlockable_content_clear_unlock_input_evidence_is_exact",
+        "test_unlockable_content_clear_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_clear_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentClearUnlockProof"
+    },
+    "source_tech_node_save_input.content_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_save_state",
+      "godot_symbol": "source_tech_node_save_input.content_name",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.save()",
+      "java_expr": "                String key = \"req-\" + content.name + \"-\" + stack.item.name;",
+      "rule": "The node content name the req- key is built from.",
+      "tests": [
+        "test_c08_tech_node_save_registration",
+        "test_all_c08_tech_node_save_input_evidence_is_exact",
+        "test_tech_node_save_state",
+        "test_reference_graph_and_actual_c08_tech_node_save"
+      ],
+      "runtime_proof": "/root/C08TechNodeSaveProof"
+    },
+    "source_tech_node_save_input.finished_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_save_state",
+      "godot_symbol": "source_tech_node_save_input.finished_requirements",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.save()",
+      "java_expr": "            for(ItemStack stack : finishedRequirements){",
+      "rule": "Finished requirement descriptors {item, amount} in Java iteration order.",
+      "tests": [
+        "test_c08_tech_node_save_registration",
+        "test_all_c08_tech_node_save_input_evidence_is_exact",
+        "test_tech_node_save_state",
+        "test_reference_graph_and_actual_c08_tech_node_save"
+      ],
+      "runtime_proof": "/root/C08TechNodeSaveProof"
+    },
+    "source_tech_node_save_input.settings_current": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_save_state",
+      "godot_symbol": "source_tech_node_save_input.settings_current",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.save()",
+      "java_expr": "                if(Core.settings.getInt(key, 0) != stack.amount) Core.settings.put(key, stack.amount);",
+      "rule": "Precomputed Core.settings.getInt(key, 0) per stack, parallel to finished_requirements; GD updates its copy on each put like the live settings map.",
+      "tests": [
+        "test_c08_tech_node_save_registration",
+        "test_all_c08_tech_node_save_input_evidence_is_exact",
+        "test_tech_node_save_state",
+        "test_reference_graph_and_actual_c08_tech_node_save"
+      ],
+      "runtime_proof": "/root/C08TechNodeSaveProof"
+    },
+    "source_tech_node_save_result.settings_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_save_state",
+      "godot_symbol": "source_tech_node_save_result.settings_ops",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.save()",
+      "java_expr": "                if(Core.settings.getInt(key, 0) != stack.amount) Core.settings.put(key, stack.amount);",
+      "rule": "Put descriptors only for stacks whose amount differs from the current settings value, Java order.",
+      "tests": [
+        "test_c08_tech_node_save_registration",
+        "test_all_c08_tech_node_save_input_evidence_is_exact",
+        "test_tech_node_save_state",
+        "test_reference_graph_and_actual_c08_tech_node_save"
+      ],
+      "runtime_proof": "/root/C08TechNodeSaveProof"
+    },
+    "source_content_loader_copy_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_copy_state",
+      "godot_symbol": "source_content_loader_copy_input.state",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.copy()",
+      "java_expr": "        var result = new ContentLoader();",
+      "rule": "Loader state descriptor {initialization, last_added, current_mod, temporary_mapper, name_map, content_map, content_name_map}; per-type arrays indexed by content-type ordinal.",
+      "tests": [
+        "test_c08_content_loader_copy_registration",
+        "test_all_c08_content_loader_copy_input_evidence_is_exact",
+        "test_content_loader_copy_state",
+        "test_reference_graph_and_actual_c08_content_loader_copy"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderCopyProof"
+    },
+    "source_content_loader_copy_result.copy": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_copy_state",
+      "godot_symbol": "source_content_loader_copy_result.copy",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.copy()",
+      "java_expr": "        return result;",
+      "rule": "The new loader descriptor: fresh initialization/name_map/per-type collections holding the same elements; last_added/current_mod/temporary_mapper shared by identity.",
+      "tests": [
+        "test_c08_content_loader_copy_registration",
+        "test_all_c08_content_loader_copy_input_evidence_is_exact",
+        "test_content_loader_copy_state",
+        "test_reference_graph_and_actual_c08_content_loader_copy"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderCopyProof"
     }
   },
   "version": 1
