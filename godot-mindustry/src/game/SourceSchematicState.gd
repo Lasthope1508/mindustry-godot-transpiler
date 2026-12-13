@@ -179,6 +179,34 @@ static func source_schematics_all_state(schematics: Array) -> Dictionary:
 	return {"all": schematics}
 
 
+# Stable name sort shared by saveChanges/add/remove (N2742):
+# Schematic.compareTo compares name(); arc Seq.sort is stable,
+# so the original index breaks ties explicitly. Returns a copy;
+# element identity is preserved.
+static func _schematics_sorted(all: Array) -> Array:
+	var decorated: Array = []
+	for i in all.size():
+		decorated.append({"index": i, "schem": all[i]})
+	decorated.sort_custom(func(a, b): return a["schem"].get("name", "") < b["schem"].get("name", "") if a["schem"].get("name", "") != b["schem"].get("name", "") else a["index"] < b["index"])
+	var sorted: Array = []
+	for entry in decorated:
+		sorted.append(entry["schem"])
+	return sorted
+
+
+# Schematics.saveChanges(Schematic) (N2742,
+# Schematics.java:163-172): write only when a file exists, the
+# exception leg shows the exception, and the list re-sorts
+# either way.
+static func source_schematics_save_changes_state(all: Array, schematic: Dictionary, write_throws: bool) -> Dictionary:
+	var ops: Array = []
+	if schematic.get("file") != null:
+		ops.append(["write", schematic.get("file")])
+		if write_throws:
+			ops.append(["show_exception"])
+	return {"all": _schematics_sorted(all), "ops": ops, "sorted": true}
+
+
 # Schematics.hasPreview(Schematic) (Schematics.java:196-198):
 #     public boolean hasPreview(Schematic schematic){
 #         return previews.containsKey(schematic);
@@ -328,6 +356,58 @@ static func source_schematics_find_file_state(schematic_name: String, existing_f
 			return {"file": directory + "/" + candidate}
 		index += 1
 	return {"file": ""}
+
+
+# Schematics.add(Schematic) (N2742, Schematics.java:347-360):
+# append first, then findFile/write inside the try -- a throw
+# shows the exception, logs it and skips the file assignment.
+# checkLoadout (N2720 sibling, customSchem true) runs either
+# way, then the stable name sort.
+static func source_schematics_add_state(all: Array, loadouts: Dictionary, default_loadouts: Dictionary, schematic: Dictionary, sanitized_name: String, existing_files: Array, directory: String, extension: String, write_throws: bool, pad: int) -> Dictionary:
+	var new_all := all.duplicate()
+	new_all.append(schematic)
+	var file: String = source_schematics_find_file_state(sanitized_name, existing_files, directory, extension).get("file")
+	var ops: Array = [["write", file]]
+	var schematic_file: Variant = schematic.get("file")
+	if write_throws:
+		ops.append(["show_exception"])
+		ops.append(["log_err"])
+	else:
+		schematic_file = file
+	var checked := source_schematics_check_loadout_state(loadouts, default_loadouts, schematic, true, pad)
+	return {"all": _schematics_sorted(new_all), "loadouts": checked.get("loadouts"), "default_loadouts": checked.get("default_loadouts"), "schematic_file": schematic_file, "ops": ops}
+
+
+# Schematics.remove(Schematic) (N2742,
+# Schematics.java:362-374): identity removal of the first
+# occurrence from all and from each loadout list, file delete
+# and preview dispose/remove as descriptors, then the stable
+# name sort. Inputs are copied, never mutated.
+static func source_schematics_remove_state(all: Array, loadouts: Dictionary, schematic: Dictionary, has_preview: bool) -> Dictionary:
+	var new_all := all.duplicate()
+	var removed := false
+	for i in new_all.size():
+		if is_same(new_all[i], schematic):
+			new_all.remove_at(i)
+			removed = true
+			break
+	var new_loadouts := {}
+	var removed_from_loadouts := 0
+	for block in loadouts:
+		var seq: Array = loadouts[block].duplicate()
+		for i in seq.size():
+			if is_same(seq[i], schematic):
+				seq.remove_at(i)
+				removed_from_loadouts += 1
+				break
+		new_loadouts[block] = seq
+	var ops: Array = []
+	if schematic.get("file") != null:
+		ops.append(["delete_file", schematic.get("file")])
+	if has_preview:
+		ops.append(["dispose_preview"])
+		ops.append(["remove_preview"])
+	return {"all": _schematics_sorted(new_all), "loadouts": new_loadouts, "ops": ops, "removed": removed, "removed_from_loadouts": removed_from_loadouts}
 
 
 # Point2 short conversion (arc Point2.java:35-36, 51-57): unpack casts the

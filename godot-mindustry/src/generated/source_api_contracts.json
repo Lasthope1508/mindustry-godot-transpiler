@@ -126767,6 +126767,271 @@
       ],
       "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerWriteProof",
       "rule": "Source-backed MapObjectives.ObjectiveMarker.write(Json) state."
+    },
+    "SourceUniverseState.source_universe_get_loadout_state": {
+      "status": "active",
+      "source_slice": "N2742",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "source_method": "Universe.getLoadout(CoreBlock)",
+      "params": [
+        {
+          "name": "schematics_null",
+          "type": "bool",
+          "schema": "source_universe_get_loadout_state_input.schematics_null"
+        },
+        {
+          "name": "core_name",
+          "type": "String",
+          "schema": "source_universe_get_loadout_state_input.core_name"
+        },
+        {
+          "name": "settings_file",
+          "type": "String",
+          "schema": "source_universe_get_loadout_state_input.settings_file"
+        },
+        {
+          "name": "loadouts",
+          "type": "Array",
+          "schema": "source_universe_get_loadout_state_input.loadouts"
+        },
+        {
+          "name": "basic_shard",
+          "type": "Dictionary",
+          "schema": "source_universe_get_loadout_state_input.basic_shard"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "loadout",
+        "settings_key",
+        "found",
+        "used_first"
+      ],
+      "tests": [
+        "test_c08_universe_get_loadout_registration",
+        "test_all_c08_universe_get_loadout_input_evidence_is_exact",
+        "test_universe_get_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_get_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLoadoutProof",
+      "rule": "Source-backed Universe.getLoadout(CoreBlock) state."
+    },
+    "SourceUniverseState.source_universe_set_seconds_state": {
+      "status": "active",
+      "source_slice": "N2742",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "source_method": "Universe.setSeconds(float)",
+      "params": [
+        {
+          "name": "seconds_value",
+          "type": "float",
+          "schema": "source_universe_set_seconds_state_input.seconds_value"
+        },
+        {
+          "name": "turn",
+          "type": "int",
+          "schema": "source_universe_set_seconds_state_input.turn"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "seconds",
+        "second_counter",
+        "settings_puts"
+      ],
+      "tests": [
+        "test_c08_universe_set_seconds_registration",
+        "test_all_c08_universe_set_seconds_input_evidence_is_exact",
+        "test_universe_set_seconds_state",
+        "test_reference_graph_and_actual_c08_universe_set_seconds"
+      ],
+      "runtime_proof": "/root/C08UniverseSetSecondsProof",
+      "rule": "Source-backed Universe.setSeconds(float) state."
+    },
+    "SourceUniverseState.source_universe_save_state": {
+      "status": "active",
+      "source_slice": "N2742",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "source_method": "Universe.save()",
+      "params": [
+        {
+          "name": "seconds",
+          "type": "int",
+          "schema": "source_universe_save_state_input.seconds"
+        },
+        {
+          "name": "turn",
+          "type": "int",
+          "schema": "source_universe_save_state_input.turn"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "settings_puts"
+      ],
+      "tests": [
+        "test_c08_universe_save_registration",
+        "test_all_c08_universe_save_input_evidence_is_exact",
+        "test_universe_save_state",
+        "test_reference_graph_and_actual_c08_universe_save"
+      ],
+      "runtime_proof": "/root/C08UniverseSaveProof",
+      "rule": "Source-backed Universe.save() state."
+    },
+    "SourceSchematicState.source_schematics_save_changes_state": {
+      "status": "active",
+      "source_slice": "N2742",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.saveChanges(Schematic)",
+      "params": [
+        {
+          "name": "all",
+          "type": "Array",
+          "schema": "source_schematics_save_changes_state_input.all"
+        },
+        {
+          "name": "schematic",
+          "type": "Dictionary",
+          "schema": "source_schematics_save_changes_state_input.schematic"
+        },
+        {
+          "name": "write_throws",
+          "type": "bool",
+          "schema": "source_schematics_save_changes_state_input.write_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "all",
+        "ops",
+        "sorted"
+      ],
+      "tests": [
+        "test_c08_schematics_save_changes_registration",
+        "test_all_c08_schematics_save_changes_input_evidence_is_exact",
+        "test_schematics_save_changes_state",
+        "test_reference_graph_and_actual_c08_schematics_save_changes"
+      ],
+      "runtime_proof": "/root/C08SchematicsSaveChangesProof",
+      "rule": "Source-backed Schematics.saveChanges(Schematic) state."
+    },
+    "SourceSchematicState.source_schematics_add_state": {
+      "status": "active",
+      "source_slice": "N2742",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.add(Schematic)",
+      "params": [
+        {
+          "name": "all",
+          "type": "Array",
+          "schema": "source_schematics_add_state_input.all"
+        },
+        {
+          "name": "loadouts",
+          "type": "Dictionary",
+          "schema": "source_schematics_add_state_input.loadouts"
+        },
+        {
+          "name": "default_loadouts",
+          "type": "Dictionary",
+          "schema": "source_schematics_add_state_input.default_loadouts"
+        },
+        {
+          "name": "schematic",
+          "type": "Dictionary",
+          "schema": "source_schematics_add_state_input.schematic"
+        },
+        {
+          "name": "sanitized_name",
+          "type": "String",
+          "schema": "source_schematics_add_state_input.sanitized_name"
+        },
+        {
+          "name": "existing_files",
+          "type": "Array",
+          "schema": "source_schematics_add_state_input.existing_files"
+        },
+        {
+          "name": "directory",
+          "type": "String",
+          "schema": "source_schematics_add_state_input.directory"
+        },
+        {
+          "name": "extension",
+          "type": "String",
+          "schema": "source_schematics_add_state_input.extension"
+        },
+        {
+          "name": "write_throws",
+          "type": "bool",
+          "schema": "source_schematics_add_state_input.write_throws"
+        },
+        {
+          "name": "pad",
+          "type": "int",
+          "schema": "source_schematics_add_state_input.pad"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "all",
+        "loadouts",
+        "default_loadouts",
+        "schematic_file",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_schematics_add_registration",
+        "test_all_c08_schematics_add_input_evidence_is_exact",
+        "test_schematics_add_state",
+        "test_reference_graph_and_actual_c08_schematics_add"
+      ],
+      "runtime_proof": "/root/C08SchematicsAddProof",
+      "rule": "Source-backed Schematics.add(Schematic) state."
+    },
+    "SourceSchematicState.source_schematics_remove_state": {
+      "status": "active",
+      "source_slice": "N2742",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.remove(Schematic)",
+      "params": [
+        {
+          "name": "all",
+          "type": "Array",
+          "schema": "source_schematics_remove_state_input.all"
+        },
+        {
+          "name": "loadouts",
+          "type": "Dictionary",
+          "schema": "source_schematics_remove_state_input.loadouts"
+        },
+        {
+          "name": "schematic",
+          "type": "Dictionary",
+          "schema": "source_schematics_remove_state_input.schematic"
+        },
+        {
+          "name": "has_preview",
+          "type": "bool",
+          "schema": "source_schematics_remove_state_input.has_preview"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "all",
+        "loadouts",
+        "ops",
+        "removed",
+        "removed_from_loadouts"
+      ],
+      "tests": [
+        "test_c08_schematics_remove_registration",
+        "test_all_c08_schematics_remove_input_evidence_is_exact",
+        "test_schematics_remove_state",
+        "test_reference_graph_and_actual_c08_schematics_remove"
+      ],
+      "runtime_proof": "/root/C08SchematicsRemoveProof",
+      "rule": "Source-backed Schematics.remove(Schematic) state."
     }
   },
   "policy": {

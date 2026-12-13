@@ -333380,6 +333380,584 @@
       },
       "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerWriteProof",
       "rule": "Source-backed MapObjectives.ObjectiveMarker.write(Json) state."
+    },
+    "source_universe_get_loadout_state_input": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_get_loadout_state",
+      "source_slice": "N2742",
+      "keys": {
+        "schematics_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        if(schematics == null) return Loadouts.basicShard;",
+          "rule": "Precomputed schematics == null flag (tools path).",
+          "used_by": [
+            "SourceUniverseState.source_universe_get_loadout_state"
+          ]
+        },
+        "core_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        String file = Core.settings.getString(\"lastloadout-\" + core.name, \"\");",
+          "rule": "Core block name for the settings key.",
+          "used_by": [
+            "SourceUniverseState.source_universe_get_loadout_state"
+          ]
+        },
+        "settings_file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        String file = Core.settings.getString(\"lastloadout-\" + core.name, \"\");",
+          "rule": "Precomputed settings value, empty when absent.",
+          "used_by": [
+            "SourceUniverseState.source_universe_get_loadout_state"
+          ]
+        },
+        "loadouts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        Seq<Schematic> all = schematics.getLoadouts(core);",
+          "rule": "Loadout descriptors {name, file} in getLoadouts order.",
+          "used_by": [
+            "SourceUniverseState.source_universe_get_loadout_state"
+          ]
+        },
+        "basic_shard": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        if(schematics == null) return Loadouts.basicShard;",
+          "rule": "Loadouts.basicShard descriptor.",
+          "used_by": [
+            "SourceUniverseState.source_universe_get_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseGetLoadoutProof",
+      "rule": "Source-backed Universe.getLoadout(CoreBlock) state."
+    },
+    "source_universe_get_loadout_state_result": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_get_loadout_state",
+      "source_slice": "N2742",
+      "keys": {
+        "loadout": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        return schem == null ? all.any() ? all.first() : null : schem;",
+          "rule": "Chosen loadout descriptor, null when none.",
+          "used_by": [
+            "SourceUniverseState.source_universe_get_loadout_state"
+          ]
+        },
+        "settings_key": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        String file = Core.settings.getString(\"lastloadout-\" + core.name, \"\");",
+          "rule": "Settings key read, empty on the null path.",
+          "used_by": [
+            "SourceUniverseState.source_universe_get_loadout_state"
+          ]
+        },
+        "found": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        Schematic schem = all.find(s -> s.file != null && s.file.nameWithoutExtension().equals(file));",
+          "rule": "Whether the find leg matched.",
+          "used_by": [
+            "SourceUniverseState.source_universe_get_loadout_state"
+          ]
+        },
+        "used_first": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        return schem == null ? all.any() ? all.first() : null : schem;",
+          "rule": "Whether the first-element fallback was used.",
+          "used_by": [
+            "SourceUniverseState.source_universe_get_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseGetLoadoutProof",
+      "rule": "Source-backed Universe.getLoadout(CoreBlock) state."
+    },
+    "source_universe_set_seconds_state_input": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_set_seconds_state",
+      "source_slice": "N2742",
+      "keys": {
+        "seconds_value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "    public void setSeconds(float seconds){",
+          "rule": "Float seconds argument.",
+          "used_by": [
+            "SourceUniverseState.source_universe_set_seconds_state"
+          ]
+        },
+        "turn": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        save();",
+          "rule": "Current turn, handed to the save sibling.",
+          "used_by": [
+            "SourceUniverseState.source_universe_set_seconds_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseSetSecondsProof",
+      "rule": "Source-backed Universe.setSeconds(float) state."
+    },
+    "source_universe_set_seconds_state_result": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_set_seconds_state",
+      "source_slice": "N2742",
+      "keys": {
+        "seconds": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        this.seconds = (int)seconds;",
+          "rule": "Truncated seconds field.",
+          "used_by": [
+            "SourceUniverseState.source_universe_set_seconds_state"
+          ]
+        },
+        "second_counter": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        this.secondCounter = seconds - this.seconds;",
+          "rule": "Fractional remainder field.",
+          "used_by": [
+            "SourceUniverseState.source_universe_set_seconds_state"
+          ]
+        },
+        "settings_puts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        save();",
+          "rule": "Settings puts from the save sibling.",
+          "used_by": [
+            "SourceUniverseState.source_universe_set_seconds_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseSetSecondsProof",
+      "rule": "Source-backed Universe.setSeconds(float) state."
+    },
+    "source_universe_save_state_input": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_save_state",
+      "source_slice": "N2742",
+      "keys": {
+        "seconds": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        Core.settings.put(\"utimei\", seconds);",
+          "rule": "Seconds field value.",
+          "used_by": [
+            "SourceUniverseState.source_universe_save_state"
+          ]
+        },
+        "turn": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        Core.settings.put(\"turn\", turn);",
+          "rule": "Turn field value.",
+          "used_by": [
+            "SourceUniverseState.source_universe_save_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseSaveProof",
+      "rule": "Source-backed Universe.save() state."
+    },
+    "source_universe_save_state_result": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_save_state",
+      "source_slice": "N2742",
+      "keys": {
+        "settings_puts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        Core.settings.put(\"utimei\", seconds);",
+          "rule": "Settings puts in Java order.",
+          "used_by": [
+            "SourceUniverseState.source_universe_save_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseSaveProof",
+      "rule": "Source-backed Universe.save() state."
+    },
+    "source_schematics_save_changes_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_save_changes_state",
+      "source_slice": "N2742",
+      "keys": {
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        all.sort();",
+          "rule": "Schematic descriptors {name, file} in current order.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_save_changes_state"
+          ]
+        },
+        "schematic": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(s.file != null){",
+          "rule": "Schematic descriptor being saved.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_save_changes_state"
+          ]
+        },
+        "write_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "                write(s, s.file);",
+          "rule": "Precomputed write exception flag.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_save_changes_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsSaveChangesProof",
+      "rule": "Source-backed Schematics.saveChanges(Schematic) state."
+    },
+    "source_schematics_save_changes_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_save_changes_state",
+      "source_slice": "N2742",
+      "keys": {
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        all.sort();",
+          "rule": "Re-sorted schematic list copy.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_save_changes_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "                write(s, s.file);",
+          "rule": "Write/show-exception ops in Java order.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_save_changes_state"
+          ]
+        },
+        "sorted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        all.sort();",
+          "rule": "Sort always runs.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_save_changes_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsSaveChangesProof",
+      "rule": "Source-backed Schematics.saveChanges(Schematic) state."
+    },
+    "source_schematics_add_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_add_state",
+      "source_slice": "N2742",
+      "keys": {
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        all.add(schematic);",
+          "rule": "Schematic descriptors in current order.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_add_state"
+          ]
+        },
+        "loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        checkLoadout(schematic, true);",
+          "rule": "Loadout cache by core-block name.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_add_state"
+          ]
+        },
+        "default_loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        checkLoadout(schematic, true);",
+          "rule": "Default loadout cache by core-block name.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_add_state"
+          ]
+        },
+        "schematic": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        all.add(schematic);",
+          "rule": "Schematic descriptor being added.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_add_state"
+          ]
+        },
+        "sanitized_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            Fi file = findFile(Strings.sanitizeFilename(schematic.name()));",
+          "rule": "Precomputed sanitizeFilename(name()) result.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_add_state"
+          ]
+        },
+        "existing_files": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            Fi file = findFile(Strings.sanitizeFilename(schematic.name()));",
+          "rule": "Existing file names for the findFile sibling.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_add_state"
+          ]
+        },
+        "directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            Fi file = findFile(Strings.sanitizeFilename(schematic.name()));",
+          "rule": "Schematic directory for the findFile sibling.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_add_state"
+          ]
+        },
+        "extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            Fi file = findFile(Strings.sanitizeFilename(schematic.name()));",
+          "rule": "Schematic extension for the findFile sibling.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_add_state"
+          ]
+        },
+        "write_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            write(schematic, file);",
+          "rule": "Precomputed write exception flag.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_add_state"
+          ]
+        },
+        "pad": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        checkLoadout(schematic, true);",
+          "rule": "maxLoadoutSchematicPad for the checkLoadout sibling.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_add_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsAddProof",
+      "rule": "Source-backed Schematics.add(Schematic) state."
+    },
+    "source_schematics_add_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_add_state",
+      "source_slice": "N2742",
+      "keys": {
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        all.sort();",
+          "rule": "Sorted schematic list copy including the new one.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_add_state"
+          ]
+        },
+        "loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        checkLoadout(schematic, true);",
+          "rule": "Loadout cache after checkLoadout.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_add_state"
+          ]
+        },
+        "default_loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        checkLoadout(schematic, true);",
+          "rule": "Default cache after checkLoadout.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_add_state"
+          ]
+        },
+        "schematic_file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            schematic.file = file;",
+          "rule": "Assigned file, original value when write threw.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_add_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            write(schematic, file);",
+          "rule": "Write/show-exception/log ops in Java order.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_add_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsAddProof",
+      "rule": "Source-backed Schematics.add(Schematic) state."
+    },
+    "source_schematics_remove_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_remove_state",
+      "source_slice": "N2742",
+      "keys": {
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        all.remove(s);",
+          "rule": "Schematic descriptors in current order.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_remove_state"
+          ]
+        },
+        "loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        loadouts.each((block, seq) -> seq.remove(s));",
+          "rule": "Loadout lists by core-block name.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_remove_state"
+          ]
+        },
+        "schematic": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        all.remove(s);",
+          "rule": "Schematic descriptor being removed.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_remove_state"
+          ]
+        },
+        "has_preview": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(previews.containsKey(s)){",
+          "rule": "Precomputed previews.containsKey result.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_remove_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsRemoveProof",
+      "rule": "Source-backed Schematics.remove(Schematic) state."
+    },
+    "source_schematics_remove_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_remove_state",
+      "source_slice": "N2742",
+      "keys": {
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        all.sort();",
+          "rule": "Sorted schematic list copy without the removed one.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_remove_state"
+          ]
+        },
+        "loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        loadouts.each((block, seq) -> seq.remove(s));",
+          "rule": "Loadout lists after removal.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_remove_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            s.file.delete();",
+          "rule": "Delete/dispose/remove-preview ops in Java order.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_remove_state"
+          ]
+        },
+        "removed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        all.remove(s);",
+          "rule": "Whether all contained the schematic.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_remove_state"
+          ]
+        },
+        "removed_from_loadouts": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        loadouts.each((block, seq) -> seq.remove(s));",
+          "rule": "Loadout lists that lost the schematic.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_remove_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsRemoveProof",
+      "rule": "Source-backed Schematics.remove(Schematic) state."
     }
   },
   "version": 1

@@ -270586,6 +270586,758 @@
         "test_reference_graph_and_actual_c08_map_objectives_objective_marker_write"
       ],
       "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerWriteProof"
+    },
+    "source_universe_get_loadout_state_input.schematics_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_get_loadout_state",
+      "godot_symbol": "source_universe_get_loadout_state_input.schematics_null",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.getLoadout(CoreBlock)",
+      "java_expr": "        if(schematics == null) return Loadouts.basicShard;",
+      "rule": "Precomputed schematics == null flag (tools path).",
+      "tests": [
+        "test_c08_universe_get_loadout_registration",
+        "test_all_c08_universe_get_loadout_input_evidence_is_exact",
+        "test_universe_get_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_get_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLoadoutProof"
+    },
+    "source_universe_get_loadout_state_input.core_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_get_loadout_state",
+      "godot_symbol": "source_universe_get_loadout_state_input.core_name",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.getLoadout(CoreBlock)",
+      "java_expr": "        String file = Core.settings.getString(\"lastloadout-\" + core.name, \"\");",
+      "rule": "Core block name for the settings key.",
+      "tests": [
+        "test_c08_universe_get_loadout_registration",
+        "test_all_c08_universe_get_loadout_input_evidence_is_exact",
+        "test_universe_get_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_get_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLoadoutProof"
+    },
+    "source_universe_get_loadout_state_input.settings_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_get_loadout_state",
+      "godot_symbol": "source_universe_get_loadout_state_input.settings_file",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.getLoadout(CoreBlock)",
+      "java_expr": "        String file = Core.settings.getString(\"lastloadout-\" + core.name, \"\");",
+      "rule": "Precomputed settings value, empty when absent.",
+      "tests": [
+        "test_c08_universe_get_loadout_registration",
+        "test_all_c08_universe_get_loadout_input_evidence_is_exact",
+        "test_universe_get_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_get_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLoadoutProof"
+    },
+    "source_universe_get_loadout_state_input.loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_get_loadout_state",
+      "godot_symbol": "source_universe_get_loadout_state_input.loadouts",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.getLoadout(CoreBlock)",
+      "java_expr": "        Seq<Schematic> all = schematics.getLoadouts(core);",
+      "rule": "Loadout descriptors {name, file} in getLoadouts order.",
+      "tests": [
+        "test_c08_universe_get_loadout_registration",
+        "test_all_c08_universe_get_loadout_input_evidence_is_exact",
+        "test_universe_get_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_get_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLoadoutProof"
+    },
+    "source_universe_get_loadout_state_input.basic_shard": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_get_loadout_state",
+      "godot_symbol": "source_universe_get_loadout_state_input.basic_shard",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.getLoadout(CoreBlock)",
+      "java_expr": "        if(schematics == null) return Loadouts.basicShard;",
+      "rule": "Loadouts.basicShard descriptor.",
+      "tests": [
+        "test_c08_universe_get_loadout_registration",
+        "test_all_c08_universe_get_loadout_input_evidence_is_exact",
+        "test_universe_get_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_get_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLoadoutProof"
+    },
+    "source_universe_get_loadout_state_result.loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_get_loadout_state",
+      "godot_symbol": "source_universe_get_loadout_state_result.loadout",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.getLoadout(CoreBlock)",
+      "java_expr": "        return schem == null ? all.any() ? all.first() : null : schem;",
+      "rule": "Chosen loadout descriptor, null when none.",
+      "tests": [
+        "test_c08_universe_get_loadout_registration",
+        "test_all_c08_universe_get_loadout_input_evidence_is_exact",
+        "test_universe_get_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_get_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLoadoutProof"
+    },
+    "source_universe_get_loadout_state_result.settings_key": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_get_loadout_state",
+      "godot_symbol": "source_universe_get_loadout_state_result.settings_key",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.getLoadout(CoreBlock)",
+      "java_expr": "        String file = Core.settings.getString(\"lastloadout-\" + core.name, \"\");",
+      "rule": "Settings key read, empty on the null path.",
+      "tests": [
+        "test_c08_universe_get_loadout_registration",
+        "test_all_c08_universe_get_loadout_input_evidence_is_exact",
+        "test_universe_get_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_get_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLoadoutProof"
+    },
+    "source_universe_get_loadout_state_result.found": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_get_loadout_state",
+      "godot_symbol": "source_universe_get_loadout_state_result.found",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.getLoadout(CoreBlock)",
+      "java_expr": "        Schematic schem = all.find(s -> s.file != null && s.file.nameWithoutExtension().equals(file));",
+      "rule": "Whether the find leg matched.",
+      "tests": [
+        "test_c08_universe_get_loadout_registration",
+        "test_all_c08_universe_get_loadout_input_evidence_is_exact",
+        "test_universe_get_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_get_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLoadoutProof"
+    },
+    "source_universe_get_loadout_state_result.used_first": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_get_loadout_state",
+      "godot_symbol": "source_universe_get_loadout_state_result.used_first",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.getLoadout(CoreBlock)",
+      "java_expr": "        return schem == null ? all.any() ? all.first() : null : schem;",
+      "rule": "Whether the first-element fallback was used.",
+      "tests": [
+        "test_c08_universe_get_loadout_registration",
+        "test_all_c08_universe_get_loadout_input_evidence_is_exact",
+        "test_universe_get_loadout_state",
+        "test_reference_graph_and_actual_c08_universe_get_loadout"
+      ],
+      "runtime_proof": "/root/C08UniverseGetLoadoutProof"
+    },
+    "source_universe_set_seconds_state_input.seconds_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_set_seconds_state",
+      "godot_symbol": "source_universe_set_seconds_state_input.seconds_value",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.setSeconds(float)",
+      "java_expr": "    public void setSeconds(float seconds){",
+      "rule": "Float seconds argument.",
+      "tests": [
+        "test_c08_universe_set_seconds_registration",
+        "test_all_c08_universe_set_seconds_input_evidence_is_exact",
+        "test_universe_set_seconds_state",
+        "test_reference_graph_and_actual_c08_universe_set_seconds"
+      ],
+      "runtime_proof": "/root/C08UniverseSetSecondsProof"
+    },
+    "source_universe_set_seconds_state_input.turn": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_set_seconds_state",
+      "godot_symbol": "source_universe_set_seconds_state_input.turn",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.setSeconds(float)",
+      "java_expr": "        save();",
+      "rule": "Current turn, handed to the save sibling.",
+      "tests": [
+        "test_c08_universe_set_seconds_registration",
+        "test_all_c08_universe_set_seconds_input_evidence_is_exact",
+        "test_universe_set_seconds_state",
+        "test_reference_graph_and_actual_c08_universe_set_seconds"
+      ],
+      "runtime_proof": "/root/C08UniverseSetSecondsProof"
+    },
+    "source_universe_set_seconds_state_result.seconds": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_set_seconds_state",
+      "godot_symbol": "source_universe_set_seconds_state_result.seconds",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.setSeconds(float)",
+      "java_expr": "        this.seconds = (int)seconds;",
+      "rule": "Truncated seconds field.",
+      "tests": [
+        "test_c08_universe_set_seconds_registration",
+        "test_all_c08_universe_set_seconds_input_evidence_is_exact",
+        "test_universe_set_seconds_state",
+        "test_reference_graph_and_actual_c08_universe_set_seconds"
+      ],
+      "runtime_proof": "/root/C08UniverseSetSecondsProof"
+    },
+    "source_universe_set_seconds_state_result.second_counter": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_set_seconds_state",
+      "godot_symbol": "source_universe_set_seconds_state_result.second_counter",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.setSeconds(float)",
+      "java_expr": "        this.secondCounter = seconds - this.seconds;",
+      "rule": "Fractional remainder field.",
+      "tests": [
+        "test_c08_universe_set_seconds_registration",
+        "test_all_c08_universe_set_seconds_input_evidence_is_exact",
+        "test_universe_set_seconds_state",
+        "test_reference_graph_and_actual_c08_universe_set_seconds"
+      ],
+      "runtime_proof": "/root/C08UniverseSetSecondsProof"
+    },
+    "source_universe_set_seconds_state_result.settings_puts": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_set_seconds_state",
+      "godot_symbol": "source_universe_set_seconds_state_result.settings_puts",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.setSeconds(float)",
+      "java_expr": "        save();",
+      "rule": "Settings puts from the save sibling.",
+      "tests": [
+        "test_c08_universe_set_seconds_registration",
+        "test_all_c08_universe_set_seconds_input_evidence_is_exact",
+        "test_universe_set_seconds_state",
+        "test_reference_graph_and_actual_c08_universe_set_seconds"
+      ],
+      "runtime_proof": "/root/C08UniverseSetSecondsProof"
+    },
+    "source_universe_save_state_input.seconds": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_save_state",
+      "godot_symbol": "source_universe_save_state_input.seconds",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.save()",
+      "java_expr": "        Core.settings.put(\"utimei\", seconds);",
+      "rule": "Seconds field value.",
+      "tests": [
+        "test_c08_universe_save_registration",
+        "test_all_c08_universe_save_input_evidence_is_exact",
+        "test_universe_save_state",
+        "test_reference_graph_and_actual_c08_universe_save"
+      ],
+      "runtime_proof": "/root/C08UniverseSaveProof"
+    },
+    "source_universe_save_state_input.turn": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_save_state",
+      "godot_symbol": "source_universe_save_state_input.turn",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.save()",
+      "java_expr": "        Core.settings.put(\"turn\", turn);",
+      "rule": "Turn field value.",
+      "tests": [
+        "test_c08_universe_save_registration",
+        "test_all_c08_universe_save_input_evidence_is_exact",
+        "test_universe_save_state",
+        "test_reference_graph_and_actual_c08_universe_save"
+      ],
+      "runtime_proof": "/root/C08UniverseSaveProof"
+    },
+    "source_universe_save_state_result.settings_puts": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_save_state",
+      "godot_symbol": "source_universe_save_state_result.settings_puts",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.save()",
+      "java_expr": "        Core.settings.put(\"utimei\", seconds);",
+      "rule": "Settings puts in Java order.",
+      "tests": [
+        "test_c08_universe_save_registration",
+        "test_all_c08_universe_save_input_evidence_is_exact",
+        "test_universe_save_state",
+        "test_reference_graph_and_actual_c08_universe_save"
+      ],
+      "runtime_proof": "/root/C08UniverseSaveProof"
+    },
+    "source_schematics_save_changes_state_input.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_save_changes_state",
+      "godot_symbol": "source_schematics_save_changes_state_input.all",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.saveChanges(Schematic)",
+      "java_expr": "        all.sort();",
+      "rule": "Schematic descriptors {name, file} in current order.",
+      "tests": [
+        "test_c08_schematics_save_changes_registration",
+        "test_all_c08_schematics_save_changes_input_evidence_is_exact",
+        "test_schematics_save_changes_state",
+        "test_reference_graph_and_actual_c08_schematics_save_changes"
+      ],
+      "runtime_proof": "/root/C08SchematicsSaveChangesProof"
+    },
+    "source_schematics_save_changes_state_input.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_save_changes_state",
+      "godot_symbol": "source_schematics_save_changes_state_input.schematic",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.saveChanges(Schematic)",
+      "java_expr": "        if(s.file != null){",
+      "rule": "Schematic descriptor being saved.",
+      "tests": [
+        "test_c08_schematics_save_changes_registration",
+        "test_all_c08_schematics_save_changes_input_evidence_is_exact",
+        "test_schematics_save_changes_state",
+        "test_reference_graph_and_actual_c08_schematics_save_changes"
+      ],
+      "runtime_proof": "/root/C08SchematicsSaveChangesProof"
+    },
+    "source_schematics_save_changes_state_input.write_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_save_changes_state",
+      "godot_symbol": "source_schematics_save_changes_state_input.write_throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.saveChanges(Schematic)",
+      "java_expr": "                write(s, s.file);",
+      "rule": "Precomputed write exception flag.",
+      "tests": [
+        "test_c08_schematics_save_changes_registration",
+        "test_all_c08_schematics_save_changes_input_evidence_is_exact",
+        "test_schematics_save_changes_state",
+        "test_reference_graph_and_actual_c08_schematics_save_changes"
+      ],
+      "runtime_proof": "/root/C08SchematicsSaveChangesProof"
+    },
+    "source_schematics_save_changes_state_result.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_save_changes_state",
+      "godot_symbol": "source_schematics_save_changes_state_result.all",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.saveChanges(Schematic)",
+      "java_expr": "        all.sort();",
+      "rule": "Re-sorted schematic list copy.",
+      "tests": [
+        "test_c08_schematics_save_changes_registration",
+        "test_all_c08_schematics_save_changes_input_evidence_is_exact",
+        "test_schematics_save_changes_state",
+        "test_reference_graph_and_actual_c08_schematics_save_changes"
+      ],
+      "runtime_proof": "/root/C08SchematicsSaveChangesProof"
+    },
+    "source_schematics_save_changes_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_save_changes_state",
+      "godot_symbol": "source_schematics_save_changes_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.saveChanges(Schematic)",
+      "java_expr": "                write(s, s.file);",
+      "rule": "Write/show-exception ops in Java order.",
+      "tests": [
+        "test_c08_schematics_save_changes_registration",
+        "test_all_c08_schematics_save_changes_input_evidence_is_exact",
+        "test_schematics_save_changes_state",
+        "test_reference_graph_and_actual_c08_schematics_save_changes"
+      ],
+      "runtime_proof": "/root/C08SchematicsSaveChangesProof"
+    },
+    "source_schematics_save_changes_state_result.sorted": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_save_changes_state",
+      "godot_symbol": "source_schematics_save_changes_state_result.sorted",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.saveChanges(Schematic)",
+      "java_expr": "        all.sort();",
+      "rule": "Sort always runs.",
+      "tests": [
+        "test_c08_schematics_save_changes_registration",
+        "test_all_c08_schematics_save_changes_input_evidence_is_exact",
+        "test_schematics_save_changes_state",
+        "test_reference_graph_and_actual_c08_schematics_save_changes"
+      ],
+      "runtime_proof": "/root/C08SchematicsSaveChangesProof"
+    },
+    "source_schematics_add_state_input.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_add_state",
+      "godot_symbol": "source_schematics_add_state_input.all",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.add(Schematic)",
+      "java_expr": "        all.add(schematic);",
+      "rule": "Schematic descriptors in current order.",
+      "tests": [
+        "test_c08_schematics_add_registration",
+        "test_all_c08_schematics_add_input_evidence_is_exact",
+        "test_schematics_add_state",
+        "test_reference_graph_and_actual_c08_schematics_add"
+      ],
+      "runtime_proof": "/root/C08SchematicsAddProof"
+    },
+    "source_schematics_add_state_input.loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_add_state",
+      "godot_symbol": "source_schematics_add_state_input.loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.add(Schematic)",
+      "java_expr": "        checkLoadout(schematic, true);",
+      "rule": "Loadout cache by core-block name.",
+      "tests": [
+        "test_c08_schematics_add_registration",
+        "test_all_c08_schematics_add_input_evidence_is_exact",
+        "test_schematics_add_state",
+        "test_reference_graph_and_actual_c08_schematics_add"
+      ],
+      "runtime_proof": "/root/C08SchematicsAddProof"
+    },
+    "source_schematics_add_state_input.default_loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_add_state",
+      "godot_symbol": "source_schematics_add_state_input.default_loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.add(Schematic)",
+      "java_expr": "        checkLoadout(schematic, true);",
+      "rule": "Default loadout cache by core-block name.",
+      "tests": [
+        "test_c08_schematics_add_registration",
+        "test_all_c08_schematics_add_input_evidence_is_exact",
+        "test_schematics_add_state",
+        "test_reference_graph_and_actual_c08_schematics_add"
+      ],
+      "runtime_proof": "/root/C08SchematicsAddProof"
+    },
+    "source_schematics_add_state_input.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_add_state",
+      "godot_symbol": "source_schematics_add_state_input.schematic",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.add(Schematic)",
+      "java_expr": "        all.add(schematic);",
+      "rule": "Schematic descriptor being added.",
+      "tests": [
+        "test_c08_schematics_add_registration",
+        "test_all_c08_schematics_add_input_evidence_is_exact",
+        "test_schematics_add_state",
+        "test_reference_graph_and_actual_c08_schematics_add"
+      ],
+      "runtime_proof": "/root/C08SchematicsAddProof"
+    },
+    "source_schematics_add_state_input.sanitized_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_add_state",
+      "godot_symbol": "source_schematics_add_state_input.sanitized_name",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.add(Schematic)",
+      "java_expr": "            Fi file = findFile(Strings.sanitizeFilename(schematic.name()));",
+      "rule": "Precomputed sanitizeFilename(name()) result.",
+      "tests": [
+        "test_c08_schematics_add_registration",
+        "test_all_c08_schematics_add_input_evidence_is_exact",
+        "test_schematics_add_state",
+        "test_reference_graph_and_actual_c08_schematics_add"
+      ],
+      "runtime_proof": "/root/C08SchematicsAddProof"
+    },
+    "source_schematics_add_state_input.existing_files": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_add_state",
+      "godot_symbol": "source_schematics_add_state_input.existing_files",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.add(Schematic)",
+      "java_expr": "            Fi file = findFile(Strings.sanitizeFilename(schematic.name()));",
+      "rule": "Existing file names for the findFile sibling.",
+      "tests": [
+        "test_c08_schematics_add_registration",
+        "test_all_c08_schematics_add_input_evidence_is_exact",
+        "test_schematics_add_state",
+        "test_reference_graph_and_actual_c08_schematics_add"
+      ],
+      "runtime_proof": "/root/C08SchematicsAddProof"
+    },
+    "source_schematics_add_state_input.directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_add_state",
+      "godot_symbol": "source_schematics_add_state_input.directory",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.add(Schematic)",
+      "java_expr": "            Fi file = findFile(Strings.sanitizeFilename(schematic.name()));",
+      "rule": "Schematic directory for the findFile sibling.",
+      "tests": [
+        "test_c08_schematics_add_registration",
+        "test_all_c08_schematics_add_input_evidence_is_exact",
+        "test_schematics_add_state",
+        "test_reference_graph_and_actual_c08_schematics_add"
+      ],
+      "runtime_proof": "/root/C08SchematicsAddProof"
+    },
+    "source_schematics_add_state_input.extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_add_state",
+      "godot_symbol": "source_schematics_add_state_input.extension",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.add(Schematic)",
+      "java_expr": "            Fi file = findFile(Strings.sanitizeFilename(schematic.name()));",
+      "rule": "Schematic extension for the findFile sibling.",
+      "tests": [
+        "test_c08_schematics_add_registration",
+        "test_all_c08_schematics_add_input_evidence_is_exact",
+        "test_schematics_add_state",
+        "test_reference_graph_and_actual_c08_schematics_add"
+      ],
+      "runtime_proof": "/root/C08SchematicsAddProof"
+    },
+    "source_schematics_add_state_input.write_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_add_state",
+      "godot_symbol": "source_schematics_add_state_input.write_throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.add(Schematic)",
+      "java_expr": "            write(schematic, file);",
+      "rule": "Precomputed write exception flag.",
+      "tests": [
+        "test_c08_schematics_add_registration",
+        "test_all_c08_schematics_add_input_evidence_is_exact",
+        "test_schematics_add_state",
+        "test_reference_graph_and_actual_c08_schematics_add"
+      ],
+      "runtime_proof": "/root/C08SchematicsAddProof"
+    },
+    "source_schematics_add_state_input.pad": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_add_state",
+      "godot_symbol": "source_schematics_add_state_input.pad",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.add(Schematic)",
+      "java_expr": "        checkLoadout(schematic, true);",
+      "rule": "maxLoadoutSchematicPad for the checkLoadout sibling.",
+      "tests": [
+        "test_c08_schematics_add_registration",
+        "test_all_c08_schematics_add_input_evidence_is_exact",
+        "test_schematics_add_state",
+        "test_reference_graph_and_actual_c08_schematics_add"
+      ],
+      "runtime_proof": "/root/C08SchematicsAddProof"
+    },
+    "source_schematics_add_state_result.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_add_state",
+      "godot_symbol": "source_schematics_add_state_result.all",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.add(Schematic)",
+      "java_expr": "        all.sort();",
+      "rule": "Sorted schematic list copy including the new one.",
+      "tests": [
+        "test_c08_schematics_add_registration",
+        "test_all_c08_schematics_add_input_evidence_is_exact",
+        "test_schematics_add_state",
+        "test_reference_graph_and_actual_c08_schematics_add"
+      ],
+      "runtime_proof": "/root/C08SchematicsAddProof"
+    },
+    "source_schematics_add_state_result.loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_add_state",
+      "godot_symbol": "source_schematics_add_state_result.loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.add(Schematic)",
+      "java_expr": "        checkLoadout(schematic, true);",
+      "rule": "Loadout cache after checkLoadout.",
+      "tests": [
+        "test_c08_schematics_add_registration",
+        "test_all_c08_schematics_add_input_evidence_is_exact",
+        "test_schematics_add_state",
+        "test_reference_graph_and_actual_c08_schematics_add"
+      ],
+      "runtime_proof": "/root/C08SchematicsAddProof"
+    },
+    "source_schematics_add_state_result.default_loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_add_state",
+      "godot_symbol": "source_schematics_add_state_result.default_loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.add(Schematic)",
+      "java_expr": "        checkLoadout(schematic, true);",
+      "rule": "Default cache after checkLoadout.",
+      "tests": [
+        "test_c08_schematics_add_registration",
+        "test_all_c08_schematics_add_input_evidence_is_exact",
+        "test_schematics_add_state",
+        "test_reference_graph_and_actual_c08_schematics_add"
+      ],
+      "runtime_proof": "/root/C08SchematicsAddProof"
+    },
+    "source_schematics_add_state_result.schematic_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_add_state",
+      "godot_symbol": "source_schematics_add_state_result.schematic_file",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.add(Schematic)",
+      "java_expr": "            schematic.file = file;",
+      "rule": "Assigned file, original value when write threw.",
+      "tests": [
+        "test_c08_schematics_add_registration",
+        "test_all_c08_schematics_add_input_evidence_is_exact",
+        "test_schematics_add_state",
+        "test_reference_graph_and_actual_c08_schematics_add"
+      ],
+      "runtime_proof": "/root/C08SchematicsAddProof"
+    },
+    "source_schematics_add_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_add_state",
+      "godot_symbol": "source_schematics_add_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.add(Schematic)",
+      "java_expr": "            write(schematic, file);",
+      "rule": "Write/show-exception/log ops in Java order.",
+      "tests": [
+        "test_c08_schematics_add_registration",
+        "test_all_c08_schematics_add_input_evidence_is_exact",
+        "test_schematics_add_state",
+        "test_reference_graph_and_actual_c08_schematics_add"
+      ],
+      "runtime_proof": "/root/C08SchematicsAddProof"
+    },
+    "source_schematics_remove_state_input.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_remove_state",
+      "godot_symbol": "source_schematics_remove_state_input.all",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.remove(Schematic)",
+      "java_expr": "        all.remove(s);",
+      "rule": "Schematic descriptors in current order.",
+      "tests": [
+        "test_c08_schematics_remove_registration",
+        "test_all_c08_schematics_remove_input_evidence_is_exact",
+        "test_schematics_remove_state",
+        "test_reference_graph_and_actual_c08_schematics_remove"
+      ],
+      "runtime_proof": "/root/C08SchematicsRemoveProof"
+    },
+    "source_schematics_remove_state_input.loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_remove_state",
+      "godot_symbol": "source_schematics_remove_state_input.loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.remove(Schematic)",
+      "java_expr": "        loadouts.each((block, seq) -> seq.remove(s));",
+      "rule": "Loadout lists by core-block name.",
+      "tests": [
+        "test_c08_schematics_remove_registration",
+        "test_all_c08_schematics_remove_input_evidence_is_exact",
+        "test_schematics_remove_state",
+        "test_reference_graph_and_actual_c08_schematics_remove"
+      ],
+      "runtime_proof": "/root/C08SchematicsRemoveProof"
+    },
+    "source_schematics_remove_state_input.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_remove_state",
+      "godot_symbol": "source_schematics_remove_state_input.schematic",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.remove(Schematic)",
+      "java_expr": "        all.remove(s);",
+      "rule": "Schematic descriptor being removed.",
+      "tests": [
+        "test_c08_schematics_remove_registration",
+        "test_all_c08_schematics_remove_input_evidence_is_exact",
+        "test_schematics_remove_state",
+        "test_reference_graph_and_actual_c08_schematics_remove"
+      ],
+      "runtime_proof": "/root/C08SchematicsRemoveProof"
+    },
+    "source_schematics_remove_state_input.has_preview": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_remove_state",
+      "godot_symbol": "source_schematics_remove_state_input.has_preview",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.remove(Schematic)",
+      "java_expr": "        if(previews.containsKey(s)){",
+      "rule": "Precomputed previews.containsKey result.",
+      "tests": [
+        "test_c08_schematics_remove_registration",
+        "test_all_c08_schematics_remove_input_evidence_is_exact",
+        "test_schematics_remove_state",
+        "test_reference_graph_and_actual_c08_schematics_remove"
+      ],
+      "runtime_proof": "/root/C08SchematicsRemoveProof"
+    },
+    "source_schematics_remove_state_result.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_remove_state",
+      "godot_symbol": "source_schematics_remove_state_result.all",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.remove(Schematic)",
+      "java_expr": "        all.sort();",
+      "rule": "Sorted schematic list copy without the removed one.",
+      "tests": [
+        "test_c08_schematics_remove_registration",
+        "test_all_c08_schematics_remove_input_evidence_is_exact",
+        "test_schematics_remove_state",
+        "test_reference_graph_and_actual_c08_schematics_remove"
+      ],
+      "runtime_proof": "/root/C08SchematicsRemoveProof"
+    },
+    "source_schematics_remove_state_result.loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_remove_state",
+      "godot_symbol": "source_schematics_remove_state_result.loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.remove(Schematic)",
+      "java_expr": "        loadouts.each((block, seq) -> seq.remove(s));",
+      "rule": "Loadout lists after removal.",
+      "tests": [
+        "test_c08_schematics_remove_registration",
+        "test_all_c08_schematics_remove_input_evidence_is_exact",
+        "test_schematics_remove_state",
+        "test_reference_graph_and_actual_c08_schematics_remove"
+      ],
+      "runtime_proof": "/root/C08SchematicsRemoveProof"
+    },
+    "source_schematics_remove_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_remove_state",
+      "godot_symbol": "source_schematics_remove_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.remove(Schematic)",
+      "java_expr": "            s.file.delete();",
+      "rule": "Delete/dispose/remove-preview ops in Java order.",
+      "tests": [
+        "test_c08_schematics_remove_registration",
+        "test_all_c08_schematics_remove_input_evidence_is_exact",
+        "test_schematics_remove_state",
+        "test_reference_graph_and_actual_c08_schematics_remove"
+      ],
+      "runtime_proof": "/root/C08SchematicsRemoveProof"
+    },
+    "source_schematics_remove_state_result.removed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_remove_state",
+      "godot_symbol": "source_schematics_remove_state_result.removed",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.remove(Schematic)",
+      "java_expr": "        all.remove(s);",
+      "rule": "Whether all contained the schematic.",
+      "tests": [
+        "test_c08_schematics_remove_registration",
+        "test_all_c08_schematics_remove_input_evidence_is_exact",
+        "test_schematics_remove_state",
+        "test_reference_graph_and_actual_c08_schematics_remove"
+      ],
+      "runtime_proof": "/root/C08SchematicsRemoveProof"
+    },
+    "source_schematics_remove_state_result.removed_from_loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_remove_state",
+      "godot_symbol": "source_schematics_remove_state_result.removed_from_loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.remove(Schematic)",
+      "java_expr": "        loadouts.each((block, seq) -> seq.remove(s));",
+      "rule": "Loadout lists that lost the schematic.",
+      "tests": [
+        "test_c08_schematics_remove_registration",
+        "test_all_c08_schematics_remove_input_evidence_is_exact",
+        "test_schematics_remove_state",
+        "test_reference_graph_and_actual_c08_schematics_remove"
+      ],
+      "runtime_proof": "/root/C08SchematicsRemoveProof"
     }
   },
   "version": 1

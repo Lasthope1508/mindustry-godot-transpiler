@@ -58,6 +58,23 @@ static func source_universe_get_last_loadout_state(last_loadout: Variant, has_se
 	return {"last_loadout": chosen}
 
 
+# Universe.getLoadout(CoreBlock) (N2742, Universe.java:136-148):
+# schematics-null returns the basicShard descriptor before any
+# settings read; otherwise the first loadout whose non-null file
+# name matches the settings value wins, else the first loadout,
+# else null -- the Java ternary order verbatim.
+static func source_universe_get_loadout_state(schematics_null: bool, core_name: String, settings_file: String, loadouts: Array, basic_shard: Dictionary) -> Dictionary:
+	if schematics_null:
+		return {"loadout": basic_shard, "settings_key": "", "found": false, "used_first": false}
+	var settings_key := "lastloadout-" + core_name
+	for schem in loadouts:
+		if schem.get("file") != null and schem.get("file") == settings_file:
+			return {"loadout": schem, "settings_key": settings_key, "found": true, "used_first": false}
+	if not loadouts.is_empty():
+		return {"loadout": loadouts[0], "settings_key": settings_key, "found": false, "used_first": true}
+	return {"loadout": null, "settings_key": settings_key, "found": false, "used_first": false}
+
+
 # Universe.updateNetSeconds(int) (N2722, Universe.java:269-271):
 # plain assignment of the netSeconds field; GD returns the new
 # field value.
@@ -82,6 +99,25 @@ static func source_universe_seconds_state(net_client: bool, net_seconds: int, se
 	return {"seconds": net_seconds if net_client else seconds}
 
 
+# Universe.setSeconds(float) (N2742, Universe.java:282-287):
+# Java (int) cast truncates toward zero, NaN becomes 0 and
+# infinities saturate at the int32 bounds; secondCounter keeps
+# the remainder, then the same-slice save sibling writes both
+# settings keys.
+static func source_universe_set_seconds_state(seconds_value: float, turn: int) -> Dictionary:
+	var truncated := 0
+	if is_nan(seconds_value):
+		truncated = 0
+	elif seconds_value >= 2147483647.0:
+		truncated = 2147483647
+	elif seconds_value <= -2147483648.0:
+		truncated = -2147483648
+	else:
+		truncated = int(seconds_value)
+	var saved := source_universe_save_state(truncated, turn)
+	return {"seconds": truncated, "second_counter": seconds_value - float(truncated), "settings_puts": saved.get("settings_puts")}
+
+
 # Universe.secondsf() (Universe.java.java:289-291):
 #     public float secondsf(){
 #         return seconds() + secondCounter;
@@ -89,3 +125,9 @@ static func source_universe_seconds_state(net_client: bool, net_seconds: int, se
 # Frame: secondCounter is a plain field read; the frame hands its fractional value.
 static func source_universe_secondsf_state(seconds: int, second_counter: float) -> Dictionary:
 	return {"secondsf": float(seconds) + second_counter}
+
+
+# Universe.save() (N2742, Universe.java:293-296): private;
+# both settings puts as a descriptor list in Java order.
+static func source_universe_save_state(seconds: int, turn: int) -> Dictionary:
+	return {"settings_puts": [["utimei", seconds], ["turn", turn]]}
