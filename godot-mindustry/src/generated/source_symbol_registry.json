@@ -288713,6 +288713,582 @@
         "test_reference_graph_and_actual_c08_saves_save_slot_delete"
       ],
       "runtime_proof": "/root/C08SavesSaveSlotDeleteProof"
+    },
+    "source_base_generator_get_difficulty_wall_state_input.size": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_get_difficulty_wall_state",
+      "godot_symbol": "source_base_generator_get_difficulty_wall_state_input.size",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.getDifficultyWall(int, float)",
+      "java_expr": "    public static Block getDifficultyWall(int size, float difficulty){",
+      "rule": "Requested wall size.",
+      "tests": [
+        "test_c08_base_generator_get_difficulty_wall_registration",
+        "test_all_c08_base_generator_get_difficulty_wall_input_evidence_is_exact",
+        "test_base_generator_get_difficulty_wall_state",
+        "test_reference_graph_and_actual_c08_base_generator_get_difficulty_wall"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorGetDifficultyWallProof"
+    },
+    "source_base_generator_get_difficulty_wall_state_input.difficulty": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_get_difficulty_wall_state",
+      "godot_symbol": "source_base_generator_get_difficulty_wall_state_input.difficulty",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.getDifficultyWall(int, float)",
+      "java_expr": "    public static Block getDifficultyWall(int size, float difficulty){",
+      "rule": "Difficulty fraction scaled by 0.91.",
+      "tests": [
+        "test_c08_base_generator_get_difficulty_wall_registration",
+        "test_all_c08_base_generator_get_difficulty_wall_input_evidence_is_exact",
+        "test_base_generator_get_difficulty_wall_state",
+        "test_reference_graph_and_actual_c08_base_generator_get_difficulty_wall"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorGetDifficultyWallProof"
+    },
+    "source_base_generator_get_difficulty_wall_state_input.blocks": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_get_difficulty_wall_state",
+      "godot_symbol": "source_base_generator_get_difficulty_wall_state_input.blocks",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.getDifficultyWall(int, float)",
+      "java_expr": "        Seq<Block> wallsSmall = content.blocks().select(b -> b instanceof Wall && b.isVanilla() && b.size == size",
+      "rule": "Block descriptors with precomputed select flags.",
+      "tests": [
+        "test_c08_base_generator_get_difficulty_wall_registration",
+        "test_all_c08_base_generator_get_difficulty_wall_input_evidence_is_exact",
+        "test_base_generator_get_difficulty_wall_state",
+        "test_reference_graph_and_actual_c08_base_generator_get_difficulty_wall"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorGetDifficultyWallProof"
+    },
+    "source_base_generator_get_difficulty_wall_state_result.wall": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_get_difficulty_wall_state",
+      "godot_symbol": "source_base_generator_get_difficulty_wall_state_result.wall",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.getDifficultyWall(int, float)",
+      "java_expr": "        return wallsSmall.getFrac(difficulty * 0.91f);",
+      "rule": "Selected wall name, or null on empty selection.",
+      "tests": [
+        "test_c08_base_generator_get_difficulty_wall_registration",
+        "test_all_c08_base_generator_get_difficulty_wall_input_evidence_is_exact",
+        "test_base_generator_get_difficulty_wall_state",
+        "test_reference_graph_and_actual_c08_base_generator_get_difficulty_wall"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorGetDifficultyWallProof"
+    },
+    "source_base_generator_get_difficulty_wall_state_result.selected": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_get_difficulty_wall_state",
+      "godot_symbol": "source_base_generator_get_difficulty_wall_state_result.selected",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.getDifficultyWall(int, float)",
+      "java_expr": "        Seq<Block> wallsSmall = content.blocks().select(b -> b instanceof Wall && b.isVanilla() && b.size == size",
+      "rule": "Selected wall names sorted by build_time.",
+      "tests": [
+        "test_c08_base_generator_get_difficulty_wall_registration",
+        "test_all_c08_base_generator_get_difficulty_wall_input_evidence_is_exact",
+        "test_base_generator_get_difficulty_wall_state",
+        "test_reference_graph_and_actual_c08_base_generator_get_difficulty_wall"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorGetDifficultyWallProof"
+    },
+    "source_base_generator_get_difficulty_wall_state_result.index": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_get_difficulty_wall_state",
+      "godot_symbol": "source_base_generator_get_difficulty_wall_state_result.index",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.getDifficultyWall(int, float)",
+      "java_expr": "        return wallsSmall.getFrac(difficulty * 0.91f);",
+      "rule": "getFrac index, -1 on empty selection.",
+      "tests": [
+        "test_c08_base_generator_get_difficulty_wall_registration",
+        "test_all_c08_base_generator_get_difficulty_wall_input_evidence_is_exact",
+        "test_base_generator_get_difficulty_wall_state",
+        "test_reference_graph_and_actual_c08_base_generator_get_difficulty_wall"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorGetDifficultyWallProof"
+    },
+    "source_base_generator_get_difficulty_wall_state_result.frac": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_get_difficulty_wall_state",
+      "godot_symbol": "source_base_generator_get_difficulty_wall_state_result.frac",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.getDifficultyWall(int, float)",
+      "java_expr": "        return wallsSmall.getFrac(difficulty * 0.91f);",
+      "rule": "difficulty * 0.91.",
+      "tests": [
+        "test_c08_base_generator_get_difficulty_wall_registration",
+        "test_all_c08_base_generator_get_difficulty_wall_input_evidence_is_exact",
+        "test_base_generator_get_difficulty_wall_state",
+        "test_reference_graph_and_actual_c08_base_generator_get_difficulty_wall"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorGetDifficultyWallProof"
+    },
+    "source_base_generator_post_generate_state_input.tiles_present": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_post_generate_state",
+      "godot_symbol": "source_base_generator_post_generate_state_input.tiles_present",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.postGenerate()",
+      "java_expr": "        if(tiles == null) return;",
+      "rule": "Whether the tiles field is non-null.",
+      "tests": [
+        "test_c08_base_generator_post_generate_registration",
+        "test_all_c08_base_generator_post_generate_input_evidence_is_exact",
+        "test_base_generator_post_generate_state",
+        "test_reference_graph_and_actual_c08_base_generator_post_generate"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorPostGenerateProof"
+    },
+    "source_base_generator_post_generate_state_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_post_generate_state",
+      "godot_symbol": "source_base_generator_post_generate_state_input.tiles",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.postGenerate()",
+      "java_expr": "        for(Tile tile : tiles){",
+      "rule": "Tile descriptors in visited order.",
+      "tests": [
+        "test_c08_base_generator_post_generate_registration",
+        "test_all_c08_base_generator_post_generate_input_evidence_is_exact",
+        "test_base_generator_post_generate_state",
+        "test_reference_graph_and_actual_c08_base_generator_post_generate"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorPostGenerateProof"
+    },
+    "source_base_generator_post_generate_state_input.wave_team": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_post_generate_state",
+      "godot_symbol": "source_base_generator_post_generate_state_input.wave_team",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.postGenerate()",
+      "java_expr": "            if(tile.isCenter() && tile.team() == state.rules.waveTeam){",
+      "rule": "state.rules.waveTeam identity.",
+      "tests": [
+        "test_c08_base_generator_post_generate_registration",
+        "test_all_c08_base_generator_post_generate_input_evidence_is_exact",
+        "test_base_generator_post_generate_state",
+        "test_reference_graph_and_actual_c08_base_generator_post_generate"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorPostGenerateProof"
+    },
+    "source_base_generator_post_generate_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_post_generate_state",
+      "godot_symbol": "source_base_generator_post_generate_state_result.ops",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.postGenerate()",
+      "java_expr": "                    tile.build.configureAny(new Point2[0]);",
+      "rule": "configure_any/placed/set_power_status ops in visited order.",
+      "tests": [
+        "test_c08_base_generator_post_generate_registration",
+        "test_all_c08_base_generator_post_generate_input_evidence_is_exact",
+        "test_base_generator_post_generate_state",
+        "test_reference_graph_and_actual_c08_base_generator_post_generate"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorPostGenerateProof"
+    },
+    "source_base_generator_post_generate_state_result.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_post_generate_state",
+      "godot_symbol": "source_base_generator_post_generate_state_result.tiles",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.postGenerate()",
+      "java_expr": "        for(Tile tile : tiles){",
+      "rule": "Tile copies after battery status updates.",
+      "tests": [
+        "test_c08_base_generator_post_generate_registration",
+        "test_all_c08_base_generator_post_generate_input_evidence_is_exact",
+        "test_base_generator_post_generate_state",
+        "test_reference_graph_and_actual_c08_base_generator_post_generate"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorPostGenerateProof"
+    },
+    "source_base_generator_post_generate_state_result.returned_early": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_post_generate_state",
+      "godot_symbol": "source_base_generator_post_generate_state_result.returned_early",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.postGenerate()",
+      "java_expr": "        if(tiles == null) return;",
+      "rule": "True when tiles was null.",
+      "tests": [
+        "test_c08_base_generator_post_generate_registration",
+        "test_all_c08_base_generator_post_generate_input_evidence_is_exact",
+        "test_base_generator_post_generate_state",
+        "test_reference_graph_and_actual_c08_base_generator_post_generate"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorPostGenerateProof"
+    },
+    "source_base_generator_try_place_state_input.part": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_try_place_state",
+      "godot_symbol": "source_base_generator_try_place_state_input.part",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.tryPlace(BasePart, int, int, Team, Rand)",
+      "java_expr": "    public static boolean tryPlace(BasePart part, int x, int y, Team team, Rand rand){",
+      "rule": "BasePart identity.",
+      "tests": [
+        "test_c08_base_generator_try_place_registration",
+        "test_all_c08_base_generator_try_place_input_evidence_is_exact",
+        "test_base_generator_try_place_state",
+        "test_reference_graph_and_actual_c08_base_generator_try_place"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorTryPlaceProof"
+    },
+    "source_base_generator_try_place_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_try_place_state",
+      "godot_symbol": "source_base_generator_try_place_state_input.x",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.tryPlace(BasePart, int, int, Team, Rand)",
+      "java_expr": "    public static boolean tryPlace(BasePart part, int x, int y, Team team, Rand rand){",
+      "rule": "Placement x.",
+      "tests": [
+        "test_c08_base_generator_try_place_registration",
+        "test_all_c08_base_generator_try_place_input_evidence_is_exact",
+        "test_base_generator_try_place_state",
+        "test_reference_graph_and_actual_c08_base_generator_try_place"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorTryPlaceProof"
+    },
+    "source_base_generator_try_place_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_try_place_state",
+      "godot_symbol": "source_base_generator_try_place_state_input.y",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.tryPlace(BasePart, int, int, Team, Rand)",
+      "java_expr": "    public static boolean tryPlace(BasePart part, int x, int y, Team team, Rand rand){",
+      "rule": "Placement y.",
+      "tests": [
+        "test_c08_base_generator_try_place_registration",
+        "test_all_c08_base_generator_try_place_input_evidence_is_exact",
+        "test_base_generator_try_place_state",
+        "test_reference_graph_and_actual_c08_base_generator_try_place"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorTryPlaceProof"
+    },
+    "source_base_generator_try_place_state_input.team": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_try_place_state",
+      "godot_symbol": "source_base_generator_try_place_state_input.team",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.tryPlace(BasePart, int, int, Team, Rand)",
+      "java_expr": "    public static boolean tryPlace(BasePart part, int x, int y, Team team, Rand rand){",
+      "rule": "Team identity.",
+      "tests": [
+        "test_c08_base_generator_try_place_registration",
+        "test_all_c08_base_generator_try_place_input_evidence_is_exact",
+        "test_base_generator_try_place_state",
+        "test_reference_graph_and_actual_c08_base_generator_try_place"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorTryPlaceProof"
+    },
+    "source_base_generator_try_place_state_input.rand": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_try_place_state",
+      "godot_symbol": "source_base_generator_try_place_state_input.rand",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.tryPlace(BasePart, int, int, Team, Rand)",
+      "java_expr": "    public static boolean tryPlace(BasePart part, int x, int y, Team team, Rand rand){",
+      "rule": "Rand identity, not ported.",
+      "tests": [
+        "test_c08_base_generator_try_place_registration",
+        "test_all_c08_base_generator_try_place_input_evidence_is_exact",
+        "test_base_generator_try_place_state",
+        "test_reference_graph_and_actual_c08_base_generator_try_place"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorTryPlaceProof"
+    },
+    "source_base_generator_try_place_state_input.delegate_result": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_try_place_state",
+      "godot_symbol": "source_base_generator_try_place_state_input.delegate_result",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.tryPlace(BasePart, int, int, Team, Rand)",
+      "java_expr": "        return tryPlace(part, x, y, team, rand, null);",
+      "rule": "Precomputed 6-arg overload result.",
+      "tests": [
+        "test_c08_base_generator_try_place_registration",
+        "test_all_c08_base_generator_try_place_input_evidence_is_exact",
+        "test_base_generator_try_place_state",
+        "test_reference_graph_and_actual_c08_base_generator_try_place"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorTryPlaceProof"
+    },
+    "source_base_generator_try_place_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_try_place_state",
+      "godot_symbol": "source_base_generator_try_place_state_result.ops",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.tryPlace(BasePart, int, int, Team, Rand)",
+      "java_expr": "        return tryPlace(part, x, y, team, rand, null);",
+      "rule": "Single try_place delegate op with null posc.",
+      "tests": [
+        "test_c08_base_generator_try_place_registration",
+        "test_all_c08_base_generator_try_place_input_evidence_is_exact",
+        "test_base_generator_try_place_state",
+        "test_reference_graph_and_actual_c08_base_generator_try_place"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorTryPlaceProof"
+    },
+    "source_base_generator_try_place_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_try_place_state",
+      "godot_symbol": "source_base_generator_try_place_state_result.result",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.tryPlace(BasePart, int, int, Team, Rand)",
+      "java_expr": "        return tryPlace(part, x, y, team, rand, null);",
+      "rule": "Delegate result passthrough.",
+      "tests": [
+        "test_c08_base_generator_try_place_registration",
+        "test_all_c08_base_generator_try_place_input_evidence_is_exact",
+        "test_base_generator_try_place_state",
+        "test_reference_graph_and_actual_c08_base_generator_try_place"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorTryPlaceProof"
+    },
+    "source_basic_generator_tech_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_tech_state",
+      "godot_symbol": "source_basic_generator_tech_state_result.ops",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.tech()",
+      "java_expr": "        tech(Blocks.darkPanel3, Blocks.darkPanel4, Blocks.darkMetal);",
+      "rule": "Single tech delegate op with the three block names.",
+      "tests": [
+        "test_c08_basic_generator_tech_registration",
+        "test_all_c08_basic_generator_tech_input_evidence_is_exact",
+        "test_basic_generator_tech_state",
+        "test_reference_graph_and_actual_c08_basic_generator_tech"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorTechProof"
+    },
+    "source_basic_generator_pathfind_state_input.start_x": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pathfind_state",
+      "godot_symbol": "source_basic_generator_pathfind_state_input.start_x",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pathfind(int, int, int, int, TileHeuristic, DistanceHeuristic)",
+      "java_expr": "    public Seq<Tile> pathfind(int startX, int startY, int endX, int endY, TileHeuristic th, DistanceHeuristic dh){",
+      "rule": "Start x.",
+      "tests": [
+        "test_c08_basic_generator_pathfind_registration",
+        "test_all_c08_basic_generator_pathfind_input_evidence_is_exact",
+        "test_basic_generator_pathfind_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pathfind"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPathfindProof"
+    },
+    "source_basic_generator_pathfind_state_input.start_y": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pathfind_state",
+      "godot_symbol": "source_basic_generator_pathfind_state_input.start_y",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pathfind(int, int, int, int, TileHeuristic, DistanceHeuristic)",
+      "java_expr": "    public Seq<Tile> pathfind(int startX, int startY, int endX, int endY, TileHeuristic th, DistanceHeuristic dh){",
+      "rule": "Start y.",
+      "tests": [
+        "test_c08_basic_generator_pathfind_registration",
+        "test_all_c08_basic_generator_pathfind_input_evidence_is_exact",
+        "test_basic_generator_pathfind_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pathfind"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPathfindProof"
+    },
+    "source_basic_generator_pathfind_state_input.end_x": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pathfind_state",
+      "godot_symbol": "source_basic_generator_pathfind_state_input.end_x",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pathfind(int, int, int, int, TileHeuristic, DistanceHeuristic)",
+      "java_expr": "    public Seq<Tile> pathfind(int startX, int startY, int endX, int endY, TileHeuristic th, DistanceHeuristic dh){",
+      "rule": "End x.",
+      "tests": [
+        "test_c08_basic_generator_pathfind_registration",
+        "test_all_c08_basic_generator_pathfind_input_evidence_is_exact",
+        "test_basic_generator_pathfind_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pathfind"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPathfindProof"
+    },
+    "source_basic_generator_pathfind_state_input.end_y": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pathfind_state",
+      "godot_symbol": "source_basic_generator_pathfind_state_input.end_y",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pathfind(int, int, int, int, TileHeuristic, DistanceHeuristic)",
+      "java_expr": "    public Seq<Tile> pathfind(int startX, int startY, int endX, int endY, TileHeuristic th, DistanceHeuristic dh){",
+      "rule": "End y.",
+      "tests": [
+        "test_c08_basic_generator_pathfind_registration",
+        "test_all_c08_basic_generator_pathfind_input_evidence_is_exact",
+        "test_basic_generator_pathfind_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pathfind"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPathfindProof"
+    },
+    "source_basic_generator_pathfind_state_input.tile_heuristic": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pathfind_state",
+      "godot_symbol": "source_basic_generator_pathfind_state_input.tile_heuristic",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pathfind(int, int, int, int, TileHeuristic, DistanceHeuristic)",
+      "java_expr": "    public Seq<Tile> pathfind(int startX, int startY, int endX, int endY, TileHeuristic th, DistanceHeuristic dh){",
+      "rule": "TileHeuristic identity.",
+      "tests": [
+        "test_c08_basic_generator_pathfind_registration",
+        "test_all_c08_basic_generator_pathfind_input_evidence_is_exact",
+        "test_basic_generator_pathfind_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pathfind"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPathfindProof"
+    },
+    "source_basic_generator_pathfind_state_input.distance_heuristic": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pathfind_state",
+      "godot_symbol": "source_basic_generator_pathfind_state_input.distance_heuristic",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pathfind(int, int, int, int, TileHeuristic, DistanceHeuristic)",
+      "java_expr": "    public Seq<Tile> pathfind(int startX, int startY, int endX, int endY, TileHeuristic th, DistanceHeuristic dh){",
+      "rule": "DistanceHeuristic identity.",
+      "tests": [
+        "test_c08_basic_generator_pathfind_registration",
+        "test_all_c08_basic_generator_pathfind_input_evidence_is_exact",
+        "test_basic_generator_pathfind_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pathfind"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPathfindProof"
+    },
+    "source_basic_generator_pathfind_state_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pathfind_state",
+      "godot_symbol": "source_basic_generator_pathfind_state_input.tiles",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pathfind(int, int, int, int, TileHeuristic, DistanceHeuristic)",
+      "java_expr": "        return Astar.pathfind(startX, startY, endX, endY, th, dh, tile -> world.getDarkness(tile.x, tile.y) <= 1f);",
+      "rule": "Tile descriptors with precomputed darkness.",
+      "tests": [
+        "test_c08_basic_generator_pathfind_registration",
+        "test_all_c08_basic_generator_pathfind_input_evidence_is_exact",
+        "test_basic_generator_pathfind_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pathfind"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPathfindProof"
+    },
+    "source_basic_generator_pathfind_state_input.astar_result": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pathfind_state",
+      "godot_symbol": "source_basic_generator_pathfind_state_input.astar_result",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pathfind(int, int, int, int, TileHeuristic, DistanceHeuristic)",
+      "java_expr": "        return Astar.pathfind(startX, startY, endX, endY, th, dh, tile -> world.getDarkness(tile.x, tile.y) <= 1f);",
+      "rule": "Precomputed Astar.pathfind result.",
+      "tests": [
+        "test_c08_basic_generator_pathfind_registration",
+        "test_all_c08_basic_generator_pathfind_input_evidence_is_exact",
+        "test_basic_generator_pathfind_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pathfind"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPathfindProof"
+    },
+    "source_basic_generator_pathfind_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pathfind_state",
+      "godot_symbol": "source_basic_generator_pathfind_state_result.ops",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pathfind(int, int, int, int, TileHeuristic, DistanceHeuristic)",
+      "java_expr": "        return Astar.pathfind(startX, startY, endX, endY, th, dh, tile -> world.getDarkness(tile.x, tile.y) <= 1f);",
+      "rule": "Single astar_pathfind delegate op.",
+      "tests": [
+        "test_c08_basic_generator_pathfind_registration",
+        "test_all_c08_basic_generator_pathfind_input_evidence_is_exact",
+        "test_basic_generator_pathfind_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pathfind"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPathfindProof"
+    },
+    "source_basic_generator_pathfind_state_result.path": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pathfind_state",
+      "godot_symbol": "source_basic_generator_pathfind_state_result.path",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pathfind(int, int, int, int, TileHeuristic, DistanceHeuristic)",
+      "java_expr": "        return Astar.pathfind(startX, startY, endX, endY, th, dh, tile -> world.getDarkness(tile.x, tile.y) <= 1f);",
+      "rule": "Astar result identity.",
+      "tests": [
+        "test_c08_basic_generator_pathfind_registration",
+        "test_all_c08_basic_generator_pathfind_input_evidence_is_exact",
+        "test_basic_generator_pathfind_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pathfind"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPathfindProof"
+    },
+    "source_basic_generator_pathfind_state_result.passable": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_pathfind_state",
+      "godot_symbol": "source_basic_generator_pathfind_state_result.passable",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.pathfind(int, int, int, int, TileHeuristic, DistanceHeuristic)",
+      "java_expr": "        return Astar.pathfind(startX, startY, endX, endY, th, dh, tile -> world.getDarkness(tile.x, tile.y) <= 1f);",
+      "rule": "darkness <= 1 flag per tile.",
+      "tests": [
+        "test_c08_basic_generator_pathfind_registration",
+        "test_all_c08_basic_generator_pathfind_input_evidence_is_exact",
+        "test_basic_generator_pathfind_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pathfind"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPathfindProof"
+    },
+    "source_planet_generator_on_sector_captured_state_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_on_sector_captured_state",
+      "godot_symbol": "source_planet_generator_on_sector_captured_state_input.sector",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.onSectorCaptured(Sector)",
+      "java_expr": "    public void onSectorCaptured(Sector sector){",
+      "rule": "Captured sector identity.",
+      "tests": [
+        "test_c08_planet_generator_on_sector_captured_registration",
+        "test_all_c08_planet_generator_on_sector_captured_input_evidence_is_exact",
+        "test_planet_generator_on_sector_captured_state",
+        "test_reference_graph_and_actual_c08_planet_generator_on_sector_captured"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorOnSectorCapturedProof"
+    },
+    "source_planet_generator_on_sector_captured_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_on_sector_captured_state",
+      "godot_symbol": "source_planet_generator_on_sector_captured_state_result.ops",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.onSectorCaptured(Sector)",
+      "java_expr": "    public void onSectorCaptured(Sector sector){",
+      "rule": "Always empty.",
+      "tests": [
+        "test_c08_planet_generator_on_sector_captured_registration",
+        "test_all_c08_planet_generator_on_sector_captured_input_evidence_is_exact",
+        "test_planet_generator_on_sector_captured_state",
+        "test_reference_graph_and_actual_c08_planet_generator_on_sector_captured"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorOnSectorCapturedProof"
+    },
+    "source_planet_generator_on_sector_captured_state_result.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_on_sector_captured_state",
+      "godot_symbol": "source_planet_generator_on_sector_captured_state_result.sector",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.onSectorCaptured(Sector)",
+      "java_expr": "    public void onSectorCaptured(Sector sector){",
+      "rule": "Sector identity passthrough.",
+      "tests": [
+        "test_c08_planet_generator_on_sector_captured_registration",
+        "test_all_c08_planet_generator_on_sector_captured_input_evidence_is_exact",
+        "test_planet_generator_on_sector_captured_state",
+        "test_reference_graph_and_actual_c08_planet_generator_on_sector_captured"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorOnSectorCapturedProof"
     }
   },
   "version": 1

@@ -346666,6 +346666,465 @@
       },
       "runtime_proof": "/root/C08SavesSaveSlotDeleteProof",
       "rule": "Source-backed Saves.SaveSlot.delete() state."
+    },
+    "source_base_generator_get_difficulty_wall_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_base_generator_get_difficulty_wall_state",
+      "source_slice": "N2767",
+      "keys": {
+        "size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "    public static Block getDifficultyWall(int size, float difficulty){",
+          "rule": "Requested wall size.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_get_difficulty_wall_state"
+          ]
+        },
+        "difficulty": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "    public static Block getDifficultyWall(int size, float difficulty){",
+          "rule": "Difficulty fraction scaled by 0.91.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_get_difficulty_wall_state"
+          ]
+        },
+        "blocks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        Seq<Block> wallsSmall = content.blocks().select(b -> b instanceof Wall && b.isVanilla() && b.size == size",
+          "rule": "Block descriptors with precomputed select flags.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_get_difficulty_wall_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BaseGeneratorGetDifficultyWallProof",
+      "rule": "Source-backed BaseGenerator.getDifficultyWall(int, float) state."
+    },
+    "source_base_generator_get_difficulty_wall_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_base_generator_get_difficulty_wall_state",
+      "source_slice": "N2767",
+      "keys": {
+        "wall": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        return wallsSmall.getFrac(difficulty * 0.91f);",
+          "rule": "Selected wall name, or null on empty selection.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_get_difficulty_wall_state"
+          ]
+        },
+        "selected": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        Seq<Block> wallsSmall = content.blocks().select(b -> b instanceof Wall && b.isVanilla() && b.size == size",
+          "rule": "Selected wall names sorted by build_time.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_get_difficulty_wall_state"
+          ]
+        },
+        "index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        return wallsSmall.getFrac(difficulty * 0.91f);",
+          "rule": "getFrac index, -1 on empty selection.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_get_difficulty_wall_state"
+          ]
+        },
+        "frac": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        return wallsSmall.getFrac(difficulty * 0.91f);",
+          "rule": "difficulty * 0.91.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_get_difficulty_wall_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BaseGeneratorGetDifficultyWallProof",
+      "rule": "Source-backed BaseGenerator.getDifficultyWall(int, float) state."
+    },
+    "source_base_generator_post_generate_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_base_generator_post_generate_state",
+      "source_slice": "N2767",
+      "keys": {
+        "tiles_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        if(tiles == null) return;",
+          "rule": "Whether the tiles field is non-null.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_post_generate_state"
+          ]
+        },
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        for(Tile tile : tiles){",
+          "rule": "Tile descriptors in visited order.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_post_generate_state"
+          ]
+        },
+        "wave_team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "            if(tile.isCenter() && tile.team() == state.rules.waveTeam){",
+          "rule": "state.rules.waveTeam identity.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_post_generate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BaseGeneratorPostGenerateProof",
+      "rule": "Source-backed BaseGenerator.postGenerate() state."
+    },
+    "source_base_generator_post_generate_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_base_generator_post_generate_state",
+      "source_slice": "N2767",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "                    tile.build.configureAny(new Point2[0]);",
+          "rule": "configure_any/placed/set_power_status ops in visited order.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_post_generate_state"
+          ]
+        },
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        for(Tile tile : tiles){",
+          "rule": "Tile copies after battery status updates.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_post_generate_state"
+          ]
+        },
+        "returned_early": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        if(tiles == null) return;",
+          "rule": "True when tiles was null.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_post_generate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BaseGeneratorPostGenerateProof",
+      "rule": "Source-backed BaseGenerator.postGenerate() state."
+    },
+    "source_base_generator_try_place_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_base_generator_try_place_state",
+      "source_slice": "N2767",
+      "keys": {
+        "part": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "    public static boolean tryPlace(BasePart part, int x, int y, Team team, Rand rand){",
+          "rule": "BasePart identity.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_try_place_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "    public static boolean tryPlace(BasePart part, int x, int y, Team team, Rand rand){",
+          "rule": "Placement x.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_try_place_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "    public static boolean tryPlace(BasePart part, int x, int y, Team team, Rand rand){",
+          "rule": "Placement y.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_try_place_state"
+          ]
+        },
+        "team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "    public static boolean tryPlace(BasePart part, int x, int y, Team team, Rand rand){",
+          "rule": "Team identity.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_try_place_state"
+          ]
+        },
+        "rand": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "    public static boolean tryPlace(BasePart part, int x, int y, Team team, Rand rand){",
+          "rule": "Rand identity, not ported.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_try_place_state"
+          ]
+        },
+        "delegate_result": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        return tryPlace(part, x, y, team, rand, null);",
+          "rule": "Precomputed 6-arg overload result.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_try_place_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BaseGeneratorTryPlaceProof",
+      "rule": "Source-backed BaseGenerator.tryPlace(BasePart, int, int, Team, Rand) state."
+    },
+    "source_base_generator_try_place_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_base_generator_try_place_state",
+      "source_slice": "N2767",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        return tryPlace(part, x, y, team, rand, null);",
+          "rule": "Single try_place delegate op with null posc.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_try_place_state"
+          ]
+        },
+        "result": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        return tryPlace(part, x, y, team, rand, null);",
+          "rule": "Delegate result passthrough.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_try_place_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BaseGeneratorTryPlaceProof",
+      "rule": "Source-backed BaseGenerator.tryPlace(BasePart, int, int, Team, Rand) state."
+    },
+    "source_basic_generator_tech_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_tech_state",
+      "source_slice": "N2767",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        tech(Blocks.darkPanel3, Blocks.darkPanel4, Blocks.darkMetal);",
+          "rule": "Single tech delegate op with the three block names.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_tech_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorTechProof",
+      "rule": "Source-backed BasicGenerator.tech() state."
+    },
+    "source_basic_generator_pathfind_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_pathfind_state",
+      "source_slice": "N2767",
+      "keys": {
+        "start_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public Seq<Tile> pathfind(int startX, int startY, int endX, int endY, TileHeuristic th, DistanceHeuristic dh){",
+          "rule": "Start x.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pathfind_state"
+          ]
+        },
+        "start_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public Seq<Tile> pathfind(int startX, int startY, int endX, int endY, TileHeuristic th, DistanceHeuristic dh){",
+          "rule": "Start y.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pathfind_state"
+          ]
+        },
+        "end_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public Seq<Tile> pathfind(int startX, int startY, int endX, int endY, TileHeuristic th, DistanceHeuristic dh){",
+          "rule": "End x.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pathfind_state"
+          ]
+        },
+        "end_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public Seq<Tile> pathfind(int startX, int startY, int endX, int endY, TileHeuristic th, DistanceHeuristic dh){",
+          "rule": "End y.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pathfind_state"
+          ]
+        },
+        "tile_heuristic": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public Seq<Tile> pathfind(int startX, int startY, int endX, int endY, TileHeuristic th, DistanceHeuristic dh){",
+          "rule": "TileHeuristic identity.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pathfind_state"
+          ]
+        },
+        "distance_heuristic": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public Seq<Tile> pathfind(int startX, int startY, int endX, int endY, TileHeuristic th, DistanceHeuristic dh){",
+          "rule": "DistanceHeuristic identity.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pathfind_state"
+          ]
+        },
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        return Astar.pathfind(startX, startY, endX, endY, th, dh, tile -> world.getDarkness(tile.x, tile.y) <= 1f);",
+          "rule": "Tile descriptors with precomputed darkness.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pathfind_state"
+          ]
+        },
+        "astar_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        return Astar.pathfind(startX, startY, endX, endY, th, dh, tile -> world.getDarkness(tile.x, tile.y) <= 1f);",
+          "rule": "Precomputed Astar.pathfind result.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pathfind_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorPathfindProof",
+      "rule": "Source-backed BasicGenerator.pathfind(int, int, int, int, TileHeuristic, DistanceHeuristic) state."
+    },
+    "source_basic_generator_pathfind_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_pathfind_state",
+      "source_slice": "N2767",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        return Astar.pathfind(startX, startY, endX, endY, th, dh, tile -> world.getDarkness(tile.x, tile.y) <= 1f);",
+          "rule": "Single astar_pathfind delegate op.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pathfind_state"
+          ]
+        },
+        "path": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        return Astar.pathfind(startX, startY, endX, endY, th, dh, tile -> world.getDarkness(tile.x, tile.y) <= 1f);",
+          "rule": "Astar result identity.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pathfind_state"
+          ]
+        },
+        "passable": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        return Astar.pathfind(startX, startY, endX, endY, th, dh, tile -> world.getDarkness(tile.x, tile.y) <= 1f);",
+          "rule": "darkness <= 1 flag per tile.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_pathfind_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorPathfindProof",
+      "rule": "Source-backed BasicGenerator.pathfind(int, int, int, int, TileHeuristic, DistanceHeuristic) state."
+    },
+    "source_planet_generator_on_sector_captured_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_planet_generator_on_sector_captured_state",
+      "source_slice": "N2767",
+      "keys": {
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "    public void onSectorCaptured(Sector sector){",
+          "rule": "Captured sector identity.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_on_sector_captured_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGeneratorOnSectorCapturedProof",
+      "rule": "Source-backed PlanetGenerator.onSectorCaptured(Sector) state."
+    },
+    "source_planet_generator_on_sector_captured_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_planet_generator_on_sector_captured_state",
+      "source_slice": "N2767",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "    public void onSectorCaptured(Sector sector){",
+          "rule": "Always empty.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_on_sector_captured_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "    public void onSectorCaptured(Sector sector){",
+          "rule": "Sector identity passthrough.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_on_sector_captured_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGeneratorOnSectorCapturedProof",
+      "rule": "Source-backed PlanetGenerator.onSectorCaptured(Sector) state."
     }
   },
   "version": 1

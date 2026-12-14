@@ -133578,6 +133578,239 @@
       ],
       "runtime_proof": "/root/C08SavesSaveSlotDeleteProof",
       "rule": "Source-backed Saves.SaveSlot.delete() state."
+    },
+    "SourcePlanetGeneratorState.source_base_generator_get_difficulty_wall_state": {
+      "status": "active",
+      "source_slice": "N2767",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "source_method": "BaseGenerator.getDifficultyWall(int, float)",
+      "params": [
+        {
+          "name": "size",
+          "type": "int",
+          "schema": "source_base_generator_get_difficulty_wall_state_input.size"
+        },
+        {
+          "name": "difficulty",
+          "type": "float",
+          "schema": "source_base_generator_get_difficulty_wall_state_input.difficulty"
+        },
+        {
+          "name": "blocks",
+          "type": "Array",
+          "schema": "source_base_generator_get_difficulty_wall_state_input.blocks"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "wall",
+        "selected",
+        "index",
+        "frac"
+      ],
+      "tests": [
+        "test_c08_base_generator_get_difficulty_wall_registration",
+        "test_all_c08_base_generator_get_difficulty_wall_input_evidence_is_exact",
+        "test_base_generator_get_difficulty_wall_state",
+        "test_reference_graph_and_actual_c08_base_generator_get_difficulty_wall"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorGetDifficultyWallProof",
+      "rule": "Source-backed BaseGenerator.getDifficultyWall(int, float) state."
+    },
+    "SourcePlanetGeneratorState.source_base_generator_post_generate_state": {
+      "status": "active",
+      "source_slice": "N2767",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "source_method": "BaseGenerator.postGenerate()",
+      "params": [
+        {
+          "name": "tiles_present",
+          "type": "bool",
+          "schema": "source_base_generator_post_generate_state_input.tiles_present"
+        },
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_base_generator_post_generate_state_input.tiles"
+        },
+        {
+          "name": "wave_team",
+          "type": "Variant",
+          "schema": "source_base_generator_post_generate_state_input.wave_team"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "tiles",
+        "returned_early"
+      ],
+      "tests": [
+        "test_c08_base_generator_post_generate_registration",
+        "test_all_c08_base_generator_post_generate_input_evidence_is_exact",
+        "test_base_generator_post_generate_state",
+        "test_reference_graph_and_actual_c08_base_generator_post_generate"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorPostGenerateProof",
+      "rule": "Source-backed BaseGenerator.postGenerate() state."
+    },
+    "SourcePlanetGeneratorState.source_base_generator_try_place_state": {
+      "status": "active",
+      "source_slice": "N2767",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "source_method": "BaseGenerator.tryPlace(BasePart, int, int, Team, Rand)",
+      "params": [
+        {
+          "name": "part",
+          "type": "Variant",
+          "schema": "source_base_generator_try_place_state_input.part"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_base_generator_try_place_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_base_generator_try_place_state_input.y"
+        },
+        {
+          "name": "team",
+          "type": "Variant",
+          "schema": "source_base_generator_try_place_state_input.team"
+        },
+        {
+          "name": "rand",
+          "type": "Variant",
+          "schema": "source_base_generator_try_place_state_input.rand"
+        },
+        {
+          "name": "delegate_result",
+          "type": "bool",
+          "schema": "source_base_generator_try_place_state_input.delegate_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result"
+      ],
+      "tests": [
+        "test_c08_base_generator_try_place_registration",
+        "test_all_c08_base_generator_try_place_input_evidence_is_exact",
+        "test_base_generator_try_place_state",
+        "test_reference_graph_and_actual_c08_base_generator_try_place"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorTryPlaceProof",
+      "rule": "Source-backed BaseGenerator.tryPlace(BasePart, int, int, Team, Rand) state."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_tech_state": {
+      "status": "active",
+      "source_slice": "N2767",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.tech()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_basic_generator_tech_registration",
+        "test_all_c08_basic_generator_tech_input_evidence_is_exact",
+        "test_basic_generator_tech_state",
+        "test_reference_graph_and_actual_c08_basic_generator_tech"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorTechProof",
+      "rule": "Source-backed BasicGenerator.tech() state."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_pathfind_state": {
+      "status": "active",
+      "source_slice": "N2767",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.pathfind(int, int, int, int, TileHeuristic, DistanceHeuristic)",
+      "params": [
+        {
+          "name": "start_x",
+          "type": "int",
+          "schema": "source_basic_generator_pathfind_state_input.start_x"
+        },
+        {
+          "name": "start_y",
+          "type": "int",
+          "schema": "source_basic_generator_pathfind_state_input.start_y"
+        },
+        {
+          "name": "end_x",
+          "type": "int",
+          "schema": "source_basic_generator_pathfind_state_input.end_x"
+        },
+        {
+          "name": "end_y",
+          "type": "int",
+          "schema": "source_basic_generator_pathfind_state_input.end_y"
+        },
+        {
+          "name": "tile_heuristic",
+          "type": "Variant",
+          "schema": "source_basic_generator_pathfind_state_input.tile_heuristic"
+        },
+        {
+          "name": "distance_heuristic",
+          "type": "Variant",
+          "schema": "source_basic_generator_pathfind_state_input.distance_heuristic"
+        },
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_basic_generator_pathfind_state_input.tiles"
+        },
+        {
+          "name": "astar_result",
+          "type": "Variant",
+          "schema": "source_basic_generator_pathfind_state_input.astar_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "path",
+        "passable"
+      ],
+      "tests": [
+        "test_c08_basic_generator_pathfind_registration",
+        "test_all_c08_basic_generator_pathfind_input_evidence_is_exact",
+        "test_basic_generator_pathfind_state",
+        "test_reference_graph_and_actual_c08_basic_generator_pathfind"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorPathfindProof",
+      "rule": "Source-backed BasicGenerator.pathfind(int, int, int, int, TileHeuristic, DistanceHeuristic) state."
+    },
+    "SourcePlanetGeneratorState.source_planet_generator_on_sector_captured_state": {
+      "status": "active",
+      "source_slice": "N2767",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "source_method": "PlanetGenerator.onSectorCaptured(Sector)",
+      "params": [
+        {
+          "name": "sector",
+          "type": "Variant",
+          "schema": "source_planet_generator_on_sector_captured_state_input.sector"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "sector"
+      ],
+      "tests": [
+        "test_c08_planet_generator_on_sector_captured_registration",
+        "test_all_c08_planet_generator_on_sector_captured_input_evidence_is_exact",
+        "test_planet_generator_on_sector_captured_state",
+        "test_reference_graph_and_actual_c08_planet_generator_on_sector_captured"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorOnSectorCapturedProof",
+      "rule": "Source-backed PlanetGenerator.onSectorCaptured(Sector) state."
     }
   },
   "policy": {

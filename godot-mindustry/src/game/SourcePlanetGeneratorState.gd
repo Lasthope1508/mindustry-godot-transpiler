@@ -1,6 +1,14 @@
 extends RefCounted
 class_name SourcePlanetGeneratorState
 
+# PlanetGenerator.onSectorCaptured(Sector) (N2767,
+# PlanetGenerator.java:34-36): empty base hook.
+# Sector identity passthrough (null included),
+# ops always a fresh empty Array. Before
+# beforeSaveWrite (Java 42) in Java order.
+static func source_planet_generator_on_sector_captured_state(sector: Variant) -> Dictionary:
+	return {"ops": [], "sector": sector}
+
 # PlanetGenerator.beforeSaveWrite(Sector) (N2757, PlanetGenerator.java:42-44):
 # Empty base-class hook. Frame: sector identity
 # passthrough (null included), ops always a fresh
@@ -560,6 +568,16 @@ static func source_basic_generator_cliffs_state(width: int, height: int, block: 
 			out_block[i] = air_block
 	return {"block": out_block, "data": out_data}
 
+# BasicGenerator.tech() (N2767,
+# BasicGenerator.java:218-220): delegate to the
+# 3-block overload with the dark panel floors and
+# dark metal wall (content names dark-panel-3,
+# dark-panel-4, dark-metal). The overload body
+# is not ported here. Between cliffs (155) and
+# each (274) in Java order.
+static func source_basic_generator_tech_state() -> Dictionary:
+	return {"ops": [["tech", "dark-panel-3", "dark-panel-4", "dark-metal"]]}
+
 # BasicGenerator.each(Intc2) (N2725, BasicGenerator.java:274-278):
 # callback coordinates in x-major visited order.
 static func source_basic_generator_each_state(width: int, height: int) -> Dictionary:
@@ -724,6 +742,19 @@ static func source_basic_generator_erase_state(tiles: Dictionary, width: int, he
 					out[key] = air_block
 	return {"tiles": out}
 
+# BasicGenerator.pathfind(...) (N2767,
+# BasicGenerator.java:447-449): Astar delegate;
+# the passable predicate is darkness <= 1 per
+# tile, computed here over the tile descriptors.
+# Heuristics and the Astar result pass through by
+# identity; Astar itself is not ported. Between
+# erase and trimDark (451) in Java order.
+static func source_basic_generator_pathfind_state(start_x: int, start_y: int, end_x: int, end_y: int, tile_heuristic: Variant, distance_heuristic: Variant, tiles: Array, astar_result: Variant) -> Dictionary:
+	var passable: Array = []
+	for tile in tiles:
+		passable.append(float(tile.get("darkness", 0.0)) <= 1.0)
+	return {"ops": [["astar_pathfind", start_x, start_y, end_x, end_y, tile_heuristic, distance_heuristic, "darkness<=1"]], "path": astar_result, "passable": passable}
+
 # BasicGenerator.trimDark() (N2717, BasicGenerator.java:451-459):
 # darkness values precomputed in a dict keyed "x,y" (missing
 # means 0, out-of-bounds neighbours included); own or d4
@@ -771,6 +802,64 @@ static func source_basic_generator_inverse_flood_fill_state(width: int, height: 
 			out_block[i] = wall[i]
 	return {"block": out_block}
 
+# BaseGenerator.getDifficultyWall(int, float)
+# (N2767, BaseGenerator.java:33-40): select
+# vanilla shown walls of the requested size that
+# are not insulated, not doors and on the current
+# planet (flags precomputed per block), stable
+# sort by build_time, then getFrac at
+# difficulty * 0.91 -- empty selection gives a
+# null wall, the index truncates toward zero and
+# clamps into range, NaN difficulty indexes 0
+# like the Java int cast. Input not mutated.
+static func source_base_generator_get_difficulty_wall_state(size: int, difficulty: float, blocks: Array) -> Dictionary:
+	var selected: Array = []
+	for block in blocks:
+		if bool(block.get("is_wall", false)) and bool(block.get("is_vanilla", false)) and int(block.get("size", 0)) == size and not bool(block.get("insulated", false)) and str(block.get("build_visibility", "")) == "shown" and not bool(block.get("is_door", false)) and bool(block.get("on_planet", false)):
+			selected.append(block)
+	var i: int = 1
+	while i < selected.size():
+		var key: Variant = selected[i]
+		var j: int = i - 1
+		while j >= 0 and float(selected[j].get("build_time", 0.0)) > float(key.get("build_time", 0.0)):
+			selected[j + 1] = selected[j]
+			j -= 1
+		selected[j + 1] = key
+		i += 1
+	var names: Array = []
+	for block in selected:
+		names.append(str(block.get("name", "")))
+	var frac: float = difficulty * 0.91
+	if selected.is_empty():
+		return {"wall": null, "selected": names, "index": -1, "frac": frac}
+	var raw: int = 0 if is_nan(frac) else int(frac * float(selected.size()))
+	var index: int = clampi(raw, 0, selected.size() - 1)
+	return {"wall": names[index], "selected": names, "index": index, "frac": frac}
+
+# BaseGenerator.postGenerate() (N2767,
+# BaseGenerator.java:174-187): null tiles return
+# early; otherwise visited order over tile
+# descriptors -- center tiles of the wave team
+# only: power nodes configure with an empty
+# point array then placed, batteries get power
+# status 1 on a copy. Input not mutated.
+static func source_base_generator_post_generate_state(tiles_present: bool, tiles: Array, wave_team: Variant) -> Dictionary:
+	if not tiles_present:
+		return {"ops": [], "tiles": [], "returned_early": true}
+	var ops: Array = []
+	var out_tiles: Array = []
+	for tile in tiles:
+		var copy: Dictionary = tile.duplicate()
+		if bool(tile.get("is_center", false)) and tile.get("team") == wave_team:
+			if str(tile.get("block_kind", "")) == "power_node":
+				ops.append(["configure_any", tile.get("id"), []])
+				ops.append(["placed", tile.get("id")])
+			elif str(tile.get("block_kind", "")) == "battery":
+				copy["power_status"] = 1.0
+				ops.append(["set_power_status", tile.get("id"), 1.0])
+		out_tiles.append(copy)
+	return {"ops": ops, "tiles": out_tiles, "returned_early": false}
+
 # BaseGenerator.pass(Cons<Tile>) (N2749,
 # BaseGenerator.java:189-192): circle of radius
 # 180 around the first core; the circle clamps
@@ -795,6 +884,16 @@ static func source_base_generator_pass_state(cores: Array, world_width: int, wor
 					return {"visited": visited, "count": visited.size(), "throws": true}
 				visited.append([x, y])
 	return {"visited": visited, "count": visited.size(), "throws": false}
+
+# BaseGenerator.tryPlace(BasePart, int, int,
+# Team, Rand) (N2767, BaseGenerator.java:
+# 198-200): delegate to the 6-arg overload with
+# a null position consumer; part/team/rand pass
+# through by identity, Rand is not ported. The
+# 6-arg body is not ported here. Between pass
+# (189) and set (275) in Java order.
+static func source_base_generator_try_place_state(part: Variant, x: int, y: int, team: Variant, rand: Variant, delegate_result: bool) -> Dictionary:
+	return {"ops": [["try_place", part, x, y, team, rand, null]], "result": delegate_result}
 
 # BaseGenerator.set(Tile, Item) (N2749,
 # BaseGenerator.java:275-281): ores map wins
