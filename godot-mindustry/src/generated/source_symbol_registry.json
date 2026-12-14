@@ -294889,6 +294889,1366 @@
         "test_reference_graph_and_actual_c08_schematics_write"
       ],
       "runtime_proof": "/root/C08SchematicsWriteProof"
+    },
+    "source_net_client_send_chat_message_state_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_send_chat_message_state",
+      "godot_symbol": "source_net_client_send_chat_message_state_input.player",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sendChatMessage(Player, String)",
+      "java_expr": "    public static void sendChatMessage(Player player, String message){",
+      "rule": "Player descriptor with con/age/rate/name fields.",
+      "tests": [
+        "test_c08_net_client_send_chat_message_registration",
+        "test_all_c08_net_client_send_chat_message_input_evidence_is_exact",
+        "test_net_client_send_chat_message_state",
+        "test_reference_graph_and_actual_c08_net_client_send_chat_message"
+      ],
+      "runtime_proof": "/root/C08NetClientSendChatMessageProof"
+    },
+    "source_net_client_send_chat_message_state_input.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_send_chat_message_state",
+      "godot_symbol": "source_net_client_send_chat_message_state_input.message",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sendChatMessage(Player, String)",
+      "java_expr": "        if(message == null) return;",
+      "rule": "Message or null.",
+      "tests": [
+        "test_c08_net_client_send_chat_message_registration",
+        "test_all_c08_net_client_send_chat_message_input_evidence_is_exact",
+        "test_net_client_send_chat_message_state",
+        "test_reference_graph_and_actual_c08_net_client_send_chat_message"
+      ],
+      "runtime_proof": "/root/C08NetClientSendChatMessageProof"
+    },
+    "source_net_client_send_chat_message_state_input.net_server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_send_chat_message_state",
+      "godot_symbol": "source_net_client_send_chat_message_state_input.net_server",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sendChatMessage(Player, String)",
+      "java_expr": "        if(net.server() && player != null && player.con != null && (Time.timeSinceMillis(player.con.connectTime) < 500 || !player.con.hasConnected || !player.isAdded())) return;",
+      "rule": "net.server() result.",
+      "tests": [
+        "test_c08_net_client_send_chat_message_registration",
+        "test_all_c08_net_client_send_chat_message_input_evidence_is_exact",
+        "test_net_client_send_chat_message_state",
+        "test_reference_graph_and_actual_c08_net_client_send_chat_message"
+      ],
+      "runtime_proof": "/root/C08NetClientSendChatMessageProof"
+    },
+    "source_net_client_send_chat_message_state_input.max_text_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_send_chat_message_state",
+      "godot_symbol": "source_net_client_send_chat_message_state_input.max_text_length",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sendChatMessage(Player, String)",
+      "java_expr": "        if(message.length() > maxTextLength){",
+      "rule": "maxTextLength field.",
+      "tests": [
+        "test_c08_net_client_send_chat_message_registration",
+        "test_all_c08_net_client_send_chat_message_input_evidence_is_exact",
+        "test_net_client_send_chat_message_state",
+        "test_reference_graph_and_actual_c08_net_client_send_chat_message"
+      ],
+      "runtime_proof": "/root/C08NetClientSendChatMessageProof"
+    },
+    "source_net_client_send_chat_message_state_input.command_prefix": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_send_chat_message_state",
+      "godot_symbol": "source_net_client_send_chat_message_state_input.command_prefix",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sendChatMessage(Player, String)",
+      "java_expr": "        if(message.startsWith(netServer.clientCommands.getPrefix()) && Config.logCommands.bool()){",
+      "rule": "clientCommands prefix.",
+      "tests": [
+        "test_c08_net_client_send_chat_message_registration",
+        "test_all_c08_net_client_send_chat_message_input_evidence_is_exact",
+        "test_net_client_send_chat_message_state",
+        "test_reference_graph_and_actual_c08_net_client_send_chat_message"
+      ],
+      "runtime_proof": "/root/C08NetClientSendChatMessageProof"
+    },
+    "source_net_client_send_chat_message_state_input.log_commands": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_send_chat_message_state",
+      "godot_symbol": "source_net_client_send_chat_message_state_input.log_commands",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sendChatMessage(Player, String)",
+      "java_expr": "        if(message.startsWith(netServer.clientCommands.getPrefix()) && Config.logCommands.bool()){",
+      "rule": "Config.logCommands result.",
+      "tests": [
+        "test_c08_net_client_send_chat_message_registration",
+        "test_all_c08_net_client_send_chat_message_input_evidence_is_exact",
+        "test_net_client_send_chat_message_state",
+        "test_reference_graph_and_actual_c08_net_client_send_chat_message"
+      ],
+      "runtime_proof": "/root/C08NetClientSendChatMessageProof"
+    },
+    "source_net_client_send_chat_message_state_input.response_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_send_chat_message_state",
+      "godot_symbol": "source_net_client_send_chat_message_state_input.response_type",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sendChatMessage(Player, String)",
+      "java_expr": "        if(response.type == ResponseType.noCommand){ //no command to handle",
+      "rule": "handleMessage response type name.",
+      "tests": [
+        "test_c08_net_client_send_chat_message_registration",
+        "test_all_c08_net_client_send_chat_message_input_evidence_is_exact",
+        "test_net_client_send_chat_message_state",
+        "test_reference_graph_and_actual_c08_net_client_send_chat_message"
+      ],
+      "runtime_proof": "/root/C08NetClientSendChatMessageProof"
+    },
+    "source_net_client_send_chat_message_state_input.filtered_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_send_chat_message_state",
+      "godot_symbol": "source_net_client_send_chat_message_state_input.filtered_message",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sendChatMessage(Player, String)",
+      "java_expr": "            message = netServer.admins.filterMessage(player, message);",
+      "rule": "filterMessage result or null.",
+      "tests": [
+        "test_c08_net_client_send_chat_message_registration",
+        "test_all_c08_net_client_send_chat_message_input_evidence_is_exact",
+        "test_net_client_send_chat_message_state",
+        "test_reference_graph_and_actual_c08_net_client_send_chat_message"
+      ],
+      "runtime_proof": "/root/C08NetClientSendChatMessageProof"
+    },
+    "source_net_client_send_chat_message_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_send_chat_message_state",
+      "godot_symbol": "source_net_client_send_chat_message_state_input.headless",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sendChatMessage(Player, String)",
+      "java_expr": "            if(!headless){",
+      "rule": "headless flag.",
+      "tests": [
+        "test_c08_net_client_send_chat_message_registration",
+        "test_all_c08_net_client_send_chat_message_input_evidence_is_exact",
+        "test_net_client_send_chat_message_state",
+        "test_reference_graph_and_actual_c08_net_client_send_chat_message"
+      ],
+      "runtime_proof": "/root/C08NetClientSendChatMessageProof"
+    },
+    "source_net_client_send_chat_message_state_input.formatted_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_send_chat_message_state",
+      "godot_symbol": "source_net_client_send_chat_message_state_input.formatted_message",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sendChatMessage(Player, String)",
+      "java_expr": "                sendMessage(netServer.chatFormatter.format(player, message), message, player);",
+      "rule": "chatFormatter.format result.",
+      "tests": [
+        "test_c08_net_client_send_chat_message_registration",
+        "test_all_c08_net_client_send_chat_message_input_evidence_is_exact",
+        "test_net_client_send_chat_message_state",
+        "test_reference_graph_and_actual_c08_net_client_send_chat_message"
+      ],
+      "runtime_proof": "/root/C08NetClientSendChatMessageProof"
+    },
+    "source_net_client_send_chat_message_state_input.invalid_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_send_chat_message_state",
+      "godot_symbol": "source_net_client_send_chat_message_state_input.invalid_text",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sendChatMessage(Player, String)",
+      "java_expr": "                String text = netServer.invalidHandler.handle(player, response);",
+      "rule": "invalidHandler text or null.",
+      "tests": [
+        "test_c08_net_client_send_chat_message_registration",
+        "test_all_c08_net_client_send_chat_message_input_evidence_is_exact",
+        "test_net_client_send_chat_message_state",
+        "test_reference_graph_and_actual_c08_net_client_send_chat_message"
+      ],
+      "runtime_proof": "/root/C08NetClientSendChatMessageProof"
+    },
+    "source_net_client_send_chat_message_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_send_chat_message_state",
+      "godot_symbol": "source_net_client_send_chat_message_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sendChatMessage(Player, String)",
+      "java_expr": "        Events.fire(new PlayerChatEvent(player, message));",
+      "rule": "Descriptor ops in Java order.",
+      "tests": [
+        "test_c08_net_client_send_chat_message_registration",
+        "test_all_c08_net_client_send_chat_message_input_evidence_is_exact",
+        "test_net_client_send_chat_message_state",
+        "test_reference_graph_and_actual_c08_net_client_send_chat_message"
+      ],
+      "runtime_proof": "/root/C08NetClientSendChatMessageProof"
+    },
+    "source_net_client_send_chat_message_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_send_chat_message_state",
+      "godot_symbol": "source_net_client_send_chat_message_state_result.message",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sendChatMessage(Player, String)",
+      "java_expr": "        message = message.replace(\"\\n\", \"\");",
+      "rule": "Message after strip/filter, or null.",
+      "tests": [
+        "test_c08_net_client_send_chat_message_registration",
+        "test_all_c08_net_client_send_chat_message_input_evidence_is_exact",
+        "test_net_client_send_chat_message_state",
+        "test_reference_graph_and_actual_c08_net_client_send_chat_message"
+      ],
+      "runtime_proof": "/root/C08NetClientSendChatMessageProof"
+    },
+    "source_net_client_send_chat_message_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_send_chat_message_state",
+      "godot_symbol": "source_net_client_send_chat_message_state_result.throws",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sendChatMessage(Player, String)",
+      "java_expr": "            throw new ValidateException(player, \"Player has sent a message above the text limit.\");",
+      "rule": "ValidateException thrown flag.",
+      "tests": [
+        "test_c08_net_client_send_chat_message_registration",
+        "test_all_c08_net_client_send_chat_message_input_evidence_is_exact",
+        "test_net_client_send_chat_message_state",
+        "test_reference_graph_and_actual_c08_net_client_send_chat_message"
+      ],
+      "runtime_proof": "/root/C08NetClientSendChatMessageProof"
+    },
+    "source_net_client_send_chat_message_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_send_chat_message_state",
+      "godot_symbol": "source_net_client_send_chat_message_state_result.error",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sendChatMessage(Player, String)",
+      "java_expr": "            throw new ValidateException(player, \"Player has sent a message above the text limit.\");",
+      "rule": "Verbatim exception message or null.",
+      "tests": [
+        "test_c08_net_client_send_chat_message_registration",
+        "test_all_c08_net_client_send_chat_message_input_evidence_is_exact",
+        "test_net_client_send_chat_message_state",
+        "test_reference_graph_and_actual_c08_net_client_send_chat_message"
+      ],
+      "runtime_proof": "/root/C08NetClientSendChatMessageProof"
+    },
+    "source_net_client_kick_state_input.reason": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_kick_state",
+      "godot_symbol": "source_net_client_kick_state_input.reason",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.kick(KickReason)",
+      "java_expr": "    public static void kick(KickReason reason){",
+      "rule": "KickReason descriptor.",
+      "tests": [
+        "test_c08_net_client_kick_registration",
+        "test_all_c08_net_client_kick_input_evidence_is_exact",
+        "test_net_client_kick_state",
+        "test_reference_graph_and_actual_c08_net_client_kick"
+      ],
+      "runtime_proof": "/root/C08NetClientKickProof"
+    },
+    "source_net_client_kick_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_kick_state",
+      "godot_symbol": "source_net_client_kick_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.kick(KickReason)",
+      "java_expr": "        ui.loadfrag.hide();",
+      "rule": "Descriptor ops in Java order.",
+      "tests": [
+        "test_c08_net_client_kick_registration",
+        "test_all_c08_net_client_kick_input_evidence_is_exact",
+        "test_net_client_kick_state",
+        "test_reference_graph_and_actual_c08_net_client_kick"
+      ],
+      "runtime_proof": "/root/C08NetClientKickProof"
+    },
+    "source_net_client_kick_state_result.reconnect": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_kick_state",
+      "godot_symbol": "source_net_client_kick_state_result.reconnect",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.kick(KickReason)",
+      "java_expr": "            ui.join.reconnect();",
+      "rule": "Reconnect branch taken.",
+      "tests": [
+        "test_c08_net_client_kick_registration",
+        "test_all_c08_net_client_kick_input_evidence_is_exact",
+        "test_net_client_kick_state",
+        "test_reference_graph_and_actual_c08_net_client_kick"
+      ],
+      "runtime_proof": "/root/C08NetClientKickProof"
+    },
+    "source_net_client_kick_state_result.shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_kick_state",
+      "godot_symbol": "source_net_client_kick_state_result.shown",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.kick(KickReason)",
+      "java_expr": "            if(reason.extraText() != null){",
+      "rule": "showText called.",
+      "tests": [
+        "test_c08_net_client_kick_registration",
+        "test_all_c08_net_client_kick_input_evidence_is_exact",
+        "test_net_client_kick_state",
+        "test_reference_graph_and_actual_c08_net_client_kick"
+      ],
+      "runtime_proof": "/root/C08NetClientKickProof"
+    },
+    "source_net_client_get_usid_state_input.ip": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_get_usid_state",
+      "godot_symbol": "source_net_client_get_usid_state_input.ip",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.getUsid(String)",
+      "java_expr": "    String getUsid(String ip){",
+      "rule": "IP string, may contain slash prefix.",
+      "tests": [
+        "test_c08_net_client_get_usid_registration",
+        "test_all_c08_net_client_get_usid_input_evidence_is_exact",
+        "test_net_client_get_usid_state",
+        "test_reference_graph_and_actual_c08_net_client_get_usid"
+      ],
+      "runtime_proof": "/root/C08NetClientGetUsidProof"
+    },
+    "source_net_client_get_usid_state_input.cached": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_get_usid_state",
+      "godot_symbol": "source_net_client_get_usid_state_input.cached",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.getUsid(String)",
+      "java_expr": "        if(Core.settings.getString(\"usid-\" + ip, null) != null){",
+      "rule": "Cached usid or null.",
+      "tests": [
+        "test_c08_net_client_get_usid_registration",
+        "test_all_c08_net_client_get_usid_input_evidence_is_exact",
+        "test_net_client_get_usid_state",
+        "test_reference_graph_and_actual_c08_net_client_get_usid"
+      ],
+      "runtime_proof": "/root/C08NetClientGetUsidProof"
+    },
+    "source_net_client_get_usid_state_input.generated": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_get_usid_state",
+      "godot_symbol": "source_net_client_get_usid_state_input.generated",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.getUsid(String)",
+      "java_expr": "            String result = new String(Base64Coder.encode(bytes));",
+      "rule": "Base64 descriptor result.",
+      "tests": [
+        "test_c08_net_client_get_usid_registration",
+        "test_all_c08_net_client_get_usid_input_evidence_is_exact",
+        "test_net_client_get_usid_state",
+        "test_reference_graph_and_actual_c08_net_client_get_usid"
+      ],
+      "runtime_proof": "/root/C08NetClientGetUsidProof"
+    },
+    "source_net_client_get_usid_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_get_usid_state",
+      "godot_symbol": "source_net_client_get_usid_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.getUsid(String)",
+      "java_expr": "            Core.settings.put(\"usid-\" + ip, result);",
+      "rule": "Descriptor ops.",
+      "tests": [
+        "test_c08_net_client_get_usid_registration",
+        "test_all_c08_net_client_get_usid_input_evidence_is_exact",
+        "test_net_client_get_usid_state",
+        "test_reference_graph_and_actual_c08_net_client_get_usid"
+      ],
+      "runtime_proof": "/root/C08NetClientGetUsidProof"
+    },
+    "source_net_client_get_usid_state_result.key": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_get_usid_state",
+      "godot_symbol": "source_net_client_get_usid_state_result.key",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.getUsid(String)",
+      "java_expr": "        if(Core.settings.getString(\"usid-\" + ip, null) != null){",
+      "rule": "Settings key built in GD.",
+      "tests": [
+        "test_c08_net_client_get_usid_registration",
+        "test_all_c08_net_client_get_usid_input_evidence_is_exact",
+        "test_net_client_get_usid_state",
+        "test_reference_graph_and_actual_c08_net_client_get_usid"
+      ],
+      "runtime_proof": "/root/C08NetClientGetUsidProof"
+    },
+    "source_net_client_get_usid_state_result.usid": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_get_usid_state",
+      "godot_symbol": "source_net_client_get_usid_state_result.usid",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.getUsid(String)",
+      "java_expr": "            return result;",
+      "rule": "Returned usid.",
+      "tests": [
+        "test_c08_net_client_get_usid_registration",
+        "test_all_c08_net_client_get_usid_input_evidence_is_exact",
+        "test_net_client_get_usid_state",
+        "test_reference_graph_and_actual_c08_net_client_get_usid"
+      ],
+      "runtime_proof": "/root/C08NetClientGetUsidProof"
+    },
+    "source_net_client_get_usid_state_result.stored": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_get_usid_state",
+      "godot_symbol": "source_net_client_get_usid_state_result.stored",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.getUsid(String)",
+      "java_expr": "            Core.settings.put(\"usid-\" + ip, result);",
+      "rule": "New value stored flag.",
+      "tests": [
+        "test_c08_net_client_get_usid_registration",
+        "test_all_c08_net_client_get_usid_input_evidence_is_exact",
+        "test_net_client_get_usid_state",
+        "test_reference_graph_and_actual_c08_net_client_get_usid"
+      ],
+      "runtime_proof": "/root/C08NetClientGetUsidProof"
+    },
+    "source_net_server_client_plan_snapshot_send_state_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_send_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_send_state_input.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshotSend(Player, int, ClientBuildPlans)",
+      "java_expr": "    static void clientPlanSnapshotSend(Player player, int groupId, ClientBuildPlans plans){",
+      "rule": "Sender descriptor.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_send_registration",
+        "test_all_c08_net_server_client_plan_snapshot_send_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_send_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot_send"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotSendProof"
+    },
+    "source_net_server_client_plan_snapshot_send_state_input.group_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_send_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_send_state_input.group_id",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshotSend(Player, int, ClientBuildPlans)",
+      "java_expr": "                Call.clientPlanSnapshotReceived(other.con, player, groupId, plans);",
+      "rule": "Group id.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_send_registration",
+        "test_all_c08_net_server_client_plan_snapshot_send_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_send_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot_send"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotSendProof"
+    },
+    "source_net_server_client_plan_snapshot_send_state_input.plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_send_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_send_state_input.plans",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshotSend(Player, int, ClientBuildPlans)",
+      "java_expr": "                Call.clientPlanSnapshotReceived(other.con, player, groupId, plans);",
+      "rule": "Plans descriptor identity.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_send_registration",
+        "test_all_c08_net_server_client_plan_snapshot_send_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_send_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot_send"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotSendProof"
+    },
+    "source_net_server_client_plan_snapshot_send_state_input.others": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_send_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_send_state_input.others",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshotSend(Player, int, ClientBuildPlans)",
+      "java_expr": "        for(Player other : player.team().data().players){",
+      "rule": "Team players visited order.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_send_registration",
+        "test_all_c08_net_server_client_plan_snapshot_send_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_send_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot_send"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotSendProof"
+    },
+    "source_net_server_client_plan_snapshot_send_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_send_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_send_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshotSend(Player, int, ClientBuildPlans)",
+      "java_expr": "                Call.clientPlanSnapshotReceived(other.con, player, groupId, plans);",
+      "rule": "Received-call descriptors.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_send_registration",
+        "test_all_c08_net_server_client_plan_snapshot_send_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_send_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot_send"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotSendProof"
+    },
+    "source_net_server_client_plan_snapshot_send_state_result.recipients": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_client_plan_snapshot_send_state",
+      "godot_symbol": "source_net_server_client_plan_snapshot_send_state_result.recipients",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.clientPlanSnapshotSend(Player, int, ClientBuildPlans)",
+      "java_expr": "            if(other != player && !other.isLocal() && other.con != null && other.con.isConnected()){",
+      "rule": "Eligible recipient names in order.",
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_send_registration",
+        "test_all_c08_net_server_client_plan_snapshot_send_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_send_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot_send"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotSendProof"
+    },
+    "source_saves_load_state_input.files": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_load_state",
+      "godot_symbol": "source_saves_load_state_input.files",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.load()",
+      "java_expr": "        saveDirectory.walk(file -> {",
+      "rule": "Walked file descriptors in order.",
+      "tests": [
+        "test_c08_saves_load_registration",
+        "test_all_c08_saves_load_input_evidence_is_exact",
+        "test_saves_load_state",
+        "test_reference_graph_and_actual_c08_saves_load"
+      ],
+      "runtime_proof": "/root/C08SavesLoadProof"
+    },
+    "source_saves_load_state_input.last_sector_setting": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_load_state",
+      "godot_symbol": "source_saves_load_state_input.last_sector_setting",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.load()",
+      "java_expr": "        lastSectorSave = saves.find(s -> s.isSector() && s.getName().equals(Core.settings.getString(\"last-sector-save\", \"<none>\")));",
+      "rule": "last-sector-save setting value.",
+      "tests": [
+        "test_c08_saves_load_registration",
+        "test_all_c08_saves_load_input_evidence_is_exact",
+        "test_saves_load_state",
+        "test_reference_graph_and_actual_c08_saves_load"
+      ],
+      "runtime_proof": "/root/C08SavesLoadProof"
+    },
+    "source_saves_load_state_input.save_extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_load_state",
+      "godot_symbol": "source_saves_load_state_input.save_extension",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.load()",
+      "java_expr": "                            Fi tmpRemapFile = saveDirectory.child(\"remap_\" + sector.planet.name + \"_\" + sector.id + \".\" + saveExtension);",
+      "rule": "saveExtension field.",
+      "tests": [
+        "test_c08_saves_load_registration",
+        "test_all_c08_saves_load_input_evidence_is_exact",
+        "test_saves_load_state",
+        "test_reference_graph_and_actual_c08_saves_load"
+      ],
+      "runtime_proof": "/root/C08SavesLoadProof"
+    },
+    "source_saves_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_load_state",
+      "godot_symbol": "source_saves_load_state_result.ops",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.load()",
+      "java_expr": "        saves.clear();",
+      "rule": "Descriptor ops in Java order.",
+      "tests": [
+        "test_c08_saves_load_registration",
+        "test_all_c08_saves_load_input_evidence_is_exact",
+        "test_saves_load_state",
+        "test_reference_graph_and_actual_c08_saves_load"
+      ],
+      "runtime_proof": "/root/C08SavesLoadProof"
+    },
+    "source_saves_load_state_result.saves": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_load_state",
+      "godot_symbol": "source_saves_load_state_result.saves",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.load()",
+      "java_expr": "                saves.add(future.get());",
+      "rule": "Loaded slot descriptors identity order.",
+      "tests": [
+        "test_c08_saves_load_registration",
+        "test_all_c08_saves_load_input_evidence_is_exact",
+        "test_saves_load_state",
+        "test_reference_graph_and_actual_c08_saves_load"
+      ],
+      "runtime_proof": "/root/C08SavesLoadProof"
+    },
+    "source_saves_load_state_result.last_sector_save": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_load_state",
+      "godot_symbol": "source_saves_load_state_result.last_sector_save",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.load()",
+      "java_expr": "        lastSectorSave = saves.find(s -> s.isSector() && s.getName().equals(Core.settings.getString(\"last-sector-save\", \"<none>\")));",
+      "rule": "Found slot identity or null.",
+      "tests": [
+        "test_c08_saves_load_registration",
+        "test_all_c08_saves_load_input_evidence_is_exact",
+        "test_saves_load_state",
+        "test_reference_graph_and_actual_c08_saves_load"
+      ],
+      "runtime_proof": "/root/C08SavesLoadProof"
+    },
+    "source_saves_load_state_result.remaps": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_load_state",
+      "godot_symbol": "source_saves_load_state_result.remaps",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.load()",
+      "java_expr": "                            remaps.add(new Remap(slot, tmpRemapFile, sector, info, getSectorFile(remapTarget), remapTarget));",
+      "rule": "Remap descriptors.",
+      "tests": [
+        "test_c08_saves_load_registration",
+        "test_all_c08_saves_load_input_evidence_is_exact",
+        "test_saves_load_state",
+        "test_reference_graph_and_actual_c08_saves_load"
+      ],
+      "runtime_proof": "/root/C08SavesLoadProof"
+    },
+    "source_saves_load_state_result.had_serpulo_remaps": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_load_state",
+      "godot_symbol": "source_saves_load_state_result.had_serpulo_remaps",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.load()",
+      "java_expr": "            if(remap.sourceSector.planet == Planets.serpulo) Vars.hadSerpuloRemaps = true;",
+      "rule": "hadSerpuloRemaps flag.",
+      "tests": [
+        "test_c08_saves_load_registration",
+        "test_all_c08_saves_load_input_evidence_is_exact",
+        "test_saves_load_state",
+        "test_reference_graph_and_actual_c08_saves_load"
+      ],
+      "runtime_proof": "/root/C08SavesLoadProof"
+    },
+    "source_saves_save_slot_load_state_input.slot": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_state",
+      "godot_symbol": "source_saves_save_slot_load_state_input.slot",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load()",
+      "java_expr": "        public void load() throws SaveException{",
+      "rule": "Slot descriptor identity.",
+      "tests": [
+        "test_c08_saves_save_slot_load_registration",
+        "test_all_c08_saves_save_slot_load_input_evidence_is_exact",
+        "test_saves_save_slot_load_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadProof"
+    },
+    "source_saves_save_slot_load_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_state",
+      "godot_symbol": "source_saves_save_slot_load_state_input.context",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load()",
+      "java_expr": "            load(world.context);",
+      "rule": "world.context descriptor.",
+      "tests": [
+        "test_c08_saves_save_slot_load_registration",
+        "test_all_c08_saves_save_slot_load_input_evidence_is_exact",
+        "test_saves_save_slot_load_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadProof"
+    },
+    "source_saves_save_slot_load_state_input.load_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_state",
+      "godot_symbol": "source_saves_save_slot_load_state_input.load_throws",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load()",
+      "java_expr": "        public void load() throws SaveException{",
+      "rule": "Delegate throws SaveException flag.",
+      "tests": [
+        "test_c08_saves_save_slot_load_registration",
+        "test_all_c08_saves_save_slot_load_input_evidence_is_exact",
+        "test_saves_save_slot_load_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadProof"
+    },
+    "source_saves_save_slot_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_state",
+      "godot_symbol": "source_saves_save_slot_load_state_result.ops",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load()",
+      "java_expr": "            load(world.context);",
+      "rule": "Delegate descriptor.",
+      "tests": [
+        "test_c08_saves_save_slot_load_registration",
+        "test_all_c08_saves_save_slot_load_input_evidence_is_exact",
+        "test_saves_save_slot_load_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadProof"
+    },
+    "source_saves_save_slot_load_state_result.slot": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_state",
+      "godot_symbol": "source_saves_save_slot_load_state_result.slot",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load()",
+      "java_expr": "        public void load() throws SaveException{",
+      "rule": "Slot identity.",
+      "tests": [
+        "test_c08_saves_save_slot_load_registration",
+        "test_all_c08_saves_save_slot_load_input_evidence_is_exact",
+        "test_saves_save_slot_load_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadProof"
+    },
+    "source_saves_save_slot_load_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_state",
+      "godot_symbol": "source_saves_save_slot_load_state_result.throws",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load()",
+      "java_expr": "        public void load() throws SaveException{",
+      "rule": "SaveException passthrough.",
+      "tests": [
+        "test_c08_saves_save_slot_load_registration",
+        "test_all_c08_saves_save_slot_load_input_evidence_is_exact",
+        "test_saves_save_slot_load_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadProof"
+    },
+    "source_saves_save_slot_load_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_state",
+      "godot_symbol": "source_saves_save_slot_load_state_result.error",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load()",
+      "java_expr": "        public void load() throws SaveException{",
+      "rule": "SaveException name or null.",
+      "tests": [
+        "test_c08_saves_save_slot_load_registration",
+        "test_all_c08_saves_save_slot_load_input_evidence_is_exact",
+        "test_saves_save_slot_load_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadProof"
+    },
+    "source_saves_save_slot_load_context_state_input.slot": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_context_state",
+      "godot_symbol": "source_saves_save_slot_load_context_state_input.slot",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load(WorldContext)",
+      "java_expr": "                current = this;",
+      "rule": "Slot descriptor identity.",
+      "tests": [
+        "test_c08_saves_save_slot_load_context_registration",
+        "test_all_c08_saves_save_slot_load_context_input_evidence_is_exact",
+        "test_saves_save_slot_load_context_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load_context"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadContextProof"
+    },
+    "source_saves_save_slot_load_context_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_context_state",
+      "godot_symbol": "source_saves_save_slot_load_context_state_input.file",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load(WorldContext)",
+      "java_expr": "                SaveIO.load(file, context);",
+      "rule": "Slot file path.",
+      "tests": [
+        "test_c08_saves_save_slot_load_context_registration",
+        "test_all_c08_saves_save_slot_load_context_input_evidence_is_exact",
+        "test_saves_save_slot_load_context_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load_context"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadContextProof"
+    },
+    "source_saves_save_slot_load_context_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_context_state",
+      "godot_symbol": "source_saves_save_slot_load_context_state_input.context",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load(WorldContext)",
+      "java_expr": "        public void load(WorldContext context) throws SaveException{",
+      "rule": "WorldContext descriptor.",
+      "tests": [
+        "test_c08_saves_save_slot_load_context_registration",
+        "test_all_c08_saves_save_slot_load_context_input_evidence_is_exact",
+        "test_saves_save_slot_load_context_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load_context"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadContextProof"
+    },
+    "source_saves_save_slot_load_context_state_input.throws_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_context_state",
+      "godot_symbol": "source_saves_save_slot_load_context_state_input.throws_at",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load(WorldContext)",
+      "java_expr": "            }catch(Throwable e){",
+      "rule": "Throw stage: empty/load/get_meta/save_preview.",
+      "tests": [
+        "test_c08_saves_save_slot_load_context_registration",
+        "test_all_c08_saves_save_slot_load_context_input_evidence_is_exact",
+        "test_saves_save_slot_load_context_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load_context"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadContextProof"
+    },
+    "source_saves_save_slot_load_context_state_input.meta": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_context_state",
+      "godot_symbol": "source_saves_save_slot_load_context_state_input.meta",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load(WorldContext)",
+      "java_expr": "                meta = SaveIO.getMeta(file);",
+      "rule": "getMeta result with time_played.",
+      "tests": [
+        "test_c08_saves_save_slot_load_context_registration",
+        "test_all_c08_saves_save_slot_load_context_input_evidence_is_exact",
+        "test_saves_save_slot_load_context_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load_context"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadContextProof"
+    },
+    "source_saves_save_slot_load_context_state_input.current": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_context_state",
+      "godot_symbol": "source_saves_save_slot_load_context_state_input.current",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load(WorldContext)",
+      "java_expr": "                current = this;",
+      "rule": "Current slot before.",
+      "tests": [
+        "test_c08_saves_save_slot_load_context_registration",
+        "test_all_c08_saves_save_slot_load_context_input_evidence_is_exact",
+        "test_saves_save_slot_load_context_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load_context"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadContextProof"
+    },
+    "source_saves_save_slot_load_context_state_input.total_playtime": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_context_state",
+      "godot_symbol": "source_saves_save_slot_load_context_state_input.total_playtime",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load(WorldContext)",
+      "java_expr": "                totalPlaytime = meta.timePlayed;",
+      "rule": "totalPlaytime before.",
+      "tests": [
+        "test_c08_saves_save_slot_load_context_registration",
+        "test_all_c08_saves_save_slot_load_context_input_evidence_is_exact",
+        "test_saves_save_slot_load_context_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load_context"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadContextProof"
+    },
+    "source_saves_save_slot_load_context_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_context_state",
+      "godot_symbol": "source_saves_save_slot_load_context_state_result.ops",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load(WorldContext)",
+      "java_expr": "                savePreview();",
+      "rule": "Descriptor ops.",
+      "tests": [
+        "test_c08_saves_save_slot_load_context_registration",
+        "test_all_c08_saves_save_slot_load_context_input_evidence_is_exact",
+        "test_saves_save_slot_load_context_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load_context"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadContextProof"
+    },
+    "source_saves_save_slot_load_context_state_result.meta": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_context_state",
+      "godot_symbol": "source_saves_save_slot_load_context_state_result.meta",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load(WorldContext)",
+      "java_expr": "                meta = SaveIO.getMeta(file);",
+      "rule": "Meta after (new only if getMeta succeeded).",
+      "tests": [
+        "test_c08_saves_save_slot_load_context_registration",
+        "test_all_c08_saves_save_slot_load_context_input_evidence_is_exact",
+        "test_saves_save_slot_load_context_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load_context"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadContextProof"
+    },
+    "source_saves_save_slot_load_context_state_result.current": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_context_state",
+      "godot_symbol": "source_saves_save_slot_load_context_state_result.current",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load(WorldContext)",
+      "java_expr": "                current = this;",
+      "rule": "Current after.",
+      "tests": [
+        "test_c08_saves_save_slot_load_context_registration",
+        "test_all_c08_saves_save_slot_load_context_input_evidence_is_exact",
+        "test_saves_save_slot_load_context_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load_context"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadContextProof"
+    },
+    "source_saves_save_slot_load_context_state_result.total_playtime": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_context_state",
+      "godot_symbol": "source_saves_save_slot_load_context_state_result.total_playtime",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load(WorldContext)",
+      "java_expr": "                totalPlaytime = meta.timePlayed;",
+      "rule": "totalPlaytime after.",
+      "tests": [
+        "test_c08_saves_save_slot_load_context_registration",
+        "test_all_c08_saves_save_slot_load_context_input_evidence_is_exact",
+        "test_saves_save_slot_load_context_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load_context"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadContextProof"
+    },
+    "source_saves_save_slot_load_context_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_context_state",
+      "godot_symbol": "source_saves_save_slot_load_context_state_result.throws",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load(WorldContext)",
+      "java_expr": "                throw new SaveException(e);",
+      "rule": "Wrapped throw flag.",
+      "tests": [
+        "test_c08_saves_save_slot_load_context_registration",
+        "test_all_c08_saves_save_slot_load_context_input_evidence_is_exact",
+        "test_saves_save_slot_load_context_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load_context"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadContextProof"
+    },
+    "source_saves_save_slot_load_context_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_load_context_state",
+      "godot_symbol": "source_saves_save_slot_load_context_state_result.error",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.load(WorldContext)",
+      "java_expr": "                throw new SaveException(e);",
+      "rule": "SaveException or null.",
+      "tests": [
+        "test_c08_saves_save_slot_load_context_registration",
+        "test_all_c08_saves_save_slot_load_context_input_evidence_is_exact",
+        "test_saves_save_slot_load_context_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load_context"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadContextProof"
+    },
+    "source_saves_save_slot_preview_texture_state_input.preview_exists": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_preview_texture_state",
+      "godot_symbol": "source_saves_save_slot_preview_texture_state_input.preview_exists",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.previewTexture()",
+      "java_expr": "            if(!previewFile().exists()){",
+      "rule": "previewFile exists flag.",
+      "tests": [
+        "test_c08_saves_save_slot_preview_texture_registration",
+        "test_all_c08_saves_save_slot_preview_texture_input_evidence_is_exact",
+        "test_saves_save_slot_preview_texture_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_preview_texture"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotPreviewTextureProof"
+    },
+    "source_saves_save_slot_preview_texture_state_input.asset_loaded": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_preview_texture_state",
+      "godot_symbol": "source_saves_save_slot_preview_texture_state_input.asset_loaded",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.previewTexture()",
+      "java_expr": "            }else if(Core.assets.isLoaded(loadPreviewFile().path())){",
+      "rule": "Assets loaded flag.",
+      "tests": [
+        "test_c08_saves_save_slot_preview_texture_registration",
+        "test_all_c08_saves_save_slot_preview_texture_input_evidence_is_exact",
+        "test_saves_save_slot_preview_texture_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_preview_texture"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotPreviewTextureProof"
+    },
+    "source_saves_save_slot_preview_texture_state_input.requested_preview": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_preview_texture_state",
+      "godot_symbol": "source_saves_save_slot_preview_texture_state_input.requested_preview",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.previewTexture()",
+      "java_expr": "            }else if(!requestedPreview){",
+      "rule": "requestedPreview before.",
+      "tests": [
+        "test_c08_saves_save_slot_preview_texture_registration",
+        "test_all_c08_saves_save_slot_preview_texture_input_evidence_is_exact",
+        "test_saves_save_slot_preview_texture_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_preview_texture"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotPreviewTextureProof"
+    },
+    "source_saves_save_slot_preview_texture_state_input.load_preview_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_preview_texture_state",
+      "godot_symbol": "source_saves_save_slot_preview_texture_state_input.load_preview_path",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.previewTexture()",
+      "java_expr": "                return Core.assets.get(loadPreviewFile().path());",
+      "rule": "loadPreviewFile path.",
+      "tests": [
+        "test_c08_saves_save_slot_preview_texture_registration",
+        "test_all_c08_saves_save_slot_preview_texture_input_evidence_is_exact",
+        "test_saves_save_slot_preview_texture_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_preview_texture"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotPreviewTextureProof"
+    },
+    "source_saves_save_slot_preview_texture_state_input.texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_preview_texture_state",
+      "godot_symbol": "source_saves_save_slot_preview_texture_state_input.texture",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.previewTexture()",
+      "java_expr": "                return Core.assets.get(loadPreviewFile().path());",
+      "rule": "Loaded texture descriptor.",
+      "tests": [
+        "test_c08_saves_save_slot_preview_texture_registration",
+        "test_all_c08_saves_save_slot_preview_texture_input_evidence_is_exact",
+        "test_saves_save_slot_preview_texture_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_preview_texture"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotPreviewTextureProof"
+    },
+    "source_saves_save_slot_preview_texture_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_preview_texture_state",
+      "godot_symbol": "source_saves_save_slot_preview_texture_state_result.ops",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.previewTexture()",
+      "java_expr": "                Core.assets.load(new AssetDescriptor<>(loadPreviewFile(), Texture.class));",
+      "rule": "Descriptor ops.",
+      "tests": [
+        "test_c08_saves_save_slot_preview_texture_registration",
+        "test_all_c08_saves_save_slot_preview_texture_input_evidence_is_exact",
+        "test_saves_save_slot_preview_texture_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_preview_texture"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotPreviewTextureProof"
+    },
+    "source_saves_save_slot_preview_texture_state_result.texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_preview_texture_state",
+      "godot_symbol": "source_saves_save_slot_preview_texture_state_result.texture",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.previewTexture()",
+      "java_expr": "        public Texture previewTexture(){",
+      "rule": "Texture identity or null.",
+      "tests": [
+        "test_c08_saves_save_slot_preview_texture_registration",
+        "test_all_c08_saves_save_slot_preview_texture_input_evidence_is_exact",
+        "test_saves_save_slot_preview_texture_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_preview_texture"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotPreviewTextureProof"
+    },
+    "source_saves_save_slot_preview_texture_state_result.requested_preview": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_save_slot_preview_texture_state",
+      "godot_symbol": "source_saves_save_slot_preview_texture_state_result.requested_preview",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.SaveSlot.previewTexture()",
+      "java_expr": "                requestedPreview = true;",
+      "rule": "requestedPreview after.",
+      "tests": [
+        "test_c08_saves_save_slot_preview_texture_registration",
+        "test_all_c08_saves_save_slot_preview_texture_input_evidence_is_exact",
+        "test_saves_save_slot_preview_texture_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_preview_texture"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotPreviewTextureProof"
+    },
+    "source_file_tree_get_audio_path_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_get_audio_path_state",
+      "godot_symbol": "source_file_tree_get_audio_path_state_input.name",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.getAudioPath(String)",
+      "java_expr": "    private static @Nullable String getAudioPath(String name){",
+      "rule": "Audio name.",
+      "tests": [
+        "test_c08_file_tree_get_audio_path_registration",
+        "test_all_c08_file_tree_get_audio_path_input_evidence_is_exact",
+        "test_file_tree_get_audio_path_state",
+        "test_reference_graph_and_actual_c08_file_tree_get_audio_path"
+      ],
+      "runtime_proof": "/root/C08FileTreeGetAudioPathProof"
+    },
+    "source_file_tree_get_audio_path_state_input.ogg_exists": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_get_audio_path_state",
+      "godot_symbol": "source_file_tree_get_audio_path_state_input.ogg_exists",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.getAudioPath(String)",
+      "java_expr": "        if(ogg.exists()) return name + \".ogg\";",
+      "rule": "Ogg exists flag.",
+      "tests": [
+        "test_c08_file_tree_get_audio_path_registration",
+        "test_all_c08_file_tree_get_audio_path_input_evidence_is_exact",
+        "test_file_tree_get_audio_path_state",
+        "test_reference_graph_and_actual_c08_file_tree_get_audio_path"
+      ],
+      "runtime_proof": "/root/C08FileTreeGetAudioPathProof"
+    },
+    "source_file_tree_get_audio_path_state_input.mp3_exists": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_get_audio_path_state",
+      "godot_symbol": "source_file_tree_get_audio_path_state_input.mp3_exists",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.getAudioPath(String)",
+      "java_expr": "        if(mp3.exists()) return name + \".mp3\";",
+      "rule": "Mp3 exists flag.",
+      "tests": [
+        "test_c08_file_tree_get_audio_path_registration",
+        "test_all_c08_file_tree_get_audio_path_input_evidence_is_exact",
+        "test_file_tree_get_audio_path_state",
+        "test_reference_graph_and_actual_c08_file_tree_get_audio_path"
+      ],
+      "runtime_proof": "/root/C08FileTreeGetAudioPathProof"
+    },
+    "source_file_tree_get_audio_path_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_get_audio_path_state",
+      "godot_symbol": "source_file_tree_get_audio_path_state_result.ops",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.getAudioPath(String)",
+      "java_expr": "        Fi ogg = Vars.tree.get(name + \".ogg\"), mp3 = Vars.tree.get(name + \".mp3\");",
+      "rule": "Descriptor ops.",
+      "tests": [
+        "test_c08_file_tree_get_audio_path_registration",
+        "test_all_c08_file_tree_get_audio_path_input_evidence_is_exact",
+        "test_file_tree_get_audio_path_state",
+        "test_reference_graph_and_actual_c08_file_tree_get_audio_path"
+      ],
+      "runtime_proof": "/root/C08FileTreeGetAudioPathProof"
+    },
+    "source_file_tree_get_audio_path_state_result.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_get_audio_path_state",
+      "godot_symbol": "source_file_tree_get_audio_path_state_result.path",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.getAudioPath(String)",
+      "java_expr": "        if(ogg.exists()) return name + \".ogg\";",
+      "rule": "Path or null.",
+      "tests": [
+        "test_c08_file_tree_get_audio_path_registration",
+        "test_all_c08_file_tree_get_audio_path_input_evidence_is_exact",
+        "test_file_tree_get_audio_path_state",
+        "test_reference_graph_and_actual_c08_file_tree_get_audio_path"
+      ],
+      "runtime_proof": "/root/C08FileTreeGetAudioPathProof"
+    },
+    "source_file_tree_get_audio_path_state_result.warning": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_get_audio_path_state",
+      "godot_symbol": "source_file_tree_get_audio_path_state_result.warning",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.getAudioPath(String)",
+      "java_expr": "        Log.warn(\"Audio file not found: @ (.mp3 or .ogg)\", name);",
+      "rule": "Warning text or null.",
+      "tests": [
+        "test_c08_file_tree_get_audio_path_registration",
+        "test_all_c08_file_tree_get_audio_path_input_evidence_is_exact",
+        "test_file_tree_get_audio_path_state",
+        "test_reference_graph_and_actual_c08_file_tree_get_audio_path"
+      ],
+      "runtime_proof": "/root/C08FileTreeGetAudioPathProof"
+    },
+    "source_universe_update_loadout_schematic_state_input.block_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_loadout_schematic_state",
+      "godot_symbol": "source_universe_update_loadout_schematic_state_input.block_name",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updateLoadout(CoreBlock, Schematic)",
+      "java_expr": "        Core.settings.put(\"lastloadout-\" + block.name, schem.file == null ? \"\" : schem.file.nameWithoutExtension());",
+      "rule": "CoreBlock name.",
+      "tests": [
+        "test_c08_universe_update_loadout_schematic_registration",
+        "test_all_c08_universe_update_loadout_schematic_input_evidence_is_exact",
+        "test_universe_update_loadout_schematic_state",
+        "test_reference_graph_and_actual_c08_universe_update_loadout_schematic"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateLoadoutSchematicProof"
+    },
+    "source_universe_update_loadout_schematic_state_input.schem": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_loadout_schematic_state",
+      "godot_symbol": "source_universe_update_loadout_schematic_state_input.schem",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updateLoadout(CoreBlock, Schematic)",
+      "java_expr": "        lastLoadout = schem;",
+      "rule": "Schematic descriptor with file name field.",
+      "tests": [
+        "test_c08_universe_update_loadout_schematic_registration",
+        "test_all_c08_universe_update_loadout_schematic_input_evidence_is_exact",
+        "test_universe_update_loadout_schematic_state",
+        "test_reference_graph_and_actual_c08_universe_update_loadout_schematic"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateLoadoutSchematicProof"
+    },
+    "source_universe_update_loadout_schematic_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_loadout_schematic_state",
+      "godot_symbol": "source_universe_update_loadout_schematic_state_result.ops",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updateLoadout(CoreBlock, Schematic)",
+      "java_expr": "        Core.settings.put(\"lastloadout-\" + block.name, schem.file == null ? \"\" : schem.file.nameWithoutExtension());",
+      "rule": "Settings put descriptor.",
+      "tests": [
+        "test_c08_universe_update_loadout_schematic_registration",
+        "test_all_c08_universe_update_loadout_schematic_input_evidence_is_exact",
+        "test_universe_update_loadout_schematic_state",
+        "test_reference_graph_and_actual_c08_universe_update_loadout_schematic"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateLoadoutSchematicProof"
+    },
+    "source_universe_update_loadout_schematic_state_result.key": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_loadout_schematic_state",
+      "godot_symbol": "source_universe_update_loadout_schematic_state_result.key",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updateLoadout(CoreBlock, Schematic)",
+      "java_expr": "        Core.settings.put(\"lastloadout-\" + block.name, schem.file == null ? \"\" : schem.file.nameWithoutExtension());",
+      "rule": "Settings key built in GD.",
+      "tests": [
+        "test_c08_universe_update_loadout_schematic_registration",
+        "test_all_c08_universe_update_loadout_schematic_input_evidence_is_exact",
+        "test_universe_update_loadout_schematic_state",
+        "test_reference_graph_and_actual_c08_universe_update_loadout_schematic"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateLoadoutSchematicProof"
+    },
+    "source_universe_update_loadout_schematic_state_result.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_loadout_schematic_state",
+      "godot_symbol": "source_universe_update_loadout_schematic_state_result.value",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updateLoadout(CoreBlock, Schematic)",
+      "java_expr": "        Core.settings.put(\"lastloadout-\" + block.name, schem.file == null ? \"\" : schem.file.nameWithoutExtension());",
+      "rule": "Settings value.",
+      "tests": [
+        "test_c08_universe_update_loadout_schematic_registration",
+        "test_all_c08_universe_update_loadout_schematic_input_evidence_is_exact",
+        "test_universe_update_loadout_schematic_state",
+        "test_reference_graph_and_actual_c08_universe_update_loadout_schematic"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateLoadoutSchematicProof"
+    },
+    "source_universe_update_loadout_schematic_state_result.last_loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_loadout_schematic_state",
+      "godot_symbol": "source_universe_update_loadout_schematic_state_result.last_loadout",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updateLoadout(CoreBlock, Schematic)",
+      "java_expr": "        lastLoadout = schem;",
+      "rule": "Schematic identity.",
+      "tests": [
+        "test_c08_universe_update_loadout_schematic_registration",
+        "test_all_c08_universe_update_loadout_schematic_input_evidence_is_exact",
+        "test_universe_update_loadout_schematic_state",
+        "test_reference_graph_and_actual_c08_universe_update_loadout_schematic"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateLoadoutSchematicProof"
+    },
+    "source_universe_load_state_input.settings_utimei": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_load_state",
+      "godot_symbol": "source_universe_load_state_input.settings_utimei",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.load()",
+      "java_expr": "        seconds = Core.settings.getInt(\"utimei\");",
+      "rule": "utimei setting value.",
+      "tests": [
+        "test_c08_universe_load_registration",
+        "test_all_c08_universe_load_input_evidence_is_exact",
+        "test_universe_load_state",
+        "test_reference_graph_and_actual_c08_universe_load"
+      ],
+      "runtime_proof": "/root/C08UniverseLoadProof"
+    },
+    "source_universe_load_state_input.settings_turn": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_load_state",
+      "godot_symbol": "source_universe_load_state_input.settings_turn",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.load()",
+      "java_expr": "        turn = Core.settings.getInt(\"turn\");",
+      "rule": "turn setting value.",
+      "tests": [
+        "test_c08_universe_load_registration",
+        "test_all_c08_universe_load_input_evidence_is_exact",
+        "test_universe_load_state",
+        "test_reference_graph_and_actual_c08_universe_load"
+      ],
+      "runtime_proof": "/root/C08UniverseLoadProof"
+    },
+    "source_universe_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_load_state",
+      "godot_symbol": "source_universe_load_state_result.ops",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.load()",
+      "java_expr": "        seconds = Core.settings.getInt(\"utimei\");",
+      "rule": "Settings get descriptors.",
+      "tests": [
+        "test_c08_universe_load_registration",
+        "test_all_c08_universe_load_input_evidence_is_exact",
+        "test_universe_load_state",
+        "test_reference_graph_and_actual_c08_universe_load"
+      ],
+      "runtime_proof": "/root/C08UniverseLoadProof"
+    },
+    "source_universe_load_state_result.seconds": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_load_state",
+      "godot_symbol": "source_universe_load_state_result.seconds",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.load()",
+      "java_expr": "        seconds = Core.settings.getInt(\"utimei\");",
+      "rule": "seconds after.",
+      "tests": [
+        "test_c08_universe_load_registration",
+        "test_all_c08_universe_load_input_evidence_is_exact",
+        "test_universe_load_state",
+        "test_reference_graph_and_actual_c08_universe_load"
+      ],
+      "runtime_proof": "/root/C08UniverseLoadProof"
+    },
+    "source_universe_load_state_result.turn": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_load_state",
+      "godot_symbol": "source_universe_load_state_result.turn",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.load()",
+      "java_expr": "        turn = Core.settings.getInt(\"turn\");",
+      "rule": "turn after.",
+      "tests": [
+        "test_c08_universe_load_registration",
+        "test_all_c08_universe_load_input_evidence_is_exact",
+        "test_universe_load_state",
+        "test_reference_graph_and_actual_c08_universe_load"
+      ],
+      "runtime_proof": "/root/C08UniverseLoadProof"
     }
   },
   "version": 1

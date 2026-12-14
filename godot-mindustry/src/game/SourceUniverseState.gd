@@ -88,6 +88,17 @@ static func source_universe_update_loadout_state(block_name: String, block_size:
 	return {"block": block_name, "schematic": {"tiles": [{"block": block_name, "x": 0, "y": 0, "config": null, "rotation": 0}], "tags": {}, "width": block_size, "height": block_size}}
 
 
+# Universe.updateLoadout(CoreBlock, Schematic) (N2777):
+# Frame: settings key lastloadout-+block.name built in GD,
+# value empty when schem file null else nameWithoutExtension
+# descriptor, lastLoadout identity. Distinct from
+# updateLoadout(CoreBlock) N2720.
+static func source_universe_update_loadout_schematic_state(block_name: String, schem: Dictionary) -> Dictionary:
+	var key := "lastloadout-" + block_name
+	var value: String = "" if schem.get("file_name_without_extension") == null else str(schem.get("file_name_without_extension"))
+	return {"ops": [["settings_put", key, value]], "key": key, "value": value, "last_loadout": schem}
+
+
 # Universe.getLastLoadout() (Universe.java:129-132):
 #     public Schematic getLastLoadout(){
 #         if(lastLoadout == null) lastLoadout = state.rules.sector == null || state.rules.sector.planet.generator == null ? Loadouts.basicShard : state.rules.sector.planet.generator.defaultLoadout;
@@ -173,3 +184,10 @@ static func source_universe_secondsf_state(seconds: int, second_counter: float) 
 # both settings puts as a descriptor list in Java order.
 static func source_universe_save_state(seconds: int, turn: int) -> Dictionary:
 	return {"settings_puts": [["utimei", seconds], ["turn", turn]]}
+
+
+# Universe.load() (N2777): Frame: private; settings getInt
+# utimei then turn descriptors in Java order, values
+# assigned to seconds/turn.
+static func source_universe_load_state(settings_utimei: int, settings_turn: int) -> Dictionary:
+	return {"ops": [["settings_get_int", "utimei"], ["settings_get_int", "turn"]], "seconds": settings_utimei, "turn": settings_turn}

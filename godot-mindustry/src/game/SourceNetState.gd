@@ -1033,6 +1033,54 @@ static func source_net_client_send_message_state(message: Variant, ui_present: b
 	return {"ops": ops, "message": message}
 
 
+# NetClient.sendChatMessage(Player, String) (N2777): Frame:
+# player descriptor {present, con_present, connect_age_ms,
+# has_connected, is_added, chat_rate_allow, address,
+# plain_name} plus message/max/command-
+# prefix/log/response/filtered/formatted/invalid
+# descriptors; young-unregistered return, spam
+# kick+blacklistDos, null return, over-limit
+# ValidateException verbatim, newline strip in GD,
+# PlayerChatEvent, command log, handleMessage, noCommand
+# filter/suppress/headless send/log/Call.sendMessage, else
+# invalid handler text.
+static func source_net_client_send_chat_message_state(player: Dictionary, message: Variant, net_server: bool, max_text_length: int, command_prefix: String, log_commands: bool, response_type: String, filtered_message: Variant, headless: bool, formatted_message: String, invalid_text: Variant) -> Dictionary:
+	var ops: Array = []
+	var present: bool = player.get("present", false)
+	var con: bool = player.get("con_present", false)
+	if net_server and present and con and (player.get("connect_age_ms", 0) < 500 or not player.get("has_connected", false) or not player.get("is_added", false)):
+		return {"ops": ops, "message": message, "throws": false, "error": null}
+	if present and con and not player.get("chat_rate_allow", true):
+		ops.append(["kick", "kick"])
+		ops.append(["blacklist_dos", player.get("address", "")])
+		return {"ops": ops, "message": message, "throws": false, "error": null}
+	if message == null:
+		return {"ops": ops, "message": null, "throws": false, "error": null}
+	var text: String = message
+	if text.length() > max_text_length:
+		return {"ops": ops, "message": text, "throws": true, "error": "Player has sent a message above the text limit."}
+	text = text.replace("\n", "")
+	ops.append(["fire_player_chat_event", player.get("plain_name", ""), text])
+	if text.begins_with(command_prefix) and log_commands:
+		ops.append(["log_info", "<&fi@: @&fr>", "&lk" + str(player.get("plain_name", "")), "&lw" + text])
+	ops.append(["handle_message", text])
+	if response_type == "noCommand":
+		ops.append(["filter_message", text])
+		if filtered_message == null:
+			return {"ops": ops, "message": null, "throws": false, "error": null}
+		text = filtered_message
+		if not headless:
+			ops.append(["send_message", formatted_message, text])
+		ops.append(["log_info", "&fi@: @", "&lc" + str(player.get("plain_name", "")), "&lw" + text])
+		ops.append(["call_send_message", formatted_message, text])
+	else:
+		if response_type != "valid":
+			ops.append(["invalid_handler"])
+			if invalid_text != null:
+				ops.append(["player_send_message", invalid_text])
+	return {"ops": ops, "message": text, "throws": false, "error": null}
+
+
 # NetClient.connect(String, int)
 # (NetClient.java:375-381, N2755): steam flag
 # precomputed; the steam prefix guard runs in
@@ -1079,6 +1127,28 @@ static func source_net_client_trace_info_state(player: Variant, info: Variant) -
 	if player != null:
 		ops.append(["traces_show", player, info])
 	return {"ops": ops, "player": player, "info": info}
+
+
+# NetClient.kick(KickReason) (N2777): Frame: reason
+# descriptor {is_server_restarting, quiet, extra_text,
+# reason_text}; disconnectQuietly + logic.reset always,
+# serverRestarting reconnects and returns before loadfrag
+# hide, non-quiet showText extra vs @disconnect, then
+# loadfrag hide. Distinct from kick(String) N2755.
+static func source_net_client_kick_state(reason: Dictionary) -> Dictionary:
+	var ops: Array = [["disconnect_quietly"], ["logic_reset"]]
+	if reason.get("is_server_restarting", false):
+		ops.append(["join_reconnect"])
+		return {"ops": ops, "reconnect": true, "shown": false}
+	var shown := false
+	if not reason.get("quiet", false):
+		shown = true
+		if reason.get("extra_text") != null:
+			ops.append(["show_text", reason.get("reason_text", ""), reason.get("extra_text")])
+		else:
+			ops.append(["show_text", "@disconnect", reason.get("reason_text", "")])
+	ops.append(["loadfrag_hide"])
+	return {"ops": ops, "reconnect": false, "shown": shown}
 
 
 # NetClient.kick(String)
@@ -1302,6 +1372,21 @@ static func source_net_client_add_removed_entity_state(state: Dictionary, id: in
 	state["removed_ids"] = removed_ids
 	return {"state": state, "removed_ids": removed_ids}
 
+# NetClient.getUsid(String) (N2777): Frame: ip slash-strip
+# in GD (latter part), settings key usid-+ip built in GD,
+# cached value returned as-is, else Rand 8-byte +
+# Base64Coder descriptor result stored under the key and
+# returned.
+static func source_net_client_get_usid_state(ip: String, cached: Variant, generated: String) -> Dictionary:
+	var addr := ip
+	if addr.contains("/"):
+		addr = addr.substr(addr.find("/") + 1)
+	var key := "usid-" + addr
+	if cached != null:
+		return {"ops": [["settings_get_string", key]], "key": key, "usid": cached, "stored": false}
+	return {"ops": [["settings_get_string", key], ["rand_next_bytes", 8], ["base64_encode"], ["settings_put", key, generated]], "key": key, "usid": generated, "stored": true}
+
+
 # NetServer.addPacketHandler(String, Cons2<Player, String>) (NetServer.java):
 # public void addPacketHandler(String type, Cons2<Player, String> handler){
 # customPacketHandlers.get(type, Seq::new).add(handler);
@@ -1515,6 +1600,22 @@ static func source_net_server_client_plan_snapshot_state(player: Variant, group_
 # null-player guard included.
 static func source_net_server_client_plan_snapshot_received_state(player: Variant, group_id: int, plans: Variant) -> Dictionary:
 	return source_net_server_client_plan_snapshot_state(player, group_id, plans)
+
+
+# NetServer.clientPlanSnapshotSend(Player, int,
+# ClientBuildPlans) (N2777): Frame: team players visited-
+# order descriptors; identity self-skip, local skip,
+# null/disconnected con skip in Java short-circuit order;
+# Call.clientPlanSnapshotReceived descriptor per eligible
+# other with group/plans identity.
+static func source_net_server_client_plan_snapshot_send_state(player: Dictionary, group_id: int, plans: Variant, others: Array) -> Dictionary:
+	var ops: Array = []
+	var recipients: Array = []
+	for other in others:
+		if not is_same(other, player) and not other.get("is_local", false) and other.get("con_present", false) and other.get("con_connected", false):
+			ops.append(["client_plan_snapshot_received", other.get("name", ""), player.get("name", ""), group_id, plans])
+			recipients.append(other.get("name", ""))
+	return {"ops": ops, "recipients": recipients}
 
 
 # NetServer.requestWorld(Player) (N2756,

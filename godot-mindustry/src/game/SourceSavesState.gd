@@ -13,6 +13,90 @@ class_name SourceSavesState
 # the Java order within the family.
 
 
+# Saves.load() (N2777): Frame: file descriptors
+# {file_name,is_save_valid,future_throws,slot} walked in
+# order, backup-name and invalid skip, future get throw logs
+# and skips, clearOldMegabaseSectors, last-sector find,
+# preset vs legacy remap target selection, tmp remap file
+# name built in GD, move throw keeps assignment, sector.save
+# assignment/warn, remap processing putJson/loadInfo/move-
+# back/clearInfo with serpulo flag; assignments are ops,
+# input descriptors not mutated. Generic decl line already
+# owned by N2774 is not re-quoted.
+static func source_saves_load_state(files: Array, last_sector_setting: String, save_extension: String) -> Dictionary:
+	var ops: Array = [["saves_clear"]]
+	var saves: Array = []
+	for entry in files:
+		if not str(entry.get("file_name", "")).contains("backup") and entry.get("is_save_valid", false):
+			ops.append(["submit_future", entry.get("file_name", "")])
+			if entry.get("future_throws", false):
+				ops.append(["log_err", entry.get("file_name", "")])
+			else:
+				saves.append(entry.get("slot"))
+	ops.append(["clear_old_megabase_sectors"])
+	var last_sector_save: Variant = null
+	for slot in saves:
+		if slot.get("is_sector", false) and slot.get("name", "") == last_sector_setting:
+			last_sector_save = slot
+			break
+	var remaps: Array = []
+	var remapped: Array = []
+	for slot in saves:
+		var sector: Variant = slot.get("sector")
+		if sector == null:
+			continue
+		var preset_name: Variant = slot.get("preset_name")
+		var target: Variant = null
+		if preset_name != null:
+			if preset_name != "":
+				var preset: Variant = slot.get("preset")
+				if preset != null and not is_same(preset.get("sector"), sector) and preset.get("require_unlock", false):
+					target = preset.get("sector")
+		else:
+			var legacy: Variant = slot.get("legacy_target")
+			if legacy != null and not is_same(legacy.get("sector"), sector) and legacy.get("require_unlock", false):
+				target = legacy.get("sector")
+		if target != null:
+			if not slot.get("file_equals_remap_target", false):
+				ops.append(["log_remapping", sector.get("id"), target.get("id"), target.get("preset_name")])
+				if slot.get("move_throws", false):
+					ops.append(["log_err_move", sector.get("id"), target.get("id")])
+				else:
+					var tmp_file := "remap_" + str(sector.get("planet_name", "")) + "_" + str(sector.get("id")) + "." + save_extension
+					ops.append(["get_json_info", str(sector.get("planet_name", "")) + "-s-" + str(sector.get("id")) + "-info"])
+					ops.append(["move_to_tmp", slot.get("name", ""), tmp_file])
+					remaps.append({"slot": slot, "source_file": tmp_file, "source_sector": sector, "source_info": slot.get("info"), "dest_file": slot.get("dest_file", ""), "dest_sector": target})
+					remapped.append(target)
+			ops.append(["assign_sector_save", target.get("id"), slot.get("name", "")])
+			ops.append(["assign_slot_sector", slot.get("name", ""), target.get("id")])
+		else:
+			if sector.get("save_present", false):
+				ops.append(["log_warn_two_saves", sector.get("id"), slot.get("name", "")])
+			ops.append(["assign_sector_save", sector.get("id"), slot.get("name", "")])
+	var had_serpulo := false
+	for remap in remaps:
+		var source_sector: Dictionary = remap.get("source_sector")
+		var dest_sector: Dictionary = remap.get("dest_sector")
+		var slot2: Dictionary = remap.get("slot")
+		if slot2.get("planet_is_serpulo", false):
+			had_serpulo = true
+		ops.append(["put_json_info", str(dest_sector.get("planet_name", "")) + "-s-" + str(dest_sector.get("id")) + "-info"])
+		ops.append(["load_info", dest_sector.get("id")])
+		ops.append(["assign_sector_save", dest_sector.get("id"), slot2.get("name", "")])
+		if slot2.get("remap_move_back_throws", false):
+			ops.append(["log_err_move_back", source_sector.get("id"), dest_sector.get("id")])
+		else:
+			ops.append(["move_back", remap.get("source_file"), remap.get("dest_file")])
+			ops.append(["assign_slot_file", slot2.get("name", ""), remap.get("dest_file")])
+		var source_remapped := false
+		for entry2 in remapped:
+			if is_same(entry2, source_sector):
+				source_remapped = true
+		if not source_remapped:
+			ops.append(["clear_info", source_sector.get("id")])
+	return {"ops": ops, "saves": saves, "last_sector_save": last_sector_save, "remaps": remaps, "had_serpulo_remaps": had_serpulo}
+
+
 # Saves.clearOldMegabaseSectors() (Saves.java:50-62, N2766):
 # Frame: GD applies the verbatim 13-id serpuloRemoval
 # set and strict 146<build<157 window itself in Java
@@ -199,6 +283,49 @@ static func source_saves_delete_all_state(slots: Array) -> Dictionary:
 # All inputs are precomputed frame values -- no live
 # save object is read. Function order follows
 # the Java order within the family.
+
+
+# Saves.SaveSlot.load() (N2777): Frame: delegate
+# load(world.context) descriptor, SaveException passthrough
+# flag, slot identity; callee body is the sibling slice.
+static func source_saves_save_slot_load_state(slot: Dictionary, context: Variant, load_throws: bool) -> Dictionary:
+	return {"ops": [["load_context", context]], "slot": slot, "throws": load_throws, "error": "SaveException" if load_throws else null}
+
+
+# Saves.SaveSlot.load(WorldContext) (N2777): Frame:
+# SaveIO.load/getMeta descriptors, current=this,
+# totalPlaytime=meta.timePlayed, savePreview, any Throwable
+# wrapped in SaveException with assignments before the throw
+# persisting (throws_at stage descriptor).
+static func source_saves_save_slot_load_context_state(slot: Dictionary, file: String, context: Variant, throws_at: String, meta: Dictionary, current: Variant, total_playtime: int) -> Dictionary:
+	var ops: Array = [["save_io_load", file, context]]
+	if throws_at == "load":
+		return {"ops": ops, "meta": slot.get("meta"), "current": current, "total_playtime": total_playtime, "throws": true, "error": "SaveException"}
+	ops.append(["get_meta", file])
+	if throws_at == "get_meta":
+		return {"ops": ops, "meta": slot.get("meta"), "current": current, "total_playtime": total_playtime, "throws": true, "error": "SaveException"}
+	ops.append(["set_current", slot.get("name", "")])
+	var next_total: int = meta.get("time_played", 0)
+	ops.append(["save_preview", file])
+	if throws_at == "save_preview":
+		return {"ops": ops, "meta": meta, "current": slot, "total_playtime": next_total, "throws": true, "error": "SaveException"}
+	return {"ops": ops, "meta": meta, "current": slot, "total_playtime": next_total, "throws": false, "error": null}
+
+
+# Saves.SaveSlot.previewTexture() (N2777): Frame: preview
+# file exists / assets loaded / requestedPreview
+# descriptors; missing returns null, loaded returns texture
+# identity, unrequested loads AssetDescriptor Texture and
+# sets requested then returns null, already requested
+# returns null.
+static func source_saves_save_slot_preview_texture_state(preview_exists: bool, asset_loaded: bool, requested_preview: bool, load_preview_path: String, texture: Variant) -> Dictionary:
+	if not preview_exists:
+		return {"ops": [], "texture": null, "requested_preview": requested_preview}
+	if asset_loaded:
+		return {"ops": [["assets_get", load_preview_path]], "texture": texture, "requested_preview": requested_preview}
+	if not requested_preview:
+		return {"ops": [["assets_load", load_preview_path, "Texture"]], "texture": null, "requested_preview": true}
+	return {"ops": [], "texture": null, "requested_preview": requested_preview}
 
 
 # Saves.SaveSlot.save() (Saves.java:330-341, N2743):

@@ -127,3 +127,18 @@ static func source_file_tree_load_music_state(headless: bool, loaded_cache: Dict
 	if path == null:
 		return {"loaded_cache": cache, "music": token, "ops": [["log_warn", "Audio file not found: " + full_name + " (.mp3 or .ogg)"]], "cached": false}
 	return {"loaded_cache": cache, "music": token, "ops": [["asset_load", path, "Music", "MusicParameter"], ["desc_errored", "print_stack_trace"]], "cached": false}
+
+
+# FileTree.getAudioPath(String) (N2777): Frame: private;
+# both tree.get descriptors first, ogg wins over mp3,
+# neither warns verbatim and returns null; paths built in
+# GD.
+static func source_file_tree_get_audio_path_state(name: String, ogg_exists: bool, mp3_exists: bool) -> Dictionary:
+	var ops: Array = [["tree_get", name + ".ogg"], ["tree_get", name + ".mp3"]]
+	if ogg_exists:
+		return {"ops": ops, "path": name + ".ogg", "warning": null}
+	if mp3_exists:
+		return {"ops": ops, "path": name + ".mp3", "warning": null}
+	var warning := "Audio file not found: " + name + " (.mp3 or .ogg)"
+	ops.append(["log_warn", warning])
+	return {"ops": ops, "path": null, "warning": warning}

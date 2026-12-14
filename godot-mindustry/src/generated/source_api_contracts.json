@@ -136262,6 +136262,476 @@
       ],
       "runtime_proof": "/root/C08SchematicsWriteProof",
       "rule": "Source-backed Schematics.write(Schematic, Fi) state."
+    },
+    "SourceNetState.source_net_client_send_chat_message_state": {
+      "status": "active",
+      "source_slice": "N2777",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.sendChatMessage(Player, String)",
+      "params": [
+        {
+          "name": "player",
+          "type": "Dictionary",
+          "schema": "source_net_client_send_chat_message_state_input.player"
+        },
+        {
+          "name": "message",
+          "type": "Variant",
+          "schema": "source_net_client_send_chat_message_state_input.message"
+        },
+        {
+          "name": "net_server",
+          "type": "bool",
+          "schema": "source_net_client_send_chat_message_state_input.net_server"
+        },
+        {
+          "name": "max_text_length",
+          "type": "int",
+          "schema": "source_net_client_send_chat_message_state_input.max_text_length"
+        },
+        {
+          "name": "command_prefix",
+          "type": "String",
+          "schema": "source_net_client_send_chat_message_state_input.command_prefix"
+        },
+        {
+          "name": "log_commands",
+          "type": "bool",
+          "schema": "source_net_client_send_chat_message_state_input.log_commands"
+        },
+        {
+          "name": "response_type",
+          "type": "String",
+          "schema": "source_net_client_send_chat_message_state_input.response_type"
+        },
+        {
+          "name": "filtered_message",
+          "type": "Variant",
+          "schema": "source_net_client_send_chat_message_state_input.filtered_message"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_net_client_send_chat_message_state_input.headless"
+        },
+        {
+          "name": "formatted_message",
+          "type": "String",
+          "schema": "source_net_client_send_chat_message_state_input.formatted_message"
+        },
+        {
+          "name": "invalid_text",
+          "type": "Variant",
+          "schema": "source_net_client_send_chat_message_state_input.invalid_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "message",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_net_client_send_chat_message_registration",
+        "test_all_c08_net_client_send_chat_message_input_evidence_is_exact",
+        "test_net_client_send_chat_message_state",
+        "test_reference_graph_and_actual_c08_net_client_send_chat_message"
+      ],
+      "runtime_proof": "/root/C08NetClientSendChatMessageProof",
+      "rule": "Source-backed NetClient.sendChatMessage(Player, String) state."
+    },
+    "SourceNetState.source_net_client_kick_state": {
+      "status": "active",
+      "source_slice": "N2777",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.kick(KickReason)",
+      "params": [
+        {
+          "name": "reason",
+          "type": "Dictionary",
+          "schema": "source_net_client_kick_state_input.reason"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "reconnect",
+        "shown"
+      ],
+      "tests": [
+        "test_c08_net_client_kick_registration",
+        "test_all_c08_net_client_kick_input_evidence_is_exact",
+        "test_net_client_kick_state",
+        "test_reference_graph_and_actual_c08_net_client_kick"
+      ],
+      "runtime_proof": "/root/C08NetClientKickProof",
+      "rule": "Source-backed NetClient.kick(KickReason) state."
+    },
+    "SourceNetState.source_net_client_get_usid_state": {
+      "status": "active",
+      "source_slice": "N2777",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.getUsid(String)",
+      "params": [
+        {
+          "name": "ip",
+          "type": "String",
+          "schema": "source_net_client_get_usid_state_input.ip"
+        },
+        {
+          "name": "cached",
+          "type": "Variant",
+          "schema": "source_net_client_get_usid_state_input.cached"
+        },
+        {
+          "name": "generated",
+          "type": "String",
+          "schema": "source_net_client_get_usid_state_input.generated"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "key",
+        "usid",
+        "stored"
+      ],
+      "tests": [
+        "test_c08_net_client_get_usid_registration",
+        "test_all_c08_net_client_get_usid_input_evidence_is_exact",
+        "test_net_client_get_usid_state",
+        "test_reference_graph_and_actual_c08_net_client_get_usid"
+      ],
+      "runtime_proof": "/root/C08NetClientGetUsidProof",
+      "rule": "Source-backed NetClient.getUsid(String) state."
+    },
+    "SourceNetState.source_net_server_client_plan_snapshot_send_state": {
+      "status": "active",
+      "source_slice": "N2777",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.clientPlanSnapshotSend(Player, int, ClientBuildPlans)",
+      "params": [
+        {
+          "name": "player",
+          "type": "Dictionary",
+          "schema": "source_net_server_client_plan_snapshot_send_state_input.player"
+        },
+        {
+          "name": "group_id",
+          "type": "int",
+          "schema": "source_net_server_client_plan_snapshot_send_state_input.group_id"
+        },
+        {
+          "name": "plans",
+          "type": "Variant",
+          "schema": "source_net_server_client_plan_snapshot_send_state_input.plans"
+        },
+        {
+          "name": "others",
+          "type": "Array",
+          "schema": "source_net_server_client_plan_snapshot_send_state_input.others"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "recipients"
+      ],
+      "tests": [
+        "test_c08_net_server_client_plan_snapshot_send_registration",
+        "test_all_c08_net_server_client_plan_snapshot_send_input_evidence_is_exact",
+        "test_net_server_client_plan_snapshot_send_state",
+        "test_reference_graph_and_actual_c08_net_server_client_plan_snapshot_send"
+      ],
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotSendProof",
+      "rule": "Source-backed NetServer.clientPlanSnapshotSend(Player, int, ClientBuildPlans) state."
+    },
+    "SourceSavesState.source_saves_load_state": {
+      "status": "active",
+      "source_slice": "N2777",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.load()",
+      "params": [
+        {
+          "name": "files",
+          "type": "Array",
+          "schema": "source_saves_load_state_input.files"
+        },
+        {
+          "name": "last_sector_setting",
+          "type": "String",
+          "schema": "source_saves_load_state_input.last_sector_setting"
+        },
+        {
+          "name": "save_extension",
+          "type": "String",
+          "schema": "source_saves_load_state_input.save_extension"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "saves",
+        "last_sector_save",
+        "remaps",
+        "had_serpulo_remaps"
+      ],
+      "tests": [
+        "test_c08_saves_load_registration",
+        "test_all_c08_saves_load_input_evidence_is_exact",
+        "test_saves_load_state",
+        "test_reference_graph_and_actual_c08_saves_load"
+      ],
+      "runtime_proof": "/root/C08SavesLoadProof",
+      "rule": "Source-backed Saves.load() state."
+    },
+    "SourceSavesState.source_saves_save_slot_load_state": {
+      "status": "active",
+      "source_slice": "N2777",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.SaveSlot.load()",
+      "params": [
+        {
+          "name": "slot",
+          "type": "Dictionary",
+          "schema": "source_saves_save_slot_load_state_input.slot"
+        },
+        {
+          "name": "context",
+          "type": "Variant",
+          "schema": "source_saves_save_slot_load_state_input.context"
+        },
+        {
+          "name": "load_throws",
+          "type": "bool",
+          "schema": "source_saves_save_slot_load_state_input.load_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "slot",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_saves_save_slot_load_registration",
+        "test_all_c08_saves_save_slot_load_input_evidence_is_exact",
+        "test_saves_save_slot_load_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadProof",
+      "rule": "Source-backed Saves.SaveSlot.load() state."
+    },
+    "SourceSavesState.source_saves_save_slot_load_context_state": {
+      "status": "active",
+      "source_slice": "N2777",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.SaveSlot.load(WorldContext)",
+      "params": [
+        {
+          "name": "slot",
+          "type": "Dictionary",
+          "schema": "source_saves_save_slot_load_context_state_input.slot"
+        },
+        {
+          "name": "file",
+          "type": "String",
+          "schema": "source_saves_save_slot_load_context_state_input.file"
+        },
+        {
+          "name": "context",
+          "type": "Variant",
+          "schema": "source_saves_save_slot_load_context_state_input.context"
+        },
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_saves_save_slot_load_context_state_input.throws_at"
+        },
+        {
+          "name": "meta",
+          "type": "Dictionary",
+          "schema": "source_saves_save_slot_load_context_state_input.meta"
+        },
+        {
+          "name": "current",
+          "type": "Variant",
+          "schema": "source_saves_save_slot_load_context_state_input.current"
+        },
+        {
+          "name": "total_playtime",
+          "type": "int",
+          "schema": "source_saves_save_slot_load_context_state_input.total_playtime"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "meta",
+        "current",
+        "total_playtime",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_saves_save_slot_load_context_registration",
+        "test_all_c08_saves_save_slot_load_context_input_evidence_is_exact",
+        "test_saves_save_slot_load_context_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_load_context"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotLoadContextProof",
+      "rule": "Source-backed Saves.SaveSlot.load(WorldContext) state."
+    },
+    "SourceSavesState.source_saves_save_slot_preview_texture_state": {
+      "status": "active",
+      "source_slice": "N2777",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.SaveSlot.previewTexture()",
+      "params": [
+        {
+          "name": "preview_exists",
+          "type": "bool",
+          "schema": "source_saves_save_slot_preview_texture_state_input.preview_exists"
+        },
+        {
+          "name": "asset_loaded",
+          "type": "bool",
+          "schema": "source_saves_save_slot_preview_texture_state_input.asset_loaded"
+        },
+        {
+          "name": "requested_preview",
+          "type": "bool",
+          "schema": "source_saves_save_slot_preview_texture_state_input.requested_preview"
+        },
+        {
+          "name": "load_preview_path",
+          "type": "String",
+          "schema": "source_saves_save_slot_preview_texture_state_input.load_preview_path"
+        },
+        {
+          "name": "texture",
+          "type": "Variant",
+          "schema": "source_saves_save_slot_preview_texture_state_input.texture"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "texture",
+        "requested_preview"
+      ],
+      "tests": [
+        "test_c08_saves_save_slot_preview_texture_registration",
+        "test_all_c08_saves_save_slot_preview_texture_input_evidence_is_exact",
+        "test_saves_save_slot_preview_texture_state",
+        "test_reference_graph_and_actual_c08_saves_save_slot_preview_texture"
+      ],
+      "runtime_proof": "/root/C08SavesSaveSlotPreviewTextureProof",
+      "rule": "Source-backed Saves.SaveSlot.previewTexture() state."
+    },
+    "SourceFileTreeState.source_file_tree_get_audio_path_state": {
+      "status": "active",
+      "source_slice": "N2777",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "source_method": "FileTree.getAudioPath(String)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_file_tree_get_audio_path_state_input.name"
+        },
+        {
+          "name": "ogg_exists",
+          "type": "bool",
+          "schema": "source_file_tree_get_audio_path_state_input.ogg_exists"
+        },
+        {
+          "name": "mp3_exists",
+          "type": "bool",
+          "schema": "source_file_tree_get_audio_path_state_input.mp3_exists"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "path",
+        "warning"
+      ],
+      "tests": [
+        "test_c08_file_tree_get_audio_path_registration",
+        "test_all_c08_file_tree_get_audio_path_input_evidence_is_exact",
+        "test_file_tree_get_audio_path_state",
+        "test_reference_graph_and_actual_c08_file_tree_get_audio_path"
+      ],
+      "runtime_proof": "/root/C08FileTreeGetAudioPathProof",
+      "rule": "Source-backed FileTree.getAudioPath(String) state."
+    },
+    "SourceUniverseState.source_universe_update_loadout_schematic_state": {
+      "status": "active",
+      "source_slice": "N2777",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "source_method": "Universe.updateLoadout(CoreBlock, Schematic)",
+      "params": [
+        {
+          "name": "block_name",
+          "type": "String",
+          "schema": "source_universe_update_loadout_schematic_state_input.block_name"
+        },
+        {
+          "name": "schem",
+          "type": "Dictionary",
+          "schema": "source_universe_update_loadout_schematic_state_input.schem"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "key",
+        "value",
+        "last_loadout"
+      ],
+      "tests": [
+        "test_c08_universe_update_loadout_schematic_registration",
+        "test_all_c08_universe_update_loadout_schematic_input_evidence_is_exact",
+        "test_universe_update_loadout_schematic_state",
+        "test_reference_graph_and_actual_c08_universe_update_loadout_schematic"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateLoadoutSchematicProof",
+      "rule": "Source-backed Universe.updateLoadout(CoreBlock, Schematic) state."
+    },
+    "SourceUniverseState.source_universe_load_state": {
+      "status": "active",
+      "source_slice": "N2777",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "source_method": "Universe.load()",
+      "params": [
+        {
+          "name": "settings_utimei",
+          "type": "int",
+          "schema": "source_universe_load_state_input.settings_utimei"
+        },
+        {
+          "name": "settings_turn",
+          "type": "int",
+          "schema": "source_universe_load_state_input.settings_turn"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "seconds",
+        "turn"
+      ],
+      "tests": [
+        "test_c08_universe_load_registration",
+        "test_all_c08_universe_load_input_evidence_is_exact",
+        "test_universe_load_state",
+        "test_reference_graph_and_actual_c08_universe_load"
+      ],
+      "runtime_proof": "/root/C08UniverseLoadProof",
+      "rule": "Source-backed Universe.load() state."
     }
   },
   "policy": {

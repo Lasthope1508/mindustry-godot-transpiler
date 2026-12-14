@@ -351633,6 +351633,1054 @@
       },
       "runtime_proof": "/root/C08SchematicsWriteProof",
       "rule": "Source-backed Schematics.write(Schematic, Fi) state."
+    },
+    "source_net_client_send_chat_message_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_send_chat_message_state",
+      "source_slice": "N2777",
+      "keys": {
+        "player": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void sendChatMessage(Player player, String message){",
+          "rule": "Player descriptor with con/age/rate/name fields.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_chat_message_state"
+          ]
+        },
+        "message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(message == null) return;",
+          "rule": "Message or null.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_chat_message_state"
+          ]
+        },
+        "net_server": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(net.server() && player != null && player.con != null && (Time.timeSinceMillis(player.con.connectTime) < 500 || !player.con.hasConnected || !player.isAdded())) return;",
+          "rule": "net.server() result.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_chat_message_state"
+          ]
+        },
+        "max_text_length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(message.length() > maxTextLength){",
+          "rule": "maxTextLength field.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_chat_message_state"
+          ]
+        },
+        "command_prefix": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(message.startsWith(netServer.clientCommands.getPrefix()) && Config.logCommands.bool()){",
+          "rule": "clientCommands prefix.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_chat_message_state"
+          ]
+        },
+        "log_commands": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(message.startsWith(netServer.clientCommands.getPrefix()) && Config.logCommands.bool()){",
+          "rule": "Config.logCommands result.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_chat_message_state"
+          ]
+        },
+        "response_type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(response.type == ResponseType.noCommand){ //no command to handle",
+          "rule": "handleMessage response type name.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_chat_message_state"
+          ]
+        },
+        "filtered_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            message = netServer.admins.filterMessage(player, message);",
+          "rule": "filterMessage result or null.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_chat_message_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            if(!headless){",
+          "rule": "headless flag.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_chat_message_state"
+          ]
+        },
+        "formatted_message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "                sendMessage(netServer.chatFormatter.format(player, message), message, player);",
+          "rule": "chatFormatter.format result.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_chat_message_state"
+          ]
+        },
+        "invalid_text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "                String text = netServer.invalidHandler.handle(player, response);",
+          "rule": "invalidHandler text or null.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_chat_message_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSendChatMessageProof",
+      "rule": "Source-backed NetClient.sendChatMessage(Player, String) state."
+    },
+    "source_net_client_send_chat_message_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_send_chat_message_state",
+      "source_slice": "N2777",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        Events.fire(new PlayerChatEvent(player, message));",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_chat_message_state"
+          ]
+        },
+        "message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        message = message.replace(\"\\n\", \"\");",
+          "rule": "Message after strip/filter, or null.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_chat_message_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            throw new ValidateException(player, \"Player has sent a message above the text limit.\");",
+          "rule": "ValidateException thrown flag.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_chat_message_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            throw new ValidateException(player, \"Player has sent a message above the text limit.\");",
+          "rule": "Verbatim exception message or null.",
+          "used_by": [
+            "SourceNetState.source_net_client_send_chat_message_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSendChatMessageProof",
+      "rule": "Source-backed NetClient.sendChatMessage(Player, String) state."
+    },
+    "source_net_client_kick_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_kick_state",
+      "source_slice": "N2777",
+      "keys": {
+        "reason": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void kick(KickReason reason){",
+          "rule": "KickReason descriptor.",
+          "used_by": [
+            "SourceNetState.source_net_client_kick_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientKickProof",
+      "rule": "Source-backed NetClient.kick(KickReason) state."
+    },
+    "source_net_client_kick_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_kick_state",
+      "source_slice": "N2777",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        ui.loadfrag.hide();",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceNetState.source_net_client_kick_state"
+          ]
+        },
+        "reconnect": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            ui.join.reconnect();",
+          "rule": "Reconnect branch taken.",
+          "used_by": [
+            "SourceNetState.source_net_client_kick_state"
+          ]
+        },
+        "shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            if(reason.extraText() != null){",
+          "rule": "showText called.",
+          "used_by": [
+            "SourceNetState.source_net_client_kick_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientKickProof",
+      "rule": "Source-backed NetClient.kick(KickReason) state."
+    },
+    "source_net_client_get_usid_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_get_usid_state",
+      "source_slice": "N2777",
+      "keys": {
+        "ip": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    String getUsid(String ip){",
+          "rule": "IP string, may contain slash prefix.",
+          "used_by": [
+            "SourceNetState.source_net_client_get_usid_state"
+          ]
+        },
+        "cached": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(Core.settings.getString(\"usid-\" + ip, null) != null){",
+          "rule": "Cached usid or null.",
+          "used_by": [
+            "SourceNetState.source_net_client_get_usid_state"
+          ]
+        },
+        "generated": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            String result = new String(Base64Coder.encode(bytes));",
+          "rule": "Base64 descriptor result.",
+          "used_by": [
+            "SourceNetState.source_net_client_get_usid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientGetUsidProof",
+      "rule": "Source-backed NetClient.getUsid(String) state."
+    },
+    "source_net_client_get_usid_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_get_usid_state",
+      "source_slice": "N2777",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            Core.settings.put(\"usid-\" + ip, result);",
+          "rule": "Descriptor ops.",
+          "used_by": [
+            "SourceNetState.source_net_client_get_usid_state"
+          ]
+        },
+        "key": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        if(Core.settings.getString(\"usid-\" + ip, null) != null){",
+          "rule": "Settings key built in GD.",
+          "used_by": [
+            "SourceNetState.source_net_client_get_usid_state"
+          ]
+        },
+        "usid": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            return result;",
+          "rule": "Returned usid.",
+          "used_by": [
+            "SourceNetState.source_net_client_get_usid_state"
+          ]
+        },
+        "stored": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            Core.settings.put(\"usid-\" + ip, result);",
+          "rule": "New value stored flag.",
+          "used_by": [
+            "SourceNetState.source_net_client_get_usid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientGetUsidProof",
+      "rule": "Source-backed NetClient.getUsid(String) state."
+    },
+    "source_net_server_client_plan_snapshot_send_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_client_plan_snapshot_send_state",
+      "source_slice": "N2777",
+      "keys": {
+        "player": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    static void clientPlanSnapshotSend(Player player, int groupId, ClientBuildPlans plans){",
+          "rule": "Sender descriptor.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_send_state"
+          ]
+        },
+        "group_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                Call.clientPlanSnapshotReceived(other.con, player, groupId, plans);",
+          "rule": "Group id.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_send_state"
+          ]
+        },
+        "plans": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                Call.clientPlanSnapshotReceived(other.con, player, groupId, plans);",
+          "rule": "Plans descriptor identity.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_send_state"
+          ]
+        },
+        "others": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        for(Player other : player.team().data().players){",
+          "rule": "Team players visited order.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_send_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotSendProof",
+      "rule": "Source-backed NetServer.clientPlanSnapshotSend(Player, int, ClientBuildPlans) state."
+    },
+    "source_net_server_client_plan_snapshot_send_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_client_plan_snapshot_send_state",
+      "source_slice": "N2777",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                Call.clientPlanSnapshotReceived(other.con, player, groupId, plans);",
+          "rule": "Received-call descriptors.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_send_state"
+          ]
+        },
+        "recipients": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            if(other != player && !other.isLocal() && other.con != null && other.con.isConnected()){",
+          "rule": "Eligible recipient names in order.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_plan_snapshot_send_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerClientPlanSnapshotSendProof",
+      "rule": "Source-backed NetServer.clientPlanSnapshotSend(Player, int, ClientBuildPlans) state."
+    },
+    "source_saves_load_state_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_load_state",
+      "source_slice": "N2777",
+      "keys": {
+        "files": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        saveDirectory.walk(file -> {",
+          "rule": "Walked file descriptors in order.",
+          "used_by": [
+            "SourceSavesState.source_saves_load_state"
+          ]
+        },
+        "last_sector_setting": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        lastSectorSave = saves.find(s -> s.isSector() && s.getName().equals(Core.settings.getString(\"last-sector-save\", \"<none>\")));",
+          "rule": "last-sector-save setting value.",
+          "used_by": [
+            "SourceSavesState.source_saves_load_state"
+          ]
+        },
+        "save_extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                            Fi tmpRemapFile = saveDirectory.child(\"remap_\" + sector.planet.name + \"_\" + sector.id + \".\" + saveExtension);",
+          "rule": "saveExtension field.",
+          "used_by": [
+            "SourceSavesState.source_saves_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesLoadProof",
+      "rule": "Source-backed Saves.load() state."
+    },
+    "source_saves_load_state_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_load_state",
+      "source_slice": "N2777",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        saves.clear();",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceSavesState.source_saves_load_state"
+          ]
+        },
+        "saves": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                saves.add(future.get());",
+          "rule": "Loaded slot descriptors identity order.",
+          "used_by": [
+            "SourceSavesState.source_saves_load_state"
+          ]
+        },
+        "last_sector_save": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        lastSectorSave = saves.find(s -> s.isSector() && s.getName().equals(Core.settings.getString(\"last-sector-save\", \"<none>\")));",
+          "rule": "Found slot identity or null.",
+          "used_by": [
+            "SourceSavesState.source_saves_load_state"
+          ]
+        },
+        "remaps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                            remaps.add(new Remap(slot, tmpRemapFile, sector, info, getSectorFile(remapTarget), remapTarget));",
+          "rule": "Remap descriptors.",
+          "used_by": [
+            "SourceSavesState.source_saves_load_state"
+          ]
+        },
+        "had_serpulo_remaps": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            if(remap.sourceSector.planet == Planets.serpulo) Vars.hadSerpuloRemaps = true;",
+          "rule": "hadSerpuloRemaps flag.",
+          "used_by": [
+            "SourceSavesState.source_saves_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesLoadProof",
+      "rule": "Source-backed Saves.load() state."
+    },
+    "source_saves_save_slot_load_state_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_load_state",
+      "source_slice": "N2777",
+      "keys": {
+        "slot": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        public void load() throws SaveException{",
+          "rule": "Slot descriptor identity.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_state"
+          ]
+        },
+        "context": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            load(world.context);",
+          "rule": "world.context descriptor.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_state"
+          ]
+        },
+        "load_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        public void load() throws SaveException{",
+          "rule": "Delegate throws SaveException flag.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotLoadProof",
+      "rule": "Source-backed Saves.SaveSlot.load() state."
+    },
+    "source_saves_save_slot_load_state_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_load_state",
+      "source_slice": "N2777",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            load(world.context);",
+          "rule": "Delegate descriptor.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_state"
+          ]
+        },
+        "slot": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        public void load() throws SaveException{",
+          "rule": "Slot identity.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        public void load() throws SaveException{",
+          "rule": "SaveException passthrough.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        public void load() throws SaveException{",
+          "rule": "SaveException name or null.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotLoadProof",
+      "rule": "Source-backed Saves.SaveSlot.load() state."
+    },
+    "source_saves_save_slot_load_context_state_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_load_context_state",
+      "source_slice": "N2777",
+      "keys": {
+        "slot": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                current = this;",
+          "rule": "Slot descriptor identity.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_context_state"
+          ]
+        },
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                SaveIO.load(file, context);",
+          "rule": "Slot file path.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_context_state"
+          ]
+        },
+        "context": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        public void load(WorldContext context) throws SaveException{",
+          "rule": "WorldContext descriptor.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_context_state"
+          ]
+        },
+        "throws_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            }catch(Throwable e){",
+          "rule": "Throw stage: empty/load/get_meta/save_preview.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_context_state"
+          ]
+        },
+        "meta": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                meta = SaveIO.getMeta(file);",
+          "rule": "getMeta result with time_played.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_context_state"
+          ]
+        },
+        "current": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                current = this;",
+          "rule": "Current slot before.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_context_state"
+          ]
+        },
+        "total_playtime": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                totalPlaytime = meta.timePlayed;",
+          "rule": "totalPlaytime before.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_context_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotLoadContextProof",
+      "rule": "Source-backed Saves.SaveSlot.load(WorldContext) state."
+    },
+    "source_saves_save_slot_load_context_state_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_load_context_state",
+      "source_slice": "N2777",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                savePreview();",
+          "rule": "Descriptor ops.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_context_state"
+          ]
+        },
+        "meta": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                meta = SaveIO.getMeta(file);",
+          "rule": "Meta after (new only if getMeta succeeded).",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_context_state"
+          ]
+        },
+        "current": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                current = this;",
+          "rule": "Current after.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_context_state"
+          ]
+        },
+        "total_playtime": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                totalPlaytime = meta.timePlayed;",
+          "rule": "totalPlaytime after.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_context_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                throw new SaveException(e);",
+          "rule": "Wrapped throw flag.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_context_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                throw new SaveException(e);",
+          "rule": "SaveException or null.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_load_context_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotLoadContextProof",
+      "rule": "Source-backed Saves.SaveSlot.load(WorldContext) state."
+    },
+    "source_saves_save_slot_preview_texture_state_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_preview_texture_state",
+      "source_slice": "N2777",
+      "keys": {
+        "preview_exists": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            if(!previewFile().exists()){",
+          "rule": "previewFile exists flag.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_preview_texture_state"
+          ]
+        },
+        "asset_loaded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            }else if(Core.assets.isLoaded(loadPreviewFile().path())){",
+          "rule": "Assets loaded flag.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_preview_texture_state"
+          ]
+        },
+        "requested_preview": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            }else if(!requestedPreview){",
+          "rule": "requestedPreview before.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_preview_texture_state"
+          ]
+        },
+        "load_preview_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                return Core.assets.get(loadPreviewFile().path());",
+          "rule": "loadPreviewFile path.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_preview_texture_state"
+          ]
+        },
+        "texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                return Core.assets.get(loadPreviewFile().path());",
+          "rule": "Loaded texture descriptor.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_preview_texture_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotPreviewTextureProof",
+      "rule": "Source-backed Saves.SaveSlot.previewTexture() state."
+    },
+    "source_saves_save_slot_preview_texture_state_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_save_slot_preview_texture_state",
+      "source_slice": "N2777",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                Core.assets.load(new AssetDescriptor<>(loadPreviewFile(), Texture.class));",
+          "rule": "Descriptor ops.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_preview_texture_state"
+          ]
+        },
+        "texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        public Texture previewTexture(){",
+          "rule": "Texture identity or null.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_preview_texture_state"
+          ]
+        },
+        "requested_preview": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                requestedPreview = true;",
+          "rule": "requestedPreview after.",
+          "used_by": [
+            "SourceSavesState.source_saves_save_slot_preview_texture_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesSaveSlotPreviewTextureProof",
+      "rule": "Source-backed Saves.SaveSlot.previewTexture() state."
+    },
+    "source_file_tree_get_audio_path_state_input": {
+      "status": "active",
+      "owner": "SourceFileTreeState.source_file_tree_get_audio_path_state",
+      "source_slice": "N2777",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "    private static @Nullable String getAudioPath(String name){",
+          "rule": "Audio name.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_get_audio_path_state"
+          ]
+        },
+        "ogg_exists": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        if(ogg.exists()) return name + \".ogg\";",
+          "rule": "Ogg exists flag.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_get_audio_path_state"
+          ]
+        },
+        "mp3_exists": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        if(mp3.exists()) return name + \".mp3\";",
+          "rule": "Mp3 exists flag.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_get_audio_path_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FileTreeGetAudioPathProof",
+      "rule": "Source-backed FileTree.getAudioPath(String) state."
+    },
+    "source_file_tree_get_audio_path_state_result": {
+      "status": "active",
+      "owner": "SourceFileTreeState.source_file_tree_get_audio_path_state",
+      "source_slice": "N2777",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        Fi ogg = Vars.tree.get(name + \".ogg\"), mp3 = Vars.tree.get(name + \".mp3\");",
+          "rule": "Descriptor ops.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_get_audio_path_state"
+          ]
+        },
+        "path": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        if(ogg.exists()) return name + \".ogg\";",
+          "rule": "Path or null.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_get_audio_path_state"
+          ]
+        },
+        "warning": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        Log.warn(\"Audio file not found: @ (.mp3 or .ogg)\", name);",
+          "rule": "Warning text or null.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_get_audio_path_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FileTreeGetAudioPathProof",
+      "rule": "Source-backed FileTree.getAudioPath(String) state."
+    },
+    "source_universe_update_loadout_schematic_state_input": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_update_loadout_schematic_state",
+      "source_slice": "N2777",
+      "keys": {
+        "block_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        Core.settings.put(\"lastloadout-\" + block.name, schem.file == null ? \"\" : schem.file.nameWithoutExtension());",
+          "rule": "CoreBlock name.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_loadout_schematic_state"
+          ]
+        },
+        "schem": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        lastLoadout = schem;",
+          "rule": "Schematic descriptor with file name field.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_loadout_schematic_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseUpdateLoadoutSchematicProof",
+      "rule": "Source-backed Universe.updateLoadout(CoreBlock, Schematic) state."
+    },
+    "source_universe_update_loadout_schematic_state_result": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_update_loadout_schematic_state",
+      "source_slice": "N2777",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        Core.settings.put(\"lastloadout-\" + block.name, schem.file == null ? \"\" : schem.file.nameWithoutExtension());",
+          "rule": "Settings put descriptor.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_loadout_schematic_state"
+          ]
+        },
+        "key": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        Core.settings.put(\"lastloadout-\" + block.name, schem.file == null ? \"\" : schem.file.nameWithoutExtension());",
+          "rule": "Settings key built in GD.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_loadout_schematic_state"
+          ]
+        },
+        "value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        Core.settings.put(\"lastloadout-\" + block.name, schem.file == null ? \"\" : schem.file.nameWithoutExtension());",
+          "rule": "Settings value.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_loadout_schematic_state"
+          ]
+        },
+        "last_loadout": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        lastLoadout = schem;",
+          "rule": "Schematic identity.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_loadout_schematic_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseUpdateLoadoutSchematicProof",
+      "rule": "Source-backed Universe.updateLoadout(CoreBlock, Schematic) state."
+    },
+    "source_universe_load_state_input": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_load_state",
+      "source_slice": "N2777",
+      "keys": {
+        "settings_utimei": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        seconds = Core.settings.getInt(\"utimei\");",
+          "rule": "utimei setting value.",
+          "used_by": [
+            "SourceUniverseState.source_universe_load_state"
+          ]
+        },
+        "settings_turn": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        turn = Core.settings.getInt(\"turn\");",
+          "rule": "turn setting value.",
+          "used_by": [
+            "SourceUniverseState.source_universe_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseLoadProof",
+      "rule": "Source-backed Universe.load() state."
+    },
+    "source_universe_load_state_result": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_load_state",
+      "source_slice": "N2777",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        seconds = Core.settings.getInt(\"utimei\");",
+          "rule": "Settings get descriptors.",
+          "used_by": [
+            "SourceUniverseState.source_universe_load_state"
+          ]
+        },
+        "seconds": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        seconds = Core.settings.getInt(\"utimei\");",
+          "rule": "seconds after.",
+          "used_by": [
+            "SourceUniverseState.source_universe_load_state"
+          ]
+        },
+        "turn": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        turn = Core.settings.getInt(\"turn\");",
+          "rule": "turn after.",
+          "used_by": [
+            "SourceUniverseState.source_universe_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseLoadProof",
+      "rule": "Source-backed Universe.load() state."
     }
   },
   "version": 1
