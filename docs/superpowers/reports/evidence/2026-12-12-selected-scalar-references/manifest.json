@@ -1,0 +1,99 @@
+{
+  "updated_at": "2026-12-11T17:08:10.612013+00:00",
+  "base": "90b0253a244a41b2606a925207139dcb0113780f",
+  "integrated_main": "248c1c43d493fd24af197adab3333bbaf545688a",
+  "selected_tests": 8,
+  "scalar_vectors": 26,
+  "scalar_pairs": 343,
+  "native_flags": 30,
+  "native_mcp": true,
+  "validators": true,
+  "register_verify": true,
+  "warning_scope": [
+    "name",
+    "id",
+    "constant"
+  ],
+  "errors": 0,
+  "source_method_credit": 0,
+  "full_gate": false,
+  "published": false,
+  "source_hashes": {
+    "godot-mindustry/src/generated/source_symbol_registry.json": "33e04c6c9b8275c4e725f9206e800fc6ea905b824313e84af52e108b9c2bd4d1",
+    "godot-mindustry/src/generated/value_dispatch/JavaEqualsCohort.gd": "503965c0c3d9b65f3f43562f87a7186431301b24217f9e1c26ffb7bf1ce09b8a",
+    "godot-mindustry/src/runtime/java_references/IntegerReference.gd": "870ff8d707b8694cf98d77da316f7bc2c467596da54bb906d852885945b9d7c6",
+    "godot-mindustry/src/runtime/java_references/LongReference.gd": "4f427f7c5a41d3be35dc46cfc5d244b0e1b29d6d6839f0412ce59a2f57e09c63",
+    "godot-mindustry/src/runtime/java_references/BooleanReference.gd": "2bbff96611feec664e9a462d3c100d0698a6c7f13efa3789dac993fa43ab7741",
+    "godot-mindustry/tools/runtime_proofs/JavaScalarReferencesProof.gd": "582ae37dcfc06b30238c532ef3a43283a565cdb657b91b24ae1698e5829fc410",
+    "godot-mindustry/tools/runtime_proofs/JavaScalarReferencesNativeProof.gd": "5d609c057bfe943149cf17bfb8599f252891d8dbff63ef051cac04fe6f2cd3ba",
+    "godot-mindustry/tools/runtime_proofs/JavaScalarReferencesNativeProof.tscn": "6518014565a3242fe5bc0a217f248c8b9dce9e94ac3a80b62456b885d605485b",
+    "tools/mindustry_godot_transpiler/fixtures/jdk17_selected_scalar_references/Integer.java": "340bb9c7efed986dbc12dfaee9488052de07d48640aa5020e2bbb302a8408ee1",
+    "tools/mindustry_godot_transpiler/fixtures/jdk17_selected_scalar_references/Long.java": "5eac0a18854cc07fa530a6a41d8bcefba46ec576310dccd915e1fec96c603e28",
+    "tools/mindustry_godot_transpiler/fixtures/jdk17_selected_scalar_references/Boolean.java": "98ccfbdf51b8504de5fb887bf7047a19e1e404f7b20055f9d6c9e0fab8677511",
+    "tools/mindustry_godot_transpiler/mindustry_port/scalar_references.py": "44edd6af23a44b8824a07ec5b0829bf94273dd9dd05568cb445c4a32d129cbc7",
+    "tools/mindustry_godot_transpiler/mindustry_port/object_reference_cohorts.py": "8a4bd9886722cdadf45228f79997e272de44af24c07c6406632d441e1014c804",
+    "tools/mindustry_godot_transpiler/register_java_scalar_references.py": "d31aa48087cc75bf9e04743791c7e494471baf60a757bc3d9d28c59efc05593f",
+    "tools/mindustry_godot_transpiler/register_java_equals_admission.py": "636a4cd99087d1b37cc6395affacc0dfb9c06d3aa82d5f31e94a93a2a0968685",
+    "tools/mindustry_godot_transpiler/tests/test_java_scalar_references.py": "5c39c60fc1220244163496c14162a7d1ee1c3d18a0379bd6f2793a97f12e8337",
+    "tools/mindustry_godot_transpiler/tests/test_java_equals_admission.py": "d9b6a5c4a49a70dbe1d23bc7beea7d753bc95f2c5a284688281e30759ebdfe95"
+  },
+  "archive_sha256": "cf0ab23bc6dc3ea96973cfdea6691f027fb0eda3750748ed055c6014c8b1e1ee",
+  "members": {
+    "Boolean.java": {
+      "bytes": 13464,
+      "sha256": "98ccfbdf51b8504de5fb887bf7047a19e1e404f7b20055f9d6c9e0fab8677511"
+    },
+    "Integer.java": {
+      "bytes": 73833,
+      "sha256": "340bb9c7efed986dbc12dfaee9488052de07d48640aa5020e2bbb302a8408ee1"
+    },
+    "Long.java": {
+      "bytes": 81149,
+      "sha256": "5eac0a18854cc07fa530a6a41d8bcefba46ec576310dccd915e1fec96c603e28"
+    },
+    "component-acceptance.json": {
+      "bytes": 3032,
+      "sha256": "a70dea9aa58b9f9b49ccac8570d3638594c0d39a6c53a8cd0429807dac141021"
+    },
+    "initial-red/anonymous-final-constructor-stderr.log": {
+      "bytes": 2385,
+      "sha256": "77cfa6d9475aa0b598010330ec1ed6e5defaca92fa5c7061677177b5d3bc595d"
+    },
+    "initial-red/anonymous-final-constructor-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "initial-red/result.json": {
+      "bytes": 1293,
+      "sha256": "7abfdd9e816f3bd4533867adc4753da3b0d9a151d1c6cc1636a4c26f6f4d109b"
+    },
+    "initial-red/scalar-stderr.log": {
+      "bytes": 11666,
+      "sha256": "00023dec472be8d00b93f9dbc1524c4faa439a5b4aad830537574393a790dd34"
+    },
+    "initial-red/scalar-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "initial-red/test_java_boxed_float_references.py": {
+      "bytes": 11041,
+      "sha256": "47a721e06069ebb581533e3d35f3e99ea0c717368ef0f9f08709b1f9583cc17e"
+    },
+    "initial-red/test_java_scalar_references.py": {
+      "bytes": 67000,
+      "sha256": "5c39c60fc1220244163496c14162a7d1ee1c3d18a0379bd6f2793a97f12e8337"
+    },
+    "native-mcp-transcript.json": {
+      "bytes": 233354,
+      "sha256": "df789d6fe2fddc4d24897263ee99eadaa77a623846520989289acaa343c525d1"
+    },
+    "source-ssot-oracle-preflight.json": {
+      "bytes": 12218,
+      "sha256": "1390442dba2b4b6fbe9476978d52ae04c1d12c4554b507000fe7fb38937e1423"
+    },
+    "validators/equals-admission-six-validators.json": {
+      "bytes": 73388,
+      "sha256": "a261f9a933f0c18cba9cf484f82c05d30134fc7a06e37239cc25757fa5fb4788"
+    }
+  }
+}

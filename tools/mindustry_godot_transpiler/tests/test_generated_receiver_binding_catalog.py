@@ -10,6 +10,17 @@ RESOURCE='res://src/generated/classes/mindustry/entities/Damage/Collided.gd'
 
 
 class GeneratedReceiverBindingCatalogTests(unittest.TestCase):
+    def test_emitted_manifest_covers_actual_registry_including_nested_receivers(self):
+        generated=ROOT/'godot-mindustry/src/generated'
+        text=(generated/'GeneratedClassRegistry.gd').read_text(encoding='utf8')
+        classes=json.loads(next(line.split(' := ',1)[1] for line in text.splitlines() if line.startswith('const CLASSES := ')))
+        paths=[entry['gdscript_path'].removeprefix('res://src/generated/classes/') for entry in classes]
+        emitted=json.loads((generated/'emitted_classes.json').read_text(encoding='utf8'))
+        self.assertEqual(emitted['files'],paths)
+        self.assertEqual(emitted['emitted_file_count'],len(paths))
+        for path in ['mindustry/logic/LExecutor/SetI.gd','mindustry/entities/pattern/ShootPattern/BulletHandler.gd']:
+            self.assertIn(path,emitted['files'])
+
     def test_declared_binding_rejects_each_identity_or_abi_drift(self):
         from mindustry_port.generated_bindings import validate_generated_bindings
         from register_c08_damage_collided_set import method_symbol

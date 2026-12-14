@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from mindustry_port.emitter import emit_gdscript_classes
+from lvar_value_compatibility_fixture import without_lvar_value_abi
 
 ROOT = Path(__file__).resolve().parents[3]
 RELATIVE = Path("mindustry/logic/LVar.gd")
@@ -22,12 +23,19 @@ def emit(root, source):
 class C08LVarNumericAccessorsTests(unittest.TestCase):
     def test_all_previous_lvar_bytes_preserved_after_only_three_wrappers_removed(self):
         current = (ROOT / "godot-mindustry/src/generated/classes" / RELATIVE).read_text(encoding="utf8")
+        current = without_lvar_value_abi(self, current)
         for name, (index, result) in NEW.items():
             declaration = f"func java_method_{name}_{index}(_args: Array = []) -> {result}:"
             self.assertIn(declaration, current)
             current, count = re.subn(r"(?ms)^func java_method_" + name + "_" + str(index) + r"\([^\n]*\n.*?(?=^(?:static )?func |\Z)",
                                     f"func java_method_{name}_{index}(_args: Array = []) -> Variant:\n\treturn null\n\n", current, count=1)
             self.assertEqual(count, 1)
+        # N3018 independently pins all preceding bytes, including these three
+        # numeric bodies. Restore only its newly selected stub for this older hash.
+        current, count = re.subn(r"(?ms)^func java_method_set_14\([^\n]*\n.*?(?=^(?:static )?func |\Z)",
+                                "func java_method_set_14(_args: Array = []) -> Variant:\n\treturn null\n\n",
+                                current, count=1)
+        self.assertEqual(count, 1)
         self.assertEqual(hashlib.sha256(current.encode()).hexdigest(), BASELINE)
 
     def test_regeneration_is_byte_deterministic_and_matches_selected_resource(self):

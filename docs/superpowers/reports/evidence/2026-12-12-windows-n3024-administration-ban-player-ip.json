@@ -1,0 +1,21 @@
+{
+  "slice": "N3024",
+  "method": "Administration.banPlayerIP(String)",
+  "tested_source": "75999dbd29f74d5ae654ae4cb10e25f16f138bd8",
+  "engine": "4.6.2.stable.official.71f334935",
+  "tests": 3,
+  "subtests": 8,
+  "passed": true,
+  "matches": true,
+  "runtime_errors": [],
+  "port_7777": "free before run and released after",
+  "proof_flags": [
+    "duplicate_returns_false",
+    "matching_infos_banned",
+    "new_ip_saved",
+    "event_fired",
+    "state_identity",
+    "registry_valid",
+    "one_headquarter_per_ssot"
+  ]
+}

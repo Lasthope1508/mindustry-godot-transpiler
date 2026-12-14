@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"output\": [\n    \"Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org\\r\",\n    \"\",\n    \"\\r\",\n    \"\",\n    \"[MCP Runtime] Server listening on port 7777\\r\",\n    \"\",\n    \"[MCP Runtime] Autoload ready, server starting on port 7777\\r\",\n    \"\",\n    \"C_08_ADMINISTRATION_UNBAN_PLAYER_IP_PROOF {\\\"absent_no_save_event\\\":true,\\\"all_matching_infos_cleared\\\":true,\\\"array_identity\\\":true,\\\"case_sensitive_nonmatch\\\":true,\\\"found_return\\\":true,\\\"found_saves_and_event_marker\\\":true,\\\"history_match_found_even_if_not_banned\\\":true,\\\"matches\\\":true,\\\"one_headquarter_per_ssot\\\":true,\\\"only_first_duplicate_removed\\\":true,\\\"other_fields_preserved\\\":true,\\\"prior_modified_preserved\\\":true,\\\"registry_valid\\\":true,\\\"state_identity\\\":true}\\r\",\n    \"\"\n  ],\n  \"errors\": [\n    \"WARNING: Values of the ternary operator are not mutually compatible.\\r\",\n    \"\",\n    \"   at: GDScript::reload (res://src/game/SourceAdministrationState.gd:341)\\r\",\n    \"\",\n    \"WARNING: The variable \\\"j\\\" is declared below in the parent block.\\r\",\n    \"\",\n    \"   at: GDScript::reload (res://src/game/SourceAdministrationState.gd:506)\\r\",\n    \"\"\n  ]\n}"
+    }
+  ]
+}

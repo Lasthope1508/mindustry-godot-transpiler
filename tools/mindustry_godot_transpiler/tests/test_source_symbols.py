@@ -56,12 +56,15 @@ class SourceSymbolRegistryTests(unittest.TestCase):
         content_registry = source_ssot.load_json(ROOT / "godot-mindustry", "content_registry")
         self.assertEqual(content_registry["counts"]["blocks"], len(content_registry["blocks"]))
         emitted = source_ssot.load_json(ROOT / "godot-mindustry", "emitted_classes")
-        # 801 top-level source classes plus independent static nested
-        # Damage.Collided and LogicBlock.LogicLink; source files stay 801.
-        self.assertEqual(emitted["emitted_file_count"], 803)
-        self.assertEqual(len(emitted["files"]), 803)
+        # 801 top-level source classes plus four source-backed nested types:
+        # Damage.Collided, LogicBlock.LogicLink, LExecutor.SetI and
+        # ShootPattern.BulletHandler; source files stay 801.
+        self.assertEqual(emitted["emitted_file_count"], 805)
+        self.assertEqual(len(emitted["files"]), 805)
         self.assertIn("mindustry/entities/Damage/Collided.gd", emitted["files"])
         self.assertIn("mindustry/world/blocks/logic/LogicBlock/LogicLink.gd", emitted["files"])
+        self.assertIn("mindustry/logic/LExecutor/SetI.gd", emitted["files"])
+        self.assertIn("mindustry/entities/pattern/ShootPattern/BulletHandler.gd", emitted["files"])
         self.assertEqual(len(source_ssot.load_json(ROOT / "godot-mindustry", "port_report")["unsupported_features"]), 6986)
         self.assertIn("consumer_slices", source_ssot.registered_module_names(ROOT / "godot-mindustry"))
 
@@ -3177,7 +3180,46 @@ class SourceSymbolRegistryTests(unittest.TestCase):
 
         shoot_pattern_contracts = source_ssot.load_registered_json(ROOT / "godot-mindustry", "shoot_pattern_api_contracts")["contracts"]
         canonical_contracts = source_ssot.load_registered_json(ROOT / "godot-mindustry", "api_contracts")["contracts"]
-        expected_contract_owners = {entry["godot_owner"] for entry in shoot_pattern_slices.values()}
+        canonical_symbols = source_ssot.load_registered_json(ROOT / "godot-mindustry", "registry")["symbols"]
+        expected_contract_owners = set()
+        generated_symbols = {}
+        # Dictionary API contracts and actual generated receivers have distinct
+        # canonical surfaces. Account for every ledger owner on its surface;
+        # an unknown owner must fail rather than disappear from the mirror.
+        for slice_id, entry in shoot_pattern_slices.items():
+            for owner in entry["godot_owner"].split("; "):
+                with self.subTest(slice_id=slice_id, owner=owner):
+                    if owner in canonical_contracts:
+                        contract = canonical_contracts[owner]
+                        self.assertEqual(contract["java_source"], entry["java_source"])
+                        self.assertEqual(contract["source_slice"], slice_id)
+                        expected_contract_owners.add(owner)
+                    else:
+                        matches = {
+                            name: canonical_symbols[name]
+                            for name in entry["source_symbols"]
+                            if canonical_symbols[name]["godot_owner"] == owner
+                            and "generated_binding" in canonical_symbols[name]
+                        }
+                        self.assertEqual(len(matches), 1, f"Unbound generated owner: {owner}")
+                        for name, record in matches.items():
+                            self.assertEqual(record["source_slice"], slice_id)
+                            self.assertEqual(record["java_source"], entry["java_source"])
+                            self.assertEqual(owner.rsplit(".", 1)[-1], record["generated_binding"]["method"])
+                            generated_symbols[name] = record
+        self.assertEqual(set(generated_symbols), {
+            name
+            for entry in shoot_pattern_slices.values()
+            for name in entry["source_symbols"]
+            if "generated_binding" in canonical_symbols[name]
+        })
+        from mindustry_port.generated_bindings import validate_generated_bindings
+
+        binding_report = validate_generated_bindings(
+            ROOT / "godot-mindustry", {"symbols": generated_symbols}
+        )
+        self.assertEqual(binding_report["errors"], [])
+        self.assertEqual(binding_report["validated_methods"], len(generated_symbols))
         self.assertEqual(set(shoot_pattern_contracts), expected_contract_owners)
         for owner in sorted(expected_contract_owners):
             with self.subTest(owner=owner):

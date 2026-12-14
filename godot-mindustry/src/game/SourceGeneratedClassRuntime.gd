@@ -16,6 +16,9 @@ static func _empty_load_state() -> Dictionary:
 	}
 
 static func _new_inspection_instance(script: Variant) -> Variant:
+	# A source interface has no inspection instance; use its actual implementer.
+	if script is GDScript and script.is_abstract():
+		return null
 	# Source-valid required constructor probe, not live logic-link allocation.
 	if script.resource_path == "res://src/generated/classes/mindustry/world/blocks/logic/LogicBlock/LogicLink.gd":
 		return script.new(0, 0, null, false)
@@ -35,6 +38,9 @@ static func _load_entry_into_state(state: Dictionary, entry: Dictionary, key: St
 	state["scripts"][key] = script
 	if expose_track_name:
 		state["class_names"].append(track_name)
+	# Loading an abstract interface is successful; allocating one is not Java.
+	if script is GDScript and script.is_abstract():
+		return
 	var instance = _new_inspection_instance(script)
 	if instance == null:
 		state["instance_failures"].append(key)

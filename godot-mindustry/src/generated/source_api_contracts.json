@@ -130168,6 +130168,160 @@
       ],
       "runtime_proof": "/root/C08NetClientResetProof",
       "rule": "Source-backed NetClient.reset() state from NetClient.java."
+    },
+    "SourceAdministrationState.source_administration_force_save_state": {
+      "status": "active",
+      "source_slice": "N3023",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.forceSave()",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_force_save_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "modified",
+        "persisted"
+      ],
+      "tests": [
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
+      ],
+      "runtime_proof": "/root/C08AdministrationForceSaveProof",
+      "rule": "Source-backed Administration.forceSave() state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_ban_player_ip_state": {
+      "status": "active",
+      "source_slice": "N3024",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.banPlayerIP(String)",
+      "params": [
+        {
+          "name": "ip",
+          "type": "String",
+          "schema": "source_administration_ban_player_ip_input.ip"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_ban_player_ip_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "modified",
+        "banned",
+        "event_fired"
+      ],
+      "tests": [
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerIpProof",
+      "rule": "Source-backed Administration.banPlayerIP(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_ban_player_id_state": {
+      "status": "active",
+      "source_slice": "N3025",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.banPlayerID(String)",
+      "params": [
+        {
+          "name": "id",
+          "type": "String",
+          "schema": "source_administration_ban_player_id_input.id"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_ban_player_id_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "modified",
+        "banned",
+        "event_fired"
+      ],
+      "tests": [
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
+      ],
+      "runtime_proof": "/root/C08AdministrationBanPlayerIdProof",
+      "rule": "Source-backed Administration.banPlayerID(String) state from Administration.java."
+    },
+    "SourceAdministrationState.source_administration_unban_player_ip_state": {
+      "status": "active",
+      "source_slice": "N3026",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.unbanPlayerIP(String)",
+      "params": [
+        {
+          "name": "ip",
+          "type": "String",
+          "schema": "source_administration_unban_player_ip_input.ip"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_unban_player_ip_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "modified",
+        "unbanned",
+        "event_fired"
+      ],
+      "tests": [
+        "test_registration",
+        "test_source_authority",
+        "test_actual_godot"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIpProof",
+      "rule": "State adapter only; generated receiver and live Events.fire are deferred."
+    },
+    "SourceAdministrationState.source_administration_unban_player_id_state": {
+      "status": "active",
+      "source_slice": "N3027",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "source_method": "Administration.unbanPlayerID(String)",
+      "params": [
+        {
+          "name": "id",
+          "type": "String",
+          "schema": "source_administration_unban_player_id_input.id"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_administration_unban_player_id_input.state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "modified",
+        "unbanned",
+        "event_fired"
+      ],
+      "tests": [
+        "test_registration",
+        "test_source_authority",
+        "test_actual_godot"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIdProof",
+      "rule": "State adapter only; generated receiver and live Events.fire are deferred."
     }
   },
   "policy": {

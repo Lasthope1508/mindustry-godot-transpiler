@@ -741,6 +741,47 @@ static func source_administration_save_state(state: Dictionary) -> Dictionary:
 	state["modified"] = true
 	return {"state": state, "modified": true}
 
+# Administration.forceSave() (Administration.java:474-484): settings are
+# written only when both modified and loaded are true, then modified is reset.
+# The settings backend is outside this pure state adapter; persisted reports
+# that the guarded write branch was taken while preserving the source fields.
+static func source_administration_force_save_state(state: Dictionary) -> Dictionary:
+	var persisted := bool(state.get("modified", false)) and bool(state.get("loaded", false))
+	if persisted:
+		state["modified"] = false
+	return {"state": state, "modified": bool(state.get("modified", false)), "persisted": persisted}
+
+# Administration.banPlayerIP(String) (Administration.java:224-239): an
+# already-banned IP returns false without saving; otherwise every PlayerInfo
+# that has used the IP is marked banned, the IP is appended, save() marks the
+# state modified, and the source ban event is represented by event_fired.
+static func source_administration_ban_player_ip_state(ip: String, state: Dictionary) -> Dictionary:
+	var banned_ips: Array = state.get("banned_ips", [])
+	if banned_ips.has(ip):
+		return {"state": state, "modified": bool(state.get("modified", false)), "banned": false, "event_fired": false}
+	var player_info: Dictionary = state.get("player_info", {})
+	for key in player_info:
+		var info: Dictionary = player_info[key]
+		var ips: Array = info.get("ips", [])
+		if ips.has(ip):
+			info["banned"] = true
+	banned_ips.append(ip)
+	state["banned_ips"] = banned_ips
+	source_administration_save_state(state)
+	return {"state": state, "modified": true, "banned": true, "event_fired": true}
+
+# Administration.banPlayerID(String) (Administration.java:241-253): an
+# already-banned player returns false; otherwise getCreateInfo creates an
+# absent PlayerInfo, marks it banned, saves and fires the source ban event.
+static func source_administration_ban_player_id_state(id: String, state: Dictionary) -> Dictionary:
+	var player_info: Dictionary = state.get("player_info", {})
+	if player_info.has(id) and bool(player_info[id].get("banned", false)):
+		return {"state": state, "modified": bool(state.get("modified", false)), "banned": false, "event_fired": false}
+	var info := _administration_get_create_info(state, id)
+	info["banned"] = true
+	source_administration_save_state(state)
+	return {"state": state, "modified": true, "banned": true, "event_fired": true}
+
 # Administration player-info transforms (N2696,
 # C8-33 SLOT-B9). Frame extends the N2695 state
 # Dictionary with whitelist: Array and
@@ -864,3 +905,34 @@ static func source_administration_get_create_info_state(id: String, state: Dicti
 	var created: bool = not player_info.has(id)
 	var info := _administration_get_create_info(state, id)
 	return {"state": state, "modified": state.get("modified", false), "info": info, "created": created}
+
+# Administration.java:256-276. State projection only: event_fired describes
+# PlayerIpUnbanEvent; generated dispatch and live Events.fire remain open.
+# Seq.remove(ip, false) removes the first equal occurrence, preserving aliases.
+static func source_administration_unban_player_ip_state(ip: String, state: Dictionary) -> Dictionary:
+	var banned_ips: Array = state["banned_ips"]
+	var found: bool = banned_ips.has(ip)
+	var player_info: Dictionary = state["player_info"]
+	for info: Dictionary in player_info.values():
+		if Array(info["ips"]).has(ip):
+			info["banned"] = false
+			found = true
+	banned_ips.erase(ip)
+	if found:
+		source_administration_save_state(state)
+	return {"state": state, "modified": state["modified"], "unbanned": found, "event_fired": found}
+
+# Administration.java:279-291. getCreateInfo runs before the guard, so a
+# missing ID is created/saved even when this method returns false.
+# Arc Seq.removeAll removes ONE match for EACH element of info.ips.
+# Event player lookup and live dispatch remain open (zero method credit).
+static func source_administration_unban_player_id_state(id: String, state: Dictionary) -> Dictionary:
+	var info: Dictionary = _administration_get_create_info(state, id)
+	if not info.get("banned", false):
+		return {"state": state, "modified": state["modified"], "unbanned": false, "event_fired": false}
+	info["banned"] = false
+	var banned_ips: Array = state["banned_ips"]
+	for ip in info["ips"]:
+		banned_ips.erase(ip)
+	source_administration_save_state(state)
+	return {"state": state, "modified": state["modified"], "unbanned": true, "event_fired": true}

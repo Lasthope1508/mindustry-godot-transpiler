@@ -170,3 +170,17 @@ N3011 integration on main `6fa907dcae5e52f4b4519b00745bb75868f07c65`: selected40
 Actual generated Block.offset storage prerequisite0credit and BuildPlan.drawx/drawy2methods. Full7629/176chunks zero failures/errors/skips, GUI/MCP56 errors0/stopped, targeted146 (110 legacy Block), wiring32+250/sixvalidators PASS. Initial full2400/10errors, exact failed sources, route-regression RED/GREEN, fixture/infrastructure failures and true rounding-sensitivity RED retained. Fresh full starts zero old cache; native proof reused only by exact generated/proof byte identity. Canonical12924/2042/2078/3898; old entries/order preserved. See `../reports/2026-12-06-c08-build-plan-generated-position.md`. Next: getX/getY same-receiver virtual dispatch after fresh source/ownership/main checks; no next N allocated. Constructors/live callers/wider gameplay remain open; schedule PAUSED.
 
 N3012 additive integration on main `d9947463e67673f86d45eb6e69ec9e6362d2d53d`: selected188 static (110 legacy +30 own/neighbor +48 incoming) and six canonical validators PASS, errors/failures/skips0; source context4,729 files unchanged. Measured census7,693 is not a full7,693 claim. Original full7,629/basec505/nativeGUI56 and initial fullRED2400/10errors remain separate. Incoming N2594/N2595/N2596/N2597 Linux attestations accepted; no duplicate OS run. Canonical12967/2046/2098/3925; only two N3012 source methods credited. Constructors/getX/getY/live callers/wider gameplay and inherited VM numeric review remain open.
+
+## Published batch and integration candidate N3018–N3022 (2026-12-10)
+
+Five previously unclaimed actual source methods; N734 dependency integrations
+retain zero duplicate credit. Accepted main86aa source a33b3b49e was published
+at b2bbe539b in own draft PR #52. The new frozen candidate `2cb23265e18ca2770161a33287263756c452bcc2`
+integrates main `46d47f999468d73b6ef6b5a804dbbcf1fb3603fa` and passes **9,669/9,669 tests in
+197 chunks, 0 failures/errors/skips**, with all **6,739 frozen files unchanged**
+and the separate **805-resource mirror** passing. Matching native GUI/MCP
+evidence remains **628 cases / 115 true flags**; source credits [1,1,0,1,2].
+This documentation/evidence update prepares publication; actual publication
+head is recorded by PR #52. Remote main at terminal audit was `04c2f471b7e272577c5244cf946df8552aa1ae8d`. That newer main is outside this gate claim; integration and matching validation remain required before merge. This does not close the 3,481-method
+gameplay scope or accepted net Tier C work. Schedule remains PAUSED; manual
+work continues. See `../reports/2026-12-08-windows-n3018-n3022-final-batch.md`.

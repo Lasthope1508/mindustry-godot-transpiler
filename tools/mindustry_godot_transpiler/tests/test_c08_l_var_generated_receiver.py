@@ -10,6 +10,7 @@ import unittest
 from pathlib import Path
 
 from mindustry_port.emitter import emit_gdscript_classes
+from lvar_value_compatibility_fixture import without_lvar_value_abi
 
 ROOT = Path(__file__).resolve().parents[3]
 GENERATED = ROOT / 'godot-mindustry/src/generated'
@@ -107,10 +108,11 @@ class C08LVarGeneratedReceiverTests(unittest.TestCase):
             self.assertEqual(result['failures'], again['failures'])
             self.assertEqual((left / RELATIVE).read_bytes(), (right / RELATIVE).read_bytes())
             self.assertEqual((left / RELATIVE).read_text(encoding='utf8'), current)
-        # Later N3017 wrappers are independently pinned against this slice by
-        # test_c08_l_var_numeric_accessors. Normalize only those later bodies
+        current = without_lvar_value_abi(self, current)
+        # Later N3017/N3018 wrappers are independently pinned against this slice
+        # by their numeric-accessor/set preservation tests. Normalize later bodies
         # before this unchanged historical hash/credit assertion.
-        for name, index in {'numf': 6, 'numfOrNan': 8, 'numi': 9}.items():
+        for name, index in {'numf': 6, 'numfOrNan': 8, 'numi': 9, 'set': 14}.items():
             current, count = re.subn(r'(?ms)^func java_method_' + name + '_' + str(index) + r'\([^\n]*\n.*?(?=^(?:static )?func |\Z)',
                                     f'func java_method_{name}_{index}(_args: Array = []) -> Variant:\n\treturn null\n\n', current, count=1)
             self.assertEqual(count, 1)
