@@ -293993,6 +293993,902 @@
         "test_reference_graph_and_actual_c08_content_parser_get_json"
       ],
       "runtime_proof": "/root/C08ContentParserGetJsonProof"
+    },
+    "source_content_loader_create_mod_content_state_input.mods_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_create_mod_content_state",
+      "godot_symbol": "source_content_loader_create_mod_content_state_input.mods_present",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.createModContent()",
+      "java_expr": "        if(mods != null){",
+      "rule": "Whether the mods field is non-null.",
+      "tests": [
+        "test_c08_content_loader_create_mod_content_registration",
+        "test_all_c08_content_loader_create_mod_content_input_evidence_is_exact",
+        "test_content_loader_create_mod_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_create_mod_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderCreateModContentProof"
+    },
+    "source_content_loader_create_mod_content_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_create_mod_content_state",
+      "godot_symbol": "source_content_loader_create_mod_content_state_result.ops",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.createModContent()",
+      "java_expr": "            mods.loadContent();",
+      "rule": "load_content delegate descriptor when mods present, else empty.",
+      "tests": [
+        "test_c08_content_loader_create_mod_content_registration",
+        "test_all_c08_content_loader_create_mod_content_input_evidence_is_exact",
+        "test_content_loader_create_mod_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_create_mod_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderCreateModContentProof"
+    },
+    "source_content_loader_create_mod_content_state_result.loaded": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_create_mod_content_state",
+      "godot_symbol": "source_content_loader_create_mod_content_state_result.loaded",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.createModContent()",
+      "java_expr": "            mods.loadContent();",
+      "rule": "True exactly when the delegate ran.",
+      "tests": [
+        "test_c08_content_loader_create_mod_content_registration",
+        "test_all_c08_content_loader_create_mod_content_input_evidence_is_exact",
+        "test_content_loader_create_mod_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_create_mod_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderCreateModContentProof"
+    },
+    "source_content_loader_init_state_input.logic_vars_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_init_state",
+      "godot_symbol": "source_content_loader_init_state_input.logic_vars_present",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.init()",
+      "java_expr": "        if(logicVars != null) logicVars.init();",
+      "rule": "Whether logicVars is non-null.",
+      "tests": [
+        "test_c08_content_loader_init_registration",
+        "test_all_c08_content_loader_init_input_evidence_is_exact",
+        "test_content_loader_init_state",
+        "test_reference_graph_and_actual_c08_content_loader_init"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderInitProof"
+    },
+    "source_content_loader_init_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_init_state",
+      "godot_symbol": "source_content_loader_init_state_result.ops",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.init()",
+      "java_expr": "        Events.fire(new ContentInitEvent());",
+      "rule": "Delegate/event descriptor ops in Java order.",
+      "tests": [
+        "test_c08_content_loader_init_registration",
+        "test_all_c08_content_loader_init_input_evidence_is_exact",
+        "test_content_loader_init_state",
+        "test_reference_graph_and_actual_c08_content_loader_init"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderInitProof"
+    },
+    "source_content_loader_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_load_state",
+      "godot_symbol": "source_content_loader_load_state_result.ops",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.load()",
+      "java_expr": "        initialize(Content::load);",
+      "rule": "initialize load_icon then load descriptor ops.",
+      "tests": [
+        "test_c08_content_loader_load_registration",
+        "test_all_c08_content_loader_load_input_evidence_is_exact",
+        "test_content_loader_load_state",
+        "test_reference_graph_and_actual_c08_content_loader_load"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderLoadProof"
+    },
+    "source_world_load_sector_state_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_state",
+      "godot_symbol": "source_world_load_sector_state_input.sector",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector)",
+      "java_expr": "    public void loadSector(Sector sector){",
+      "rule": "Sector descriptor, identity passthrough.",
+      "tests": [
+        "test_c08_world_load_sector_registration",
+        "test_all_c08_world_load_sector_input_evidence_is_exact",
+        "test_world_load_sector_state",
+        "test_reference_graph_and_actual_c08_world_load_sector"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorProof"
+    },
+    "source_world_load_sector_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_state",
+      "godot_symbol": "source_world_load_sector_state_result.ops",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector)",
+      "java_expr": "        loadSector(sector, new WorldParams());",
+      "rule": "load_sector_params delegate descriptor with new_world_params marker.",
+      "tests": [
+        "test_c08_world_load_sector_registration",
+        "test_all_c08_world_load_sector_input_evidence_is_exact",
+        "test_world_load_sector_state",
+        "test_reference_graph_and_actual_c08_world_load_sector"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorProof"
+    },
+    "source_world_load_sector_state_result.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_state",
+      "godot_symbol": "source_world_load_sector_state_result.sector",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector)",
+      "java_expr": "        loadSector(sector, new WorldParams());",
+      "rule": "The same sector descriptor.",
+      "tests": [
+        "test_c08_world_load_sector_registration",
+        "test_all_c08_world_load_sector_input_evidence_is_exact",
+        "test_world_load_sector_state",
+        "test_reference_graph_and_actual_c08_world_load_sector"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorProof"
+    },
+    "source_world_load_map_state_input.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_map_state",
+      "godot_symbol": "source_world_load_map_state_input.map",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadMap(Map)",
+      "java_expr": "    public void loadMap(Map map){",
+      "rule": "Map descriptor, identity passthrough.",
+      "tests": [
+        "test_c08_world_load_map_registration",
+        "test_all_c08_world_load_map_input_evidence_is_exact",
+        "test_world_load_map_state",
+        "test_reference_graph_and_actual_c08_world_load_map"
+      ],
+      "runtime_proof": "/root/C08WorldLoadMapProof"
+    },
+    "source_world_load_map_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_map_state",
+      "godot_symbol": "source_world_load_map_state_result.ops",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadMap(Map)",
+      "java_expr": "        loadMap(map, new Rules());",
+      "rule": "load_map_rules delegate descriptor with new_rules marker.",
+      "tests": [
+        "test_c08_world_load_map_registration",
+        "test_all_c08_world_load_map_input_evidence_is_exact",
+        "test_world_load_map_state",
+        "test_reference_graph_and_actual_c08_world_load_map"
+      ],
+      "runtime_proof": "/root/C08WorldLoadMapProof"
+    },
+    "source_world_load_map_state_result.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_map_state",
+      "godot_symbol": "source_world_load_map_state_result.map",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadMap(Map)",
+      "java_expr": "        loadMap(map, new Rules());",
+      "rule": "The same map descriptor.",
+      "tests": [
+        "test_c08_world_load_map_registration",
+        "test_all_c08_world_load_map_input_evidence_is_exact",
+        "test_world_load_map_state",
+        "test_reference_graph_and_actual_c08_world_load_map"
+      ],
+      "runtime_proof": "/root/C08WorldLoadMapProof"
+    },
+    "source_net_server_init_state_input.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_init_state",
+      "godot_symbol": "source_net_server_init_state_input.mods",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.init()",
+      "java_expr": "        mods.eachClass(mod -> mod.registerClientCommands(clientCommands));",
+      "rule": "Mod names in eachClass visited order.",
+      "tests": [
+        "test_c08_net_server_init_registration",
+        "test_all_c08_net_server_init_input_evidence_is_exact",
+        "test_net_server_init_state",
+        "test_reference_graph_and_actual_c08_net_server_init"
+      ],
+      "runtime_proof": "/root/C08NetServerInitProof"
+    },
+    "source_net_server_init_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_init_state",
+      "godot_symbol": "source_net_server_init_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.init()",
+      "java_expr": "        mods.eachClass(mod -> mod.registerClientCommands(clientCommands));",
+      "rule": "register_client_commands descriptor per mod, visited order.",
+      "tests": [
+        "test_c08_net_server_init_registration",
+        "test_all_c08_net_server_init_input_evidence_is_exact",
+        "test_net_server_init_state",
+        "test_reference_graph_and_actual_c08_net_server_init"
+      ],
+      "runtime_proof": "/root/C08NetServerInitProof"
+    },
+    "source_net_server_init_state_result.registered": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_init_state",
+      "godot_symbol": "source_net_server_init_state_result.registered",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.init()",
+      "java_expr": "        mods.eachClass(mod -> mod.registerClientCommands(clientCommands));",
+      "rule": "Mod names registered, visited order.",
+      "tests": [
+        "test_c08_net_server_init_registration",
+        "test_all_c08_net_server_init_input_evidence_is_exact",
+        "test_net_server_init_state",
+        "test_reference_graph_and_actual_c08_net_server_init"
+      ],
+      "runtime_proof": "/root/C08NetServerInitProof"
+    },
+    "source_mods_load_icons_state_input.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_icons_state",
+      "godot_symbol": "source_mods_load_icons_state_input.mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadIcons()",
+      "java_expr": "        for(LoadedMod mod : mods){",
+      "rule": "Mod names in mods visited order.",
+      "tests": [
+        "test_c08_mods_load_icons_registration",
+        "test_all_c08_mods_load_icons_input_evidence_is_exact",
+        "test_mods_load_icons_state",
+        "test_reference_graph_and_actual_c08_mods_load_icons"
+      ],
+      "runtime_proof": "/root/C08ModsLoadIconsProof"
+    },
+    "source_mods_load_icons_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_icons_state",
+      "godot_symbol": "source_mods_load_icons_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadIcons()",
+      "java_expr": "            loadIcon(mod);",
+      "rule": "load_icon descriptor per mod, visited order.",
+      "tests": [
+        "test_c08_mods_load_icons_registration",
+        "test_all_c08_mods_load_icons_input_evidence_is_exact",
+        "test_mods_load_icons_state",
+        "test_reference_graph_and_actual_c08_mods_load_icons"
+      ],
+      "runtime_proof": "/root/C08ModsLoadIconsProof"
+    },
+    "source_mods_load_icons_state_result.loaded": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_icons_state",
+      "godot_symbol": "source_mods_load_icons_state_result.loaded",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadIcons()",
+      "java_expr": "            loadIcon(mod);",
+      "rule": "Mod names visited, in order.",
+      "tests": [
+        "test_c08_mods_load_icons_registration",
+        "test_all_c08_mods_load_icons_input_evidence_is_exact",
+        "test_mods_load_icons_state",
+        "test_reference_graph_and_actual_c08_mods_load_icons"
+      ],
+      "runtime_proof": "/root/C08ModsLoadIconsProof"
+    },
+    "source_mods_load_icon_state_input.mod_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_icon_state",
+      "godot_symbol": "source_mods_load_icon_state_input.mod_name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadIcon(LoadedMod)",
+      "java_expr": "            Log.err(\"Failed to load icon for mod '@'.\", mod.name, t);",
+      "rule": "Mod name for the error message.",
+      "tests": [
+        "test_c08_mods_load_icon_registration",
+        "test_all_c08_mods_load_icon_input_evidence_is_exact",
+        "test_mods_load_icon_state",
+        "test_reference_graph_and_actual_c08_mods_load_icon"
+      ],
+      "runtime_proof": "/root/C08ModsLoadIconProof"
+    },
+    "source_mods_load_icon_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_icon_state",
+      "godot_symbol": "source_mods_load_icon_state_input.headless",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadIcon(LoadedMod)",
+      "java_expr": "        if(headless) return;",
+      "rule": "Headless flag, early return.",
+      "tests": [
+        "test_c08_mods_load_icon_registration",
+        "test_all_c08_mods_load_icon_input_evidence_is_exact",
+        "test_mods_load_icon_state",
+        "test_reference_graph_and_actual_c08_mods_load_icon"
+      ],
+      "runtime_proof": "/root/C08ModsLoadIconProof"
+    },
+    "source_mods_load_icon_state_input.icon_exists": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_icon_state",
+      "godot_symbol": "source_mods_load_icon_state_input.icon_exists",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadIcon(LoadedMod)",
+      "java_expr": "        Fi icon = mod.root.child(\"icon.png\");",
+      "rule": "Whether icon.png exists.",
+      "tests": [
+        "test_c08_mods_load_icon_registration",
+        "test_all_c08_mods_load_icon_input_evidence_is_exact",
+        "test_mods_load_icon_state",
+        "test_reference_graph_and_actual_c08_mods_load_icon"
+      ],
+      "runtime_proof": "/root/C08ModsLoadIconProof"
+    },
+    "source_mods_load_icon_state_input.preview_exists": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_icon_state",
+      "godot_symbol": "source_mods_load_icon_state_input.preview_exists",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadIcon(LoadedMod)",
+      "java_expr": "        if(!icon.exists()) icon = mod.root.child(\"preview.png\");",
+      "rule": "Whether preview.png exists.",
+      "tests": [
+        "test_c08_mods_load_icon_registration",
+        "test_all_c08_mods_load_icon_input_evidence_is_exact",
+        "test_mods_load_icon_state",
+        "test_reference_graph_and_actual_c08_mods_load_icon"
+      ],
+      "runtime_proof": "/root/C08ModsLoadIconProof"
+    },
+    "source_mods_load_icon_state_input.texture_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_icon_state",
+      "godot_symbol": "source_mods_load_icon_state_input.texture_throws",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadIcon(LoadedMod)",
+      "java_expr": "        }catch(Throwable t){",
+      "rule": "Whether new Texture(icon) throws.",
+      "tests": [
+        "test_c08_mods_load_icon_registration",
+        "test_all_c08_mods_load_icon_input_evidence_is_exact",
+        "test_mods_load_icon_state",
+        "test_reference_graph_and_actual_c08_mods_load_icon"
+      ],
+      "runtime_proof": "/root/C08ModsLoadIconProof"
+    },
+    "source_mods_load_icon_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_icon_state",
+      "godot_symbol": "source_mods_load_icon_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadIcon(LoadedMod)",
+      "java_expr": "            mod.iconTexture.setFilter(TextureFilter.linear);",
+      "rule": "Child/texture/filter descriptor ops in Java order.",
+      "tests": [
+        "test_c08_mods_load_icon_registration",
+        "test_all_c08_mods_load_icon_input_evidence_is_exact",
+        "test_mods_load_icon_state",
+        "test_reference_graph_and_actual_c08_mods_load_icon"
+      ],
+      "runtime_proof": "/root/C08ModsLoadIconProof"
+    },
+    "source_mods_load_icon_state_result.icon_texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_icon_state",
+      "godot_symbol": "source_mods_load_icon_state_result.icon_texture",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadIcon(LoadedMod)",
+      "java_expr": "            mod.iconTexture = new Texture(icon);",
+      "rule": "Chosen icon file name, or null.",
+      "tests": [
+        "test_c08_mods_load_icon_registration",
+        "test_all_c08_mods_load_icon_input_evidence_is_exact",
+        "test_mods_load_icon_state",
+        "test_reference_graph_and_actual_c08_mods_load_icon"
+      ],
+      "runtime_proof": "/root/C08ModsLoadIconProof"
+    },
+    "source_mods_load_icon_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_icon_state",
+      "godot_symbol": "source_mods_load_icon_state_result.error",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadIcon(LoadedMod)",
+      "java_expr": "            Log.err(\"Failed to load icon for mod '@'.\", mod.name, t);",
+      "rule": "Verbatim Log.err message, or null.",
+      "tests": [
+        "test_c08_mods_load_icon_registration",
+        "test_all_c08_mods_load_icon_input_evidence_is_exact",
+        "test_mods_load_icon_state",
+        "test_reference_graph_and_actual_c08_mods_load_icon"
+      ],
+      "runtime_proof": "/root/C08ModsLoadIconProof"
+    },
+    "source_mods_remove_mod_state_input.mod": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_remove_mod_state",
+      "godot_symbol": "source_mods_remove_mod_state_input.mod",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.removeMod(LoadedMod)",
+      "java_expr": "    public void removeMod(LoadedMod mod){",
+      "rule": "Mod descriptor with loader/android/cache/zip/file/state fields.",
+      "tests": [
+        "test_c08_mods_remove_mod_registration",
+        "test_all_c08_mods_remove_mod_input_evidence_is_exact",
+        "test_mods_remove_mod_state",
+        "test_reference_graph_and_actual_c08_mods_remove_mod"
+      ],
+      "runtime_proof": "/root/C08ModsRemoveModProof"
+    },
+    "source_mods_remove_mod_state_input.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_remove_mod_state",
+      "godot_symbol": "source_mods_remove_mod_state_input.mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.removeMod(LoadedMod)",
+      "java_expr": "        mods.remove(mod);",
+      "rule": "Mods identity list.",
+      "tests": [
+        "test_c08_mods_remove_mod_registration",
+        "test_all_c08_mods_remove_mod_input_evidence_is_exact",
+        "test_mods_remove_mod_state",
+        "test_reference_graph_and_actual_c08_mods_remove_mod"
+      ],
+      "runtime_proof": "/root/C08ModsRemoveModProof"
+    },
+    "source_mods_remove_mod_state_input.new_imports": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_remove_mod_state",
+      "godot_symbol": "source_mods_remove_mod_state_input.new_imports",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.removeMod(LoadedMod)",
+      "java_expr": "        newImports.remove(mod);",
+      "rule": "New-imports identity list.",
+      "tests": [
+        "test_c08_mods_remove_mod_registration",
+        "test_all_c08_mods_remove_mod_input_evidence_is_exact",
+        "test_mods_remove_mod_state",
+        "test_reference_graph_and_actual_c08_mods_remove_mod"
+      ],
+      "runtime_proof": "/root/C08ModsRemoveModProof"
+    },
+    "source_mods_remove_mod_state_input.requires_reload": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_remove_mod_state",
+      "godot_symbol": "source_mods_remove_mod_state_input.requires_reload",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.removeMod(LoadedMod)",
+      "java_expr": "            requiresReload = true;",
+      "rule": "requiresReload field before the call.",
+      "tests": [
+        "test_c08_mods_remove_mod_registration",
+        "test_all_c08_mods_remove_mod_input_evidence_is_exact",
+        "test_mods_remove_mod_state",
+        "test_reference_graph_and_actual_c08_mods_remove_mod"
+      ],
+      "runtime_proof": "/root/C08ModsRemoveModProof"
+    },
+    "source_mods_remove_mod_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_remove_mod_state",
+      "godot_symbol": "source_mods_remove_mod_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.removeMod(LoadedMod)",
+      "java_expr": "        mod.dispose();",
+      "rule": "Descriptor ops in Java order.",
+      "tests": [
+        "test_c08_mods_remove_mod_registration",
+        "test_all_c08_mods_remove_mod_input_evidence_is_exact",
+        "test_mods_remove_mod_state",
+        "test_reference_graph_and_actual_c08_mods_remove_mod"
+      ],
+      "runtime_proof": "/root/C08ModsRemoveModProof"
+    },
+    "source_mods_remove_mod_state_result.deleted": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_remove_mod_state",
+      "godot_symbol": "source_mods_remove_mod_state_result.deleted",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.removeMod(LoadedMod)",
+      "java_expr": "        boolean deleted = true;",
+      "rule": "Final deleted flag.",
+      "tests": [
+        "test_c08_mods_remove_mod_registration",
+        "test_all_c08_mods_remove_mod_input_evidence_is_exact",
+        "test_mods_remove_mod_state",
+        "test_reference_graph_and_actual_c08_mods_remove_mod"
+      ],
+      "runtime_proof": "/root/C08ModsRemoveModProof"
+    },
+    "source_mods_remove_mod_state_result.error_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_remove_mod_state",
+      "godot_symbol": "source_mods_remove_mod_state_result.error_message",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.removeMod(LoadedMod)",
+      "java_expr": "            ui.showErrorMessage(\"@mod.delete.error\");",
+      "rule": "\"@mod.delete.error\" or null.",
+      "tests": [
+        "test_c08_mods_remove_mod_registration",
+        "test_all_c08_mods_remove_mod_input_evidence_is_exact",
+        "test_mods_remove_mod_state",
+        "test_reference_graph_and_actual_c08_mods_remove_mod"
+      ],
+      "runtime_proof": "/root/C08ModsRemoveModProof"
+    },
+    "source_mods_remove_mod_state_result.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_remove_mod_state",
+      "godot_symbol": "source_mods_remove_mod_state_result.mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.removeMod(LoadedMod)",
+      "java_expr": "        mods.remove(mod);",
+      "rule": "Mods list after identity removal (unchanged on error return).",
+      "tests": [
+        "test_c08_mods_remove_mod_registration",
+        "test_all_c08_mods_remove_mod_input_evidence_is_exact",
+        "test_mods_remove_mod_state",
+        "test_reference_graph_and_actual_c08_mods_remove_mod"
+      ],
+      "runtime_proof": "/root/C08ModsRemoveModProof"
+    },
+    "source_mods_remove_mod_state_result.new_imports": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_remove_mod_state",
+      "godot_symbol": "source_mods_remove_mod_state_result.new_imports",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.removeMod(LoadedMod)",
+      "java_expr": "        newImports.remove(mod);",
+      "rule": "New-imports list after identity removal.",
+      "tests": [
+        "test_c08_mods_remove_mod_registration",
+        "test_all_c08_mods_remove_mod_input_evidence_is_exact",
+        "test_mods_remove_mod_state",
+        "test_reference_graph_and_actual_c08_mods_remove_mod"
+      ],
+      "runtime_proof": "/root/C08ModsRemoveModProof"
+    },
+    "source_mods_remove_mod_state_result.requires_reload": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_remove_mod_state",
+      "godot_symbol": "source_mods_remove_mod_state_result.requires_reload",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.removeMod(LoadedMod)",
+      "java_expr": "            requiresReload = true;",
+      "rule": "requiresReload after the call.",
+      "tests": [
+        "test_c08_mods_remove_mod_registration",
+        "test_all_c08_mods_remove_mod_input_evidence_is_exact",
+        "test_mods_remove_mod_state",
+        "test_reference_graph_and_actual_c08_mods_remove_mod"
+      ],
+      "runtime_proof": "/root/C08ModsRemoveModProof"
+    },
+    "source_mods_load_scripts_state_input.skip_mod_code": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_scripts_state",
+      "godot_symbol": "source_mods_load_scripts_state_input.skip_mod_code",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadScripts()",
+      "java_expr": "        if(skipModCode) return;",
+      "rule": "skipModCode flag, early return before try.",
+      "tests": [
+        "test_c08_mods_load_scripts_registration",
+        "test_all_c08_mods_load_scripts_input_evidence_is_exact",
+        "test_mods_load_scripts_state",
+        "test_reference_graph_and_actual_c08_mods_load_scripts"
+      ],
+      "runtime_proof": "/root/C08ModsLoadScriptsProof"
+    },
+    "source_mods_load_scripts_state_input.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_scripts_state",
+      "godot_symbol": "source_mods_load_scripts_state_input.mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadScripts()",
+      "java_expr": "            eachEnabled(mod -> {",
+      "rule": "Enabled mod descriptors in visited order.",
+      "tests": [
+        "test_c08_mods_load_scripts_registration",
+        "test_all_c08_mods_load_scripts_input_evidence_is_exact",
+        "test_mods_load_scripts_state",
+        "test_reference_graph_and_actual_c08_mods_load_scripts"
+      ],
+      "runtime_proof": "/root/C08ModsLoadScriptsProof"
+    },
+    "source_mods_load_scripts_state_input.scripts_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_scripts_state",
+      "godot_symbol": "source_mods_load_scripts_state_input.scripts_present",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadScripts()",
+      "java_expr": "                            if(scripts == null){",
+      "rule": "Whether scripts field is already created.",
+      "tests": [
+        "test_c08_mods_load_scripts_registration",
+        "test_all_c08_mods_load_scripts_input_evidence_is_exact",
+        "test_mods_load_scripts_state",
+        "test_reference_graph_and_actual_c08_mods_load_scripts"
+      ],
+      "runtime_proof": "/root/C08ModsLoadScriptsProof"
+    },
+    "source_mods_load_scripts_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_scripts_state",
+      "godot_symbol": "source_mods_load_scripts_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadScripts()",
+      "java_expr": "                            scripts.run(mod, main);",
+      "rule": "Descriptor ops in Java order, finally clear last.",
+      "tests": [
+        "test_c08_mods_load_scripts_registration",
+        "test_all_c08_mods_load_scripts_input_evidence_is_exact",
+        "test_mods_load_scripts_state",
+        "test_reference_graph_and_actual_c08_mods_load_scripts"
+      ],
+      "runtime_proof": "/root/C08ModsLoadScriptsProof"
+    },
+    "source_mods_load_scripts_state_result.scripts_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_scripts_state",
+      "godot_symbol": "source_mods_load_scripts_state_result.scripts_present",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadScripts()",
+      "java_expr": "                                scripts = platform.createScripts();",
+      "rule": "Scripts field created by end of call.",
+      "tests": [
+        "test_c08_mods_load_scripts_registration",
+        "test_all_c08_mods_load_scripts_input_evidence_is_exact",
+        "test_mods_load_scripts_state",
+        "test_reference_graph_and_actual_c08_mods_load_scripts"
+      ],
+      "runtime_proof": "/root/C08ModsLoadScriptsProof"
+    },
+    "source_mods_load_scripts_state_result.current_mod_cleared": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_scripts_state",
+      "godot_symbol": "source_mods_load_scripts_state_result.current_mod_cleared",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadScripts()",
+      "java_expr": "            content.setCurrentMod(null);",
+      "rule": "True when the finally clear ran (not on skip return).",
+      "tests": [
+        "test_c08_mods_load_scripts_registration",
+        "test_all_c08_mods_load_scripts_input_evidence_is_exact",
+        "test_mods_load_scripts_state",
+        "test_reference_graph_and_actual_c08_mods_load_scripts"
+      ],
+      "runtime_proof": "/root/C08ModsLoadScriptsProof"
+    },
+    "source_schematics_place_launch_loadout_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_place_launch_loadout_state",
+      "godot_symbol": "source_schematics_place_launch_loadout_state_input.x",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.placeLaunchLoadout(int, int)",
+      "java_expr": "    public static void placeLaunchLoadout(int x, int y){",
+      "rule": "Loadout x coordinate.",
+      "tests": [
+        "test_c08_schematics_place_launch_loadout_registration",
+        "test_all_c08_schematics_place_launch_loadout_input_evidence_is_exact",
+        "test_schematics_place_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLaunchLoadoutProof"
+    },
+    "source_schematics_place_launch_loadout_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_place_launch_loadout_state",
+      "godot_symbol": "source_schematics_place_launch_loadout_state_input.y",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.placeLaunchLoadout(int, int)",
+      "java_expr": "    public static void placeLaunchLoadout(int x, int y){",
+      "rule": "Loadout y coordinate.",
+      "tests": [
+        "test_c08_schematics_place_launch_loadout_registration",
+        "test_all_c08_schematics_place_launch_loadout_input_evidence_is_exact",
+        "test_schematics_place_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLaunchLoadoutProof"
+    },
+    "source_schematics_place_launch_loadout_state_input.last_loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_place_launch_loadout_state",
+      "godot_symbol": "source_schematics_place_launch_loadout_state_input.last_loadout",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.placeLaunchLoadout(int, int)",
+      "java_expr": "        placeLoadout(universe.getLastLoadout(), x, y, state.rules.defaultTeam);",
+      "rule": "Last loadout schematic descriptor.",
+      "tests": [
+        "test_c08_schematics_place_launch_loadout_registration",
+        "test_all_c08_schematics_place_launch_loadout_input_evidence_is_exact",
+        "test_schematics_place_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLaunchLoadoutProof"
+    },
+    "source_schematics_place_launch_loadout_state_input.default_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_place_launch_loadout_state",
+      "godot_symbol": "source_schematics_place_launch_loadout_state_input.default_team",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.placeLaunchLoadout(int, int)",
+      "java_expr": "        placeLoadout(universe.getLastLoadout(), x, y, state.rules.defaultTeam);",
+      "rule": "Rules default team descriptor.",
+      "tests": [
+        "test_c08_schematics_place_launch_loadout_registration",
+        "test_all_c08_schematics_place_launch_loadout_input_evidence_is_exact",
+        "test_schematics_place_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLaunchLoadoutProof"
+    },
+    "source_schematics_place_launch_loadout_state_input.build_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_place_launch_loadout_state",
+      "godot_symbol": "source_schematics_place_launch_loadout_state_input.build_present",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.placeLaunchLoadout(int, int)",
+      "java_expr": "        if(world.tile(x, y).build == null) throw new RuntimeException(\"No core at loadout coordinates!\");",
+      "rule": "Whether tile build is non-null.",
+      "tests": [
+        "test_c08_schematics_place_launch_loadout_registration",
+        "test_all_c08_schematics_place_launch_loadout_input_evidence_is_exact",
+        "test_schematics_place_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLaunchLoadoutProof"
+    },
+    "source_schematics_place_launch_loadout_state_input.launch_resources": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_place_launch_loadout_state",
+      "godot_symbol": "source_schematics_place_launch_loadout_state_input.launch_resources",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.placeLaunchLoadout(int, int)",
+      "java_expr": "        world.tile(x, y).build.items.add(universe.getLaunchResources());",
+      "rule": "Launch resources descriptor.",
+      "tests": [
+        "test_c08_schematics_place_launch_loadout_registration",
+        "test_all_c08_schematics_place_launch_loadout_input_evidence_is_exact",
+        "test_schematics_place_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLaunchLoadoutProof"
+    },
+    "source_schematics_place_launch_loadout_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_place_launch_loadout_state",
+      "godot_symbol": "source_schematics_place_launch_loadout_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.placeLaunchLoadout(int, int)",
+      "java_expr": "        world.tile(x, y).build.items.add(universe.getLaunchResources());",
+      "rule": "place_loadout then items_add descriptor ops.",
+      "tests": [
+        "test_c08_schematics_place_launch_loadout_registration",
+        "test_all_c08_schematics_place_launch_loadout_input_evidence_is_exact",
+        "test_schematics_place_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLaunchLoadoutProof"
+    },
+    "source_schematics_place_launch_loadout_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_place_launch_loadout_state",
+      "godot_symbol": "source_schematics_place_launch_loadout_state_result.throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.placeLaunchLoadout(int, int)",
+      "java_expr": "        if(world.tile(x, y).build == null) throw new RuntimeException(\"No core at loadout coordinates!\");",
+      "rule": "True when build is null.",
+      "tests": [
+        "test_c08_schematics_place_launch_loadout_registration",
+        "test_all_c08_schematics_place_launch_loadout_input_evidence_is_exact",
+        "test_schematics_place_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLaunchLoadoutProof"
+    },
+    "source_schematics_place_launch_loadout_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_place_launch_loadout_state",
+      "godot_symbol": "source_schematics_place_launch_loadout_state_result.error",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.placeLaunchLoadout(int, int)",
+      "java_expr": "        if(world.tile(x, y).build == null) throw new RuntimeException(\"No core at loadout coordinates!\");",
+      "rule": "Verbatim RuntimeException message, or null.",
+      "tests": [
+        "test_c08_schematics_place_launch_loadout_registration",
+        "test_all_c08_schematics_place_launch_loadout_input_evidence_is_exact",
+        "test_schematics_place_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLaunchLoadoutProof"
+    },
+    "source_schematics_write_state_input.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_state",
+      "godot_symbol": "source_schematics_write_state_input.schematic",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.write(Schematic, Fi)",
+      "java_expr": "    public static void write(Schematic schematic, Fi file) throws IOException{",
+      "rule": "Schematic descriptor.",
+      "tests": [
+        "test_c08_schematics_write_registration",
+        "test_all_c08_schematics_write_input_evidence_is_exact",
+        "test_schematics_write_state",
+        "test_reference_graph_and_actual_c08_schematics_write"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteProof"
+    },
+    "source_schematics_write_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_state",
+      "godot_symbol": "source_schematics_write_state_input.file",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.write(Schematic, Fi)",
+      "java_expr": "        write(schematic, file.write(false, 1024));",
+      "rule": "File descriptor.",
+      "tests": [
+        "test_c08_schematics_write_registration",
+        "test_all_c08_schematics_write_input_evidence_is_exact",
+        "test_schematics_write_state",
+        "test_reference_graph_and_actual_c08_schematics_write"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteProof"
+    },
+    "source_schematics_write_state_input.write_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_state",
+      "godot_symbol": "source_schematics_write_state_input.write_throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.write(Schematic, Fi)",
+      "java_expr": "        write(schematic, file.write(false, 1024));",
+      "rule": "Whether file.write throws IOException.",
+      "tests": [
+        "test_c08_schematics_write_registration",
+        "test_all_c08_schematics_write_input_evidence_is_exact",
+        "test_schematics_write_state",
+        "test_reference_graph_and_actual_c08_schematics_write"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteProof"
+    },
+    "source_schematics_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_state",
+      "godot_symbol": "source_schematics_write_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.write(Schematic, Fi)",
+      "java_expr": "        write(schematic, file.write(false, 1024));",
+      "rule": "file_write then write_stream descriptor ops.",
+      "tests": [
+        "test_c08_schematics_write_registration",
+        "test_all_c08_schematics_write_input_evidence_is_exact",
+        "test_schematics_write_state",
+        "test_reference_graph_and_actual_c08_schematics_write"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteProof"
+    },
+    "source_schematics_write_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_state",
+      "godot_symbol": "source_schematics_write_state_result.throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.write(Schematic, Fi)",
+      "java_expr": "    public static void write(Schematic schematic, Fi file) throws IOException{",
+      "rule": "IOException passthrough flag.",
+      "tests": [
+        "test_c08_schematics_write_registration",
+        "test_all_c08_schematics_write_input_evidence_is_exact",
+        "test_schematics_write_state",
+        "test_reference_graph_and_actual_c08_schematics_write"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteProof"
     }
   },
   "version": 1

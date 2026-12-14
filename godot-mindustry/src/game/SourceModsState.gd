@@ -138,6 +138,40 @@ static func source_mods_wait_for_main_state(run_throws: bool, interrupted: bool)
 	return {"ops": [["post_run"], ["count_down"]], "throws": interrupted, "blocked": false}
 
 
+# Mods.loadIcons() (Mods.java:350-354, N2776): one
+# load_icon descriptor per mod in visited order,
+# duplicates kept. After waitForMain (416) in file
+# order of siblings, before loadSync (430).
+static func source_mods_load_icons_state(mods: Array) -> Dictionary:
+	var ops: Array = []
+	for mod in mods:
+		ops.append(["load_icon", mod])
+	return {"ops": ops, "loaded": mods.duplicate()}
+
+
+# Mods.loadIcon(LoadedMod) (Mods.java:356-370,
+# N2776): headless early-return; icon.png first,
+# preview.png fallback, return when neither exists;
+# texture/setFilter linear descriptor, Throwable
+# caught into the verbatim Log.err message.
+# After loadIcons (350), before loadSync (430).
+static func source_mods_load_icon_state(mod_name: String, headless: bool, icon_exists: bool, preview_exists: bool, texture_throws: bool) -> Dictionary:
+	if headless:
+		return {"ops": [], "icon_texture": null, "error": null}
+	var ops: Array = [["child", "icon.png"]]
+	var icon := "icon.png"
+	if not icon_exists:
+		ops.append(["child", "preview.png"])
+		icon = "preview.png"
+		if not preview_exists:
+			return {"ops": ops, "icon_texture": null, "error": null}
+	ops.append(["new_texture", icon])
+	if texture_throws:
+		return {"ops": ops, "icon_texture": null, "error": "Failed to load icon for mod '" + mod_name + "'."}
+	ops.append(["set_filter", "linear"])
+	return {"ops": ops, "icon_texture": icon, "error": null}
+
+
 # Mods.loadSync() (Mods.java:430-432, N2774): single
 # loadIcons() delegate descriptor.
 static func source_mods_load_sync_state() -> Dictionary:
@@ -166,6 +200,53 @@ static func source_mods_get_page_state(path: String) -> Dictionary:
 	if path.contains("sprites/ui") or path.contains("sprites-override/ui"):
 		return {"page": "ui"}
 	return {"page": "main"}
+
+
+# Mods.removeMod(LoadedMod) (Mods.java:444-480,
+# N2776): Android cache branch vs loader close
+# catch, ZipFi root delete, deleted &= file delete,
+# error message + early return keeps the lists,
+# else identity removal, dispose, requiresReload
+# only when state != disabled. After getPage (434),
+# before getScripts (482), Java order.
+static func source_mods_remove_mod_state(mod: Dictionary, mods: Array, new_imports: Array, requires_reload: bool) -> Dictionary:
+	var ops: Array = []
+	var deleted := true
+	if mod.get("loader_present", false):
+		if mod.get("android", false):
+			ops.append(["cache_dir", mod.get("name", "")])
+			if mod.get("cache_dir_exists", false):
+				ops.append(["delete_cache_directory"])
+				deleted = mod.get("cache_delete_result", false)
+		else:
+			ops.append(["close_loader"])
+			if mod.get("close_throws", false):
+				ops.append(["log_err"])
+	if mod.get("root_is_zip", false):
+		ops.append(["root_delete"])
+	if mod.get("file_is_directory", false):
+		ops.append(["file_delete_directory"])
+	else:
+		ops.append(["file_delete"])
+	deleted = deleted and mod.get("file_delete_result", false)
+	if not deleted:
+		ops.append(["show_error_message", "@mod.delete.error"])
+		return {"ops": ops, "deleted": false, "error_message": "@mod.delete.error", "mods": mods, "new_imports": new_imports, "requires_reload": requires_reload}
+	var kept_mods: Array = []
+	for entry in mods:
+		if not is_same(entry, mod):
+			kept_mods.append(entry)
+	var kept_imports: Array = []
+	for entry in new_imports:
+		if not is_same(entry, mod):
+			kept_imports.append(entry)
+	ops.append(["remove_mod"])
+	ops.append(["remove_new_import"])
+	ops.append(["dispose"])
+	var reload := requires_reload
+	if mod.get("state", "") != "disabled":
+		reload = true
+	return {"ops": ops, "deleted": true, "error_message": null, "mods": kept_mods, "new_imports": kept_imports, "requires_reload": reload}
 
 
 # Mods.getScripts() (N2754, Mods.java:482-485):
@@ -399,6 +480,38 @@ static func source_mods_has_content_errors_state(any_mod_has_errors: bool, scrip
 # itself is not modeled. After hasContentErrors
 # (845), before addParseListener (985), Java order.
 const _content_parser_state := preload("res://src/game/SourceContentParserState.gd")
+
+# Mods.loadScripts() (Mods.java:850-880, N2776):
+# skipModCode returns before the try (finally does
+# NOT run); per enabled mod with a scripts dir,
+# setCurrentMod, single-script main else main.js,
+# lazy createScripts once, run descriptor with
+# posted Log.err branches, finally clear. After
+# hasContentErrors (845), before handleContentError.
+static func source_mods_load_scripts_state(skip_mod_code: bool, mods: Array, scripts_present: bool) -> Dictionary:
+	if skip_mod_code:
+		return {"ops": [], "scripts_present": scripts_present, "current_mod_cleared": false}
+	var ops: Array = []
+	var present := scripts_present
+	for mod in mods:
+		if not mod.get("scripts_exists", false):
+			continue
+		ops.append(["set_current_mod", mod.get("name", "")])
+		var files: Array = mod.get("script_files", [])
+		var main_name: String = files[0] if files.size() == 1 else "main.js"
+		if mod.get("main_exists", false) and not mod.get("main_is_directory", false):
+			if not present:
+				ops.append(["create_scripts"])
+				present = true
+			ops.append(["run", mod.get("name", ""), main_name])
+			if mod.get("run_throws", false):
+				ops.append(["post_log_err", "Error loading main script " + main_name + " for mod " + str(mod.get("meta_name", "")) + "."])
+				ops.append(["post_log_err_exception"])
+		else:
+			ops.append(["post_log_err", "No main.js found for mod " + str(mod.get("meta_name", "")) + "."])
+	ops.append(["set_current_mod", null])
+	return {"ops": ops, "scripts_present": present, "current_mod_cleared": true}
+
 
 static func source_mods_handle_content_error_state(content: Dictionary, error: Dictionary) -> Dictionary:
 	return _content_parser_state.source_content_parser_mark_error_content_state(content, error)

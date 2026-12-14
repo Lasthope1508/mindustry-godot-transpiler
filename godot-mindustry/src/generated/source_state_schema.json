@@ -350866,6 +350866,773 @@
       },
       "runtime_proof": "/root/C08ContentParserGetJsonProof",
       "rule": "Source-backed ContentParser.getJson() state."
+    },
+    "source_content_loader_create_mod_content_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_create_mod_content_state",
+      "source_slice": "N2776",
+      "keys": {
+        "mods_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        if(mods != null){",
+          "rule": "Whether the mods field is non-null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_create_mod_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderCreateModContentProof",
+      "rule": "Source-backed ContentLoader.createModContent() state."
+    },
+    "source_content_loader_create_mod_content_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_create_mod_content_state",
+      "source_slice": "N2776",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "            mods.loadContent();",
+          "rule": "load_content delegate descriptor when mods present, else empty.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_create_mod_content_state"
+          ]
+        },
+        "loaded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "            mods.loadContent();",
+          "rule": "True exactly when the delegate ran.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_create_mod_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderCreateModContentProof",
+      "rule": "Source-backed ContentLoader.createModContent() state."
+    },
+    "source_content_loader_init_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_init_state",
+      "source_slice": "N2776",
+      "keys": {
+        "logic_vars_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        if(logicVars != null) logicVars.init();",
+          "rule": "Whether logicVars is non-null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderInitProof",
+      "rule": "Source-backed ContentLoader.init() state."
+    },
+    "source_content_loader_init_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_init_state",
+      "source_slice": "N2776",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        Events.fire(new ContentInitEvent());",
+          "rule": "Delegate/event descriptor ops in Java order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderInitProof",
+      "rule": "Source-backed ContentLoader.init() state."
+    },
+    "source_content_loader_load_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_load_state",
+      "source_slice": "N2776",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        initialize(Content::load);",
+          "rule": "initialize load_icon then load descriptor ops.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderLoadProof",
+      "rule": "Source-backed ContentLoader.load() state."
+    },
+    "source_world_load_sector_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_load_sector_state",
+      "source_slice": "N2776",
+      "keys": {
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public void loadSector(Sector sector){",
+          "rule": "Sector descriptor, identity passthrough.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldLoadSectorProof",
+      "rule": "Source-backed World.loadSector(Sector) state."
+    },
+    "source_world_load_sector_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_load_sector_state",
+      "source_slice": "N2776",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        loadSector(sector, new WorldParams());",
+          "rule": "load_sector_params delegate descriptor with new_world_params marker.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        loadSector(sector, new WorldParams());",
+          "rule": "The same sector descriptor.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldLoadSectorProof",
+      "rule": "Source-backed World.loadSector(Sector) state."
+    },
+    "source_world_load_map_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_load_map_state",
+      "source_slice": "N2776",
+      "keys": {
+        "map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public void loadMap(Map map){",
+          "rule": "Map descriptor, identity passthrough.",
+          "used_by": [
+            "SourceWorldState.source_world_load_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldLoadMapProof",
+      "rule": "Source-backed World.loadMap(Map) state."
+    },
+    "source_world_load_map_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_load_map_state",
+      "source_slice": "N2776",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        loadMap(map, new Rules());",
+          "rule": "load_map_rules delegate descriptor with new_rules marker.",
+          "used_by": [
+            "SourceWorldState.source_world_load_map_state"
+          ]
+        },
+        "map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        loadMap(map, new Rules());",
+          "rule": "The same map descriptor.",
+          "used_by": [
+            "SourceWorldState.source_world_load_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldLoadMapProof",
+      "rule": "Source-backed World.loadMap(Map) state."
+    },
+    "source_net_server_init_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_init_state",
+      "source_slice": "N2776",
+      "keys": {
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        mods.eachClass(mod -> mod.registerClientCommands(clientCommands));",
+          "rule": "Mod names in eachClass visited order.",
+          "used_by": [
+            "SourceNetState.source_net_server_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerInitProof",
+      "rule": "Source-backed NetServer.init() state."
+    },
+    "source_net_server_init_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_init_state",
+      "source_slice": "N2776",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        mods.eachClass(mod -> mod.registerClientCommands(clientCommands));",
+          "rule": "register_client_commands descriptor per mod, visited order.",
+          "used_by": [
+            "SourceNetState.source_net_server_init_state"
+          ]
+        },
+        "registered": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        mods.eachClass(mod -> mod.registerClientCommands(clientCommands));",
+          "rule": "Mod names registered, visited order.",
+          "used_by": [
+            "SourceNetState.source_net_server_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerInitProof",
+      "rule": "Source-backed NetServer.init() state."
+    },
+    "source_mods_load_icons_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_load_icons_state",
+      "source_slice": "N2776",
+      "keys": {
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        for(LoadedMod mod : mods){",
+          "rule": "Mod names in mods visited order.",
+          "used_by": [
+            "SourceModsState.source_mods_load_icons_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsLoadIconsProof",
+      "rule": "Source-backed Mods.loadIcons() state."
+    },
+    "source_mods_load_icons_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_load_icons_state",
+      "source_slice": "N2776",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            loadIcon(mod);",
+          "rule": "load_icon descriptor per mod, visited order.",
+          "used_by": [
+            "SourceModsState.source_mods_load_icons_state"
+          ]
+        },
+        "loaded": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            loadIcon(mod);",
+          "rule": "Mod names visited, in order.",
+          "used_by": [
+            "SourceModsState.source_mods_load_icons_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsLoadIconsProof",
+      "rule": "Source-backed Mods.loadIcons() state."
+    },
+    "source_mods_load_icon_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_load_icon_state",
+      "source_slice": "N2776",
+      "keys": {
+        "mod_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            Log.err(\"Failed to load icon for mod '@'.\", mod.name, t);",
+          "rule": "Mod name for the error message.",
+          "used_by": [
+            "SourceModsState.source_mods_load_icon_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(headless) return;",
+          "rule": "Headless flag, early return.",
+          "used_by": [
+            "SourceModsState.source_mods_load_icon_state"
+          ]
+        },
+        "icon_exists": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        Fi icon = mod.root.child(\"icon.png\");",
+          "rule": "Whether icon.png exists.",
+          "used_by": [
+            "SourceModsState.source_mods_load_icon_state"
+          ]
+        },
+        "preview_exists": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(!icon.exists()) icon = mod.root.child(\"preview.png\");",
+          "rule": "Whether preview.png exists.",
+          "used_by": [
+            "SourceModsState.source_mods_load_icon_state"
+          ]
+        },
+        "texture_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        }catch(Throwable t){",
+          "rule": "Whether new Texture(icon) throws.",
+          "used_by": [
+            "SourceModsState.source_mods_load_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsLoadIconProof",
+      "rule": "Source-backed Mods.loadIcon(LoadedMod) state."
+    },
+    "source_mods_load_icon_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_load_icon_state",
+      "source_slice": "N2776",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            mod.iconTexture.setFilter(TextureFilter.linear);",
+          "rule": "Child/texture/filter descriptor ops in Java order.",
+          "used_by": [
+            "SourceModsState.source_mods_load_icon_state"
+          ]
+        },
+        "icon_texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            mod.iconTexture = new Texture(icon);",
+          "rule": "Chosen icon file name, or null.",
+          "used_by": [
+            "SourceModsState.source_mods_load_icon_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            Log.err(\"Failed to load icon for mod '@'.\", mod.name, t);",
+          "rule": "Verbatim Log.err message, or null.",
+          "used_by": [
+            "SourceModsState.source_mods_load_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsLoadIconProof",
+      "rule": "Source-backed Mods.loadIcon(LoadedMod) state."
+    },
+    "source_mods_remove_mod_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_remove_mod_state",
+      "source_slice": "N2776",
+      "keys": {
+        "mod": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    public void removeMod(LoadedMod mod){",
+          "rule": "Mod descriptor with loader/android/cache/zip/file/state fields.",
+          "used_by": [
+            "SourceModsState.source_mods_remove_mod_state"
+          ]
+        },
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        mods.remove(mod);",
+          "rule": "Mods identity list.",
+          "used_by": [
+            "SourceModsState.source_mods_remove_mod_state"
+          ]
+        },
+        "new_imports": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        newImports.remove(mod);",
+          "rule": "New-imports identity list.",
+          "used_by": [
+            "SourceModsState.source_mods_remove_mod_state"
+          ]
+        },
+        "requires_reload": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            requiresReload = true;",
+          "rule": "requiresReload field before the call.",
+          "used_by": [
+            "SourceModsState.source_mods_remove_mod_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsRemoveModProof",
+      "rule": "Source-backed Mods.removeMod(LoadedMod) state."
+    },
+    "source_mods_remove_mod_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_remove_mod_state",
+      "source_slice": "N2776",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        mod.dispose();",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceModsState.source_mods_remove_mod_state"
+          ]
+        },
+        "deleted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        boolean deleted = true;",
+          "rule": "Final deleted flag.",
+          "used_by": [
+            "SourceModsState.source_mods_remove_mod_state"
+          ]
+        },
+        "error_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            ui.showErrorMessage(\"@mod.delete.error\");",
+          "rule": "\"@mod.delete.error\" or null.",
+          "used_by": [
+            "SourceModsState.source_mods_remove_mod_state"
+          ]
+        },
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        mods.remove(mod);",
+          "rule": "Mods list after identity removal (unchanged on error return).",
+          "used_by": [
+            "SourceModsState.source_mods_remove_mod_state"
+          ]
+        },
+        "new_imports": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        newImports.remove(mod);",
+          "rule": "New-imports list after identity removal.",
+          "used_by": [
+            "SourceModsState.source_mods_remove_mod_state"
+          ]
+        },
+        "requires_reload": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            requiresReload = true;",
+          "rule": "requiresReload after the call.",
+          "used_by": [
+            "SourceModsState.source_mods_remove_mod_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsRemoveModProof",
+      "rule": "Source-backed Mods.removeMod(LoadedMod) state."
+    },
+    "source_mods_load_scripts_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_load_scripts_state",
+      "source_slice": "N2776",
+      "keys": {
+        "skip_mod_code": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(skipModCode) return;",
+          "rule": "skipModCode flag, early return before try.",
+          "used_by": [
+            "SourceModsState.source_mods_load_scripts_state"
+          ]
+        },
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            eachEnabled(mod -> {",
+          "rule": "Enabled mod descriptors in visited order.",
+          "used_by": [
+            "SourceModsState.source_mods_load_scripts_state"
+          ]
+        },
+        "scripts_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                            if(scripts == null){",
+          "rule": "Whether scripts field is already created.",
+          "used_by": [
+            "SourceModsState.source_mods_load_scripts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsLoadScriptsProof",
+      "rule": "Source-backed Mods.loadScripts() state."
+    },
+    "source_mods_load_scripts_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_load_scripts_state",
+      "source_slice": "N2776",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                            scripts.run(mod, main);",
+          "rule": "Descriptor ops in Java order, finally clear last.",
+          "used_by": [
+            "SourceModsState.source_mods_load_scripts_state"
+          ]
+        },
+        "scripts_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                                scripts = platform.createScripts();",
+          "rule": "Scripts field created by end of call.",
+          "used_by": [
+            "SourceModsState.source_mods_load_scripts_state"
+          ]
+        },
+        "current_mod_cleared": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            content.setCurrentMod(null);",
+          "rule": "True when the finally clear ran (not on skip return).",
+          "used_by": [
+            "SourceModsState.source_mods_load_scripts_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsLoadScriptsProof",
+      "rule": "Source-backed Mods.loadScripts() state."
+    },
+    "source_schematics_place_launch_loadout_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_place_launch_loadout_state",
+      "source_slice": "N2776",
+      "keys": {
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public static void placeLaunchLoadout(int x, int y){",
+          "rule": "Loadout x coordinate.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_place_launch_loadout_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public static void placeLaunchLoadout(int x, int y){",
+          "rule": "Loadout y coordinate.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_place_launch_loadout_state"
+          ]
+        },
+        "last_loadout": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        placeLoadout(universe.getLastLoadout(), x, y, state.rules.defaultTeam);",
+          "rule": "Last loadout schematic descriptor.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_place_launch_loadout_state"
+          ]
+        },
+        "default_team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        placeLoadout(universe.getLastLoadout(), x, y, state.rules.defaultTeam);",
+          "rule": "Rules default team descriptor.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_place_launch_loadout_state"
+          ]
+        },
+        "build_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(world.tile(x, y).build == null) throw new RuntimeException(\"No core at loadout coordinates!\");",
+          "rule": "Whether tile build is non-null.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_place_launch_loadout_state"
+          ]
+        },
+        "launch_resources": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        world.tile(x, y).build.items.add(universe.getLaunchResources());",
+          "rule": "Launch resources descriptor.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_place_launch_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsPlaceLaunchLoadoutProof",
+      "rule": "Source-backed Schematics.placeLaunchLoadout(int, int) state."
+    },
+    "source_schematics_place_launch_loadout_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_place_launch_loadout_state",
+      "source_slice": "N2776",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        world.tile(x, y).build.items.add(universe.getLaunchResources());",
+          "rule": "place_loadout then items_add descriptor ops.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_place_launch_loadout_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(world.tile(x, y).build == null) throw new RuntimeException(\"No core at loadout coordinates!\");",
+          "rule": "True when build is null.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_place_launch_loadout_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(world.tile(x, y).build == null) throw new RuntimeException(\"No core at loadout coordinates!\");",
+          "rule": "Verbatim RuntimeException message, or null.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_place_launch_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsPlaceLaunchLoadoutProof",
+      "rule": "Source-backed Schematics.placeLaunchLoadout(int, int) state."
+    },
+    "source_schematics_write_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_write_state",
+      "source_slice": "N2776",
+      "keys": {
+        "schematic": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public static void write(Schematic schematic, Fi file) throws IOException{",
+          "rule": "Schematic descriptor.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_state"
+          ]
+        },
+        "file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        write(schematic, file.write(false, 1024));",
+          "rule": "File descriptor.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_state"
+          ]
+        },
+        "write_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        write(schematic, file.write(false, 1024));",
+          "rule": "Whether file.write throws IOException.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsWriteProof",
+      "rule": "Source-backed Schematics.write(Schematic, Fi) state."
+    },
+    "source_schematics_write_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_write_state",
+      "source_slice": "N2776",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        write(schematic, file.write(false, 1024));",
+          "rule": "file_write then write_stream descriptor ops.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public static void write(Schematic schematic, Fi file) throws IOException{",
+          "rule": "IOException passthrough flag.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsWriteProof",
+      "rule": "Source-backed Schematics.write(Schematic, Fi) state."
     }
   },
   "version": 1

@@ -135871,6 +135871,397 @@
       ],
       "runtime_proof": "/root/C08PlanetLoadRulesProof; /root/C08PlanetLoadStatsProof; /root/C08PlanetReloadMeshProof; /root/C08PlanetLoadProof; /root/C08SectorIconProof; /root/C08SectorPresetLoadIconProof; /root/C08WeatherUpdateStateProof; /root/C08MapSafeTextureProof; /root/C08DataImagePackerUnloadProof; /root/C08ContentParserResolveProof; /root/C08ContentParserOnNewInstanceProof; /root/C08ContentParserGetJsonProof",
       "rule": "Source-backed Planet.loadRules(); Planet.loadStats(); Planet.reloadMesh(); Planet.load(); Sector.icon(); SectorPreset.loadIcon(); Weather.update(WeatherState); Map.safeTexture(); DataImagePacker.unload(); ContentParser.resolve(String); ContentParser.onNewInstance(Object, Class<?>); ContentParser.getJson() state."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_create_mod_content_state": {
+      "status": "active",
+      "source_slice": "N2776",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.createModContent()",
+      "params": [
+        {
+          "name": "mods_present",
+          "type": "bool",
+          "schema": "source_content_loader_create_mod_content_state_input.mods_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "loaded"
+      ],
+      "tests": [
+        "test_c08_content_loader_create_mod_content_registration",
+        "test_all_c08_content_loader_create_mod_content_input_evidence_is_exact",
+        "test_content_loader_create_mod_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_create_mod_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderCreateModContentProof",
+      "rule": "Source-backed ContentLoader.createModContent() state."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_init_state": {
+      "status": "active",
+      "source_slice": "N2776",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.init()",
+      "params": [
+        {
+          "name": "logic_vars_present",
+          "type": "bool",
+          "schema": "source_content_loader_init_state_input.logic_vars_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_content_loader_init_registration",
+        "test_all_c08_content_loader_init_input_evidence_is_exact",
+        "test_content_loader_init_state",
+        "test_reference_graph_and_actual_c08_content_loader_init"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderInitProof",
+      "rule": "Source-backed ContentLoader.init() state."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_load_state": {
+      "status": "active",
+      "source_slice": "N2776",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.load()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_content_loader_load_registration",
+        "test_all_c08_content_loader_load_input_evidence_is_exact",
+        "test_content_loader_load_state",
+        "test_reference_graph_and_actual_c08_content_loader_load"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderLoadProof",
+      "rule": "Source-backed ContentLoader.load() state."
+    },
+    "SourceWorldState.source_world_load_sector_state": {
+      "status": "active",
+      "source_slice": "N2776",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.loadSector(Sector)",
+      "params": [
+        {
+          "name": "sector",
+          "type": "Variant",
+          "schema": "source_world_load_sector_state_input.sector"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "sector"
+      ],
+      "tests": [
+        "test_c08_world_load_sector_registration",
+        "test_all_c08_world_load_sector_input_evidence_is_exact",
+        "test_world_load_sector_state",
+        "test_reference_graph_and_actual_c08_world_load_sector"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorProof",
+      "rule": "Source-backed World.loadSector(Sector) state."
+    },
+    "SourceWorldState.source_world_load_map_state": {
+      "status": "active",
+      "source_slice": "N2776",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.loadMap(Map)",
+      "params": [
+        {
+          "name": "map",
+          "type": "Variant",
+          "schema": "source_world_load_map_state_input.map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "map"
+      ],
+      "tests": [
+        "test_c08_world_load_map_registration",
+        "test_all_c08_world_load_map_input_evidence_is_exact",
+        "test_world_load_map_state",
+        "test_reference_graph_and_actual_c08_world_load_map"
+      ],
+      "runtime_proof": "/root/C08WorldLoadMapProof",
+      "rule": "Source-backed World.loadMap(Map) state."
+    },
+    "SourceNetState.source_net_server_init_state": {
+      "status": "active",
+      "source_slice": "N2776",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.init()",
+      "params": [
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_net_server_init_state_input.mods"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "registered"
+      ],
+      "tests": [
+        "test_c08_net_server_init_registration",
+        "test_all_c08_net_server_init_input_evidence_is_exact",
+        "test_net_server_init_state",
+        "test_reference_graph_and_actual_c08_net_server_init"
+      ],
+      "runtime_proof": "/root/C08NetServerInitProof",
+      "rule": "Source-backed NetServer.init() state."
+    },
+    "SourceModsState.source_mods_load_icons_state": {
+      "status": "active",
+      "source_slice": "N2776",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.loadIcons()",
+      "params": [
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_mods_load_icons_state_input.mods"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "loaded"
+      ],
+      "tests": [
+        "test_c08_mods_load_icons_registration",
+        "test_all_c08_mods_load_icons_input_evidence_is_exact",
+        "test_mods_load_icons_state",
+        "test_reference_graph_and_actual_c08_mods_load_icons"
+      ],
+      "runtime_proof": "/root/C08ModsLoadIconsProof",
+      "rule": "Source-backed Mods.loadIcons() state."
+    },
+    "SourceModsState.source_mods_load_icon_state": {
+      "status": "active",
+      "source_slice": "N2776",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.loadIcon(LoadedMod)",
+      "params": [
+        {
+          "name": "mod_name",
+          "type": "String",
+          "schema": "source_mods_load_icon_state_input.mod_name"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_mods_load_icon_state_input.headless"
+        },
+        {
+          "name": "icon_exists",
+          "type": "bool",
+          "schema": "source_mods_load_icon_state_input.icon_exists"
+        },
+        {
+          "name": "preview_exists",
+          "type": "bool",
+          "schema": "source_mods_load_icon_state_input.preview_exists"
+        },
+        {
+          "name": "texture_throws",
+          "type": "bool",
+          "schema": "source_mods_load_icon_state_input.texture_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "icon_texture",
+        "error"
+      ],
+      "tests": [
+        "test_c08_mods_load_icon_registration",
+        "test_all_c08_mods_load_icon_input_evidence_is_exact",
+        "test_mods_load_icon_state",
+        "test_reference_graph_and_actual_c08_mods_load_icon"
+      ],
+      "runtime_proof": "/root/C08ModsLoadIconProof",
+      "rule": "Source-backed Mods.loadIcon(LoadedMod) state."
+    },
+    "SourceModsState.source_mods_remove_mod_state": {
+      "status": "active",
+      "source_slice": "N2776",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.removeMod(LoadedMod)",
+      "params": [
+        {
+          "name": "mod",
+          "type": "Dictionary",
+          "schema": "source_mods_remove_mod_state_input.mod"
+        },
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_mods_remove_mod_state_input.mods"
+        },
+        {
+          "name": "new_imports",
+          "type": "Array",
+          "schema": "source_mods_remove_mod_state_input.new_imports"
+        },
+        {
+          "name": "requires_reload",
+          "type": "bool",
+          "schema": "source_mods_remove_mod_state_input.requires_reload"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "deleted",
+        "error_message",
+        "mods",
+        "new_imports",
+        "requires_reload"
+      ],
+      "tests": [
+        "test_c08_mods_remove_mod_registration",
+        "test_all_c08_mods_remove_mod_input_evidence_is_exact",
+        "test_mods_remove_mod_state",
+        "test_reference_graph_and_actual_c08_mods_remove_mod"
+      ],
+      "runtime_proof": "/root/C08ModsRemoveModProof",
+      "rule": "Source-backed Mods.removeMod(LoadedMod) state."
+    },
+    "SourceModsState.source_mods_load_scripts_state": {
+      "status": "active",
+      "source_slice": "N2776",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.loadScripts()",
+      "params": [
+        {
+          "name": "skip_mod_code",
+          "type": "bool",
+          "schema": "source_mods_load_scripts_state_input.skip_mod_code"
+        },
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_mods_load_scripts_state_input.mods"
+        },
+        {
+          "name": "scripts_present",
+          "type": "bool",
+          "schema": "source_mods_load_scripts_state_input.scripts_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "scripts_present",
+        "current_mod_cleared"
+      ],
+      "tests": [
+        "test_c08_mods_load_scripts_registration",
+        "test_all_c08_mods_load_scripts_input_evidence_is_exact",
+        "test_mods_load_scripts_state",
+        "test_reference_graph_and_actual_c08_mods_load_scripts"
+      ],
+      "runtime_proof": "/root/C08ModsLoadScriptsProof",
+      "rule": "Source-backed Mods.loadScripts() state."
+    },
+    "SourceSchematicState.source_schematics_place_launch_loadout_state": {
+      "status": "active",
+      "source_slice": "N2776",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.placeLaunchLoadout(int, int)",
+      "params": [
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_schematics_place_launch_loadout_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_schematics_place_launch_loadout_state_input.y"
+        },
+        {
+          "name": "last_loadout",
+          "type": "Variant",
+          "schema": "source_schematics_place_launch_loadout_state_input.last_loadout"
+        },
+        {
+          "name": "default_team",
+          "type": "Variant",
+          "schema": "source_schematics_place_launch_loadout_state_input.default_team"
+        },
+        {
+          "name": "build_present",
+          "type": "bool",
+          "schema": "source_schematics_place_launch_loadout_state_input.build_present"
+        },
+        {
+          "name": "launch_resources",
+          "type": "Variant",
+          "schema": "source_schematics_place_launch_loadout_state_input.launch_resources"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_schematics_place_launch_loadout_registration",
+        "test_all_c08_schematics_place_launch_loadout_input_evidence_is_exact",
+        "test_schematics_place_launch_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_launch_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLaunchLoadoutProof",
+      "rule": "Source-backed Schematics.placeLaunchLoadout(int, int) state."
+    },
+    "SourceSchematicState.source_schematics_write_state": {
+      "status": "active",
+      "source_slice": "N2776",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.write(Schematic, Fi)",
+      "params": [
+        {
+          "name": "schematic",
+          "type": "Variant",
+          "schema": "source_schematics_write_state_input.schematic"
+        },
+        {
+          "name": "file",
+          "type": "Variant",
+          "schema": "source_schematics_write_state_input.file"
+        },
+        {
+          "name": "write_throws",
+          "type": "bool",
+          "schema": "source_schematics_write_state_input.write_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_schematics_write_registration",
+        "test_all_c08_schematics_write_input_evidence_is_exact",
+        "test_schematics_write_state",
+        "test_reference_graph_and_actual_c08_schematics_write"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteProof",
+      "rule": "Source-backed Schematics.write(Schematic, Fi) state."
     }
   },
   "policy": {

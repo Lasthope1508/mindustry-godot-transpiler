@@ -487,6 +487,19 @@ static func source_schematics_write_base64_state(bytes: PackedByteArray, write_t
 	return {"base64": encoded, "ops": ops, "throws": false, "message": ""}
 
 
+# Schematics.placeLaunchLoadout(int, int)
+# (Schematics.java:453-457, N2776): placeLoadout
+# descriptor first; null build throws the verbatim
+# RuntimeException before items_add. After
+# writeBase64 (442), before readBase64 (526).
+static func source_schematics_place_launch_loadout_state(x: int, y: int, last_loadout: Variant, default_team: Variant, build_present: bool, launch_resources: Variant) -> Dictionary:
+	var ops: Array = [["place_loadout", last_loadout, x, y, default_team]]
+	if not build_present:
+		return {"ops": ops, "throws": true, "error": "No core at loadout coordinates!"}
+	ops.append(["items_add", launch_resources])
+	return {"ops": ops, "throws": false, "error": null}
+
+
 # Schematics.readBase64 (N2762, Schematics.java:526-532):
 # GD trims then decodes Base64 itself; read result
 # descriptor by identity; IO throw wraps as above.
@@ -498,6 +511,20 @@ static func source_schematics_read_base64_state(schematic: String, read_result: 
 	if read_throws:
 		return {"schematic": {}, "decoded_bytes": decoded_bytes, "throws": true, "message": "java.lang.RuntimeException: " + io_message}
 	return {"schematic": read_result, "decoded_bytes": decoded_bytes, "throws": false, "message": ""}
+
+
+# Schematics.write(Schematic, Fi)
+# (Schematics.java:619-621, N2776): file.write
+# (false, 1024) stream descriptor then the
+# write(schematic, stream) delegate; IOException
+# precomputed. After readBase64 (526), before
+# mapConfig (672), Java order.
+static func source_schematics_write_state(schematic: Variant, file: Variant, write_throws: bool) -> Dictionary:
+	var ops: Array = [["file_write", file, false, 1024]]
+	if write_throws:
+		return {"ops": ops, "throws": true}
+	ops.append(["write_stream", schematic])
+	return {"ops": ops, "throws": false}
 
 
 # Schematics.mapConfig(Block, int, int) (Schematics.java:672-679):

@@ -4100,6 +4100,16 @@ static func source_content_loader_copy_state(state: Dictionary) -> Dictionary:
 		content_name_map.append(source_name_map[i].duplicate())
 	return {"copy": {"initialization": state.get("initialization", []).duplicate(), "last_added": state.get("last_added"), "current_mod": state.get("current_mod"), "temporary_mapper": state.get("temporary_mapper"), "name_map": state.get("name_map", {}).duplicate(), "content_map": content_map, "content_name_map": content_name_map}}
 
+# ContentLoader.createModContent() (ContentLoader.java:77-81,
+# N2776): mods-present flag precomputed; load_content
+# delegate descriptor only when mods != null. After
+# copy (43), before logContent (84), Java order.
+static func source_content_loader_create_mod_content_state(mods_present: bool) -> Dictionary:
+	if mods_present:
+		return {"ops": [["load_content"]], "loaded": true}
+	return {"ops": [], "loaded": false}
+
+
 # ContentLoader.logContent() (ContentLoader.java:84-101,
 # N2730): Frame: content descriptors plus type
 # names precomputed; id-check throw and log
@@ -4123,6 +4133,26 @@ static func source_content_loader_log_content_state(content_map: Array, type_nam
 	lines.append("Total content loaded: " + str(total))
 	lines.append("-------------------")
 	return {"throws": false, "error": null, "lines": lines, "total": total}
+
+# ContentLoader.init() (ContentLoader.java:104-109,
+# N2776): initialize init/postInit delegates in Java
+# order, logic_vars_init only when logicVars present,
+# then fire ContentInitEvent. After logContent (84),
+# before getLastAdded (161), Java order.
+static func source_content_loader_init_state(logic_vars_present: bool) -> Dictionary:
+	var ops: Array = [["initialize", "init"], ["initialize", "post_init"]]
+	if logic_vars_present:
+		ops.append(["logic_vars_init"])
+	ops.append(["fire", "ContentInitEvent"])
+	return {"ops": ops}
+
+
+# ContentLoader.load() (ContentLoader.java:112-115,
+# N2776): initialize loadIcon then load delegates.
+# After init (104), before getLastAdded (161).
+static func source_content_loader_load_state() -> Dictionary:
+	return {"ops": [["initialize", "load_icon"], ["initialize", "load"]]}
+
 
 # ContentLoader.getLastAdded() (N2607, ContentLoader.java:161-163):
 #     public @Nullable Content getLastAdded(){

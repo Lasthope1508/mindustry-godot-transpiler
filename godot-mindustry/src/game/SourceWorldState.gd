@@ -520,6 +520,15 @@ static func source_world_set_generating_state(gen: bool) -> Dictionary:
 static func source_world_is_generating_state(generating: bool) -> Dictionary:
 	return {"is_generating": generating}
 
+# World.loadSector(Sector) (World.java:261-263,
+# N2776): delegate descriptor to the two-arg
+# overload with a fresh WorldParams marker; sector
+# identity. After isGenerating (248), before
+# filterContext (337), Java order.
+static func source_world_load_sector_state(sector: Variant) -> Dictionary:
+	return {"ops": [["load_sector_params", sector, "new_world_params"]], "sector": sector}
+
+
 # World.filterContext(Map) (N2613, World.java:337-338):
 #     public Context filterContext(Map map){
 #         return new FilterContext(map);
@@ -534,6 +543,14 @@ static func source_world_is_generating_state(generating: bool) -> Dictionary:
 # isGenerating (248) in Java order.
 static func source_world_filter_context_state(map_id: int) -> Dictionary:
 	return {"context": {"kind": "filter", "map": map_id}}
+
+# World.loadMap(Map) (World.java:341-343, N2776):
+# delegate descriptor to the two-arg overload with
+# a fresh Rules marker; map identity. After
+# filterContext (337), before addDarkness (395).
+static func source_world_load_map_state(map: Variant) -> Dictionary:
+	return {"ops": [["load_map_rules", map, "new_rules"]], "map": map}
+
 
 # World.addDarkness(Tiles) (N2715, World.java:395-446):
 # grid descriptor frame -- width/height plus the

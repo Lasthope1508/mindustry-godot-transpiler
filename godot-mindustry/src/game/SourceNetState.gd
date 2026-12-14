@@ -171,6 +171,18 @@ static func source_net_server_send_world_and_assets_state(player: Variant, has_e
 		return {"branch": "send_asset_requirements", "determining_assets": true, "receiving_assets": false, "has_connected": false, "ops": [["send_asset_requirements", player]], "player": player}
 	return {"branch": "send_world_data", "determining_assets": null, "receiving_assets": null, "has_connected": null, "ops": [["send_world_data", player]], "player": player}
 
+# NetServer.init() (NetServer.java:331-333, N2776):
+# one register_client_commands descriptor per mod
+# in eachClass visited order, duplicates kept.
+# After sendWorldAndAssets (319), before
+# votesRequired (515), Java order.
+static func source_net_server_init_state(mods: Array) -> Dictionary:
+	var ops: Array = []
+	for mod in mods:
+		ops.append(["register_client_commands", mod])
+	return {"ops": ops, "registered": mods.duplicate()}
+
+
 # NetServer.votesRequired() (NetServer.java:515-516):
 #    public int votesRequired(){
 #        return 2 + (Groups.player.size() > 4 ? 1 : 0);
