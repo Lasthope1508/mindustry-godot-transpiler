@@ -348828,6 +348828,182 @@
       },
       "runtime_proof": "/root/C08SaveIOLoadFileProof",
       "rule": "Source-backed SaveIO.load(Fi) state."
+    },
+    "source_logic_reset_state_input": {
+      "status": "active",
+      "owner": "SourceGameLoopRuntimeState.source_logic_reset_state",
+      "source_slice": "N2772",
+      "keys": {
+        "prev_state": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        State prev = state.getState();",
+          "rule": "state.getState() descriptor captured before recreate.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_reset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicResetProof",
+      "rule": "Source-backed Logic.reset() state."
+    },
+    "source_logic_reset_state_result": {
+      "status": "active",
+      "owner": "SourceGameLoopRuntimeState.source_logic_reset_state",
+      "source_slice": "N2772",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        Events.fire(new ResetEvent());",
+          "rule": "Descriptor ops in exact Java order.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_reset_state"
+          ]
+        },
+        "prev_state": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        State prev = state.getState();",
+          "rule": "Captured prev state passed through.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_reset_state"
+          ]
+        },
+        "new_state": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        state = new GameState();",
+          "rule": "Fresh GameState reads menu.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_reset_state"
+          ]
+        },
+        "tiles_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        world.tiles = new Tiles(0, 0);",
+          "rule": "Tiles width 0.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_reset_state"
+          ]
+        },
+        "tiles_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        world.tiles = new Tiles(0, 0);",
+          "rule": "Tiles height 0.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_reset_state"
+          ]
+        },
+        "manual_save": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        Events.fire(new StateChangeEvent(prev, State.menu));",
+          "rule": "Settings manualSave runs last.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_reset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicResetProof",
+      "rule": "Source-backed Logic.reset() state."
+    },
+    "source_data_manager_load_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_load_state",
+      "source_slice": "N2772",
+      "keys": {
+        "new_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "    public void load(Seq<DataAsset> newAssets){",
+          "rule": "Asset descriptors {name, type}.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_load_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        if(!Vars.headless){",
+          "rule": "Vars.headless descriptor.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerLoadProof",
+      "rule": "Source-backed DataManager.load(Seq<DataAsset>) state."
+    },
+    "source_data_manager_load_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_load_state",
+      "source_slice": "N2772",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        unload(); //if already loaded",
+          "rule": "Descriptor ops in exact Java order, unload first.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_load_state"
+          ]
+        },
+        "grouped": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "            assets.get(asset.getType(), Seq::new).add(asset);",
+          "rule": "Assets grouped by type in GD.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_load_state"
+          ]
+        },
+        "ordered_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        patcher.apply(getPatches(), getContent());",
+          "rule": "Rebuilt ordered assets by type ordinal.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_load_state"
+          ]
+        },
+        "ordered_external_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        patcher.apply(getPatches(), getContent());",
+          "rule": "Ordered external assets excluding embedded types.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_load_state"
+          ]
+        },
+        "early_return": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        if(newAssets.isEmpty()) return;",
+          "rule": "Empty input returns after unload.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerLoadProof",
+      "rule": "Source-backed DataManager.load(Seq<DataAsset>) state."
     }
   },
   "version": 1

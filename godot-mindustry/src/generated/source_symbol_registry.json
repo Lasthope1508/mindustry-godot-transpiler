@@ -291481,6 +291481,230 @@
         "test_reference_graph_and_actual_c08_save_io_load_file"
       ],
       "runtime_proof": "/root/C08SaveIOLoadFileProof"
+    },
+    "source_logic_reset_state_input.prev_state": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_reset_state",
+      "godot_symbol": "source_logic_reset_state_input.prev_state",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.reset()",
+      "java_expr": "        State prev = state.getState();",
+      "rule": "state.getState() descriptor captured before recreate.",
+      "tests": [
+        "test_c08_logic_reset_registration",
+        "test_all_c08_logic_reset_input_evidence_is_exact",
+        "test_logic_reset_state",
+        "test_reference_graph_and_actual_c08_logic_reset"
+      ],
+      "runtime_proof": "/root/C08LogicResetProof"
+    },
+    "source_logic_reset_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_reset_state",
+      "godot_symbol": "source_logic_reset_state_result.ops",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.reset()",
+      "java_expr": "        Events.fire(new ResetEvent());",
+      "rule": "Descriptor ops in exact Java order.",
+      "tests": [
+        "test_c08_logic_reset_registration",
+        "test_all_c08_logic_reset_input_evidence_is_exact",
+        "test_logic_reset_state",
+        "test_reference_graph_and_actual_c08_logic_reset"
+      ],
+      "runtime_proof": "/root/C08LogicResetProof"
+    },
+    "source_logic_reset_state_result.prev_state": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_reset_state",
+      "godot_symbol": "source_logic_reset_state_result.prev_state",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.reset()",
+      "java_expr": "        State prev = state.getState();",
+      "rule": "Captured prev state passed through.",
+      "tests": [
+        "test_c08_logic_reset_registration",
+        "test_all_c08_logic_reset_input_evidence_is_exact",
+        "test_logic_reset_state",
+        "test_reference_graph_and_actual_c08_logic_reset"
+      ],
+      "runtime_proof": "/root/C08LogicResetProof"
+    },
+    "source_logic_reset_state_result.new_state": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_reset_state",
+      "godot_symbol": "source_logic_reset_state_result.new_state",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.reset()",
+      "java_expr": "        state = new GameState();",
+      "rule": "Fresh GameState reads menu.",
+      "tests": [
+        "test_c08_logic_reset_registration",
+        "test_all_c08_logic_reset_input_evidence_is_exact",
+        "test_logic_reset_state",
+        "test_reference_graph_and_actual_c08_logic_reset"
+      ],
+      "runtime_proof": "/root/C08LogicResetProof"
+    },
+    "source_logic_reset_state_result.tiles_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_reset_state",
+      "godot_symbol": "source_logic_reset_state_result.tiles_width",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.reset()",
+      "java_expr": "        world.tiles = new Tiles(0, 0);",
+      "rule": "Tiles width 0.",
+      "tests": [
+        "test_c08_logic_reset_registration",
+        "test_all_c08_logic_reset_input_evidence_is_exact",
+        "test_logic_reset_state",
+        "test_reference_graph_and_actual_c08_logic_reset"
+      ],
+      "runtime_proof": "/root/C08LogicResetProof"
+    },
+    "source_logic_reset_state_result.tiles_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_reset_state",
+      "godot_symbol": "source_logic_reset_state_result.tiles_height",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.reset()",
+      "java_expr": "        world.tiles = new Tiles(0, 0);",
+      "rule": "Tiles height 0.",
+      "tests": [
+        "test_c08_logic_reset_registration",
+        "test_all_c08_logic_reset_input_evidence_is_exact",
+        "test_logic_reset_state",
+        "test_reference_graph_and_actual_c08_logic_reset"
+      ],
+      "runtime_proof": "/root/C08LogicResetProof"
+    },
+    "source_logic_reset_state_result.manual_save": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_reset_state",
+      "godot_symbol": "source_logic_reset_state_result.manual_save",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.reset()",
+      "java_expr": "        Events.fire(new StateChangeEvent(prev, State.menu));",
+      "rule": "Settings manualSave runs last.",
+      "tests": [
+        "test_c08_logic_reset_registration",
+        "test_all_c08_logic_reset_input_evidence_is_exact",
+        "test_logic_reset_state",
+        "test_reference_graph_and_actual_c08_logic_reset"
+      ],
+      "runtime_proof": "/root/C08LogicResetProof"
+    },
+    "source_data_manager_load_state_input.new_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_load_state",
+      "godot_symbol": "source_data_manager_load_state_input.new_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.load(Seq<DataAsset>)",
+      "java_expr": "    public void load(Seq<DataAsset> newAssets){",
+      "rule": "Asset descriptors {name, type}.",
+      "tests": [
+        "test_c08_data_manager_load_registration",
+        "test_all_c08_data_manager_load_input_evidence_is_exact",
+        "test_data_manager_load_state",
+        "test_reference_graph_and_actual_c08_data_manager_load"
+      ],
+      "runtime_proof": "/root/C08DataManagerLoadProof"
+    },
+    "source_data_manager_load_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_load_state",
+      "godot_symbol": "source_data_manager_load_state_input.headless",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.load(Seq<DataAsset>)",
+      "java_expr": "        if(!Vars.headless){",
+      "rule": "Vars.headless descriptor.",
+      "tests": [
+        "test_c08_data_manager_load_registration",
+        "test_all_c08_data_manager_load_input_evidence_is_exact",
+        "test_data_manager_load_state",
+        "test_reference_graph_and_actual_c08_data_manager_load"
+      ],
+      "runtime_proof": "/root/C08DataManagerLoadProof"
+    },
+    "source_data_manager_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_load_state",
+      "godot_symbol": "source_data_manager_load_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.load(Seq<DataAsset>)",
+      "java_expr": "        unload(); //if already loaded",
+      "rule": "Descriptor ops in exact Java order, unload first.",
+      "tests": [
+        "test_c08_data_manager_load_registration",
+        "test_all_c08_data_manager_load_input_evidence_is_exact",
+        "test_data_manager_load_state",
+        "test_reference_graph_and_actual_c08_data_manager_load"
+      ],
+      "runtime_proof": "/root/C08DataManagerLoadProof"
+    },
+    "source_data_manager_load_state_result.grouped": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_load_state",
+      "godot_symbol": "source_data_manager_load_state_result.grouped",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.load(Seq<DataAsset>)",
+      "java_expr": "            assets.get(asset.getType(), Seq::new).add(asset);",
+      "rule": "Assets grouped by type in GD.",
+      "tests": [
+        "test_c08_data_manager_load_registration",
+        "test_all_c08_data_manager_load_input_evidence_is_exact",
+        "test_data_manager_load_state",
+        "test_reference_graph_and_actual_c08_data_manager_load"
+      ],
+      "runtime_proof": "/root/C08DataManagerLoadProof"
+    },
+    "source_data_manager_load_state_result.ordered_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_load_state",
+      "godot_symbol": "source_data_manager_load_state_result.ordered_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.load(Seq<DataAsset>)",
+      "java_expr": "        patcher.apply(getPatches(), getContent());",
+      "rule": "Rebuilt ordered assets by type ordinal.",
+      "tests": [
+        "test_c08_data_manager_load_registration",
+        "test_all_c08_data_manager_load_input_evidence_is_exact",
+        "test_data_manager_load_state",
+        "test_reference_graph_and_actual_c08_data_manager_load"
+      ],
+      "runtime_proof": "/root/C08DataManagerLoadProof"
+    },
+    "source_data_manager_load_state_result.ordered_external_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_load_state",
+      "godot_symbol": "source_data_manager_load_state_result.ordered_external_assets",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.load(Seq<DataAsset>)",
+      "java_expr": "        patcher.apply(getPatches(), getContent());",
+      "rule": "Ordered external assets excluding embedded types.",
+      "tests": [
+        "test_c08_data_manager_load_registration",
+        "test_all_c08_data_manager_load_input_evidence_is_exact",
+        "test_data_manager_load_state",
+        "test_reference_graph_and_actual_c08_data_manager_load"
+      ],
+      "runtime_proof": "/root/C08DataManagerLoadProof"
+    },
+    "source_data_manager_load_state_result.early_return": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_load_state",
+      "godot_symbol": "source_data_manager_load_state_result.early_return",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.load(Seq<DataAsset>)",
+      "java_expr": "        if(newAssets.isEmpty()) return;",
+      "rule": "Empty input returns after unload.",
+      "tests": [
+        "test_c08_data_manager_load_registration",
+        "test_all_c08_data_manager_load_input_evidence_is_exact",
+        "test_data_manager_load_state",
+        "test_reference_graph_and_actual_c08_data_manager_load"
+      ],
+      "runtime_proof": "/root/C08DataManagerLoadProof"
     }
   },
   "version": 1

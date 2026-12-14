@@ -80,6 +80,39 @@ static func source_data_manager_reload_audio_state(sounds: Array, music: Array, 
 	return {"ops": [["sound_loader_unload"], ["sound_loader_load", sounds, music], ["rebuild_ordered_assets"]], "ordered_assets": rebuilt.get("ordered_assets"), "ordered_external_assets": rebuilt.get("ordered_external_assets")}
 
 
+# DataManager.load(Seq<DataAsset>) (N2772,
+# DataManager.java:194-213): unload first, empty
+# early-return, group assets by type in GD, sound
+# load always, bundle/packer only when not headless,
+# patcher apply, rebuild ordered lists by type
+# ordinal (patch, content, bundle, image, sound,
+# music; external excludes embedded patch/content).
+static func source_data_manager_load_state(new_assets: Array, headless: bool) -> Dictionary:
+	var ops: Array = [["unload"]]
+	if new_assets.is_empty():
+		return {"ops": ops, "grouped": {}, "ordered_assets": [], "ordered_external_assets": [], "early_return": true}
+	var grouped: Dictionary = {}
+	for asset in new_assets:
+		var type_name := str(asset.get("type", ""))
+		if not grouped.has(type_name):
+			grouped[type_name] = []
+		grouped[type_name].append(str(asset.get("name", "")))
+	ops.append(["sound_loader_load", grouped.get("sound", []), grouped.get("music", [])])
+	if not headless:
+		ops.append(["bundle_loader_load", grouped.get("bundle", [])])
+		ops.append(["packer_pack", grouped.get("image", [])])
+	ops.append(["patcher_apply", grouped.get("patch", []), grouped.get("content", [])])
+	var ordered_assets: Array = []
+	var ordered_external_assets: Array = []
+	for type_name in ["patch", "content", "bundle", "image", "sound", "music"]:
+		if grouped.has(type_name):
+			ordered_assets.append_array(grouped[type_name])
+			if type_name != "patch" and type_name != "content":
+				ordered_external_assets.append_array(grouped[type_name])
+	ops.append(["rebuild_ordered_assets"])
+	return {"ops": ops, "grouped": grouped, "ordered_assets": ordered_assets, "ordered_external_assets": ordered_external_assets, "early_return": false}
+
+
 # DataManager.unload() (N2758,
 # DataManager.java:215-226): patcher unapply,
 # bundle/packer unload only when not headless,

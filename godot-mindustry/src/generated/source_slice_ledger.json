@@ -150285,6 +150285,69 @@
         "Frame: delegate load(file, world.context) descriptor; the load(Fi, WorldContext) callee body (backup fallback) is not quoted; throws/error precomputed. (research C8-37 SLOT-C1)",
         "Bundled-slice note: this script registers ONLY SaveIO.load(Fi). The other method of the N2771 bundle (SaveVersion.getMeta(DataInput), SaveIO.load(Fi)) has its own register script and merges into the SAME N2771 ledger entry (combined java_method / godot_owner / runtime_proof joined with '; ', the N1800/N2585 precedent); the merge is idempotent and order preserving, so the scripts run in bundle order and any single run leaves the entry coherent."
       ]
+    },
+    "N2772": {
+      "status": "done",
+      "java_source": "core/src/mindustry/core/Logic.java; core/src/mindustry/mod/DataManager.java",
+      "java_class": "mindustry.core.Logic; mindustry.mod.DataManager",
+      "java_method": "Logic.reset(); DataManager.load(Seq<DataAsset>)",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_reset_state; SourceDataManagerState.source_data_manager_load_state",
+      "exact_exprs": [
+        "    public void reset(){",
+        "        Time.clear();",
+        "        Events.fire(new ResetEvent());",
+        "        world.tiles = new Tiles(0, 0);",
+        "        state.data.unload();",
+        "        State prev = state.getState();",
+        "        state = new GameState();",
+        "        Events.fire(new StateChangeEvent(prev, State.menu));",
+        "    public void load(Seq<DataAsset> newAssets){",
+        "        unload(); //if already loaded",
+        "        if(newAssets.isEmpty()) return;",
+        "            assets.get(asset.getType(), Seq::new).add(asset);",
+        "        if(!Vars.headless){",
+        "            bundleLoader.load(getBundles());",
+        "        patcher.apply(getPatches(), getContent());"
+      ],
+      "source_symbols": [
+        "source_logic_reset_state_input.prev_state",
+        "source_logic_reset_state_result.ops",
+        "source_logic_reset_state_result.prev_state",
+        "source_logic_reset_state_result.new_state",
+        "source_logic_reset_state_result.tiles_width",
+        "source_logic_reset_state_result.tiles_height",
+        "source_logic_reset_state_result.manual_save",
+        "source_data_manager_load_state_input.new_assets",
+        "source_data_manager_load_state_input.headless",
+        "source_data_manager_load_state_result.ops",
+        "source_data_manager_load_state_result.grouped",
+        "source_data_manager_load_state_result.ordered_assets",
+        "source_data_manager_load_state_result.ordered_external_assets",
+        "source_data_manager_load_state_result.early_return"
+      ],
+      "tests": [
+        "test_c08_logic_reset_registration",
+        "test_all_c08_logic_reset_input_evidence_is_exact",
+        "test_logic_reset_state",
+        "test_reference_graph_and_actual_c08_logic_reset",
+        "test_c08_data_manager_load_registration",
+        "test_all_c08_data_manager_load_input_evidence_is_exact",
+        "test_data_manager_load_state",
+        "test_reference_graph_and_actual_c08_data_manager_load"
+      ],
+      "runtime_proof": "/root/C08LogicResetProof; /root/C08DataManagerLoadProof",
+      "deferred_exprs": [
+        "Logic.reset() Windows Godot proof -- debt in GOAL.md section 5: the N2772 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Logic.reset() is CLEAN, verified FREE-check 6 steps at HEAD d41025aa (2026-12-14): java_method 0-hit (whitespace-normalized, `(` terminator, shorthand forms too), decl+body pair 0-hit in ledger exact_exprs (owned generic fragments Groups.clear(); in N2755 and Core.settings.manualSave(); in N2764 are call fragments, not the pair, and are not re-quoted as exact_exprs), registry 0 source_logic_reset_state symbols, planned test/register/proof files absent, GD symbol 0-hit. No twin-register needed.",
+        "Frame: groups/time clear + ResetEvent + tiles 0x0 + data unload + prev-state capture + fresh GameState (menu) + StateChangeEvent(prev, menu) + settings manualSave last, descriptor ops in exact Java order; prev_state is the state.getState() descriptor precomputed. (research C8-37 SLOT-C2)",
+        "Canonical-only slice: core/ and mod/ have no /type/ segment, so nothing mirrors into the type JSONs (the N2761-N2771 precedent).",
+        "Bundled-slice note: this script registers ONLY Logic.reset(). The other method of the N2772 bundle (Logic.reset(), DataManager.load(Seq<DataAsset>)) has its own register script and merges into the SAME N2772 ledger entry (combined java_method / godot_owner / runtime_proof joined with '; ', the N1800/N2585 precedent); the merge is idempotent and order preserving, so the scripts run in bundle order and any single run leaves the entry coherent.",
+        "GD home: stem convention -- Logic.reset in SourceGameLoopRuntimeState.gd before researched 443; DataManager.load in SourceDataManagerState.gd between reload_audio 187 and unload 215. Canonical-only: core/ and mod/ have no /type/, no mirror.",
+        "DataManager.load(Seq<DataAsset>) Windows Godot proof -- debt in GOAL.md section 5: the N2772 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "DataManager.load(Seq<DataAsset>) is CLEAN, verified FREE-check 6 steps at HEAD d41025aa (2026-12-14): java_method 0-hit (whitespace-normalized, `(` terminator, shorthand forms too), decl+body pair 0-hit in ledger exact_exprs (owned generic fragments soundLoader.load(getSounds(), getMusic());, packer.pack(getImages()); and rebuildOrderedAssets(); in N2758 are call fragments, not the pair, and are not re-quoted as exact_exprs), registry 0 source_data_manager_load_state symbols, planned test/register/proof files absent, GD symbol 0-hit. No twin-register needed.",
+        "Frame: unload-first + empty early-return + asset group-by-type in GD + sound load always + bundle/packer only when not headless + patcher apply + rebuild ordered lists by type ordinal (patch, content, bundle, image, sound, music; external excludes embedded patch/content). (research C8-37 SLOT-C2)",
+        "Bundled-slice note: this script registers ONLY DataManager.load(Seq<DataAsset>). The other method of the N2772 bundle (Logic.reset(), DataManager.load(Seq<DataAsset>)) has its own register script and merges into the SAME N2772 ledger entry (combined java_method / godot_owner / runtime_proof joined with '; ', the N1800/N2585 precedent); the merge is idempotent and order preserving, so the scripts run in bundle order and any single run leaves the entry coherent."
+      ]
     }
   },
   "version": 1

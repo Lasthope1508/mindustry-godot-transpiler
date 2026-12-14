@@ -220,6 +220,16 @@ static func source_game_loop_state_accessors_state(state_name: String, astate_na
 	result["state"] = state_name
 	return result
 
+# Logic.reset() (Logic.java:299-313, N2772):
+# groups/time clear, ResetEvent, tiles 0x0, data
+# unload, prev-state capture, fresh GameState (menu),
+# StateChangeEvent(prev, menu), settings manualSave
+# last -- descriptor ops in exact Java order.
+static func source_logic_reset_state(prev_state: String) -> Dictionary:
+	var ops: Array = [["groups_clear"], ["time_clear"], ["fire_reset_event"], ["tiles", 0, 0], ["data_unload"], ["state_change", prev_state, "menu"], ["settings_manual_save"]]
+	return {"ops": ops, "prev_state": prev_state, "new_state": "menu", "tiles_width": 0, "tiles_height": 0, "manual_save": true}
+
+
 # Logic.researched(Content) (Logic.java:443-452, N2730):
 # Frame: unlockedNowHost bool precomputed (twin
 # body not ported), researched set as name list,

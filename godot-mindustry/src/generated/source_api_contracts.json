@@ -134584,6 +134584,70 @@
       ],
       "runtime_proof": "/root/C08SaveIOLoadFileProof",
       "rule": "Source-backed SaveIO.load(Fi) state."
+    },
+    "SourceGameLoopRuntimeState.source_logic_reset_state": {
+      "status": "active",
+      "source_slice": "N2772",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "source_method": "Logic.reset()",
+      "params": [
+        {
+          "name": "prev_state",
+          "type": "String",
+          "schema": "source_logic_reset_state_input.prev_state"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "prev_state",
+        "new_state",
+        "tiles_width",
+        "tiles_height",
+        "manual_save"
+      ],
+      "tests": [
+        "test_c08_logic_reset_registration",
+        "test_all_c08_logic_reset_input_evidence_is_exact",
+        "test_logic_reset_state",
+        "test_reference_graph_and_actual_c08_logic_reset"
+      ],
+      "runtime_proof": "/root/C08LogicResetProof",
+      "rule": "Source-backed Logic.reset() state."
+    },
+    "SourceDataManagerState.source_data_manager_load_state": {
+      "status": "active",
+      "source_slice": "N2772",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.load(Seq<DataAsset>)",
+      "params": [
+        {
+          "name": "new_assets",
+          "type": "Array",
+          "schema": "source_data_manager_load_state_input.new_assets"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_data_manager_load_state_input.headless"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "grouped",
+        "ordered_assets",
+        "ordered_external_assets",
+        "early_return"
+      ],
+      "tests": [
+        "test_c08_data_manager_load_registration",
+        "test_all_c08_data_manager_load_input_evidence_is_exact",
+        "test_data_manager_load_state",
+        "test_reference_graph_and_actual_c08_data_manager_load"
+      ],
+      "runtime_proof": "/root/C08DataManagerLoadProof",
+      "rule": "Source-backed DataManager.load(Seq<DataAsset>) state."
     }
   },
   "policy": {
