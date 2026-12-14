@@ -162,6 +162,34 @@ static func source_maps_by_name_state(map_name: String, maps: Array) -> Dictiona
 			return {"map": entry}
 	return {"map": null}
 
+# Maps.reload() (N2763, Maps.java:181-190): dispose
+# non-null textures in visited order (same descriptor
+# twice disposes once), clear the list, then load.
+# Inputs are not mutated. Between byName (105) and
+# tryCatchMapError (295) in Java order.
+static func source_maps_reload_state(maps: Array) -> Dictionary:
+	var disposed: Array = []
+	var ops: Array = []
+	var seen: Array = []
+	for entry in maps:
+		var already: bool = false
+		for prior in seen:
+			if is_same(prior, entry):
+				already = true
+		seen.append(entry)
+		if not already and entry.get("texture") != null:
+			disposed.append(entry.get("name"))
+			ops.append(["texture_dispose", entry.get("name")])
+	ops.append(["maps_clear"])
+	ops.append(["load"])
+	return {"maps": [], "disposed": disposed, "ops": ops}
+
+# Maps.saveMap(ObjectMap) (N2763, Maps.java:192-194):
+# delegate descriptor to the 2-arg sibling with
+# embedAssets=true verbatim; heavy body not slotted.
+static func source_maps_save_map_state(base_tags: Dictionary, saved_map: Variant) -> Dictionary:
+	return {"map": saved_map, "embed_assets": true, "ops": [{"op": "save_map", "base_tags": base_tags, "embed_assets": true}]}
+
 # Maps.tryCatchMapError (N2762, Maps.java:295-309):
 # throws flag + message descriptor; classify verbatim
 # legacy exact, header substring, else show exception.
@@ -246,6 +274,14 @@ static func source_maps_add_default_ores_state(blocks: Array, filters: Array) ->
 # N2651 bundled methods (Maps.java:513), after byName
 # (Maps.java:105) and before ShuffleMode.next
 # (Maps.java:521) in Java order. B5's Map.compareTo
+# Maps.createAllPreviews() (N2763, Maps.java:403-410):
+# app-post descriptor; list unchanged now, queued maps
+# in order, clear runs inside the post after the loop,
+# error texture path verbatim. Between addDefaultOres
+# (352) and queueNewPreview (412) in Java order.
+static func source_maps_create_all_previews_state(preview_list: Array) -> Dictionary:
+	return {"preview_list": preview_list.duplicate(), "queued": preview_list.duplicate(), "ops": [["app_post", "create_all_previews"]], "clear_after_post": true, "error_texture": "sprites/error.png"}
+
 # Maps.queueNewPreview(Map) (N2744, Maps.java:412-414): the
 # preview-list add is deferred via an app post, so the list is
 # unchanged now; the queued map and post op are reported.
@@ -323,6 +359,14 @@ static func source_maps_shuffle_mode_next_state(chosen_map: Variant) -> Dictiona
 # after ShuffleMode.next.
 static func source_map_preview_loader_get_dependencies_state() -> Dictionary:
 	return {"dependencies": ["contentcreate:Content"]}
+
+# MapPreviewLoader.checkPreviews() (N2763,
+# MapPreviewLoader.java:93-97): run the static check
+# descriptor only when present (flag precomputed).
+static func source_map_preview_loader_check_previews_state(check_present: bool) -> Dictionary:
+	if check_present:
+		return {"ran": true, "ops": [["check_run"]]}
+	return {"ran": false, "ops": []}
 
 # SectorDamage.cost(Tile) (N2645, SectorDamage.java:160-164):
 #     static float cost(Tile tile){

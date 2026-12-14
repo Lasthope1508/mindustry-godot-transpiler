@@ -132732,6 +132732,150 @@
       ],
       "runtime_proof": "/root/C08MapsTryCatchMapErrorProof",
       "rule": "Source-backed Maps.tryCatchMapError(UnsafeRunnable) state from MapIO.java."
+    },
+    "SourceMapsState.source_maps_reload_state": {
+      "status": "active",
+      "source_slice": "N2763",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.reload()",
+      "params": [
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_reload_state_input.maps"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "maps",
+        "disposed",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_maps_reload_registration",
+        "test_all_c08_maps_reload_input_evidence_is_exact",
+        "test_maps_reload_state",
+        "test_reference_graph_and_actual_c08_maps_reload"
+      ],
+      "runtime_proof": "/root/C08MapsReloadProof",
+      "rule": "Source-backed Maps.reload() state."
+    },
+    "SourceMapsState.source_maps_save_map_state": {
+      "status": "active",
+      "source_slice": "N2763",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.saveMap(ObjectMap<String, String>)",
+      "params": [
+        {
+          "name": "base_tags",
+          "type": "Dictionary",
+          "schema": "source_maps_save_map_state_input.base_tags"
+        },
+        {
+          "name": "saved_map",
+          "type": "Variant",
+          "schema": "source_maps_save_map_state_input.saved_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "map",
+        "embed_assets",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_maps_save_map_registration",
+        "test_all_c08_maps_save_map_input_evidence_is_exact",
+        "test_maps_save_map_state",
+        "test_reference_graph_and_actual_c08_maps_save_map"
+      ],
+      "runtime_proof": "/root/C08MapsSaveMapProof",
+      "rule": "Source-backed Maps.saveMap(ObjectMap<String, String>) state."
+    },
+    "SourceMapsState.source_maps_create_all_previews_state": {
+      "status": "active",
+      "source_slice": "N2763",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.createAllPreviews()",
+      "params": [
+        {
+          "name": "preview_list",
+          "type": "Array",
+          "schema": "source_maps_create_all_previews_state_input.preview_list"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "preview_list",
+        "queued",
+        "ops",
+        "clear_after_post",
+        "error_texture"
+      ],
+      "tests": [
+        "test_c08_maps_create_all_previews_registration",
+        "test_all_c08_maps_create_all_previews_input_evidence_is_exact",
+        "test_maps_create_all_previews_state",
+        "test_reference_graph_and_actual_c08_maps_create_all_previews"
+      ],
+      "runtime_proof": "/root/C08MapsCreateAllPreviewsProof",
+      "rule": "Source-backed Maps.createAllPreviews() state."
+    },
+    "SourceMapsState.source_map_preview_loader_check_previews_state": {
+      "status": "active",
+      "source_slice": "N2763",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "source_method": "MapPreviewLoader.checkPreviews()",
+      "params": [
+        {
+          "name": "check_present",
+          "type": "bool",
+          "schema": "source_map_preview_loader_check_previews_state_input.check_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ran",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_map_preview_loader_check_previews_registration",
+        "test_all_c08_map_preview_loader_check_previews_input_evidence_is_exact",
+        "test_map_preview_loader_check_previews_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_check_previews"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderCheckPreviewsProof",
+      "rule": "Source-backed MapPreviewLoader.checkPreviews() state."
+    },
+    "SourceTypeIOState.source_map_io_load_map_context_state": {
+      "status": "active",
+      "source_slice": "N2763",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "source_method": "MapIO.loadMap(Map, WorldContext)",
+      "params": [
+        {
+          "name": "file",
+          "type": "String",
+          "schema": "source_map_io_load_map_context_state_input.file"
+        },
+        {
+          "name": "context",
+          "type": "Variant",
+          "schema": "source_map_io_load_map_context_state_input.context"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_map_io_load_map_context_registration",
+        "test_all_c08_map_io_load_map_context_input_evidence_is_exact",
+        "test_map_io_load_map_context_state",
+        "test_reference_graph_and_actual_c08_map_io_load_map_context"
+      ],
+      "runtime_proof": "/root/C08MapIOLoadMapContextProof",
+      "rule": "Source-backed MapIO.loadMap(Map, WorldContext) state."
     }
   },
   "policy": {

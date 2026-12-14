@@ -1971,6 +1971,13 @@ static func source_map_io_write_map_embed_state(file: String, tags: Dictionary, 
 static func source_map_io_load_map_state(file: String) -> Dictionary:
 	return {"ops": [{"op": "save_io_load", "file": file}]}
 
+# MapIO.loadMap(Map, WorldContext) (N2763,
+# MapIO.java:69-71): delegate descriptor op carrying
+# map.file and the context by identity (null kept).
+# Distinct overload from loadMap(Map) in N2761.
+static func source_map_io_load_map_context_state(file: String, context: Variant) -> Dictionary:
+	return {"ops": [{"op": "save_io_load", "file": file, "context": context}]}
+
 # MapIO.generatePreview(Tiles) (N2761,
 # MapIO.java:190-206): pixmap descriptor grid of int
 # colors; minimapColor/colorFor results precomputed

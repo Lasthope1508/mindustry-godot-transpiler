@@ -286393,6 +286393,342 @@
         "test_reference_graph_and_actual_c08_maps_try_catch_map_error"
       ],
       "runtime_proof": "/root/C08MapsTryCatchMapErrorProof"
+    },
+    "source_maps_reload_state_input.maps": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_reload_state",
+      "godot_symbol": "source_maps_reload_state_input.maps",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.reload()",
+      "java_expr": "        for(Map map : maps){",
+      "rule": "Map descriptors (name, texture token or null) in list order.",
+      "tests": [
+        "test_c08_maps_reload_registration",
+        "test_all_c08_maps_reload_input_evidence_is_exact",
+        "test_maps_reload_state",
+        "test_reference_graph_and_actual_c08_maps_reload"
+      ],
+      "runtime_proof": "/root/C08MapsReloadProof"
+    },
+    "source_maps_reload_state_result.maps": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_reload_state",
+      "godot_symbol": "source_maps_reload_state_result.maps",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.reload()",
+      "java_expr": "        maps.clear();",
+      "rule": "Cleared map list (empty).",
+      "tests": [
+        "test_c08_maps_reload_registration",
+        "test_all_c08_maps_reload_input_evidence_is_exact",
+        "test_maps_reload_state",
+        "test_reference_graph_and_actual_c08_maps_reload"
+      ],
+      "runtime_proof": "/root/C08MapsReloadProof"
+    },
+    "source_maps_reload_state_result.disposed": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_reload_state",
+      "godot_symbol": "source_maps_reload_state_result.disposed",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.reload()",
+      "java_expr": "                map.texture.dispose();",
+      "rule": "Names whose texture was disposed, visited order.",
+      "tests": [
+        "test_c08_maps_reload_registration",
+        "test_all_c08_maps_reload_input_evidence_is_exact",
+        "test_maps_reload_state",
+        "test_reference_graph_and_actual_c08_maps_reload"
+      ],
+      "runtime_proof": "/root/C08MapsReloadProof"
+    },
+    "source_maps_reload_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_reload_state",
+      "godot_symbol": "source_maps_reload_state_result.ops",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.reload()",
+      "java_expr": "        load();",
+      "rule": "Descriptor ops: texture_dispose per map, maps_clear, load.",
+      "tests": [
+        "test_c08_maps_reload_registration",
+        "test_all_c08_maps_reload_input_evidence_is_exact",
+        "test_maps_reload_state",
+        "test_reference_graph_and_actual_c08_maps_reload"
+      ],
+      "runtime_proof": "/root/C08MapsReloadProof"
+    },
+    "source_maps_save_map_state_input.base_tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_save_map_state",
+      "godot_symbol": "source_maps_save_map_state_input.base_tags",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.saveMap(ObjectMap<String, String>)",
+      "java_expr": "    public Map saveMap(ObjectMap<String, String> baseTags){",
+      "rule": "baseTags descriptor forwarded by identity.",
+      "tests": [
+        "test_c08_maps_save_map_registration",
+        "test_all_c08_maps_save_map_input_evidence_is_exact",
+        "test_maps_save_map_state",
+        "test_reference_graph_and_actual_c08_maps_save_map"
+      ],
+      "runtime_proof": "/root/C08MapsSaveMapProof"
+    },
+    "source_maps_save_map_state_input.saved_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_save_map_state",
+      "godot_symbol": "source_maps_save_map_state_input.saved_map",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.saveMap(ObjectMap<String, String>)",
+      "java_expr": "        return saveMap(baseTags, true);",
+      "rule": "Map descriptor returned by the 2-arg sibling (precomputed).",
+      "tests": [
+        "test_c08_maps_save_map_registration",
+        "test_all_c08_maps_save_map_input_evidence_is_exact",
+        "test_maps_save_map_state",
+        "test_reference_graph_and_actual_c08_maps_save_map"
+      ],
+      "runtime_proof": "/root/C08MapsSaveMapProof"
+    },
+    "source_maps_save_map_state_result.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_save_map_state",
+      "godot_symbol": "source_maps_save_map_state_result.map",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.saveMap(ObjectMap<String, String>)",
+      "java_expr": "        return saveMap(baseTags, true);",
+      "rule": "Saved map descriptor, identity passthrough.",
+      "tests": [
+        "test_c08_maps_save_map_registration",
+        "test_all_c08_maps_save_map_input_evidence_is_exact",
+        "test_maps_save_map_state",
+        "test_reference_graph_and_actual_c08_maps_save_map"
+      ],
+      "runtime_proof": "/root/C08MapsSaveMapProof"
+    },
+    "source_maps_save_map_state_result.embed_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_save_map_state",
+      "godot_symbol": "source_maps_save_map_state_result.embed_assets",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.saveMap(ObjectMap<String, String>)",
+      "java_expr": "        return saveMap(baseTags, true);",
+      "rule": "embedAssets argument, always true.",
+      "tests": [
+        "test_c08_maps_save_map_registration",
+        "test_all_c08_maps_save_map_input_evidence_is_exact",
+        "test_maps_save_map_state",
+        "test_reference_graph_and_actual_c08_maps_save_map"
+      ],
+      "runtime_proof": "/root/C08MapsSaveMapProof"
+    },
+    "source_maps_save_map_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_save_map_state",
+      "godot_symbol": "source_maps_save_map_state_result.ops",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.saveMap(ObjectMap<String, String>)",
+      "java_expr": "        return saveMap(baseTags, true);",
+      "rule": "Delegate descriptor op save_map with base_tags identity.",
+      "tests": [
+        "test_c08_maps_save_map_registration",
+        "test_all_c08_maps_save_map_input_evidence_is_exact",
+        "test_maps_save_map_state",
+        "test_reference_graph_and_actual_c08_maps_save_map"
+      ],
+      "runtime_proof": "/root/C08MapsSaveMapProof"
+    },
+    "source_maps_create_all_previews_state_input.preview_list": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_create_all_previews_state",
+      "godot_symbol": "source_maps_create_all_previews_state_input.preview_list",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.createAllPreviews()",
+      "java_expr": "            for(Map map : previewList){",
+      "rule": "Queued map descriptors in previewList order.",
+      "tests": [
+        "test_c08_maps_create_all_previews_registration",
+        "test_all_c08_maps_create_all_previews_input_evidence_is_exact",
+        "test_maps_create_all_previews_state",
+        "test_reference_graph_and_actual_c08_maps_create_all_previews"
+      ],
+      "runtime_proof": "/root/C08MapsCreateAllPreviewsProof"
+    },
+    "source_maps_create_all_previews_state_result.preview_list": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_create_all_previews_state",
+      "godot_symbol": "source_maps_create_all_previews_state_result.preview_list",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.createAllPreviews()",
+      "java_expr": "        Core.app.post(() -> {",
+      "rule": "Preview list unchanged now (work deferred to post).",
+      "tests": [
+        "test_c08_maps_create_all_previews_registration",
+        "test_all_c08_maps_create_all_previews_input_evidence_is_exact",
+        "test_maps_create_all_previews_state",
+        "test_reference_graph_and_actual_c08_maps_create_all_previews"
+      ],
+      "runtime_proof": "/root/C08MapsCreateAllPreviewsProof"
+    },
+    "source_maps_create_all_previews_state_result.queued": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_create_all_previews_state",
+      "godot_symbol": "source_maps_create_all_previews_state_result.queued",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.createAllPreviews()",
+      "java_expr": "            for(Map map : previewList){",
+      "rule": "Maps the post lambda creates previews for, in order.",
+      "tests": [
+        "test_c08_maps_create_all_previews_registration",
+        "test_all_c08_maps_create_all_previews_input_evidence_is_exact",
+        "test_maps_create_all_previews_state",
+        "test_reference_graph_and_actual_c08_maps_create_all_previews"
+      ],
+      "runtime_proof": "/root/C08MapsCreateAllPreviewsProof"
+    },
+    "source_maps_create_all_previews_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_create_all_previews_state",
+      "godot_symbol": "source_maps_create_all_previews_state_result.ops",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.createAllPreviews()",
+      "java_expr": "        Core.app.post(() -> {",
+      "rule": "Descriptor ops: single app_post create_all_previews.",
+      "tests": [
+        "test_c08_maps_create_all_previews_registration",
+        "test_all_c08_maps_create_all_previews_input_evidence_is_exact",
+        "test_maps_create_all_previews_state",
+        "test_reference_graph_and_actual_c08_maps_create_all_previews"
+      ],
+      "runtime_proof": "/root/C08MapsCreateAllPreviewsProof"
+    },
+    "source_maps_create_all_previews_state_result.clear_after_post": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_create_all_previews_state",
+      "godot_symbol": "source_maps_create_all_previews_state_result.clear_after_post",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.createAllPreviews()",
+      "java_expr": "            previewList.clear();",
+      "rule": "previewList.clear() runs inside the post, after the loop.",
+      "tests": [
+        "test_c08_maps_create_all_previews_registration",
+        "test_all_c08_maps_create_all_previews_input_evidence_is_exact",
+        "test_maps_create_all_previews_state",
+        "test_reference_graph_and_actual_c08_maps_create_all_previews"
+      ],
+      "runtime_proof": "/root/C08MapsCreateAllPreviewsProof"
+    },
+    "source_maps_create_all_previews_state_result.error_texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_create_all_previews_state",
+      "godot_symbol": "source_maps_create_all_previews_state_result.error_texture",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.createAllPreviews()",
+      "java_expr": "                createNewPreview(map, e -> Core.app.post(() -> map.texture = Core.assets.get(\"sprites/error.png\")));",
+      "rule": "Error texture path assigned on preview failure.",
+      "tests": [
+        "test_c08_maps_create_all_previews_registration",
+        "test_all_c08_maps_create_all_previews_input_evidence_is_exact",
+        "test_maps_create_all_previews_state",
+        "test_reference_graph_and_actual_c08_maps_create_all_previews"
+      ],
+      "runtime_proof": "/root/C08MapsCreateAllPreviewsProof"
+    },
+    "source_map_preview_loader_check_previews_state_input.check_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_check_previews_state",
+      "godot_symbol": "source_map_preview_loader_check_previews_state_input.check_present",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.checkPreviews()",
+      "java_expr": "        if(check != null){",
+      "rule": "Whether the static check Runnable is non-null.",
+      "tests": [
+        "test_c08_map_preview_loader_check_previews_registration",
+        "test_all_c08_map_preview_loader_check_previews_input_evidence_is_exact",
+        "test_map_preview_loader_check_previews_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_check_previews"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderCheckPreviewsProof"
+    },
+    "source_map_preview_loader_check_previews_state_result.ran": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_check_previews_state",
+      "godot_symbol": "source_map_preview_loader_check_previews_state_result.ran",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.checkPreviews()",
+      "java_expr": "            check.run();",
+      "rule": "True when check.run() executed.",
+      "tests": [
+        "test_c08_map_preview_loader_check_previews_registration",
+        "test_all_c08_map_preview_loader_check_previews_input_evidence_is_exact",
+        "test_map_preview_loader_check_previews_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_check_previews"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderCheckPreviewsProof"
+    },
+    "source_map_preview_loader_check_previews_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_check_previews_state",
+      "godot_symbol": "source_map_preview_loader_check_previews_state_result.ops",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.checkPreviews()",
+      "java_expr": "            check.run();",
+      "rule": "Descriptor ops: check_run when present, else empty.",
+      "tests": [
+        "test_c08_map_preview_loader_check_previews_registration",
+        "test_all_c08_map_preview_loader_check_previews_input_evidence_is_exact",
+        "test_map_preview_loader_check_previews_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_check_previews"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderCheckPreviewsProof"
+    },
+    "source_map_io_load_map_context_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_load_map_context_state",
+      "godot_symbol": "source_map_io_load_map_context_state_input.file",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.loadMap(Map, WorldContext)",
+      "java_expr": "    public static void loadMap(Map map, WorldContext cons){",
+      "rule": "map.file descriptor (path string).",
+      "tests": [
+        "test_c08_map_io_load_map_context_registration",
+        "test_all_c08_map_io_load_map_context_input_evidence_is_exact",
+        "test_map_io_load_map_context_state",
+        "test_reference_graph_and_actual_c08_map_io_load_map_context"
+      ],
+      "runtime_proof": "/root/C08MapIOLoadMapContextProof"
+    },
+    "source_map_io_load_map_context_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_load_map_context_state",
+      "godot_symbol": "source_map_io_load_map_context_state_input.context",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.loadMap(Map, WorldContext)",
+      "java_expr": "        SaveIO.load(map.file, cons);",
+      "rule": "WorldContext descriptor forwarded by identity (may be null).",
+      "tests": [
+        "test_c08_map_io_load_map_context_registration",
+        "test_all_c08_map_io_load_map_context_input_evidence_is_exact",
+        "test_map_io_load_map_context_state",
+        "test_reference_graph_and_actual_c08_map_io_load_map_context"
+      ],
+      "runtime_proof": "/root/C08MapIOLoadMapContextProof"
+    },
+    "source_map_io_load_map_context_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_load_map_context_state",
+      "godot_symbol": "source_map_io_load_map_context_state_result.ops",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.loadMap(Map, WorldContext)",
+      "java_expr": "        SaveIO.load(map.file, cons);",
+      "rule": "Delegate descriptor op save_io_load with file and context identity.",
+      "tests": [
+        "test_c08_map_io_load_map_context_registration",
+        "test_all_c08_map_io_load_map_context_input_evidence_is_exact",
+        "test_map_io_load_map_context_state",
+        "test_reference_graph_and_actual_c08_map_io_load_map_context"
+      ],
+      "runtime_proof": "/root/C08MapIOLoadMapContextProof"
     }
   },
   "version": 1
