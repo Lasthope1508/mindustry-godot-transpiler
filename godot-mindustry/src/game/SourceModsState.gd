@@ -415,6 +415,18 @@ static func source_mod_class_loader_add_child_state(children: Array, child: Vari
 	updated.append(child)
 	return {"children": updated}
 
+# ClassLoaderCloser.close(ClassLoader) (N2768,
+# ClassLoaderCloser.java:8-12): close op only when
+# the loader is a URLClassLoader; null and non-URL
+# loaders are no-ops. Instanceof arrives precomputed
+# in the loader descriptor; identity preserved.
+# After ModClassLoader.addChild (mod classloader
+# family; draft named no home -- deviation).
+static func source_class_loader_closer_close_state(loader: Variant) -> Dictionary:
+	if loader != null and loader.get("is_url_class_loader"):
+		return {"ops": [["close", loader]]}
+	return {"ops": []}
+
 # Mods.getModStrings() — Mods.java:990-991:
 #     public Seq<String> getModStrings(){
 #         return mods.select(l -> !l.meta.hidden && l.enabled()).map(l -> l.name + ":" + l.meta.version);

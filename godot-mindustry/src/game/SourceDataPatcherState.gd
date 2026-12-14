@@ -62,6 +62,17 @@ static func source_data_patcher_is_patched_state(patched: bool) -> Dictionary:
 	return {"is_patched": patched}
 
 
+# DataPatcher.unapply() (N2768, DataPatcher.java:265-267):
+#     public void unapply(){
+#         unapply(true);
+#     }
+# Frame: delegate descriptor -- single unapply op
+# with reloadContentWorld=true; the heavy
+# unapply(boolean) body is not slotted here.
+# Between isPatched (79) and getAddedContent (298).
+static func source_data_patcher_unapply_state() -> Dictionary:
+	return {"ops": [["unapply", true]]}
+
 # DataPatcher.getAddedContent() (DataPatcher.java:298-299):
 #     public Seq<Content> getAddedContent(){
 #         return addedContent;
@@ -388,3 +399,37 @@ static func source_data_patcher_copy_array_state(kind: String, values: Array) ->
 # not io/ -- the draft B11 note.
 static func source_field_data_to_string_state(type_name, element_type_name, key_type_name) -> Dictionary:
 	return {"to_string": "FieldData{type=" + ("null" if type_name == null else str(type_name)) + ", elementType=" + ("null" if element_type_name == null else str(element_type_name)) + ", keyType=" + ("null" if key_type_name == null else str(key_type_name)) + "}"}
+
+
+# DataPatcher.PatchRecord.equals(Object) (N2768,
+# DataPatcher.java:862-868): identity first, then
+# null-or-class guard, then target.equals &&
+# field.equals short-circuit; value never compared.
+# Records arrive as {class_name_value, target, field,
+# value} descriptors; a null target/field at its
+# equals call throws NullPointerException in Java.
+# After FieldData.toString (841), Java order.
+static func source_data_patcher_patch_record_equals_state(self_record: Dictionary, other: Variant) -> Dictionary:
+	var evaluated: Array = ["identity"]
+	if is_same(self_record, other):
+		return {"equals": true, "guard_evaluated": evaluated, "value_compared": false, "throws": null}
+	evaluated.append("null_or_class")
+	if other == null or other.get("class_name_value") != self_record.get("class_name_value"):
+		return {"equals": false, "guard_evaluated": evaluated, "value_compared": false, "throws": null}
+	evaluated.append("target_equals")
+	if self_record.get("target") == null:
+		return {"equals": null, "guard_evaluated": evaluated, "value_compared": false, "throws": "NullPointerException"}
+	if self_record.get("target") != other.get("target"):
+		return {"equals": false, "guard_evaluated": evaluated, "value_compared": false, "throws": null}
+	evaluated.append("field_equals")
+	if self_record.get("field") == null:
+		return {"equals": null, "guard_evaluated": evaluated, "value_compared": false, "throws": "NullPointerException"}
+	return {"equals": self_record.get("field") == other.get("field"), "guard_evaluated": evaluated, "value_compared": false, "throws": null}
+
+
+# DataPatcher.PatchRecord.hashCode() (N2768,
+# DataPatcher.java:871-875): 31 * target.hashCode()
+# + field.hashCode() with Java int32 wrap; the two
+# hash values arrive precomputed.
+static func source_data_patcher_patch_record_hash_code_state(target_hash: int, field_hash: int) -> Dictionary:
+	return {"hash_code": wrapi(31 * target_hash + field_hash, -2147483648, 2147483648)}

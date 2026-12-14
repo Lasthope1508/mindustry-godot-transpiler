@@ -347125,6 +347125,365 @@
       },
       "runtime_proof": "/root/C08PlanetGeneratorOnSectorCapturedProof",
       "rule": "Source-backed PlanetGenerator.onSectorCaptured(Sector) state."
+    },
+    "source_data_patcher_unapply_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_unapply_state",
+      "source_slice": "N2768",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        unapply(true);",
+          "rule": "Single unapply delegate op with reloadContentWorld=true; the boolean overload body is not ported here.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_unapply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherUnapplyProof",
+      "rule": "Source-backed DataPatcher.unapply() state."
+    },
+    "source_data_patcher_patch_record_equals_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_patch_record_equals_state",
+      "source_slice": "N2768",
+      "keys": {
+        "self_record": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    private static class PatchRecord{",
+          "rule": "This record descriptor {class_name_value, target, field, value}; value never participates in equals.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_patch_record_equals_state"
+          ]
+        },
+        "other": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        public boolean equals(Object o){",
+          "rule": "The other object descriptor, or null.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_patch_record_equals_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherPatchRecordEqualsProof",
+      "rule": "Source-backed DataPatcher.PatchRecord.equals(Object) state."
+    },
+    "source_data_patcher_patch_record_equals_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_patch_record_equals_state",
+      "source_slice": "N2768",
+      "keys": {
+        "equals": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            return target.equals(that.target) && field.equals(that.field);",
+          "rule": "Equality result, or null when Java would throw.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_patch_record_equals_state"
+          ]
+        },
+        "guard_evaluated": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            if(o == null || getClass() != o.getClass()) return false;",
+          "rule": "Which guards/comparisons were evaluated, in Java short-circuit order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_patch_record_equals_state"
+          ]
+        },
+        "value_compared": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            return target.equals(that.target) && field.equals(that.field);",
+          "rule": "Always false: value does not participate.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_patch_record_equals_state"
+          ]
+        },
+        "throws": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            return target.equals(that.target) && field.equals(that.field);",
+          "rule": "NullPointerException token when target/field is null at its equals call, else null.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_patch_record_equals_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherPatchRecordEqualsProof",
+      "rule": "Source-backed DataPatcher.PatchRecord.equals(Object) state."
+    },
+    "source_data_patcher_patch_record_hash_code_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_patch_record_hash_code_state",
+      "source_slice": "N2768",
+      "keys": {
+        "target_hash": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            int result = target.hashCode();",
+          "rule": "Precomputed target.hashCode().",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_patch_record_hash_code_state"
+          ]
+        },
+        "field_hash": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            result = 31 * result + field.hashCode();",
+          "rule": "Precomputed field.hashCode().",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_patch_record_hash_code_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherPatchRecordHashCodeProof",
+      "rule": "Source-backed DataPatcher.PatchRecord.hashCode() state."
+    },
+    "source_data_patcher_patch_record_hash_code_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_patch_record_hash_code_state",
+      "source_slice": "N2768",
+      "keys": {
+        "hash_code": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            result = 31 * result + field.hashCode();",
+          "rule": "31*target_hash + field_hash with Java int32 wrap.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_patch_record_hash_code_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherPatchRecordHashCodeProof",
+      "rule": "Source-backed DataPatcher.PatchRecord.hashCode() state."
+    },
+    "source_scripts_run_mod_file_state_input": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_run_mod_file_state",
+      "source_slice": "N2768",
+      "keys": {
+        "mod": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "    public void run(LoadedMod mod, Fi file){",
+          "rule": "LoadedMod descriptor {name}; identity preserved.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_run_mod_file_state"
+          ]
+        },
+        "file": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        run(file.readString(), mod.name + \"/\" + file.name(), true);",
+          "rule": "Fi descriptor {name, read_string}.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_run_mod_file_state"
+          ]
+        },
+        "read_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        run(file.readString(), mod.name + \"/\" + file.name(), true);",
+          "rule": "Whether file.readString() throws (no finally: currentMod stays set).",
+          "used_by": [
+            "SourceScriptsState.source_scripts_run_mod_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsRunModFileProof",
+      "rule": "Source-backed Scripts.run(LoadedMod, Fi) state."
+    },
+    "source_scripts_run_mod_file_state_result": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_run_mod_file_state",
+      "source_slice": "N2768",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        currentMod = mod;",
+          "rule": "set_current_mod, run_script delegate, set_current_mod null ops in Java order.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_run_mod_file_state"
+          ]
+        },
+        "current_mod_after": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        currentMod = null;",
+          "rule": "Null after success; the mod itself when readString throws.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_run_mod_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsRunModFileProof",
+      "rule": "Source-backed Scripts.run(LoadedMod, Fi) state."
+    },
+    "source_scripts_run_script_state_input": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_run_script_state",
+      "source_slice": "N2768",
+      "keys": {
+        "script": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "    private boolean run(String script, String file, boolean wrap){",
+          "rule": "Script source text.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_run_script_state"
+          ]
+        },
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "    private boolean run(String script, String file, boolean wrap){",
+          "rule": "File label for evaluate/log.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_run_script_state"
+          ]
+        },
+        "wrap": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            context.evaluateString(scope, wrap ? \"(function(){'use strict';\\n\" + script + \"\\n})();\" : script, file, 0);",
+          "rule": "Wrap in strict IIFE when true.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_run_script_state"
+          ]
+        },
+        "current_mod": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            if(currentMod != null){",
+          "rule": "Current mod descriptor {name} or null.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_run_script_state"
+          ]
+        },
+        "throw_stage": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        }catch(Throwable t){",
+          "rule": "Empty, init, or script: which evaluateString throws.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_run_script_state"
+          ]
+        },
+        "error_class": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            log(LogLevel.err, file, getError(t, true));",
+          "rule": "Throwable simple class name, precomputed.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_run_script_state"
+          ]
+        },
+        "error_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            log(LogLevel.err, file, getError(t, true));",
+          "rule": "Throwable message or null.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_run_script_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsRunScriptProof",
+      "rule": "Source-backed Scripts.run(String, String, boolean) state."
+    },
+    "source_scripts_run_script_state_result": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_run_script_state",
+      "source_slice": "N2768",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "                context.evaluateString(scope, \"modName = \\\"\" + currentMod.name + \"\\\"\\nscriptName = \\\"\" + file + \"\\\"\", \"initscript.js\", 1);",
+          "rule": "evaluate_string ops (init then script) and the error log op on throw.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_run_script_state"
+          ]
+        },
+        "result": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            return true;",
+          "rule": "True on success, false on caught Throwable.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_run_script_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsRunScriptProof",
+      "rule": "Source-backed Scripts.run(String, String, boolean) state."
+    },
+    "source_class_loader_closer_close_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_class_loader_closer_close_state",
+      "source_slice": "N2768",
+      "keys": {
+        "loader": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ClassLoaderCloser.java",
+          "java_expr": "    public static void close(ClassLoader loader) throws Exception{",
+          "rule": "Loader descriptor {is_url_class_loader} or null (instanceof precomputed).",
+          "used_by": [
+            "SourceModsState.source_class_loader_closer_close_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ClassLoaderCloserCloseProof",
+      "rule": "Source-backed ClassLoaderCloser.close(ClassLoader) state."
+    },
+    "source_class_loader_closer_close_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_class_loader_closer_close_state",
+      "source_slice": "N2768",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ClassLoaderCloser.java",
+          "java_expr": "            u.close();",
+          "rule": "Single close op for URLClassLoader, empty otherwise.",
+          "used_by": [
+            "SourceModsState.source_class_loader_closer_close_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ClassLoaderCloserCloseProof",
+      "rule": "Source-backed ClassLoaderCloser.close(ClassLoader) state."
     }
   },
   "version": 1

@@ -89,3 +89,41 @@ static func source_scripts_new_floats_state(capacity: int) -> Dictionary:
 # the parameter is `class_name_value`.
 static func source_scripts_get_class_state(object_present: bool, class_name_value: String) -> Dictionary:
 	return {"class": class_name_value if object_present else null}
+
+
+# Scripts.run(LoadedMod, Fi) (N2768,
+# Scripts.java:88-92): currentMod = mod, delegate
+# run(file.readString(), mod.name + "/" +
+# file.name(), true), currentMod = null. No finally:
+# a readString throw leaves currentMod set. Mod/file
+# arrive as descriptors; identity preserved. After
+# getClass (84), Java order.
+static func source_scripts_run_mod_file_state(mod: Dictionary, file: Dictionary, read_throws: bool) -> Dictionary:
+	var ops: Array = [["set_current_mod", mod]]
+	if read_throws:
+		return {"ops": ops, "current_mod_after": mod}
+	ops.append(["run_script", file.get("read_string"), mod.get("name") + "/" + file.get("name"), true])
+	ops.append(["set_current_mod", null])
+	return {"ops": ops, "current_mod_after": null}
+
+
+# Scripts.run(String, String, boolean) (N2768,
+# Scripts.java:94-106): currentMod non-null injects
+# modName/scriptName via an initscript.js evaluate
+# first; the script evaluate wraps in a strict IIFE
+# when wrap; a Throwable is caught, logged at err
+# level with getError(t, true), and returns false.
+# throw_stage names which evaluate throws.
+static func source_scripts_run_script_state(script: String, file: String, wrap: bool, current_mod: Variant, throw_stage: String, error_class: String, error_message: Variant) -> Dictionary:
+	var ops: Array = []
+	if current_mod != null:
+		ops.append(["evaluate_string", "modName = \"" + current_mod.get("name") + "\"\nscriptName = \"" + file + "\"", "initscript.js", 1])
+		if throw_stage == "init":
+			ops.append(["log", "err", file, error_class + ("" if error_message == null else ": " + str(error_message)), true])
+			return {"ops": ops, "result": false}
+	var evaluated: String = "(function(){'use strict';\n" + script + "\n})();" if wrap else script
+	ops.append(["evaluate_string", evaluated, file, 0])
+	if throw_stage == "script":
+		ops.append(["log", "err", file, error_class + ("" if error_message == null else ": " + str(error_message)), true])
+		return {"ops": ops, "result": false}
+	return {"ops": ops, "result": true}

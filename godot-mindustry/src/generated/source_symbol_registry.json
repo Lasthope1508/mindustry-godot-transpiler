@@ -289289,6 +289289,422 @@
         "test_reference_graph_and_actual_c08_planet_generator_on_sector_captured"
       ],
       "runtime_proof": "/root/C08PlanetGeneratorOnSectorCapturedProof"
+    },
+    "source_data_patcher_unapply_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_unapply_state",
+      "godot_symbol": "source_data_patcher_unapply_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.unapply()",
+      "java_expr": "        unapply(true);",
+      "rule": "Single unapply delegate op with reloadContentWorld=true; the boolean overload body is not ported here.",
+      "tests": [
+        "test_c08_data_patcher_unapply_registration",
+        "test_all_c08_data_patcher_unapply_input_evidence_is_exact",
+        "test_data_patcher_unapply_state",
+        "test_reference_graph_and_actual_c08_data_patcher_unapply"
+      ],
+      "runtime_proof": "/root/C08DataPatcherUnapplyProof"
+    },
+    "source_data_patcher_patch_record_equals_state_input.self_record": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_patch_record_equals_state",
+      "godot_symbol": "source_data_patcher_patch_record_equals_state_input.self_record",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.PatchRecord.equals(Object)",
+      "java_expr": "    private static class PatchRecord{",
+      "rule": "This record descriptor {class_name_value, target, field, value}; value never participates in equals.",
+      "tests": [
+        "test_c08_data_patcher_patch_record_equals_registration",
+        "test_all_c08_data_patcher_patch_record_equals_input_evidence_is_exact",
+        "test_data_patcher_patch_record_equals_state",
+        "test_reference_graph_and_actual_c08_data_patcher_patch_record_equals"
+      ],
+      "runtime_proof": "/root/C08DataPatcherPatchRecordEqualsProof"
+    },
+    "source_data_patcher_patch_record_equals_state_input.other": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_patch_record_equals_state",
+      "godot_symbol": "source_data_patcher_patch_record_equals_state_input.other",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.PatchRecord.equals(Object)",
+      "java_expr": "        public boolean equals(Object o){",
+      "rule": "The other object descriptor, or null.",
+      "tests": [
+        "test_c08_data_patcher_patch_record_equals_registration",
+        "test_all_c08_data_patcher_patch_record_equals_input_evidence_is_exact",
+        "test_data_patcher_patch_record_equals_state",
+        "test_reference_graph_and_actual_c08_data_patcher_patch_record_equals"
+      ],
+      "runtime_proof": "/root/C08DataPatcherPatchRecordEqualsProof"
+    },
+    "source_data_patcher_patch_record_equals_state_result.equals": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_patch_record_equals_state",
+      "godot_symbol": "source_data_patcher_patch_record_equals_state_result.equals",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.PatchRecord.equals(Object)",
+      "java_expr": "            return target.equals(that.target) && field.equals(that.field);",
+      "rule": "Equality result, or null when Java would throw.",
+      "tests": [
+        "test_c08_data_patcher_patch_record_equals_registration",
+        "test_all_c08_data_patcher_patch_record_equals_input_evidence_is_exact",
+        "test_data_patcher_patch_record_equals_state",
+        "test_reference_graph_and_actual_c08_data_patcher_patch_record_equals"
+      ],
+      "runtime_proof": "/root/C08DataPatcherPatchRecordEqualsProof"
+    },
+    "source_data_patcher_patch_record_equals_state_result.guard_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_patch_record_equals_state",
+      "godot_symbol": "source_data_patcher_patch_record_equals_state_result.guard_evaluated",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.PatchRecord.equals(Object)",
+      "java_expr": "            if(o == null || getClass() != o.getClass()) return false;",
+      "rule": "Which guards/comparisons were evaluated, in Java short-circuit order.",
+      "tests": [
+        "test_c08_data_patcher_patch_record_equals_registration",
+        "test_all_c08_data_patcher_patch_record_equals_input_evidence_is_exact",
+        "test_data_patcher_patch_record_equals_state",
+        "test_reference_graph_and_actual_c08_data_patcher_patch_record_equals"
+      ],
+      "runtime_proof": "/root/C08DataPatcherPatchRecordEqualsProof"
+    },
+    "source_data_patcher_patch_record_equals_state_result.value_compared": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_patch_record_equals_state",
+      "godot_symbol": "source_data_patcher_patch_record_equals_state_result.value_compared",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.PatchRecord.equals(Object)",
+      "java_expr": "            return target.equals(that.target) && field.equals(that.field);",
+      "rule": "Always false: value does not participate.",
+      "tests": [
+        "test_c08_data_patcher_patch_record_equals_registration",
+        "test_all_c08_data_patcher_patch_record_equals_input_evidence_is_exact",
+        "test_data_patcher_patch_record_equals_state",
+        "test_reference_graph_and_actual_c08_data_patcher_patch_record_equals"
+      ],
+      "runtime_proof": "/root/C08DataPatcherPatchRecordEqualsProof"
+    },
+    "source_data_patcher_patch_record_equals_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_patch_record_equals_state",
+      "godot_symbol": "source_data_patcher_patch_record_equals_state_result.throws",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.PatchRecord.equals(Object)",
+      "java_expr": "            return target.equals(that.target) && field.equals(that.field);",
+      "rule": "NullPointerException token when target/field is null at its equals call, else null.",
+      "tests": [
+        "test_c08_data_patcher_patch_record_equals_registration",
+        "test_all_c08_data_patcher_patch_record_equals_input_evidence_is_exact",
+        "test_data_patcher_patch_record_equals_state",
+        "test_reference_graph_and_actual_c08_data_patcher_patch_record_equals"
+      ],
+      "runtime_proof": "/root/C08DataPatcherPatchRecordEqualsProof"
+    },
+    "source_data_patcher_patch_record_hash_code_state_input.target_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_patch_record_hash_code_state",
+      "godot_symbol": "source_data_patcher_patch_record_hash_code_state_input.target_hash",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.PatchRecord.hashCode()",
+      "java_expr": "            int result = target.hashCode();",
+      "rule": "Precomputed target.hashCode().",
+      "tests": [
+        "test_c08_data_patcher_patch_record_hash_code_registration",
+        "test_all_c08_data_patcher_patch_record_hash_code_input_evidence_is_exact",
+        "test_data_patcher_patch_record_hash_code_state",
+        "test_reference_graph_and_actual_c08_data_patcher_patch_record_hash_code"
+      ],
+      "runtime_proof": "/root/C08DataPatcherPatchRecordHashCodeProof"
+    },
+    "source_data_patcher_patch_record_hash_code_state_input.field_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_patch_record_hash_code_state",
+      "godot_symbol": "source_data_patcher_patch_record_hash_code_state_input.field_hash",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.PatchRecord.hashCode()",
+      "java_expr": "            result = 31 * result + field.hashCode();",
+      "rule": "Precomputed field.hashCode().",
+      "tests": [
+        "test_c08_data_patcher_patch_record_hash_code_registration",
+        "test_all_c08_data_patcher_patch_record_hash_code_input_evidence_is_exact",
+        "test_data_patcher_patch_record_hash_code_state",
+        "test_reference_graph_and_actual_c08_data_patcher_patch_record_hash_code"
+      ],
+      "runtime_proof": "/root/C08DataPatcherPatchRecordHashCodeProof"
+    },
+    "source_data_patcher_patch_record_hash_code_state_result.hash_code": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_patch_record_hash_code_state",
+      "godot_symbol": "source_data_patcher_patch_record_hash_code_state_result.hash_code",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.PatchRecord.hashCode()",
+      "java_expr": "            result = 31 * result + field.hashCode();",
+      "rule": "31*target_hash + field_hash with Java int32 wrap.",
+      "tests": [
+        "test_c08_data_patcher_patch_record_hash_code_registration",
+        "test_all_c08_data_patcher_patch_record_hash_code_input_evidence_is_exact",
+        "test_data_patcher_patch_record_hash_code_state",
+        "test_reference_graph_and_actual_c08_data_patcher_patch_record_hash_code"
+      ],
+      "runtime_proof": "/root/C08DataPatcherPatchRecordHashCodeProof"
+    },
+    "source_scripts_run_mod_file_state_input.mod": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_run_mod_file_state",
+      "godot_symbol": "source_scripts_run_mod_file_state_input.mod",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.run(LoadedMod, Fi)",
+      "java_expr": "    public void run(LoadedMod mod, Fi file){",
+      "rule": "LoadedMod descriptor {name}; identity preserved.",
+      "tests": [
+        "test_c08_scripts_run_mod_file_registration",
+        "test_all_c08_scripts_run_mod_file_input_evidence_is_exact",
+        "test_scripts_run_mod_file_state",
+        "test_reference_graph_and_actual_c08_scripts_run_mod_file"
+      ],
+      "runtime_proof": "/root/C08ScriptsRunModFileProof"
+    },
+    "source_scripts_run_mod_file_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_run_mod_file_state",
+      "godot_symbol": "source_scripts_run_mod_file_state_input.file",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.run(LoadedMod, Fi)",
+      "java_expr": "        run(file.readString(), mod.name + \"/\" + file.name(), true);",
+      "rule": "Fi descriptor {name, read_string}.",
+      "tests": [
+        "test_c08_scripts_run_mod_file_registration",
+        "test_all_c08_scripts_run_mod_file_input_evidence_is_exact",
+        "test_scripts_run_mod_file_state",
+        "test_reference_graph_and_actual_c08_scripts_run_mod_file"
+      ],
+      "runtime_proof": "/root/C08ScriptsRunModFileProof"
+    },
+    "source_scripts_run_mod_file_state_input.read_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_run_mod_file_state",
+      "godot_symbol": "source_scripts_run_mod_file_state_input.read_throws",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.run(LoadedMod, Fi)",
+      "java_expr": "        run(file.readString(), mod.name + \"/\" + file.name(), true);",
+      "rule": "Whether file.readString() throws (no finally: currentMod stays set).",
+      "tests": [
+        "test_c08_scripts_run_mod_file_registration",
+        "test_all_c08_scripts_run_mod_file_input_evidence_is_exact",
+        "test_scripts_run_mod_file_state",
+        "test_reference_graph_and_actual_c08_scripts_run_mod_file"
+      ],
+      "runtime_proof": "/root/C08ScriptsRunModFileProof"
+    },
+    "source_scripts_run_mod_file_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_run_mod_file_state",
+      "godot_symbol": "source_scripts_run_mod_file_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.run(LoadedMod, Fi)",
+      "java_expr": "        currentMod = mod;",
+      "rule": "set_current_mod, run_script delegate, set_current_mod null ops in Java order.",
+      "tests": [
+        "test_c08_scripts_run_mod_file_registration",
+        "test_all_c08_scripts_run_mod_file_input_evidence_is_exact",
+        "test_scripts_run_mod_file_state",
+        "test_reference_graph_and_actual_c08_scripts_run_mod_file"
+      ],
+      "runtime_proof": "/root/C08ScriptsRunModFileProof"
+    },
+    "source_scripts_run_mod_file_state_result.current_mod_after": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_run_mod_file_state",
+      "godot_symbol": "source_scripts_run_mod_file_state_result.current_mod_after",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.run(LoadedMod, Fi)",
+      "java_expr": "        currentMod = null;",
+      "rule": "Null after success; the mod itself when readString throws.",
+      "tests": [
+        "test_c08_scripts_run_mod_file_registration",
+        "test_all_c08_scripts_run_mod_file_input_evidence_is_exact",
+        "test_scripts_run_mod_file_state",
+        "test_reference_graph_and_actual_c08_scripts_run_mod_file"
+      ],
+      "runtime_proof": "/root/C08ScriptsRunModFileProof"
+    },
+    "source_scripts_run_script_state_input.script": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_run_script_state",
+      "godot_symbol": "source_scripts_run_script_state_input.script",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.run(String, String, boolean)",
+      "java_expr": "    private boolean run(String script, String file, boolean wrap){",
+      "rule": "Script source text.",
+      "tests": [
+        "test_c08_scripts_run_script_registration",
+        "test_all_c08_scripts_run_script_input_evidence_is_exact",
+        "test_scripts_run_script_state",
+        "test_reference_graph_and_actual_c08_scripts_run_script"
+      ],
+      "runtime_proof": "/root/C08ScriptsRunScriptProof"
+    },
+    "source_scripts_run_script_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_run_script_state",
+      "godot_symbol": "source_scripts_run_script_state_input.file",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.run(String, String, boolean)",
+      "java_expr": "    private boolean run(String script, String file, boolean wrap){",
+      "rule": "File label for evaluate/log.",
+      "tests": [
+        "test_c08_scripts_run_script_registration",
+        "test_all_c08_scripts_run_script_input_evidence_is_exact",
+        "test_scripts_run_script_state",
+        "test_reference_graph_and_actual_c08_scripts_run_script"
+      ],
+      "runtime_proof": "/root/C08ScriptsRunScriptProof"
+    },
+    "source_scripts_run_script_state_input.wrap": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_run_script_state",
+      "godot_symbol": "source_scripts_run_script_state_input.wrap",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.run(String, String, boolean)",
+      "java_expr": "            context.evaluateString(scope, wrap ? \"(function(){'use strict';\\n\" + script + \"\\n})();\" : script, file, 0);",
+      "rule": "Wrap in strict IIFE when true.",
+      "tests": [
+        "test_c08_scripts_run_script_registration",
+        "test_all_c08_scripts_run_script_input_evidence_is_exact",
+        "test_scripts_run_script_state",
+        "test_reference_graph_and_actual_c08_scripts_run_script"
+      ],
+      "runtime_proof": "/root/C08ScriptsRunScriptProof"
+    },
+    "source_scripts_run_script_state_input.current_mod": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_run_script_state",
+      "godot_symbol": "source_scripts_run_script_state_input.current_mod",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.run(String, String, boolean)",
+      "java_expr": "            if(currentMod != null){",
+      "rule": "Current mod descriptor {name} or null.",
+      "tests": [
+        "test_c08_scripts_run_script_registration",
+        "test_all_c08_scripts_run_script_input_evidence_is_exact",
+        "test_scripts_run_script_state",
+        "test_reference_graph_and_actual_c08_scripts_run_script"
+      ],
+      "runtime_proof": "/root/C08ScriptsRunScriptProof"
+    },
+    "source_scripts_run_script_state_input.throw_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_run_script_state",
+      "godot_symbol": "source_scripts_run_script_state_input.throw_stage",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.run(String, String, boolean)",
+      "java_expr": "        }catch(Throwable t){",
+      "rule": "Empty, init, or script: which evaluateString throws.",
+      "tests": [
+        "test_c08_scripts_run_script_registration",
+        "test_all_c08_scripts_run_script_input_evidence_is_exact",
+        "test_scripts_run_script_state",
+        "test_reference_graph_and_actual_c08_scripts_run_script"
+      ],
+      "runtime_proof": "/root/C08ScriptsRunScriptProof"
+    },
+    "source_scripts_run_script_state_input.error_class": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_run_script_state",
+      "godot_symbol": "source_scripts_run_script_state_input.error_class",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.run(String, String, boolean)",
+      "java_expr": "            log(LogLevel.err, file, getError(t, true));",
+      "rule": "Throwable simple class name, precomputed.",
+      "tests": [
+        "test_c08_scripts_run_script_registration",
+        "test_all_c08_scripts_run_script_input_evidence_is_exact",
+        "test_scripts_run_script_state",
+        "test_reference_graph_and_actual_c08_scripts_run_script"
+      ],
+      "runtime_proof": "/root/C08ScriptsRunScriptProof"
+    },
+    "source_scripts_run_script_state_input.error_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_run_script_state",
+      "godot_symbol": "source_scripts_run_script_state_input.error_message",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.run(String, String, boolean)",
+      "java_expr": "            log(LogLevel.err, file, getError(t, true));",
+      "rule": "Throwable message or null.",
+      "tests": [
+        "test_c08_scripts_run_script_registration",
+        "test_all_c08_scripts_run_script_input_evidence_is_exact",
+        "test_scripts_run_script_state",
+        "test_reference_graph_and_actual_c08_scripts_run_script"
+      ],
+      "runtime_proof": "/root/C08ScriptsRunScriptProof"
+    },
+    "source_scripts_run_script_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_run_script_state",
+      "godot_symbol": "source_scripts_run_script_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.run(String, String, boolean)",
+      "java_expr": "                context.evaluateString(scope, \"modName = \\\"\" + currentMod.name + \"\\\"\\nscriptName = \\\"\" + file + \"\\\"\", \"initscript.js\", 1);",
+      "rule": "evaluate_string ops (init then script) and the error log op on throw.",
+      "tests": [
+        "test_c08_scripts_run_script_registration",
+        "test_all_c08_scripts_run_script_input_evidence_is_exact",
+        "test_scripts_run_script_state",
+        "test_reference_graph_and_actual_c08_scripts_run_script"
+      ],
+      "runtime_proof": "/root/C08ScriptsRunScriptProof"
+    },
+    "source_scripts_run_script_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_run_script_state",
+      "godot_symbol": "source_scripts_run_script_state_result.result",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.run(String, String, boolean)",
+      "java_expr": "            return true;",
+      "rule": "True on success, false on caught Throwable.",
+      "tests": [
+        "test_c08_scripts_run_script_registration",
+        "test_all_c08_scripts_run_script_input_evidence_is_exact",
+        "test_scripts_run_script_state",
+        "test_reference_graph_and_actual_c08_scripts_run_script"
+      ],
+      "runtime_proof": "/root/C08ScriptsRunScriptProof"
+    },
+    "source_class_loader_closer_close_state_input.loader": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_class_loader_closer_close_state",
+      "godot_symbol": "source_class_loader_closer_close_state_input.loader",
+      "java_source": "core/src/mindustry/mod/ClassLoaderCloser.java",
+      "java_method": "ClassLoaderCloser.close(ClassLoader)",
+      "java_expr": "    public static void close(ClassLoader loader) throws Exception{",
+      "rule": "Loader descriptor {is_url_class_loader} or null (instanceof precomputed).",
+      "tests": [
+        "test_c08_class_loader_closer_close_registration",
+        "test_all_c08_class_loader_closer_close_input_evidence_is_exact",
+        "test_class_loader_closer_close_state",
+        "test_reference_graph_and_actual_c08_class_loader_closer_close"
+      ],
+      "runtime_proof": "/root/C08ClassLoaderCloserCloseProof"
+    },
+    "source_class_loader_closer_close_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_class_loader_closer_close_state",
+      "godot_symbol": "source_class_loader_closer_close_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ClassLoaderCloser.java",
+      "java_method": "ClassLoaderCloser.close(ClassLoader)",
+      "java_expr": "            u.close();",
+      "rule": "Single close op for URLClassLoader, empty otherwise.",
+      "tests": [
+        "test_c08_class_loader_closer_close_registration",
+        "test_all_c08_class_loader_closer_close_input_evidence_is_exact",
+        "test_class_loader_closer_close_state",
+        "test_reference_graph_and_actual_c08_class_loader_closer_close"
+      ],
+      "runtime_proof": "/root/C08ClassLoaderCloserCloseProof"
     }
   },
   "version": 1

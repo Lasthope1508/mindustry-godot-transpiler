@@ -133811,6 +133811,205 @@
       ],
       "runtime_proof": "/root/C08PlanetGeneratorOnSectorCapturedProof",
       "rule": "Source-backed PlanetGenerator.onSectorCaptured(Sector) state."
+    },
+    "SourceDataPatcherState.source_data_patcher_unapply_state": {
+      "status": "active",
+      "source_slice": "N2768",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.unapply()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_data_patcher_unapply_registration",
+        "test_all_c08_data_patcher_unapply_input_evidence_is_exact",
+        "test_data_patcher_unapply_state",
+        "test_reference_graph_and_actual_c08_data_patcher_unapply"
+      ],
+      "runtime_proof": "/root/C08DataPatcherUnapplyProof",
+      "rule": "Source-backed DataPatcher.unapply() state."
+    },
+    "SourceDataPatcherState.source_data_patcher_patch_record_equals_state": {
+      "status": "active",
+      "source_slice": "N2768",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.PatchRecord.equals(Object)",
+      "params": [
+        {
+          "name": "self_record",
+          "type": "Dictionary",
+          "schema": "source_data_patcher_patch_record_equals_state_input.self_record"
+        },
+        {
+          "name": "other",
+          "type": "Variant",
+          "schema": "source_data_patcher_patch_record_equals_state_input.other"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "equals",
+        "guard_evaluated",
+        "value_compared",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_data_patcher_patch_record_equals_registration",
+        "test_all_c08_data_patcher_patch_record_equals_input_evidence_is_exact",
+        "test_data_patcher_patch_record_equals_state",
+        "test_reference_graph_and_actual_c08_data_patcher_patch_record_equals"
+      ],
+      "runtime_proof": "/root/C08DataPatcherPatchRecordEqualsProof",
+      "rule": "Source-backed DataPatcher.PatchRecord.equals(Object) state."
+    },
+    "SourceDataPatcherState.source_data_patcher_patch_record_hash_code_state": {
+      "status": "active",
+      "source_slice": "N2768",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.PatchRecord.hashCode()",
+      "params": [
+        {
+          "name": "target_hash",
+          "type": "int",
+          "schema": "source_data_patcher_patch_record_hash_code_state_input.target_hash"
+        },
+        {
+          "name": "field_hash",
+          "type": "int",
+          "schema": "source_data_patcher_patch_record_hash_code_state_input.field_hash"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "hash_code"
+      ],
+      "tests": [
+        "test_c08_data_patcher_patch_record_hash_code_registration",
+        "test_all_c08_data_patcher_patch_record_hash_code_input_evidence_is_exact",
+        "test_data_patcher_patch_record_hash_code_state",
+        "test_reference_graph_and_actual_c08_data_patcher_patch_record_hash_code"
+      ],
+      "runtime_proof": "/root/C08DataPatcherPatchRecordHashCodeProof",
+      "rule": "Source-backed DataPatcher.PatchRecord.hashCode() state."
+    },
+    "SourceScriptsState.source_scripts_run_mod_file_state": {
+      "status": "active",
+      "source_slice": "N2768",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "source_method": "Scripts.run(LoadedMod, Fi)",
+      "params": [
+        {
+          "name": "mod",
+          "type": "Dictionary",
+          "schema": "source_scripts_run_mod_file_state_input.mod"
+        },
+        {
+          "name": "file",
+          "type": "Dictionary",
+          "schema": "source_scripts_run_mod_file_state_input.file"
+        },
+        {
+          "name": "read_throws",
+          "type": "bool",
+          "schema": "source_scripts_run_mod_file_state_input.read_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "current_mod_after"
+      ],
+      "tests": [
+        "test_c08_scripts_run_mod_file_registration",
+        "test_all_c08_scripts_run_mod_file_input_evidence_is_exact",
+        "test_scripts_run_mod_file_state",
+        "test_reference_graph_and_actual_c08_scripts_run_mod_file"
+      ],
+      "runtime_proof": "/root/C08ScriptsRunModFileProof",
+      "rule": "Source-backed Scripts.run(LoadedMod, Fi) state."
+    },
+    "SourceScriptsState.source_scripts_run_script_state": {
+      "status": "active",
+      "source_slice": "N2768",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "source_method": "Scripts.run(String, String, boolean)",
+      "params": [
+        {
+          "name": "script",
+          "type": "String",
+          "schema": "source_scripts_run_script_state_input.script"
+        },
+        {
+          "name": "file",
+          "type": "String",
+          "schema": "source_scripts_run_script_state_input.file"
+        },
+        {
+          "name": "wrap",
+          "type": "bool",
+          "schema": "source_scripts_run_script_state_input.wrap"
+        },
+        {
+          "name": "current_mod",
+          "type": "Variant",
+          "schema": "source_scripts_run_script_state_input.current_mod"
+        },
+        {
+          "name": "throw_stage",
+          "type": "String",
+          "schema": "source_scripts_run_script_state_input.throw_stage"
+        },
+        {
+          "name": "error_class",
+          "type": "String",
+          "schema": "source_scripts_run_script_state_input.error_class"
+        },
+        {
+          "name": "error_message",
+          "type": "Variant",
+          "schema": "source_scripts_run_script_state_input.error_message"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result"
+      ],
+      "tests": [
+        "test_c08_scripts_run_script_registration",
+        "test_all_c08_scripts_run_script_input_evidence_is_exact",
+        "test_scripts_run_script_state",
+        "test_reference_graph_and_actual_c08_scripts_run_script"
+      ],
+      "runtime_proof": "/root/C08ScriptsRunScriptProof",
+      "rule": "Source-backed Scripts.run(String, String, boolean) state."
+    },
+    "SourceModsState.source_class_loader_closer_close_state": {
+      "status": "active",
+      "source_slice": "N2768",
+      "java_source": "core/src/mindustry/mod/ClassLoaderCloser.java",
+      "source_method": "ClassLoaderCloser.close(ClassLoader)",
+      "params": [
+        {
+          "name": "loader",
+          "type": "Variant",
+          "schema": "source_class_loader_closer_close_state_input.loader"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_class_loader_closer_close_registration",
+        "test_all_c08_class_loader_closer_close_input_evidence_is_exact",
+        "test_class_loader_closer_close_state",
+        "test_reference_graph_and_actual_c08_class_loader_closer_close"
+      ],
+      "runtime_proof": "/root/C08ClassLoaderCloserCloseProof",
+      "rule": "Source-backed ClassLoaderCloser.close(ClassLoader) state."
     }
   },
   "policy": {
