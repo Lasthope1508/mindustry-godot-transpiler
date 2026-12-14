@@ -134244,6 +134244,258 @@
       ],
       "runtime_proof": "/root/C08MapObjectivesPrepareTextureProof",
       "rule": "Source-backed MapObjectives.prepareTexture(ObjectiveMarker, Object) state."
+    },
+    "SourceNetState.source_net_server_sync_building_state": {
+      "status": "active",
+      "source_slice": "N2770",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.syncBuilding(Building)",
+      "params": [
+        {
+          "name": "build",
+          "type": "Variant",
+          "schema": "source_net_server_sync_building_state_input.build"
+        },
+        {
+          "name": "build_pos",
+          "type": "int",
+          "schema": "source_net_server_sync_building_state_input.build_pos"
+        },
+        {
+          "name": "block_id",
+          "type": "int",
+          "schema": "source_net_server_sync_building_state_input.block_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "synced",
+        "ops",
+        "build"
+      ],
+      "tests": [
+        "test_c08_net_server_sync_building_registration",
+        "test_all_c08_net_server_sync_building_input_evidence_is_exact",
+        "test_net_server_sync_building_state",
+        "test_reference_graph_and_actual_c08_net_server_sync_building"
+      ],
+      "runtime_proof": "/root/C08NetServerSyncBuildingProof",
+      "rule": "Source-backed NetServer.syncBuilding(Building) state."
+    },
+    "SourceNetState.source_net_server_request_block_snapshot_state": {
+      "status": "active",
+      "source_slice": "N2770",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.requestBlockSnapshot(Player, int)",
+      "params": [
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_server_request_block_snapshot_state_input.player"
+        },
+        {
+          "name": "con",
+          "type": "Variant",
+          "schema": "source_net_server_request_block_snapshot_state_input.con"
+        },
+        {
+          "name": "pos",
+          "type": "int",
+          "schema": "source_net_server_request_block_snapshot_state_input.pos"
+        },
+        {
+          "name": "build",
+          "type": "Variant",
+          "schema": "source_net_server_request_block_snapshot_state_input.build"
+        },
+        {
+          "name": "build_pos",
+          "type": "int",
+          "schema": "source_net_server_request_block_snapshot_state_input.build_pos"
+        },
+        {
+          "name": "block_id",
+          "type": "int",
+          "schema": "source_net_server_request_block_snapshot_state_input.block_id"
+        },
+        {
+          "name": "build_team",
+          "type": "int",
+          "schema": "source_net_server_request_block_snapshot_state_input.build_team"
+        },
+        {
+          "name": "player_team",
+          "type": "int",
+          "schema": "source_net_server_request_block_snapshot_state_input.player_team"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "sent",
+        "team_evaluated",
+        "ops",
+        "player",
+        "con",
+        "build"
+      ],
+      "tests": [
+        "test_c08_net_server_request_block_snapshot_registration",
+        "test_all_c08_net_server_request_block_snapshot_input_evidence_is_exact",
+        "test_net_server_request_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_request_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestBlockSnapshotProof",
+      "rule": "Source-backed NetServer.requestBlockSnapshot(Player, int) state."
+    },
+    "SourceNetState.source_net_server_send_asset_requirements_state": {
+      "status": "active",
+      "source_slice": "N2770",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.sendAssetRequirements(Player)",
+      "params": [
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_server_send_asset_requirements_state_input.player"
+        },
+        {
+          "name": "assets",
+          "type": "Array",
+          "schema": "source_net_server_send_asset_requirements_state_input.assets"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "assets",
+        "player"
+      ],
+      "tests": [
+        "test_c08_net_server_send_asset_requirements_registration",
+        "test_all_c08_net_server_send_asset_requirements_input_evidence_is_exact",
+        "test_net_server_send_asset_requirements_state",
+        "test_reference_graph_and_actual_c08_net_server_send_asset_requirements"
+      ],
+      "runtime_proof": "/root/C08NetServerSendAssetRequirementsProof",
+      "rule": "Source-backed NetServer.sendAssetRequirements(Player) state."
+    },
+    "SourceNetState.source_net_server_send_world_data_state": {
+      "status": "active",
+      "source_slice": "N2770",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.sendWorldData(Player)",
+      "params": [
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_server_send_world_data_state_input.player"
+        },
+        {
+          "name": "formatted_size",
+          "type": "String",
+          "schema": "source_net_server_send_world_data_state_input.formatted_size"
+        },
+        {
+          "name": "player_name",
+          "type": "String",
+          "schema": "source_net_server_send_world_data_state_input.player_name"
+        },
+        {
+          "name": "address",
+          "type": "String",
+          "schema": "source_net_server_send_world_data_state_input.address"
+        },
+        {
+          "name": "uuid",
+          "type": "String",
+          "schema": "source_net_server_send_world_data_state_input.uuid"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "player"
+      ],
+      "tests": [
+        "test_c08_net_server_send_world_data_registration",
+        "test_all_c08_net_server_send_world_data_input_evidence_is_exact",
+        "test_net_server_send_world_data_state",
+        "test_reference_graph_and_actual_c08_net_server_send_world_data"
+      ],
+      "runtime_proof": "/root/C08NetServerSendWorldDataProof",
+      "rule": "Source-backed NetServer.sendWorldData(Player) state."
+    },
+    "SourceNetState.source_net_server_send_world_and_assets_state": {
+      "status": "active",
+      "source_slice": "N2770",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.sendWorldAndAssets(Player)",
+      "params": [
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_server_send_world_and_assets_state_input.player"
+        },
+        {
+          "name": "has_external_assets",
+          "type": "bool",
+          "schema": "source_net_server_send_world_and_assets_state_input.has_external_assets"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "branch",
+        "determining_assets",
+        "receiving_assets",
+        "has_connected",
+        "ops",
+        "player"
+      ],
+      "tests": [
+        "test_c08_net_server_send_world_and_assets_registration",
+        "test_all_c08_net_server_send_world_and_assets_input_evidence_is_exact",
+        "test_net_server_send_world_and_assets_state",
+        "test_reference_graph_and_actual_c08_net_server_send_world_and_assets"
+      ],
+      "runtime_proof": "/root/C08NetServerSendWorldAndAssetsProof",
+      "rule": "Source-backed NetServer.sendWorldAndAssets(Player) state."
+    },
+    "SourceNetState.source_net_server_open_server_state": {
+      "status": "active",
+      "source_slice": "N2770",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.openServer()",
+      "params": [
+        {
+          "name": "port",
+          "type": "int",
+          "schema": "source_net_server_open_server_state_input.port"
+        },
+        {
+          "name": "error_kind",
+          "type": "String",
+          "schema": "source_net_server_open_server_state_input.error_kind"
+        },
+        {
+          "name": "error",
+          "type": "Variant",
+          "schema": "source_net_server_open_server_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "opened",
+        "ops",
+        "state_set"
+      ],
+      "tests": [
+        "test_c08_net_server_open_server_registration",
+        "test_all_c08_net_server_open_server_input_evidence_is_exact",
+        "test_net_server_open_server_state",
+        "test_reference_graph_and_actual_c08_net_server_open_server"
+      ],
+      "runtime_proof": "/root/C08NetServerOpenServerProof",
+      "rule": "Source-backed NetServer.openServer() state."
     }
   },
   "policy": {

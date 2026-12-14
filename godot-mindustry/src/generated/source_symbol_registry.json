@@ -290457,6 +290457,742 @@
         "test_reference_graph_and_actual_c08_map_objectives_prepare_texture"
       ],
       "runtime_proof": "/root/C08MapObjectivesPrepareTextureProof"
+    },
+    "source_net_server_sync_building_state_input.build": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_sync_building_state",
+      "godot_symbol": "source_net_server_sync_building_state_input.build",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.syncBuilding(Building)",
+      "java_expr": "    public static void syncBuilding(Building build){",
+      "rule": "Building descriptor or null; identity preserved.",
+      "tests": [
+        "test_c08_net_server_sync_building_registration",
+        "test_all_c08_net_server_sync_building_input_evidence_is_exact",
+        "test_net_server_sync_building_state",
+        "test_reference_graph_and_actual_c08_net_server_sync_building"
+      ],
+      "runtime_proof": "/root/C08NetServerSyncBuildingProof"
+    },
+    "source_net_server_sync_building_state_input.build_pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_sync_building_state",
+      "godot_symbol": "source_net_server_sync_building_state_input.build_pos",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.syncBuilding(Building)",
+      "java_expr": "        netServer.dataStreamWrites.i(build.pos());",
+      "rule": "build.pos() result precomputed.",
+      "tests": [
+        "test_c08_net_server_sync_building_registration",
+        "test_all_c08_net_server_sync_building_input_evidence_is_exact",
+        "test_net_server_sync_building_state",
+        "test_reference_graph_and_actual_c08_net_server_sync_building"
+      ],
+      "runtime_proof": "/root/C08NetServerSyncBuildingProof"
+    },
+    "source_net_server_sync_building_state_input.block_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_sync_building_state",
+      "godot_symbol": "source_net_server_sync_building_state_input.block_id",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.syncBuilding(Building)",
+      "java_expr": "        netServer.dataStreamWrites.s(build.block.id);",
+      "rule": "build.block.id precomputed.",
+      "tests": [
+        "test_c08_net_server_sync_building_registration",
+        "test_all_c08_net_server_sync_building_input_evidence_is_exact",
+        "test_net_server_sync_building_state",
+        "test_reference_graph_and_actual_c08_net_server_sync_building"
+      ],
+      "runtime_proof": "/root/C08NetServerSyncBuildingProof"
+    },
+    "source_net_server_sync_building_state_result.synced": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_sync_building_state",
+      "godot_symbol": "source_net_server_sync_building_state_result.synced",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.syncBuilding(Building)",
+      "java_expr": "        if(build == null) return;",
+      "rule": "False for null build, true otherwise.",
+      "tests": [
+        "test_c08_net_server_sync_building_registration",
+        "test_all_c08_net_server_sync_building_input_evidence_is_exact",
+        "test_net_server_sync_building_state",
+        "test_reference_graph_and_actual_c08_net_server_sync_building"
+      ],
+      "runtime_proof": "/root/C08NetServerSyncBuildingProof"
+    },
+    "source_net_server_sync_building_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_sync_building_state",
+      "godot_symbol": "source_net_server_sync_building_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.syncBuilding(Building)",
+      "java_expr": "        netServer.syncStream.reset();",
+      "rule": "reset/write_int/write_short/write_sync/block_snapshot/reset descriptors.",
+      "tests": [
+        "test_c08_net_server_sync_building_registration",
+        "test_all_c08_net_server_sync_building_input_evidence_is_exact",
+        "test_net_server_sync_building_state",
+        "test_reference_graph_and_actual_c08_net_server_sync_building"
+      ],
+      "runtime_proof": "/root/C08NetServerSyncBuildingProof"
+    },
+    "source_net_server_sync_building_state_result.build": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_sync_building_state",
+      "godot_symbol": "source_net_server_sync_building_state_result.build",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.syncBuilding(Building)",
+      "java_expr": "    public static void syncBuilding(Building build){",
+      "rule": "The same build, identity preserved.",
+      "tests": [
+        "test_c08_net_server_sync_building_registration",
+        "test_all_c08_net_server_sync_building_input_evidence_is_exact",
+        "test_net_server_sync_building_state",
+        "test_reference_graph_and_actual_c08_net_server_sync_building"
+      ],
+      "runtime_proof": "/root/C08NetServerSyncBuildingProof"
+    },
+    "source_net_server_request_block_snapshot_state_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_block_snapshot_state",
+      "godot_symbol": "source_net_server_request_block_snapshot_state_input.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestBlockSnapshot(Player, int)",
+      "java_expr": "    public static void requestBlockSnapshot(Player player, int pos){",
+      "rule": "Player descriptor; identity preserved.",
+      "tests": [
+        "test_c08_net_server_request_block_snapshot_registration",
+        "test_all_c08_net_server_request_block_snapshot_input_evidence_is_exact",
+        "test_net_server_request_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_request_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestBlockSnapshotProof"
+    },
+    "source_net_server_request_block_snapshot_state_input.con": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_block_snapshot_state",
+      "godot_symbol": "source_net_server_request_block_snapshot_state_input.con",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestBlockSnapshot(Player, int)",
+      "java_expr": "            Call.blockSnapshot(player.con, (short)1, netServer.syncStream.toByteArray());",
+      "rule": "player.con descriptor; identity preserved.",
+      "tests": [
+        "test_c08_net_server_request_block_snapshot_registration",
+        "test_all_c08_net_server_request_block_snapshot_input_evidence_is_exact",
+        "test_net_server_request_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_request_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestBlockSnapshotProof"
+    },
+    "source_net_server_request_block_snapshot_state_input.pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_block_snapshot_state",
+      "godot_symbol": "source_net_server_request_block_snapshot_state_input.pos",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestBlockSnapshot(Player, int)",
+      "java_expr": "        Building build = world.build(pos);",
+      "rule": "Requested tile pos.",
+      "tests": [
+        "test_c08_net_server_request_block_snapshot_registration",
+        "test_all_c08_net_server_request_block_snapshot_input_evidence_is_exact",
+        "test_net_server_request_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_request_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestBlockSnapshotProof"
+    },
+    "source_net_server_request_block_snapshot_state_input.build": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_block_snapshot_state",
+      "godot_symbol": "source_net_server_request_block_snapshot_state_input.build",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestBlockSnapshot(Player, int)",
+      "java_expr": "        Building build = world.build(pos);",
+      "rule": "world.build(pos) result or null; identity preserved.",
+      "tests": [
+        "test_c08_net_server_request_block_snapshot_registration",
+        "test_all_c08_net_server_request_block_snapshot_input_evidence_is_exact",
+        "test_net_server_request_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_request_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestBlockSnapshotProof"
+    },
+    "source_net_server_request_block_snapshot_state_input.build_pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_block_snapshot_state",
+      "godot_symbol": "source_net_server_request_block_snapshot_state_input.build_pos",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestBlockSnapshot(Player, int)",
+      "java_expr": "            netServer.dataStreamWrites.i(build.pos());",
+      "rule": "build.pos() result precomputed.",
+      "tests": [
+        "test_c08_net_server_request_block_snapshot_registration",
+        "test_all_c08_net_server_request_block_snapshot_input_evidence_is_exact",
+        "test_net_server_request_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_request_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestBlockSnapshotProof"
+    },
+    "source_net_server_request_block_snapshot_state_input.block_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_block_snapshot_state",
+      "godot_symbol": "source_net_server_request_block_snapshot_state_input.block_id",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestBlockSnapshot(Player, int)",
+      "java_expr": "            netServer.dataStreamWrites.s(build.block.id);",
+      "rule": "build.block.id precomputed.",
+      "tests": [
+        "test_c08_net_server_request_block_snapshot_registration",
+        "test_all_c08_net_server_request_block_snapshot_input_evidence_is_exact",
+        "test_net_server_request_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_request_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestBlockSnapshotProof"
+    },
+    "source_net_server_request_block_snapshot_state_input.build_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_block_snapshot_state",
+      "godot_symbol": "source_net_server_request_block_snapshot_state_input.build_team",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestBlockSnapshot(Player, int)",
+      "java_expr": "        if(build != null && build.team == player.team()){",
+      "rule": "build.team id; only evaluated for non-null build.",
+      "tests": [
+        "test_c08_net_server_request_block_snapshot_registration",
+        "test_all_c08_net_server_request_block_snapshot_input_evidence_is_exact",
+        "test_net_server_request_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_request_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestBlockSnapshotProof"
+    },
+    "source_net_server_request_block_snapshot_state_input.player_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_block_snapshot_state",
+      "godot_symbol": "source_net_server_request_block_snapshot_state_input.player_team",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestBlockSnapshot(Player, int)",
+      "java_expr": "        if(build != null && build.team == player.team()){",
+      "rule": "player.team() id.",
+      "tests": [
+        "test_c08_net_server_request_block_snapshot_registration",
+        "test_all_c08_net_server_request_block_snapshot_input_evidence_is_exact",
+        "test_net_server_request_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_request_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestBlockSnapshotProof"
+    },
+    "source_net_server_request_block_snapshot_state_result.sent": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_block_snapshot_state",
+      "godot_symbol": "source_net_server_request_block_snapshot_state_result.sent",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestBlockSnapshot(Player, int)",
+      "java_expr": "        if(build != null && build.team == player.team()){",
+      "rule": "True only for non-null same-team build.",
+      "tests": [
+        "test_c08_net_server_request_block_snapshot_registration",
+        "test_all_c08_net_server_request_block_snapshot_input_evidence_is_exact",
+        "test_net_server_request_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_request_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestBlockSnapshotProof"
+    },
+    "source_net_server_request_block_snapshot_state_result.team_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_block_snapshot_state",
+      "godot_symbol": "source_net_server_request_block_snapshot_state_result.team_evaluated",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestBlockSnapshot(Player, int)",
+      "java_expr": "        if(build != null && build.team == player.team()){",
+      "rule": "False when build null (short-circuit).",
+      "tests": [
+        "test_c08_net_server_request_block_snapshot_registration",
+        "test_all_c08_net_server_request_block_snapshot_input_evidence_is_exact",
+        "test_net_server_request_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_request_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestBlockSnapshotProof"
+    },
+    "source_net_server_request_block_snapshot_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_block_snapshot_state",
+      "godot_symbol": "source_net_server_request_block_snapshot_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestBlockSnapshot(Player, int)",
+      "java_expr": "            netServer.syncStream.reset();",
+      "rule": "reset/write_int/write_short/write_sync/block_snapshot/reset descriptors.",
+      "tests": [
+        "test_c08_net_server_request_block_snapshot_registration",
+        "test_all_c08_net_server_request_block_snapshot_input_evidence_is_exact",
+        "test_net_server_request_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_request_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestBlockSnapshotProof"
+    },
+    "source_net_server_request_block_snapshot_state_result.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_block_snapshot_state",
+      "godot_symbol": "source_net_server_request_block_snapshot_state_result.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestBlockSnapshot(Player, int)",
+      "java_expr": "    public static void requestBlockSnapshot(Player player, int pos){",
+      "rule": "The same player, identity preserved.",
+      "tests": [
+        "test_c08_net_server_request_block_snapshot_registration",
+        "test_all_c08_net_server_request_block_snapshot_input_evidence_is_exact",
+        "test_net_server_request_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_request_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestBlockSnapshotProof"
+    },
+    "source_net_server_request_block_snapshot_state_result.con": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_block_snapshot_state",
+      "godot_symbol": "source_net_server_request_block_snapshot_state_result.con",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestBlockSnapshot(Player, int)",
+      "java_expr": "            Call.blockSnapshot(player.con, (short)1, netServer.syncStream.toByteArray());",
+      "rule": "The same connection, identity preserved.",
+      "tests": [
+        "test_c08_net_server_request_block_snapshot_registration",
+        "test_all_c08_net_server_request_block_snapshot_input_evidence_is_exact",
+        "test_net_server_request_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_request_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestBlockSnapshotProof"
+    },
+    "source_net_server_request_block_snapshot_state_result.build": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_request_block_snapshot_state",
+      "godot_symbol": "source_net_server_request_block_snapshot_state_result.build",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.requestBlockSnapshot(Player, int)",
+      "java_expr": "        Building build = world.build(pos);",
+      "rule": "The same build, identity preserved.",
+      "tests": [
+        "test_c08_net_server_request_block_snapshot_registration",
+        "test_all_c08_net_server_request_block_snapshot_input_evidence_is_exact",
+        "test_net_server_request_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_request_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestBlockSnapshotProof"
+    },
+    "source_net_server_send_asset_requirements_state_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_asset_requirements_state",
+      "godot_symbol": "source_net_server_send_asset_requirements_state_input.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendAssetRequirements(Player)",
+      "java_expr": "    public void sendAssetRequirements(Player player){",
+      "rule": "Player descriptor; identity preserved.",
+      "tests": [
+        "test_c08_net_server_send_asset_requirements_registration",
+        "test_all_c08_net_server_send_asset_requirements_input_evidence_is_exact",
+        "test_net_server_send_asset_requirements_state",
+        "test_reference_graph_and_actual_c08_net_server_send_asset_requirements"
+      ],
+      "runtime_proof": "/root/C08NetServerSendAssetRequirementsProof"
+    },
+    "source_net_server_send_asset_requirements_state_input.assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_asset_requirements_state",
+      "godot_symbol": "source_net_server_send_asset_requirements_state_input.assets",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendAssetRequirements(Player)",
+      "java_expr": "        var assets = state.data.getAllExternalAssets();",
+      "rule": "getAllExternalAssets() result; identity preserved.",
+      "tests": [
+        "test_c08_net_server_send_asset_requirements_registration",
+        "test_all_c08_net_server_send_asset_requirements_input_evidence_is_exact",
+        "test_net_server_send_asset_requirements_state",
+        "test_reference_graph_and_actual_c08_net_server_send_asset_requirements"
+      ],
+      "runtime_proof": "/root/C08NetServerSendAssetRequirementsProof"
+    },
+    "source_net_server_send_asset_requirements_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_asset_requirements_state",
+      "godot_symbol": "source_net_server_send_asset_requirements_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendAssetRequirements(Player)",
+      "java_expr": "        mainExecutor.submit(() -> {",
+      "rule": "submit descriptor wrapping write_required_assets then send_stream_async.",
+      "tests": [
+        "test_c08_net_server_send_asset_requirements_registration",
+        "test_all_c08_net_server_send_asset_requirements_input_evidence_is_exact",
+        "test_net_server_send_asset_requirements_state",
+        "test_reference_graph_and_actual_c08_net_server_send_asset_requirements"
+      ],
+      "runtime_proof": "/root/C08NetServerSendAssetRequirementsProof"
+    },
+    "source_net_server_send_asset_requirements_state_result.assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_asset_requirements_state",
+      "godot_symbol": "source_net_server_send_asset_requirements_state_result.assets",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendAssetRequirements(Player)",
+      "java_expr": "        var assets = state.data.getAllExternalAssets();",
+      "rule": "The same assets array, identity preserved.",
+      "tests": [
+        "test_c08_net_server_send_asset_requirements_registration",
+        "test_all_c08_net_server_send_asset_requirements_input_evidence_is_exact",
+        "test_net_server_send_asset_requirements_state",
+        "test_reference_graph_and_actual_c08_net_server_send_asset_requirements"
+      ],
+      "runtime_proof": "/root/C08NetServerSendAssetRequirementsProof"
+    },
+    "source_net_server_send_asset_requirements_state_result.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_asset_requirements_state",
+      "godot_symbol": "source_net_server_send_asset_requirements_state_result.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendAssetRequirements(Player)",
+      "java_expr": "    public void sendAssetRequirements(Player player){",
+      "rule": "The same player, identity preserved.",
+      "tests": [
+        "test_c08_net_server_send_asset_requirements_registration",
+        "test_all_c08_net_server_send_asset_requirements_input_evidence_is_exact",
+        "test_net_server_send_asset_requirements_state",
+        "test_reference_graph_and_actual_c08_net_server_send_asset_requirements"
+      ],
+      "runtime_proof": "/root/C08NetServerSendAssetRequirementsProof"
+    },
+    "source_net_server_send_world_data_state_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_world_data_state",
+      "godot_symbol": "source_net_server_send_world_data_state_input.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendWorldData(Player)",
+      "java_expr": "    public void sendWorldData(Player player){",
+      "rule": "Player descriptor; identity preserved.",
+      "tests": [
+        "test_c08_net_server_send_world_data_registration",
+        "test_all_c08_net_server_send_world_data_input_evidence_is_exact",
+        "test_net_server_send_world_data_state",
+        "test_reference_graph_and_actual_c08_net_server_send_world_data"
+      ],
+      "runtime_proof": "/root/C08NetServerSendWorldDataProof"
+    },
+    "source_net_server_send_world_data_state_input.formatted_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_world_data_state",
+      "godot_symbol": "source_net_server_send_world_data_state_input.formatted_size",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendWorldData(Player)",
+      "java_expr": "        debug(\"Packed @ of world data to @ (@ / @)\", Strings.formatByteCount(stream.size()), player.name, player.con.address, player.uuid());",
+      "rule": "formatByteCount(stream.size()) result precomputed.",
+      "tests": [
+        "test_c08_net_server_send_world_data_registration",
+        "test_all_c08_net_server_send_world_data_input_evidence_is_exact",
+        "test_net_server_send_world_data_state",
+        "test_reference_graph_and_actual_c08_net_server_send_world_data"
+      ],
+      "runtime_proof": "/root/C08NetServerSendWorldDataProof"
+    },
+    "source_net_server_send_world_data_state_input.player_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_world_data_state",
+      "godot_symbol": "source_net_server_send_world_data_state_input.player_name",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendWorldData(Player)",
+      "java_expr": "        debug(\"Packed @ of world data to @ (@ / @)\", Strings.formatByteCount(stream.size()), player.name, player.con.address, player.uuid());",
+      "rule": "player.name.",
+      "tests": [
+        "test_c08_net_server_send_world_data_registration",
+        "test_all_c08_net_server_send_world_data_input_evidence_is_exact",
+        "test_net_server_send_world_data_state",
+        "test_reference_graph_and_actual_c08_net_server_send_world_data"
+      ],
+      "runtime_proof": "/root/C08NetServerSendWorldDataProof"
+    },
+    "source_net_server_send_world_data_state_input.address": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_world_data_state",
+      "godot_symbol": "source_net_server_send_world_data_state_input.address",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendWorldData(Player)",
+      "java_expr": "        debug(\"Packed @ of world data to @ (@ / @)\", Strings.formatByteCount(stream.size()), player.name, player.con.address, player.uuid());",
+      "rule": "player.con.address.",
+      "tests": [
+        "test_c08_net_server_send_world_data_registration",
+        "test_all_c08_net_server_send_world_data_input_evidence_is_exact",
+        "test_net_server_send_world_data_state",
+        "test_reference_graph_and_actual_c08_net_server_send_world_data"
+      ],
+      "runtime_proof": "/root/C08NetServerSendWorldDataProof"
+    },
+    "source_net_server_send_world_data_state_input.uuid": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_world_data_state",
+      "godot_symbol": "source_net_server_send_world_data_state_input.uuid",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendWorldData(Player)",
+      "java_expr": "        debug(\"Packed @ of world data to @ (@ / @)\", Strings.formatByteCount(stream.size()), player.name, player.con.address, player.uuid());",
+      "rule": "player.uuid() result.",
+      "tests": [
+        "test_c08_net_server_send_world_data_registration",
+        "test_all_c08_net_server_send_world_data_input_evidence_is_exact",
+        "test_net_server_send_world_data_state",
+        "test_reference_graph_and_actual_c08_net_server_send_world_data"
+      ],
+      "runtime_proof": "/root/C08NetServerSendWorldDataProof"
+    },
+    "source_net_server_send_world_data_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_world_data_state",
+      "godot_symbol": "source_net_server_send_world_data_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendWorldData(Player)",
+      "java_expr": "        NetworkIO.writeWorld(player, new FastDeflaterOutputStream(stream));",
+      "rule": "write_world, send_stream world_stream, debug descriptors in Java order.",
+      "tests": [
+        "test_c08_net_server_send_world_data_registration",
+        "test_all_c08_net_server_send_world_data_input_evidence_is_exact",
+        "test_net_server_send_world_data_state",
+        "test_reference_graph_and_actual_c08_net_server_send_world_data"
+      ],
+      "runtime_proof": "/root/C08NetServerSendWorldDataProof"
+    },
+    "source_net_server_send_world_data_state_result.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_world_data_state",
+      "godot_symbol": "source_net_server_send_world_data_state_result.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendWorldData(Player)",
+      "java_expr": "    public void sendWorldData(Player player){",
+      "rule": "The same player, identity preserved.",
+      "tests": [
+        "test_c08_net_server_send_world_data_registration",
+        "test_all_c08_net_server_send_world_data_input_evidence_is_exact",
+        "test_net_server_send_world_data_state",
+        "test_reference_graph_and_actual_c08_net_server_send_world_data"
+      ],
+      "runtime_proof": "/root/C08NetServerSendWorldDataProof"
+    },
+    "source_net_server_send_world_and_assets_state_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_world_and_assets_state",
+      "godot_symbol": "source_net_server_send_world_and_assets_state_input.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendWorldAndAssets(Player)",
+      "java_expr": "    public void sendWorldAndAssets(Player player){",
+      "rule": "Player descriptor; identity preserved.",
+      "tests": [
+        "test_c08_net_server_send_world_and_assets_registration",
+        "test_all_c08_net_server_send_world_and_assets_input_evidence_is_exact",
+        "test_net_server_send_world_and_assets_state",
+        "test_reference_graph_and_actual_c08_net_server_send_world_and_assets"
+      ],
+      "runtime_proof": "/root/C08NetServerSendWorldAndAssetsProof"
+    },
+    "source_net_server_send_world_and_assets_state_input.has_external_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_world_and_assets_state",
+      "godot_symbol": "source_net_server_send_world_and_assets_state_input.has_external_assets",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendWorldAndAssets(Player)",
+      "java_expr": "        if(state.data.hasExternalAssets()){",
+      "rule": "hasExternalAssets() result precomputed.",
+      "tests": [
+        "test_c08_net_server_send_world_and_assets_registration",
+        "test_all_c08_net_server_send_world_and_assets_input_evidence_is_exact",
+        "test_net_server_send_world_and_assets_state",
+        "test_reference_graph_and_actual_c08_net_server_send_world_and_assets"
+      ],
+      "runtime_proof": "/root/C08NetServerSendWorldAndAssetsProof"
+    },
+    "source_net_server_send_world_and_assets_state_result.branch": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_world_and_assets_state",
+      "godot_symbol": "source_net_server_send_world_and_assets_state_result.branch",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendWorldAndAssets(Player)",
+      "java_expr": "        if(state.data.hasExternalAssets()){",
+      "rule": "send_asset_requirements or send_world_data.",
+      "tests": [
+        "test_c08_net_server_send_world_and_assets_registration",
+        "test_all_c08_net_server_send_world_and_assets_input_evidence_is_exact",
+        "test_net_server_send_world_and_assets_state",
+        "test_reference_graph_and_actual_c08_net_server_send_world_and_assets"
+      ],
+      "runtime_proof": "/root/C08NetServerSendWorldAndAssetsProof"
+    },
+    "source_net_server_send_world_and_assets_state_result.determining_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_world_and_assets_state",
+      "godot_symbol": "source_net_server_send_world_and_assets_state_result.determining_assets",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendWorldAndAssets(Player)",
+      "java_expr": "            player.con.determiningAssets = true;",
+      "rule": "True on external branch, null untouched otherwise.",
+      "tests": [
+        "test_c08_net_server_send_world_and_assets_registration",
+        "test_all_c08_net_server_send_world_and_assets_input_evidence_is_exact",
+        "test_net_server_send_world_and_assets_state",
+        "test_reference_graph_and_actual_c08_net_server_send_world_and_assets"
+      ],
+      "runtime_proof": "/root/C08NetServerSendWorldAndAssetsProof"
+    },
+    "source_net_server_send_world_and_assets_state_result.receiving_assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_world_and_assets_state",
+      "godot_symbol": "source_net_server_send_world_and_assets_state_result.receiving_assets",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendWorldAndAssets(Player)",
+      "java_expr": "            player.con.receivingAssets = false;",
+      "rule": "False on external branch, null untouched otherwise.",
+      "tests": [
+        "test_c08_net_server_send_world_and_assets_registration",
+        "test_all_c08_net_server_send_world_and_assets_input_evidence_is_exact",
+        "test_net_server_send_world_and_assets_state",
+        "test_reference_graph_and_actual_c08_net_server_send_world_and_assets"
+      ],
+      "runtime_proof": "/root/C08NetServerSendWorldAndAssetsProof"
+    },
+    "source_net_server_send_world_and_assets_state_result.has_connected": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_world_and_assets_state",
+      "godot_symbol": "source_net_server_send_world_and_assets_state_result.has_connected",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendWorldAndAssets(Player)",
+      "java_expr": "            player.con.hasConnected = false;",
+      "rule": "False on external branch, null untouched otherwise.",
+      "tests": [
+        "test_c08_net_server_send_world_and_assets_registration",
+        "test_all_c08_net_server_send_world_and_assets_input_evidence_is_exact",
+        "test_net_server_send_world_and_assets_state",
+        "test_reference_graph_and_actual_c08_net_server_send_world_and_assets"
+      ],
+      "runtime_proof": "/root/C08NetServerSendWorldAndAssetsProof"
+    },
+    "source_net_server_send_world_and_assets_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_world_and_assets_state",
+      "godot_symbol": "source_net_server_send_world_and_assets_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendWorldAndAssets(Player)",
+      "java_expr": "            sendAssetRequirements(player);",
+      "rule": "send_asset_requirements or send_world_data descriptor with player.",
+      "tests": [
+        "test_c08_net_server_send_world_and_assets_registration",
+        "test_all_c08_net_server_send_world_and_assets_input_evidence_is_exact",
+        "test_net_server_send_world_and_assets_state",
+        "test_reference_graph_and_actual_c08_net_server_send_world_and_assets"
+      ],
+      "runtime_proof": "/root/C08NetServerSendWorldAndAssetsProof"
+    },
+    "source_net_server_send_world_and_assets_state_result.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_send_world_and_assets_state",
+      "godot_symbol": "source_net_server_send_world_and_assets_state_result.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.sendWorldAndAssets(Player)",
+      "java_expr": "    public void sendWorldAndAssets(Player player){",
+      "rule": "The same player, identity preserved.",
+      "tests": [
+        "test_c08_net_server_send_world_and_assets_registration",
+        "test_all_c08_net_server_send_world_and_assets_input_evidence_is_exact",
+        "test_net_server_send_world_and_assets_state",
+        "test_reference_graph_and_actual_c08_net_server_send_world_and_assets"
+      ],
+      "runtime_proof": "/root/C08NetServerSendWorldAndAssetsProof"
+    },
+    "source_net_server_open_server_state_input.port": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_open_server_state",
+      "godot_symbol": "source_net_server_open_server_state_input.port",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.openServer()",
+      "java_expr": "            net.host(Config.port.num());",
+      "rule": "Config.port.num() result precomputed.",
+      "tests": [
+        "test_c08_net_server_open_server_registration",
+        "test_all_c08_net_server_open_server_input_evidence_is_exact",
+        "test_net_server_open_server_state",
+        "test_reference_graph_and_actual_c08_net_server_open_server"
+      ],
+      "runtime_proof": "/root/C08NetServerOpenServerProof"
+    },
+    "source_net_server_open_server_state_input.error_kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_open_server_state",
+      "godot_symbol": "source_net_server_open_server_state_input.error_kind",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.openServer()",
+      "java_expr": "        }catch(BindException e){",
+      "rule": "Empty on success, bind for BindException, io for IOException.",
+      "tests": [
+        "test_c08_net_server_open_server_registration",
+        "test_all_c08_net_server_open_server_input_evidence_is_exact",
+        "test_net_server_open_server_state",
+        "test_reference_graph_and_actual_c08_net_server_open_server"
+      ],
+      "runtime_proof": "/root/C08NetServerOpenServerProof"
+    },
+    "source_net_server_open_server_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_open_server_state",
+      "godot_symbol": "source_net_server_open_server_state_input.error",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.openServer()",
+      "java_expr": "            err(e);",
+      "rule": "IOException descriptor; identity preserved.",
+      "tests": [
+        "test_c08_net_server_open_server_registration",
+        "test_all_c08_net_server_open_server_input_evidence_is_exact",
+        "test_net_server_open_server_state",
+        "test_reference_graph_and_actual_c08_net_server_open_server"
+      ],
+      "runtime_proof": "/root/C08NetServerOpenServerProof"
+    },
+    "source_net_server_open_server_state_result.opened": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_open_server_state",
+      "godot_symbol": "source_net_server_open_server_state_result.opened",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.openServer()",
+      "java_expr": "            info(\"Opened a server on port @.\", Config.port.num());",
+      "rule": "True only on the success branch.",
+      "tests": [
+        "test_c08_net_server_open_server_registration",
+        "test_all_c08_net_server_open_server_input_evidence_is_exact",
+        "test_net_server_open_server_state",
+        "test_reference_graph_and_actual_c08_net_server_open_server"
+      ],
+      "runtime_proof": "/root/C08NetServerOpenServerProof"
+    },
+    "source_net_server_open_server_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_open_server_state",
+      "godot_symbol": "source_net_server_open_server_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.openServer()",
+      "java_expr": "            net.host(Config.port.num());",
+      "rule": "host then info, or host/err/set_state menu descriptors.",
+      "tests": [
+        "test_c08_net_server_open_server_registration",
+        "test_all_c08_net_server_open_server_input_evidence_is_exact",
+        "test_net_server_open_server_state",
+        "test_reference_graph_and_actual_c08_net_server_open_server"
+      ],
+      "runtime_proof": "/root/C08NetServerOpenServerProof"
+    },
+    "source_net_server_open_server_state_result.state_set": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_open_server_state",
+      "godot_symbol": "source_net_server_open_server_state_result.state_set",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.openServer()",
+      "java_expr": "            state.set(State.menu);",
+      "rule": "menu on either catch branch, null on success.",
+      "tests": [
+        "test_c08_net_server_open_server_registration",
+        "test_all_c08_net_server_open_server_input_evidence_is_exact",
+        "test_net_server_open_server_state",
+        "test_reference_graph_and_actual_c08_net_server_open_server"
+      ],
+      "runtime_proof": "/root/C08NetServerOpenServerProof"
     }
   },
   "version": 1

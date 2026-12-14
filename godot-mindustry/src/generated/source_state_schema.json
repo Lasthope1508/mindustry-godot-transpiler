@@ -348044,6 +348044,574 @@
       },
       "runtime_proof": "/root/C08MapObjectivesPrepareTextureProof",
       "rule": "Source-backed MapObjectives.prepareTexture(ObjectiveMarker, Object) state."
+    },
+    "source_net_server_sync_building_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_sync_building_state",
+      "source_slice": "N2770",
+      "keys": {
+        "build": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void syncBuilding(Building build){",
+          "rule": "Building descriptor or null; identity preserved.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_building_state"
+          ]
+        },
+        "build_pos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        netServer.dataStreamWrites.i(build.pos());",
+          "rule": "build.pos() result precomputed.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_building_state"
+          ]
+        },
+        "block_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        netServer.dataStreamWrites.s(build.block.id);",
+          "rule": "build.block.id precomputed.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_building_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerSyncBuildingProof",
+      "rule": "Source-backed NetServer.syncBuilding(Building) state."
+    },
+    "source_net_server_sync_building_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_sync_building_state",
+      "source_slice": "N2770",
+      "keys": {
+        "synced": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(build == null) return;",
+          "rule": "False for null build, true otherwise.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_building_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        netServer.syncStream.reset();",
+          "rule": "reset/write_int/write_short/write_sync/block_snapshot/reset descriptors.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_building_state"
+          ]
+        },
+        "build": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void syncBuilding(Building build){",
+          "rule": "The same build, identity preserved.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_building_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerSyncBuildingProof",
+      "rule": "Source-backed NetServer.syncBuilding(Building) state."
+    },
+    "source_net_server_request_block_snapshot_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_request_block_snapshot_state",
+      "source_slice": "N2770",
+      "keys": {
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void requestBlockSnapshot(Player player, int pos){",
+          "rule": "Player descriptor; identity preserved.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_block_snapshot_state"
+          ]
+        },
+        "con": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            Call.blockSnapshot(player.con, (short)1, netServer.syncStream.toByteArray());",
+          "rule": "player.con descriptor; identity preserved.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_block_snapshot_state"
+          ]
+        },
+        "pos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        Building build = world.build(pos);",
+          "rule": "Requested tile pos.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_block_snapshot_state"
+          ]
+        },
+        "build": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        Building build = world.build(pos);",
+          "rule": "world.build(pos) result or null; identity preserved.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_block_snapshot_state"
+          ]
+        },
+        "build_pos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            netServer.dataStreamWrites.i(build.pos());",
+          "rule": "build.pos() result precomputed.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_block_snapshot_state"
+          ]
+        },
+        "block_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            netServer.dataStreamWrites.s(build.block.id);",
+          "rule": "build.block.id precomputed.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_block_snapshot_state"
+          ]
+        },
+        "build_team": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(build != null && build.team == player.team()){",
+          "rule": "build.team id; only evaluated for non-null build.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_block_snapshot_state"
+          ]
+        },
+        "player_team": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(build != null && build.team == player.team()){",
+          "rule": "player.team() id.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_block_snapshot_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerRequestBlockSnapshotProof",
+      "rule": "Source-backed NetServer.requestBlockSnapshot(Player, int) state."
+    },
+    "source_net_server_request_block_snapshot_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_request_block_snapshot_state",
+      "source_slice": "N2770",
+      "keys": {
+        "sent": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(build != null && build.team == player.team()){",
+          "rule": "True only for non-null same-team build.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_block_snapshot_state"
+          ]
+        },
+        "team_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(build != null && build.team == player.team()){",
+          "rule": "False when build null (short-circuit).",
+          "used_by": [
+            "SourceNetState.source_net_server_request_block_snapshot_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            netServer.syncStream.reset();",
+          "rule": "reset/write_int/write_short/write_sync/block_snapshot/reset descriptors.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_block_snapshot_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void requestBlockSnapshot(Player player, int pos){",
+          "rule": "The same player, identity preserved.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_block_snapshot_state"
+          ]
+        },
+        "con": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            Call.blockSnapshot(player.con, (short)1, netServer.syncStream.toByteArray());",
+          "rule": "The same connection, identity preserved.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_block_snapshot_state"
+          ]
+        },
+        "build": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        Building build = world.build(pos);",
+          "rule": "The same build, identity preserved.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_block_snapshot_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerRequestBlockSnapshotProof",
+      "rule": "Source-backed NetServer.requestBlockSnapshot(Player, int) state."
+    },
+    "source_net_server_send_asset_requirements_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_send_asset_requirements_state",
+      "source_slice": "N2770",
+      "keys": {
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public void sendAssetRequirements(Player player){",
+          "rule": "Player descriptor; identity preserved.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_asset_requirements_state"
+          ]
+        },
+        "assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        var assets = state.data.getAllExternalAssets();",
+          "rule": "getAllExternalAssets() result; identity preserved.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_asset_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerSendAssetRequirementsProof",
+      "rule": "Source-backed NetServer.sendAssetRequirements(Player) state."
+    },
+    "source_net_server_send_asset_requirements_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_send_asset_requirements_state",
+      "source_slice": "N2770",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        mainExecutor.submit(() -> {",
+          "rule": "submit descriptor wrapping write_required_assets then send_stream_async.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_asset_requirements_state"
+          ]
+        },
+        "assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        var assets = state.data.getAllExternalAssets();",
+          "rule": "The same assets array, identity preserved.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_asset_requirements_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public void sendAssetRequirements(Player player){",
+          "rule": "The same player, identity preserved.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_asset_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerSendAssetRequirementsProof",
+      "rule": "Source-backed NetServer.sendAssetRequirements(Player) state."
+    },
+    "source_net_server_send_world_data_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_send_world_data_state",
+      "source_slice": "N2770",
+      "keys": {
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public void sendWorldData(Player player){",
+          "rule": "Player descriptor; identity preserved.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_world_data_state"
+          ]
+        },
+        "formatted_size": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        debug(\"Packed @ of world data to @ (@ / @)\", Strings.formatByteCount(stream.size()), player.name, player.con.address, player.uuid());",
+          "rule": "formatByteCount(stream.size()) result precomputed.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_world_data_state"
+          ]
+        },
+        "player_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        debug(\"Packed @ of world data to @ (@ / @)\", Strings.formatByteCount(stream.size()), player.name, player.con.address, player.uuid());",
+          "rule": "player.name.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_world_data_state"
+          ]
+        },
+        "address": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        debug(\"Packed @ of world data to @ (@ / @)\", Strings.formatByteCount(stream.size()), player.name, player.con.address, player.uuid());",
+          "rule": "player.con.address.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_world_data_state"
+          ]
+        },
+        "uuid": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        debug(\"Packed @ of world data to @ (@ / @)\", Strings.formatByteCount(stream.size()), player.name, player.con.address, player.uuid());",
+          "rule": "player.uuid() result.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_world_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerSendWorldDataProof",
+      "rule": "Source-backed NetServer.sendWorldData(Player) state."
+    },
+    "source_net_server_send_world_data_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_send_world_data_state",
+      "source_slice": "N2770",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        NetworkIO.writeWorld(player, new FastDeflaterOutputStream(stream));",
+          "rule": "write_world, send_stream world_stream, debug descriptors in Java order.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_world_data_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public void sendWorldData(Player player){",
+          "rule": "The same player, identity preserved.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_world_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerSendWorldDataProof",
+      "rule": "Source-backed NetServer.sendWorldData(Player) state."
+    },
+    "source_net_server_send_world_and_assets_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_send_world_and_assets_state",
+      "source_slice": "N2770",
+      "keys": {
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public void sendWorldAndAssets(Player player){",
+          "rule": "Player descriptor; identity preserved.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_world_and_assets_state"
+          ]
+        },
+        "has_external_assets": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(state.data.hasExternalAssets()){",
+          "rule": "hasExternalAssets() result precomputed.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_world_and_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerSendWorldAndAssetsProof",
+      "rule": "Source-backed NetServer.sendWorldAndAssets(Player) state."
+    },
+    "source_net_server_send_world_and_assets_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_send_world_and_assets_state",
+      "source_slice": "N2770",
+      "keys": {
+        "branch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(state.data.hasExternalAssets()){",
+          "rule": "send_asset_requirements or send_world_data.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_world_and_assets_state"
+          ]
+        },
+        "determining_assets": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            player.con.determiningAssets = true;",
+          "rule": "True on external branch, null untouched otherwise.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_world_and_assets_state"
+          ]
+        },
+        "receiving_assets": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            player.con.receivingAssets = false;",
+          "rule": "False on external branch, null untouched otherwise.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_world_and_assets_state"
+          ]
+        },
+        "has_connected": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            player.con.hasConnected = false;",
+          "rule": "False on external branch, null untouched otherwise.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_world_and_assets_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            sendAssetRequirements(player);",
+          "rule": "send_asset_requirements or send_world_data descriptor with player.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_world_and_assets_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public void sendWorldAndAssets(Player player){",
+          "rule": "The same player, identity preserved.",
+          "used_by": [
+            "SourceNetState.source_net_server_send_world_and_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerSendWorldAndAssetsProof",
+      "rule": "Source-backed NetServer.sendWorldAndAssets(Player) state."
+    },
+    "source_net_server_open_server_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_open_server_state",
+      "source_slice": "N2770",
+      "keys": {
+        "port": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            net.host(Config.port.num());",
+          "rule": "Config.port.num() result precomputed.",
+          "used_by": [
+            "SourceNetState.source_net_server_open_server_state"
+          ]
+        },
+        "error_kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        }catch(BindException e){",
+          "rule": "Empty on success, bind for BindException, io for IOException.",
+          "used_by": [
+            "SourceNetState.source_net_server_open_server_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            err(e);",
+          "rule": "IOException descriptor; identity preserved.",
+          "used_by": [
+            "SourceNetState.source_net_server_open_server_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerOpenServerProof",
+      "rule": "Source-backed NetServer.openServer() state."
+    },
+    "source_net_server_open_server_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_open_server_state",
+      "source_slice": "N2770",
+      "keys": {
+        "opened": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            info(\"Opened a server on port @.\", Config.port.num());",
+          "rule": "True only on the success branch.",
+          "used_by": [
+            "SourceNetState.source_net_server_open_server_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            net.host(Config.port.num());",
+          "rule": "host then info, or host/err/set_state menu descriptors.",
+          "used_by": [
+            "SourceNetState.source_net_server_open_server_state"
+          ]
+        },
+        "state_set": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            state.set(State.menu);",
+          "rule": "menu on either catch branch, null on success.",
+          "used_by": [
+            "SourceNetState.source_net_server_open_server_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerOpenServerProof",
+      "rule": "Source-backed NetServer.openServer() state."
     }
   },
   "version": 1

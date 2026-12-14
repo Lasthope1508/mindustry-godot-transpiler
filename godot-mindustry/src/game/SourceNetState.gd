@@ -159,6 +159,18 @@ static func source_net_client_get_ping_state(ping: float) -> Dictionary:
 static func source_net_client_is_entity_used_state(removed_ids: Array, id: int) -> Dictionary:
 	return {"is_used": removed_ids.has(id)}
 
+# NetServer.sendWorldAndAssets(Player) (N2770,
+# NetServer.java:319-328): external-assets branch
+# verbatim -- determiningAssets=true,
+# receivingAssets=false, hasConnected=false, then
+# the sendAssetRequirements descriptor; else the
+# sendWorldData descriptor with flags untouched
+# (null). Player identity.
+static func source_net_server_send_world_and_assets_state(player: Variant, has_external_assets: bool) -> Dictionary:
+	if has_external_assets:
+		return {"branch": "send_asset_requirements", "determining_assets": true, "receiving_assets": false, "has_connected": false, "ops": [["send_asset_requirements", player]], "player": player}
+	return {"branch": "send_world_data", "determining_assets": null, "receiving_assets": null, "has_connected": null, "ops": [["send_world_data", player]], "player": player}
+
 # NetServer.votesRequired() (NetServer.java:515-516):
 #    public int votesRequired(){
 #        return 2 + (Groups.player.size() > 4 ? 1 : 0);
@@ -189,6 +201,26 @@ static func source_net_server_assign_team_state(assigned_team: int) -> Dictionar
 # explicit player iterable (by id).
 static func source_net_server_assign_team_iterable_state(assigned_team: int) -> Dictionary:
 	return {"team": assigned_team}
+
+# NetServer.sendAssetRequirements(Player) (N2770,
+# NetServer.java:527-534): assets fetched first,
+# then the mainExecutor.submit descriptor wrapping
+# writeRequiredAssets and sendStreamAsync with an
+# AssetRequirementStream, in lambda order. The
+# NetworkIO Tier-C body belongs to the Windows
+# line -- descriptor-result only, never ported.
+# Assets/player identity.
+static func source_net_server_send_asset_requirements_state(player: Variant, assets: Array) -> Dictionary:
+	return {"ops": [["submit", [["write_required_assets", assets], ["send_stream_async", "asset_requirement_stream"]]]], "assets": assets, "player": player}
+
+# NetServer.sendWorldData(Player) (N2770,
+# NetServer.java:536-542): writeWorld descriptor,
+# sendStream WorldStream, then debug with the
+# verbatim format and formatted size/name/address/
+# uuid args. NetworkIO Tier-C is descriptor-only.
+# Player identity.
+static func source_net_server_send_world_data_state(player: Variant, formatted_size: String, player_name: String, address: String, uuid: String) -> Dictionary:
+	return {"ops": [["write_world", player], ["send_stream", "world_stream"], ["debug", "Packed @ of world data to @ (@ / @)", formatted_size, player_name, address, uuid]], "player": player}
 
 # NetServer.invalid(float) (NetServer.java:667-668):
 #    private static boolean invalid(float f){
@@ -1427,6 +1459,31 @@ static func source_net_server_client_logic_data_unreliable_state(logic_client_da
 	return source_net_server_client_logic_data_reliable_state(logic_client_data_handlers, player, channel, value)
 
 
+# NetServer.syncBuilding(Building) (N2770,
+# NetServer.java:671-680): null build returns with
+# no ops; otherwise syncStream reset, write pos
+# int, write block id short, writeSync descriptor,
+# blockSnapshot count (short)1 broadcast, final
+# reset -- Java order. Build identity.
+static func source_net_server_sync_building_state(build: Variant, build_pos: int, block_id: int) -> Dictionary:
+	if build == null:
+		return {"synced": false, "ops": [], "build": build}
+	return {"synced": true, "ops": [["sync_stream_reset"], ["write_int", build_pos], ["write_short", block_id], ["write_sync", build], ["block_snapshot", 1], ["sync_stream_reset"]], "build": build}
+
+# NetServer.requestBlockSnapshot(Player, int)
+# (N2770, NetServer.java:683-694): world.build(pos)
+# precomputed; team guard build != null &&
+# build.team == player.team() with short-circuit
+# pinned (team not evaluated for null build); the
+# syncBuilding stream sequence, but blockSnapshot
+# addressed to player.con. Identity preserved.
+static func source_net_server_request_block_snapshot_state(player: Variant, con: Variant, pos: int, build: Variant, build_pos: int, block_id: int, build_team: int, player_team: int) -> Dictionary:
+	if build == null:
+		return {"sent": false, "team_evaluated": false, "ops": [], "player": player, "con": con, "build": build}
+	if build_team != player_team:
+		return {"sent": false, "team_evaluated": true, "ops": [], "player": player, "con": con, "build": build}
+	return {"sent": true, "team_evaluated": true, "ops": [["sync_stream_reset"], ["write_int", build_pos], ["write_short", block_id], ["write_sync", build], ["block_snapshot", con, 1], ["sync_stream_reset"]], "player": player, "con": con, "build": build}
+
 # NetServer.clientPlanSnapshot(Player, int,
 # ClientBuildPlans) (NetServer.java:698-701,
 # N2733): null player returns before any
@@ -1466,6 +1523,21 @@ static func source_net_server_request_world_state(player: Variant, has_begun_con
 # After requestWorld in Java order.
 static func source_net_server_build_health_update_state(build: Variant, build_pos: int) -> Dictionary:
 	return {"build": build, "pos": build_pos, "ops": [["build_health_changed_add", build_pos]]}
+
+# NetServer.openServer() (N2770,
+# NetServer.java:1035-1046): net.host(port)
+# descriptor; success info with the verbatim
+# format; BindException err with the GD-built
+# verbatim port-in-use message, then
+# state.set(menu); IOException err(error)
+# identity, then state.set(menu). error_kind
+# precomputed (empty/bind/io).
+static func source_net_server_open_server_state(port: int, error_kind: String, error: Variant) -> Dictionary:
+	if error_kind == "bind":
+		return {"opened": false, "ops": [["host", port], ["err", "Unable to host: Port " + str(port) + " already in use! Make sure no other servers are running on the same port in your network."], ["set_state", "menu"]], "state_set": "menu"}
+	if error_kind == "io":
+		return {"opened": false, "ops": [["host", port], ["err", error], ["set_state", "menu"]], "state_set": "menu"}
+	return {"opened": true, "ops": [["host", port], ["info", "Opened a server on port @.", port]], "state_set": null}
 
 # NetServer.kickAll(KickReason) (N2756,
 # NetServer.java:1048-1052): connection list
