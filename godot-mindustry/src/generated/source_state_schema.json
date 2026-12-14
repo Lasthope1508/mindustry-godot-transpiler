@@ -343888,6 +343888,494 @@
       },
       "runtime_proof": "/root/C08WeatherCreateWeatherProof",
       "rule": "Source-backed Weather.createWeather(Weather, float, float, float, float) state."
+    },
+    "source_map_io_create_map_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_map_io_create_map_state",
+      "source_slice": "N2761",
+      "keys": {
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "    public static Map createMap(Fi file, boolean custom) throws IOException{",
+          "rule": "Fi file descriptor (path string); stored on the Map descriptor verbatim.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_create_map_state"
+          ]
+        },
+        "custom": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "    public static Map createMap(Fi file, boolean custom) throws IOException{",
+          "rule": "custom flag passed through to the Map constructor.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_create_map_state"
+          ]
+        },
+        "version": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "            int version = stream.readInt();",
+          "rule": "Save version int read after the header (precomputed stream read).",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_create_map_state"
+          ]
+        },
+        "save_writer_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "            SaveVersion ver = SaveIO.getSaveWriter(version);",
+          "rule": "Whether SaveIO.getSaveWriter(version) returned non-null (precomputed).",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_create_map_state"
+          ]
+        },
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "            StringMap tags = new StringMap();",
+          "rule": "Meta StringMap descriptor read from the meta region; width/height parsed in GD via getInt semantics.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_create_map_state"
+          ]
+        },
+        "build": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "            return new Map(file, tags.getInt(\"width\"), tags.getInt(\"height\"), tags, custom, version, Version.build);",
+          "rule": "Version.build precomputed int stored on the Map descriptor.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_create_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapIOCreateMapProof",
+      "rule": "Source-backed MapIO.createMap(Fi, boolean) state from MapIO.java."
+    },
+    "source_map_io_create_map_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_map_io_create_map_state",
+      "source_slice": "N2761",
+      "keys": {
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "            if(ver == null) throw new IOException(\"Unknown save version: \" + version + \". Are you trying to load a save from a newer version?\");",
+          "rule": "True when no save writer exists for the version.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_create_map_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "            if(ver == null) throw new IOException(\"Unknown save version: \" + version + \". Are you trying to load a save from a newer version?\");",
+          "rule": "Unknown-version IOException message built in GD; empty on success.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_create_map_state"
+          ]
+        },
+        "map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "            return new Map(file, tags.getInt(\"width\"), tags.getInt(\"height\"), tags, custom, version, Version.build);",
+          "rule": "Map descriptor {file,width,height,tags,custom,version,build}; empty when throws.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_create_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapIOCreateMapProof",
+      "rule": "Source-backed MapIO.createMap(Fi, boolean) state from MapIO.java."
+    },
+    "source_map_io_write_map_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_map_io_write_map_state",
+      "source_slice": "N2761",
+      "keys": {
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "    public static void writeMap(Fi file, Map map) throws IOException{",
+          "rule": "Fi file descriptor (path string) the map is written to.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_map_state"
+          ]
+        },
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "    public static void writeMap(Fi file, Map map) throws IOException{",
+          "rule": "map.tags descriptor, forwarded as SaveOptions.extraTags by the embed sibling.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_map_state"
+          ]
+        },
+        "write_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        writeMap(file, map, true);",
+          "rule": "Whether the delegate SaveIO.write throws (precomputed); wrapped by the embed sibling.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_map_state"
+          ]
+        },
+        "error_message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        writeMap(file, map, true);",
+          "rule": "Wrapped IOException message (cause toString, precomputed); empty on success.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapIOWriteMapProof",
+      "rule": "Source-backed MapIO.writeMap(Fi, Map) state from MapIO.java."
+    },
+    "source_map_io_write_map_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_map_io_write_map_state",
+      "source_slice": "N2761",
+      "keys": {
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        writeMap(file, map, true);",
+          "rule": "True when the delegate write threw and was wrapped.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_map_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        writeMap(file, map, true);",
+          "rule": "Wrapped IOException message; empty on success.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_map_state"
+          ]
+        },
+        "options": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        writeMap(file, map, true);",
+          "rule": "SaveOptions descriptor from the embed sibling, embed_assets always true here.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_map_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        writeMap(file, map, true);",
+          "rule": "Descriptor ops from the embed sibling (save_io_write).",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapIOWriteMapProof",
+      "rule": "Source-backed MapIO.writeMap(Fi, Map) state from MapIO.java."
+    },
+    "source_map_io_write_map_embed_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_map_io_write_map_embed_state",
+      "source_slice": "N2761",
+      "keys": {
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "    public static void writeMap(Fi file, Map map, boolean embed) throws IOException{",
+          "rule": "Fi file descriptor (path string) passed to SaveIO.write.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_map_embed_state"
+          ]
+        },
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "                extraTags = map.tags;",
+          "rule": "map.tags descriptor assigned to SaveOptions.extraTags by identity.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_map_embed_state"
+          ]
+        },
+        "embed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "                embedAssets = embed;",
+          "rule": "embed flag assigned to SaveOptions.embedAssets verbatim.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_map_embed_state"
+          ]
+        },
+        "write_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        }catch(Exception e){",
+          "rule": "Whether SaveIO.write throws (precomputed); any Exception is wrapped.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_map_embed_state"
+          ]
+        },
+        "error_message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "            throw new IOException(e);",
+          "rule": "IOException(e) message = cause toString (precomputed); empty on success.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_map_embed_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapIOWriteMapEmbedProof",
+      "rule": "Source-backed MapIO.writeMap(Fi, Map, boolean) state from MapIO.java."
+    },
+    "source_map_io_write_map_embed_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_map_io_write_map_embed_state",
+      "source_slice": "N2761",
+      "keys": {
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "            throw new IOException(e);",
+          "rule": "True when SaveIO.write threw and was wrapped in IOException.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_map_embed_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "            throw new IOException(e);",
+          "rule": "Wrapped IOException message; empty on success.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_map_embed_state"
+          ]
+        },
+        "options": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "                embedAssets = embed;",
+          "rule": "SaveOptions descriptor {extra_tags, embed_assets}; empty when throws.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_map_embed_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "            SaveIO.write(file, new SaveOptions(){{",
+          "rule": "Descriptor ops: one save_io_write op on success, none when throws.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_map_embed_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapIOWriteMapEmbedProof",
+      "rule": "Source-backed MapIO.writeMap(Fi, Map, boolean) state from MapIO.java."
+    },
+    "source_map_io_load_map_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_map_io_load_map_state",
+      "source_slice": "N2761",
+      "keys": {
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        SaveIO.load(map.file);",
+          "rule": "map.file descriptor (path string), precomputed from the Map.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_load_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapIOLoadMapProof",
+      "rule": "Source-backed MapIO.loadMap(Map) state from MapIO.java."
+    },
+    "source_map_io_load_map_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_map_io_load_map_state",
+      "source_slice": "N2761",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        SaveIO.load(map.file);",
+          "rule": "Descriptor ops: one save_io_load op carrying the file (SaveIO.load sibling is C1, not yet ported).",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_load_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapIOLoadMapProof",
+      "rule": "Source-backed MapIO.loadMap(Map) state from MapIO.java."
+    },
+    "source_map_io_generate_preview_tiles_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_map_io_generate_preview_tiles_state",
+      "source_slice": "N2761",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        Pixmap pixmap = new Pixmap(tiles.width, tiles.height);",
+          "rule": "Tiles width; pixmap descriptor width.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_generate_preview_tiles_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        Pixmap pixmap = new Pixmap(tiles.width, tiles.height);",
+          "rule": "Tiles height; pixmap descriptor height, y-flip uses height - 1 - y.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_generate_preview_tiles_state"
+          ]
+        },
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "                Tile tile = tiles.getn(x, y);",
+          "rule": "Per-tile descriptors in x + y*width order: block_synthetic, block_is_air, block_minimap_color, overlay_is_air, floor_minimap_color, color_for_result (minimapColor/colorFor precomputed per tile).",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_generate_preview_tiles_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapIOGeneratePreviewTilesProof",
+      "rule": "Source-backed MapIO.generatePreview(Tiles) state from MapIO.java."
+    },
+    "source_map_io_generate_preview_tiles_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_map_io_generate_preview_tiles_state",
+      "source_slice": "N2761",
+      "keys": {
+        "pixmap": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "                pixmap.set(x, pixmap.height - 1 - y, color);",
+          "rule": "Pixmap descriptor {width,height,pixels} flat int grid, y-flipped rows.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_generate_preview_tiles_state"
+          ]
+        },
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        for(int x = 0; x < pixmap.width; x++){",
+          "rule": "Visited [x,y] pairs in Java loop order (x outer, y inner).",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_generate_preview_tiles_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapIOGeneratePreviewTilesProof",
+      "rule": "Source-backed MapIO.generatePreview(Tiles) state from MapIO.java."
+    },
+    "source_map_io_write_image_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_map_io_write_image_state",
+      "source_slice": "N2761",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        Pixmap pix = new Pixmap(tiles.width, tiles.height);",
+          "rule": "Tiles width; pixmap descriptor width.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_image_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        Pixmap pix = new Pixmap(tiles.width, tiles.height);",
+          "rule": "Tiles height; pixmap descriptor height, y-flip uses height - 1 - y.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_image_state"
+          ]
+        },
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        for(Tile tile : tiles){",
+          "rule": "Per-tile descriptors in Tiles iteration order: x, y, block_has_color, block_has_building, block_map_color, floor_map_color (mapColor rgba precomputed).",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_image_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapIOWriteImageProof",
+      "rule": "Source-backed MapIO.writeImage(Tiles) state from MapIO.java."
+    },
+    "source_map_io_write_image_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_map_io_write_image_state",
+      "source_slice": "N2761",
+      "keys": {
+        "pixmap": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "            pix.set(tile.x, tiles.height - 1 - tile.y, color);",
+          "rule": "Pixmap descriptor {width,height,pixels} flat int grid, y-flipped rows.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_image_state"
+          ]
+        },
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/MapIO.java",
+          "java_expr": "        for(Tile tile : tiles){",
+          "rule": "Visited [x,y] pairs in Tiles iteration order.",
+          "used_by": [
+            "SourceTypeIOState.source_map_io_write_image_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapIOWriteImageProof",
+      "rule": "Source-backed MapIO.writeImage(Tiles) state from MapIO.java."
     }
   },
   "version": 1

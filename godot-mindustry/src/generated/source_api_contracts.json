@@ -132270,6 +132270,246 @@
       ],
       "runtime_proof": "/root/C08WeatherCreateProof; /root/C08WeatherCreateIntensityProof; /root/C08WeatherCreateDurationProof; /root/C08WeatherInstanceProof; /root/C08WeatherIsActiveProof; /root/C08WeatherRemoveProof; /root/C08WeatherCreateWeatherProof",
       "rule": "Source-backed Weather.create(); Weather.create(float); Weather.create(float, float); Weather.instance(); Weather.isActive(); Weather.remove(); Weather.createWeather(Weather, float, float, float, float) state."
+    },
+    "SourceTypeIOState.source_map_io_create_map_state": {
+      "status": "active",
+      "source_slice": "N2761",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "source_method": "MapIO.createMap(Fi, boolean)",
+      "params": [
+        {
+          "name": "file",
+          "type": "String",
+          "schema": "source_map_io_create_map_state_input.file"
+        },
+        {
+          "name": "custom",
+          "type": "bool",
+          "schema": "source_map_io_create_map_state_input.custom"
+        },
+        {
+          "name": "version",
+          "type": "int",
+          "schema": "source_map_io_create_map_state_input.version"
+        },
+        {
+          "name": "save_writer_present",
+          "type": "bool",
+          "schema": "source_map_io_create_map_state_input.save_writer_present"
+        },
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_map_io_create_map_state_input.tags"
+        },
+        {
+          "name": "build",
+          "type": "int",
+          "schema": "source_map_io_create_map_state_input.build"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "throws",
+        "message",
+        "map"
+      ],
+      "tests": [
+        "test_c08_map_io_create_map_registration",
+        "test_all_c08_map_io_create_map_input_evidence_is_exact",
+        "test_map_io_create_map_state",
+        "test_reference_graph_and_actual_c08_map_io_create_map"
+      ],
+      "runtime_proof": "/root/C08MapIOCreateMapProof",
+      "rule": "Source-backed MapIO.createMap(Fi, boolean) state from MapIO.java."
+    },
+    "SourceTypeIOState.source_map_io_write_map_state": {
+      "status": "active",
+      "source_slice": "N2761",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "source_method": "MapIO.writeMap(Fi, Map)",
+      "params": [
+        {
+          "name": "file",
+          "type": "String",
+          "schema": "source_map_io_write_map_state_input.file"
+        },
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_map_io_write_map_state_input.tags"
+        },
+        {
+          "name": "write_throws",
+          "type": "bool",
+          "schema": "source_map_io_write_map_state_input.write_throws"
+        },
+        {
+          "name": "error_message",
+          "type": "String",
+          "schema": "source_map_io_write_map_state_input.error_message"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "throws",
+        "message",
+        "options",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_map_io_write_map_registration",
+        "test_all_c08_map_io_write_map_input_evidence_is_exact",
+        "test_map_io_write_map_state",
+        "test_reference_graph_and_actual_c08_map_io_write_map"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteMapProof",
+      "rule": "Source-backed MapIO.writeMap(Fi, Map) state from MapIO.java."
+    },
+    "SourceTypeIOState.source_map_io_write_map_embed_state": {
+      "status": "active",
+      "source_slice": "N2761",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "source_method": "MapIO.writeMap(Fi, Map, boolean)",
+      "params": [
+        {
+          "name": "file",
+          "type": "String",
+          "schema": "source_map_io_write_map_embed_state_input.file"
+        },
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_map_io_write_map_embed_state_input.tags"
+        },
+        {
+          "name": "embed",
+          "type": "bool",
+          "schema": "source_map_io_write_map_embed_state_input.embed"
+        },
+        {
+          "name": "write_throws",
+          "type": "bool",
+          "schema": "source_map_io_write_map_embed_state_input.write_throws"
+        },
+        {
+          "name": "error_message",
+          "type": "String",
+          "schema": "source_map_io_write_map_embed_state_input.error_message"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "throws",
+        "message",
+        "options",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_map_io_write_map_embed_registration",
+        "test_all_c08_map_io_write_map_embed_input_evidence_is_exact",
+        "test_map_io_write_map_embed_state",
+        "test_reference_graph_and_actual_c08_map_io_write_map_embed"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteMapEmbedProof",
+      "rule": "Source-backed MapIO.writeMap(Fi, Map, boolean) state from MapIO.java."
+    },
+    "SourceTypeIOState.source_map_io_load_map_state": {
+      "status": "active",
+      "source_slice": "N2761",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "source_method": "MapIO.loadMap(Map)",
+      "params": [
+        {
+          "name": "file",
+          "type": "String",
+          "schema": "source_map_io_load_map_state_input.file"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_map_io_load_map_registration",
+        "test_all_c08_map_io_load_map_input_evidence_is_exact",
+        "test_map_io_load_map_state",
+        "test_reference_graph_and_actual_c08_map_io_load_map"
+      ],
+      "runtime_proof": "/root/C08MapIOLoadMapProof",
+      "rule": "Source-backed MapIO.loadMap(Map) state from MapIO.java."
+    },
+    "SourceTypeIOState.source_map_io_generate_preview_tiles_state": {
+      "status": "active",
+      "source_slice": "N2761",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "source_method": "MapIO.generatePreview(Tiles)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_map_io_generate_preview_tiles_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_map_io_generate_preview_tiles_state_input.height"
+        },
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_map_io_generate_preview_tiles_state_input.tiles"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "pixmap",
+        "visited"
+      ],
+      "tests": [
+        "test_c08_map_io_generate_preview_tiles_registration",
+        "test_all_c08_map_io_generate_preview_tiles_input_evidence_is_exact",
+        "test_map_io_generate_preview_tiles_state",
+        "test_reference_graph_and_actual_c08_map_io_generate_preview_tiles"
+      ],
+      "runtime_proof": "/root/C08MapIOGeneratePreviewTilesProof",
+      "rule": "Source-backed MapIO.generatePreview(Tiles) state from MapIO.java."
+    },
+    "SourceTypeIOState.source_map_io_write_image_state": {
+      "status": "active",
+      "source_slice": "N2761",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "source_method": "MapIO.writeImage(Tiles)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_map_io_write_image_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_map_io_write_image_state_input.height"
+        },
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_map_io_write_image_state_input.tiles"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "pixmap",
+        "visited"
+      ],
+      "tests": [
+        "test_c08_map_io_write_image_registration",
+        "test_all_c08_map_io_write_image_input_evidence_is_exact",
+        "test_map_io_write_image_state",
+        "test_reference_graph_and_actual_c08_map_io_write_image"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteImageProof",
+      "rule": "Source-backed MapIO.writeImage(Tiles) state from MapIO.java."
     }
   },
   "policy": {

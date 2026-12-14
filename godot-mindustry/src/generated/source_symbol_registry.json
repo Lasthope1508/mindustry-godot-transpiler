@@ -285161,6 +285161,614 @@
         "test_reference_graph_and_actual_c08_weather_create_weather"
       ],
       "runtime_proof": "/root/C08WeatherCreateWeatherProof"
+    },
+    "source_map_io_create_map_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_create_map_state",
+      "godot_symbol": "source_map_io_create_map_state_input.file",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.createMap(Fi, boolean)",
+      "java_expr": "    public static Map createMap(Fi file, boolean custom) throws IOException{",
+      "rule": "Fi file descriptor (path string); stored on the Map descriptor verbatim.",
+      "tests": [
+        "test_c08_map_io_create_map_registration",
+        "test_all_c08_map_io_create_map_input_evidence_is_exact",
+        "test_map_io_create_map_state",
+        "test_reference_graph_and_actual_c08_map_io_create_map"
+      ],
+      "runtime_proof": "/root/C08MapIOCreateMapProof"
+    },
+    "source_map_io_create_map_state_input.custom": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_create_map_state",
+      "godot_symbol": "source_map_io_create_map_state_input.custom",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.createMap(Fi, boolean)",
+      "java_expr": "    public static Map createMap(Fi file, boolean custom) throws IOException{",
+      "rule": "custom flag passed through to the Map constructor.",
+      "tests": [
+        "test_c08_map_io_create_map_registration",
+        "test_all_c08_map_io_create_map_input_evidence_is_exact",
+        "test_map_io_create_map_state",
+        "test_reference_graph_and_actual_c08_map_io_create_map"
+      ],
+      "runtime_proof": "/root/C08MapIOCreateMapProof"
+    },
+    "source_map_io_create_map_state_input.version": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_create_map_state",
+      "godot_symbol": "source_map_io_create_map_state_input.version",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.createMap(Fi, boolean)",
+      "java_expr": "            int version = stream.readInt();",
+      "rule": "Save version int read after the header (precomputed stream read).",
+      "tests": [
+        "test_c08_map_io_create_map_registration",
+        "test_all_c08_map_io_create_map_input_evidence_is_exact",
+        "test_map_io_create_map_state",
+        "test_reference_graph_and_actual_c08_map_io_create_map"
+      ],
+      "runtime_proof": "/root/C08MapIOCreateMapProof"
+    },
+    "source_map_io_create_map_state_input.save_writer_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_create_map_state",
+      "godot_symbol": "source_map_io_create_map_state_input.save_writer_present",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.createMap(Fi, boolean)",
+      "java_expr": "            SaveVersion ver = SaveIO.getSaveWriter(version);",
+      "rule": "Whether SaveIO.getSaveWriter(version) returned non-null (precomputed).",
+      "tests": [
+        "test_c08_map_io_create_map_registration",
+        "test_all_c08_map_io_create_map_input_evidence_is_exact",
+        "test_map_io_create_map_state",
+        "test_reference_graph_and_actual_c08_map_io_create_map"
+      ],
+      "runtime_proof": "/root/C08MapIOCreateMapProof"
+    },
+    "source_map_io_create_map_state_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_create_map_state",
+      "godot_symbol": "source_map_io_create_map_state_input.tags",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.createMap(Fi, boolean)",
+      "java_expr": "            StringMap tags = new StringMap();",
+      "rule": "Meta StringMap descriptor read from the meta region; width/height parsed in GD via getInt semantics.",
+      "tests": [
+        "test_c08_map_io_create_map_registration",
+        "test_all_c08_map_io_create_map_input_evidence_is_exact",
+        "test_map_io_create_map_state",
+        "test_reference_graph_and_actual_c08_map_io_create_map"
+      ],
+      "runtime_proof": "/root/C08MapIOCreateMapProof"
+    },
+    "source_map_io_create_map_state_input.build": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_create_map_state",
+      "godot_symbol": "source_map_io_create_map_state_input.build",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.createMap(Fi, boolean)",
+      "java_expr": "            return new Map(file, tags.getInt(\"width\"), tags.getInt(\"height\"), tags, custom, version, Version.build);",
+      "rule": "Version.build precomputed int stored on the Map descriptor.",
+      "tests": [
+        "test_c08_map_io_create_map_registration",
+        "test_all_c08_map_io_create_map_input_evidence_is_exact",
+        "test_map_io_create_map_state",
+        "test_reference_graph_and_actual_c08_map_io_create_map"
+      ],
+      "runtime_proof": "/root/C08MapIOCreateMapProof"
+    },
+    "source_map_io_create_map_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_create_map_state",
+      "godot_symbol": "source_map_io_create_map_state_result.throws",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.createMap(Fi, boolean)",
+      "java_expr": "            if(ver == null) throw new IOException(\"Unknown save version: \" + version + \". Are you trying to load a save from a newer version?\");",
+      "rule": "True when no save writer exists for the version.",
+      "tests": [
+        "test_c08_map_io_create_map_registration",
+        "test_all_c08_map_io_create_map_input_evidence_is_exact",
+        "test_map_io_create_map_state",
+        "test_reference_graph_and_actual_c08_map_io_create_map"
+      ],
+      "runtime_proof": "/root/C08MapIOCreateMapProof"
+    },
+    "source_map_io_create_map_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_create_map_state",
+      "godot_symbol": "source_map_io_create_map_state_result.message",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.createMap(Fi, boolean)",
+      "java_expr": "            if(ver == null) throw new IOException(\"Unknown save version: \" + version + \". Are you trying to load a save from a newer version?\");",
+      "rule": "Unknown-version IOException message built in GD; empty on success.",
+      "tests": [
+        "test_c08_map_io_create_map_registration",
+        "test_all_c08_map_io_create_map_input_evidence_is_exact",
+        "test_map_io_create_map_state",
+        "test_reference_graph_and_actual_c08_map_io_create_map"
+      ],
+      "runtime_proof": "/root/C08MapIOCreateMapProof"
+    },
+    "source_map_io_create_map_state_result.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_create_map_state",
+      "godot_symbol": "source_map_io_create_map_state_result.map",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.createMap(Fi, boolean)",
+      "java_expr": "            return new Map(file, tags.getInt(\"width\"), tags.getInt(\"height\"), tags, custom, version, Version.build);",
+      "rule": "Map descriptor {file,width,height,tags,custom,version,build}; empty when throws.",
+      "tests": [
+        "test_c08_map_io_create_map_registration",
+        "test_all_c08_map_io_create_map_input_evidence_is_exact",
+        "test_map_io_create_map_state",
+        "test_reference_graph_and_actual_c08_map_io_create_map"
+      ],
+      "runtime_proof": "/root/C08MapIOCreateMapProof"
+    },
+    "source_map_io_write_map_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_map_state",
+      "godot_symbol": "source_map_io_write_map_state_input.file",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeMap(Fi, Map)",
+      "java_expr": "    public static void writeMap(Fi file, Map map) throws IOException{",
+      "rule": "Fi file descriptor (path string) the map is written to.",
+      "tests": [
+        "test_c08_map_io_write_map_registration",
+        "test_all_c08_map_io_write_map_input_evidence_is_exact",
+        "test_map_io_write_map_state",
+        "test_reference_graph_and_actual_c08_map_io_write_map"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteMapProof"
+    },
+    "source_map_io_write_map_state_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_map_state",
+      "godot_symbol": "source_map_io_write_map_state_input.tags",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeMap(Fi, Map)",
+      "java_expr": "    public static void writeMap(Fi file, Map map) throws IOException{",
+      "rule": "map.tags descriptor, forwarded as SaveOptions.extraTags by the embed sibling.",
+      "tests": [
+        "test_c08_map_io_write_map_registration",
+        "test_all_c08_map_io_write_map_input_evidence_is_exact",
+        "test_map_io_write_map_state",
+        "test_reference_graph_and_actual_c08_map_io_write_map"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteMapProof"
+    },
+    "source_map_io_write_map_state_input.write_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_map_state",
+      "godot_symbol": "source_map_io_write_map_state_input.write_throws",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeMap(Fi, Map)",
+      "java_expr": "        writeMap(file, map, true);",
+      "rule": "Whether the delegate SaveIO.write throws (precomputed); wrapped by the embed sibling.",
+      "tests": [
+        "test_c08_map_io_write_map_registration",
+        "test_all_c08_map_io_write_map_input_evidence_is_exact",
+        "test_map_io_write_map_state",
+        "test_reference_graph_and_actual_c08_map_io_write_map"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteMapProof"
+    },
+    "source_map_io_write_map_state_input.error_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_map_state",
+      "godot_symbol": "source_map_io_write_map_state_input.error_message",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeMap(Fi, Map)",
+      "java_expr": "        writeMap(file, map, true);",
+      "rule": "Wrapped IOException message (cause toString, precomputed); empty on success.",
+      "tests": [
+        "test_c08_map_io_write_map_registration",
+        "test_all_c08_map_io_write_map_input_evidence_is_exact",
+        "test_map_io_write_map_state",
+        "test_reference_graph_and_actual_c08_map_io_write_map"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteMapProof"
+    },
+    "source_map_io_write_map_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_map_state",
+      "godot_symbol": "source_map_io_write_map_state_result.throws",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeMap(Fi, Map)",
+      "java_expr": "        writeMap(file, map, true);",
+      "rule": "True when the delegate write threw and was wrapped.",
+      "tests": [
+        "test_c08_map_io_write_map_registration",
+        "test_all_c08_map_io_write_map_input_evidence_is_exact",
+        "test_map_io_write_map_state",
+        "test_reference_graph_and_actual_c08_map_io_write_map"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteMapProof"
+    },
+    "source_map_io_write_map_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_map_state",
+      "godot_symbol": "source_map_io_write_map_state_result.message",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeMap(Fi, Map)",
+      "java_expr": "        writeMap(file, map, true);",
+      "rule": "Wrapped IOException message; empty on success.",
+      "tests": [
+        "test_c08_map_io_write_map_registration",
+        "test_all_c08_map_io_write_map_input_evidence_is_exact",
+        "test_map_io_write_map_state",
+        "test_reference_graph_and_actual_c08_map_io_write_map"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteMapProof"
+    },
+    "source_map_io_write_map_state_result.options": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_map_state",
+      "godot_symbol": "source_map_io_write_map_state_result.options",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeMap(Fi, Map)",
+      "java_expr": "        writeMap(file, map, true);",
+      "rule": "SaveOptions descriptor from the embed sibling, embed_assets always true here.",
+      "tests": [
+        "test_c08_map_io_write_map_registration",
+        "test_all_c08_map_io_write_map_input_evidence_is_exact",
+        "test_map_io_write_map_state",
+        "test_reference_graph_and_actual_c08_map_io_write_map"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteMapProof"
+    },
+    "source_map_io_write_map_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_map_state",
+      "godot_symbol": "source_map_io_write_map_state_result.ops",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeMap(Fi, Map)",
+      "java_expr": "        writeMap(file, map, true);",
+      "rule": "Descriptor ops from the embed sibling (save_io_write).",
+      "tests": [
+        "test_c08_map_io_write_map_registration",
+        "test_all_c08_map_io_write_map_input_evidence_is_exact",
+        "test_map_io_write_map_state",
+        "test_reference_graph_and_actual_c08_map_io_write_map"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteMapProof"
+    },
+    "source_map_io_write_map_embed_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_map_embed_state",
+      "godot_symbol": "source_map_io_write_map_embed_state_input.file",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeMap(Fi, Map, boolean)",
+      "java_expr": "    public static void writeMap(Fi file, Map map, boolean embed) throws IOException{",
+      "rule": "Fi file descriptor (path string) passed to SaveIO.write.",
+      "tests": [
+        "test_c08_map_io_write_map_embed_registration",
+        "test_all_c08_map_io_write_map_embed_input_evidence_is_exact",
+        "test_map_io_write_map_embed_state",
+        "test_reference_graph_and_actual_c08_map_io_write_map_embed"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteMapEmbedProof"
+    },
+    "source_map_io_write_map_embed_state_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_map_embed_state",
+      "godot_symbol": "source_map_io_write_map_embed_state_input.tags",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeMap(Fi, Map, boolean)",
+      "java_expr": "                extraTags = map.tags;",
+      "rule": "map.tags descriptor assigned to SaveOptions.extraTags by identity.",
+      "tests": [
+        "test_c08_map_io_write_map_embed_registration",
+        "test_all_c08_map_io_write_map_embed_input_evidence_is_exact",
+        "test_map_io_write_map_embed_state",
+        "test_reference_graph_and_actual_c08_map_io_write_map_embed"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteMapEmbedProof"
+    },
+    "source_map_io_write_map_embed_state_input.embed": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_map_embed_state",
+      "godot_symbol": "source_map_io_write_map_embed_state_input.embed",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeMap(Fi, Map, boolean)",
+      "java_expr": "                embedAssets = embed;",
+      "rule": "embed flag assigned to SaveOptions.embedAssets verbatim.",
+      "tests": [
+        "test_c08_map_io_write_map_embed_registration",
+        "test_all_c08_map_io_write_map_embed_input_evidence_is_exact",
+        "test_map_io_write_map_embed_state",
+        "test_reference_graph_and_actual_c08_map_io_write_map_embed"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteMapEmbedProof"
+    },
+    "source_map_io_write_map_embed_state_input.write_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_map_embed_state",
+      "godot_symbol": "source_map_io_write_map_embed_state_input.write_throws",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeMap(Fi, Map, boolean)",
+      "java_expr": "        }catch(Exception e){",
+      "rule": "Whether SaveIO.write throws (precomputed); any Exception is wrapped.",
+      "tests": [
+        "test_c08_map_io_write_map_embed_registration",
+        "test_all_c08_map_io_write_map_embed_input_evidence_is_exact",
+        "test_map_io_write_map_embed_state",
+        "test_reference_graph_and_actual_c08_map_io_write_map_embed"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteMapEmbedProof"
+    },
+    "source_map_io_write_map_embed_state_input.error_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_map_embed_state",
+      "godot_symbol": "source_map_io_write_map_embed_state_input.error_message",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeMap(Fi, Map, boolean)",
+      "java_expr": "            throw new IOException(e);",
+      "rule": "IOException(e) message = cause toString (precomputed); empty on success.",
+      "tests": [
+        "test_c08_map_io_write_map_embed_registration",
+        "test_all_c08_map_io_write_map_embed_input_evidence_is_exact",
+        "test_map_io_write_map_embed_state",
+        "test_reference_graph_and_actual_c08_map_io_write_map_embed"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteMapEmbedProof"
+    },
+    "source_map_io_write_map_embed_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_map_embed_state",
+      "godot_symbol": "source_map_io_write_map_embed_state_result.throws",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeMap(Fi, Map, boolean)",
+      "java_expr": "            throw new IOException(e);",
+      "rule": "True when SaveIO.write threw and was wrapped in IOException.",
+      "tests": [
+        "test_c08_map_io_write_map_embed_registration",
+        "test_all_c08_map_io_write_map_embed_input_evidence_is_exact",
+        "test_map_io_write_map_embed_state",
+        "test_reference_graph_and_actual_c08_map_io_write_map_embed"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteMapEmbedProof"
+    },
+    "source_map_io_write_map_embed_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_map_embed_state",
+      "godot_symbol": "source_map_io_write_map_embed_state_result.message",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeMap(Fi, Map, boolean)",
+      "java_expr": "            throw new IOException(e);",
+      "rule": "Wrapped IOException message; empty on success.",
+      "tests": [
+        "test_c08_map_io_write_map_embed_registration",
+        "test_all_c08_map_io_write_map_embed_input_evidence_is_exact",
+        "test_map_io_write_map_embed_state",
+        "test_reference_graph_and_actual_c08_map_io_write_map_embed"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteMapEmbedProof"
+    },
+    "source_map_io_write_map_embed_state_result.options": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_map_embed_state",
+      "godot_symbol": "source_map_io_write_map_embed_state_result.options",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeMap(Fi, Map, boolean)",
+      "java_expr": "                embedAssets = embed;",
+      "rule": "SaveOptions descriptor {extra_tags, embed_assets}; empty when throws.",
+      "tests": [
+        "test_c08_map_io_write_map_embed_registration",
+        "test_all_c08_map_io_write_map_embed_input_evidence_is_exact",
+        "test_map_io_write_map_embed_state",
+        "test_reference_graph_and_actual_c08_map_io_write_map_embed"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteMapEmbedProof"
+    },
+    "source_map_io_write_map_embed_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_map_embed_state",
+      "godot_symbol": "source_map_io_write_map_embed_state_result.ops",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeMap(Fi, Map, boolean)",
+      "java_expr": "            SaveIO.write(file, new SaveOptions(){{",
+      "rule": "Descriptor ops: one save_io_write op on success, none when throws.",
+      "tests": [
+        "test_c08_map_io_write_map_embed_registration",
+        "test_all_c08_map_io_write_map_embed_input_evidence_is_exact",
+        "test_map_io_write_map_embed_state",
+        "test_reference_graph_and_actual_c08_map_io_write_map_embed"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteMapEmbedProof"
+    },
+    "source_map_io_load_map_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_load_map_state",
+      "godot_symbol": "source_map_io_load_map_state_input.file",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.loadMap(Map)",
+      "java_expr": "        SaveIO.load(map.file);",
+      "rule": "map.file descriptor (path string), precomputed from the Map.",
+      "tests": [
+        "test_c08_map_io_load_map_registration",
+        "test_all_c08_map_io_load_map_input_evidence_is_exact",
+        "test_map_io_load_map_state",
+        "test_reference_graph_and_actual_c08_map_io_load_map"
+      ],
+      "runtime_proof": "/root/C08MapIOLoadMapProof"
+    },
+    "source_map_io_load_map_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_load_map_state",
+      "godot_symbol": "source_map_io_load_map_state_result.ops",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.loadMap(Map)",
+      "java_expr": "        SaveIO.load(map.file);",
+      "rule": "Descriptor ops: one save_io_load op carrying the file (SaveIO.load sibling is C1, not yet ported).",
+      "tests": [
+        "test_c08_map_io_load_map_registration",
+        "test_all_c08_map_io_load_map_input_evidence_is_exact",
+        "test_map_io_load_map_state",
+        "test_reference_graph_and_actual_c08_map_io_load_map"
+      ],
+      "runtime_proof": "/root/C08MapIOLoadMapProof"
+    },
+    "source_map_io_generate_preview_tiles_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_generate_preview_tiles_state",
+      "godot_symbol": "source_map_io_generate_preview_tiles_state_input.width",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.generatePreview(Tiles)",
+      "java_expr": "        Pixmap pixmap = new Pixmap(tiles.width, tiles.height);",
+      "rule": "Tiles width; pixmap descriptor width.",
+      "tests": [
+        "test_c08_map_io_generate_preview_tiles_registration",
+        "test_all_c08_map_io_generate_preview_tiles_input_evidence_is_exact",
+        "test_map_io_generate_preview_tiles_state",
+        "test_reference_graph_and_actual_c08_map_io_generate_preview_tiles"
+      ],
+      "runtime_proof": "/root/C08MapIOGeneratePreviewTilesProof"
+    },
+    "source_map_io_generate_preview_tiles_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_generate_preview_tiles_state",
+      "godot_symbol": "source_map_io_generate_preview_tiles_state_input.height",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.generatePreview(Tiles)",
+      "java_expr": "        Pixmap pixmap = new Pixmap(tiles.width, tiles.height);",
+      "rule": "Tiles height; pixmap descriptor height, y-flip uses height - 1 - y.",
+      "tests": [
+        "test_c08_map_io_generate_preview_tiles_registration",
+        "test_all_c08_map_io_generate_preview_tiles_input_evidence_is_exact",
+        "test_map_io_generate_preview_tiles_state",
+        "test_reference_graph_and_actual_c08_map_io_generate_preview_tiles"
+      ],
+      "runtime_proof": "/root/C08MapIOGeneratePreviewTilesProof"
+    },
+    "source_map_io_generate_preview_tiles_state_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_generate_preview_tiles_state",
+      "godot_symbol": "source_map_io_generate_preview_tiles_state_input.tiles",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.generatePreview(Tiles)",
+      "java_expr": "                Tile tile = tiles.getn(x, y);",
+      "rule": "Per-tile descriptors in x + y*width order: block_synthetic, block_is_air, block_minimap_color, overlay_is_air, floor_minimap_color, color_for_result (minimapColor/colorFor precomputed per tile).",
+      "tests": [
+        "test_c08_map_io_generate_preview_tiles_registration",
+        "test_all_c08_map_io_generate_preview_tiles_input_evidence_is_exact",
+        "test_map_io_generate_preview_tiles_state",
+        "test_reference_graph_and_actual_c08_map_io_generate_preview_tiles"
+      ],
+      "runtime_proof": "/root/C08MapIOGeneratePreviewTilesProof"
+    },
+    "source_map_io_generate_preview_tiles_state_result.pixmap": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_generate_preview_tiles_state",
+      "godot_symbol": "source_map_io_generate_preview_tiles_state_result.pixmap",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.generatePreview(Tiles)",
+      "java_expr": "                pixmap.set(x, pixmap.height - 1 - y, color);",
+      "rule": "Pixmap descriptor {width,height,pixels} flat int grid, y-flipped rows.",
+      "tests": [
+        "test_c08_map_io_generate_preview_tiles_registration",
+        "test_all_c08_map_io_generate_preview_tiles_input_evidence_is_exact",
+        "test_map_io_generate_preview_tiles_state",
+        "test_reference_graph_and_actual_c08_map_io_generate_preview_tiles"
+      ],
+      "runtime_proof": "/root/C08MapIOGeneratePreviewTilesProof"
+    },
+    "source_map_io_generate_preview_tiles_state_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_generate_preview_tiles_state",
+      "godot_symbol": "source_map_io_generate_preview_tiles_state_result.visited",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.generatePreview(Tiles)",
+      "java_expr": "        for(int x = 0; x < pixmap.width; x++){",
+      "rule": "Visited [x,y] pairs in Java loop order (x outer, y inner).",
+      "tests": [
+        "test_c08_map_io_generate_preview_tiles_registration",
+        "test_all_c08_map_io_generate_preview_tiles_input_evidence_is_exact",
+        "test_map_io_generate_preview_tiles_state",
+        "test_reference_graph_and_actual_c08_map_io_generate_preview_tiles"
+      ],
+      "runtime_proof": "/root/C08MapIOGeneratePreviewTilesProof"
+    },
+    "source_map_io_write_image_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_image_state",
+      "godot_symbol": "source_map_io_write_image_state_input.width",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeImage(Tiles)",
+      "java_expr": "        Pixmap pix = new Pixmap(tiles.width, tiles.height);",
+      "rule": "Tiles width; pixmap descriptor width.",
+      "tests": [
+        "test_c08_map_io_write_image_registration",
+        "test_all_c08_map_io_write_image_input_evidence_is_exact",
+        "test_map_io_write_image_state",
+        "test_reference_graph_and_actual_c08_map_io_write_image"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteImageProof"
+    },
+    "source_map_io_write_image_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_image_state",
+      "godot_symbol": "source_map_io_write_image_state_input.height",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeImage(Tiles)",
+      "java_expr": "        Pixmap pix = new Pixmap(tiles.width, tiles.height);",
+      "rule": "Tiles height; pixmap descriptor height, y-flip uses height - 1 - y.",
+      "tests": [
+        "test_c08_map_io_write_image_registration",
+        "test_all_c08_map_io_write_image_input_evidence_is_exact",
+        "test_map_io_write_image_state",
+        "test_reference_graph_and_actual_c08_map_io_write_image"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteImageProof"
+    },
+    "source_map_io_write_image_state_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_image_state",
+      "godot_symbol": "source_map_io_write_image_state_input.tiles",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeImage(Tiles)",
+      "java_expr": "        for(Tile tile : tiles){",
+      "rule": "Per-tile descriptors in Tiles iteration order: x, y, block_has_color, block_has_building, block_map_color, floor_map_color (mapColor rgba precomputed).",
+      "tests": [
+        "test_c08_map_io_write_image_registration",
+        "test_all_c08_map_io_write_image_input_evidence_is_exact",
+        "test_map_io_write_image_state",
+        "test_reference_graph_and_actual_c08_map_io_write_image"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteImageProof"
+    },
+    "source_map_io_write_image_state_result.pixmap": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_image_state",
+      "godot_symbol": "source_map_io_write_image_state_result.pixmap",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeImage(Tiles)",
+      "java_expr": "            pix.set(tile.x, tiles.height - 1 - tile.y, color);",
+      "rule": "Pixmap descriptor {width,height,pixels} flat int grid, y-flipped rows.",
+      "tests": [
+        "test_c08_map_io_write_image_registration",
+        "test_all_c08_map_io_write_image_input_evidence_is_exact",
+        "test_map_io_write_image_state",
+        "test_reference_graph_and_actual_c08_map_io_write_image"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteImageProof"
+    },
+    "source_map_io_write_image_state_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_write_image_state",
+      "godot_symbol": "source_map_io_write_image_state_result.visited",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.writeImage(Tiles)",
+      "java_expr": "        for(Tile tile : tiles){",
+      "rule": "Visited [x,y] pairs in Tiles iteration order.",
+      "tests": [
+        "test_c08_map_io_write_image_registration",
+        "test_all_c08_map_io_write_image_input_evidence_is_exact",
+        "test_map_io_write_image_state",
+        "test_reference_graph_and_actual_c08_map_io_write_image"
+      ],
+      "runtime_proof": "/root/C08MapIOWriteImageProof"
     }
   },
   "version": 1

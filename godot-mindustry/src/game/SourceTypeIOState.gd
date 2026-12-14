@@ -1929,6 +1929,74 @@ static func source_map_io_is_image_state(first_bytes: Array, io_exception: bool)
 			return {"is_image": false}
 	return {"is_image": true}
 
+# MapIO.createMap(Fi, boolean) (N2761, MapIO.java:37-47):
+# Pixmap-frame confirmed by main thread at numbering
+# (2026-12-14). Header/version/tags descriptor: stream
+# reads precomputed (version, save-writer presence, meta
+# tags, Version.build); GD builds the unknown-version
+# throw message verbatim and parses width/height with
+# StringMap.getInt semantics (missing/invalid -> 0).
+# Tags kept by identity on the Map descriptor.
+static func source_map_io_create_map_state(file: String, custom: bool, version: int, save_writer_present: bool, tags: Dictionary, build: int) -> Dictionary:
+	if not save_writer_present:
+		return {"throws": true, "message": "Unknown save version: " + str(version) + ". Are you trying to load a save from a newer version?", "map": {}}
+	var width_text: String = str(tags.get("width", ""))
+	var height_text: String = str(tags.get("height", ""))
+	var map: Dictionary = {"file": file, "width": int(width_text) if width_text.is_valid_int() else 0, "height": int(height_text) if height_text.is_valid_int() else 0, "tags": tags, "custom": custom, "version": version, "build": build}
+	return {"throws": false, "message": "", "map": map}
+
+# MapIO.writeMap(Fi, Map) (N2761, MapIO.java:49-51):
+# pure delegate to the embed sibling with embed=true
+# verbatim. Pixmap-frame confirmed 2026-12-14.
+static func source_map_io_write_map_state(file: String, tags: Dictionary, write_throws: bool, error_message: String) -> Dictionary:
+	return source_map_io_write_map_embed_state(file, tags, true, write_throws, error_message)
+
+# MapIO.writeMap(Fi, Map, boolean) (N2761,
+# MapIO.java:54-63): SaveOptions descriptor
+# {extra_tags by identity, embed_assets} plus a
+# save_io_write descriptor op; a precomputed write
+# failure is wrapped (throws + cause message, no ops).
+# Pixmap-frame confirmed 2026-12-14.
+static func source_map_io_write_map_embed_state(file: String, tags: Dictionary, embed: bool, write_throws: bool, error_message: String) -> Dictionary:
+	if write_throws:
+		return {"throws": true, "message": error_message, "options": {}, "ops": []}
+	var options: Dictionary = {"extra_tags": tags, "embed_assets": embed}
+	return {"throws": false, "message": "", "options": options, "ops": [{"op": "save_io_write", "file": file}]}
+
+# MapIO.loadMap(Map) (N2761, MapIO.java:65-67):
+# delegate descriptor op; the SaveIO.load sibling
+# (research C8-37 SLOT-C1) is not yet ported, so GD
+# emits save_io_load carrying map.file verbatim.
+# Pixmap-frame confirmed 2026-12-14.
+static func source_map_io_load_map_state(file: String) -> Dictionary:
+	return {"ops": [{"op": "save_io_load", "file": file}]}
+
+# MapIO.generatePreview(Tiles) (N2761,
+# MapIO.java:190-206): pixmap descriptor grid of int
+# colors; minimapColor/colorFor results precomputed
+# per tile; GD applies the Java branch conditions
+# verbatim, x-outer/y-inner loop, y-flip rows.
+# Pixmap-frame confirmed 2026-12-14.
+static func source_map_io_generate_preview_tiles_state(width: int, height: int, tiles: Array) -> Dictionary:
+	var pixels: Array = []
+	pixels.resize(width * height)
+	for i in range(pixels.size()):
+		pixels[i] = 0
+	var visited: Array = []
+	for x in range(width):
+		for y in range(height):
+			var tile: Dictionary = tiles[x + y * width]
+			visited.append([x, y])
+			var color: int = 0
+			if not tile.get("block_synthetic", false) and not tile.get("block_is_air", false):
+				color = int(tile.get("block_minimap_color", 0))
+			elif tile.get("overlay_is_air", false) and tile.get("block_is_air", false):
+				color = int(tile.get("floor_minimap_color", 0))
+			if color == 0:
+				color = int(tile.get("color_for_result", 0))
+			pixels[x + (height - 1 - y) * width] = color
+	return {"pixmap": {"width": width, "height": height, "pixels": pixels}, "visited": visited}
+
 # MapIO.colorFor(Block, Block, Block, Team) (N2655, MapIO.java:208-213):
 #     public static int colorFor(Block wall, Block floor, Block overlay, Team team){
 #         if(wall.synthetic()){
@@ -1954,3 +2022,21 @@ static func source_map_io_color_for_state(wall_synthetic: bool, team_color_rgba:
 		return {"color": team_color_rgba}
 	var picked: int = overlay_map_color if overlay_wall_ore else (wall_map_color if wall_solid else (floor_map_color if not overlay_use_color else overlay_map_color))
 	return {"color": picked}
+
+# MapIO.writeImage(Tiles) (N2761, MapIO.java:215-224):
+# pixmap descriptor grid of int colors; mapColor rgba
+# precomputed per tile; GD applies the hasColor /
+# hasBuilding condition verbatim, Tiles iteration
+# order, y-flip rows. After colorFor in Java order.
+# Pixmap-frame confirmed 2026-12-14.
+static func source_map_io_write_image_state(width: int, height: int, tiles: Array) -> Dictionary:
+	var pixels: Array = []
+	pixels.resize(width * height)
+	for i in range(pixels.size()):
+		pixels[i] = 0
+	var visited: Array = []
+	for tile in tiles:
+		visited.append([int(tile.get("x", 0)), int(tile.get("y", 0))])
+		var color: int = int(tile.get("block_map_color", 0)) if tile.get("block_has_color", false) and not tile.get("block_has_building", false) else int(tile.get("floor_map_color", 0))
+		pixels[int(tile.get("x", 0)) + (height - 1 - int(tile.get("y", 0))) * width] = color
+	return {"pixmap": {"width": width, "height": height, "pixels": pixels}, "visited": visited}
