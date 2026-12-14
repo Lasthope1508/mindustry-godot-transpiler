@@ -77,3 +77,53 @@ static func source_file_tree_clear_state(files: Dictionary, loaded_sounds: Dicti
 # get (25) in Java order.
 static func source_file_tree_resolve_state(resolved_path) -> Dictionary:
 	return {"file": resolved_path}
+
+# FileTree.loadSound(String) (N2764,
+# FileTree.java:56-71): headless returns
+# Sounds.none descriptor, cache untouched; cache hit returns
+# same token, supplier never runs; miss builds
+# sounds/+name, .ogg wins over .mp3, neither
+# warns and caches fresh token, otherwise
+# asset_load + errored descriptor ops.
+static func source_file_tree_load_sound_state(headless: bool, loaded_cache: Dictionary, name: String, ogg_exists: bool, mp3_exists: bool) -> Dictionary:
+	if headless:
+		return {"loaded_cache": loaded_cache, "sound": {"kind": "Sound", "name": name, "path": null}, "ops": [], "cached": false}
+	if loaded_cache.has(name):
+		return {"loaded_cache": loaded_cache, "sound": loaded_cache[name], "ops": [], "cached": true}
+	var full_name: String = "sounds/" + name
+	var path: Variant = null
+	if ogg_exists:
+		path = full_name + ".ogg"
+	elif mp3_exists:
+		path = full_name + ".mp3"
+	var token: Dictionary = {"kind": "Sound", "name": name, "path": path}
+	var cache: Dictionary = loaded_cache.duplicate()
+	cache[name] = token
+	if path == null:
+		return {"loaded_cache": cache, "sound": token, "ops": [["log_warn", "Audio file not found: " + full_name + " (.mp3 or .ogg)"]], "cached": false}
+	return {"loaded_cache": cache, "sound": token, "ops": [["asset_load", path, "Sound", "SoundParameter"], ["desc_errored", "print_stack_trace"]], "cached": false}
+
+# FileTree.loadMusic(String) (N2764,
+# FileTree.java:77-92): headless returns
+# fresh Music descriptor, cache untouched; cache hit returns
+# same token, supplier never runs; miss builds
+# music/+name, .ogg wins over .mp3, neither
+# warns and caches fresh token, otherwise
+# asset_load + errored descriptor ops.
+static func source_file_tree_load_music_state(headless: bool, loaded_cache: Dictionary, name: String, ogg_exists: bool, mp3_exists: bool) -> Dictionary:
+	if headless:
+		return {"loaded_cache": loaded_cache, "music": {"kind": "Music", "name": name, "path": null}, "ops": [], "cached": false}
+	if loaded_cache.has(name):
+		return {"loaded_cache": loaded_cache, "music": loaded_cache[name], "ops": [], "cached": true}
+	var full_name: String = "music/" + name
+	var path: Variant = null
+	if ogg_exists:
+		path = full_name + ".ogg"
+	elif mp3_exists:
+		path = full_name + ".mp3"
+	var token: Dictionary = {"kind": "Music", "name": name, "path": path}
+	var cache: Dictionary = loaded_cache.duplicate()
+	cache[name] = token
+	if path == null:
+		return {"loaded_cache": cache, "music": token, "ops": [["log_warn", "Audio file not found: " + full_name + " (.mp3 or .ogg)"]], "cached": false}
+	return {"loaded_cache": cache, "music": token, "ops": [["asset_load", path, "Music", "MusicParameter"], ["desc_errored", "print_stack_trace"]], "cached": false}

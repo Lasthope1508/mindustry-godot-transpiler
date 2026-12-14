@@ -132876,6 +132876,277 @@
       ],
       "runtime_proof": "/root/C08MapIOLoadMapContextProof",
       "rule": "Source-backed MapIO.loadMap(Map, WorldContext) state."
+    },
+    "SourceNetState.source_net_client_set_rule_state": {
+      "status": "active",
+      "source_slice": "N2764",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.setRule(String, String)",
+      "params": [
+        {
+          "name": "rule",
+          "type": "String",
+          "schema": "source_net_client_set_rule_state_input.rule"
+        },
+        {
+          "name": "json_data",
+          "type": "String",
+          "schema": "source_net_client_set_rule_state_input.json_data"
+        },
+        {
+          "name": "error_stage",
+          "type": "String",
+          "schema": "source_net_client_set_rule_state_input.error_stage"
+        },
+        {
+          "name": "error",
+          "type": "Variant",
+          "schema": "source_net_client_set_rule_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "logged",
+        "rule",
+        "error"
+      ],
+      "tests": [
+        "test_c08_net_client_set_rule_registration",
+        "test_all_c08_net_client_set_rule_input_evidence_is_exact",
+        "test_net_client_set_rule_state",
+        "test_reference_graph_and_actual_c08_net_client_set_rule"
+      ],
+      "runtime_proof": "/root/C08NetClientSetRuleProof",
+      "rule": "Source-backed NetClient.setRule(String, String) state."
+    },
+    "SourceNetState.source_net_client_world_data_begin_state": {
+      "status": "active",
+      "source_slice": "N2764",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.worldDataBegin()",
+      "params": [
+        {
+          "name": "removed_ids",
+          "type": "Array",
+          "schema": "source_net_client_world_data_begin_state_input.removed_ids"
+        },
+        {
+          "name": "connecting",
+          "type": "bool",
+          "schema": "source_net_client_world_data_begin_state_input.connecting"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "removed_ids",
+        "connecting",
+        "ops",
+        "button_action"
+      ],
+      "tests": [
+        "test_c08_net_client_world_data_begin_registration",
+        "test_all_c08_net_client_world_data_begin_input_evidence_is_exact",
+        "test_net_client_world_data_begin_state",
+        "test_reference_graph_and_actual_c08_net_client_world_data_begin"
+      ],
+      "runtime_proof": "/root/C08NetClientWorldDataBeginProof",
+      "rule": "Source-backed NetClient.worldDataBegin() state."
+    },
+    "SourceGameHeadlessState.source_control_dispose_state": {
+      "status": "active",
+      "source_slice": "N2764",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.dispose()",
+      "params": [
+        {
+          "name": "saves_present",
+          "type": "bool",
+          "schema": "source_control_dispose_state_input.saves_present"
+        },
+        {
+          "name": "current_present",
+          "type": "bool",
+          "schema": "source_control_dispose_state_input.current_present"
+        },
+        {
+          "name": "autosave",
+          "type": "bool",
+          "schema": "source_control_dispose_state_input.autosave"
+        },
+        {
+          "name": "net_client",
+          "type": "bool",
+          "schema": "source_control_dispose_state_input.net_client"
+        },
+        {
+          "name": "is_menu",
+          "type": "bool",
+          "schema": "source_control_dispose_state_input.is_menu"
+        },
+        {
+          "name": "game_over",
+          "type": "bool",
+          "schema": "source_control_dispose_state_input.game_over"
+        },
+        {
+          "name": "save_file",
+          "type": "Variant",
+          "schema": "source_control_dispose_state_input.save_file"
+        },
+        {
+          "name": "save_throws",
+          "type": "bool",
+          "schema": "source_control_dispose_state_input.save_throws"
+        },
+        {
+          "name": "error",
+          "type": "Variant",
+          "schema": "source_control_dispose_state_input.error"
+        },
+        {
+          "name": "music_tokens",
+          "type": "Array",
+          "schema": "source_control_dispose_state_input.music_tokens"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "saved",
+        "guard_evaluated",
+        "music_stopped"
+      ],
+      "tests": [
+        "test_c08_control_dispose_registration",
+        "test_all_c08_control_dispose_input_evidence_is_exact",
+        "test_control_dispose_state",
+        "test_reference_graph_and_actual_c08_control_dispose"
+      ],
+      "runtime_proof": "/root/C08ControlDisposeProof",
+      "rule": "Source-backed Control.dispose() state."
+    },
+    "SourceGameLoopRuntimeState.source_logic_dispose_state": {
+      "status": "active",
+      "source_slice": "N2764",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "source_method": "Logic.dispose()",
+      "params": [
+        {
+          "name": "net_server_present",
+          "type": "bool",
+          "schema": "source_logic_dispose_state_input.net_server_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "admins_saved"
+      ],
+      "tests": [
+        "test_c08_logic_dispose_registration",
+        "test_all_c08_logic_dispose_input_evidence_is_exact",
+        "test_logic_dispose_state",
+        "test_reference_graph_and_actual_c08_logic_dispose"
+      ],
+      "runtime_proof": "/root/C08LogicDisposeProof",
+      "rule": "Source-backed Logic.dispose() state."
+    },
+    "SourceFileTreeState.source_file_tree_load_sound_state": {
+      "status": "active",
+      "source_slice": "N2764",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "source_method": "FileTree.loadSound(String)",
+      "params": [
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_file_tree_load_sound_state_input.headless"
+        },
+        {
+          "name": "loaded_cache",
+          "type": "Dictionary",
+          "schema": "source_file_tree_load_sound_state_input.loaded_cache"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_file_tree_load_sound_state_input.name"
+        },
+        {
+          "name": "ogg_exists",
+          "type": "bool",
+          "schema": "source_file_tree_load_sound_state_input.ogg_exists"
+        },
+        {
+          "name": "mp3_exists",
+          "type": "bool",
+          "schema": "source_file_tree_load_sound_state_input.mp3_exists"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "loaded_cache",
+        "sound",
+        "ops",
+        "cached"
+      ],
+      "tests": [
+        "test_c08_file_tree_load_sound_registration",
+        "test_all_c08_file_tree_load_sound_input_evidence_is_exact",
+        "test_file_tree_load_sound_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_sound"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadSoundProof",
+      "rule": "Source-backed FileTree.loadSound(String) state."
+    },
+    "SourceFileTreeState.source_file_tree_load_music_state": {
+      "status": "active",
+      "source_slice": "N2764",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "source_method": "FileTree.loadMusic(String)",
+      "params": [
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_file_tree_load_music_state_input.headless"
+        },
+        {
+          "name": "loaded_cache",
+          "type": "Dictionary",
+          "schema": "source_file_tree_load_music_state_input.loaded_cache"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_file_tree_load_music_state_input.name"
+        },
+        {
+          "name": "ogg_exists",
+          "type": "bool",
+          "schema": "source_file_tree_load_music_state_input.ogg_exists"
+        },
+        {
+          "name": "mp3_exists",
+          "type": "bool",
+          "schema": "source_file_tree_load_music_state_input.mp3_exists"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "loaded_cache",
+        "music",
+        "ops",
+        "cached"
+      ],
+      "tests": [
+        "test_c08_file_tree_load_music_registration",
+        "test_all_c08_file_tree_load_music_input_evidence_is_exact",
+        "test_file_tree_load_music_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_music"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadMusicProof",
+      "rule": "Source-backed FileTree.loadMusic(String) state."
     }
   },
   "policy": {

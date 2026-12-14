@@ -191,6 +191,37 @@ static func source_control_play_new_sector_full_state(origin: Variant, sector: V
 static func source_control_is_high_score_state(hiscore: bool) -> Dictionary:
 	return {"is_high_score": hiscore}
 
+# Control.dispose() (Control.java:594-611, N2764):
+# autosave guard leg-by-leg with short-circuit
+# count; flags precomputed (net-client/menu/
+# gameOver), save throw skips force_save/info;
+# music stops in visited order, net dispose last.
+static func source_control_dispose_state(saves_present: bool, current_present: bool, autosave: bool, net_client: bool, is_menu: bool, game_over: bool, save_file: Variant, save_throws: bool, error: Variant, music_tokens: Array) -> Dictionary:
+	var legs: Array = [saves_present, current_present, autosave, not net_client, not is_menu, not game_over]
+	var evaluated: int = 0
+	var guard: bool = true
+	for leg in legs:
+		evaluated += 1
+		if not leg:
+			guard = false
+			break
+	var ops: Array = []
+	var saved: bool = false
+	if guard:
+		ops.append(["save", save_file])
+		if save_throws:
+			ops.append(["log_err", error])
+		else:
+			ops.append(["force_save"])
+			ops.append(["log_info", "Saved on exit."])
+			saved = true
+	var stopped: Array = []
+	for music in music_tokens:
+		stopped.append(music)
+		ops.append(["music_stop", music])
+	ops.append(["net_dispose"])
+	return {"ops": ops, "saved": saved, "guard_evaluated": evaluated, "music_stopped": stopped}
+
 # Control.pause() (Control.java:614-620, N2730):
 # Frame: settings/net/state flags precomputed;
 # state.set returned as descriptor, event bus

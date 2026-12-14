@@ -235,6 +235,16 @@ static func source_logic_researched_state(content: Variant, unlocked_now_host: b
 	var fired := not unlocked_now_host
 	return {"researched": result, "added": added, "unlock_event_fired": fired, "event_content": content_name if fired else null}
 
+# Logic.dispose() (Logic.java:455-461, N2764):
+# admins force_save only when netServer present;
+# settings manual_save unconditionally last.
+static func source_logic_dispose_state(net_server_present: bool) -> Dictionary:
+	var ops: Array = []
+	if net_server_present:
+		ops.append(["admins_force_save"])
+	ops.append(["settings_manual_save"])
+	return {"ops": ops, "admins_saved": net_server_present}
+
 static func ready(game: Object) -> void:
 	# Vars.headless (Vars.java:208-209) via DisplayServer
 	# (decision 2026-11-17 ~12:56, Option 1): a headless display

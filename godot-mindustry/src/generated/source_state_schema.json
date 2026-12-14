@@ -345156,6 +345156,604 @@
       },
       "runtime_proof": "/root/C08MapIOLoadMapContextProof",
       "rule": "Source-backed MapIO.loadMap(Map, WorldContext) state."
+    },
+    "source_net_client_set_rule_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_set_rule_state",
+      "source_slice": "N2764",
+      "keys": {
+        "rule": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void setRule(String rule, String jsonData){",
+          "rule": "Rule field name.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_rule_state"
+          ]
+        },
+        "json_data": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            tmpJsonMap.addChild(rule, new JsonReader().parse(jsonData));",
+          "rule": "JSON payload parsed into the fake parent.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_rule_state"
+          ]
+        },
+        "error_stage": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        }catch(Throwable error){",
+          "rule": "Precomputed throw stage: empty, parse or read_field.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_rule_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            Log.err(\"Failed to read rule\", error);",
+          "rule": "Error token logged on throw, or null.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_rule_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSetRuleProof",
+      "rule": "Source-backed NetClient.setRule(String, String) state."
+    },
+    "source_net_client_set_rule_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_set_rule_state",
+      "source_slice": "N2764",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            JsonIO.json.readField(state.rules, rule, tmpJsonMap);",
+          "rule": "Descriptor ops in Java order, log_err last on throw.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_rule_state"
+          ]
+        },
+        "logged": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            Log.err(\"Failed to read rule\", error);",
+          "rule": "True when the catch logged the error.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_rule_state"
+          ]
+        },
+        "rule": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "    public static void setRule(String rule, String jsonData){",
+          "rule": "Rule name echoed.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_rule_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        }catch(Throwable error){",
+          "rule": "Error token when thrown, else null.",
+          "used_by": [
+            "SourceNetState.source_net_client_set_rule_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientSetRuleProof",
+      "rule": "Source-backed NetClient.setRule(String, String) state."
+    },
+    "source_net_client_world_data_begin_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_world_data_begin_state",
+      "source_slice": "N2764",
+      "keys": {
+        "removed_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        netClient.removed.clear();",
+          "rule": "Removed-entity id list, cleared in place.",
+          "used_by": [
+            "SourceNetState.source_net_client_world_data_begin_state"
+          ]
+        },
+        "connecting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        netClient.connecting = true;",
+          "rule": "Connecting flag before the call.",
+          "used_by": [
+            "SourceNetState.source_net_client_world_data_begin_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientWorldDataBeginProof",
+      "rule": "Source-backed NetClient.worldDataBegin() state."
+    },
+    "source_net_client_world_data_begin_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_client_world_data_begin_state",
+      "source_slice": "N2764",
+      "keys": {
+        "removed_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        netClient.removed.clear();",
+          "rule": "Same Array identity, emptied.",
+          "used_by": [
+            "SourceNetState.source_net_client_world_data_begin_state"
+          ]
+        },
+        "connecting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        netClient.connecting = true;",
+          "rule": "Connecting flag after: always true.",
+          "used_by": [
+            "SourceNetState.source_net_client_world_data_begin_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "        ui.loadfrag.show(\"@connecting.establish\");",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceNetState.source_net_client_world_data_begin_state"
+          ]
+        },
+        "button_action": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetClient.java",
+          "java_expr": "            netClient.disconnectQuietly();",
+          "rule": "Loadfrag button action: hide then disconnectQuietly.",
+          "used_by": [
+            "SourceNetState.source_net_client_world_data_begin_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetClientWorldDataBeginProof",
+      "rule": "Source-backed NetClient.worldDataBegin() state."
+    },
+    "source_control_dispose_state_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_dispose_state",
+      "source_slice": "N2764",
+      "keys": {
+        "saves_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void dispose(){",
+          "rule": "saves non-null flag (guard leg 1).",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_dispose_state"
+          ]
+        },
+        "current_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void dispose(){",
+          "rule": "saves.getCurrent() non-null flag (guard leg 2).",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_dispose_state"
+          ]
+        },
+        "autosave": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void dispose(){",
+          "rule": "Current slot isAutosave flag (guard leg 3).",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_dispose_state"
+          ]
+        },
+        "net_client": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void dispose(){",
+          "rule": "Precomputed net-client flag (guard leg 4, negated; Net.client twin N804 not quoted).",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_dispose_state"
+          ]
+        },
+        "is_menu": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void dispose(){",
+          "rule": "Precomputed state.isMenu flag (guard leg 5, negated).",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_dispose_state"
+          ]
+        },
+        "game_over": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void dispose(){",
+          "rule": "state.gameOver flag (guard leg 6, negated).",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_dispose_state"
+          ]
+        },
+        "save_file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                SaveIO.save(control.saves.getCurrent().file);",
+          "rule": "Current slot file token passed to SaveIO.save.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_dispose_state"
+          ]
+        },
+        "save_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            }catch(Throwable t){",
+          "rule": "SaveIO.save throws flag.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_dispose_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                Log.err(t);",
+          "rule": "Error token logged when save throws.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_dispose_state"
+          ]
+        },
+        "music_tokens": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        for(Music music : assets.getAll(Music.class, new Seq<>())){",
+          "rule": "Music asset tokens in visited order.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_dispose_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlDisposeProof",
+      "rule": "Source-backed Control.dispose() state."
+    },
+    "source_control_dispose_state_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_dispose_state",
+      "source_slice": "N2764",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        net.dispose();",
+          "rule": "Descriptor ops in Java order, net_dispose last.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_dispose_state"
+          ]
+        },
+        "saved": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                Log.info(\"Saved on exit.\");",
+          "rule": "True only when save+forceSave+info all ran.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_dispose_state"
+          ]
+        },
+        "guard_evaluated": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void dispose(){",
+          "rule": "Guard legs evaluated before short-circuit (1-6).",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_dispose_state"
+          ]
+        },
+        "music_stopped": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            music.stop();",
+          "rule": "Music tokens stopped, visited order with duplicates kept.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_dispose_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlDisposeProof",
+      "rule": "Source-backed Control.dispose() state."
+    },
+    "source_logic_dispose_state_input": {
+      "status": "active",
+      "owner": "SourceGameLoopRuntimeState.source_logic_dispose_state",
+      "source_slice": "N2764",
+      "keys": {
+        "net_server_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        if(netServer != null){",
+          "rule": "netServer non-null flag.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_dispose_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicDisposeProof",
+      "rule": "Source-backed Logic.dispose() state."
+    },
+    "source_logic_dispose_state_result": {
+      "status": "active",
+      "owner": "SourceGameLoopRuntimeState.source_logic_dispose_state",
+      "source_slice": "N2764",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        Core.settings.manualSave();",
+          "rule": "Descriptor ops: admins_force_save when present, settings_manual_save always last.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_dispose_state"
+          ]
+        },
+        "admins_saved": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "            netServer.admins.forceSave();",
+          "rule": "True when admins.forceSave ran.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_dispose_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicDisposeProof",
+      "rule": "Source-backed Logic.dispose() state."
+    },
+    "source_file_tree_load_sound_state_input": {
+      "status": "active",
+      "owner": "SourceFileTreeState.source_file_tree_load_sound_state",
+      "source_slice": "N2764",
+      "keys": {
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        if(Vars.headless) return Sounds.none;",
+          "rule": "Vars.headless flag.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_load_sound_state"
+          ]
+        },
+        "loaded_cache": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        return loadedSounds.get(soundName, () -> {",
+          "rule": "loadedSounds cache by name.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_load_sound_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "    public Sound loadSound(String soundName){",
+          "rule": "Sound name without extension.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_load_sound_state"
+          ]
+        },
+        "ogg_exists": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "            String path = getAudioPath(name);",
+          "rule": "Precomputed .ogg existence (getAudioPath leg).",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_load_sound_state"
+          ]
+        },
+        "mp3_exists": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "            String path = getAudioPath(name);",
+          "rule": "Precomputed .mp3 existence (getAudioPath leg).",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_load_sound_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FileTreeLoadSoundProof",
+      "rule": "Source-backed FileTree.loadSound(String) state."
+    },
+    "source_file_tree_load_sound_state_result": {
+      "status": "active",
+      "owner": "SourceFileTreeState.source_file_tree_load_sound_state",
+      "source_slice": "N2764",
+      "keys": {
+        "loaded_cache": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        return loadedSounds.get(soundName, () -> {",
+          "rule": "Cache after the call; input not mutated.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_load_sound_state"
+          ]
+        },
+        "sound": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "            var sound = new Sound();",
+          "rule": "Sound descriptor token (kind/name/path).",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_load_sound_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "            var desc = Core.assets.load(path, Sound.class, new SoundParameter(sound));",
+          "rule": "Descriptor ops: asset_load+errored, or warn when no file.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_load_sound_state"
+          ]
+        },
+        "cached": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        return loadedSounds.get(soundName, () -> {",
+          "rule": "True when the cached instance was returned.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_load_sound_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FileTreeLoadSoundProof",
+      "rule": "Source-backed FileTree.loadSound(String) state."
+    },
+    "source_file_tree_load_music_state_input": {
+      "status": "active",
+      "owner": "SourceFileTreeState.source_file_tree_load_music_state",
+      "source_slice": "N2764",
+      "keys": {
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        if(Vars.headless) return new Music();",
+          "rule": "Vars.headless flag.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_load_music_state"
+          ]
+        },
+        "loaded_cache": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        return loadedMusic.get(musicName, () -> {",
+          "rule": "loadedMusic cache by name.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_load_music_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "    public Music loadMusic(String musicName){",
+          "rule": "Music name without extension.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_load_music_state"
+          ]
+        },
+        "ogg_exists": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "            String path = getAudioPath(name);",
+          "rule": "Precomputed .ogg existence (getAudioPath leg).",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_load_music_state"
+          ]
+        },
+        "mp3_exists": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "            String path = getAudioPath(name);",
+          "rule": "Precomputed .mp3 existence (getAudioPath leg).",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_load_music_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FileTreeLoadMusicProof",
+      "rule": "Source-backed FileTree.loadMusic(String) state."
+    },
+    "source_file_tree_load_music_state_result": {
+      "status": "active",
+      "owner": "SourceFileTreeState.source_file_tree_load_music_state",
+      "source_slice": "N2764",
+      "keys": {
+        "loaded_cache": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        return loadedMusic.get(musicName, () -> {",
+          "rule": "Cache after the call; input not mutated.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_load_music_state"
+          ]
+        },
+        "music": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "            var music = new Music();",
+          "rule": "Music descriptor token (kind/name/path).",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_load_music_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "            var desc = Core.assets.load(path, Music.class, new MusicParameter(music));",
+          "rule": "Descriptor ops: asset_load+errored, or warn when no file.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_load_music_state"
+          ]
+        },
+        "cached": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/FileTree.java",
+          "java_expr": "        return loadedMusic.get(musicName, () -> {",
+          "rule": "True when the cached instance was returned.",
+          "used_by": [
+            "SourceFileTreeState.source_file_tree_load_music_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FileTreeLoadMusicProof",
+      "rule": "Source-backed FileTree.loadMusic(String) state."
     }
   },
   "version": 1

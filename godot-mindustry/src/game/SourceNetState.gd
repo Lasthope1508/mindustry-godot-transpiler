@@ -1056,6 +1056,23 @@ static func source_net_client_set_rules_state(state: Dictionary, rules: Variant)
 	result["rules"] = rules
 	return {"state": result}
 
+# NetClient.setRule(String, String)
+# (NetClient.java:434-443, N2764): descriptor
+# ops in Java order; parse throw stops before
+# add_child completes, read_field throw keeps all
+# attempts; either logs verbatim message + error.
+static func source_net_client_set_rule_state(rule: String, json_data: String, error_stage: String, error: Variant) -> Dictionary:
+	var ops: Array = [["tmp_child_null"]]
+	if error_stage == "parse":
+		ops.append(["log_err", "Failed to read rule", error])
+		return {"ops": ops, "logged": true, "rule": rule, "error": error}
+	ops.append(["tmp_add_child", rule, json_data])
+	ops.append(["read_field", rule])
+	if error_stage == "read_field":
+		ops.append(["log_err", "Failed to read rule", error])
+		return {"ops": ops, "logged": true, "rule": rule, "error": error}
+	return {"ops": ops, "logged": false, "rule": rule, "error": null}
+
 # NetClient.setObjectives(MapObjectives) (NetClient.java):
 # public static void setObjectives(MapObjectives executor){
 # state.rules.objectives = executor;
@@ -1083,6 +1100,15 @@ static func source_net_client_complete_objective_state(objectives: Array, index:
 	if index >= 0 and index < objectives.size():
 		objective = objectives[index]
 	return {"done_called": objective != null, "objective": objective}
+
+# NetClient.worldDataBegin()
+# (NetClient.java:465-480, N2764): removed ids
+# cleared in place; descriptor ops in Java order;
+# button action hides then disconnects quietly.
+static func source_net_client_world_data_begin_state(removed_ids: Array, connecting: bool) -> Dictionary:
+	removed_ids.clear()
+	var ops: Array = [["groups_clear"], ["removed_clear"], ["logic_reset"], ["connecting", true], ["set_client_loaded", false], ["loadfrag_show", "@connecting.establish"], ["loadfrag_set_button"]]
+	return {"removed_ids": removed_ids, "connecting": true, "ops": ops, "button_action": ["loadfrag_hide", "disconnect_quietly"]}
 
 # NetClient.setPosition(float, float)
 # (NetClient.java:483-487, N2755): dead flag

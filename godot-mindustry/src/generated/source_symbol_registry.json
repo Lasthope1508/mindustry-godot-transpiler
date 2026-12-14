@@ -286729,6 +286729,790 @@
         "test_reference_graph_and_actual_c08_map_io_load_map_context"
       ],
       "runtime_proof": "/root/C08MapIOLoadMapContextProof"
+    },
+    "source_net_client_set_rule_state_input.rule": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_set_rule_state",
+      "godot_symbol": "source_net_client_set_rule_state_input.rule",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.setRule(String, String)",
+      "java_expr": "    public static void setRule(String rule, String jsonData){",
+      "rule": "Rule field name.",
+      "tests": [
+        "test_c08_net_client_set_rule_registration",
+        "test_all_c08_net_client_set_rule_input_evidence_is_exact",
+        "test_net_client_set_rule_state",
+        "test_reference_graph_and_actual_c08_net_client_set_rule"
+      ],
+      "runtime_proof": "/root/C08NetClientSetRuleProof"
+    },
+    "source_net_client_set_rule_state_input.json_data": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_set_rule_state",
+      "godot_symbol": "source_net_client_set_rule_state_input.json_data",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.setRule(String, String)",
+      "java_expr": "            tmpJsonMap.addChild(rule, new JsonReader().parse(jsonData));",
+      "rule": "JSON payload parsed into the fake parent.",
+      "tests": [
+        "test_c08_net_client_set_rule_registration",
+        "test_all_c08_net_client_set_rule_input_evidence_is_exact",
+        "test_net_client_set_rule_state",
+        "test_reference_graph_and_actual_c08_net_client_set_rule"
+      ],
+      "runtime_proof": "/root/C08NetClientSetRuleProof"
+    },
+    "source_net_client_set_rule_state_input.error_stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_set_rule_state",
+      "godot_symbol": "source_net_client_set_rule_state_input.error_stage",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.setRule(String, String)",
+      "java_expr": "        }catch(Throwable error){",
+      "rule": "Precomputed throw stage: empty, parse or read_field.",
+      "tests": [
+        "test_c08_net_client_set_rule_registration",
+        "test_all_c08_net_client_set_rule_input_evidence_is_exact",
+        "test_net_client_set_rule_state",
+        "test_reference_graph_and_actual_c08_net_client_set_rule"
+      ],
+      "runtime_proof": "/root/C08NetClientSetRuleProof"
+    },
+    "source_net_client_set_rule_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_set_rule_state",
+      "godot_symbol": "source_net_client_set_rule_state_input.error",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.setRule(String, String)",
+      "java_expr": "            Log.err(\"Failed to read rule\", error);",
+      "rule": "Error token logged on throw, or null.",
+      "tests": [
+        "test_c08_net_client_set_rule_registration",
+        "test_all_c08_net_client_set_rule_input_evidence_is_exact",
+        "test_net_client_set_rule_state",
+        "test_reference_graph_and_actual_c08_net_client_set_rule"
+      ],
+      "runtime_proof": "/root/C08NetClientSetRuleProof"
+    },
+    "source_net_client_set_rule_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_set_rule_state",
+      "godot_symbol": "source_net_client_set_rule_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.setRule(String, String)",
+      "java_expr": "            JsonIO.json.readField(state.rules, rule, tmpJsonMap);",
+      "rule": "Descriptor ops in Java order, log_err last on throw.",
+      "tests": [
+        "test_c08_net_client_set_rule_registration",
+        "test_all_c08_net_client_set_rule_input_evidence_is_exact",
+        "test_net_client_set_rule_state",
+        "test_reference_graph_and_actual_c08_net_client_set_rule"
+      ],
+      "runtime_proof": "/root/C08NetClientSetRuleProof"
+    },
+    "source_net_client_set_rule_state_result.logged": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_set_rule_state",
+      "godot_symbol": "source_net_client_set_rule_state_result.logged",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.setRule(String, String)",
+      "java_expr": "            Log.err(\"Failed to read rule\", error);",
+      "rule": "True when the catch logged the error.",
+      "tests": [
+        "test_c08_net_client_set_rule_registration",
+        "test_all_c08_net_client_set_rule_input_evidence_is_exact",
+        "test_net_client_set_rule_state",
+        "test_reference_graph_and_actual_c08_net_client_set_rule"
+      ],
+      "runtime_proof": "/root/C08NetClientSetRuleProof"
+    },
+    "source_net_client_set_rule_state_result.rule": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_set_rule_state",
+      "godot_symbol": "source_net_client_set_rule_state_result.rule",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.setRule(String, String)",
+      "java_expr": "    public static void setRule(String rule, String jsonData){",
+      "rule": "Rule name echoed.",
+      "tests": [
+        "test_c08_net_client_set_rule_registration",
+        "test_all_c08_net_client_set_rule_input_evidence_is_exact",
+        "test_net_client_set_rule_state",
+        "test_reference_graph_and_actual_c08_net_client_set_rule"
+      ],
+      "runtime_proof": "/root/C08NetClientSetRuleProof"
+    },
+    "source_net_client_set_rule_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_set_rule_state",
+      "godot_symbol": "source_net_client_set_rule_state_result.error",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.setRule(String, String)",
+      "java_expr": "        }catch(Throwable error){",
+      "rule": "Error token when thrown, else null.",
+      "tests": [
+        "test_c08_net_client_set_rule_registration",
+        "test_all_c08_net_client_set_rule_input_evidence_is_exact",
+        "test_net_client_set_rule_state",
+        "test_reference_graph_and_actual_c08_net_client_set_rule"
+      ],
+      "runtime_proof": "/root/C08NetClientSetRuleProof"
+    },
+    "source_net_client_world_data_begin_state_input.removed_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_world_data_begin_state",
+      "godot_symbol": "source_net_client_world_data_begin_state_input.removed_ids",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.worldDataBegin()",
+      "java_expr": "        netClient.removed.clear();",
+      "rule": "Removed-entity id list, cleared in place.",
+      "tests": [
+        "test_c08_net_client_world_data_begin_registration",
+        "test_all_c08_net_client_world_data_begin_input_evidence_is_exact",
+        "test_net_client_world_data_begin_state",
+        "test_reference_graph_and_actual_c08_net_client_world_data_begin"
+      ],
+      "runtime_proof": "/root/C08NetClientWorldDataBeginProof"
+    },
+    "source_net_client_world_data_begin_state_input.connecting": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_world_data_begin_state",
+      "godot_symbol": "source_net_client_world_data_begin_state_input.connecting",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.worldDataBegin()",
+      "java_expr": "        netClient.connecting = true;",
+      "rule": "Connecting flag before the call.",
+      "tests": [
+        "test_c08_net_client_world_data_begin_registration",
+        "test_all_c08_net_client_world_data_begin_input_evidence_is_exact",
+        "test_net_client_world_data_begin_state",
+        "test_reference_graph_and_actual_c08_net_client_world_data_begin"
+      ],
+      "runtime_proof": "/root/C08NetClientWorldDataBeginProof"
+    },
+    "source_net_client_world_data_begin_state_result.removed_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_world_data_begin_state",
+      "godot_symbol": "source_net_client_world_data_begin_state_result.removed_ids",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.worldDataBegin()",
+      "java_expr": "        netClient.removed.clear();",
+      "rule": "Same Array identity, emptied.",
+      "tests": [
+        "test_c08_net_client_world_data_begin_registration",
+        "test_all_c08_net_client_world_data_begin_input_evidence_is_exact",
+        "test_net_client_world_data_begin_state",
+        "test_reference_graph_and_actual_c08_net_client_world_data_begin"
+      ],
+      "runtime_proof": "/root/C08NetClientWorldDataBeginProof"
+    },
+    "source_net_client_world_data_begin_state_result.connecting": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_world_data_begin_state",
+      "godot_symbol": "source_net_client_world_data_begin_state_result.connecting",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.worldDataBegin()",
+      "java_expr": "        netClient.connecting = true;",
+      "rule": "Connecting flag after: always true.",
+      "tests": [
+        "test_c08_net_client_world_data_begin_registration",
+        "test_all_c08_net_client_world_data_begin_input_evidence_is_exact",
+        "test_net_client_world_data_begin_state",
+        "test_reference_graph_and_actual_c08_net_client_world_data_begin"
+      ],
+      "runtime_proof": "/root/C08NetClientWorldDataBeginProof"
+    },
+    "source_net_client_world_data_begin_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_world_data_begin_state",
+      "godot_symbol": "source_net_client_world_data_begin_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.worldDataBegin()",
+      "java_expr": "        ui.loadfrag.show(\"@connecting.establish\");",
+      "rule": "Descriptor ops in Java order.",
+      "tests": [
+        "test_c08_net_client_world_data_begin_registration",
+        "test_all_c08_net_client_world_data_begin_input_evidence_is_exact",
+        "test_net_client_world_data_begin_state",
+        "test_reference_graph_and_actual_c08_net_client_world_data_begin"
+      ],
+      "runtime_proof": "/root/C08NetClientWorldDataBeginProof"
+    },
+    "source_net_client_world_data_begin_state_result.button_action": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_world_data_begin_state",
+      "godot_symbol": "source_net_client_world_data_begin_state_result.button_action",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.worldDataBegin()",
+      "java_expr": "            netClient.disconnectQuietly();",
+      "rule": "Loadfrag button action: hide then disconnectQuietly.",
+      "tests": [
+        "test_c08_net_client_world_data_begin_registration",
+        "test_all_c08_net_client_world_data_begin_input_evidence_is_exact",
+        "test_net_client_world_data_begin_state",
+        "test_reference_graph_and_actual_c08_net_client_world_data_begin"
+      ],
+      "runtime_proof": "/root/C08NetClientWorldDataBeginProof"
+    },
+    "source_control_dispose_state_input.saves_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_dispose_state",
+      "godot_symbol": "source_control_dispose_state_input.saves_present",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.dispose()",
+      "java_expr": "    public void dispose(){",
+      "rule": "saves non-null flag (guard leg 1).",
+      "tests": [
+        "test_c08_control_dispose_registration",
+        "test_all_c08_control_dispose_input_evidence_is_exact",
+        "test_control_dispose_state",
+        "test_reference_graph_and_actual_c08_control_dispose"
+      ],
+      "runtime_proof": "/root/C08ControlDisposeProof"
+    },
+    "source_control_dispose_state_input.current_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_dispose_state",
+      "godot_symbol": "source_control_dispose_state_input.current_present",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.dispose()",
+      "java_expr": "    public void dispose(){",
+      "rule": "saves.getCurrent() non-null flag (guard leg 2).",
+      "tests": [
+        "test_c08_control_dispose_registration",
+        "test_all_c08_control_dispose_input_evidence_is_exact",
+        "test_control_dispose_state",
+        "test_reference_graph_and_actual_c08_control_dispose"
+      ],
+      "runtime_proof": "/root/C08ControlDisposeProof"
+    },
+    "source_control_dispose_state_input.autosave": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_dispose_state",
+      "godot_symbol": "source_control_dispose_state_input.autosave",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.dispose()",
+      "java_expr": "    public void dispose(){",
+      "rule": "Current slot isAutosave flag (guard leg 3).",
+      "tests": [
+        "test_c08_control_dispose_registration",
+        "test_all_c08_control_dispose_input_evidence_is_exact",
+        "test_control_dispose_state",
+        "test_reference_graph_and_actual_c08_control_dispose"
+      ],
+      "runtime_proof": "/root/C08ControlDisposeProof"
+    },
+    "source_control_dispose_state_input.net_client": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_dispose_state",
+      "godot_symbol": "source_control_dispose_state_input.net_client",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.dispose()",
+      "java_expr": "    public void dispose(){",
+      "rule": "Precomputed net-client flag (guard leg 4, negated; Net.client twin N804 not quoted).",
+      "tests": [
+        "test_c08_control_dispose_registration",
+        "test_all_c08_control_dispose_input_evidence_is_exact",
+        "test_control_dispose_state",
+        "test_reference_graph_and_actual_c08_control_dispose"
+      ],
+      "runtime_proof": "/root/C08ControlDisposeProof"
+    },
+    "source_control_dispose_state_input.is_menu": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_dispose_state",
+      "godot_symbol": "source_control_dispose_state_input.is_menu",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.dispose()",
+      "java_expr": "    public void dispose(){",
+      "rule": "Precomputed state.isMenu flag (guard leg 5, negated).",
+      "tests": [
+        "test_c08_control_dispose_registration",
+        "test_all_c08_control_dispose_input_evidence_is_exact",
+        "test_control_dispose_state",
+        "test_reference_graph_and_actual_c08_control_dispose"
+      ],
+      "runtime_proof": "/root/C08ControlDisposeProof"
+    },
+    "source_control_dispose_state_input.game_over": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_dispose_state",
+      "godot_symbol": "source_control_dispose_state_input.game_over",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.dispose()",
+      "java_expr": "    public void dispose(){",
+      "rule": "state.gameOver flag (guard leg 6, negated).",
+      "tests": [
+        "test_c08_control_dispose_registration",
+        "test_all_c08_control_dispose_input_evidence_is_exact",
+        "test_control_dispose_state",
+        "test_reference_graph_and_actual_c08_control_dispose"
+      ],
+      "runtime_proof": "/root/C08ControlDisposeProof"
+    },
+    "source_control_dispose_state_input.save_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_dispose_state",
+      "godot_symbol": "source_control_dispose_state_input.save_file",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.dispose()",
+      "java_expr": "                SaveIO.save(control.saves.getCurrent().file);",
+      "rule": "Current slot file token passed to SaveIO.save.",
+      "tests": [
+        "test_c08_control_dispose_registration",
+        "test_all_c08_control_dispose_input_evidence_is_exact",
+        "test_control_dispose_state",
+        "test_reference_graph_and_actual_c08_control_dispose"
+      ],
+      "runtime_proof": "/root/C08ControlDisposeProof"
+    },
+    "source_control_dispose_state_input.save_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_dispose_state",
+      "godot_symbol": "source_control_dispose_state_input.save_throws",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.dispose()",
+      "java_expr": "            }catch(Throwable t){",
+      "rule": "SaveIO.save throws flag.",
+      "tests": [
+        "test_c08_control_dispose_registration",
+        "test_all_c08_control_dispose_input_evidence_is_exact",
+        "test_control_dispose_state",
+        "test_reference_graph_and_actual_c08_control_dispose"
+      ],
+      "runtime_proof": "/root/C08ControlDisposeProof"
+    },
+    "source_control_dispose_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_dispose_state",
+      "godot_symbol": "source_control_dispose_state_input.error",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.dispose()",
+      "java_expr": "                Log.err(t);",
+      "rule": "Error token logged when save throws.",
+      "tests": [
+        "test_c08_control_dispose_registration",
+        "test_all_c08_control_dispose_input_evidence_is_exact",
+        "test_control_dispose_state",
+        "test_reference_graph_and_actual_c08_control_dispose"
+      ],
+      "runtime_proof": "/root/C08ControlDisposeProof"
+    },
+    "source_control_dispose_state_input.music_tokens": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_dispose_state",
+      "godot_symbol": "source_control_dispose_state_input.music_tokens",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.dispose()",
+      "java_expr": "        for(Music music : assets.getAll(Music.class, new Seq<>())){",
+      "rule": "Music asset tokens in visited order.",
+      "tests": [
+        "test_c08_control_dispose_registration",
+        "test_all_c08_control_dispose_input_evidence_is_exact",
+        "test_control_dispose_state",
+        "test_reference_graph_and_actual_c08_control_dispose"
+      ],
+      "runtime_proof": "/root/C08ControlDisposeProof"
+    },
+    "source_control_dispose_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_dispose_state",
+      "godot_symbol": "source_control_dispose_state_result.ops",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.dispose()",
+      "java_expr": "        net.dispose();",
+      "rule": "Descriptor ops in Java order, net_dispose last.",
+      "tests": [
+        "test_c08_control_dispose_registration",
+        "test_all_c08_control_dispose_input_evidence_is_exact",
+        "test_control_dispose_state",
+        "test_reference_graph_and_actual_c08_control_dispose"
+      ],
+      "runtime_proof": "/root/C08ControlDisposeProof"
+    },
+    "source_control_dispose_state_result.saved": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_dispose_state",
+      "godot_symbol": "source_control_dispose_state_result.saved",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.dispose()",
+      "java_expr": "                Log.info(\"Saved on exit.\");",
+      "rule": "True only when save+forceSave+info all ran.",
+      "tests": [
+        "test_c08_control_dispose_registration",
+        "test_all_c08_control_dispose_input_evidence_is_exact",
+        "test_control_dispose_state",
+        "test_reference_graph_and_actual_c08_control_dispose"
+      ],
+      "runtime_proof": "/root/C08ControlDisposeProof"
+    },
+    "source_control_dispose_state_result.guard_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_dispose_state",
+      "godot_symbol": "source_control_dispose_state_result.guard_evaluated",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.dispose()",
+      "java_expr": "    public void dispose(){",
+      "rule": "Guard legs evaluated before short-circuit (1-6).",
+      "tests": [
+        "test_c08_control_dispose_registration",
+        "test_all_c08_control_dispose_input_evidence_is_exact",
+        "test_control_dispose_state",
+        "test_reference_graph_and_actual_c08_control_dispose"
+      ],
+      "runtime_proof": "/root/C08ControlDisposeProof"
+    },
+    "source_control_dispose_state_result.music_stopped": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_dispose_state",
+      "godot_symbol": "source_control_dispose_state_result.music_stopped",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.dispose()",
+      "java_expr": "            music.stop();",
+      "rule": "Music tokens stopped, visited order with duplicates kept.",
+      "tests": [
+        "test_c08_control_dispose_registration",
+        "test_all_c08_control_dispose_input_evidence_is_exact",
+        "test_control_dispose_state",
+        "test_reference_graph_and_actual_c08_control_dispose"
+      ],
+      "runtime_proof": "/root/C08ControlDisposeProof"
+    },
+    "source_logic_dispose_state_input.net_server_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_dispose_state",
+      "godot_symbol": "source_logic_dispose_state_input.net_server_present",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.dispose()",
+      "java_expr": "        if(netServer != null){",
+      "rule": "netServer non-null flag.",
+      "tests": [
+        "test_c08_logic_dispose_registration",
+        "test_all_c08_logic_dispose_input_evidence_is_exact",
+        "test_logic_dispose_state",
+        "test_reference_graph_and_actual_c08_logic_dispose"
+      ],
+      "runtime_proof": "/root/C08LogicDisposeProof"
+    },
+    "source_logic_dispose_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_dispose_state",
+      "godot_symbol": "source_logic_dispose_state_result.ops",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.dispose()",
+      "java_expr": "        Core.settings.manualSave();",
+      "rule": "Descriptor ops: admins_force_save when present, settings_manual_save always last.",
+      "tests": [
+        "test_c08_logic_dispose_registration",
+        "test_all_c08_logic_dispose_input_evidence_is_exact",
+        "test_logic_dispose_state",
+        "test_reference_graph_and_actual_c08_logic_dispose"
+      ],
+      "runtime_proof": "/root/C08LogicDisposeProof"
+    },
+    "source_logic_dispose_state_result.admins_saved": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_dispose_state",
+      "godot_symbol": "source_logic_dispose_state_result.admins_saved",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.dispose()",
+      "java_expr": "            netServer.admins.forceSave();",
+      "rule": "True when admins.forceSave ran.",
+      "tests": [
+        "test_c08_logic_dispose_registration",
+        "test_all_c08_logic_dispose_input_evidence_is_exact",
+        "test_logic_dispose_state",
+        "test_reference_graph_and_actual_c08_logic_dispose"
+      ],
+      "runtime_proof": "/root/C08LogicDisposeProof"
+    },
+    "source_file_tree_load_sound_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_load_sound_state",
+      "godot_symbol": "source_file_tree_load_sound_state_input.headless",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.loadSound(String)",
+      "java_expr": "        if(Vars.headless) return Sounds.none;",
+      "rule": "Vars.headless flag.",
+      "tests": [
+        "test_c08_file_tree_load_sound_registration",
+        "test_all_c08_file_tree_load_sound_input_evidence_is_exact",
+        "test_file_tree_load_sound_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_sound"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadSoundProof"
+    },
+    "source_file_tree_load_sound_state_input.loaded_cache": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_load_sound_state",
+      "godot_symbol": "source_file_tree_load_sound_state_input.loaded_cache",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.loadSound(String)",
+      "java_expr": "        return loadedSounds.get(soundName, () -> {",
+      "rule": "loadedSounds cache by name.",
+      "tests": [
+        "test_c08_file_tree_load_sound_registration",
+        "test_all_c08_file_tree_load_sound_input_evidence_is_exact",
+        "test_file_tree_load_sound_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_sound"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadSoundProof"
+    },
+    "source_file_tree_load_sound_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_load_sound_state",
+      "godot_symbol": "source_file_tree_load_sound_state_input.name",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.loadSound(String)",
+      "java_expr": "    public Sound loadSound(String soundName){",
+      "rule": "Sound name without extension.",
+      "tests": [
+        "test_c08_file_tree_load_sound_registration",
+        "test_all_c08_file_tree_load_sound_input_evidence_is_exact",
+        "test_file_tree_load_sound_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_sound"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadSoundProof"
+    },
+    "source_file_tree_load_sound_state_input.ogg_exists": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_load_sound_state",
+      "godot_symbol": "source_file_tree_load_sound_state_input.ogg_exists",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.loadSound(String)",
+      "java_expr": "            String path = getAudioPath(name);",
+      "rule": "Precomputed .ogg existence (getAudioPath leg).",
+      "tests": [
+        "test_c08_file_tree_load_sound_registration",
+        "test_all_c08_file_tree_load_sound_input_evidence_is_exact",
+        "test_file_tree_load_sound_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_sound"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadSoundProof"
+    },
+    "source_file_tree_load_sound_state_input.mp3_exists": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_load_sound_state",
+      "godot_symbol": "source_file_tree_load_sound_state_input.mp3_exists",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.loadSound(String)",
+      "java_expr": "            String path = getAudioPath(name);",
+      "rule": "Precomputed .mp3 existence (getAudioPath leg).",
+      "tests": [
+        "test_c08_file_tree_load_sound_registration",
+        "test_all_c08_file_tree_load_sound_input_evidence_is_exact",
+        "test_file_tree_load_sound_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_sound"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadSoundProof"
+    },
+    "source_file_tree_load_sound_state_result.loaded_cache": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_load_sound_state",
+      "godot_symbol": "source_file_tree_load_sound_state_result.loaded_cache",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.loadSound(String)",
+      "java_expr": "        return loadedSounds.get(soundName, () -> {",
+      "rule": "Cache after the call; input not mutated.",
+      "tests": [
+        "test_c08_file_tree_load_sound_registration",
+        "test_all_c08_file_tree_load_sound_input_evidence_is_exact",
+        "test_file_tree_load_sound_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_sound"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadSoundProof"
+    },
+    "source_file_tree_load_sound_state_result.sound": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_load_sound_state",
+      "godot_symbol": "source_file_tree_load_sound_state_result.sound",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.loadSound(String)",
+      "java_expr": "            var sound = new Sound();",
+      "rule": "Sound descriptor token (kind/name/path).",
+      "tests": [
+        "test_c08_file_tree_load_sound_registration",
+        "test_all_c08_file_tree_load_sound_input_evidence_is_exact",
+        "test_file_tree_load_sound_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_sound"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadSoundProof"
+    },
+    "source_file_tree_load_sound_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_load_sound_state",
+      "godot_symbol": "source_file_tree_load_sound_state_result.ops",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.loadSound(String)",
+      "java_expr": "            var desc = Core.assets.load(path, Sound.class, new SoundParameter(sound));",
+      "rule": "Descriptor ops: asset_load+errored, or warn when no file.",
+      "tests": [
+        "test_c08_file_tree_load_sound_registration",
+        "test_all_c08_file_tree_load_sound_input_evidence_is_exact",
+        "test_file_tree_load_sound_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_sound"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadSoundProof"
+    },
+    "source_file_tree_load_sound_state_result.cached": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_load_sound_state",
+      "godot_symbol": "source_file_tree_load_sound_state_result.cached",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.loadSound(String)",
+      "java_expr": "        return loadedSounds.get(soundName, () -> {",
+      "rule": "True when the cached instance was returned.",
+      "tests": [
+        "test_c08_file_tree_load_sound_registration",
+        "test_all_c08_file_tree_load_sound_input_evidence_is_exact",
+        "test_file_tree_load_sound_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_sound"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadSoundProof"
+    },
+    "source_file_tree_load_music_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_load_music_state",
+      "godot_symbol": "source_file_tree_load_music_state_input.headless",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.loadMusic(String)",
+      "java_expr": "        if(Vars.headless) return new Music();",
+      "rule": "Vars.headless flag.",
+      "tests": [
+        "test_c08_file_tree_load_music_registration",
+        "test_all_c08_file_tree_load_music_input_evidence_is_exact",
+        "test_file_tree_load_music_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_music"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadMusicProof"
+    },
+    "source_file_tree_load_music_state_input.loaded_cache": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_load_music_state",
+      "godot_symbol": "source_file_tree_load_music_state_input.loaded_cache",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.loadMusic(String)",
+      "java_expr": "        return loadedMusic.get(musicName, () -> {",
+      "rule": "loadedMusic cache by name.",
+      "tests": [
+        "test_c08_file_tree_load_music_registration",
+        "test_all_c08_file_tree_load_music_input_evidence_is_exact",
+        "test_file_tree_load_music_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_music"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadMusicProof"
+    },
+    "source_file_tree_load_music_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_load_music_state",
+      "godot_symbol": "source_file_tree_load_music_state_input.name",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.loadMusic(String)",
+      "java_expr": "    public Music loadMusic(String musicName){",
+      "rule": "Music name without extension.",
+      "tests": [
+        "test_c08_file_tree_load_music_registration",
+        "test_all_c08_file_tree_load_music_input_evidence_is_exact",
+        "test_file_tree_load_music_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_music"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadMusicProof"
+    },
+    "source_file_tree_load_music_state_input.ogg_exists": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_load_music_state",
+      "godot_symbol": "source_file_tree_load_music_state_input.ogg_exists",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.loadMusic(String)",
+      "java_expr": "            String path = getAudioPath(name);",
+      "rule": "Precomputed .ogg existence (getAudioPath leg).",
+      "tests": [
+        "test_c08_file_tree_load_music_registration",
+        "test_all_c08_file_tree_load_music_input_evidence_is_exact",
+        "test_file_tree_load_music_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_music"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadMusicProof"
+    },
+    "source_file_tree_load_music_state_input.mp3_exists": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_load_music_state",
+      "godot_symbol": "source_file_tree_load_music_state_input.mp3_exists",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.loadMusic(String)",
+      "java_expr": "            String path = getAudioPath(name);",
+      "rule": "Precomputed .mp3 existence (getAudioPath leg).",
+      "tests": [
+        "test_c08_file_tree_load_music_registration",
+        "test_all_c08_file_tree_load_music_input_evidence_is_exact",
+        "test_file_tree_load_music_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_music"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadMusicProof"
+    },
+    "source_file_tree_load_music_state_result.loaded_cache": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_load_music_state",
+      "godot_symbol": "source_file_tree_load_music_state_result.loaded_cache",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.loadMusic(String)",
+      "java_expr": "        return loadedMusic.get(musicName, () -> {",
+      "rule": "Cache after the call; input not mutated.",
+      "tests": [
+        "test_c08_file_tree_load_music_registration",
+        "test_all_c08_file_tree_load_music_input_evidence_is_exact",
+        "test_file_tree_load_music_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_music"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadMusicProof"
+    },
+    "source_file_tree_load_music_state_result.music": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_load_music_state",
+      "godot_symbol": "source_file_tree_load_music_state_result.music",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.loadMusic(String)",
+      "java_expr": "            var music = new Music();",
+      "rule": "Music descriptor token (kind/name/path).",
+      "tests": [
+        "test_c08_file_tree_load_music_registration",
+        "test_all_c08_file_tree_load_music_input_evidence_is_exact",
+        "test_file_tree_load_music_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_music"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadMusicProof"
+    },
+    "source_file_tree_load_music_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_load_music_state",
+      "godot_symbol": "source_file_tree_load_music_state_result.ops",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.loadMusic(String)",
+      "java_expr": "            var desc = Core.assets.load(path, Music.class, new MusicParameter(music));",
+      "rule": "Descriptor ops: asset_load+errored, or warn when no file.",
+      "tests": [
+        "test_c08_file_tree_load_music_registration",
+        "test_all_c08_file_tree_load_music_input_evidence_is_exact",
+        "test_file_tree_load_music_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_music"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadMusicProof"
+    },
+    "source_file_tree_load_music_state_result.cached": {
+      "status": "source-backed",
+      "godot_owner": "SourceFileTreeState.source_file_tree_load_music_state",
+      "godot_symbol": "source_file_tree_load_music_state_result.cached",
+      "java_source": "core/src/mindustry/core/FileTree.java",
+      "java_method": "FileTree.loadMusic(String)",
+      "java_expr": "        return loadedMusic.get(musicName, () -> {",
+      "rule": "True when the cached instance was returned.",
+      "tests": [
+        "test_c08_file_tree_load_music_registration",
+        "test_all_c08_file_tree_load_music_input_evidence_is_exact",
+        "test_file_tree_load_music_state",
+        "test_reference_graph_and_actual_c08_file_tree_load_music"
+      ],
+      "runtime_proof": "/root/C08FileTreeLoadMusicProof"
     }
   },
   "version": 1
