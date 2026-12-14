@@ -132510,6 +132510,228 @@
       ],
       "runtime_proof": "/root/C08MapIOWriteImageProof",
       "rule": "Source-backed MapIO.writeImage(Tiles) state from MapIO.java."
+    },
+    "SourceSchematicState.source_schematics_save_preview_state": {
+      "status": "active",
+      "source_slice": "N2762",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.savePreview(Schematic, Fi)",
+      "params": [
+        {
+          "name": "schematic",
+          "type": "Dictionary",
+          "schema": "source_schematics_save_preview_state_input.schematic"
+        },
+        {
+          "name": "buffer_width",
+          "type": "int",
+          "schema": "source_schematics_save_preview_state_input.buffer_width"
+        },
+        {
+          "name": "buffer_height",
+          "type": "int",
+          "schema": "source_schematics_save_preview_state_input.buffer_height"
+        },
+        {
+          "name": "file",
+          "type": "String",
+          "schema": "source_schematics_save_preview_state_input.file"
+        },
+        {
+          "name": "write_throws",
+          "type": "bool",
+          "schema": "source_schematics_save_preview_state_input.write_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws",
+        "file"
+      ],
+      "tests": [
+        "test_c08_schematics_save_preview_registration",
+        "test_all_c08_schematics_save_preview_input_evidence_is_exact",
+        "test_schematics_save_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_save_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsSavePreviewProof",
+      "rule": "Source-backed Schematics.savePreview(Schematic, Fi) state from MapIO.java."
+    },
+    "SourceSchematicState.source_schematics_get_preview_state": {
+      "status": "active",
+      "source_slice": "N2762",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.getPreview(Schematic)",
+      "params": [
+        {
+          "name": "schematic",
+          "type": "Dictionary",
+          "schema": "source_schematics_get_preview_state_input.schematic"
+        },
+        {
+          "name": "errored",
+          "type": "Array",
+          "schema": "source_schematics_get_preview_state_input.errored"
+        },
+        {
+          "name": "errored_contains",
+          "type": "bool",
+          "schema": "source_schematics_get_preview_state_input.errored_contains"
+        },
+        {
+          "name": "buffer_texture",
+          "type": "Variant",
+          "schema": "source_schematics_get_preview_state_input.buffer_texture"
+        },
+        {
+          "name": "get_buffer_throws",
+          "type": "bool",
+          "schema": "source_schematics_get_preview_state_input.get_buffer_throws"
+        },
+        {
+          "name": "schematic_name",
+          "type": "String",
+          "schema": "source_schematics_get_preview_state_input.schematic_name"
+        },
+        {
+          "name": "schematic_file",
+          "type": "Variant",
+          "schema": "source_schematics_get_preview_state_input.schematic_file"
+        },
+        {
+          "name": "error_texture",
+          "type": "Variant",
+          "schema": "source_schematics_get_preview_state_input.error_texture"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "texture",
+        "ops",
+        "errored"
+      ],
+      "tests": [
+        "test_c08_schematics_get_preview_registration",
+        "test_all_c08_schematics_get_preview_input_evidence_is_exact",
+        "test_schematics_get_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_get_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetPreviewProof",
+      "rule": "Source-backed Schematics.getPreview(Schematic) state from MapIO.java."
+    },
+    "SourceSchematicState.source_schematics_write_base64_state": {
+      "status": "active",
+      "source_slice": "N2762",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.writeBase64(Schematic)",
+      "params": [
+        {
+          "name": "bytes",
+          "type": "PackedByteArray",
+          "schema": "source_schematics_write_base64_state_input.bytes"
+        },
+        {
+          "name": "write_throws",
+          "type": "bool",
+          "schema": "source_schematics_write_base64_state_input.write_throws"
+        },
+        {
+          "name": "io_message",
+          "type": "String",
+          "schema": "source_schematics_write_base64_state_input.io_message"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "base64",
+        "ops",
+        "throws",
+        "message"
+      ],
+      "tests": [
+        "test_c08_schematics_write_base64_registration",
+        "test_all_c08_schematics_write_base64_input_evidence_is_exact",
+        "test_schematics_write_base64_state",
+        "test_reference_graph_and_actual_c08_schematics_write_base64"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteBase64Proof",
+      "rule": "Source-backed Schematics.writeBase64(Schematic) state from MapIO.java."
+    },
+    "SourceSchematicState.source_schematics_read_base64_state": {
+      "status": "active",
+      "source_slice": "N2762",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.readBase64(String)",
+      "params": [
+        {
+          "name": "schematic",
+          "type": "String",
+          "schema": "source_schematics_read_base64_state_input.schematic"
+        },
+        {
+          "name": "read_result",
+          "type": "Dictionary",
+          "schema": "source_schematics_read_base64_state_input.read_result"
+        },
+        {
+          "name": "read_throws",
+          "type": "bool",
+          "schema": "source_schematics_read_base64_state_input.read_throws"
+        },
+        {
+          "name": "io_message",
+          "type": "String",
+          "schema": "source_schematics_read_base64_state_input.io_message"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "schematic",
+        "decoded_bytes",
+        "throws",
+        "message"
+      ],
+      "tests": [
+        "test_c08_schematics_read_base64_registration",
+        "test_all_c08_schematics_read_base64_input_evidence_is_exact",
+        "test_schematics_read_base64_state",
+        "test_reference_graph_and_actual_c08_schematics_read_base64"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadBase64Proof",
+      "rule": "Source-backed Schematics.readBase64(String) state from MapIO.java."
+    },
+    "SourceMapsState.source_maps_try_catch_map_error_state": {
+      "status": "active",
+      "source_slice": "N2762",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.tryCatchMapError(UnsafeRunnable)",
+      "params": [
+        {
+          "name": "run_throws",
+          "type": "bool",
+          "schema": "source_maps_try_catch_map_error_state_input.run_throws"
+        },
+        {
+          "name": "error_message",
+          "type": "Variant",
+          "schema": "source_maps_try_catch_map_error_state_input.error_message"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "shown_key",
+        "shown_kind"
+      ],
+      "tests": [
+        "test_c08_maps_try_catch_map_error_registration",
+        "test_all_c08_maps_try_catch_map_error_input_evidence_is_exact",
+        "test_maps_try_catch_map_error_state",
+        "test_reference_graph_and_actual_c08_maps_try_catch_map_error"
+      ],
+      "runtime_proof": "/root/C08MapsTryCatchMapErrorProof",
+      "rule": "Source-backed Maps.tryCatchMapError(UnsafeRunnable) state from MapIO.java."
     }
   },
   "policy": {

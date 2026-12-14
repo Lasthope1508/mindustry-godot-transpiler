@@ -162,6 +162,23 @@ static func source_maps_by_name_state(map_name: String, maps: Array) -> Dictiona
 			return {"map": entry}
 	return {"map": null}
 
+# Maps.tryCatchMapError (N2762, Maps.java:295-309):
+# throws flag + message descriptor; classify verbatim
+# legacy exact, header substring, else show exception.
+static func source_maps_try_catch_map_error_state(run_throws: bool, error_message: Variant) -> Dictionary:
+	if not run_throws:
+		return {"ops": [{"op": "run"}], "shown_key": "", "shown_kind": ""}
+	var ops: Array = [{"op": "run"}, {"op": "log_err"}]
+	if error_message == "Outdated legacy map format":
+		ops.append({"op": "show_error_message", "key": "@editor.errornot"})
+		return {"ops": ops, "shown_key": "@editor.errornot", "shown_kind": "show_error_message"}
+	if error_message != null and str(error_message).contains("Incorrect header!"):
+		ops.append({"op": "show_error_message", "key": "@editor.errorheader"})
+		return {"ops": ops, "shown_key": "@editor.errorheader", "shown_kind": "show_error_message"}
+	ops.append({"op": "show_exception", "key": "@editor.errorload"})
+	return {"ops": ops, "shown_key": "@editor.errorload", "shown_kind": "show_exception"}
+
+
 # Maps.removeMap(Map) (N2744, Maps.java:312-320): texture
 # disposed and nulled only when present, first identity
 # occurrence removed from the list, file delete op last;

@@ -285769,6 +285769,630 @@
         "test_reference_graph_and_actual_c08_map_io_write_image"
       ],
       "runtime_proof": "/root/C08MapIOWriteImageProof"
+    },
+    "source_schematics_save_preview_state_input.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_save_preview_state",
+      "godot_symbol": "source_schematics_save_preview_state_input.schematic",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.savePreview(Schematic, Fi)",
+      "java_expr": "    public void savePreview(Schematic schematic, Fi file){",
+      "rule": "Schematic descriptor whose preview is saved.",
+      "tests": [
+        "test_c08_schematics_save_preview_registration",
+        "test_all_c08_schematics_save_preview_input_evidence_is_exact",
+        "test_schematics_save_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_save_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsSavePreviewProof"
+    },
+    "source_schematics_save_preview_state_input.buffer_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_save_preview_state",
+      "godot_symbol": "source_schematics_save_preview_state_input.buffer_width",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.savePreview(Schematic, Fi)",
+      "java_expr": "        Pixmap pixmap = ScreenUtils.getFrameBufferPixmap(0, 0, buffer.getWidth(), buffer.getHeight());",
+      "rule": "FrameBuffer width descriptor (buffer.getWidth()).",
+      "tests": [
+        "test_c08_schematics_save_preview_registration",
+        "test_all_c08_schematics_save_preview_input_evidence_is_exact",
+        "test_schematics_save_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_save_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsSavePreviewProof"
+    },
+    "source_schematics_save_preview_state_input.buffer_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_save_preview_state",
+      "godot_symbol": "source_schematics_save_preview_state_input.buffer_height",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.savePreview(Schematic, Fi)",
+      "java_expr": "        Pixmap pixmap = ScreenUtils.getFrameBufferPixmap(0, 0, buffer.getWidth(), buffer.getHeight());",
+      "rule": "FrameBuffer height descriptor (buffer.getHeight()).",
+      "tests": [
+        "test_c08_schematics_save_preview_registration",
+        "test_all_c08_schematics_save_preview_input_evidence_is_exact",
+        "test_schematics_save_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_save_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsSavePreviewProof"
+    },
+    "source_schematics_save_preview_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_save_preview_state",
+      "godot_symbol": "source_schematics_save_preview_state_input.file",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.savePreview(Schematic, Fi)",
+      "java_expr": "        file.writePng(pixmap);",
+      "rule": "Fi file descriptor (path string) the PNG is written to.",
+      "tests": [
+        "test_c08_schematics_save_preview_registration",
+        "test_all_c08_schematics_save_preview_input_evidence_is_exact",
+        "test_schematics_save_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_save_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsSavePreviewProof"
+    },
+    "source_schematics_save_preview_state_input.write_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_save_preview_state",
+      "godot_symbol": "source_schematics_save_preview_state_input.write_throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.savePreview(Schematic, Fi)",
+      "java_expr": "        file.writePng(pixmap);",
+      "rule": "Whether file.writePng throws (precomputed); buffer.end() is then skipped.",
+      "tests": [
+        "test_c08_schematics_save_preview_registration",
+        "test_all_c08_schematics_save_preview_input_evidence_is_exact",
+        "test_schematics_save_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_save_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsSavePreviewProof"
+    },
+    "source_schematics_save_preview_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_save_preview_state",
+      "godot_symbol": "source_schematics_save_preview_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.savePreview(Schematic, Fi)",
+      "java_expr": "        file.writePng(pixmap);",
+      "rule": "Descriptor ops in Java order.",
+      "tests": [
+        "test_c08_schematics_save_preview_registration",
+        "test_all_c08_schematics_save_preview_input_evidence_is_exact",
+        "test_schematics_save_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_save_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsSavePreviewProof"
+    },
+    "source_schematics_save_preview_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_save_preview_state",
+      "godot_symbol": "source_schematics_save_preview_state_result.throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.savePreview(Schematic, Fi)",
+      "java_expr": "        file.writePng(pixmap);",
+      "rule": "True when writePng threw.",
+      "tests": [
+        "test_c08_schematics_save_preview_registration",
+        "test_all_c08_schematics_save_preview_input_evidence_is_exact",
+        "test_schematics_save_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_save_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsSavePreviewProof"
+    },
+    "source_schematics_save_preview_state_result.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_save_preview_state",
+      "godot_symbol": "source_schematics_save_preview_state_result.file",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.savePreview(Schematic, Fi)",
+      "java_expr": "    public void savePreview(Schematic schematic, Fi file){",
+      "rule": "File path written.",
+      "tests": [
+        "test_c08_schematics_save_preview_registration",
+        "test_all_c08_schematics_save_preview_input_evidence_is_exact",
+        "test_schematics_save_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_save_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsSavePreviewProof"
+    },
+    "source_schematics_get_preview_state_input.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_preview_state",
+      "godot_symbol": "source_schematics_get_preview_state_input.schematic",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getPreview(Schematic)",
+      "java_expr": "    public Texture getPreview(Schematic schematic){",
+      "rule": "Schematic descriptor.",
+      "tests": [
+        "test_c08_schematics_get_preview_registration",
+        "test_all_c08_schematics_get_preview_input_evidence_is_exact",
+        "test_schematics_get_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_get_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetPreviewProof"
+    },
+    "source_schematics_get_preview_state_input.errored": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_preview_state",
+      "godot_symbol": "source_schematics_get_preview_state_input.errored",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getPreview(Schematic)",
+      "java_expr": "        if(errored.contains(schematic)) return errorTexture;",
+      "rule": "errored set descriptor (Array, mutated in place on throw).",
+      "tests": [
+        "test_c08_schematics_get_preview_registration",
+        "test_all_c08_schematics_get_preview_input_evidence_is_exact",
+        "test_schematics_get_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_get_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetPreviewProof"
+    },
+    "source_schematics_get_preview_state_input.errored_contains": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_preview_state",
+      "godot_symbol": "source_schematics_get_preview_state_input.errored_contains",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getPreview(Schematic)",
+      "java_expr": "        if(errored.contains(schematic)) return errorTexture;",
+      "rule": "Precomputed errored.contains(schematic).",
+      "tests": [
+        "test_c08_schematics_get_preview_registration",
+        "test_all_c08_schematics_get_preview_input_evidence_is_exact",
+        "test_schematics_get_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_get_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetPreviewProof"
+    },
+    "source_schematics_get_preview_state_input.buffer_texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_preview_state",
+      "godot_symbol": "source_schematics_get_preview_state_input.buffer_texture",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getPreview(Schematic)",
+      "java_expr": "            return getBuffer(schematic).getTexture();",
+      "rule": "getBuffer(schematic).getTexture() descriptor.",
+      "tests": [
+        "test_c08_schematics_get_preview_registration",
+        "test_all_c08_schematics_get_preview_input_evidence_is_exact",
+        "test_schematics_get_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_get_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetPreviewProof"
+    },
+    "source_schematics_get_preview_state_input.get_buffer_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_preview_state",
+      "godot_symbol": "source_schematics_get_preview_state_input.get_buffer_throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getPreview(Schematic)",
+      "java_expr": "        }catch(Throwable t){",
+      "rule": "Whether getBuffer/getTexture throws (precomputed).",
+      "tests": [
+        "test_c08_schematics_get_preview_registration",
+        "test_all_c08_schematics_get_preview_input_evidence_is_exact",
+        "test_schematics_get_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_get_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetPreviewProof"
+    },
+    "source_schematics_get_preview_state_input.schematic_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_preview_state",
+      "godot_symbol": "source_schematics_get_preview_state_input.schematic_name",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getPreview(Schematic)",
+      "java_expr": "            Log.err(\"Failed to get preview for schematic '@' (@)\", schematic.name(), schematic.file);",
+      "rule": "schematic.name() for the log message.",
+      "tests": [
+        "test_c08_schematics_get_preview_registration",
+        "test_all_c08_schematics_get_preview_input_evidence_is_exact",
+        "test_schematics_get_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_get_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetPreviewProof"
+    },
+    "source_schematics_get_preview_state_input.schematic_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_preview_state",
+      "godot_symbol": "source_schematics_get_preview_state_input.schematic_file",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getPreview(Schematic)",
+      "java_expr": "            Log.err(\"Failed to get preview for schematic '@' (@)\", schematic.name(), schematic.file);",
+      "rule": "schematic.file descriptor (may be null) for the log message.",
+      "tests": [
+        "test_c08_schematics_get_preview_registration",
+        "test_all_c08_schematics_get_preview_input_evidence_is_exact",
+        "test_schematics_get_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_get_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetPreviewProof"
+    },
+    "source_schematics_get_preview_state_input.error_texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_preview_state",
+      "godot_symbol": "source_schematics_get_preview_state_input.error_texture",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getPreview(Schematic)",
+      "java_expr": "        if(errored.contains(schematic)) return errorTexture;",
+      "rule": "errorTexture descriptor.",
+      "tests": [
+        "test_c08_schematics_get_preview_registration",
+        "test_all_c08_schematics_get_preview_input_evidence_is_exact",
+        "test_schematics_get_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_get_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetPreviewProof"
+    },
+    "source_schematics_get_preview_state_result.texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_preview_state",
+      "godot_symbol": "source_schematics_get_preview_state_result.texture",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getPreview(Schematic)",
+      "java_expr": "            return getBuffer(schematic).getTexture();",
+      "rule": "Preview texture descriptor or errorTexture.",
+      "tests": [
+        "test_c08_schematics_get_preview_registration",
+        "test_all_c08_schematics_get_preview_input_evidence_is_exact",
+        "test_schematics_get_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_get_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetPreviewProof"
+    },
+    "source_schematics_get_preview_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_preview_state",
+      "godot_symbol": "source_schematics_get_preview_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getPreview(Schematic)",
+      "java_expr": "            errored.add(schematic);",
+      "rule": "Descriptor ops (log_err / errored_add on throw).",
+      "tests": [
+        "test_c08_schematics_get_preview_registration",
+        "test_all_c08_schematics_get_preview_input_evidence_is_exact",
+        "test_schematics_get_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_get_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetPreviewProof"
+    },
+    "source_schematics_get_preview_state_result.errored": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_preview_state",
+      "godot_symbol": "source_schematics_get_preview_state_result.errored",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getPreview(Schematic)",
+      "java_expr": "            errored.add(schematic);",
+      "rule": "errored set after the call (same Array identity).",
+      "tests": [
+        "test_c08_schematics_get_preview_registration",
+        "test_all_c08_schematics_get_preview_input_evidence_is_exact",
+        "test_schematics_get_preview_state",
+        "test_reference_graph_and_actual_c08_schematics_get_preview"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetPreviewProof"
+    },
+    "source_schematics_write_base64_state_input.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_base64_state",
+      "godot_symbol": "source_schematics_write_base64_state_input.bytes",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.writeBase64(Schematic)",
+      "java_expr": "            return new String(Base64Coder.encode(out.getBuffer(), out.size()));",
+      "rule": "Bytes descriptor written by write(schematic, out) into out buffer.",
+      "tests": [
+        "test_c08_schematics_write_base64_registration",
+        "test_all_c08_schematics_write_base64_input_evidence_is_exact",
+        "test_schematics_write_base64_state",
+        "test_reference_graph_and_actual_c08_schematics_write_base64"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteBase64Proof"
+    },
+    "source_schematics_write_base64_state_input.write_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_base64_state",
+      "godot_symbol": "source_schematics_write_base64_state_input.write_throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.writeBase64(Schematic)",
+      "java_expr": "            throw new RuntimeException(e);",
+      "rule": "Whether write(schematic, out) throws IOException (precomputed).",
+      "tests": [
+        "test_c08_schematics_write_base64_registration",
+        "test_all_c08_schematics_write_base64_input_evidence_is_exact",
+        "test_schematics_write_base64_state",
+        "test_reference_graph_and_actual_c08_schematics_write_base64"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteBase64Proof"
+    },
+    "source_schematics_write_base64_state_input.io_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_base64_state",
+      "godot_symbol": "source_schematics_write_base64_state_input.io_message",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.writeBase64(Schematic)",
+      "java_expr": "            throw new RuntimeException(e);",
+      "rule": "IOException cause toString (precomputed); empty on success.",
+      "tests": [
+        "test_c08_schematics_write_base64_registration",
+        "test_all_c08_schematics_write_base64_input_evidence_is_exact",
+        "test_schematics_write_base64_state",
+        "test_reference_graph_and_actual_c08_schematics_write_base64"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteBase64Proof"
+    },
+    "source_schematics_write_base64_state_result.base64": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_base64_state",
+      "godot_symbol": "source_schematics_write_base64_state_result.base64",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.writeBase64(Schematic)",
+      "java_expr": "            return new String(Base64Coder.encode(out.getBuffer(), out.size()));",
+      "rule": "Base64 string; empty on throw.",
+      "tests": [
+        "test_c08_schematics_write_base64_registration",
+        "test_all_c08_schematics_write_base64_input_evidence_is_exact",
+        "test_schematics_write_base64_state",
+        "test_reference_graph_and_actual_c08_schematics_write_base64"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteBase64Proof"
+    },
+    "source_schematics_write_base64_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_base64_state",
+      "godot_symbol": "source_schematics_write_base64_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.writeBase64(Schematic)",
+      "java_expr": "            out.reset();",
+      "rule": "Descriptor ops (out_reset, write).",
+      "tests": [
+        "test_c08_schematics_write_base64_registration",
+        "test_all_c08_schematics_write_base64_input_evidence_is_exact",
+        "test_schematics_write_base64_state",
+        "test_reference_graph_and_actual_c08_schematics_write_base64"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteBase64Proof"
+    },
+    "source_schematics_write_base64_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_base64_state",
+      "godot_symbol": "source_schematics_write_base64_state_result.throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.writeBase64(Schematic)",
+      "java_expr": "            throw new RuntimeException(e);",
+      "rule": "True when wrapped RuntimeException is thrown.",
+      "tests": [
+        "test_c08_schematics_write_base64_registration",
+        "test_all_c08_schematics_write_base64_input_evidence_is_exact",
+        "test_schematics_write_base64_state",
+        "test_reference_graph_and_actual_c08_schematics_write_base64"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteBase64Proof"
+    },
+    "source_schematics_write_base64_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_base64_state",
+      "godot_symbol": "source_schematics_write_base64_state_result.message",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.writeBase64(Schematic)",
+      "java_expr": "            throw new RuntimeException(e);",
+      "rule": "RuntimeException message built in GD; empty on success.",
+      "tests": [
+        "test_c08_schematics_write_base64_registration",
+        "test_all_c08_schematics_write_base64_input_evidence_is_exact",
+        "test_schematics_write_base64_state",
+        "test_reference_graph_and_actual_c08_schematics_write_base64"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteBase64Proof"
+    },
+    "source_schematics_read_base64_state_input.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_base64_state",
+      "godot_symbol": "source_schematics_read_base64_state_input.schematic",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.readBase64(String)",
+      "java_expr": "            return read(new ByteArrayInputStream(Base64Coder.decode(schematic.trim())));",
+      "rule": "Base64 input string (trimmed in GD).",
+      "tests": [
+        "test_c08_schematics_read_base64_registration",
+        "test_all_c08_schematics_read_base64_input_evidence_is_exact",
+        "test_schematics_read_base64_state",
+        "test_reference_graph_and_actual_c08_schematics_read_base64"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadBase64Proof"
+    },
+    "source_schematics_read_base64_state_input.read_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_base64_state",
+      "godot_symbol": "source_schematics_read_base64_state_input.read_result",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.readBase64(String)",
+      "java_expr": "            return read(new ByteArrayInputStream(Base64Coder.decode(schematic.trim())));",
+      "rule": "read(...) result descriptor.",
+      "tests": [
+        "test_c08_schematics_read_base64_registration",
+        "test_all_c08_schematics_read_base64_input_evidence_is_exact",
+        "test_schematics_read_base64_state",
+        "test_reference_graph_and_actual_c08_schematics_read_base64"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadBase64Proof"
+    },
+    "source_schematics_read_base64_state_input.read_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_base64_state",
+      "godot_symbol": "source_schematics_read_base64_state_input.read_throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.readBase64(String)",
+      "java_expr": "            throw new RuntimeException(e);",
+      "rule": "Whether read throws IOException (precomputed).",
+      "tests": [
+        "test_c08_schematics_read_base64_registration",
+        "test_all_c08_schematics_read_base64_input_evidence_is_exact",
+        "test_schematics_read_base64_state",
+        "test_reference_graph_and_actual_c08_schematics_read_base64"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadBase64Proof"
+    },
+    "source_schematics_read_base64_state_input.io_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_base64_state",
+      "godot_symbol": "source_schematics_read_base64_state_input.io_message",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.readBase64(String)",
+      "java_expr": "            throw new RuntimeException(e);",
+      "rule": "IOException cause toString (precomputed); empty on success.",
+      "tests": [
+        "test_c08_schematics_read_base64_registration",
+        "test_all_c08_schematics_read_base64_input_evidence_is_exact",
+        "test_schematics_read_base64_state",
+        "test_reference_graph_and_actual_c08_schematics_read_base64"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadBase64Proof"
+    },
+    "source_schematics_read_base64_state_result.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_base64_state",
+      "godot_symbol": "source_schematics_read_base64_state_result.schematic",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.readBase64(String)",
+      "java_expr": "            return read(new ByteArrayInputStream(Base64Coder.decode(schematic.trim())));",
+      "rule": "Read schematic descriptor (identity); empty on throw.",
+      "tests": [
+        "test_c08_schematics_read_base64_registration",
+        "test_all_c08_schematics_read_base64_input_evidence_is_exact",
+        "test_schematics_read_base64_state",
+        "test_reference_graph_and_actual_c08_schematics_read_base64"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadBase64Proof"
+    },
+    "source_schematics_read_base64_state_result.decoded_bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_base64_state",
+      "godot_symbol": "source_schematics_read_base64_state_result.decoded_bytes",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.readBase64(String)",
+      "java_expr": "            return read(new ByteArrayInputStream(Base64Coder.decode(schematic.trim())));",
+      "rule": "Decoded bytes as int Array (GD Base64 decode).",
+      "tests": [
+        "test_c08_schematics_read_base64_registration",
+        "test_all_c08_schematics_read_base64_input_evidence_is_exact",
+        "test_schematics_read_base64_state",
+        "test_reference_graph_and_actual_c08_schematics_read_base64"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadBase64Proof"
+    },
+    "source_schematics_read_base64_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_base64_state",
+      "godot_symbol": "source_schematics_read_base64_state_result.throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.readBase64(String)",
+      "java_expr": "            throw new RuntimeException(e);",
+      "rule": "True when wrapped RuntimeException is thrown.",
+      "tests": [
+        "test_c08_schematics_read_base64_registration",
+        "test_all_c08_schematics_read_base64_input_evidence_is_exact",
+        "test_schematics_read_base64_state",
+        "test_reference_graph_and_actual_c08_schematics_read_base64"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadBase64Proof"
+    },
+    "source_schematics_read_base64_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_base64_state",
+      "godot_symbol": "source_schematics_read_base64_state_result.message",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.readBase64(String)",
+      "java_expr": "            throw new RuntimeException(e);",
+      "rule": "RuntimeException message built in GD; empty on success.",
+      "tests": [
+        "test_c08_schematics_read_base64_registration",
+        "test_all_c08_schematics_read_base64_input_evidence_is_exact",
+        "test_schematics_read_base64_state",
+        "test_reference_graph_and_actual_c08_schematics_read_base64"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadBase64Proof"
+    },
+    "source_maps_try_catch_map_error_state_input.run_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_try_catch_map_error_state",
+      "godot_symbol": "source_maps_try_catch_map_error_state_input.run_throws",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.tryCatchMapError(UnsafeRunnable)",
+      "java_expr": "            run.run();",
+      "rule": "Whether run.run() throws (precomputed).",
+      "tests": [
+        "test_c08_maps_try_catch_map_error_registration",
+        "test_all_c08_maps_try_catch_map_error_input_evidence_is_exact",
+        "test_maps_try_catch_map_error_state",
+        "test_reference_graph_and_actual_c08_maps_try_catch_map_error"
+      ],
+      "runtime_proof": "/root/C08MapsTryCatchMapErrorProof"
+    },
+    "source_maps_try_catch_map_error_state_input.error_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_try_catch_map_error_state",
+      "godot_symbol": "source_maps_try_catch_map_error_state_input.error_message",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.tryCatchMapError(UnsafeRunnable)",
+      "java_expr": "            if(\"Outdated legacy map format\".equals(e.getMessage())){",
+      "rule": "e.getMessage() descriptor (String or null).",
+      "tests": [
+        "test_c08_maps_try_catch_map_error_registration",
+        "test_all_c08_maps_try_catch_map_error_input_evidence_is_exact",
+        "test_maps_try_catch_map_error_state",
+        "test_reference_graph_and_actual_c08_maps_try_catch_map_error"
+      ],
+      "runtime_proof": "/root/C08MapsTryCatchMapErrorProof"
+    },
+    "source_maps_try_catch_map_error_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_try_catch_map_error_state",
+      "godot_symbol": "source_maps_try_catch_map_error_state_result.ops",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.tryCatchMapError(UnsafeRunnable)",
+      "java_expr": "            Log.err(e);",
+      "rule": "Descriptor ops in Java order.",
+      "tests": [
+        "test_c08_maps_try_catch_map_error_registration",
+        "test_all_c08_maps_try_catch_map_error_input_evidence_is_exact",
+        "test_maps_try_catch_map_error_state",
+        "test_reference_graph_and_actual_c08_maps_try_catch_map_error"
+      ],
+      "runtime_proof": "/root/C08MapsTryCatchMapErrorProof"
+    },
+    "source_maps_try_catch_map_error_state_result.shown_key": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_try_catch_map_error_state",
+      "godot_symbol": "source_maps_try_catch_map_error_state_result.shown_key",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.tryCatchMapError(UnsafeRunnable)",
+      "java_expr": "                ui.showException(\"@editor.errorload\", e);",
+      "rule": "UI message key shown; empty on success.",
+      "tests": [
+        "test_c08_maps_try_catch_map_error_registration",
+        "test_all_c08_maps_try_catch_map_error_input_evidence_is_exact",
+        "test_maps_try_catch_map_error_state",
+        "test_reference_graph_and_actual_c08_maps_try_catch_map_error"
+      ],
+      "runtime_proof": "/root/C08MapsTryCatchMapErrorProof"
+    },
+    "source_maps_try_catch_map_error_state_result.shown_kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_try_catch_map_error_state",
+      "godot_symbol": "source_maps_try_catch_map_error_state_result.shown_kind",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.tryCatchMapError(UnsafeRunnable)",
+      "java_expr": "                ui.showException(\"@editor.errorload\", e);",
+      "rule": "show_error_message / show_exception; empty on success.",
+      "tests": [
+        "test_c08_maps_try_catch_map_error_registration",
+        "test_all_c08_maps_try_catch_map_error_input_evidence_is_exact",
+        "test_maps_try_catch_map_error_state",
+        "test_reference_graph_and_actual_c08_maps_try_catch_map_error"
+      ],
+      "runtime_proof": "/root/C08MapsTryCatchMapErrorProof"
     }
   },
   "version": 1

@@ -225,6 +225,41 @@ static func source_schematics_save_changes_state(all: Array, schematic: Dictiona
 	return {"all": _schematics_sorted(all), "ops": ops, "sorted": true}
 
 
+# Schematics.savePreview (N2762, Schematics.java:174-181):
+# buffer descriptor + file path; ops in Java order,
+# write throw truncates before buffer end (no finally).
+static func source_schematics_save_preview_state(schematic: Dictionary, buffer_width: int, buffer_height: int, file: String, write_throws: bool) -> Dictionary:
+	var ops: Array = [
+		{"op": "get_buffer", "schematic": schematic},
+		{"op": "draw_flush"},
+		{"op": "buffer_begin"},
+		{"op": "get_frame_buffer_pixmap", "x": 0, "y": 0, "width": buffer_width, "height": buffer_height},
+		{"op": "write_png", "file": file},
+	]
+	if write_throws:
+		return {"ops": ops, "throws": true, "file": file}
+	ops.append({"op": "buffer_end"})
+	return {"ops": ops, "throws": false, "file": file}
+
+
+# Schematics.getPreview (N2762, Schematics.java:183-194):
+# errored guard returns error texture; throw logs the
+# verbatim message, marks errored, returns error texture.
+static func source_schematics_get_preview_state(schematic: Dictionary, errored: Array, errored_contains: bool, buffer_texture: Variant, get_buffer_throws: bool, schematic_name: String, schematic_file: Variant, error_texture: Variant) -> Dictionary:
+	if errored_contains:
+		return {"texture": error_texture, "ops": [], "errored": errored}
+	if get_buffer_throws:
+		var file_text: String = "null" if schematic_file == null else str(schematic_file)
+		var ops: Array = [
+			{"op": "log_err", "message": "Failed to get preview for schematic '" + schematic_name + "' (" + file_text + ")"},
+			{"op": "log_err_throwable"},
+			{"op": "errored_add", "schematic": schematic},
+		]
+		errored.append(schematic)
+		return {"texture": error_texture, "ops": ops, "errored": errored}
+	return {"texture": buffer_texture, "ops": [], "errored": errored}
+
+
 # Schematics.hasPreview(Schematic) (Schematics.java:196-198):
 #     public boolean hasPreview(Schematic schematic){
 #         return previews.containsKey(schematic);
@@ -432,6 +467,30 @@ static func source_schematics_remove_state(all: Array, loadouts: Dictionary, sch
 # unsigned-shifted halves to short, so a raw half >= 32768 is negative.
 static func _point2_short(raw: int) -> int:
 	return raw - 65536 if raw >= 32768 else raw
+
+
+# Schematics.writeBase64 (N2762, Schematics.java:442-450):
+# bytes descriptor; GD encodes Base64 itself. IO throw
+# wraps in RuntimeException message built here.
+static func source_schematics_write_base64_state(bytes: PackedByteArray, write_throws: bool, io_message: String) -> Dictionary:
+	var ops: Array = [{"op": "out_reset"}, {"op": "write"}]
+	if write_throws:
+		return {"base64": "", "ops": ops, "throws": true, "message": "java.lang.RuntimeException: " + io_message}
+	var encoded: String = "" if bytes.is_empty() else Marshalls.raw_to_base64(bytes)
+	return {"base64": encoded, "ops": ops, "throws": false, "message": ""}
+
+
+# Schematics.readBase64 (N2762, Schematics.java:526-532):
+# GD trims then decodes Base64 itself; read result
+# descriptor by identity; IO throw wraps as above.
+static func source_schematics_read_base64_state(schematic: String, read_result: Dictionary, read_throws: bool, io_message: String) -> Dictionary:
+	var decoded: PackedByteArray = Marshalls.base64_to_raw(schematic.strip_edges())
+	var decoded_bytes: Array = []
+	for b in decoded:
+		decoded_bytes.append(int(b))
+	if read_throws:
+		return {"schematic": {}, "decoded_bytes": decoded_bytes, "throws": true, "message": "java.lang.RuntimeException: " + io_message}
+	return {"schematic": read_result, "decoded_bytes": decoded_bytes, "throws": false, "message": ""}
 
 
 # Schematics.mapConfig(Block, int, int) (Schematics.java:672-679):

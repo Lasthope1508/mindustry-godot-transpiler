@@ -344376,6 +344376,486 @@
       },
       "runtime_proof": "/root/C08MapIOWriteImageProof",
       "rule": "Source-backed MapIO.writeImage(Tiles) state from MapIO.java."
+    },
+    "source_schematics_save_preview_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_save_preview_state",
+      "source_slice": "N2762",
+      "keys": {
+        "schematic": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public void savePreview(Schematic schematic, Fi file){",
+          "rule": "Schematic descriptor whose preview is saved.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_save_preview_state"
+          ]
+        },
+        "buffer_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        Pixmap pixmap = ScreenUtils.getFrameBufferPixmap(0, 0, buffer.getWidth(), buffer.getHeight());",
+          "rule": "FrameBuffer width descriptor (buffer.getWidth()).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_save_preview_state"
+          ]
+        },
+        "buffer_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        Pixmap pixmap = ScreenUtils.getFrameBufferPixmap(0, 0, buffer.getWidth(), buffer.getHeight());",
+          "rule": "FrameBuffer height descriptor (buffer.getHeight()).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_save_preview_state"
+          ]
+        },
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        file.writePng(pixmap);",
+          "rule": "Fi file descriptor (path string) the PNG is written to.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_save_preview_state"
+          ]
+        },
+        "write_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        file.writePng(pixmap);",
+          "rule": "Whether file.writePng throws (precomputed); buffer.end() is then skipped.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_save_preview_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsSavePreviewProof",
+      "rule": "Source-backed Schematics.savePreview(Schematic, Fi) state from MapIO.java."
+    },
+    "source_schematics_save_preview_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_save_preview_state",
+      "source_slice": "N2762",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        file.writePng(pixmap);",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_save_preview_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        file.writePng(pixmap);",
+          "rule": "True when writePng threw.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_save_preview_state"
+          ]
+        },
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public void savePreview(Schematic schematic, Fi file){",
+          "rule": "File path written.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_save_preview_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsSavePreviewProof",
+      "rule": "Source-backed Schematics.savePreview(Schematic, Fi) state from MapIO.java."
+    },
+    "source_schematics_get_preview_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_preview_state",
+      "source_slice": "N2762",
+      "keys": {
+        "schematic": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public Texture getPreview(Schematic schematic){",
+          "rule": "Schematic descriptor.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_preview_state"
+          ]
+        },
+        "errored": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(errored.contains(schematic)) return errorTexture;",
+          "rule": "errored set descriptor (Array, mutated in place on throw).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_preview_state"
+          ]
+        },
+        "errored_contains": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(errored.contains(schematic)) return errorTexture;",
+          "rule": "Precomputed errored.contains(schematic).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_preview_state"
+          ]
+        },
+        "buffer_texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            return getBuffer(schematic).getTexture();",
+          "rule": "getBuffer(schematic).getTexture() descriptor.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_preview_state"
+          ]
+        },
+        "get_buffer_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        }catch(Throwable t){",
+          "rule": "Whether getBuffer/getTexture throws (precomputed).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_preview_state"
+          ]
+        },
+        "schematic_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            Log.err(\"Failed to get preview for schematic '@' (@)\", schematic.name(), schematic.file);",
+          "rule": "schematic.name() for the log message.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_preview_state"
+          ]
+        },
+        "schematic_file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            Log.err(\"Failed to get preview for schematic '@' (@)\", schematic.name(), schematic.file);",
+          "rule": "schematic.file descriptor (may be null) for the log message.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_preview_state"
+          ]
+        },
+        "error_texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(errored.contains(schematic)) return errorTexture;",
+          "rule": "errorTexture descriptor.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_preview_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetPreviewProof",
+      "rule": "Source-backed Schematics.getPreview(Schematic) state from MapIO.java."
+    },
+    "source_schematics_get_preview_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_preview_state",
+      "source_slice": "N2762",
+      "keys": {
+        "texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            return getBuffer(schematic).getTexture();",
+          "rule": "Preview texture descriptor or errorTexture.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_preview_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            errored.add(schematic);",
+          "rule": "Descriptor ops (log_err / errored_add on throw).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_preview_state"
+          ]
+        },
+        "errored": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            errored.add(schematic);",
+          "rule": "errored set after the call (same Array identity).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_preview_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetPreviewProof",
+      "rule": "Source-backed Schematics.getPreview(Schematic) state from MapIO.java."
+    },
+    "source_schematics_write_base64_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_write_base64_state",
+      "source_slice": "N2762",
+      "keys": {
+        "bytes": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            return new String(Base64Coder.encode(out.getBuffer(), out.size()));",
+          "rule": "Bytes descriptor written by write(schematic, out) into out buffer.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_base64_state"
+          ]
+        },
+        "write_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            throw new RuntimeException(e);",
+          "rule": "Whether write(schematic, out) throws IOException (precomputed).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_base64_state"
+          ]
+        },
+        "io_message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            throw new RuntimeException(e);",
+          "rule": "IOException cause toString (precomputed); empty on success.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_base64_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsWriteBase64Proof",
+      "rule": "Source-backed Schematics.writeBase64(Schematic) state from MapIO.java."
+    },
+    "source_schematics_write_base64_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_write_base64_state",
+      "source_slice": "N2762",
+      "keys": {
+        "base64": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            return new String(Base64Coder.encode(out.getBuffer(), out.size()));",
+          "rule": "Base64 string; empty on throw.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_base64_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            out.reset();",
+          "rule": "Descriptor ops (out_reset, write).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_base64_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            throw new RuntimeException(e);",
+          "rule": "True when wrapped RuntimeException is thrown.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_base64_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            throw new RuntimeException(e);",
+          "rule": "RuntimeException message built in GD; empty on success.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_base64_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsWriteBase64Proof",
+      "rule": "Source-backed Schematics.writeBase64(Schematic) state from MapIO.java."
+    },
+    "source_schematics_read_base64_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_read_base64_state",
+      "source_slice": "N2762",
+      "keys": {
+        "schematic": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            return read(new ByteArrayInputStream(Base64Coder.decode(schematic.trim())));",
+          "rule": "Base64 input string (trimmed in GD).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_base64_state"
+          ]
+        },
+        "read_result": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            return read(new ByteArrayInputStream(Base64Coder.decode(schematic.trim())));",
+          "rule": "read(...) result descriptor.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_base64_state"
+          ]
+        },
+        "read_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            throw new RuntimeException(e);",
+          "rule": "Whether read throws IOException (precomputed).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_base64_state"
+          ]
+        },
+        "io_message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            throw new RuntimeException(e);",
+          "rule": "IOException cause toString (precomputed); empty on success.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_base64_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsReadBase64Proof",
+      "rule": "Source-backed Schematics.readBase64(String) state from MapIO.java."
+    },
+    "source_schematics_read_base64_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_read_base64_state",
+      "source_slice": "N2762",
+      "keys": {
+        "schematic": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            return read(new ByteArrayInputStream(Base64Coder.decode(schematic.trim())));",
+          "rule": "Read schematic descriptor (identity); empty on throw.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_base64_state"
+          ]
+        },
+        "decoded_bytes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            return read(new ByteArrayInputStream(Base64Coder.decode(schematic.trim())));",
+          "rule": "Decoded bytes as int Array (GD Base64 decode).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_base64_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            throw new RuntimeException(e);",
+          "rule": "True when wrapped RuntimeException is thrown.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_base64_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            throw new RuntimeException(e);",
+          "rule": "RuntimeException message built in GD; empty on success.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_base64_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsReadBase64Proof",
+      "rule": "Source-backed Schematics.readBase64(String) state from MapIO.java."
+    },
+    "source_maps_try_catch_map_error_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_try_catch_map_error_state",
+      "source_slice": "N2762",
+      "keys": {
+        "run_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            run.run();",
+          "rule": "Whether run.run() throws (precomputed).",
+          "used_by": [
+            "SourceMapsState.source_maps_try_catch_map_error_state"
+          ]
+        },
+        "error_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            if(\"Outdated legacy map format\".equals(e.getMessage())){",
+          "rule": "e.getMessage() descriptor (String or null).",
+          "used_by": [
+            "SourceMapsState.source_maps_try_catch_map_error_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsTryCatchMapErrorProof",
+      "rule": "Source-backed Maps.tryCatchMapError(UnsafeRunnable) state from MapIO.java."
+    },
+    "source_maps_try_catch_map_error_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_try_catch_map_error_state",
+      "source_slice": "N2762",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            Log.err(e);",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceMapsState.source_maps_try_catch_map_error_state"
+          ]
+        },
+        "shown_key": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                ui.showException(\"@editor.errorload\", e);",
+          "rule": "UI message key shown; empty on success.",
+          "used_by": [
+            "SourceMapsState.source_maps_try_catch_map_error_state"
+          ]
+        },
+        "shown_kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                ui.showException(\"@editor.errorload\", e);",
+          "rule": "show_error_message / show_exception; empty on success.",
+          "used_by": [
+            "SourceMapsState.source_maps_try_catch_map_error_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsTryCatchMapErrorProof",
+      "rule": "Source-backed Maps.tryCatchMapError(UnsafeRunnable) state from MapIO.java."
     }
   },
   "version": 1
