@@ -394,3 +394,18 @@ static func source_save_version_get_meta_state(_length_value: int, tags: Diction
 		"mods": mods,
 	}
 	return {"ops": [["read_int_length"], ["read_string_map"], ["json_read_rules", rules_text], ["construct_save_meta"]], "meta": meta, "rules_text": rules_text, "mods_text": mods_text}
+
+
+# SavePreviewLoader.loadAsync(AssetManager, String,
+# Fi, TextureParameter) (SavePreviewLoader.java:
+# 15-22, N2774): sibling path precomputed; super
+# delegate descriptor, on throw printStackTrace then
+# sibling delete in Java order.
+static func source_save_preview_loader_load_async_state(manager: Variant, file_name: String, sibling_file: String, parameter: Variant, super_throws: bool, error: Variant) -> Dictionary:
+	var ops: Array = [["super_load_async", manager, file_name, sibling_file, parameter]]
+	var deleted: bool = false
+	if super_throws:
+		ops.append(["print_stack_trace", error])
+		ops.append(["delete", sibling_file])
+		deleted = true
+	return {"ops": ops, "deleted": deleted}

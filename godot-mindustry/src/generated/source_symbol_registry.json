@@ -292009,6 +292009,918 @@
         "test_reference_graph_and_actual_c08_map_io_read_image"
       ],
       "runtime_proof": "/root/C08MapIOReadImageProof"
+    },
+    "source_universe_update_global_state_input.planets": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_global_state",
+      "godot_symbol": "source_universe_update_global_state_input.planets",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updateGlobal()",
+      "java_expr": "        for(Planet planet : content.planets()){",
+      "rule": "Planet descriptors {name, has_parent} in content.planets() visited order.",
+      "tests": [
+        "test_c08_universe_update_global_registration",
+        "test_all_c08_universe_update_global_input_evidence_is_exact",
+        "test_universe_update_global_state",
+        "test_reference_graph_and_actual_c08_universe_update_global"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateGlobalProof"
+    },
+    "source_universe_update_global_state_result.updated": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_global_state",
+      "godot_symbol": "source_universe_update_global_state_result.updated",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updateGlobal()",
+      "java_expr": "            if(planet.parent == null) updatePlanet(planet);",
+      "rule": "Names of parentless planets updated, visited order.",
+      "tests": [
+        "test_c08_universe_update_global_registration",
+        "test_all_c08_universe_update_global_input_evidence_is_exact",
+        "test_universe_update_global_state",
+        "test_reference_graph_and_actual_c08_universe_update_global"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateGlobalProof"
+    },
+    "source_universe_update_global_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_global_state",
+      "godot_symbol": "source_universe_update_global_state_result.ops",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updateGlobal()",
+      "java_expr": "            if(planet.parent == null) updatePlanet(planet);",
+      "rule": "update_planet descriptor per parentless planet.",
+      "tests": [
+        "test_c08_universe_update_global_registration",
+        "test_all_c08_universe_update_global_input_evidence_is_exact",
+        "test_universe_update_global_state",
+        "test_reference_graph_and_actual_c08_universe_update_global"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateGlobalProof"
+    },
+    "source_universe_update_planet_state_input.planet_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_planet_state",
+      "godot_symbol": "source_universe_update_planet_state_input.planet_name",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updatePlanet(Planet)",
+      "java_expr": "    private void updatePlanet(Planet planet){",
+      "rule": "Planet name token.",
+      "tests": [
+        "test_c08_universe_update_planet_registration",
+        "test_all_c08_universe_update_planet_input_evidence_is_exact",
+        "test_universe_update_planet_state",
+        "test_reference_graph_and_actual_c08_universe_update_planet"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdatePlanetProof"
+    },
+    "source_universe_update_planet_state_input.parent_offset": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_planet_state",
+      "godot_symbol": "source_universe_update_planet_state_input.parent_offset",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updatePlanet(Planet)",
+      "java_expr": "        planet.addParentOffset(planet.position);",
+      "rule": "addParentOffset callee result vector [x, y, z] added to the zeroed position.",
+      "tests": [
+        "test_c08_universe_update_planet_registration",
+        "test_all_c08_universe_update_planet_input_evidence_is_exact",
+        "test_universe_update_planet_state",
+        "test_reference_graph_and_actual_c08_universe_update_planet"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdatePlanetProof"
+    },
+    "source_universe_update_planet_state_input.parent_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_planet_state",
+      "godot_symbol": "source_universe_update_planet_state_input.parent_present",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updatePlanet(Planet)",
+      "java_expr": "        if(planet.parent != null){",
+      "rule": "planet.parent non-null flag.",
+      "tests": [
+        "test_c08_universe_update_planet_registration",
+        "test_all_c08_universe_update_planet_input_evidence_is_exact",
+        "test_universe_update_planet_state",
+        "test_reference_graph_and_actual_c08_universe_update_planet"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdatePlanetProof"
+    },
+    "source_universe_update_planet_state_input.parent_position": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_planet_state",
+      "godot_symbol": "source_universe_update_planet_state_input.parent_position",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updatePlanet(Planet)",
+      "java_expr": "            planet.position.add(planet.parent.position);",
+      "rule": "Parent position vector [x, y, z], added only when parent present.",
+      "tests": [
+        "test_c08_universe_update_planet_registration",
+        "test_all_c08_universe_update_planet_input_evidence_is_exact",
+        "test_universe_update_planet_state",
+        "test_reference_graph_and_actual_c08_universe_update_planet"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdatePlanetProof"
+    },
+    "source_universe_update_planet_state_input.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_planet_state",
+      "godot_symbol": "source_universe_update_planet_state_input.children",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updatePlanet(Planet)",
+      "java_expr": "        for(Planet child : planet.children){",
+      "rule": "Child planet names in visited order.",
+      "tests": [
+        "test_c08_universe_update_planet_registration",
+        "test_all_c08_universe_update_planet_input_evidence_is_exact",
+        "test_universe_update_planet_state",
+        "test_reference_graph_and_actual_c08_universe_update_planet"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdatePlanetProof"
+    },
+    "source_universe_update_planet_state_result.position": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_planet_state",
+      "godot_symbol": "source_universe_update_planet_state_result.position",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updatePlanet(Planet)",
+      "java_expr": "            planet.position.add(planet.parent.position);",
+      "rule": "Zero + parent offset + parent position when present, componentwise.",
+      "tests": [
+        "test_c08_universe_update_planet_registration",
+        "test_all_c08_universe_update_planet_input_evidence_is_exact",
+        "test_universe_update_planet_state",
+        "test_reference_graph_and_actual_c08_universe_update_planet"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdatePlanetProof"
+    },
+    "source_universe_update_planet_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_planet_state",
+      "godot_symbol": "source_universe_update_planet_state_result.ops",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updatePlanet(Planet)",
+      "java_expr": "            updatePlanet(child);",
+      "rule": "set_zero, add_parent_offset, optional add_parent_position, then update_planet per child.",
+      "tests": [
+        "test_c08_universe_update_planet_registration",
+        "test_all_c08_universe_update_planet_input_evidence_is_exact",
+        "test_universe_update_planet_state",
+        "test_reference_graph_and_actual_c08_universe_update_planet"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdatePlanetProof"
+    },
+    "source_universe_update_planet_state_result.children_updated": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_planet_state",
+      "godot_symbol": "source_universe_update_planet_state_result.children_updated",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updatePlanet(Planet)",
+      "java_expr": "            updatePlanet(child);",
+      "rule": "Child names recursed into, visited order.",
+      "tests": [
+        "test_c08_universe_update_planet_registration",
+        "test_all_c08_universe_update_planet_input_evidence_is_exact",
+        "test_universe_update_planet_state",
+        "test_reference_graph_and_actual_c08_universe_update_planet"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdatePlanetProof"
+    },
+    "source_universe_update_launch_resources_state_input.stacks": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_launch_resources_state",
+      "godot_symbol": "source_universe_update_launch_resources_state_input.stacks",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updateLaunchResources(ItemSeq)",
+      "java_expr": "    public void updateLaunchResources(ItemSeq stacks){",
+      "rule": "ItemSeq descriptor assigned to lastLaunchResources.",
+      "tests": [
+        "test_c08_universe_update_launch_resources_registration",
+        "test_all_c08_universe_update_launch_resources_input_evidence_is_exact",
+        "test_universe_update_launch_resources_state",
+        "test_reference_graph_and_actual_c08_universe_update_launch_resources"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateLaunchResourcesProof"
+    },
+    "source_universe_update_launch_resources_state_result.last_launch_resources": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_launch_resources_state",
+      "godot_symbol": "source_universe_update_launch_resources_state_result.last_launch_resources",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updateLaunchResources(ItemSeq)",
+      "java_expr": "        this.lastLaunchResources = stacks;",
+      "rule": "The same stacks descriptor, identity kept.",
+      "tests": [
+        "test_c08_universe_update_launch_resources_registration",
+        "test_all_c08_universe_update_launch_resources_input_evidence_is_exact",
+        "test_universe_update_launch_resources_state",
+        "test_reference_graph_and_actual_c08_universe_update_launch_resources"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateLaunchResourcesProof"
+    },
+    "source_universe_update_launch_resources_state_result.settings_key": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_launch_resources_state",
+      "godot_symbol": "source_universe_update_launch_resources_state_result.settings_key",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updateLaunchResources(ItemSeq)",
+      "java_expr": "        Core.settings.putJson(\"launch-resources-seq\", lastLaunchResources);",
+      "rule": "Settings key written, verbatim.",
+      "tests": [
+        "test_c08_universe_update_launch_resources_registration",
+        "test_all_c08_universe_update_launch_resources_input_evidence_is_exact",
+        "test_universe_update_launch_resources_state",
+        "test_reference_graph_and_actual_c08_universe_update_launch_resources"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateLaunchResourcesProof"
+    },
+    "source_universe_update_launch_resources_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_launch_resources_state",
+      "godot_symbol": "source_universe_update_launch_resources_state_result.ops",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.updateLaunchResources(ItemSeq)",
+      "java_expr": "        Core.settings.putJson(\"launch-resources-seq\", lastLaunchResources);",
+      "rule": "put_json descriptor with key and stacks.",
+      "tests": [
+        "test_c08_universe_update_launch_resources_registration",
+        "test_all_c08_universe_update_launch_resources_input_evidence_is_exact",
+        "test_universe_update_launch_resources_state",
+        "test_reference_graph_and_actual_c08_universe_update_launch_resources"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateLaunchResourcesProof"
+    },
+    "source_save_preview_loader_load_async_state_input.manager": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_preview_loader_load_async_state",
+      "godot_symbol": "source_save_preview_loader_load_async_state_input.manager",
+      "java_source": "core/src/mindustry/io/SavePreviewLoader.java",
+      "java_method": "SavePreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "    public void loadAsync(AssetManager manager, String fileName, Fi file, TextureParameter parameter){",
+      "rule": "AssetManager token passed to super.",
+      "tests": [
+        "test_c08_save_preview_loader_load_async_registration",
+        "test_all_c08_save_preview_loader_load_async_input_evidence_is_exact",
+        "test_save_preview_loader_load_async_state",
+        "test_reference_graph_and_actual_c08_save_preview_loader_load_async"
+      ],
+      "runtime_proof": "/root/C08SavePreviewLoaderLoadAsyncProof"
+    },
+    "source_save_preview_loader_load_async_state_input.file_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_preview_loader_load_async_state",
+      "godot_symbol": "source_save_preview_loader_load_async_state_input.file_name",
+      "java_source": "core/src/mindustry/io/SavePreviewLoader.java",
+      "java_method": "SavePreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "    public void loadAsync(AssetManager manager, String fileName, Fi file, TextureParameter parameter){",
+      "rule": "fileName passed to super verbatim.",
+      "tests": [
+        "test_c08_save_preview_loader_load_async_registration",
+        "test_all_c08_save_preview_loader_load_async_input_evidence_is_exact",
+        "test_save_preview_loader_load_async_state",
+        "test_reference_graph_and_actual_c08_save_preview_loader_load_async"
+      ],
+      "runtime_proof": "/root/C08SavePreviewLoaderLoadAsyncProof"
+    },
+    "source_save_preview_loader_load_async_state_input.sibling_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_preview_loader_load_async_state",
+      "godot_symbol": "source_save_preview_loader_load_async_state_input.sibling_file",
+      "java_source": "core/src/mindustry/io/SavePreviewLoader.java",
+      "java_method": "SavePreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "            super.loadAsync(manager, fileName, file.sibling(file.nameWithoutExtension()), parameter);",
+      "rule": "Precomputed file.sibling(file.nameWithoutExtension()) path.",
+      "tests": [
+        "test_c08_save_preview_loader_load_async_registration",
+        "test_all_c08_save_preview_loader_load_async_input_evidence_is_exact",
+        "test_save_preview_loader_load_async_state",
+        "test_reference_graph_and_actual_c08_save_preview_loader_load_async"
+      ],
+      "runtime_proof": "/root/C08SavePreviewLoaderLoadAsyncProof"
+    },
+    "source_save_preview_loader_load_async_state_input.parameter": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_preview_loader_load_async_state",
+      "godot_symbol": "source_save_preview_loader_load_async_state_input.parameter",
+      "java_source": "core/src/mindustry/io/SavePreviewLoader.java",
+      "java_method": "SavePreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "    public void loadAsync(AssetManager manager, String fileName, Fi file, TextureParameter parameter){",
+      "rule": "TextureParameter token passed to super.",
+      "tests": [
+        "test_c08_save_preview_loader_load_async_registration",
+        "test_all_c08_save_preview_loader_load_async_input_evidence_is_exact",
+        "test_save_preview_loader_load_async_state",
+        "test_reference_graph_and_actual_c08_save_preview_loader_load_async"
+      ],
+      "runtime_proof": "/root/C08SavePreviewLoaderLoadAsyncProof"
+    },
+    "source_save_preview_loader_load_async_state_input.super_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_preview_loader_load_async_state",
+      "godot_symbol": "source_save_preview_loader_load_async_state_input.super_throws",
+      "java_source": "core/src/mindustry/io/SavePreviewLoader.java",
+      "java_method": "SavePreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "        }catch(Exception e){",
+      "rule": "super.loadAsync throws flag.",
+      "tests": [
+        "test_c08_save_preview_loader_load_async_registration",
+        "test_all_c08_save_preview_loader_load_async_input_evidence_is_exact",
+        "test_save_preview_loader_load_async_state",
+        "test_reference_graph_and_actual_c08_save_preview_loader_load_async"
+      ],
+      "runtime_proof": "/root/C08SavePreviewLoaderLoadAsyncProof"
+    },
+    "source_save_preview_loader_load_async_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_preview_loader_load_async_state",
+      "godot_symbol": "source_save_preview_loader_load_async_state_input.error",
+      "java_source": "core/src/mindustry/io/SavePreviewLoader.java",
+      "java_method": "SavePreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "            e.printStackTrace();",
+      "rule": "Caught exception token.",
+      "tests": [
+        "test_c08_save_preview_loader_load_async_registration",
+        "test_all_c08_save_preview_loader_load_async_input_evidence_is_exact",
+        "test_save_preview_loader_load_async_state",
+        "test_reference_graph_and_actual_c08_save_preview_loader_load_async"
+      ],
+      "runtime_proof": "/root/C08SavePreviewLoaderLoadAsyncProof"
+    },
+    "source_save_preview_loader_load_async_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_preview_loader_load_async_state",
+      "godot_symbol": "source_save_preview_loader_load_async_state_result.ops",
+      "java_source": "core/src/mindustry/io/SavePreviewLoader.java",
+      "java_method": "SavePreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "            file.sibling(file.nameWithoutExtension()).delete();",
+      "rule": "super_load_async, then on throw print_stack_trace and delete sibling, Java order.",
+      "tests": [
+        "test_c08_save_preview_loader_load_async_registration",
+        "test_all_c08_save_preview_loader_load_async_input_evidence_is_exact",
+        "test_save_preview_loader_load_async_state",
+        "test_reference_graph_and_actual_c08_save_preview_loader_load_async"
+      ],
+      "runtime_proof": "/root/C08SavePreviewLoaderLoadAsyncProof"
+    },
+    "source_save_preview_loader_load_async_state_result.deleted": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_preview_loader_load_async_state",
+      "godot_symbol": "source_save_preview_loader_load_async_state_result.deleted",
+      "java_source": "core/src/mindustry/io/SavePreviewLoader.java",
+      "java_method": "SavePreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "            file.sibling(file.nameWithoutExtension()).delete();",
+      "rule": "True only when the catch deleted the sibling file.",
+      "tests": [
+        "test_c08_save_preview_loader_load_async_registration",
+        "test_all_c08_save_preview_loader_load_async_input_evidence_is_exact",
+        "test_save_preview_loader_load_async_state",
+        "test_reference_graph_and_actual_c08_save_preview_loader_load_async"
+      ],
+      "runtime_proof": "/root/C08SavePreviewLoaderLoadAsyncProof"
+    },
+    "source_map_preview_loader_load_async_state_input.manager": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_async_state",
+      "godot_symbol": "source_map_preview_loader_load_async_state_input.manager",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "    public void loadAsync(AssetManager manager, String fileName, Fi file, TextureParameter parameter){",
+      "rule": "AssetManager token passed to super.",
+      "tests": [
+        "test_c08_map_preview_loader_load_async_registration",
+        "test_all_c08_map_preview_loader_load_async_input_evidence_is_exact",
+        "test_map_preview_loader_load_async_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_async"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadAsyncProof"
+    },
+    "source_map_preview_loader_load_async_state_input.file_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_async_state",
+      "godot_symbol": "source_map_preview_loader_load_async_state_input.file_name",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "    public void loadAsync(AssetManager manager, String fileName, Fi file, TextureParameter parameter){",
+      "rule": "fileName passed to super verbatim.",
+      "tests": [
+        "test_c08_map_preview_loader_load_async_registration",
+        "test_all_c08_map_preview_loader_load_async_input_evidence_is_exact",
+        "test_map_preview_loader_load_async_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_async"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadAsyncProof"
+    },
+    "source_map_preview_loader_load_async_state_input.sibling_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_async_state",
+      "godot_symbol": "source_map_preview_loader_load_async_state_input.sibling_file",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "            super.loadAsync(manager, fileName, file.sibling(file.nameWithoutExtension()), parameter);",
+      "rule": "Precomputed file.sibling(file.nameWithoutExtension()) path.",
+      "tests": [
+        "test_c08_map_preview_loader_load_async_registration",
+        "test_all_c08_map_preview_loader_load_async_input_evidence_is_exact",
+        "test_map_preview_loader_load_async_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_async"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadAsyncProof"
+    },
+    "source_map_preview_loader_load_async_state_input.parameter": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_async_state",
+      "godot_symbol": "source_map_preview_loader_load_async_state_input.parameter",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "            MapPreviewParameter param = (MapPreviewParameter)parameter;",
+      "rule": "MapPreviewParameter token; cast result precomputed as param_map.",
+      "tests": [
+        "test_c08_map_preview_loader_load_async_registration",
+        "test_all_c08_map_preview_loader_load_async_input_evidence_is_exact",
+        "test_map_preview_loader_load_async_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_async"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadAsyncProof"
+    },
+    "source_map_preview_loader_load_async_state_input.super_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_async_state",
+      "godot_symbol": "source_map_preview_loader_load_async_state_input.super_throws",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "        }catch(Exception e){",
+      "rule": "super.loadAsync throws flag.",
+      "tests": [
+        "test_c08_map_preview_loader_load_async_registration",
+        "test_all_c08_map_preview_loader_load_async_input_evidence_is_exact",
+        "test_map_preview_loader_load_async_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_async"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadAsyncProof"
+    },
+    "source_map_preview_loader_load_async_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_async_state",
+      "godot_symbol": "source_map_preview_loader_load_async_state_input.error",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "            Log.err(e);",
+      "rule": "Caught exception token logged.",
+      "tests": [
+        "test_c08_map_preview_loader_load_async_registration",
+        "test_all_c08_map_preview_loader_load_async_input_evidence_is_exact",
+        "test_map_preview_loader_load_async_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_async"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadAsyncProof"
+    },
+    "source_map_preview_loader_load_async_state_input.param_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_async_state",
+      "godot_symbol": "source_map_preview_loader_load_async_state_input.param_map",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "            Vars.maps.queueNewPreview(param.map);",
+      "rule": "param.map token queued for a new preview on throw.",
+      "tests": [
+        "test_c08_map_preview_loader_load_async_registration",
+        "test_all_c08_map_preview_loader_load_async_input_evidence_is_exact",
+        "test_map_preview_loader_load_async_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_async"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadAsyncProof"
+    },
+    "source_map_preview_loader_load_async_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_async_state",
+      "godot_symbol": "source_map_preview_loader_load_async_state_result.ops",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "            Vars.maps.queueNewPreview(param.map);",
+      "rule": "super_load_async, then on throw log_err and queue_new_preview, Java order.",
+      "tests": [
+        "test_c08_map_preview_loader_load_async_registration",
+        "test_all_c08_map_preview_loader_load_async_input_evidence_is_exact",
+        "test_map_preview_loader_load_async_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_async"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadAsyncProof"
+    },
+    "source_map_preview_loader_load_async_state_result.queued": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_async_state",
+      "godot_symbol": "source_map_preview_loader_load_async_state_result.queued",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "            Vars.maps.queueNewPreview(param.map);",
+      "rule": "True only when the catch queued a new preview.",
+      "tests": [
+        "test_c08_map_preview_loader_load_async_registration",
+        "test_all_c08_map_preview_loader_load_async_input_evidence_is_exact",
+        "test_map_preview_loader_load_async_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_async"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadAsyncProof"
+    },
+    "source_map_preview_loader_load_sync_state_input.manager": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_sync_state",
+      "godot_symbol": "source_map_preview_loader_load_sync_state_input.manager",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadSync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "    public Texture loadSync(AssetManager manager, String fileName, Fi file, TextureParameter parameter){",
+      "rule": "AssetManager token passed to super.",
+      "tests": [
+        "test_c08_map_preview_loader_load_sync_registration",
+        "test_all_c08_map_preview_loader_load_sync_input_evidence_is_exact",
+        "test_map_preview_loader_load_sync_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_sync"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadSyncProof"
+    },
+    "source_map_preview_loader_load_sync_state_input.file_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_sync_state",
+      "godot_symbol": "source_map_preview_loader_load_sync_state_input.file_name",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadSync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "    public Texture loadSync(AssetManager manager, String fileName, Fi file, TextureParameter parameter){",
+      "rule": "fileName passed to super verbatim.",
+      "tests": [
+        "test_c08_map_preview_loader_load_sync_registration",
+        "test_all_c08_map_preview_loader_load_sync_input_evidence_is_exact",
+        "test_map_preview_loader_load_sync_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_sync"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadSyncProof"
+    },
+    "source_map_preview_loader_load_sync_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_sync_state",
+      "godot_symbol": "source_map_preview_loader_load_sync_state_input.file",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadSync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "                return new Texture(file);",
+      "rule": "File token for the fallback Texture(file).",
+      "tests": [
+        "test_c08_map_preview_loader_load_sync_registration",
+        "test_all_c08_map_preview_loader_load_sync_input_evidence_is_exact",
+        "test_map_preview_loader_load_sync_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_sync"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadSyncProof"
+    },
+    "source_map_preview_loader_load_sync_state_input.parameter": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_sync_state",
+      "godot_symbol": "source_map_preview_loader_load_sync_state_input.parameter",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadSync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "    public Texture loadSync(AssetManager manager, String fileName, Fi file, TextureParameter parameter){",
+      "rule": "TextureParameter token passed to super.",
+      "tests": [
+        "test_c08_map_preview_loader_load_sync_registration",
+        "test_all_c08_map_preview_loader_load_sync_input_evidence_is_exact",
+        "test_map_preview_loader_load_sync_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_sync"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadSyncProof"
+    },
+    "source_map_preview_loader_load_sync_state_input.super_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_sync_state",
+      "godot_symbol": "source_map_preview_loader_load_sync_state_input.super_result",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadSync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "            return super.loadSync(manager, fileName, file, parameter);",
+      "rule": "super.loadSync callee-result texture descriptor.",
+      "tests": [
+        "test_c08_map_preview_loader_load_sync_registration",
+        "test_all_c08_map_preview_loader_load_sync_input_evidence_is_exact",
+        "test_map_preview_loader_load_sync_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_sync"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadSyncProof"
+    },
+    "source_map_preview_loader_load_sync_state_input.super_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_sync_state",
+      "godot_symbol": "source_map_preview_loader_load_sync_state_input.super_throws",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadSync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "        }catch(Throwable e){",
+      "rule": "super.loadSync throws flag.",
+      "tests": [
+        "test_c08_map_preview_loader_load_sync_registration",
+        "test_all_c08_map_preview_loader_load_sync_input_evidence_is_exact",
+        "test_map_preview_loader_load_sync_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_sync"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadSyncProof"
+    },
+    "source_map_preview_loader_load_sync_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_sync_state",
+      "godot_symbol": "source_map_preview_loader_load_sync_state_input.error",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadSync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "            Log.err(e);",
+      "rule": "First caught throwable token.",
+      "tests": [
+        "test_c08_map_preview_loader_load_sync_registration",
+        "test_all_c08_map_preview_loader_load_sync_input_evidence_is_exact",
+        "test_map_preview_loader_load_sync_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_sync"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadSyncProof"
+    },
+    "source_map_preview_loader_load_sync_state_input.file_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_sync_state",
+      "godot_symbol": "source_map_preview_loader_load_sync_state_input.file_result",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadSync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "                return new Texture(file);",
+      "rule": "new Texture(file) callee-result descriptor.",
+      "tests": [
+        "test_c08_map_preview_loader_load_sync_registration",
+        "test_all_c08_map_preview_loader_load_sync_input_evidence_is_exact",
+        "test_map_preview_loader_load_sync_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_sync"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadSyncProof"
+    },
+    "source_map_preview_loader_load_sync_state_input.file_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_sync_state",
+      "godot_symbol": "source_map_preview_loader_load_sync_state_input.file_throws",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadSync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "            }catch(Throwable e2){",
+      "rule": "new Texture(file) throws flag.",
+      "tests": [
+        "test_c08_map_preview_loader_load_sync_registration",
+        "test_all_c08_map_preview_loader_load_sync_input_evidence_is_exact",
+        "test_map_preview_loader_load_sync_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_sync"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadSyncProof"
+    },
+    "source_map_preview_loader_load_sync_state_input.error2": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_sync_state",
+      "godot_symbol": "source_map_preview_loader_load_sync_state_input.error2",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadSync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "                Log.err(e2);",
+      "rule": "Second caught throwable token.",
+      "tests": [
+        "test_c08_map_preview_loader_load_sync_registration",
+        "test_all_c08_map_preview_loader_load_sync_input_evidence_is_exact",
+        "test_map_preview_loader_load_sync_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_sync"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadSyncProof"
+    },
+    "source_map_preview_loader_load_sync_state_result.texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_sync_state",
+      "godot_symbol": "source_map_preview_loader_load_sync_state_result.texture",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadSync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "                return new Texture(\"sprites/error.png\");",
+      "rule": "Returned texture descriptor: super, file, or error-path descriptor.",
+      "tests": [
+        "test_c08_map_preview_loader_load_sync_registration",
+        "test_all_c08_map_preview_loader_load_sync_input_evidence_is_exact",
+        "test_map_preview_loader_load_sync_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_sync"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadSyncProof"
+    },
+    "source_map_preview_loader_load_sync_state_result.source": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_sync_state",
+      "godot_symbol": "source_map_preview_loader_load_sync_state_result.source",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadSync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "                return new Texture(\"sprites/error.png\");",
+      "rule": "Which branch returned: super, file, or error.",
+      "tests": [
+        "test_c08_map_preview_loader_load_sync_registration",
+        "test_all_c08_map_preview_loader_load_sync_input_evidence_is_exact",
+        "test_map_preview_loader_load_sync_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_sync"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadSyncProof"
+    },
+    "source_map_preview_loader_load_sync_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_load_sync_state",
+      "godot_symbol": "source_map_preview_loader_load_sync_state_result.ops",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.loadSync(AssetManager, String, Fi, TextureParameter)",
+      "java_expr": "                Log.err(e2);",
+      "rule": "Descriptor ops in Java order across both catches.",
+      "tests": [
+        "test_c08_map_preview_loader_load_sync_registration",
+        "test_all_c08_map_preview_loader_load_sync_input_evidence_is_exact",
+        "test_map_preview_loader_load_sync_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_sync"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadSyncProof"
+    },
+    "source_data_asset_cache_load_state_input.files": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_load_state",
+      "godot_symbol": "source_data_asset_cache_load_state_input.files",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.load()",
+      "java_expr": "        for(Fi file : Vars.assetCacheDirectory.list()){",
+      "rule": "Asset cache directory file paths in list() visited order.",
+      "tests": [
+        "test_c08_data_asset_cache_load_registration",
+        "test_all_c08_data_asset_cache_load_input_evidence_is_exact",
+        "test_data_asset_cache_load_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_load"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheLoadProof"
+    },
+    "source_data_asset_cache_load_state_input.hash_to_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_load_state",
+      "godot_symbol": "source_data_asset_cache_load_state_input.hash_to_file",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.load()",
+      "java_expr": "            hashToFile.put(file.name(), file);",
+      "rule": "Existing hashToFile map; load() puts into it without clearing.",
+      "tests": [
+        "test_c08_data_asset_cache_load_registration",
+        "test_all_c08_data_asset_cache_load_input_evidence_is_exact",
+        "test_data_asset_cache_load_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_load"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheLoadProof"
+    },
+    "source_data_asset_cache_load_state_result.hash_to_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_load_state",
+      "godot_symbol": "source_data_asset_cache_load_state_result.hash_to_file",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.load()",
+      "java_expr": "            hashToFile.put(file.name(), file);",
+      "rule": "Map after puts, keyed by file name (basename), later duplicates overwrite.",
+      "tests": [
+        "test_c08_data_asset_cache_load_registration",
+        "test_all_c08_data_asset_cache_load_input_evidence_is_exact",
+        "test_data_asset_cache_load_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_load"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheLoadProof"
+    },
+    "source_data_asset_cache_load_state_result.loaded": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_cache_load_state",
+      "godot_symbol": "source_data_asset_cache_load_state_result.loaded",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "java_method": "DataAssetCache.load()",
+      "java_expr": "        for(Fi file : Vars.assetCacheDirectory.list()){",
+      "rule": "Files visited, duplicates counted.",
+      "tests": [
+        "test_c08_data_asset_cache_load_registration",
+        "test_all_c08_data_asset_cache_load_input_evidence_is_exact",
+        "test_data_asset_cache_load_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_load"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheLoadProof"
+    },
+    "source_scripts_dispose_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_dispose_state",
+      "godot_symbol": "source_scripts_dispose_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.dispose()",
+      "java_expr": "        Context.exit();",
+      "rule": "Single context_exit descriptor op.",
+      "tests": [
+        "test_c08_scripts_dispose_registration",
+        "test_all_c08_scripts_dispose_input_evidence_is_exact",
+        "test_scripts_dispose_state",
+        "test_reference_graph_and_actual_c08_scripts_dispose"
+      ],
+      "runtime_proof": "/root/C08ScriptsDisposeProof"
+    },
+    "source_mods_load_sync_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_sync_state",
+      "godot_symbol": "source_mods_load_sync_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadSync()",
+      "java_expr": "        loadIcons();",
+      "rule": "Single load_icons delegate descriptor op.",
+      "tests": [
+        "test_c08_mods_load_sync_registration",
+        "test_all_c08_mods_load_sync_input_evidence_is_exact",
+        "test_mods_load_sync_state",
+        "test_reference_graph_and_actual_c08_mods_load_sync"
+      ],
+      "runtime_proof": "/root/C08ModsLoadSyncProof"
+    },
+    "source_loaded_mod_dispose_state_input.icon_texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_dispose_state",
+      "godot_symbol": "source_loaded_mod_dispose_state_input.icon_texture",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadedMod.dispose()",
+      "java_expr": "            if(iconTexture != null){",
+      "rule": "LoadedMod iconTexture descriptor, may be null.",
+      "tests": [
+        "test_c08_loaded_mod_dispose_registration",
+        "test_all_c08_loaded_mod_dispose_input_evidence_is_exact",
+        "test_loaded_mod_dispose_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_dispose"
+      ],
+      "runtime_proof": "/root/C08LoadedModDisposeProof"
+    },
+    "source_loaded_mod_dispose_state_result.icon_texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_dispose_state",
+      "godot_symbol": "source_loaded_mod_dispose_state_result.icon_texture",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadedMod.dispose()",
+      "java_expr": "                iconTexture = null;",
+      "rule": "Always null after dispose (already null stays null).",
+      "tests": [
+        "test_c08_loaded_mod_dispose_registration",
+        "test_all_c08_loaded_mod_dispose_input_evidence_is_exact",
+        "test_loaded_mod_dispose_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_dispose"
+      ],
+      "runtime_proof": "/root/C08LoadedModDisposeProof"
+    },
+    "source_loaded_mod_dispose_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_dispose_state",
+      "godot_symbol": "source_loaded_mod_dispose_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadedMod.dispose()",
+      "java_expr": "                iconTexture.dispose();",
+      "rule": "icon_texture_dispose op only when texture was present.",
+      "tests": [
+        "test_c08_loaded_mod_dispose_registration",
+        "test_all_c08_loaded_mod_dispose_input_evidence_is_exact",
+        "test_loaded_mod_dispose_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_dispose"
+      ],
+      "runtime_proof": "/root/C08LoadedModDisposeProof"
+    },
+    "source_loaded_mod_dispose_state_result.disposed": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_loaded_mod_dispose_state",
+      "godot_symbol": "source_loaded_mod_dispose_state_result.disposed",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.LoadedMod.dispose()",
+      "java_expr": "                iconTexture.dispose();",
+      "rule": "True only when a texture was disposed.",
+      "tests": [
+        "test_c08_loaded_mod_dispose_registration",
+        "test_all_c08_loaded_mod_dispose_input_evidence_is_exact",
+        "test_loaded_mod_dispose_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_dispose"
+      ],
+      "runtime_proof": "/root/C08LoadedModDisposeProof"
+    },
+    "source_schematics_load_sync_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_sync_state",
+      "godot_symbol": "source_schematics_load_sync_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.loadSync()",
+      "java_expr": "        load();",
+      "rule": "Single load delegate descriptor op.",
+      "tests": [
+        "test_c08_schematics_load_sync_registration",
+        "test_all_c08_schematics_load_sync_input_evidence_is_exact",
+        "test_schematics_load_sync_state",
+        "test_reference_graph_and_actual_c08_schematics_load_sync"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadSyncProof"
+    },
+    "source_control_load_sync_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_load_sync_state",
+      "godot_symbol": "source_control_load_sync_state_result.ops",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.loadSync()",
+      "java_expr": "        createPlayer();",
+      "rule": "Single create_player delegate descriptor op.",
+      "tests": [
+        "test_c08_control_load_sync_registration",
+        "test_all_c08_control_load_sync_input_evidence_is_exact",
+        "test_control_load_sync_state",
+        "test_reference_graph_and_actual_c08_control_load_sync"
+      ],
+      "runtime_proof": "/root/C08ControlLoadSyncProof"
     }
   },
   "version": 1

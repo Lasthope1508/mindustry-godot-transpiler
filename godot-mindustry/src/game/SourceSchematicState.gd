@@ -173,6 +173,13 @@ static func source_schematic_stile_set_state(stile: Dictionary, other: Dictionar
 static func source_schematic_stile_copy_state(block: String, x: int, y: int, config: Variant, rotation: int) -> Dictionary:
 	return {"stile": {"block": block, "x": x, "y": y, "config": config, "rotation": rotation}}
 
+
+# Schematics.loadSync() (Schematics.java:75-77,
+# N2774): single load() delegate descriptor.
+static func source_schematics_load_sync_state() -> Dictionary:
+	return {"ops": [["load"]]}
+
+
 # Schematics.loadLoadouts() (Schematics.java:108-110):
 #     private void loadLoadouts(){
 #         Seq.with(Loadouts.basicShard, Loadouts.basicFoundation, Loadouts.basicNucleus, Loadouts.basicBastion).each(s -> checkLoadout(s, false));

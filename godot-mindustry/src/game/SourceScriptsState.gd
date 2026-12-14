@@ -127,3 +127,9 @@ static func source_scripts_run_script_state(script: String, file: String, wrap: 
 		ops.append(["log", "err", file, error_class + ("" if error_message == null else ": " + str(error_message)), true])
 		return {"ops": ops, "result": false}
 	return {"ops": ops, "result": true}
+
+
+# Scripts.dispose() (Scripts.java:109-111, N2774):
+# single Context.exit() delegate descriptor.
+static func source_scripts_dispose_state() -> Dictionary:
+	return {"ops": [["context_exit"]]}

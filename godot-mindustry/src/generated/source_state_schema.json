@@ -349230,6 +349230,756 @@
       },
       "runtime_proof": "/root/C08MapIOReadImageProof",
       "rule": "Source-backed MapIO.readImage(Pixmap, Tiles) state from MapIO.java."
+    },
+    "source_universe_update_global_state_input": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_update_global_state",
+      "source_slice": "N2774",
+      "keys": {
+        "planets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        for(Planet planet : content.planets()){",
+          "rule": "Planet descriptors {name, has_parent} in content.planets() visited order.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_global_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseUpdateGlobalProof",
+      "rule": "Source-backed Universe.updateGlobal() state."
+    },
+    "source_universe_update_global_state_result": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_update_global_state",
+      "source_slice": "N2774",
+      "keys": {
+        "updated": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            if(planet.parent == null) updatePlanet(planet);",
+          "rule": "Names of parentless planets updated, visited order.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_global_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            if(planet.parent == null) updatePlanet(planet);",
+          "rule": "update_planet descriptor per parentless planet.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_global_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseUpdateGlobalProof",
+      "rule": "Source-backed Universe.updateGlobal() state."
+    },
+    "source_universe_update_planet_state_input": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_update_planet_state",
+      "source_slice": "N2774",
+      "keys": {
+        "planet_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "    private void updatePlanet(Planet planet){",
+          "rule": "Planet name token.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_planet_state"
+          ]
+        },
+        "parent_offset": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        planet.addParentOffset(planet.position);",
+          "rule": "addParentOffset callee result vector [x, y, z] added to the zeroed position.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_planet_state"
+          ]
+        },
+        "parent_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        if(planet.parent != null){",
+          "rule": "planet.parent non-null flag.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_planet_state"
+          ]
+        },
+        "parent_position": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            planet.position.add(planet.parent.position);",
+          "rule": "Parent position vector [x, y, z], added only when parent present.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_planet_state"
+          ]
+        },
+        "children": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        for(Planet child : planet.children){",
+          "rule": "Child planet names in visited order.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_planet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseUpdatePlanetProof",
+      "rule": "Source-backed Universe.updatePlanet(Planet) state."
+    },
+    "source_universe_update_planet_state_result": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_update_planet_state",
+      "source_slice": "N2774",
+      "keys": {
+        "position": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            planet.position.add(planet.parent.position);",
+          "rule": "Zero + parent offset + parent position when present, componentwise.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_planet_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            updatePlanet(child);",
+          "rule": "set_zero, add_parent_offset, optional add_parent_position, then update_planet per child.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_planet_state"
+          ]
+        },
+        "children_updated": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            updatePlanet(child);",
+          "rule": "Child names recursed into, visited order.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_planet_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseUpdatePlanetProof",
+      "rule": "Source-backed Universe.updatePlanet(Planet) state."
+    },
+    "source_universe_update_launch_resources_state_input": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_update_launch_resources_state",
+      "source_slice": "N2774",
+      "keys": {
+        "stacks": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "    public void updateLaunchResources(ItemSeq stacks){",
+          "rule": "ItemSeq descriptor assigned to lastLaunchResources.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_launch_resources_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseUpdateLaunchResourcesProof",
+      "rule": "Source-backed Universe.updateLaunchResources(ItemSeq) state."
+    },
+    "source_universe_update_launch_resources_state_result": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_update_launch_resources_state",
+      "source_slice": "N2774",
+      "keys": {
+        "last_launch_resources": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        this.lastLaunchResources = stacks;",
+          "rule": "The same stacks descriptor, identity kept.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_launch_resources_state"
+          ]
+        },
+        "settings_key": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        Core.settings.putJson(\"launch-resources-seq\", lastLaunchResources);",
+          "rule": "Settings key written, verbatim.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_launch_resources_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        Core.settings.putJson(\"launch-resources-seq\", lastLaunchResources);",
+          "rule": "put_json descriptor with key and stacks.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_launch_resources_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseUpdateLaunchResourcesProof",
+      "rule": "Source-backed Universe.updateLaunchResources(ItemSeq) state."
+    },
+    "source_save_preview_loader_load_async_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_preview_loader_load_async_state",
+      "source_slice": "N2774",
+      "keys": {
+        "manager": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SavePreviewLoader.java",
+          "java_expr": "    public void loadAsync(AssetManager manager, String fileName, Fi file, TextureParameter parameter){",
+          "rule": "AssetManager token passed to super.",
+          "used_by": [
+            "SourceSaveIOState.source_save_preview_loader_load_async_state"
+          ]
+        },
+        "file_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SavePreviewLoader.java",
+          "java_expr": "    public void loadAsync(AssetManager manager, String fileName, Fi file, TextureParameter parameter){",
+          "rule": "fileName passed to super verbatim.",
+          "used_by": [
+            "SourceSaveIOState.source_save_preview_loader_load_async_state"
+          ]
+        },
+        "sibling_file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SavePreviewLoader.java",
+          "java_expr": "            super.loadAsync(manager, fileName, file.sibling(file.nameWithoutExtension()), parameter);",
+          "rule": "Precomputed file.sibling(file.nameWithoutExtension()) path.",
+          "used_by": [
+            "SourceSaveIOState.source_save_preview_loader_load_async_state"
+          ]
+        },
+        "parameter": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SavePreviewLoader.java",
+          "java_expr": "    public void loadAsync(AssetManager manager, String fileName, Fi file, TextureParameter parameter){",
+          "rule": "TextureParameter token passed to super.",
+          "used_by": [
+            "SourceSaveIOState.source_save_preview_loader_load_async_state"
+          ]
+        },
+        "super_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SavePreviewLoader.java",
+          "java_expr": "        }catch(Exception e){",
+          "rule": "super.loadAsync throws flag.",
+          "used_by": [
+            "SourceSaveIOState.source_save_preview_loader_load_async_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SavePreviewLoader.java",
+          "java_expr": "            e.printStackTrace();",
+          "rule": "Caught exception token.",
+          "used_by": [
+            "SourceSaveIOState.source_save_preview_loader_load_async_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavePreviewLoaderLoadAsyncProof",
+      "rule": "Source-backed SavePreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter) state."
+    },
+    "source_save_preview_loader_load_async_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_preview_loader_load_async_state",
+      "source_slice": "N2774",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SavePreviewLoader.java",
+          "java_expr": "            file.sibling(file.nameWithoutExtension()).delete();",
+          "rule": "super_load_async, then on throw print_stack_trace and delete sibling, Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_preview_loader_load_async_state"
+          ]
+        },
+        "deleted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SavePreviewLoader.java",
+          "java_expr": "            file.sibling(file.nameWithoutExtension()).delete();",
+          "rule": "True only when the catch deleted the sibling file.",
+          "used_by": [
+            "SourceSaveIOState.source_save_preview_loader_load_async_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavePreviewLoaderLoadAsyncProof",
+      "rule": "Source-backed SavePreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter) state."
+    },
+    "source_map_preview_loader_load_async_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_map_preview_loader_load_async_state",
+      "source_slice": "N2774",
+      "keys": {
+        "manager": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "    public void loadAsync(AssetManager manager, String fileName, Fi file, TextureParameter parameter){",
+          "rule": "AssetManager token passed to super.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_async_state"
+          ]
+        },
+        "file_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "    public void loadAsync(AssetManager manager, String fileName, Fi file, TextureParameter parameter){",
+          "rule": "fileName passed to super verbatim.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_async_state"
+          ]
+        },
+        "sibling_file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "            super.loadAsync(manager, fileName, file.sibling(file.nameWithoutExtension()), parameter);",
+          "rule": "Precomputed file.sibling(file.nameWithoutExtension()) path.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_async_state"
+          ]
+        },
+        "parameter": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "            MapPreviewParameter param = (MapPreviewParameter)parameter;",
+          "rule": "MapPreviewParameter token; cast result precomputed as param_map.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_async_state"
+          ]
+        },
+        "super_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "        }catch(Exception e){",
+          "rule": "super.loadAsync throws flag.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_async_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "            Log.err(e);",
+          "rule": "Caught exception token logged.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_async_state"
+          ]
+        },
+        "param_map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "            Vars.maps.queueNewPreview(param.map);",
+          "rule": "param.map token queued for a new preview on throw.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_async_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadAsyncProof",
+      "rule": "Source-backed MapPreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter) state."
+    },
+    "source_map_preview_loader_load_async_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_map_preview_loader_load_async_state",
+      "source_slice": "N2774",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "            Vars.maps.queueNewPreview(param.map);",
+          "rule": "super_load_async, then on throw log_err and queue_new_preview, Java order.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_async_state"
+          ]
+        },
+        "queued": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "            Vars.maps.queueNewPreview(param.map);",
+          "rule": "True only when the catch queued a new preview.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_async_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadAsyncProof",
+      "rule": "Source-backed MapPreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter) state."
+    },
+    "source_map_preview_loader_load_sync_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_map_preview_loader_load_sync_state",
+      "source_slice": "N2774",
+      "keys": {
+        "manager": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "    public Texture loadSync(AssetManager manager, String fileName, Fi file, TextureParameter parameter){",
+          "rule": "AssetManager token passed to super.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_sync_state"
+          ]
+        },
+        "file_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "    public Texture loadSync(AssetManager manager, String fileName, Fi file, TextureParameter parameter){",
+          "rule": "fileName passed to super verbatim.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_sync_state"
+          ]
+        },
+        "file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "                return new Texture(file);",
+          "rule": "File token for the fallback Texture(file).",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_sync_state"
+          ]
+        },
+        "parameter": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "    public Texture loadSync(AssetManager manager, String fileName, Fi file, TextureParameter parameter){",
+          "rule": "TextureParameter token passed to super.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_sync_state"
+          ]
+        },
+        "super_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "            return super.loadSync(manager, fileName, file, parameter);",
+          "rule": "super.loadSync callee-result texture descriptor.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_sync_state"
+          ]
+        },
+        "super_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "        }catch(Throwable e){",
+          "rule": "super.loadSync throws flag.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_sync_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "            Log.err(e);",
+          "rule": "First caught throwable token.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_sync_state"
+          ]
+        },
+        "file_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "                return new Texture(file);",
+          "rule": "new Texture(file) callee-result descriptor.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_sync_state"
+          ]
+        },
+        "file_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "            }catch(Throwable e2){",
+          "rule": "new Texture(file) throws flag.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_sync_state"
+          ]
+        },
+        "error2": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "                Log.err(e2);",
+          "rule": "Second caught throwable token.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_sync_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadSyncProof",
+      "rule": "Source-backed MapPreviewLoader.loadSync(AssetManager, String, Fi, TextureParameter) state."
+    },
+    "source_map_preview_loader_load_sync_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_map_preview_loader_load_sync_state",
+      "source_slice": "N2774",
+      "keys": {
+        "texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "                return new Texture(\"sprites/error.png\");",
+          "rule": "Returned texture descriptor: super, file, or error-path descriptor.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_sync_state"
+          ]
+        },
+        "source": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "                return new Texture(\"sprites/error.png\");",
+          "rule": "Which branch returned: super, file, or error.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_sync_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "                Log.err(e2);",
+          "rule": "Descriptor ops in Java order across both catches.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_load_sync_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadSyncProof",
+      "rule": "Source-backed MapPreviewLoader.loadSync(AssetManager, String, Fi, TextureParameter) state."
+    },
+    "source_data_asset_cache_load_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_cache_load_state",
+      "source_slice": "N2774",
+      "keys": {
+        "files": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        for(Fi file : Vars.assetCacheDirectory.list()){",
+          "rule": "Asset cache directory file paths in list() visited order.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_load_state"
+          ]
+        },
+        "hash_to_file": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "            hashToFile.put(file.name(), file);",
+          "rule": "Existing hashToFile map; load() puts into it without clearing.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetCacheLoadProof",
+      "rule": "Source-backed DataAssetCache.load() state."
+    },
+    "source_data_asset_cache_load_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_cache_load_state",
+      "source_slice": "N2774",
+      "keys": {
+        "hash_to_file": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "            hashToFile.put(file.name(), file);",
+          "rule": "Map after puts, keyed by file name (basename), later duplicates overwrite.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_load_state"
+          ]
+        },
+        "loaded": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+          "java_expr": "        for(Fi file : Vars.assetCacheDirectory.list()){",
+          "rule": "Files visited, duplicates counted.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_cache_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetCacheLoadProof",
+      "rule": "Source-backed DataAssetCache.load() state."
+    },
+    "source_scripts_dispose_state_result": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_dispose_state",
+      "source_slice": "N2774",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        Context.exit();",
+          "rule": "Single context_exit descriptor op.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_dispose_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsDisposeProof",
+      "rule": "Source-backed Scripts.dispose() state."
+    },
+    "source_mods_load_sync_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_load_sync_state",
+      "source_slice": "N2774",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        loadIcons();",
+          "rule": "Single load_icons delegate descriptor op.",
+          "used_by": [
+            "SourceModsState.source_mods_load_sync_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsLoadSyncProof",
+      "rule": "Source-backed Mods.loadSync() state."
+    },
+    "source_loaded_mod_dispose_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_dispose_state",
+      "source_slice": "N2774",
+      "keys": {
+        "icon_texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(iconTexture != null){",
+          "rule": "LoadedMod iconTexture descriptor, may be null.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_dispose_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModDisposeProof",
+      "rule": "Source-backed Mods.LoadedMod.dispose() state."
+    },
+    "source_loaded_mod_dispose_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_loaded_mod_dispose_state",
+      "source_slice": "N2774",
+      "keys": {
+        "icon_texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                iconTexture = null;",
+          "rule": "Always null after dispose (already null stays null).",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_dispose_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                iconTexture.dispose();",
+          "rule": "icon_texture_dispose op only when texture was present.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_dispose_state"
+          ]
+        },
+        "disposed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                iconTexture.dispose();",
+          "rule": "True only when a texture was disposed.",
+          "used_by": [
+            "SourceModsState.source_loaded_mod_dispose_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadedModDisposeProof",
+      "rule": "Source-backed Mods.LoadedMod.dispose() state."
+    },
+    "source_schematics_load_sync_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_load_sync_state",
+      "source_slice": "N2774",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        load();",
+          "rule": "Single load delegate descriptor op.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_sync_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsLoadSyncProof",
+      "rule": "Source-backed Schematics.loadSync() state."
+    },
+    "source_control_load_sync_state_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_load_sync_state",
+      "source_slice": "N2774",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        createPlayer();",
+          "rule": "Single create_player delegate descriptor op.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_load_sync_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlLoadSyncProof",
+      "rule": "Source-backed Control.loadSync() state."
     }
   },
   "version": 1

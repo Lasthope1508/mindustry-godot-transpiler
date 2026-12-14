@@ -11,6 +11,20 @@ class_name SourceUniverseState
 # the Java order within the family.
 
 
+
+# Universe.updateGlobal() (Universe.java:40-45, N2774):
+# planet descriptors {name, has_parent} in visited
+# order; only parentless planets emit update_planet.
+static func source_universe_update_global_state(planets: Array) -> Dictionary:
+	var updated: Array = []
+	var ops: Array = []
+	for planet in planets:
+		if not planet.get("has_parent", false):
+			updated.append(planet.get("name"))
+			ops.append(["update_planet", planet.get("name")])
+	return {"updated": updated, "ops": ops}
+
+
 # Universe.turn() (Universe.java.java:47-49):
 #     public int turn(){
 #         return turn;
@@ -18,6 +32,25 @@ class_name SourceUniverseState
 # Frame: Java int maps to GD int (64-bit).
 static func source_universe_turn_state(turn: int) -> Dictionary:
 	return {"turn": turn}
+
+
+
+# Universe.updatePlanet(Planet) (Universe.java:51-60,
+# N2774): private recursive helper; position zeroed,
+# addParentOffset callee-result vector added, parent
+# position added only when parent present, children
+# recursed as descriptors in visited order.
+static func source_universe_update_planet_state(planet_name: String, parent_offset: Array, parent_present: bool, parent_position: Array, children: Array) -> Dictionary:
+	var position: Array = [float(parent_offset[0]), float(parent_offset[1]), float(parent_offset[2])]
+	var ops: Array = [["set_zero"], ["add_parent_offset", planet_name]]
+	if parent_present:
+		position = [position[0] + float(parent_position[0]), position[1] + float(parent_position[1]), position[2] + float(parent_position[2])]
+		ops.append(["add_parent_position"])
+	var children_updated: Array = []
+	for child in children:
+		children_updated.append(child)
+		ops.append(["update_planet", child])
+	return {"position": position, "ops": ops, "children_updated": children_updated}
 
 
 # Universe.clearLoadoutInfo (Universe.java:99-106):
@@ -35,6 +68,15 @@ static func source_universe_clear_loadout_info_state(last_loadout: Variant, last
 static func source_universe_get_launch_resources_state(settings_value: Variant) -> Dictionary:
 	var resources: Dictionary = settings_value if settings_value != null else {"values": []}
 	return {"last_launch_resources": resources, "settings_key": "launch-resources-seq"}
+
+
+
+# Universe.updateLaunchResources(ItemSeq)
+# (Universe.java:113-116, N2774): field assigned
+# first, then settings putJson descriptor with the
+# verbatim key; stacks identity kept.
+static func source_universe_update_launch_resources_state(stacks: Variant) -> Dictionary:
+	return {"last_launch_resources": stacks, "settings_key": "launch-resources-seq", "ops": [["put_json", "launch-resources-seq", stacks]]}
 
 
 # Universe.updateLoadout(CoreBlock) (Universe.java:119-121):

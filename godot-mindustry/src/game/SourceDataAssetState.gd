@@ -402,6 +402,20 @@ static func source_content_asset_get_full_path_state(type_folder: String, folder
 static func source_patch_asset_to_string_state(is_object: bool, patch: String, pretty: String) -> Dictionary:
 	return {"to_string": pretty if is_object else patch}
 
+
+# DataAssetCache.load() (DataAssetCache.java:14-19,
+# N2774): file paths in visited order; keyed by
+# basename (file.name()), puts into the existing map
+# without clearing, later duplicates overwrite.
+static func source_data_asset_cache_load_state(files: Array, hash_to_file: Dictionary) -> Dictionary:
+	var result: Dictionary = hash_to_file.duplicate()
+	var loaded: int = 0
+	for path in files:
+		result[String(path).get_file()] = path
+		loaded += 1
+	return {"hash_to_file": result, "loaded": loaded}
+
+
 # DataAssetCache.addOverride(String, Fi) (N2684, DataAssetCache.java):
 #     public synchronized void addOverride(String hash, Fi source){
 #         hashToFile.put(hash, source);

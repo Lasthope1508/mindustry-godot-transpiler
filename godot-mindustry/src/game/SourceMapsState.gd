@@ -346,6 +346,40 @@ static func source_maps_shuffle_mode_valid_state(mode_name: String, map_custom: 
 static func source_maps_shuffle_mode_next_state(chosen_map: Variant) -> Dictionary:
 	return {"next": chosen_map}
 
+
+# MapPreviewLoader.loadAsync(AssetManager, String,
+# Fi, TextureParameter) (MapPreviewLoader.java:
+# 25-33, N2774): sibling path and param.map
+# precomputed; super delegate descriptor, on throw
+# Log.err then queueNewPreview; no delete.
+static func source_map_preview_loader_load_async_state(manager: Variant, file_name: String, sibling_file: String, parameter: Variant, super_throws: bool, error: Variant, param_map: Variant) -> Dictionary:
+	var ops: Array = [["super_load_async", manager, file_name, sibling_file, parameter]]
+	var queued: bool = false
+	if super_throws:
+		ops.append(["log_err", error])
+		ops.append(["queue_new_preview", param_map])
+		queued = true
+	return {"ops": ops, "queued": queued}
+
+
+# MapPreviewLoader.loadSync(AssetManager, String,
+# Fi, TextureParameter) (MapPreviewLoader.java:
+# 36-48, N2774): super result precomputed; nested
+# catch chain -- super, else Log.err + Texture(file),
+# else Log.err + error.png descriptor verbatim.
+static func source_map_preview_loader_load_sync_state(manager: Variant, file_name: String, file: Variant, parameter: Variant, super_result: Variant, super_throws: bool, error: Variant, file_result: Variant, file_throws: bool, error2: Variant) -> Dictionary:
+	var ops: Array = [["super_load_sync", manager, file_name, file, parameter]]
+	if not super_throws:
+		return {"texture": super_result, "source": "super", "ops": ops}
+	ops.append(["log_err", error])
+	ops.append(["new_texture_file", file])
+	if not file_throws:
+		return {"texture": file_result, "source": "file", "ops": ops}
+	ops.append(["log_err", error2])
+	ops.append(["new_texture", "sprites/error.png"])
+	return {"texture": {"path": "sprites/error.png"}, "source": "error", "ops": ops}
+
+
 # MapPreviewLoader.getDependencies(String, Fi, TextureParameter) (N2629, MapPreviewLoader.java:51-52):
 #     public Seq<AssetDescriptor> getDependencies(String fileName, Fi file, TextureParameter parameter){
 #         return Seq.with(new AssetDescriptor<>("contentcreate", Content.class));

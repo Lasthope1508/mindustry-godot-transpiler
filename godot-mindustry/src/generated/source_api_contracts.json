@@ -134745,6 +134745,419 @@
       ],
       "runtime_proof": "/root/C08MapIOReadImageProof",
       "rule": "Source-backed MapIO.readImage(Pixmap, Tiles) state from MapIO.java."
+    },
+    "SourceUniverseState.source_universe_update_global_state": {
+      "status": "active",
+      "source_slice": "N2774",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "source_method": "Universe.updateGlobal()",
+      "params": [
+        {
+          "name": "planets",
+          "type": "Array",
+          "schema": "source_universe_update_global_state_input.planets"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "updated",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_universe_update_global_registration",
+        "test_all_c08_universe_update_global_input_evidence_is_exact",
+        "test_universe_update_global_state",
+        "test_reference_graph_and_actual_c08_universe_update_global"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateGlobalProof",
+      "rule": "Source-backed Universe.updateGlobal() state."
+    },
+    "SourceUniverseState.source_universe_update_planet_state": {
+      "status": "active",
+      "source_slice": "N2774",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "source_method": "Universe.updatePlanet(Planet)",
+      "params": [
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_universe_update_planet_state_input.planet_name"
+        },
+        {
+          "name": "parent_offset",
+          "type": "Array",
+          "schema": "source_universe_update_planet_state_input.parent_offset"
+        },
+        {
+          "name": "parent_present",
+          "type": "bool",
+          "schema": "source_universe_update_planet_state_input.parent_present"
+        },
+        {
+          "name": "parent_position",
+          "type": "Array",
+          "schema": "source_universe_update_planet_state_input.parent_position"
+        },
+        {
+          "name": "children",
+          "type": "Array",
+          "schema": "source_universe_update_planet_state_input.children"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "position",
+        "ops",
+        "children_updated"
+      ],
+      "tests": [
+        "test_c08_universe_update_planet_registration",
+        "test_all_c08_universe_update_planet_input_evidence_is_exact",
+        "test_universe_update_planet_state",
+        "test_reference_graph_and_actual_c08_universe_update_planet"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdatePlanetProof",
+      "rule": "Source-backed Universe.updatePlanet(Planet) state."
+    },
+    "SourceUniverseState.source_universe_update_launch_resources_state": {
+      "status": "active",
+      "source_slice": "N2774",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "source_method": "Universe.updateLaunchResources(ItemSeq)",
+      "params": [
+        {
+          "name": "stacks",
+          "type": "Variant",
+          "schema": "source_universe_update_launch_resources_state_input.stacks"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "last_launch_resources",
+        "settings_key",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_universe_update_launch_resources_registration",
+        "test_all_c08_universe_update_launch_resources_input_evidence_is_exact",
+        "test_universe_update_launch_resources_state",
+        "test_reference_graph_and_actual_c08_universe_update_launch_resources"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateLaunchResourcesProof",
+      "rule": "Source-backed Universe.updateLaunchResources(ItemSeq) state."
+    },
+    "SourceSaveIOState.source_save_preview_loader_load_async_state": {
+      "status": "active",
+      "source_slice": "N2774",
+      "java_source": "core/src/mindustry/io/SavePreviewLoader.java",
+      "source_method": "SavePreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter)",
+      "params": [
+        {
+          "name": "manager",
+          "type": "Variant",
+          "schema": "source_save_preview_loader_load_async_state_input.manager"
+        },
+        {
+          "name": "file_name",
+          "type": "String",
+          "schema": "source_save_preview_loader_load_async_state_input.file_name"
+        },
+        {
+          "name": "sibling_file",
+          "type": "String",
+          "schema": "source_save_preview_loader_load_async_state_input.sibling_file"
+        },
+        {
+          "name": "parameter",
+          "type": "Variant",
+          "schema": "source_save_preview_loader_load_async_state_input.parameter"
+        },
+        {
+          "name": "super_throws",
+          "type": "bool",
+          "schema": "source_save_preview_loader_load_async_state_input.super_throws"
+        },
+        {
+          "name": "error",
+          "type": "Variant",
+          "schema": "source_save_preview_loader_load_async_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "deleted"
+      ],
+      "tests": [
+        "test_c08_save_preview_loader_load_async_registration",
+        "test_all_c08_save_preview_loader_load_async_input_evidence_is_exact",
+        "test_save_preview_loader_load_async_state",
+        "test_reference_graph_and_actual_c08_save_preview_loader_load_async"
+      ],
+      "runtime_proof": "/root/C08SavePreviewLoaderLoadAsyncProof",
+      "rule": "Source-backed SavePreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter) state."
+    },
+    "SourceMapsState.source_map_preview_loader_load_async_state": {
+      "status": "active",
+      "source_slice": "N2774",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "source_method": "MapPreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter)",
+      "params": [
+        {
+          "name": "manager",
+          "type": "Variant",
+          "schema": "source_map_preview_loader_load_async_state_input.manager"
+        },
+        {
+          "name": "file_name",
+          "type": "String",
+          "schema": "source_map_preview_loader_load_async_state_input.file_name"
+        },
+        {
+          "name": "sibling_file",
+          "type": "String",
+          "schema": "source_map_preview_loader_load_async_state_input.sibling_file"
+        },
+        {
+          "name": "parameter",
+          "type": "Variant",
+          "schema": "source_map_preview_loader_load_async_state_input.parameter"
+        },
+        {
+          "name": "super_throws",
+          "type": "bool",
+          "schema": "source_map_preview_loader_load_async_state_input.super_throws"
+        },
+        {
+          "name": "error",
+          "type": "Variant",
+          "schema": "source_map_preview_loader_load_async_state_input.error"
+        },
+        {
+          "name": "param_map",
+          "type": "Variant",
+          "schema": "source_map_preview_loader_load_async_state_input.param_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "queued"
+      ],
+      "tests": [
+        "test_c08_map_preview_loader_load_async_registration",
+        "test_all_c08_map_preview_loader_load_async_input_evidence_is_exact",
+        "test_map_preview_loader_load_async_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_async"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadAsyncProof",
+      "rule": "Source-backed MapPreviewLoader.loadAsync(AssetManager, String, Fi, TextureParameter) state."
+    },
+    "SourceMapsState.source_map_preview_loader_load_sync_state": {
+      "status": "active",
+      "source_slice": "N2774",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "source_method": "MapPreviewLoader.loadSync(AssetManager, String, Fi, TextureParameter)",
+      "params": [
+        {
+          "name": "manager",
+          "type": "Variant",
+          "schema": "source_map_preview_loader_load_sync_state_input.manager"
+        },
+        {
+          "name": "file_name",
+          "type": "String",
+          "schema": "source_map_preview_loader_load_sync_state_input.file_name"
+        },
+        {
+          "name": "file",
+          "type": "Variant",
+          "schema": "source_map_preview_loader_load_sync_state_input.file"
+        },
+        {
+          "name": "parameter",
+          "type": "Variant",
+          "schema": "source_map_preview_loader_load_sync_state_input.parameter"
+        },
+        {
+          "name": "super_result",
+          "type": "Variant",
+          "schema": "source_map_preview_loader_load_sync_state_input.super_result"
+        },
+        {
+          "name": "super_throws",
+          "type": "bool",
+          "schema": "source_map_preview_loader_load_sync_state_input.super_throws"
+        },
+        {
+          "name": "error",
+          "type": "Variant",
+          "schema": "source_map_preview_loader_load_sync_state_input.error"
+        },
+        {
+          "name": "file_result",
+          "type": "Variant",
+          "schema": "source_map_preview_loader_load_sync_state_input.file_result"
+        },
+        {
+          "name": "file_throws",
+          "type": "bool",
+          "schema": "source_map_preview_loader_load_sync_state_input.file_throws"
+        },
+        {
+          "name": "error2",
+          "type": "Variant",
+          "schema": "source_map_preview_loader_load_sync_state_input.error2"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "texture",
+        "source",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_map_preview_loader_load_sync_registration",
+        "test_all_c08_map_preview_loader_load_sync_input_evidence_is_exact",
+        "test_map_preview_loader_load_sync_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_load_sync"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderLoadSyncProof",
+      "rule": "Source-backed MapPreviewLoader.loadSync(AssetManager, String, Fi, TextureParameter) state."
+    },
+    "SourceDataAssetState.source_data_asset_cache_load_state": {
+      "status": "active",
+      "source_slice": "N2774",
+      "java_source": "core/src/mindustry/mod/DataAssetCache.java",
+      "source_method": "DataAssetCache.load()",
+      "params": [
+        {
+          "name": "files",
+          "type": "Array",
+          "schema": "source_data_asset_cache_load_state_input.files"
+        },
+        {
+          "name": "hash_to_file",
+          "type": "Dictionary",
+          "schema": "source_data_asset_cache_load_state_input.hash_to_file"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "hash_to_file",
+        "loaded"
+      ],
+      "tests": [
+        "test_c08_data_asset_cache_load_registration",
+        "test_all_c08_data_asset_cache_load_input_evidence_is_exact",
+        "test_data_asset_cache_load_state",
+        "test_reference_graph_and_actual_c08_data_asset_cache_load"
+      ],
+      "runtime_proof": "/root/C08DataAssetCacheLoadProof",
+      "rule": "Source-backed DataAssetCache.load() state."
+    },
+    "SourceScriptsState.source_scripts_dispose_state": {
+      "status": "active",
+      "source_slice": "N2774",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "source_method": "Scripts.dispose()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_scripts_dispose_registration",
+        "test_all_c08_scripts_dispose_input_evidence_is_exact",
+        "test_scripts_dispose_state",
+        "test_reference_graph_and_actual_c08_scripts_dispose"
+      ],
+      "runtime_proof": "/root/C08ScriptsDisposeProof",
+      "rule": "Source-backed Scripts.dispose() state."
+    },
+    "SourceModsState.source_mods_load_sync_state": {
+      "status": "active",
+      "source_slice": "N2774",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.loadSync()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_mods_load_sync_registration",
+        "test_all_c08_mods_load_sync_input_evidence_is_exact",
+        "test_mods_load_sync_state",
+        "test_reference_graph_and_actual_c08_mods_load_sync"
+      ],
+      "runtime_proof": "/root/C08ModsLoadSyncProof",
+      "rule": "Source-backed Mods.loadSync() state."
+    },
+    "SourceModsState.source_loaded_mod_dispose_state": {
+      "status": "active",
+      "source_slice": "N2774",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.LoadedMod.dispose()",
+      "params": [
+        {
+          "name": "icon_texture",
+          "type": "Variant",
+          "schema": "source_loaded_mod_dispose_state_input.icon_texture"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon_texture",
+        "ops",
+        "disposed"
+      ],
+      "tests": [
+        "test_c08_loaded_mod_dispose_registration",
+        "test_all_c08_loaded_mod_dispose_input_evidence_is_exact",
+        "test_loaded_mod_dispose_state",
+        "test_reference_graph_and_actual_c08_loaded_mod_dispose"
+      ],
+      "runtime_proof": "/root/C08LoadedModDisposeProof",
+      "rule": "Source-backed Mods.LoadedMod.dispose() state."
+    },
+    "SourceSchematicState.source_schematics_load_sync_state": {
+      "status": "active",
+      "source_slice": "N2774",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.loadSync()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_schematics_load_sync_registration",
+        "test_all_c08_schematics_load_sync_input_evidence_is_exact",
+        "test_schematics_load_sync_state",
+        "test_reference_graph_and_actual_c08_schematics_load_sync"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadSyncProof",
+      "rule": "Source-backed Schematics.loadSync() state."
+    },
+    "SourceGameHeadlessState.source_control_load_sync_state": {
+      "status": "active",
+      "source_slice": "N2774",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.loadSync()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_control_load_sync_registration",
+        "test_all_c08_control_load_sync_input_evidence_is_exact",
+        "test_control_load_sync_state",
+        "test_reference_graph_and_actual_c08_control_load_sync"
+      ],
+      "runtime_proof": "/root/C08ControlLoadSyncProof",
+      "rule": "Source-backed Control.loadSync() state."
     }
   },
   "policy": {

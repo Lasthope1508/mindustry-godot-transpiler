@@ -77,6 +77,13 @@ static func source_control_place_land_build_state(build: Dictionary) -> Dictiona
 		["place_effect", build.get("x"), build.get("y"), build.get("block_size")],
 	]}
 
+
+# Control.loadSync() (Control.java:345-347, N2774):
+# single createPlayer() delegate descriptor.
+static func source_control_load_sync_state() -> Dictionary:
+	return {"ops": [["create_player"]]}
+
+
 # Control.checkAutoUnlocks() (Control.java:350-358,
 # N2750): Frame: net_client is the precomputed
 # Net.client() bool (callee body not quoted); node

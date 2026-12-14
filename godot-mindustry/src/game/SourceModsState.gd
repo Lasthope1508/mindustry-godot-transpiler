@@ -137,6 +137,13 @@ static func source_mods_wait_for_main_state(run_throws: bool, interrupted: bool)
 		return {"ops": [["post_run"]], "throws": false, "blocked": true}
 	return {"ops": [["post_run"], ["count_down"]], "throws": interrupted, "blocked": false}
 
+
+# Mods.loadSync() (Mods.java:430-432, N2774): single
+# loadIcons() delegate descriptor.
+static func source_mods_load_sync_state() -> Dictionary:
+	return {"ops": [["load_icons"]]}
+
+
 # Mods.getPage(Fi) (N2651, Mods.java:434-441):
 #     private PageType getPage(Fi file){
 #         String path = file.path();
@@ -926,6 +933,16 @@ static func source_loaded_mod_is_outdated_state(min_major: int, is_java: bool, l
 # callee is NOT ported here.)
 static func source_loaded_mod_get_min_major_state(min_major: int) -> Dictionary:
 	return {"min_major": min_major}
+
+
+
+# Mods.LoadedMod.dispose() (Mods.java:1347-1352,
+# N2774): inner-class dispose; dispose + null only
+# when iconTexture present, null is a no-op.
+static func source_loaded_mod_dispose_state(icon_texture: Variant) -> Dictionary:
+	if icon_texture == null:
+		return {"icon_texture": null, "ops": [], "disposed": false}
+	return {"icon_texture": null, "ops": [["icon_texture_dispose"]], "disposed": true}
 
 
 # LoadedMod.getSteamID() — Mods.java:1355-1357:
