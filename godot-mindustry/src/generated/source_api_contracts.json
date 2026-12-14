@@ -134648,6 +134648,103 @@
       ],
       "runtime_proof": "/root/C08DataManagerLoadProof",
       "rule": "Source-backed DataManager.load(Seq<DataAsset>) state."
+    },
+    "SourceTypeIOState.source_map_io_generate_preview_map_state": {
+      "status": "active",
+      "source_slice": "N2773",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "source_method": "MapIO.generatePreview(Map)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_map_io_generate_preview_map_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_map_io_generate_preview_map_state_input.height"
+        },
+        {
+          "name": "version",
+          "type": "int",
+          "schema": "source_map_io_generate_preview_map_state_input.version"
+        },
+        {
+          "name": "save_writer_present",
+          "type": "bool",
+          "schema": "source_map_io_generate_preview_map_state_input.save_writer_present"
+        },
+        {
+          "name": "events",
+          "type": "Array",
+          "schema": "source_map_io_generate_preview_map_state_input.events"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "throws",
+        "message",
+        "ops",
+        "spawns",
+        "teams",
+        "pixmap"
+      ],
+      "tests": [
+        "test_c08_map_io_generate_preview_map_registration",
+        "test_all_c08_map_io_generate_preview_map_input_evidence_is_exact",
+        "test_map_io_generate_preview_map_state",
+        "test_reference_graph_and_actual_c08_map_io_generate_preview_map"
+      ],
+      "runtime_proof": "/root/C08MapIOGeneratePreviewMapProof",
+      "rule": "Source-backed MapIO.generatePreview(Map) state from MapIO.java."
+    },
+    "SourceTypeIOState.source_map_io_read_image_state": {
+      "status": "active",
+      "source_slice": "N2773",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "source_method": "MapIO.readImage(Pixmap, Tiles)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_map_io_read_image_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_map_io_read_image_state_input.height"
+        },
+        {
+          "name": "pixels",
+          "type": "Array",
+          "schema": "source_map_io_read_image_state_input.pixels"
+        },
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_map_io_read_image_state_input.tiles"
+        },
+        {
+          "name": "block_by_color",
+          "type": "Dictionary",
+          "schema": "source_map_io_read_image_state_input.block_by_color"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "tiles",
+        "visited"
+      ],
+      "tests": [
+        "test_c08_map_io_read_image_registration",
+        "test_all_c08_map_io_read_image_input_evidence_is_exact",
+        "test_map_io_read_image_state",
+        "test_reference_graph_and_actual_c08_map_io_read_image"
+      ],
+      "runtime_proof": "/root/C08MapIOReadImageProof",
+      "rule": "Source-backed MapIO.readImage(Pixmap, Tiles) state from MapIO.java."
     }
   },
   "policy": {

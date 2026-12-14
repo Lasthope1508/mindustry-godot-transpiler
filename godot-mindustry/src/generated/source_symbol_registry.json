@@ -291705,6 +291705,310 @@
         "test_reference_graph_and_actual_c08_data_manager_load"
       ],
       "runtime_proof": "/root/C08DataManagerLoadProof"
+    },
+    "source_map_io_generate_preview_map_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_generate_preview_map_state",
+      "godot_symbol": "source_map_io_generate_preview_map_state_input.width",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.generatePreview(Map)",
+      "java_expr": "            Pixmap floors = new Pixmap(map.width, map.height);",
+      "rule": "Map width; floors/walls pixmap descriptor width.",
+      "tests": [
+        "test_c08_map_io_generate_preview_map_registration",
+        "test_all_c08_map_io_generate_preview_map_input_evidence_is_exact",
+        "test_map_io_generate_preview_map_state",
+        "test_reference_graph_and_actual_c08_map_io_generate_preview_map"
+      ],
+      "runtime_proof": "/root/C08MapIOGeneratePreviewMapProof"
+    },
+    "source_map_io_generate_preview_map_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_generate_preview_map_state",
+      "godot_symbol": "source_map_io_generate_preview_map_state_input.height",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.generatePreview(Map)",
+      "java_expr": "            Pixmap floors = new Pixmap(map.width, map.height);",
+      "rule": "Map height; y-flip uses height - 1 - y.",
+      "tests": [
+        "test_c08_map_io_generate_preview_map_registration",
+        "test_all_c08_map_io_generate_preview_map_input_evidence_is_exact",
+        "test_map_io_generate_preview_map_state",
+        "test_reference_graph_and_actual_c08_map_io_generate_preview_map"
+      ],
+      "runtime_proof": "/root/C08MapIOGeneratePreviewMapProof"
+    },
+    "source_map_io_generate_preview_map_state_input.version": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_generate_preview_map_state",
+      "godot_symbol": "source_map_io_generate_preview_map_state_input.version",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.generatePreview(Map)",
+      "java_expr": "            int version = stream.readInt();",
+      "rule": "Save version int read from stream, precomputed; drives skipChunk branches and unknown-version message.",
+      "tests": [
+        "test_c08_map_io_generate_preview_map_registration",
+        "test_all_c08_map_io_generate_preview_map_input_evidence_is_exact",
+        "test_map_io_generate_preview_map_state",
+        "test_reference_graph_and_actual_c08_map_io_generate_preview_map"
+      ],
+      "runtime_proof": "/root/C08MapIOGeneratePreviewMapProof"
+    },
+    "source_map_io_generate_preview_map_state_input.save_writer_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_generate_preview_map_state",
+      "godot_symbol": "source_map_io_generate_preview_map_state_input.save_writer_present",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.generatePreview(Map)",
+      "java_expr": "            SaveVersion ver = SaveIO.getSaveWriter(version);",
+      "rule": "Whether getSaveWriter(version) returned non-null, precomputed.",
+      "tests": [
+        "test_c08_map_io_generate_preview_map_registration",
+        "test_all_c08_map_io_generate_preview_map_input_evidence_is_exact",
+        "test_map_io_generate_preview_map_state",
+        "test_reference_graph_and_actual_c08_map_io_generate_preview_map"
+      ],
+      "runtime_proof": "/root/C08MapIOGeneratePreviewMapProof"
+    },
+    "source_map_io_generate_preview_map_state_input.events": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_generate_preview_map_state",
+      "godot_symbol": "source_map_io_generate_preview_map_state_input.events",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.generatePreview(Map)",
+      "java_expr": "            ver.readRegion(\"preview_map\", stream, counter, in -> ver.readMap(in, new WorldContext(){",
+      "rule": "Per-tile callback events in read order (create/set_block/building/tile_data) with colorFor/minimapColor/team-color results precomputed; CachedTile/WorldContext anonymous bodies not ported.",
+      "tests": [
+        "test_c08_map_io_generate_preview_map_registration",
+        "test_all_c08_map_io_generate_preview_map_input_evidence_is_exact",
+        "test_map_io_generate_preview_map_state",
+        "test_reference_graph_and_actual_c08_map_io_generate_preview_map"
+      ],
+      "runtime_proof": "/root/C08MapIOGeneratePreviewMapProof"
+    },
+    "source_map_io_generate_preview_map_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_generate_preview_map_state",
+      "godot_symbol": "source_map_io_generate_preview_map_state_result.throws",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.generatePreview(Map)",
+      "java_expr": "            if(ver == null) throw new IOException(\"Unknown save version: \" + version + \". Are you trying to load a save from a newer version?\");",
+      "rule": "True on unknown save version.",
+      "tests": [
+        "test_c08_map_io_generate_preview_map_registration",
+        "test_all_c08_map_io_generate_preview_map_input_evidence_is_exact",
+        "test_map_io_generate_preview_map_state",
+        "test_reference_graph_and_actual_c08_map_io_generate_preview_map"
+      ],
+      "runtime_proof": "/root/C08MapIOGeneratePreviewMapProof"
+    },
+    "source_map_io_generate_preview_map_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_generate_preview_map_state",
+      "godot_symbol": "source_map_io_generate_preview_map_state_result.message",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.generatePreview(Map)",
+      "java_expr": "            if(ver == null) throw new IOException(\"Unknown save version: \" + version + \". Are you trying to load a save from a newer version?\");",
+      "rule": "Unknown-version IOException message built in GD verbatim, empty on success.",
+      "tests": [
+        "test_c08_map_io_generate_preview_map_registration",
+        "test_all_c08_map_io_generate_preview_map_input_evidence_is_exact",
+        "test_map_io_generate_preview_map_state",
+        "test_reference_graph_and_actual_c08_map_io_generate_preview_map"
+      ],
+      "runtime_proof": "/root/C08MapIOGeneratePreviewMapProof"
+    },
+    "source_map_io_generate_preview_map_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_generate_preview_map_state",
+      "godot_symbol": "source_map_io_generate_preview_map_state_result.ops",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.generatePreview(Map)",
+      "java_expr": "            ver.readRegion(\"meta\", stream, counter, ver::readStringMap);",
+      "rule": "Descriptor ops in Java order: read_header, meta region, version skipChunk, content region, preview_map region, draw/dispose, finally set_temporary_mapper_null.",
+      "tests": [
+        "test_c08_map_io_generate_preview_map_registration",
+        "test_all_c08_map_io_generate_preview_map_input_evidence_is_exact",
+        "test_map_io_generate_preview_map_state",
+        "test_reference_graph_and_actual_c08_map_io_generate_preview_map"
+      ],
+      "runtime_proof": "/root/C08MapIOGeneratePreviewMapProof"
+    },
+    "source_map_io_generate_preview_map_state_result.spawns": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_generate_preview_map_state",
+      "godot_symbol": "source_map_io_generate_preview_map_state_result.spawns",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.generatePreview(Map)",
+      "java_expr": "                        map.spawns ++;",
+      "rule": "Spawn overlay count after reset to 0.",
+      "tests": [
+        "test_c08_map_io_generate_preview_map_registration",
+        "test_all_c08_map_io_generate_preview_map_input_evidence_is_exact",
+        "test_map_io_generate_preview_map_state",
+        "test_reference_graph_and_actual_c08_map_io_generate_preview_map"
+      ],
+      "runtime_proof": "/root/C08MapIOGeneratePreviewMapProof"
+    },
+    "source_map_io_generate_preview_map_state_result.teams": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_generate_preview_map_state",
+      "godot_symbol": "source_map_io_generate_preview_map_state_result.teams",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.generatePreview(Map)",
+      "java_expr": "                            map.teams.add(tile.build.team.id);",
+      "rule": "Core team ids added after teams.clear(), IntSet dedupe.",
+      "tests": [
+        "test_c08_map_io_generate_preview_map_registration",
+        "test_all_c08_map_io_generate_preview_map_input_evidence_is_exact",
+        "test_map_io_generate_preview_map_state",
+        "test_reference_graph_and_actual_c08_map_io_generate_preview_map"
+      ],
+      "runtime_proof": "/root/C08MapIOGeneratePreviewMapProof"
+    },
+    "source_map_io_generate_preview_map_state_result.pixmap": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_generate_preview_map_state",
+      "godot_symbol": "source_map_io_generate_preview_map_state_result.pixmap",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.generatePreview(Map)",
+      "java_expr": "            floors.draw(walls, true);",
+      "rule": "Floors pixmap descriptor {width,height,pixels} after walls drawn over, y-flipped rows; empty on throw.",
+      "tests": [
+        "test_c08_map_io_generate_preview_map_registration",
+        "test_all_c08_map_io_generate_preview_map_input_evidence_is_exact",
+        "test_map_io_generate_preview_map_state",
+        "test_reference_graph_and_actual_c08_map_io_generate_preview_map"
+      ],
+      "runtime_proof": "/root/C08MapIOGeneratePreviewMapProof"
+    },
+    "source_map_io_read_image_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_read_image_state",
+      "godot_symbol": "source_map_io_read_image_state_input.width",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.readImage(Pixmap, Tiles)",
+      "java_expr": "            int color = pixmap.get(tile.x, pixmap.height - 1 - tile.y);",
+      "rule": "Pixmap width for flat pixel grid indexing.",
+      "tests": [
+        "test_c08_map_io_read_image_registration",
+        "test_all_c08_map_io_read_image_input_evidence_is_exact",
+        "test_map_io_read_image_state",
+        "test_reference_graph_and_actual_c08_map_io_read_image"
+      ],
+      "runtime_proof": "/root/C08MapIOReadImageProof"
+    },
+    "source_map_io_read_image_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_read_image_state",
+      "godot_symbol": "source_map_io_read_image_state_input.height",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.readImage(Pixmap, Tiles)",
+      "java_expr": "            int color = pixmap.get(tile.x, pixmap.height - 1 - tile.y);",
+      "rule": "Pixmap height; y-flip get uses height - 1 - y.",
+      "tests": [
+        "test_c08_map_io_read_image_registration",
+        "test_all_c08_map_io_read_image_input_evidence_is_exact",
+        "test_map_io_read_image_state",
+        "test_reference_graph_and_actual_c08_map_io_read_image"
+      ],
+      "runtime_proof": "/root/C08MapIOReadImageProof"
+    },
+    "source_map_io_read_image_state_input.pixels": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_read_image_state",
+      "godot_symbol": "source_map_io_read_image_state_input.pixels",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.readImage(Pixmap, Tiles)",
+      "java_expr": "            int color = pixmap.get(tile.x, pixmap.height - 1 - tile.y);",
+      "rule": "Pixmap descriptor flat int color grid, rows top-first.",
+      "tests": [
+        "test_c08_map_io_read_image_registration",
+        "test_all_c08_map_io_read_image_input_evidence_is_exact",
+        "test_map_io_read_image_state",
+        "test_reference_graph_and_actual_c08_map_io_read_image"
+      ],
+      "runtime_proof": "/root/C08MapIOReadImageProof"
+    },
+    "source_map_io_read_image_state_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_read_image_state",
+      "godot_symbol": "source_map_io_read_image_state_input.tiles",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.readImage(Pixmap, Tiles)",
+      "java_expr": "        for(Tile tile : tiles){",
+      "rule": "Tile descriptors {x,y,floor} in Tiles iteration order; input not mutated.",
+      "tests": [
+        "test_c08_map_io_read_image_registration",
+        "test_all_c08_map_io_read_image_input_evidence_is_exact",
+        "test_map_io_read_image_state",
+        "test_reference_graph_and_actual_c08_map_io_read_image"
+      ],
+      "runtime_proof": "/root/C08MapIOReadImageProof"
+    },
+    "source_map_io_read_image_state_input.block_by_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_read_image_state",
+      "godot_symbol": "source_map_io_read_image_state_input.block_by_color",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.readImage(Pixmap, Tiles)",
+      "java_expr": "            Block block = ColorMapper.get(color);",
+      "rule": "ColorMapper.get result precomputed per color: {name,has_building,is_overlay,is_floor,is_multiblock}.",
+      "tests": [
+        "test_c08_map_io_read_image_registration",
+        "test_all_c08_map_io_read_image_input_evidence_is_exact",
+        "test_map_io_read_image_state",
+        "test_reference_graph_and_actual_c08_map_io_read_image"
+      ],
+      "runtime_proof": "/root/C08MapIOReadImageProof"
+    },
+    "source_map_io_read_image_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_read_image_state",
+      "godot_symbol": "source_map_io_read_image_state_result.ops",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.readImage(Pixmap, Tiles)",
+      "java_expr": "                tile.setOverlay(block.asFloor());",
+      "rule": "set_overlay/set_floor/set_block descriptor ops in Java order, multiblock carries team derelict rotation 0, stone defaults appended in second pass.",
+      "tests": [
+        "test_c08_map_io_read_image_registration",
+        "test_all_c08_map_io_read_image_input_evidence_is_exact",
+        "test_map_io_read_image_state",
+        "test_reference_graph_and_actual_c08_map_io_read_image"
+      ],
+      "runtime_proof": "/root/C08MapIOReadImageProof"
+    },
+    "source_map_io_read_image_state_result.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_read_image_state",
+      "godot_symbol": "source_map_io_read_image_state_result.tiles",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.readImage(Pixmap, Tiles)",
+      "java_expr": "                tile.setFloor((Floor)Blocks.stone);",
+      "rule": "Result tile descriptors with floor after setFloor/stone-default; input not mutated.",
+      "tests": [
+        "test_c08_map_io_read_image_registration",
+        "test_all_c08_map_io_read_image_input_evidence_is_exact",
+        "test_map_io_read_image_state",
+        "test_reference_graph_and_actual_c08_map_io_read_image"
+      ],
+      "runtime_proof": "/root/C08MapIOReadImageProof"
+    },
+    "source_map_io_read_image_state_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_map_io_read_image_state",
+      "godot_symbol": "source_map_io_read_image_state_result.visited",
+      "java_source": "core/src/mindustry/io/MapIO.java",
+      "java_method": "MapIO.readImage(Pixmap, Tiles)",
+      "java_expr": "        for(Tile tile : tiles){",
+      "rule": "Visited [x,y,color] triples in Tiles order with y-flip color.",
+      "tests": [
+        "test_c08_map_io_read_image_registration",
+        "test_all_c08_map_io_read_image_input_evidence_is_exact",
+        "test_map_io_read_image_state",
+        "test_reference_graph_and_actual_c08_map_io_read_image"
+      ],
+      "runtime_proof": "/root/C08MapIOReadImageProof"
     }
   },
   "version": 1

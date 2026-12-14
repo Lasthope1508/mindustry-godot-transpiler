@@ -1978,6 +1978,83 @@ static func source_map_io_load_map_state(file: String) -> Dictionary:
 static func source_map_io_load_map_context_state(file: String, context: Variant) -> Dictionary:
 	return {"ops": [{"op": "save_io_load", "file": file, "context": context}]}
 
+# MapIO.generatePreview(Map) (N2773,
+# MapIO.java:73-188): spawns/teams reset first, then
+# stream header/version/region descriptor ops;
+# unknown version builds the throw message verbatim.
+# CachedTile/WorldContext anonymous bodies are not
+# ported: per-tile callback results arrive precomputed
+# as events (create/set_block/building/tile_data) and
+# GD applies the Java branch conditions, spawn/team
+# bookkeeping and y-flip grid arithmetic verbatim.
+# Pixmap-frame confirmed by main thread at numbering
+# 2026-12-14 (B4 N2761 precedent).
+static func source_map_io_generate_preview_map_state(width: int, height: int, version: int, save_writer_present: bool, events: Array) -> Dictionary:
+	var spawns: int = 0
+	var teams: Array = []
+	var ops: Array = ["read_header"]
+	if not save_writer_present:
+		ops.append("set_temporary_mapper_null")
+		return {"throws": true, "message": "Unknown save version: " + str(version) + ". Are you trying to load a save from a newer version?", "ops": ops, "spawns": spawns, "teams": teams, "pixmap": {}}
+	ops.append("read_region:meta")
+	var floors: Array = []
+	var walls: Array = []
+	floors.resize(width * height)
+	walls.resize(width * height)
+	for i in range(floors.size()):
+		floors[i] = 0
+		walls[i] = 0
+	var black: int = 255
+	var shade: int = 127 << 24
+	if version >= 12:
+		ops.append("skip_chunk")
+	ops.append("read_region:content")
+	if version == 11:
+		ops.append("skip_chunk")
+	ops.append("read_region:preview_map")
+	for event in events:
+		var x: int = int(event.get("x", 0))
+		var y: int = int(event.get("y", 0))
+		var kind: String = str(event.get("kind", ""))
+		if kind == "create":
+			if int(event.get("overlay_id", 0)) != 0:
+				floors[x + (height - 1 - y) * width] = int(event.get("overlay_color", 0))
+			else:
+				floors[x + (height - 1 - y) * width] = int(event.get("floor_color", 0))
+			if event.get("overlay_is_spawn", false):
+				spawns += 1
+		elif kind == "set_block":
+			var c: int = int(event.get("color", 0))
+			if c != black:
+				walls[x + (height - 1 - y) * width] = c
+				if height - y < height:
+					floors[x + (height - y) * width] = shade
+		elif kind == "building":
+			var size: int = int(event.get("size", 1))
+			var offset: int = -(size - 1) / 2
+			for dx in range(size):
+				for dy in range(size):
+					var drawx: int = x + dx + offset
+					var drawy: int = y + dy + offset
+					if drawx >= 0 and drawx < width and drawy >= 0 and drawy < height:
+						walls[drawx + (height - 1 - drawy) * width] = int(event.get("team_color", 0))
+			if event.get("is_core", false) and not teams.has(int(event.get("team_id", 0))):
+				teams.append(int(event.get("team_id", 0)))
+		elif kind == "tile_data":
+			if not event.get("block_synthetic", false) and not event.get("block_is_air", false):
+				if int(event.get("block_minimap_color", 0)) != 0:
+					walls[x + (height - 1 - y) * width] = int(event.get("block_minimap_color", 0))
+			elif not event.get("has_overlay", false) and event.get("block_is_air", false):
+				if int(event.get("floor_minimap_color", 0)) != 0:
+					floors[x + (height - 1 - y) * width] = int(event.get("floor_minimap_color", 0))
+	for i in range(floors.size()):
+		if int(walls[i]) != 0:
+			floors[i] = walls[i]
+	ops.append("draw_walls")
+	ops.append("dispose_walls")
+	ops.append("set_temporary_mapper_null")
+	return {"throws": false, "message": "", "ops": ops, "spawns": spawns, "teams": teams, "pixmap": {"width": width, "height": height, "pixels": floors}}
+
 # MapIO.generatePreview(Tiles) (N2761,
 # MapIO.java:190-206): pixmap descriptor grid of int
 # colors; minimapColor/colorFor results precomputed
@@ -2047,3 +2124,39 @@ static func source_map_io_write_image_state(width: int, height: int, tiles: Arra
 		var color: int = int(tile.get("block_map_color", 0)) if tile.get("block_has_color", false) and not tile.get("block_has_building", false) else int(tile.get("floor_map_color", 0))
 		pixels[int(tile.get("x", 0)) + (height - 1 - int(tile.get("y", 0))) * width] = color
 	return {"pixmap": {"width": width, "height": height, "pixels": pixels}, "visited": visited}
+
+# MapIO.readImage(Pixmap, Tiles) (N2773,
+# MapIO.java:226-251): pixmap descriptor grid plus
+# ColorMapper.get result precomputed per color; GD
+# applies the hasBuilding skip and the overlay/floor/
+# multiblock/block branches verbatim in Tiles order,
+# y-flip color get, then the stone-default second
+# pass. Pixmap-frame confirmed by main thread at
+# numbering 2026-12-14 (B4 N2761 precedent).
+static func source_map_io_read_image_state(width: int, height: int, pixels: Array, tiles: Array, block_by_color: Dictionary) -> Dictionary:
+	var ops: Array = []
+	var visited: Array = []
+	var out_tiles: Array = []
+	for tile in tiles:
+		var x: int = int(tile.get("x", 0))
+		var y: int = int(tile.get("y", 0))
+		var color: int = int(pixels[x + (height - 1 - y) * width])
+		visited.append([x, y, color])
+		var block: Dictionary = block_by_color.get(color, {})
+		var out_tile: Dictionary = tile.duplicate()
+		if not block.get("has_building", false):
+			if block.get("is_overlay", false):
+				ops.append({"op": "set_overlay", "x": x, "y": y, "block": str(block.get("name", ""))})
+			elif block.get("is_floor", false):
+				ops.append({"op": "set_floor", "x": x, "y": y, "block": str(block.get("name", ""))})
+				out_tile["floor"] = str(block.get("name", ""))
+			elif block.get("is_multiblock", false):
+				ops.append({"op": "set_block", "x": x, "y": y, "block": str(block.get("name", "")), "team": "derelict", "rotation": 0})
+			else:
+				ops.append({"op": "set_block", "x": x, "y": y, "block": str(block.get("name", ""))})
+		out_tiles.append(out_tile)
+	for out_tile in out_tiles:
+		if str(out_tile.get("floor", "")) == "air":
+			out_tile["floor"] = "stone"
+			ops.append({"op": "set_floor", "x": int(out_tile.get("x", 0)), "y": int(out_tile.get("y", 0)), "block": "stone"})
+	return {"ops": ops, "tiles": out_tiles, "visited": visited}
