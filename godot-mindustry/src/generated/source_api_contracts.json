@@ -136732,6 +136732,202 @@
       ],
       "runtime_proof": "/root/C08UniverseLoadProof",
       "rule": "Source-backed Universe.load() state."
+    },
+    "SourceSaveIOState.source_save_version_read_state": {
+      "status": "active",
+      "source_slice": "N2778",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "source_method": "SaveVersion.read(DataInputStream, CounterInputStream, WorldContext)",
+      "params": [
+        {
+          "name": "version",
+          "type": "int",
+          "schema": "source_save_version_read_state_input.version"
+        },
+        {
+          "name": "context",
+          "type": "Variant",
+          "schema": "source_save_version_read_state_input.context"
+        },
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_save_version_read_state_input.throws_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_save_version_read_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "mapper_cleared",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_save_version_read_registration",
+        "test_all_c08_save_version_read_input_evidence_is_exact",
+        "test_save_version_read_state",
+        "test_reference_graph_and_actual_c08_save_version_read"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadProof",
+      "rule": "Source-backed SaveVersion.read(DataInputStream, CounterInputStream, WorldContext) state."
+    },
+    "SourceSaveIOState.source_save_version_write_state": {
+      "status": "active",
+      "source_slice": "N2778",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "source_method": "SaveVersion.write(DataOutputStream, SaveOptions)",
+      "params": [
+        {
+          "name": "extra_tags",
+          "type": "Variant",
+          "schema": "source_save_version_write_state_input.extra_tags"
+        },
+        {
+          "name": "embed_assets",
+          "type": "bool",
+          "schema": "source_save_version_write_state_input.embed_assets"
+        },
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_save_version_write_state_input.throws_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_save_version_write_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_save_version_write_registration",
+        "test_all_c08_save_version_write_input_evidence_is_exact",
+        "test_save_version_write_state",
+        "test_reference_graph_and_actual_c08_save_version_write"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteProof",
+      "rule": "Source-backed SaveVersion.write(DataOutputStream, SaveOptions) state."
+    },
+    "SourceSaveIOState.source_save_version_write_custom_chunks_state": {
+      "status": "active",
+      "source_slice": "N2778",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "source_method": "SaveVersion.writeCustomChunks(DataOutput, boolean)",
+      "params": [
+        {
+          "name": "chunks",
+          "type": "Array",
+          "schema": "source_save_version_write_custom_chunks_state_input.chunks"
+        },
+        {
+          "name": "net",
+          "type": "bool",
+          "schema": "source_save_version_write_custom_chunks_state_input.net"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "selected",
+        "count"
+      ],
+      "tests": [
+        "test_c08_save_version_write_custom_chunks_registration",
+        "test_all_c08_save_version_write_custom_chunks_input_evidence_is_exact",
+        "test_save_version_write_custom_chunks_state",
+        "test_reference_graph_and_actual_c08_save_version_write_custom_chunks"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteCustomChunksProof",
+      "rule": "Source-backed SaveVersion.writeCustomChunks(DataOutput, boolean) state."
+    },
+    "SourceSaveIOState.source_save_version_read_custom_chunks_state": {
+      "status": "active",
+      "source_slice": "N2778",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "source_method": "SaveVersion.readCustomChunks(DataInput)",
+      "params": [
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_save_version_read_custom_chunks_state_input.entries"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "read_names",
+        "skipped_names"
+      ],
+      "tests": [
+        "test_c08_save_version_read_custom_chunks_registration",
+        "test_all_c08_save_version_read_custom_chunks_input_evidence_is_exact",
+        "test_save_version_read_custom_chunks_state",
+        "test_reference_graph_and_actual_c08_save_version_read_custom_chunks"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadCustomChunksProof",
+      "rule": "Source-backed SaveVersion.readCustomChunks(DataInput) state."
+    },
+    "SourceSaveIOState.source_save_version_write_markers_state": {
+      "status": "active",
+      "source_slice": "N2778",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "source_method": "SaveVersion.writeMarkers(DataOutput)",
+      "params": [
+        {
+          "name": "markers",
+          "type": "Variant",
+          "schema": "source_save_version_write_markers_state_input.markers"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "markers"
+      ],
+      "tests": [
+        "test_c08_save_version_write_markers_registration",
+        "test_all_c08_save_version_write_markers_input_evidence_is_exact",
+        "test_save_version_write_markers_state",
+        "test_reference_graph_and_actual_c08_save_version_write_markers"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMarkersProof",
+      "rule": "Source-backed SaveVersion.writeMarkers(DataOutput) state."
+    },
+    "SourceSaveIOState.source_save_version_read_markers_state": {
+      "status": "active",
+      "source_slice": "N2778",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "source_method": "SaveVersion.readMarkers(DataInput)",
+      "params": [
+        {
+          "name": "markers",
+          "type": "Variant",
+          "schema": "source_save_version_read_markers_state_input.markers"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "markers"
+      ],
+      "tests": [
+        "test_c08_save_version_read_markers_registration",
+        "test_all_c08_save_version_read_markers_input_evidence_is_exact",
+        "test_save_version_read_markers_state",
+        "test_reference_graph_and_actual_c08_save_version_read_markers"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMarkersProof",
+      "rule": "Source-backed SaveVersion.readMarkers(DataInput) state."
     }
   },
   "policy": {

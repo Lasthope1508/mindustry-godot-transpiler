@@ -352681,6 +352681,414 @@
       },
       "runtime_proof": "/root/C08UniverseLoadProof",
       "rule": "Source-backed Universe.load() state."
+    },
+    "source_save_version_read_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_state",
+      "source_slice": "N2778",
+      "keys": {
+        "version": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        if(version >= 12) readRegion(\"patches\", stream, counter, this::readDataPatches);",
+          "rule": "Version field; patches region only when >= 12, markers only when >= 8.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_state"
+          ]
+        },
+        "context": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        readRegion(\"meta\", stream, counter, in -> readMeta(in, context));",
+          "rule": "WorldContext argument descriptor; identity into meta/map region ops.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_state"
+          ]
+        },
+        "throws_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            readRegion(\"content\", stream, counter, this::readContentHeader);",
+          "rule": "Region name whose readRegion callee throws precomputed; empty when none.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            readRegion(\"content\", stream, counter, this::readContentHeader);",
+          "rule": "IOException descriptor precomputed; passed through on throw.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadProof",
+      "rule": "Source-backed SaveVersion.read(DataInputStream, CounterInputStream, WorldContext) state."
+    },
+    "source_save_version_read_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_state",
+      "source_slice": "N2778",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        readRegion(\"meta\", stream, counter, in -> readMeta(in, context));",
+          "rule": "read_region ops in Java order plus set_temporary_mapper null in finally.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_state"
+          ]
+        },
+        "mapper_cleared": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        }finally{",
+          "rule": "True when finally ran (success or throw inside try); false on meta/patches throw.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            readRegion(\"content\", stream, counter, this::readContentHeader);",
+          "rule": "Precomputed error on throw, empty string on success.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            readRegion(\"custom\", stream, counter, this::readCustomChunks);",
+          "rule": "True when every region read without throw.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadProof",
+      "rule": "Source-backed SaveVersion.read(DataInputStream, CounterInputStream, WorldContext) state."
+    },
+    "source_save_version_write_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_write_state",
+      "source_slice": "N2778",
+      "keys": {
+        "extra_tags": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        writeRegion(\"meta\", stream, out -> writeMeta(out, options.extraTags));",
+          "rule": "SaveOptions.extraTags descriptor; identity into meta region op.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_state"
+          ]
+        },
+        "embed_assets": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        writeRegion(\"patches\", stream, out -> writeDataPatches(out, options.embedAssets));",
+          "rule": "SaveOptions.embedAssets flag into patches region op.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_state"
+          ]
+        },
+        "throws_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        writeRegion(\"content\", stream, this::writeContentHeader);",
+          "rule": "Region name whose writeRegion callee throws precomputed; empty when none.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        writeRegion(\"content\", stream, this::writeContentHeader);",
+          "rule": "IOException descriptor precomputed; passed through on throw.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionWriteProof",
+      "rule": "Source-backed SaveVersion.write(DataOutputStream, SaveOptions) state."
+    },
+    "source_save_version_write_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_write_state",
+      "source_slice": "N2778",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        writeRegion(\"meta\", stream, out -> writeMeta(out, options.extraTags));",
+          "rule": "write_region ops in Java order; custom always net=false.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        writeRegion(\"content\", stream, this::writeContentHeader);",
+          "rule": "Precomputed error on throw, empty string on success.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        writeRegion(\"custom\", stream, s -> writeCustomChunks(s, false));",
+          "rule": "True when every region wrote without throw.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionWriteProof",
+      "rule": "Source-backed SaveVersion.write(DataOutputStream, SaveOptions) state."
+    },
+    "source_save_version_write_custom_chunks_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_write_custom_chunks_state",
+      "source_slice": "N2778",
+      "keys": {
+        "chunks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        var chunks = customChunks.orderedKeys().select(s -> customChunks.get(s).shouldWrite() && (!net || customChunks.get(s).writeNet()));",
+          "rule": "Ordered customChunks descriptors {name, should_write, write_net} in orderedKeys order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_custom_chunks_state"
+          ]
+        },
+        "net": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        var chunks = customChunks.orderedKeys().select(s -> customChunks.get(s).shouldWrite() && (!net || customChunks.get(s).writeNet()));",
+          "rule": "Net flag; when true only writeNet chunks are selected.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_custom_chunks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionWriteCustomChunksProof",
+      "rule": "Source-backed SaveVersion.writeCustomChunks(DataOutput, boolean) state."
+    },
+    "source_save_version_write_custom_chunks_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_write_custom_chunks_state",
+      "source_slice": "N2778",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        stream.writeInt(chunks.size);",
+          "rule": "write_int count first, then write_utf/write_chunk per selected chunk.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_custom_chunks_state"
+          ]
+        },
+        "selected": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        var chunks = customChunks.orderedKeys().select(s -> customChunks.get(s).shouldWrite() && (!net || customChunks.get(s).writeNet()));",
+          "rule": "Selected chunk names after shouldWrite and net filter, order preserved.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_custom_chunks_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        stream.writeInt(chunks.size);",
+          "rule": "Selected chunk count written as int.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_custom_chunks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionWriteCustomChunksProof",
+      "rule": "Source-backed SaveVersion.writeCustomChunks(DataOutput, boolean) state."
+    },
+    "source_save_version_read_custom_chunks_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_custom_chunks_state",
+      "source_slice": "N2778",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        int amount = stream.readInt();",
+          "rule": "Stream chunk entries {name, known} in read order; amount is entries size.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_custom_chunks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadCustomChunksProof",
+      "rule": "Source-backed SaveVersion.readCustomChunks(DataInput) state."
+    },
+    "source_save_version_read_custom_chunks_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_custom_chunks_state",
+      "source_slice": "N2778",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        int amount = stream.readInt();",
+          "rule": "read_int amount first, then read_utf plus read_chunk/skip_chunk per entry.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_custom_chunks_state"
+          ]
+        },
+        "read_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "                readChunk(stream, chunk::read);",
+          "rule": "Known chunk names read via readChunk, order preserved.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_custom_chunks_state"
+          ]
+        },
+        "skipped_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "                skipChunk(stream);",
+          "rule": "Unknown chunk names skipped via skipChunk, order preserved.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_custom_chunks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadCustomChunksProof",
+      "rule": "Source-backed SaveVersion.readCustomChunks(DataInput) state."
+    },
+    "source_save_version_write_markers_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_write_markers_state",
+      "source_slice": "N2778",
+      "keys": {
+        "markers": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        state.markers.write(stream);",
+          "rule": "state.markers descriptor; identity preserved.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_markers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionWriteMarkersProof",
+      "rule": "Source-backed SaveVersion.writeMarkers(DataOutput) state."
+    },
+    "source_save_version_write_markers_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_write_markers_state",
+      "source_slice": "N2778",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        state.markers.write(stream);",
+          "rule": "Single markers_write descriptor op.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_markers_state"
+          ]
+        },
+        "markers": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        state.markers.write(stream);",
+          "rule": "Markers descriptor returned by identity.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_markers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionWriteMarkersProof",
+      "rule": "Source-backed SaveVersion.writeMarkers(DataOutput) state."
+    },
+    "source_save_version_read_markers_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_markers_state",
+      "source_slice": "N2778",
+      "keys": {
+        "markers": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        state.markers.read(stream);",
+          "rule": "state.markers descriptor; identity preserved.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_markers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadMarkersProof",
+      "rule": "Source-backed SaveVersion.readMarkers(DataInput) state."
+    },
+    "source_save_version_read_markers_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_markers_state",
+      "source_slice": "N2778",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        state.markers.read(stream);",
+          "rule": "Single markers_read descriptor op.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_markers_state"
+          ]
+        },
+        "markers": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        state.markers.read(stream);",
+          "rule": "Markers descriptor returned by identity.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_markers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadMarkersProof",
+      "rule": "Source-backed SaveVersion.readMarkers(DataInput) state."
     }
   },
   "version": 1

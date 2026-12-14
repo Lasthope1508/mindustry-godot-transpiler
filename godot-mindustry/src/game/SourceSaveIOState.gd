@@ -396,6 +396,101 @@ static func source_save_version_get_meta_state(_length_value: int, tags: Diction
 	return {"ops": [["read_int_length"], ["read_string_map"], ["json_read_rules", rules_text], ["construct_save_meta"]], "meta": meta, "rules_text": rules_text, "mods_text": mods_text}
 
 
+# SaveVersion.read(DataInputStream,
+# CounterInputStream, WorldContext)
+# (SaveVersion.java:63-76, N2778): region ops
+# descriptor in Java order -- meta(context),
+# patches only version >= 12, then try
+# content/map(context)/entities/markers only
+# version >= 8/custom; finally clears the
+# temporary mapper only for the try block, so a
+# meta/patches throw does not clear it. Callee
+# read family descriptor-result only (stream-
+# descriptor frame confirmed 2026-12-15).
+static func source_save_version_read_state(version: int, context: Variant, throws_at: String, error: String) -> Dictionary:
+	var pre: Array = [["meta", ["read_region", "meta", context]]]
+	if version >= 12:
+		pre.append(["patches", ["read_region", "patches"]])
+	var inner: Array = [["content", ["read_region", "content"]], ["map", ["read_region", "map", context]], ["entities", ["read_region", "entities"]]]
+	if version >= 8:
+		inner.append(["markers", ["read_region", "markers"]])
+	inner.append(["custom", ["read_region", "custom"]])
+	var ops: Array = []
+	for entry in pre:
+		ops.append(entry[1])
+		if throws_at == entry[0]:
+			return {"ops": ops, "mapper_cleared": false, "error": error, "completed": false}
+	for entry in inner:
+		ops.append(entry[1])
+		if throws_at == entry[0]:
+			ops.append(["set_temporary_mapper", null])
+			return {"ops": ops, "mapper_cleared": true, "error": error, "completed": false}
+	ops.append(["set_temporary_mapper", null])
+	return {"ops": ops, "mapper_cleared": true, "error": "", "completed": true}
+
+# SaveVersion.write(DataOutputStream,
+# SaveOptions) (SaveVersion.java:78-86, N2778):
+# region ops descriptor in Java order
+# meta(extraTags)/patches(embedAssets)/content/
+# map/entities/markers/custom(false); no
+# try/finally, a throw stops later regions.
+static func source_save_version_write_state(extra_tags: Variant, embed_assets: bool, throws_at: String, error: String) -> Dictionary:
+	var regions: Array = [["meta", ["write_region", "meta", extra_tags]], ["patches", ["write_region", "patches", embed_assets]], ["content", ["write_region", "content"]], ["map", ["write_region", "map"]], ["entities", ["write_region", "entities"]], ["markers", ["write_region", "markers"]], ["custom", ["write_region", "custom", false]]]
+	var ops: Array = []
+	for entry in regions:
+		ops.append(entry[1])
+		if throws_at == entry[0]:
+			return {"ops": ops, "error": error, "completed": false}
+	return {"ops": ops, "error": "", "completed": true}
+
+# SaveVersion.writeCustomChunks(DataOutput,
+# boolean) (SaveVersion.java:88-97, N2778):
+# selection filter in GD -- should_write &&
+# (!net || write_net) over ordered chunk
+# descriptors; write_int count, then write_utf
+# + write_chunk per selected chunk in order.
+static func source_save_version_write_custom_chunks_state(chunks: Array, net: bool) -> Dictionary:
+	var selected: Array = []
+	for chunk in chunks:
+		if bool(chunk.get("should_write", false)) and (not net or bool(chunk.get("write_net", false))):
+			selected.append(str(chunk.get("name", "")))
+	var ops: Array = [["write_int", selected.size()]]
+	for chunk_name in selected:
+		ops.append(["write_utf", chunk_name])
+		ops.append(["write_chunk", chunk_name])
+	return {"ops": ops, "selected": selected, "count": selected.size()}
+
+# SaveVersion.readCustomChunks(DataInput)
+# (SaveVersion.java:99-110, N2778): amount read
+# first; per entry read_utf name, known chunk
+# read_chunk, unknown skip_chunk, in order.
+static func source_save_version_read_custom_chunks_state(entries: Array) -> Dictionary:
+	var ops: Array = [["read_int", entries.size()]]
+	var read_names: Array = []
+	var skipped_names: Array = []
+	for entry in entries:
+		var chunk_name: String = str(entry.get("name", ""))
+		ops.append(["read_utf", chunk_name])
+		if bool(entry.get("known", false)):
+			ops.append(["read_chunk", chunk_name])
+			read_names.append(chunk_name)
+		else:
+			ops.append(["skip_chunk", chunk_name])
+			skipped_names.append(chunk_name)
+	return {"ops": ops, "read_names": read_names, "skipped_names": skipped_names}
+
+# SaveVersion.writeMarkers(DataOutput)
+# (SaveVersion.java:429-431, N2778): single
+# delegate descriptor, markers identity kept.
+static func source_save_version_write_markers_state(markers: Variant) -> Dictionary:
+	return {"ops": [["markers_write", markers]], "markers": markers}
+
+# SaveVersion.readMarkers(DataInput)
+# (SaveVersion.java:433-435, N2778): single
+# delegate descriptor, markers identity kept.
+static func source_save_version_read_markers_state(markers: Variant) -> Dictionary:
+	return {"ops": [["markers_read", markers]], "markers": markers}
+
 # SavePreviewLoader.loadAsync(AssetManager, String,
 # Fi, TextureParameter) (SavePreviewLoader.java:
 # 15-22, N2774): sibling path precomputed; super
