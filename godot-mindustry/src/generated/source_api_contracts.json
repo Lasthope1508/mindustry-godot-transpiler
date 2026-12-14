@@ -137090,6 +137090,238 @@
       ],
       "runtime_proof": "/root/C08SaveVersionReadEntitiesProof",
       "rule": "Source-backed SaveVersion.readEntities(DataInput) state."
+    },
+    "SourceSaveIOState.source_save_file_reader_read_region_state": {
+      "status": "active",
+      "source_slice": "N2780",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "source_method": "SaveFileReader.readRegion(String, DataInput, CounterInputStream, IORunner<DataInput>)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_save_file_reader_read_region_state_input.name"
+        },
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_save_file_reader_read_region_state_input.length"
+        },
+        {
+          "name": "counter_count",
+          "type": "int",
+          "schema": "source_save_file_reader_read_region_state_input.counter_count"
+        },
+        {
+          "name": "cons_throws",
+          "type": "bool",
+          "schema": "source_save_file_reader_read_region_state_input.cons_throws"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_save_file_reader_read_region_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "length",
+        "actual",
+        "error",
+        "cause",
+        "thrown"
+      ],
+      "tests": [
+        "test_c08_save_file_reader_read_region_registration",
+        "test_all_c08_save_file_reader_read_region_input_evidence_is_exact",
+        "test_save_file_reader_read_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadRegionProof",
+      "rule": "Source-backed SaveFileReader.readRegion(String, DataInput, CounterInputStream, IORunner<DataInput>) state."
+    },
+    "SourceSaveIOState.source_save_file_reader_write_region_state": {
+      "status": "active",
+      "source_slice": "N2780",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "source_method": "SaveFileReader.writeRegion(String, DataOutput, IORunner<DataOutput>)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_save_file_reader_write_region_state_input.name"
+        },
+        {
+          "name": "cons_throws",
+          "type": "bool",
+          "schema": "source_save_file_reader_write_region_state_input.cons_throws"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_save_file_reader_write_region_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "error",
+        "cause",
+        "thrown"
+      ],
+      "tests": [
+        "test_c08_save_file_reader_write_region_registration",
+        "test_all_c08_save_file_reader_write_region_input_evidence_is_exact",
+        "test_save_file_reader_write_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteRegionProof",
+      "rule": "Source-backed SaveFileReader.writeRegion(String, DataOutput, IORunner<DataOutput>) state."
+    },
+    "SourceSaveIOState.source_save_file_reader_write_chunk_state": {
+      "status": "active",
+      "source_slice": "N2780",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "source_method": "SaveFileReader.writeChunk(DataOutput, IORunner<Writes>)",
+      "params": [
+        {
+          "name": "was_nested",
+          "type": "bool",
+          "schema": "source_save_file_reader_write_chunk_state_input.was_nested"
+        },
+        {
+          "name": "runner_throws",
+          "type": "bool",
+          "schema": "source_save_file_reader_write_chunk_state_input.runner_throws"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_save_file_reader_write_chunk_state_input.error"
+        },
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_save_file_reader_write_chunk_state_input.length"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "buffer",
+        "writes",
+        "length",
+        "chunk_nested",
+        "error",
+        "thrown"
+      ],
+      "tests": [
+        "test_c08_save_file_reader_write_chunk_registration",
+        "test_all_c08_save_file_reader_write_chunk_input_evidence_is_exact",
+        "test_save_file_reader_write_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteChunkProof",
+      "rule": "Source-backed SaveFileReader.writeChunk(DataOutput, IORunner<Writes>) state."
+    },
+    "SourceSaveIOState.source_save_file_reader_read_chunk_state": {
+      "status": "active",
+      "source_slice": "N2780",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "source_method": "SaveFileReader.readChunk(DataInput, IORunnerLength<DataInput>)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_save_file_reader_read_chunk_state_input.length"
+        },
+        {
+          "name": "runner_throws",
+          "type": "bool",
+          "schema": "source_save_file_reader_read_chunk_state_input.runner_throws"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_save_file_reader_read_chunk_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "length",
+        "error",
+        "thrown"
+      ],
+      "tests": [
+        "test_c08_save_file_reader_read_chunk_registration",
+        "test_all_c08_save_file_reader_read_chunk_input_evidence_is_exact",
+        "test_save_file_reader_read_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadChunkProof",
+      "rule": "Source-backed SaveFileReader.readChunk(DataInput, IORunnerLength<DataInput>) state."
+    },
+    "SourceSaveIOState.source_save_file_reader_skip_chunk_state": {
+      "status": "active",
+      "source_slice": "N2780",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "source_method": "SaveFileReader.skipChunk(DataInput)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_save_file_reader_skip_chunk_state_input.length"
+        },
+        {
+          "name": "skipped",
+          "type": "int",
+          "schema": "source_save_file_reader_skip_chunk_state_input.skipped"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "length",
+        "skipped",
+        "error",
+        "thrown"
+      ],
+      "tests": [
+        "test_c08_save_file_reader_skip_chunk_registration",
+        "test_all_c08_save_file_reader_skip_chunk_input_evidence_is_exact",
+        "test_save_file_reader_skip_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_skip_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderSkipChunkProof",
+      "rule": "Source-backed SaveFileReader.skipChunk(DataInput) state."
+    },
+    "SourceSaveIOState.source_save_file_reader_write_string_map_state": {
+      "status": "active",
+      "source_slice": "N2780",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "source_method": "SaveFileReader.writeStringMap(DataOutput, ObjectMap<String, String>)",
+      "params": [
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_save_file_reader_write_string_map_state_input.entries"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "count"
+      ],
+      "tests": [
+        "test_c08_save_file_reader_write_string_map_registration",
+        "test_all_c08_save_file_reader_write_string_map_input_evidence_is_exact",
+        "test_save_file_reader_write_string_map_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_string_map"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteStringMapProof",
+      "rule": "Source-backed SaveFileReader.writeStringMap(DataOutput, ObjectMap<String, String>) state."
     }
   },
   "policy": {

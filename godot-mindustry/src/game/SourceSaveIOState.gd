@@ -318,6 +318,77 @@ static func source_save_io_read_header_state(bytes: Array) -> Dictionary:
 	actual += "]"
 	return {"ok": false, "error": "Incorrect header! Expecting: [77, 83, 65, 86]; Actual: " + actual}
 
+# SaveFileReader.readRegion(String, DataInput,
+# CounterInputStream, IORunner) (SaveFileReader
+# .java:88-100, N2780): reset_count first,
+# read_chunk/cons descriptor, cons throw wrapped
+# with cause kept, mismatch actual computed.
+static func source_save_file_reader_read_region_state(region_name: String, length: int, counter_count: int, cons_throws: bool, error: String) -> Dictionary:
+	var ops: Array = [["reset_count"], ["read_chunk", region_name]]
+	var actual: int = counter_count - 4
+	if cons_throws:
+		return {"ops": ops, "length": length, "actual": actual, "error": "Error reading region \"" + region_name + "\".", "cause": error, "thrown": true}
+	if length != actual:
+		return {"ops": ops, "length": length, "actual": actual, "error": "Error reading region \"" + region_name + "\": read length mismatch. Expected: " + str(length) + "; Actual: " + str(actual), "cause": "", "thrown": true}
+	return {"ops": ops, "length": length, "actual": actual, "error": "", "cause": "", "thrown": false}
+
+# SaveFileReader.writeRegion(String, DataOutput,
+# IORunner) (SaveFileReader.java:102-108,
+# N2780): write_chunk/cons descriptor, cons
+# throw wrapped with cause kept.
+static func source_save_file_reader_write_region_state(region_name: String, cons_throws: bool, error: String) -> Dictionary:
+	var ops: Array = [["write_chunk", region_name]]
+	if cons_throws:
+		return {"ops": ops, "error": "Error writing region \"" + region_name + "\".", "cause": error, "thrown": true}
+	return {"ops": ops, "error": "", "cause": "", "thrown": false}
+
+# SaveFileReader.writeChunk(DataOutput,
+# IORunner) (SaveFileReader.java:111-132,
+# N2780): nested selects second buffer/writes,
+# reset, runner, write_int + write_bytes,
+# finally restores chunk_nested also on throw.
+static func source_save_file_reader_write_chunk_state(was_nested: bool, runner_throws: bool, error: String, length: int) -> Dictionary:
+	var buffer: String = "byte_output2" if was_nested else "byte_output"
+	var writes: String = "writes2" if was_nested else "writes1"
+	var ops: Array = [["set_chunk_nested", true], ["reset", buffer], ["runner_accept", writes]]
+	if runner_throws:
+		ops.append(["set_chunk_nested", was_nested])
+		return {"ops": ops, "buffer": buffer, "writes": writes, "length": length, "chunk_nested": was_nested, "error": error, "thrown": true}
+	ops.append(["write_int", wrapi(length, -2147483648, 2147483648)])
+	ops.append(["write_bytes", buffer, 0, length])
+	ops.append(["set_chunk_nested", was_nested])
+	return {"ops": ops, "buffer": buffer, "writes": writes, "length": length, "chunk_nested": was_nested, "error": "", "thrown": false}
+
+# SaveFileReader.readChunk(DataInput,
+# IORunnerLength) (SaveFileReader.java:135-140,
+# N2780): read_int length then runner(length),
+# return length.
+static func source_save_file_reader_read_chunk_state(length: int, runner_throws: bool, error: String) -> Dictionary:
+	var wrapped: int = wrapi(length, -2147483648, 2147483648)
+	var ops: Array = [["read_int", wrapped], ["runner_accept", wrapped]]
+	return {"ops": ops, "length": wrapped, "error": error if runner_throws else "", "thrown": runner_throws}
+
+# SaveFileReader.skipChunk(DataInput)
+# (SaveFileReader.java:151-157, N2780):
+# read_chunk empty runner, skip_bytes(length),
+# mismatch throws verbatim message.
+static func source_save_file_reader_skip_chunk_state(length: int, skipped: int) -> Dictionary:
+	var ops: Array = [["read_chunk", length], ["skip_bytes", length]]
+	if length != skipped:
+		return {"ops": ops, "length": length, "skipped": skipped, "error": "Could not skip bytes. Expected length: " + str(length) + "; Actual length: " + str(skipped), "thrown": true}
+	return {"ops": ops, "length": length, "skipped": skipped, "error": "", "thrown": false}
+
+# SaveFileReader.writeStringMap(DataOutput,
+# ObjectMap) (SaveFileReader.java:176-182,
+# N2780): write_short size (short wrap) then
+# write_utf key/value visited-order.
+static func source_save_file_reader_write_string_map_state(entries: Array) -> Dictionary:
+	var ops: Array = [["write_short", wrapi(entries.size(), -32768, 32768)]]
+	for entry in entries:
+		ops.append(["write_utf", str(entry.get("key", ""))])
+		ops.append(["write_utf", str(entry.get("value", ""))])
+	return {"ops": ops, "count": entries.size()}
+
 # SaveFileReader.CustomChunk.shouldWrite() (N2628, SaveFileReader.java:214-215):
 #     public interface CustomChunk{
 #         default boolean shouldWrite(){

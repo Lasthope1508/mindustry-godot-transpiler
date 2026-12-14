@@ -297065,6 +297065,742 @@
         "test_reference_graph_and_actual_c08_save_version_read_entities"
       ],
       "runtime_proof": "/root/C08SaveVersionReadEntitiesProof"
+    },
+    "source_save_file_reader_read_region_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_region_state",
+      "godot_symbol": "source_save_file_reader_read_region_state_input.name",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readRegion(String, DataInput, CounterInputStream, IORunner<DataInput>)",
+      "java_expr": "    public void readRegion(String name, DataInput stream, CounterInputStream counter, IORunner<DataInput> cons) throws IOException{",
+      "rule": "Region name descriptor; used verbatim in both error messages built in GD.",
+      "tests": [
+        "test_c08_save_file_reader_read_region_registration",
+        "test_all_c08_save_file_reader_read_region_input_evidence_is_exact",
+        "test_save_file_reader_read_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadRegionProof"
+    },
+    "source_save_file_reader_read_region_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_region_state",
+      "godot_symbol": "source_save_file_reader_read_region_state_input.length",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readRegion(String, DataInput, CounterInputStream, IORunner<DataInput>)",
+      "java_expr": "            length = readChunk(stream, (chunkStream, len) -> cons.accept(chunkStream));",
+      "rule": "Chunk length descriptor-result from readChunk.",
+      "tests": [
+        "test_c08_save_file_reader_read_region_registration",
+        "test_all_c08_save_file_reader_read_region_input_evidence_is_exact",
+        "test_save_file_reader_read_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadRegionProof"
+    },
+    "source_save_file_reader_read_region_state_input.counter_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_region_state",
+      "godot_symbol": "source_save_file_reader_read_region_state_input.counter_count",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readRegion(String, DataInput, CounterInputStream, IORunner<DataInput>)",
+      "java_expr": "        if(length != counter.count - 4){",
+      "rule": "Counter count descriptor; actual = counter_count - 4 computed in GD.",
+      "tests": [
+        "test_c08_save_file_reader_read_region_registration",
+        "test_all_c08_save_file_reader_read_region_input_evidence_is_exact",
+        "test_save_file_reader_read_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadRegionProof"
+    },
+    "source_save_file_reader_read_region_state_input.cons_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_region_state",
+      "godot_symbol": "source_save_file_reader_read_region_state_input.cons_throws",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readRegion(String, DataInput, CounterInputStream, IORunner<DataInput>)",
+      "java_expr": "            throw new IOException(\"Error reading region \\\"\" + name + \"\\\".\", e);",
+      "rule": "Whether the cons/readChunk descriptor throws; wrapped in region error.",
+      "tests": [
+        "test_c08_save_file_reader_read_region_registration",
+        "test_all_c08_save_file_reader_read_region_input_evidence_is_exact",
+        "test_save_file_reader_read_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadRegionProof"
+    },
+    "source_save_file_reader_read_region_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_region_state",
+      "godot_symbol": "source_save_file_reader_read_region_state_input.error",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readRegion(String, DataInput, CounterInputStream, IORunner<DataInput>)",
+      "java_expr": "            throw new IOException(\"Error reading region \\\"\" + name + \"\\\".\", e);",
+      "rule": "Cause descriptor preserved on cons throw.",
+      "tests": [
+        "test_c08_save_file_reader_read_region_registration",
+        "test_all_c08_save_file_reader_read_region_input_evidence_is_exact",
+        "test_save_file_reader_read_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadRegionProof"
+    },
+    "source_save_file_reader_read_region_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_region_state",
+      "godot_symbol": "source_save_file_reader_read_region_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readRegion(String, DataInput, CounterInputStream, IORunner<DataInput>)",
+      "java_expr": "        counter.resetCount();",
+      "rule": "reset_count then read_chunk descriptor ops in Java order.",
+      "tests": [
+        "test_c08_save_file_reader_read_region_registration",
+        "test_all_c08_save_file_reader_read_region_input_evidence_is_exact",
+        "test_save_file_reader_read_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadRegionProof"
+    },
+    "source_save_file_reader_read_region_state_result.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_region_state",
+      "godot_symbol": "source_save_file_reader_read_region_state_result.length",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readRegion(String, DataInput, CounterInputStream, IORunner<DataInput>)",
+      "java_expr": "            length = readChunk(stream, (chunkStream, len) -> cons.accept(chunkStream));",
+      "rule": "Chunk length returned.",
+      "tests": [
+        "test_c08_save_file_reader_read_region_registration",
+        "test_all_c08_save_file_reader_read_region_input_evidence_is_exact",
+        "test_save_file_reader_read_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadRegionProof"
+    },
+    "source_save_file_reader_read_region_state_result.actual": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_region_state",
+      "godot_symbol": "source_save_file_reader_read_region_state_result.actual",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readRegion(String, DataInput, CounterInputStream, IORunner<DataInput>)",
+      "java_expr": "        if(length != counter.count - 4){",
+      "rule": "counter.count - 4 computed in GD.",
+      "tests": [
+        "test_c08_save_file_reader_read_region_registration",
+        "test_all_c08_save_file_reader_read_region_input_evidence_is_exact",
+        "test_save_file_reader_read_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadRegionProof"
+    },
+    "source_save_file_reader_read_region_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_region_state",
+      "godot_symbol": "source_save_file_reader_read_region_state_result.error",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readRegion(String, DataInput, CounterInputStream, IORunner<DataInput>)",
+      "java_expr": "            throw new IOException(\"Error reading region \\\"\" + name + \"\\\": read length mismatch. Expected: \" + length + \"; Actual: \" + (counter.count - 4));",
+      "rule": "Region/mismatch error message built verbatim in GD; empty on success.",
+      "tests": [
+        "test_c08_save_file_reader_read_region_registration",
+        "test_all_c08_save_file_reader_read_region_input_evidence_is_exact",
+        "test_save_file_reader_read_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadRegionProof"
+    },
+    "source_save_file_reader_read_region_state_result.cause": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_region_state",
+      "godot_symbol": "source_save_file_reader_read_region_state_result.cause",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readRegion(String, DataInput, CounterInputStream, IORunner<DataInput>)",
+      "java_expr": "            throw new IOException(\"Error reading region \\\"\" + name + \"\\\".\", e);",
+      "rule": "Original cause on cons throw; empty otherwise.",
+      "tests": [
+        "test_c08_save_file_reader_read_region_registration",
+        "test_all_c08_save_file_reader_read_region_input_evidence_is_exact",
+        "test_save_file_reader_read_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadRegionProof"
+    },
+    "source_save_file_reader_read_region_state_result.thrown": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_region_state",
+      "godot_symbol": "source_save_file_reader_read_region_state_result.thrown",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readRegion(String, DataInput, CounterInputStream, IORunner<DataInput>)",
+      "java_expr": "        if(length != counter.count - 4){",
+      "rule": "True when cons throws or length mismatches.",
+      "tests": [
+        "test_c08_save_file_reader_read_region_registration",
+        "test_all_c08_save_file_reader_read_region_input_evidence_is_exact",
+        "test_save_file_reader_read_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadRegionProof"
+    },
+    "source_save_file_reader_write_region_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_region_state",
+      "godot_symbol": "source_save_file_reader_write_region_state_input.name",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeRegion(String, DataOutput, IORunner<DataOutput>)",
+      "java_expr": "    public void writeRegion(String name, DataOutput stream, IORunner<DataOutput> cons) throws IOException{",
+      "rule": "Region name descriptor; used verbatim in error message built in GD.",
+      "tests": [
+        "test_c08_save_file_reader_write_region_registration",
+        "test_all_c08_save_file_reader_write_region_input_evidence_is_exact",
+        "test_save_file_reader_write_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteRegionProof"
+    },
+    "source_save_file_reader_write_region_state_input.cons_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_region_state",
+      "godot_symbol": "source_save_file_reader_write_region_state_input.cons_throws",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeRegion(String, DataOutput, IORunner<DataOutput>)",
+      "java_expr": "            throw new IOException(\"Error writing region \\\"\" + name + \"\\\".\", e);",
+      "rule": "Whether the cons/writeChunk descriptor throws; wrapped in region error.",
+      "tests": [
+        "test_c08_save_file_reader_write_region_registration",
+        "test_all_c08_save_file_reader_write_region_input_evidence_is_exact",
+        "test_save_file_reader_write_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteRegionProof"
+    },
+    "source_save_file_reader_write_region_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_region_state",
+      "godot_symbol": "source_save_file_reader_write_region_state_input.error",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeRegion(String, DataOutput, IORunner<DataOutput>)",
+      "java_expr": "            throw new IOException(\"Error writing region \\\"\" + name + \"\\\".\", e);",
+      "rule": "Cause descriptor preserved on cons throw.",
+      "tests": [
+        "test_c08_save_file_reader_write_region_registration",
+        "test_all_c08_save_file_reader_write_region_input_evidence_is_exact",
+        "test_save_file_reader_write_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteRegionProof"
+    },
+    "source_save_file_reader_write_region_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_region_state",
+      "godot_symbol": "source_save_file_reader_write_region_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeRegion(String, DataOutput, IORunner<DataOutput>)",
+      "java_expr": "            writeChunk(stream, writes -> cons.accept(writes.output));",
+      "rule": "Single write_chunk descriptor op.",
+      "tests": [
+        "test_c08_save_file_reader_write_region_registration",
+        "test_all_c08_save_file_reader_write_region_input_evidence_is_exact",
+        "test_save_file_reader_write_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteRegionProof"
+    },
+    "source_save_file_reader_write_region_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_region_state",
+      "godot_symbol": "source_save_file_reader_write_region_state_result.error",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeRegion(String, DataOutput, IORunner<DataOutput>)",
+      "java_expr": "            throw new IOException(\"Error writing region \\\"\" + name + \"\\\".\", e);",
+      "rule": "Region error message built verbatim in GD; empty on success.",
+      "tests": [
+        "test_c08_save_file_reader_write_region_registration",
+        "test_all_c08_save_file_reader_write_region_input_evidence_is_exact",
+        "test_save_file_reader_write_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteRegionProof"
+    },
+    "source_save_file_reader_write_region_state_result.cause": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_region_state",
+      "godot_symbol": "source_save_file_reader_write_region_state_result.cause",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeRegion(String, DataOutput, IORunner<DataOutput>)",
+      "java_expr": "            throw new IOException(\"Error writing region \\\"\" + name + \"\\\".\", e);",
+      "rule": "Original cause on cons throw; empty otherwise.",
+      "tests": [
+        "test_c08_save_file_reader_write_region_registration",
+        "test_all_c08_save_file_reader_write_region_input_evidence_is_exact",
+        "test_save_file_reader_write_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteRegionProof"
+    },
+    "source_save_file_reader_write_region_state_result.thrown": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_region_state",
+      "godot_symbol": "source_save_file_reader_write_region_state_result.thrown",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeRegion(String, DataOutput, IORunner<DataOutput>)",
+      "java_expr": "            throw new IOException(\"Error writing region \\\"\" + name + \"\\\".\", e);",
+      "rule": "True when cons throws.",
+      "tests": [
+        "test_c08_save_file_reader_write_region_registration",
+        "test_all_c08_save_file_reader_write_region_input_evidence_is_exact",
+        "test_save_file_reader_write_region_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_region"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteRegionProof"
+    },
+    "source_save_file_reader_write_chunk_state_input.was_nested": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_chunk_state",
+      "godot_symbol": "source_save_file_reader_write_chunk_state_input.was_nested",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeChunk(DataOutput, IORunner<Writes>)",
+      "java_expr": "        boolean wasNested = chunkNested;",
+      "rule": "chunkNested descriptor before set true; selects byteOutput2/writes2 when nested.",
+      "tests": [
+        "test_c08_save_file_reader_write_chunk_registration",
+        "test_all_c08_save_file_reader_write_chunk_input_evidence_is_exact",
+        "test_save_file_reader_write_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteChunkProof"
+    },
+    "source_save_file_reader_write_chunk_state_input.runner_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_chunk_state",
+      "godot_symbol": "source_save_file_reader_write_chunk_state_input.runner_throws",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeChunk(DataOutput, IORunner<Writes>)",
+      "java_expr": "            runner.accept(wasNested ? writes2 : writes1);",
+      "rule": "Whether runner descriptor throws; finally still restores chunkNested, no length/bytes written.",
+      "tests": [
+        "test_c08_save_file_reader_write_chunk_registration",
+        "test_all_c08_save_file_reader_write_chunk_input_evidence_is_exact",
+        "test_save_file_reader_write_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteChunkProof"
+    },
+    "source_save_file_reader_write_chunk_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_chunk_state",
+      "godot_symbol": "source_save_file_reader_write_chunk_state_input.error",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeChunk(DataOutput, IORunner<Writes>)",
+      "java_expr": "            runner.accept(wasNested ? writes2 : writes1);",
+      "rule": "Runner error descriptor preserved on throw.",
+      "tests": [
+        "test_c08_save_file_reader_write_chunk_registration",
+        "test_all_c08_save_file_reader_write_chunk_input_evidence_is_exact",
+        "test_save_file_reader_write_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteChunkProof"
+    },
+    "source_save_file_reader_write_chunk_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_chunk_state",
+      "godot_symbol": "source_save_file_reader_write_chunk_state_input.length",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeChunk(DataOutput, IORunner<Writes>)",
+      "java_expr": "            int length = dout.size();",
+      "rule": "Buffered length descriptor-result (dout.size()).",
+      "tests": [
+        "test_c08_save_file_reader_write_chunk_registration",
+        "test_all_c08_save_file_reader_write_chunk_input_evidence_is_exact",
+        "test_save_file_reader_write_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteChunkProof"
+    },
+    "source_save_file_reader_write_chunk_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_chunk_state",
+      "godot_symbol": "source_save_file_reader_write_chunk_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeChunk(DataOutput, IORunner<Writes>)",
+      "java_expr": "        chunkNested = true;",
+      "rule": "set_chunk_nested/reset/runner_accept/write_int/write_bytes/finally-restore ops in Java order.",
+      "tests": [
+        "test_c08_save_file_reader_write_chunk_registration",
+        "test_all_c08_save_file_reader_write_chunk_input_evidence_is_exact",
+        "test_save_file_reader_write_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteChunkProof"
+    },
+    "source_save_file_reader_write_chunk_state_result.buffer": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_chunk_state",
+      "godot_symbol": "source_save_file_reader_write_chunk_state_result.buffer",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeChunk(DataOutput, IORunner<Writes>)",
+      "java_expr": "        ReusableByteOutStream dout = wasNested ? byteOutput2 : byteOutput;",
+      "rule": "byte_output2 when nested else byte_output, selected in GD.",
+      "tests": [
+        "test_c08_save_file_reader_write_chunk_registration",
+        "test_all_c08_save_file_reader_write_chunk_input_evidence_is_exact",
+        "test_save_file_reader_write_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteChunkProof"
+    },
+    "source_save_file_reader_write_chunk_state_result.writes": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_chunk_state",
+      "godot_symbol": "source_save_file_reader_write_chunk_state_result.writes",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeChunk(DataOutput, IORunner<Writes>)",
+      "java_expr": "            runner.accept(wasNested ? writes2 : writes1);",
+      "rule": "writes2 when nested else writes1, selected in GD.",
+      "tests": [
+        "test_c08_save_file_reader_write_chunk_registration",
+        "test_all_c08_save_file_reader_write_chunk_input_evidence_is_exact",
+        "test_save_file_reader_write_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteChunkProof"
+    },
+    "source_save_file_reader_write_chunk_state_result.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_chunk_state",
+      "godot_symbol": "source_save_file_reader_write_chunk_state_result.length",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeChunk(DataOutput, IORunner<Writes>)",
+      "java_expr": "            output.writeInt(length);",
+      "rule": "Length written as int32.",
+      "tests": [
+        "test_c08_save_file_reader_write_chunk_registration",
+        "test_all_c08_save_file_reader_write_chunk_input_evidence_is_exact",
+        "test_save_file_reader_write_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteChunkProof"
+    },
+    "source_save_file_reader_write_chunk_state_result.chunk_nested": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_chunk_state",
+      "godot_symbol": "source_save_file_reader_write_chunk_state_result.chunk_nested",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeChunk(DataOutput, IORunner<Writes>)",
+      "java_expr": "            chunkNested = wasNested;",
+      "rule": "chunkNested restored to was_nested in finally, also on runner throw.",
+      "tests": [
+        "test_c08_save_file_reader_write_chunk_registration",
+        "test_all_c08_save_file_reader_write_chunk_input_evidence_is_exact",
+        "test_save_file_reader_write_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteChunkProof"
+    },
+    "source_save_file_reader_write_chunk_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_chunk_state",
+      "godot_symbol": "source_save_file_reader_write_chunk_state_result.error",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeChunk(DataOutput, IORunner<Writes>)",
+      "java_expr": "            runner.accept(wasNested ? writes2 : writes1);",
+      "rule": "Runner error on throw; empty on success.",
+      "tests": [
+        "test_c08_save_file_reader_write_chunk_registration",
+        "test_all_c08_save_file_reader_write_chunk_input_evidence_is_exact",
+        "test_save_file_reader_write_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteChunkProof"
+    },
+    "source_save_file_reader_write_chunk_state_result.thrown": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_chunk_state",
+      "godot_symbol": "source_save_file_reader_write_chunk_state_result.thrown",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeChunk(DataOutput, IORunner<Writes>)",
+      "java_expr": "            runner.accept(wasNested ? writes2 : writes1);",
+      "rule": "True when runner throws.",
+      "tests": [
+        "test_c08_save_file_reader_write_chunk_registration",
+        "test_all_c08_save_file_reader_write_chunk_input_evidence_is_exact",
+        "test_save_file_reader_write_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteChunkProof"
+    },
+    "source_save_file_reader_read_chunk_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_chunk_state",
+      "godot_symbol": "source_save_file_reader_read_chunk_state_input.length",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readChunk(DataInput, IORunnerLength<DataInput>)",
+      "java_expr": "        int length = input.readInt();",
+      "rule": "Int32 length descriptor-result from readInt; wrapped int32 in GD.",
+      "tests": [
+        "test_c08_save_file_reader_read_chunk_registration",
+        "test_all_c08_save_file_reader_read_chunk_input_evidence_is_exact",
+        "test_save_file_reader_read_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadChunkProof"
+    },
+    "source_save_file_reader_read_chunk_state_input.runner_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_chunk_state",
+      "godot_symbol": "source_save_file_reader_read_chunk_state_input.runner_throws",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readChunk(DataInput, IORunnerLength<DataInput>)",
+      "java_expr": "        runner.accept(input, length);",
+      "rule": "Whether runner descriptor throws after length read.",
+      "tests": [
+        "test_c08_save_file_reader_read_chunk_registration",
+        "test_all_c08_save_file_reader_read_chunk_input_evidence_is_exact",
+        "test_save_file_reader_read_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadChunkProof"
+    },
+    "source_save_file_reader_read_chunk_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_chunk_state",
+      "godot_symbol": "source_save_file_reader_read_chunk_state_input.error",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readChunk(DataInput, IORunnerLength<DataInput>)",
+      "java_expr": "        runner.accept(input, length);",
+      "rule": "Runner error descriptor preserved on throw.",
+      "tests": [
+        "test_c08_save_file_reader_read_chunk_registration",
+        "test_all_c08_save_file_reader_read_chunk_input_evidence_is_exact",
+        "test_save_file_reader_read_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadChunkProof"
+    },
+    "source_save_file_reader_read_chunk_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_chunk_state",
+      "godot_symbol": "source_save_file_reader_read_chunk_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readChunk(DataInput, IORunnerLength<DataInput>)",
+      "java_expr": "        int length = input.readInt();",
+      "rule": "read_int then runner_accept ops in Java order.",
+      "tests": [
+        "test_c08_save_file_reader_read_chunk_registration",
+        "test_all_c08_save_file_reader_read_chunk_input_evidence_is_exact",
+        "test_save_file_reader_read_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadChunkProof"
+    },
+    "source_save_file_reader_read_chunk_state_result.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_chunk_state",
+      "godot_symbol": "source_save_file_reader_read_chunk_state_result.length",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readChunk(DataInput, IORunnerLength<DataInput>)",
+      "java_expr": "        return length;",
+      "rule": "Length returned (int32).",
+      "tests": [
+        "test_c08_save_file_reader_read_chunk_registration",
+        "test_all_c08_save_file_reader_read_chunk_input_evidence_is_exact",
+        "test_save_file_reader_read_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadChunkProof"
+    },
+    "source_save_file_reader_read_chunk_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_chunk_state",
+      "godot_symbol": "source_save_file_reader_read_chunk_state_result.error",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readChunk(DataInput, IORunnerLength<DataInput>)",
+      "java_expr": "        runner.accept(input, length);",
+      "rule": "Runner error on throw; empty on success.",
+      "tests": [
+        "test_c08_save_file_reader_read_chunk_registration",
+        "test_all_c08_save_file_reader_read_chunk_input_evidence_is_exact",
+        "test_save_file_reader_read_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadChunkProof"
+    },
+    "source_save_file_reader_read_chunk_state_result.thrown": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_chunk_state",
+      "godot_symbol": "source_save_file_reader_read_chunk_state_result.thrown",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readChunk(DataInput, IORunnerLength<DataInput>)",
+      "java_expr": "        runner.accept(input, length);",
+      "rule": "True when runner throws.",
+      "tests": [
+        "test_c08_save_file_reader_read_chunk_registration",
+        "test_all_c08_save_file_reader_read_chunk_input_evidence_is_exact",
+        "test_save_file_reader_read_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadChunkProof"
+    },
+    "source_save_file_reader_skip_chunk_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_skip_chunk_state",
+      "godot_symbol": "source_save_file_reader_skip_chunk_state_input.length",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.skipChunk(DataInput)",
+      "java_expr": "        int length = readChunk(input, (t, len) -> {});",
+      "rule": "Chunk length descriptor-result from readChunk with empty runner.",
+      "tests": [
+        "test_c08_save_file_reader_skip_chunk_registration",
+        "test_all_c08_save_file_reader_skip_chunk_input_evidence_is_exact",
+        "test_save_file_reader_skip_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_skip_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderSkipChunkProof"
+    },
+    "source_save_file_reader_skip_chunk_state_input.skipped": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_skip_chunk_state",
+      "godot_symbol": "source_save_file_reader_skip_chunk_state_input.skipped",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.skipChunk(DataInput)",
+      "java_expr": "        int skipped = input.skipBytes(length);",
+      "rule": "skipBytes descriptor-result.",
+      "tests": [
+        "test_c08_save_file_reader_skip_chunk_registration",
+        "test_all_c08_save_file_reader_skip_chunk_input_evidence_is_exact",
+        "test_save_file_reader_skip_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_skip_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderSkipChunkProof"
+    },
+    "source_save_file_reader_skip_chunk_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_skip_chunk_state",
+      "godot_symbol": "source_save_file_reader_skip_chunk_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.skipChunk(DataInput)",
+      "java_expr": "        int length = readChunk(input, (t, len) -> {});",
+      "rule": "read_chunk then skip_bytes ops in Java order.",
+      "tests": [
+        "test_c08_save_file_reader_skip_chunk_registration",
+        "test_all_c08_save_file_reader_skip_chunk_input_evidence_is_exact",
+        "test_save_file_reader_skip_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_skip_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderSkipChunkProof"
+    },
+    "source_save_file_reader_skip_chunk_state_result.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_skip_chunk_state",
+      "godot_symbol": "source_save_file_reader_skip_chunk_state_result.length",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.skipChunk(DataInput)",
+      "java_expr": "        int length = readChunk(input, (t, len) -> {});",
+      "rule": "Chunk length.",
+      "tests": [
+        "test_c08_save_file_reader_skip_chunk_registration",
+        "test_all_c08_save_file_reader_skip_chunk_input_evidence_is_exact",
+        "test_save_file_reader_skip_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_skip_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderSkipChunkProof"
+    },
+    "source_save_file_reader_skip_chunk_state_result.skipped": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_skip_chunk_state",
+      "godot_symbol": "source_save_file_reader_skip_chunk_state_result.skipped",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.skipChunk(DataInput)",
+      "java_expr": "        int skipped = input.skipBytes(length);",
+      "rule": "Bytes skipped.",
+      "tests": [
+        "test_c08_save_file_reader_skip_chunk_registration",
+        "test_all_c08_save_file_reader_skip_chunk_input_evidence_is_exact",
+        "test_save_file_reader_skip_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_skip_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderSkipChunkProof"
+    },
+    "source_save_file_reader_skip_chunk_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_skip_chunk_state",
+      "godot_symbol": "source_save_file_reader_skip_chunk_state_result.error",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.skipChunk(DataInput)",
+      "java_expr": "            throw new IOException(\"Could not skip bytes. Expected length: \" + length + \"; Actual length: \" + skipped);",
+      "rule": "Mismatch error built verbatim in GD; empty when length == skipped.",
+      "tests": [
+        "test_c08_save_file_reader_skip_chunk_registration",
+        "test_all_c08_save_file_reader_skip_chunk_input_evidence_is_exact",
+        "test_save_file_reader_skip_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_skip_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderSkipChunkProof"
+    },
+    "source_save_file_reader_skip_chunk_state_result.thrown": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_skip_chunk_state",
+      "godot_symbol": "source_save_file_reader_skip_chunk_state_result.thrown",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.skipChunk(DataInput)",
+      "java_expr": "        if(length != skipped){",
+      "rule": "True when length != skipped.",
+      "tests": [
+        "test_c08_save_file_reader_skip_chunk_registration",
+        "test_all_c08_save_file_reader_skip_chunk_input_evidence_is_exact",
+        "test_save_file_reader_skip_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_skip_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderSkipChunkProof"
+    },
+    "source_save_file_reader_write_string_map_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_string_map_state",
+      "godot_symbol": "source_save_file_reader_write_string_map_state_input.entries",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeStringMap(DataOutput, ObjectMap<String, String>)",
+      "java_expr": "        for(Entry<String, String> entry : map.entries()){",
+      "rule": "Map entries descriptor in visited-order; key/value per entry.",
+      "tests": [
+        "test_c08_save_file_reader_write_string_map_registration",
+        "test_all_c08_save_file_reader_write_string_map_input_evidence_is_exact",
+        "test_save_file_reader_write_string_map_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_string_map"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteStringMapProof"
+    },
+    "source_save_file_reader_write_string_map_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_string_map_state",
+      "godot_symbol": "source_save_file_reader_write_string_map_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeStringMap(DataOutput, ObjectMap<String, String>)",
+      "java_expr": "        stream.writeShort(map.size);",
+      "rule": "write_short size (short wrap in GD) then write_utf key/value per entry visited-order.",
+      "tests": [
+        "test_c08_save_file_reader_write_string_map_registration",
+        "test_all_c08_save_file_reader_write_string_map_input_evidence_is_exact",
+        "test_save_file_reader_write_string_map_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_string_map"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteStringMapProof"
+    },
+    "source_save_file_reader_write_string_map_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_write_string_map_state",
+      "godot_symbol": "source_save_file_reader_write_string_map_state_result.count",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.writeStringMap(DataOutput, ObjectMap<String, String>)",
+      "java_expr": "        stream.writeShort(map.size);",
+      "rule": "Entry count.",
+      "tests": [
+        "test_c08_save_file_reader_write_string_map_registration",
+        "test_all_c08_save_file_reader_write_string_map_input_evidence_is_exact",
+        "test_save_file_reader_write_string_map_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_write_string_map"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderWriteStringMapProof"
     }
   },
   "version": 1

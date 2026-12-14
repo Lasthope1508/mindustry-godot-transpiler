@@ -353398,6 +353398,574 @@
       },
       "runtime_proof": "/root/C08SaveVersionReadEntitiesProof",
       "rule": "Source-backed SaveVersion.readEntities(DataInput) state."
+    },
+    "source_save_file_reader_read_region_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_read_region_state",
+      "source_slice": "N2780",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "    public void readRegion(String name, DataInput stream, CounterInputStream counter, IORunner<DataInput> cons) throws IOException{",
+          "rule": "Region name descriptor; used verbatim in both error messages built in GD.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_region_state"
+          ]
+        },
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            length = readChunk(stream, (chunkStream, len) -> cons.accept(chunkStream));",
+          "rule": "Chunk length descriptor-result from readChunk.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_region_state"
+          ]
+        },
+        "counter_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        if(length != counter.count - 4){",
+          "rule": "Counter count descriptor; actual = counter_count - 4 computed in GD.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_region_state"
+          ]
+        },
+        "cons_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            throw new IOException(\"Error reading region \\\"\" + name + \"\\\".\", e);",
+          "rule": "Whether the cons/readChunk descriptor throws; wrapped in region error.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_region_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            throw new IOException(\"Error reading region \\\"\" + name + \"\\\".\", e);",
+          "rule": "Cause descriptor preserved on cons throw.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_region_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderReadRegionProof",
+      "rule": "Source-backed SaveFileReader.readRegion(String, DataInput, CounterInputStream, IORunner<DataInput>) state."
+    },
+    "source_save_file_reader_read_region_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_read_region_state",
+      "source_slice": "N2780",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        counter.resetCount();",
+          "rule": "reset_count then read_chunk descriptor ops in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_region_state"
+          ]
+        },
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            length = readChunk(stream, (chunkStream, len) -> cons.accept(chunkStream));",
+          "rule": "Chunk length returned.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_region_state"
+          ]
+        },
+        "actual": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        if(length != counter.count - 4){",
+          "rule": "counter.count - 4 computed in GD.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_region_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            throw new IOException(\"Error reading region \\\"\" + name + \"\\\": read length mismatch. Expected: \" + length + \"; Actual: \" + (counter.count - 4));",
+          "rule": "Region/mismatch error message built verbatim in GD; empty on success.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_region_state"
+          ]
+        },
+        "cause": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            throw new IOException(\"Error reading region \\\"\" + name + \"\\\".\", e);",
+          "rule": "Original cause on cons throw; empty otherwise.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_region_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        if(length != counter.count - 4){",
+          "rule": "True when cons throws or length mismatches.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_region_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderReadRegionProof",
+      "rule": "Source-backed SaveFileReader.readRegion(String, DataInput, CounterInputStream, IORunner<DataInput>) state."
+    },
+    "source_save_file_reader_write_region_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_write_region_state",
+      "source_slice": "N2780",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "    public void writeRegion(String name, DataOutput stream, IORunner<DataOutput> cons) throws IOException{",
+          "rule": "Region name descriptor; used verbatim in error message built in GD.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_region_state"
+          ]
+        },
+        "cons_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            throw new IOException(\"Error writing region \\\"\" + name + \"\\\".\", e);",
+          "rule": "Whether the cons/writeChunk descriptor throws; wrapped in region error.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_region_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            throw new IOException(\"Error writing region \\\"\" + name + \"\\\".\", e);",
+          "rule": "Cause descriptor preserved on cons throw.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_region_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderWriteRegionProof",
+      "rule": "Source-backed SaveFileReader.writeRegion(String, DataOutput, IORunner<DataOutput>) state."
+    },
+    "source_save_file_reader_write_region_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_write_region_state",
+      "source_slice": "N2780",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            writeChunk(stream, writes -> cons.accept(writes.output));",
+          "rule": "Single write_chunk descriptor op.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_region_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            throw new IOException(\"Error writing region \\\"\" + name + \"\\\".\", e);",
+          "rule": "Region error message built verbatim in GD; empty on success.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_region_state"
+          ]
+        },
+        "cause": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            throw new IOException(\"Error writing region \\\"\" + name + \"\\\".\", e);",
+          "rule": "Original cause on cons throw; empty otherwise.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_region_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            throw new IOException(\"Error writing region \\\"\" + name + \"\\\".\", e);",
+          "rule": "True when cons throws.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_region_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderWriteRegionProof",
+      "rule": "Source-backed SaveFileReader.writeRegion(String, DataOutput, IORunner<DataOutput>) state."
+    },
+    "source_save_file_reader_write_chunk_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_write_chunk_state",
+      "source_slice": "N2780",
+      "keys": {
+        "was_nested": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        boolean wasNested = chunkNested;",
+          "rule": "chunkNested descriptor before set true; selects byteOutput2/writes2 when nested.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_chunk_state"
+          ]
+        },
+        "runner_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            runner.accept(wasNested ? writes2 : writes1);",
+          "rule": "Whether runner descriptor throws; finally still restores chunkNested, no length/bytes written.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_chunk_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            runner.accept(wasNested ? writes2 : writes1);",
+          "rule": "Runner error descriptor preserved on throw.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_chunk_state"
+          ]
+        },
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            int length = dout.size();",
+          "rule": "Buffered length descriptor-result (dout.size()).",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_chunk_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderWriteChunkProof",
+      "rule": "Source-backed SaveFileReader.writeChunk(DataOutput, IORunner<Writes>) state."
+    },
+    "source_save_file_reader_write_chunk_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_write_chunk_state",
+      "source_slice": "N2780",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        chunkNested = true;",
+          "rule": "set_chunk_nested/reset/runner_accept/write_int/write_bytes/finally-restore ops in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_chunk_state"
+          ]
+        },
+        "buffer": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        ReusableByteOutStream dout = wasNested ? byteOutput2 : byteOutput;",
+          "rule": "byte_output2 when nested else byte_output, selected in GD.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_chunk_state"
+          ]
+        },
+        "writes": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            runner.accept(wasNested ? writes2 : writes1);",
+          "rule": "writes2 when nested else writes1, selected in GD.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_chunk_state"
+          ]
+        },
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            output.writeInt(length);",
+          "rule": "Length written as int32.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_chunk_state"
+          ]
+        },
+        "chunk_nested": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            chunkNested = wasNested;",
+          "rule": "chunkNested restored to was_nested in finally, also on runner throw.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_chunk_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            runner.accept(wasNested ? writes2 : writes1);",
+          "rule": "Runner error on throw; empty on success.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_chunk_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            runner.accept(wasNested ? writes2 : writes1);",
+          "rule": "True when runner throws.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_chunk_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderWriteChunkProof",
+      "rule": "Source-backed SaveFileReader.writeChunk(DataOutput, IORunner<Writes>) state."
+    },
+    "source_save_file_reader_read_chunk_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_read_chunk_state",
+      "source_slice": "N2780",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        int length = input.readInt();",
+          "rule": "Int32 length descriptor-result from readInt; wrapped int32 in GD.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_chunk_state"
+          ]
+        },
+        "runner_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        runner.accept(input, length);",
+          "rule": "Whether runner descriptor throws after length read.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_chunk_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        runner.accept(input, length);",
+          "rule": "Runner error descriptor preserved on throw.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_chunk_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderReadChunkProof",
+      "rule": "Source-backed SaveFileReader.readChunk(DataInput, IORunnerLength<DataInput>) state."
+    },
+    "source_save_file_reader_read_chunk_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_read_chunk_state",
+      "source_slice": "N2780",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        int length = input.readInt();",
+          "rule": "read_int then runner_accept ops in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_chunk_state"
+          ]
+        },
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        return length;",
+          "rule": "Length returned (int32).",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_chunk_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        runner.accept(input, length);",
+          "rule": "Runner error on throw; empty on success.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_chunk_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        runner.accept(input, length);",
+          "rule": "True when runner throws.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_chunk_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderReadChunkProof",
+      "rule": "Source-backed SaveFileReader.readChunk(DataInput, IORunnerLength<DataInput>) state."
+    },
+    "source_save_file_reader_skip_chunk_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_skip_chunk_state",
+      "source_slice": "N2780",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        int length = readChunk(input, (t, len) -> {});",
+          "rule": "Chunk length descriptor-result from readChunk with empty runner.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_skip_chunk_state"
+          ]
+        },
+        "skipped": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        int skipped = input.skipBytes(length);",
+          "rule": "skipBytes descriptor-result.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_skip_chunk_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderSkipChunkProof",
+      "rule": "Source-backed SaveFileReader.skipChunk(DataInput) state."
+    },
+    "source_save_file_reader_skip_chunk_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_skip_chunk_state",
+      "source_slice": "N2780",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        int length = readChunk(input, (t, len) -> {});",
+          "rule": "read_chunk then skip_bytes ops in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_skip_chunk_state"
+          ]
+        },
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        int length = readChunk(input, (t, len) -> {});",
+          "rule": "Chunk length.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_skip_chunk_state"
+          ]
+        },
+        "skipped": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        int skipped = input.skipBytes(length);",
+          "rule": "Bytes skipped.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_skip_chunk_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            throw new IOException(\"Could not skip bytes. Expected length: \" + length + \"; Actual length: \" + skipped);",
+          "rule": "Mismatch error built verbatim in GD; empty when length == skipped.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_skip_chunk_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        if(length != skipped){",
+          "rule": "True when length != skipped.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_skip_chunk_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderSkipChunkProof",
+      "rule": "Source-backed SaveFileReader.skipChunk(DataInput) state."
+    },
+    "source_save_file_reader_write_string_map_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_write_string_map_state",
+      "source_slice": "N2780",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        for(Entry<String, String> entry : map.entries()){",
+          "rule": "Map entries descriptor in visited-order; key/value per entry.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_string_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderWriteStringMapProof",
+      "rule": "Source-backed SaveFileReader.writeStringMap(DataOutput, ObjectMap<String, String>) state."
+    },
+    "source_save_file_reader_write_string_map_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_write_string_map_state",
+      "source_slice": "N2780",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        stream.writeShort(map.size);",
+          "rule": "write_short size (short wrap in GD) then write_utf key/value per entry visited-order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_string_map_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        stream.writeShort(map.size);",
+          "rule": "Entry count.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_write_string_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderWriteStringMapProof",
+      "rule": "Source-backed SaveFileReader.writeStringMap(DataOutput, ObjectMap<String, String>) state."
     }
   },
   "version": 1
