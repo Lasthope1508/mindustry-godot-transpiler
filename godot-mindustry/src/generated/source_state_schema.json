@@ -348612,6 +348612,222 @@
       },
       "runtime_proof": "/root/C08NetServerOpenServerProof",
       "rule": "Source-backed NetServer.openServer() state."
+    },
+    "source_save_version_get_meta_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_get_meta_state",
+      "source_slice": "N2771",
+      "keys": {
+        "length_value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        stream.readInt(); //length of data, doesn't matter here",
+          "rule": "Length int read and skipped; value never used.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_get_meta_state"
+          ]
+        },
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        StringMap map = readStringMap(stream);",
+          "rule": "readStringMap descriptor result; identity preserved into meta.tags.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_get_meta_state"
+          ]
+        },
+        "rules": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            JsonIO.read(Rules.class, map.get(\"rules\", \"{}\")),",
+          "rule": "JsonIO.read Rules callee result precomputed (F2); identity preserved.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_get_meta_state"
+          ]
+        },
+        "matched_map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            map.get(\"mapname\"),",
+          "rule": "SaveMeta constructor maps.all().find by mapname result precomputed; null when unmatched.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_get_meta_state"
+          ]
+        },
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        return new SaveMeta(",
+          "rule": "SaveMeta constructor JsonIO.read String[] mods result precomputed.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_get_meta_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionGetMetaProof",
+      "rule": "Source-backed SaveVersion.getMeta(DataInput) state."
+    },
+    "source_save_version_get_meta_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_get_meta_state",
+      "source_slice": "N2771",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        StringMap map = readStringMap(stream);",
+          "rule": "read_int_length, read_string_map, json_read_rules, construct_save_meta descriptors in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_get_meta_state"
+          ]
+        },
+        "meta": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        return new SaveMeta(",
+          "rule": "SaveMeta fields built in GD: version/timestamp/time_played/build/mapname/map/wave/rules/tags/mods.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_get_meta_state"
+          ]
+        },
+        "rules_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            JsonIO.read(Rules.class, map.get(\"rules\", \"{}\")),",
+          "rule": "tags rules text with \"{}\" default.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_get_meta_state"
+          ]
+        },
+        "mods_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        return new SaveMeta(",
+          "rule": "tags mods text with \"[]\" default (SaveMeta constructor).",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_get_meta_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionGetMetaProof",
+      "rule": "Source-backed SaveVersion.getMeta(DataInput) state."
+    },
+    "source_save_io_load_file_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_load_file_state",
+      "source_slice": "N2771",
+      "keys": {
+        "file_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "    public static void load(Fi file) throws SaveException{",
+          "rule": "Fi file argument as path descriptor.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_load_file_state"
+          ]
+        },
+        "load_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        load(file, world.context);",
+          "rule": "Whether the delegate throws SaveException.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_load_file_state"
+          ]
+        },
+        "load_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        load(file, world.context);",
+          "rule": "SaveException message descriptor when throwing.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_load_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOLoadFileProof",
+      "rule": "Source-backed SaveIO.load(Fi) state."
+    },
+    "source_save_io_load_file_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_io_load_file_state",
+      "source_slice": "N2771",
+      "keys": {
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        load(file, world.context);",
+          "rule": "File path passed through unchanged.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_load_file_state"
+          ]
+        },
+        "context": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        load(file, world.context);",
+          "rule": "world.context descriptor.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_load_file_state"
+          ]
+        },
+        "delegate": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        load(file, world.context);",
+          "rule": "load_file_context delegate name.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_load_file_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "        load(file, world.context);",
+          "rule": "Single load descriptor with file and context.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_load_file_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "    public static void load(Fi file) throws SaveException{",
+          "rule": "Delegate throws flag.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_load_file_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveIO.java",
+          "java_expr": "    public static void load(Fi file) throws SaveException{",
+          "rule": "Error text when throwing, empty on success.",
+          "used_by": [
+            "SourceSaveIOState.source_save_io_load_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveIOLoadFileProof",
+      "rule": "Source-backed SaveIO.load(Fi) state."
     }
   },
   "version": 1

@@ -150218,6 +150218,73 @@
         "Frame: net.host(port) descriptor; success info Opened a server on port @. with port arg; BindException err with GD-built verbatim port-in-use message then state.set(menu); IOException err(error) identity then state.set(menu); error_kind precomputed. (research C8-37 SLOT-B13)",
         "Bundled-slice note: this script registers ONLY NetServer.openServer(). The other five methods of the N2770 bundle (NetServer.syncBuilding(Building), NetServer.requestBlockSnapshot(Player, int), NetServer.sendAssetRequirements(Player), NetServer.sendWorldData(Player), NetServer.sendWorldAndAssets(Player), NetServer.openServer()) have their own register scripts and merge into the SAME N2770 ledger entry (combined java_method / godot_owner / runtime_proof joined with '; ', the N1800/N2585 precedent); the merge is idempotent and order preserving, so the scripts run in bundle order and any single run leaves the entry coherent."
       ]
+    },
+    "N2771": {
+      "status": "done",
+      "java_source": "core/src/mindustry/io/SaveVersion.java; core/src/mindustry/io/SaveIO.java",
+      "java_class": "mindustry.io.SaveVersion; mindustry.io.SaveIO",
+      "java_method": "SaveVersion.getMeta(DataInput); SaveIO.load(Fi)",
+      "godot_owner": "SourceSaveIOState.source_save_version_get_meta_state; SourceSaveIOState.source_save_io_load_file_state",
+      "exact_exprs": [
+        "    public SaveMeta getMeta(DataInput stream) throws IOException{",
+        "        stream.readInt(); //length of data, doesn't matter here",
+        "        StringMap map = readStringMap(stream);",
+        "        return new SaveMeta(",
+        "            map.getInt(\"version\"),",
+        "            map.getLong(\"saved\"),",
+        "            map.getLong(\"playtime\"),",
+        "            map.getInt(\"build\"),",
+        "            map.get(\"mapname\"),",
+        "            map.getInt(\"wave\"),",
+        "            JsonIO.read(Rules.class, map.get(\"rules\", \"{}\")),",
+        "            map",
+        "        );",
+        "    public static void load(Fi file) throws SaveException{",
+        "        load(file, world.context);"
+      ],
+      "source_symbols": [
+        "source_save_version_get_meta_state_input.length_value",
+        "source_save_version_get_meta_state_input.tags",
+        "source_save_version_get_meta_state_input.rules",
+        "source_save_version_get_meta_state_input.matched_map",
+        "source_save_version_get_meta_state_input.mods",
+        "source_save_version_get_meta_state_result.ops",
+        "source_save_version_get_meta_state_result.meta",
+        "source_save_version_get_meta_state_result.rules_text",
+        "source_save_version_get_meta_state_result.mods_text",
+        "source_save_io_load_file_state_input.file_path",
+        "source_save_io_load_file_state_input.load_throws",
+        "source_save_io_load_file_state_input.load_error",
+        "source_save_io_load_file_state_result.file",
+        "source_save_io_load_file_state_result.context",
+        "source_save_io_load_file_state_result.delegate",
+        "source_save_io_load_file_state_result.ops",
+        "source_save_io_load_file_state_result.throws",
+        "source_save_io_load_file_state_result.error"
+      ],
+      "tests": [
+        "test_c08_save_version_get_meta_registration",
+        "test_all_c08_save_version_get_meta_input_evidence_is_exact",
+        "test_save_version_get_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_get_meta",
+        "test_c08_save_io_load_file_registration",
+        "test_all_c08_save_io_load_file_input_evidence_is_exact",
+        "test_save_io_load_file_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file"
+      ],
+      "runtime_proof": "/root/C08SaveVersionGetMetaProof; /root/C08SaveIOLoadFileProof",
+      "deferred_exprs": [
+        "SaveVersion.getMeta(DataInput) Windows Godot proof -- debt in GOAL.md section 5: the N2771 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "SaveVersion.getMeta(DataInput) is CLEAN, verified FREE-check 6 steps at HEAD 3d10add4 (2026-12-14): java_method 0-hit (whitespace-normalized, `(` terminator, shorthand forms too; only sibling SaveIO.load(String) in N2735), decl+body pair 0-hit in ledger exact_exprs, registry 0 source_save_version_get_meta_state symbols, planned test/register/proof files absent, GD symbol 0-hit. No twin-register needed.",
+        "Frame: length int read and skipped; tags is the readStringMap descriptor result; getInt/getLong parse in GD with default 0 on absent/invalid; rules is the JsonIO.read(Rules.class, map.get(\"rules\", \"{}\")) callee result (F2 body not quoted); matched_map/mods are the SaveMeta constructor callee results (maps.all().find by mapname, JsonIO.read(String[].class, tags.get(\"mods\", \"[]\"))). (research C8-37 SLOT-C1)",
+        "Canonical-only slice: io/ has no /type/ segment, so nothing mirrors into the type JSONs (the N2761-N2770 precedent).",
+        "Bundled-slice note: this script registers ONLY SaveVersion.getMeta(DataInput). The other method of the N2771 bundle (SaveVersion.getMeta(DataInput), SaveIO.load(Fi)) has its own register script and merges into the SAME N2771 ledger entry (combined java_method / godot_owner / runtime_proof joined with '; ', the N1800/N2585 precedent); the merge is idempotent and order preserving, so the scripts run in bundle order and any single run leaves the entry coherent.",
+        "GD home: stem convention -- both in SourceSaveIOState.gd (save_io_load_file after load_name 139, before get_version 182; save_version_get_meta after add_custom_chunk 39 at the SaveVersion family tail). Canonical-only: io/ has no /type/, no mirror.",
+        "SaveIO.load(Fi) Windows Godot proof -- debt in GOAL.md section 5: the N2771 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "SaveIO.load(Fi) is CLEAN, verified FREE-check 6 steps at HEAD 3d10add4 (2026-12-14): java_method 0-hit (whitespace-normalized, `(` terminator, shorthand forms too; only sibling SaveIO.load(String) in N2735), decl+body pair 0-hit in ledger exact_exprs, registry 0 source_save_io_load_file_state symbols, planned test/register/proof files absent, GD symbol 0-hit. No twin-register needed.",
+        "Frame: delegate load(file, world.context) descriptor; the load(Fi, WorldContext) callee body (backup fallback) is not quoted; throws/error precomputed. (research C8-37 SLOT-C1)",
+        "Bundled-slice note: this script registers ONLY SaveIO.load(Fi). The other method of the N2771 bundle (SaveVersion.getMeta(DataInput), SaveIO.load(Fi)) has its own register script and merges into the SAME N2771 ledger entry (combined java_method / godot_owner / runtime_proof joined with '; ', the N1800/N2585 precedent); the merge is idempotent and order preserving, so the scripts run in bundle order and any single run leaves the entry coherent."
+      ]
     }
   },
   "version": 1

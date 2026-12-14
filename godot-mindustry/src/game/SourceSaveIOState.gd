@@ -264,6 +264,17 @@ static func source_save_io_write_state(file_path: String, write_throws: bool, wr
 static func source_save_io_load_name_state(save_directory: String, save_name: String, load_throws: bool, load_error: String) -> Dictionary:
 	return {"file": save_directory + "/" + save_name + ".msav", "save_name": save_name, "delegate": "load_file", "throws": load_throws, "error": load_error if load_throws else ""}
 
+# SaveIO.load(Fi) (SaveIO.java:143-145):
+#     public static void load(Fi file) throws SaveException{
+#         load(file, world.context);
+#     }
+# Delegate to load(Fi, WorldContext) with the
+# live world context as a descriptor; the
+# callee body (backup fallback) is not quoted.
+# After load(String) (139) in Java order.
+static func source_save_io_load_file_state(file_path: String, load_throws: bool, load_error: String) -> Dictionary:
+	return {"file": file_path, "context": "world_context", "delegate": "load_file_context", "ops": [["load", file_path, "world_context"]], "throws": load_throws, "error": load_error if load_throws else ""}
+
 # SaveIO.getVersion() (SaveIO.java:182-184):
 #     public static SaveVersion getVersion(){
 #         return versionArray.peek();
@@ -341,3 +352,45 @@ static func source_save_version_add_custom_chunk_state(custom_chunks: Dictionary
 	var updated: Dictionary = custom_chunks.duplicate()
 	updated[name] = chunk
 	return {"custom_chunks": updated}
+
+# SaveVersion.getMeta(DataInput) (SaveVersion.java:47-60):
+#     public SaveMeta getMeta(DataInput stream) throws IOException{
+#         stream.readInt(); //length of data, doesn't matter here
+#         StringMap map = readStringMap(stream);
+#         return new SaveMeta(
+#             map.getInt("version"),
+#             map.getLong("saved"),
+#             map.getLong("playtime"),
+#             map.getInt("build"),
+#             map.get("mapname"),
+#             map.getInt("wave"),
+#             JsonIO.read(Rules.class, map.get("rules", "{}")),
+#             map
+#         );
+#     }
+# Frame: tags is the readStringMap descriptor
+# result; the length int is read and skipped.
+# getInt/getLong parse with default 0 on absent
+# or invalid values (StringMap/Strings). rules
+# is the JsonIO.read(Rules.class, ...) callee
+# result (F2 body not quoted); matched_map and
+# mods are the SaveMeta constructor callee
+# results (maps.all().find by mapname and
+# JsonIO.read(String[].class, tags mods)).
+# After addCustomChunk (39) in Java order.
+static func source_save_version_get_meta_state(_length_value: int, tags: Dictionary, rules: Variant, matched_map: Variant, mods: Array) -> Dictionary:
+	var rules_text: String = str(tags.get("rules", "{}"))
+	var mods_text: String = str(tags.get("mods", "[]"))
+	var meta := {
+		"version": int(str(tags["version"])) if tags.has("version") and str(tags["version"]).is_valid_int() else 0,
+		"timestamp": int(str(tags["saved"])) if tags.has("saved") and str(tags["saved"]).is_valid_int() else 0,
+		"time_played": int(str(tags["playtime"])) if tags.has("playtime") and str(tags["playtime"]).is_valid_int() else 0,
+		"build": int(str(tags["build"])) if tags.has("build") and str(tags["build"]).is_valid_int() else 0,
+		"mapname": tags.get("mapname"),
+		"map": matched_map,
+		"wave": int(str(tags["wave"])) if tags.has("wave") and str(tags["wave"]).is_valid_int() else 0,
+		"rules": rules,
+		"tags": tags,
+		"mods": mods,
+	}
+	return {"ops": [["read_int_length"], ["read_string_map"], ["json_read_rules", rules_text], ["construct_save_meta"]], "meta": meta, "rules_text": rules_text, "mods_text": mods_text}

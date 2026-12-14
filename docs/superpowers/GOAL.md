@@ -1010,6 +1010,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2768 `C08DataPatcherUnapplyProof` + `C08DataPatcherPatchRecordEqualsProof` + `C08DataPatcherPatchRecordHashCodeProof` + `C08ScriptsRunModFileProof` + `C08ScriptsRunScriptProof` + `C08ClassLoaderCloserCloseProof` — Linux GREEN 2026-12-14 (8 key each). First commit: 3ae94f91.
 - [ ] N2769 `C08MapObjectivesObjectiveMarkerReadProof` + `C08MapObjectivesTextureMarkerSetTextureProof` + `C08MapObjectivesQuadMarkerSetTextureProof` + `C08MapObjectivesQuadMarkerUnmapProof` + `C08MapObjectivesPrepareTextureProof` — Linux GREEN 2026-12-14 (8 key each). First commit: 3f4bdd23.
 - [ ] N2770 `C08NetServerSyncBuildingProof` + `C08NetServerRequestBlockSnapshotProof` + `C08NetServerSendAssetRequirementsProof` + `C08NetServerSendWorldDataProof` + `C08NetServerSendWorldAndAssetsProof` + `C08NetServerOpenServerProof` — Linux GREEN 2026-12-14 (8 key each). First commit: 003517d3.
+- [ ] N2771 `C08SaveVersionGetMetaProof` + `C08SaveIOLoadFileProof` — Linux GREEN 2026-12-14 (8 key each). First commit: 0d094a41.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

@@ -134496,6 +134496,94 @@
       ],
       "runtime_proof": "/root/C08NetServerOpenServerProof",
       "rule": "Source-backed NetServer.openServer() state."
+    },
+    "SourceSaveIOState.source_save_version_get_meta_state": {
+      "status": "active",
+      "source_slice": "N2771",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "source_method": "SaveVersion.getMeta(DataInput)",
+      "params": [
+        {
+          "name": "length_value",
+          "type": "int",
+          "schema": "source_save_version_get_meta_state_input.length_value"
+        },
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_save_version_get_meta_state_input.tags"
+        },
+        {
+          "name": "rules",
+          "type": "Variant",
+          "schema": "source_save_version_get_meta_state_input.rules"
+        },
+        {
+          "name": "matched_map",
+          "type": "Variant",
+          "schema": "source_save_version_get_meta_state_input.matched_map"
+        },
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_save_version_get_meta_state_input.mods"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "meta",
+        "rules_text",
+        "mods_text"
+      ],
+      "tests": [
+        "test_c08_save_version_get_meta_registration",
+        "test_all_c08_save_version_get_meta_input_evidence_is_exact",
+        "test_save_version_get_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_get_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionGetMetaProof",
+      "rule": "Source-backed SaveVersion.getMeta(DataInput) state."
+    },
+    "SourceSaveIOState.source_save_io_load_file_state": {
+      "status": "active",
+      "source_slice": "N2771",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.load(Fi)",
+      "params": [
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_save_io_load_file_state_input.file_path"
+        },
+        {
+          "name": "load_throws",
+          "type": "bool",
+          "schema": "source_save_io_load_file_state_input.load_throws"
+        },
+        {
+          "name": "load_error",
+          "type": "String",
+          "schema": "source_save_io_load_file_state_input.load_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file",
+        "context",
+        "delegate",
+        "ops",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_save_io_load_file_registration",
+        "test_all_c08_save_io_load_file_input_evidence_is_exact",
+        "test_save_io_load_file_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file"
+      ],
+      "runtime_proof": "/root/C08SaveIOLoadFileProof",
+      "rule": "Source-backed SaveIO.load(Fi) state."
     }
   },
   "policy": {
