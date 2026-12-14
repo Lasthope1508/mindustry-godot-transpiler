@@ -349980,6 +349980,892 @@
       },
       "runtime_proof": "/root/C08ControlLoadSyncProof",
       "rule": "Source-backed Control.loadSync() state."
+    },
+    "source_planet_load_rules_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_load_rules_state",
+      "source_slice": "N2775",
+      "keys": {
+        "planet_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        campaignRules = Core.settings.getJson(name + \"-campaign-rules\", CampaignRules.class, () -> campaignRules);",
+          "rule": "Planet.name; GD builds the settings key name + \"-campaign-rules\" verbatim.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_rules_state"
+          ]
+        },
+        "campaign_rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        campaignRules = Core.settings.getJson(name + \"-campaign-rules\", CampaignRules.class, () -> campaignRules);",
+          "rule": "Current campaignRules descriptor; the () -> campaignRules supplier default when the key is absent.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_rules_state"
+          ]
+        },
+        "loaded_rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        campaignRules = Core.settings.getJson(name + \"-campaign-rules\", CampaignRules.class, () -> campaignRules);",
+          "rule": "Core.settings.getJson callee result precomputed frame-side (stored rules, or the supplier default); identity into the result.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetLoadRulesProof",
+      "rule": "Source-backed Planet.loadRules() state."
+    },
+    "source_planet_load_rules_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_load_rules_state",
+      "source_slice": "N2775",
+      "keys": {
+        "campaign_rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        campaignRules = Core.settings.getJson(name + \"-campaign-rules\", CampaignRules.class, () -> campaignRules);",
+          "rule": "The getJson result assigned to campaignRules, by identity; GD never serializes it.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_rules_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        campaignRules = Core.settings.getJson(name + \"-campaign-rules\", CampaignRules.class, () -> campaignRules);",
+          "rule": "One get_json descriptor op with the GD-built key.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetLoadRulesProof",
+      "rule": "Source-backed Planet.loadRules() state."
+    },
+    "source_planet_load_stats_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_load_stats_state",
+      "source_slice": "N2775",
+      "keys": {
+        "planet_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            campaignStats = Core.settings.getJson(name + \"-campaign-stats\", CampaignStats.class, CampaignStats::new);",
+          "rule": "Planet.name; GD builds the settings key name + \"-campaign-stats\" verbatim.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_stats_state"
+          ]
+        },
+        "stat_parent": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(statParent == null){",
+          "rule": "statParent token: null loads own stats; any descriptor means the parent stats are used and nothing loads.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_stats_state"
+          ]
+        },
+        "campaign_stats": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            campaignStats = Core.settings.getJson(name + \"-campaign-stats\", CampaignStats.class, CampaignStats::new);",
+          "rule": "Current campaignStats descriptor, kept by identity when statParent is present.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_stats_state"
+          ]
+        },
+        "loaded_stats": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            campaignStats = Core.settings.getJson(name + \"-campaign-stats\", CampaignStats.class, CampaignStats::new);",
+          "rule": "Core.settings.getJson callee result precomputed (stored stats, or CampaignStats::new fresh); identity into the result.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetLoadStatsProof",
+      "rule": "Source-backed Planet.loadStats() state."
+    },
+    "source_planet_load_stats_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_load_stats_state",
+      "source_slice": "N2775",
+      "keys": {
+        "campaign_stats": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            campaignStats = Core.settings.getJson(name + \"-campaign-stats\", CampaignStats.class, CampaignStats::new);",
+          "rule": "Loaded stats when statParent is null, else the current descriptor, by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_stats_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(statParent == null){",
+          "rule": "One get_json descriptor op only on the statParent == null leg; empty otherwise.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetLoadStatsProof",
+      "rule": "Source-backed Planet.loadStats() state."
+    },
+    "source_planet_reload_mesh_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_reload_mesh_state",
+      "source_slice": "N2775",
+      "keys": {
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(headless) return;",
+          "rule": "Vars.headless precomputed; true returns before dispose or reload.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_reload_mesh_state"
+          ]
+        },
+        "mesh": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(mesh != null){",
+          "rule": "Current mesh descriptor or null; disposed only when present and not headless.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_reload_mesh_state"
+          ]
+        },
+        "new_mesh": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        mesh = meshLoader.get();",
+          "rule": "meshLoader.get() callee result precomputed; identity into the result on the non-headless leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_reload_mesh_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetReloadMeshProof",
+      "rule": "Source-backed Planet.reloadMesh() state."
+    },
+    "source_planet_reload_mesh_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_reload_mesh_state",
+      "source_slice": "N2775",
+      "keys": {
+        "mesh": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        mesh = meshLoader.get();",
+          "rule": "New mesh descriptor, or the current mesh unchanged when headless, by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_reload_mesh_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            mesh.dispose();",
+          "rule": "dispose_mesh descriptor op only when a mesh was present; empty headless or null mesh.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_reload_mesh_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetReloadMeshProof",
+      "rule": "Source-backed Planet.reloadMesh() state."
+    },
+    "source_planet_load_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_load_state",
+      "source_slice": "N2775",
+      "keys": {
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(!headless){",
+          "rule": "Vars.headless precomputed; mesh loaders run only when false, super.load() always first.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_state"
+          ]
+        },
+        "grid_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            if(grid != null) gridMesh = gridMeshLoader.get();",
+          "rule": "grid != null precomputed; gridMesh loads only when present.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_state"
+          ]
+        },
+        "mesh": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            mesh = meshLoader.get();",
+          "rule": "Current mesh descriptor, kept when headless.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_state"
+          ]
+        },
+        "cloud_mesh": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            cloudMesh = cloudMeshLoader.get();",
+          "rule": "Current cloudMesh descriptor, kept when headless.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_state"
+          ]
+        },
+        "grid_mesh": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            if(grid != null) gridMesh = gridMeshLoader.get();",
+          "rule": "Current gridMesh descriptor, kept when headless or grid absent.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_state"
+          ]
+        },
+        "loaded_mesh": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            mesh = meshLoader.get();",
+          "rule": "meshLoader.get() callee result precomputed; identity on the load leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_state"
+          ]
+        },
+        "loaded_cloud_mesh": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            cloudMesh = cloudMeshLoader.get();",
+          "rule": "cloudMeshLoader.get() callee result precomputed; identity on the load leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_state"
+          ]
+        },
+        "loaded_grid_mesh": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            if(grid != null) gridMesh = gridMeshLoader.get();",
+          "rule": "gridMeshLoader.get() callee result precomputed; identity only when grid present.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetLoadProof",
+      "rule": "Source-backed Planet.load() state."
+    },
+    "source_planet_load_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_load_state",
+      "source_slice": "N2775",
+      "keys": {
+        "mesh": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            mesh = meshLoader.get();",
+          "rule": "Loaded or kept mesh descriptor, by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_state"
+          ]
+        },
+        "cloud_mesh": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            cloudMesh = cloudMeshLoader.get();",
+          "rule": "Loaded or kept cloudMesh descriptor, by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_state"
+          ]
+        },
+        "grid_mesh": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            if(grid != null) gridMesh = gridMeshLoader.get();",
+          "rule": "Loaded gridMesh only when grid present, else kept, by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        super.load();",
+          "rule": "super_load first, then loader descriptor ops in Java order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetLoadProof",
+      "rule": "Source-backed Planet.load() state."
+    },
+    "source_sector_icon_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_icon_state",
+      "source_slice": "N2775",
+      "keys": {
+        "content_icon": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return info.contentIcon != null ? info.contentIcon.uiIcon : info.icon == null ? (preset != null && preset.requireUnlock && preset.unlocked() && preset.uiIcon.found() ? preset.uiIcon : null) : Fonts.getLargeIcon(info.icon);",
+          "rule": "info.contentIcon descriptor {ui_icon} or null; wins first when present.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_icon_state"
+          ]
+        },
+        "info_icon": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return info.contentIcon != null ? info.contentIcon.uiIcon : info.icon == null ? (preset != null && preset.requireUnlock && preset.unlocked() && preset.uiIcon.found() ? preset.uiIcon : null) : Fonts.getLargeIcon(info.icon);",
+          "rule": "info.icon name or null; null falls to the preset leg, present falls to Fonts.getLargeIcon.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_icon_state"
+          ]
+        },
+        "preset": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return info.contentIcon != null ? info.contentIcon.uiIcon : info.icon == null ? (preset != null && preset.requireUnlock && preset.unlocked() && preset.uiIcon.found() ? preset.uiIcon : null) : Fonts.getLargeIcon(info.icon);",
+          "rule": "Preset descriptor {require_unlock, unlocked, ui_icon, ui_icon_found} or null; fields read only on the preset leg, Java short-circuit order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_icon_state"
+          ]
+        },
+        "large_icon": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return info.contentIcon != null ? info.contentIcon.uiIcon : info.icon == null ? (preset != null && preset.requireUnlock && preset.unlocked() && preset.uiIcon.found() ? preset.uiIcon : null) : Fonts.getLargeIcon(info.icon);",
+          "rule": "Fonts.getLargeIcon(info.icon) callee result precomputed; identity on the large-icon leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorIconProof",
+      "rule": "Source-backed Sector.icon() state."
+    },
+    "source_sector_icon_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_icon_state",
+      "source_slice": "N2775",
+      "keys": {
+        "icon": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return info.contentIcon != null ? info.contentIcon.uiIcon : info.icon == null ? (preset != null && preset.requireUnlock && preset.unlocked() && preset.uiIcon.found() ? preset.uiIcon : null) : Fonts.getLargeIcon(info.icon);",
+          "rule": "Chosen TextureRegion descriptor or null, by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_icon_state"
+          ]
+        },
+        "branch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Sector.java",
+          "java_expr": "        return info.contentIcon != null ? info.contentIcon.uiIcon : info.icon == null ? (preset != null && preset.requireUnlock && preset.unlocked() && preset.uiIcon.found() ? preset.uiIcon : null) : Fonts.getLargeIcon(info.icon);",
+          "rule": "Which ternary leg GD took: content, preset, none or large.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorIconProof",
+      "rule": "Source-backed Sector.icon() state."
+    },
+    "source_sector_preset_load_icon_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_preset_load_icon_state",
+      "source_slice": "N2775",
+      "keys": {
+        "terrain_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/SectorPreset.java",
+          "java_expr": "        if(Icon.terrain != null){",
+          "rule": "Icon.terrain != null precomputed; false leaves both icons untouched.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_preset_load_icon_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/SectorPreset.java",
+          "java_expr": "            uiIcon = fullIcon = Core.atlas.find(\"sector-\" + name, Icon.terrain.getRegion());",
+          "rule": "SectorPreset.name; GD builds the atlas key \"sector-\" + name verbatim.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_preset_load_icon_state"
+          ]
+        },
+        "found_icon": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/SectorPreset.java",
+          "java_expr": "            uiIcon = fullIcon = Core.atlas.find(\"sector-\" + name, Icon.terrain.getRegion());",
+          "rule": "Core.atlas.find callee result precomputed (terrain region fallback frame-side); identity into both icons.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_preset_load_icon_state"
+          ]
+        },
+        "ui_icon": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/SectorPreset.java",
+          "java_expr": "            uiIcon = fullIcon = Core.atlas.find(\"sector-\" + name, Icon.terrain.getRegion());",
+          "rule": "Current uiIcon descriptor, kept when terrain absent.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_preset_load_icon_state"
+          ]
+        },
+        "full_icon": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/SectorPreset.java",
+          "java_expr": "            uiIcon = fullIcon = Core.atlas.find(\"sector-\" + name, Icon.terrain.getRegion());",
+          "rule": "Current fullIcon descriptor, kept when terrain absent.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_preset_load_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorPresetLoadIconProof",
+      "rule": "Source-backed SectorPreset.loadIcon() state."
+    },
+    "source_sector_preset_load_icon_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_preset_load_icon_state",
+      "source_slice": "N2775",
+      "keys": {
+        "ui_icon": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/SectorPreset.java",
+          "java_expr": "            uiIcon = fullIcon = Core.atlas.find(\"sector-\" + name, Icon.terrain.getRegion());",
+          "rule": "Found icon or kept uiIcon, by identity; same object as full_icon on the find leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_preset_load_icon_state"
+          ]
+        },
+        "full_icon": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/SectorPreset.java",
+          "java_expr": "            uiIcon = fullIcon = Core.atlas.find(\"sector-\" + name, Icon.terrain.getRegion());",
+          "rule": "Found icon or kept fullIcon, by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_preset_load_icon_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/SectorPreset.java",
+          "java_expr": "        if(Icon.terrain != null){",
+          "rule": "One atlas_find descriptor op with GD-built key and terrain_region fallback; empty without terrain.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_preset_load_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorPresetLoadIconProof",
+      "rule": "Source-backed SectorPreset.loadIcon() state."
+    },
+    "source_weather_update_state_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_update_state_state",
+      "source_slice": "N2775",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public void update(WeatherState state){",
+          "rule": "WeatherState descriptor; the Java body is empty, passed through untouched.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_update_state_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherUpdateStateProof",
+      "rule": "Source-backed Weather.update(WeatherState) state."
+    },
+    "source_weather_update_state_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_update_state_state",
+      "source_slice": "N2775",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public void update(WeatherState state){",
+          "rule": "The same state descriptor by identity; nothing mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_update_state_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public void update(WeatherState state){",
+          "rule": "Always empty: the Java body has no statements.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_update_state_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherUpdateStateProof",
+      "rule": "Source-backed Weather.update(WeatherState) state."
+    },
+    "source_map_safe_texture_state_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_safe_texture_state",
+      "source_slice": "N2775",
+      "keys": {
+        "texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return texture == null ? Core.assets.get(\"sprites/error.png\") : texture;",
+          "rule": "Map.texture descriptor or null.",
+          "used_by": [
+            "SourceMapState.source_map_safe_texture_state"
+          ]
+        },
+        "error_texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return texture == null ? Core.assets.get(\"sprites/error.png\") : texture;",
+          "rule": "Core.assets.get(\"sprites/error.png\") callee result precomputed; identity on the null leg.",
+          "used_by": [
+            "SourceMapState.source_map_safe_texture_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapSafeTextureProof",
+      "rule": "Source-backed Map.safeTexture() state."
+    },
+    "source_map_safe_texture_state_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_safe_texture_state",
+      "source_slice": "N2775",
+      "keys": {
+        "texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return texture == null ? Core.assets.get(\"sprites/error.png\") : texture;",
+          "rule": "Own texture when present, else the error texture, by identity.",
+          "used_by": [
+            "SourceMapState.source_map_safe_texture_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return texture == null ? Core.assets.get(\"sprites/error.png\") : texture;",
+          "rule": "assets_get descriptor op with the verbatim path only on the null leg.",
+          "used_by": [
+            "SourceMapState.source_map_safe_texture_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapSafeTextureProof",
+      "rule": "Source-backed Map.safeTexture() state."
+    },
+    "source_data_image_packer_unload_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_image_packer_unload_state",
+      "source_slice": "N2775",
+      "keys": {
+        "patch_atlas": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+          "java_expr": "        if(patchAtlas != null){",
+          "rule": "patchAtlas descriptor {textures, regions, region_map} or null; null is a no-op.",
+          "used_by": [
+            "SourceDataManagerState.source_data_image_packer_unload_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataImagePackerUnloadProof",
+      "rule": "Source-backed DataImagePacker.unload() state."
+    },
+    "source_data_image_packer_unload_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_image_packer_unload_state",
+      "source_slice": "N2775",
+      "keys": {
+        "patch_atlas": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+          "java_expr": "            patchAtlas = null;",
+          "rule": "Always null after unload, both legs.",
+          "used_by": [
+            "SourceDataManagerState.source_data_image_packer_unload_state"
+          ]
+        },
+        "removed_textures": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+          "java_expr": "                patchAtlas.getTextures().remove(texture);",
+          "rule": "Textures removed in visited order (descriptor end-state: all listed).",
+          "used_by": [
+            "SourceDataManagerState.source_data_image_packer_unload_state"
+          ]
+        },
+        "removed_regions": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+          "java_expr": "                patchAtlas.getRegionMap().remove(region.name);",
+          "rule": "Region names removed from the region map, visited order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_image_packer_unload_state"
+          ]
+        },
+        "region_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+          "java_expr": "                patchAtlas.getRegionMap().remove(region.name);",
+          "rule": "Region map copy with the removed names pruned; input map not mutated.",
+          "used_by": [
+            "SourceDataManagerState.source_data_image_packer_unload_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+          "java_expr": "            patchAtlas.dispose();",
+          "rule": "dispose_patch_atlas descriptor op only when an atlas was present.",
+          "used_by": [
+            "SourceDataManagerState.source_data_image_packer_unload_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataImagePackerUnloadProof",
+      "rule": "Source-backed DataImagePacker.unload() state."
+    },
+    "source_content_parser_resolve_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_resolve_state",
+      "source_slice": "N2775",
+      "keys": {
+        "base": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    <T> Class<T> resolve(String base){",
+          "rule": "Class base name, passed verbatim to the two-arg overload.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_state"
+          ]
+        },
+        "resolved": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return resolve(base, null);",
+          "rule": "resolve(base, null) callee result precomputed; identity into the result, may be null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserResolveProof",
+      "rule": "Source-backed ContentParser.resolve(String) state."
+    },
+    "source_content_parser_resolve_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_resolve_state",
+      "source_slice": "N2775",
+      "keys": {
+        "resolved": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return resolve(base, null);",
+          "rule": "The delegate result by identity.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return resolve(base, null);",
+          "rule": "One resolve descriptor op pinning def = null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserResolveProof",
+      "rule": "Source-backed ContentParser.resolve(String) state."
+    },
+    "source_content_parser_on_new_instance_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_on_new_instance_state",
+      "source_slice": "N2775",
+      "keys": {
+        "object": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    void onNewInstance(Object object, Class<?> type){}",
+          "rule": "New instance descriptor; the Java body is empty, passed through untouched.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_on_new_instance_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    void onNewInstance(Object object, Class<?> type){}",
+          "rule": "Class token descriptor; untouched.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_on_new_instance_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserOnNewInstanceProof",
+      "rule": "Source-backed ContentParser.onNewInstance(Object, Class<?>) state."
+    },
+    "source_content_parser_on_new_instance_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_on_new_instance_state",
+      "source_slice": "N2775",
+      "keys": {
+        "object": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    void onNewInstance(Object object, Class<?> type){}",
+          "rule": "Same object descriptor by identity.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_on_new_instance_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    void onNewInstance(Object object, Class<?> type){}",
+          "rule": "Same type token by identity.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_on_new_instance_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    void onNewInstance(Object object, Class<?> type){}",
+          "rule": "Always empty: the Java body has no statements.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_on_new_instance_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserOnNewInstanceProof",
+      "rule": "Source-backed ContentParser.onNewInstance(Object, Class<?>) state."
+    },
+    "source_content_parser_get_json_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_get_json_state",
+      "source_slice": "N2775",
+      "keys": {
+        "parser": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return parser;",
+          "rule": "parser field descriptor; returned by identity after checkInit.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_get_json_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserGetJsonProof",
+      "rule": "Source-backed ContentParser.getJson() state."
+    },
+    "source_content_parser_get_json_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_get_json_state",
+      "source_slice": "N2775",
+      "keys": {
+        "parser": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return parser;",
+          "rule": "The parser descriptor by identity.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_get_json_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        checkInit();",
+          "rule": "check_init descriptor op first, before the return.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_get_json_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserGetJsonProof",
+      "rule": "Source-backed ContentParser.getJson() state."
     }
   },
   "version": 1

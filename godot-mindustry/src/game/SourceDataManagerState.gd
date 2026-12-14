@@ -307,3 +307,25 @@ static func source_data_manager_get_bundles_state(type_assets: Array) -> Diction
 # Delegates to getAssets above.
 static func source_data_manager_get_content_state(type_assets: Array) -> Dictionary:
 	return source_data_manager_get_assets_state(type_assets)
+
+# DataImagePacker.unload() (N2775,
+# DataImagePacker.java:171-183): null patchAtlas
+# is a no-op; a present atlas descriptor
+# {textures, regions, region_map} yields removed
+# textures/region names in visited order, a
+# pruned region_map copy (input not mutated), a
+# dispose descriptor and patch_atlas nulled. Live
+# Seq remove-while-iterating semantics are not
+# ported; the descriptor end-state is pinned. The
+# generic decl line is owned by N2754/N2758 and
+# not re-quoted in the register.
+static func source_data_image_packer_unload_state(patch_atlas: Variant) -> Dictionary:
+	if patch_atlas == null:
+		return {"patch_atlas": null, "removed_textures": [], "removed_regions": [], "region_map": {}, "ops": []}
+	var removed_regions: Array = []
+	var region_map: Dictionary = patch_atlas.get("region_map", {}).duplicate()
+	for region in patch_atlas.get("regions", []):
+		var region_name: Variant = region.get("name")
+		removed_regions.append(region_name)
+		region_map.erase(region_name)
+	return {"patch_atlas": null, "removed_textures": patch_atlas.get("textures", []).duplicate(), "removed_regions": removed_regions, "region_map": region_map, "ops": [["dispose_patch_atlas"]]}

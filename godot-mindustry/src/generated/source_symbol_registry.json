@@ -292921,6 +292921,1078 @@
         "test_reference_graph_and_actual_c08_control_load_sync"
       ],
       "runtime_proof": "/root/C08ControlLoadSyncProof"
+    },
+    "source_planet_load_rules_state_input.planet_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_rules_state",
+      "godot_symbol": "source_planet_load_rules_state_input.planet_name",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.loadRules()",
+      "java_expr": "        campaignRules = Core.settings.getJson(name + \"-campaign-rules\", CampaignRules.class, () -> campaignRules);",
+      "rule": "Planet.name; GD builds the settings key name + \"-campaign-rules\" verbatim.",
+      "tests": [
+        "test_c08_planet_load_rules_registration",
+        "test_all_c08_planet_load_rules_input_evidence_is_exact",
+        "test_planet_load_rules_state",
+        "test_reference_graph_and_actual_c08_planet_load_rules"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadRulesProof"
+    },
+    "source_planet_load_rules_state_input.campaign_rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_rules_state",
+      "godot_symbol": "source_planet_load_rules_state_input.campaign_rules",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.loadRules()",
+      "java_expr": "        campaignRules = Core.settings.getJson(name + \"-campaign-rules\", CampaignRules.class, () -> campaignRules);",
+      "rule": "Current campaignRules descriptor; the () -> campaignRules supplier default when the key is absent.",
+      "tests": [
+        "test_c08_planet_load_rules_registration",
+        "test_all_c08_planet_load_rules_input_evidence_is_exact",
+        "test_planet_load_rules_state",
+        "test_reference_graph_and_actual_c08_planet_load_rules"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadRulesProof"
+    },
+    "source_planet_load_rules_state_input.loaded_rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_rules_state",
+      "godot_symbol": "source_planet_load_rules_state_input.loaded_rules",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.loadRules()",
+      "java_expr": "        campaignRules = Core.settings.getJson(name + \"-campaign-rules\", CampaignRules.class, () -> campaignRules);",
+      "rule": "Core.settings.getJson callee result precomputed frame-side (stored rules, or the supplier default); identity into the result.",
+      "tests": [
+        "test_c08_planet_load_rules_registration",
+        "test_all_c08_planet_load_rules_input_evidence_is_exact",
+        "test_planet_load_rules_state",
+        "test_reference_graph_and_actual_c08_planet_load_rules"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadRulesProof"
+    },
+    "source_planet_load_rules_state_result.campaign_rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_rules_state",
+      "godot_symbol": "source_planet_load_rules_state_result.campaign_rules",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.loadRules()",
+      "java_expr": "        campaignRules = Core.settings.getJson(name + \"-campaign-rules\", CampaignRules.class, () -> campaignRules);",
+      "rule": "The getJson result assigned to campaignRules, by identity; GD never serializes it.",
+      "tests": [
+        "test_c08_planet_load_rules_registration",
+        "test_all_c08_planet_load_rules_input_evidence_is_exact",
+        "test_planet_load_rules_state",
+        "test_reference_graph_and_actual_c08_planet_load_rules"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadRulesProof"
+    },
+    "source_planet_load_rules_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_rules_state",
+      "godot_symbol": "source_planet_load_rules_state_result.ops",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.loadRules()",
+      "java_expr": "        campaignRules = Core.settings.getJson(name + \"-campaign-rules\", CampaignRules.class, () -> campaignRules);",
+      "rule": "One get_json descriptor op with the GD-built key.",
+      "tests": [
+        "test_c08_planet_load_rules_registration",
+        "test_all_c08_planet_load_rules_input_evidence_is_exact",
+        "test_planet_load_rules_state",
+        "test_reference_graph_and_actual_c08_planet_load_rules"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadRulesProof"
+    },
+    "source_planet_load_stats_state_input.planet_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_stats_state",
+      "godot_symbol": "source_planet_load_stats_state_input.planet_name",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.loadStats()",
+      "java_expr": "            campaignStats = Core.settings.getJson(name + \"-campaign-stats\", CampaignStats.class, CampaignStats::new);",
+      "rule": "Planet.name; GD builds the settings key name + \"-campaign-stats\" verbatim.",
+      "tests": [
+        "test_c08_planet_load_stats_registration",
+        "test_all_c08_planet_load_stats_input_evidence_is_exact",
+        "test_planet_load_stats_state",
+        "test_reference_graph_and_actual_c08_planet_load_stats"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadStatsProof"
+    },
+    "source_planet_load_stats_state_input.stat_parent": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_stats_state",
+      "godot_symbol": "source_planet_load_stats_state_input.stat_parent",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.loadStats()",
+      "java_expr": "        if(statParent == null){",
+      "rule": "statParent token: null loads own stats; any descriptor means the parent stats are used and nothing loads.",
+      "tests": [
+        "test_c08_planet_load_stats_registration",
+        "test_all_c08_planet_load_stats_input_evidence_is_exact",
+        "test_planet_load_stats_state",
+        "test_reference_graph_and_actual_c08_planet_load_stats"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadStatsProof"
+    },
+    "source_planet_load_stats_state_input.campaign_stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_stats_state",
+      "godot_symbol": "source_planet_load_stats_state_input.campaign_stats",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.loadStats()",
+      "java_expr": "            campaignStats = Core.settings.getJson(name + \"-campaign-stats\", CampaignStats.class, CampaignStats::new);",
+      "rule": "Current campaignStats descriptor, kept by identity when statParent is present.",
+      "tests": [
+        "test_c08_planet_load_stats_registration",
+        "test_all_c08_planet_load_stats_input_evidence_is_exact",
+        "test_planet_load_stats_state",
+        "test_reference_graph_and_actual_c08_planet_load_stats"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadStatsProof"
+    },
+    "source_planet_load_stats_state_input.loaded_stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_stats_state",
+      "godot_symbol": "source_planet_load_stats_state_input.loaded_stats",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.loadStats()",
+      "java_expr": "            campaignStats = Core.settings.getJson(name + \"-campaign-stats\", CampaignStats.class, CampaignStats::new);",
+      "rule": "Core.settings.getJson callee result precomputed (stored stats, or CampaignStats::new fresh); identity into the result.",
+      "tests": [
+        "test_c08_planet_load_stats_registration",
+        "test_all_c08_planet_load_stats_input_evidence_is_exact",
+        "test_planet_load_stats_state",
+        "test_reference_graph_and_actual_c08_planet_load_stats"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadStatsProof"
+    },
+    "source_planet_load_stats_state_result.campaign_stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_stats_state",
+      "godot_symbol": "source_planet_load_stats_state_result.campaign_stats",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.loadStats()",
+      "java_expr": "            campaignStats = Core.settings.getJson(name + \"-campaign-stats\", CampaignStats.class, CampaignStats::new);",
+      "rule": "Loaded stats when statParent is null, else the current descriptor, by identity.",
+      "tests": [
+        "test_c08_planet_load_stats_registration",
+        "test_all_c08_planet_load_stats_input_evidence_is_exact",
+        "test_planet_load_stats_state",
+        "test_reference_graph_and_actual_c08_planet_load_stats"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadStatsProof"
+    },
+    "source_planet_load_stats_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_stats_state",
+      "godot_symbol": "source_planet_load_stats_state_result.ops",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.loadStats()",
+      "java_expr": "        if(statParent == null){",
+      "rule": "One get_json descriptor op only on the statParent == null leg; empty otherwise.",
+      "tests": [
+        "test_c08_planet_load_stats_registration",
+        "test_all_c08_planet_load_stats_input_evidence_is_exact",
+        "test_planet_load_stats_state",
+        "test_reference_graph_and_actual_c08_planet_load_stats"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadStatsProof"
+    },
+    "source_planet_reload_mesh_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_reload_mesh_state",
+      "godot_symbol": "source_planet_reload_mesh_state_input.headless",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.reloadMesh()",
+      "java_expr": "        if(headless) return;",
+      "rule": "Vars.headless precomputed; true returns before dispose or reload.",
+      "tests": [
+        "test_c08_planet_reload_mesh_registration",
+        "test_all_c08_planet_reload_mesh_input_evidence_is_exact",
+        "test_planet_reload_mesh_state",
+        "test_reference_graph_and_actual_c08_planet_reload_mesh"
+      ],
+      "runtime_proof": "/root/C08PlanetReloadMeshProof"
+    },
+    "source_planet_reload_mesh_state_input.mesh": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_reload_mesh_state",
+      "godot_symbol": "source_planet_reload_mesh_state_input.mesh",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.reloadMesh()",
+      "java_expr": "        if(mesh != null){",
+      "rule": "Current mesh descriptor or null; disposed only when present and not headless.",
+      "tests": [
+        "test_c08_planet_reload_mesh_registration",
+        "test_all_c08_planet_reload_mesh_input_evidence_is_exact",
+        "test_planet_reload_mesh_state",
+        "test_reference_graph_and_actual_c08_planet_reload_mesh"
+      ],
+      "runtime_proof": "/root/C08PlanetReloadMeshProof"
+    },
+    "source_planet_reload_mesh_state_input.new_mesh": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_reload_mesh_state",
+      "godot_symbol": "source_planet_reload_mesh_state_input.new_mesh",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.reloadMesh()",
+      "java_expr": "        mesh = meshLoader.get();",
+      "rule": "meshLoader.get() callee result precomputed; identity into the result on the non-headless leg.",
+      "tests": [
+        "test_c08_planet_reload_mesh_registration",
+        "test_all_c08_planet_reload_mesh_input_evidence_is_exact",
+        "test_planet_reload_mesh_state",
+        "test_reference_graph_and_actual_c08_planet_reload_mesh"
+      ],
+      "runtime_proof": "/root/C08PlanetReloadMeshProof"
+    },
+    "source_planet_reload_mesh_state_result.mesh": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_reload_mesh_state",
+      "godot_symbol": "source_planet_reload_mesh_state_result.mesh",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.reloadMesh()",
+      "java_expr": "        mesh = meshLoader.get();",
+      "rule": "New mesh descriptor, or the current mesh unchanged when headless, by identity.",
+      "tests": [
+        "test_c08_planet_reload_mesh_registration",
+        "test_all_c08_planet_reload_mesh_input_evidence_is_exact",
+        "test_planet_reload_mesh_state",
+        "test_reference_graph_and_actual_c08_planet_reload_mesh"
+      ],
+      "runtime_proof": "/root/C08PlanetReloadMeshProof"
+    },
+    "source_planet_reload_mesh_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_reload_mesh_state",
+      "godot_symbol": "source_planet_reload_mesh_state_result.ops",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.reloadMesh()",
+      "java_expr": "            mesh.dispose();",
+      "rule": "dispose_mesh descriptor op only when a mesh was present; empty headless or null mesh.",
+      "tests": [
+        "test_c08_planet_reload_mesh_registration",
+        "test_all_c08_planet_reload_mesh_input_evidence_is_exact",
+        "test_planet_reload_mesh_state",
+        "test_reference_graph_and_actual_c08_planet_reload_mesh"
+      ],
+      "runtime_proof": "/root/C08PlanetReloadMeshProof"
+    },
+    "source_planet_load_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_state",
+      "godot_symbol": "source_planet_load_state_input.headless",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.load()",
+      "java_expr": "        if(!headless){",
+      "rule": "Vars.headless precomputed; mesh loaders run only when false, super.load() always first.",
+      "tests": [
+        "test_c08_planet_load_registration",
+        "test_all_c08_planet_load_input_evidence_is_exact",
+        "test_planet_load_state",
+        "test_reference_graph_and_actual_c08_planet_load"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadProof"
+    },
+    "source_planet_load_state_input.grid_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_state",
+      "godot_symbol": "source_planet_load_state_input.grid_present",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.load()",
+      "java_expr": "            if(grid != null) gridMesh = gridMeshLoader.get();",
+      "rule": "grid != null precomputed; gridMesh loads only when present.",
+      "tests": [
+        "test_c08_planet_load_registration",
+        "test_all_c08_planet_load_input_evidence_is_exact",
+        "test_planet_load_state",
+        "test_reference_graph_and_actual_c08_planet_load"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadProof"
+    },
+    "source_planet_load_state_input.mesh": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_state",
+      "godot_symbol": "source_planet_load_state_input.mesh",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.load()",
+      "java_expr": "            mesh = meshLoader.get();",
+      "rule": "Current mesh descriptor, kept when headless.",
+      "tests": [
+        "test_c08_planet_load_registration",
+        "test_all_c08_planet_load_input_evidence_is_exact",
+        "test_planet_load_state",
+        "test_reference_graph_and_actual_c08_planet_load"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadProof"
+    },
+    "source_planet_load_state_input.cloud_mesh": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_state",
+      "godot_symbol": "source_planet_load_state_input.cloud_mesh",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.load()",
+      "java_expr": "            cloudMesh = cloudMeshLoader.get();",
+      "rule": "Current cloudMesh descriptor, kept when headless.",
+      "tests": [
+        "test_c08_planet_load_registration",
+        "test_all_c08_planet_load_input_evidence_is_exact",
+        "test_planet_load_state",
+        "test_reference_graph_and_actual_c08_planet_load"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadProof"
+    },
+    "source_planet_load_state_input.grid_mesh": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_state",
+      "godot_symbol": "source_planet_load_state_input.grid_mesh",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.load()",
+      "java_expr": "            if(grid != null) gridMesh = gridMeshLoader.get();",
+      "rule": "Current gridMesh descriptor, kept when headless or grid absent.",
+      "tests": [
+        "test_c08_planet_load_registration",
+        "test_all_c08_planet_load_input_evidence_is_exact",
+        "test_planet_load_state",
+        "test_reference_graph_and_actual_c08_planet_load"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadProof"
+    },
+    "source_planet_load_state_input.loaded_mesh": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_state",
+      "godot_symbol": "source_planet_load_state_input.loaded_mesh",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.load()",
+      "java_expr": "            mesh = meshLoader.get();",
+      "rule": "meshLoader.get() callee result precomputed; identity on the load leg.",
+      "tests": [
+        "test_c08_planet_load_registration",
+        "test_all_c08_planet_load_input_evidence_is_exact",
+        "test_planet_load_state",
+        "test_reference_graph_and_actual_c08_planet_load"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadProof"
+    },
+    "source_planet_load_state_input.loaded_cloud_mesh": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_state",
+      "godot_symbol": "source_planet_load_state_input.loaded_cloud_mesh",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.load()",
+      "java_expr": "            cloudMesh = cloudMeshLoader.get();",
+      "rule": "cloudMeshLoader.get() callee result precomputed; identity on the load leg.",
+      "tests": [
+        "test_c08_planet_load_registration",
+        "test_all_c08_planet_load_input_evidence_is_exact",
+        "test_planet_load_state",
+        "test_reference_graph_and_actual_c08_planet_load"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadProof"
+    },
+    "source_planet_load_state_input.loaded_grid_mesh": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_state",
+      "godot_symbol": "source_planet_load_state_input.loaded_grid_mesh",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.load()",
+      "java_expr": "            if(grid != null) gridMesh = gridMeshLoader.get();",
+      "rule": "gridMeshLoader.get() callee result precomputed; identity only when grid present.",
+      "tests": [
+        "test_c08_planet_load_registration",
+        "test_all_c08_planet_load_input_evidence_is_exact",
+        "test_planet_load_state",
+        "test_reference_graph_and_actual_c08_planet_load"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadProof"
+    },
+    "source_planet_load_state_result.mesh": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_state",
+      "godot_symbol": "source_planet_load_state_result.mesh",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.load()",
+      "java_expr": "            mesh = meshLoader.get();",
+      "rule": "Loaded or kept mesh descriptor, by identity.",
+      "tests": [
+        "test_c08_planet_load_registration",
+        "test_all_c08_planet_load_input_evidence_is_exact",
+        "test_planet_load_state",
+        "test_reference_graph_and_actual_c08_planet_load"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadProof"
+    },
+    "source_planet_load_state_result.cloud_mesh": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_state",
+      "godot_symbol": "source_planet_load_state_result.cloud_mesh",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.load()",
+      "java_expr": "            cloudMesh = cloudMeshLoader.get();",
+      "rule": "Loaded or kept cloudMesh descriptor, by identity.",
+      "tests": [
+        "test_c08_planet_load_registration",
+        "test_all_c08_planet_load_input_evidence_is_exact",
+        "test_planet_load_state",
+        "test_reference_graph_and_actual_c08_planet_load"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadProof"
+    },
+    "source_planet_load_state_result.grid_mesh": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_state",
+      "godot_symbol": "source_planet_load_state_result.grid_mesh",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.load()",
+      "java_expr": "            if(grid != null) gridMesh = gridMeshLoader.get();",
+      "rule": "Loaded gridMesh only when grid present, else kept, by identity.",
+      "tests": [
+        "test_c08_planet_load_registration",
+        "test_all_c08_planet_load_input_evidence_is_exact",
+        "test_planet_load_state",
+        "test_reference_graph_and_actual_c08_planet_load"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadProof"
+    },
+    "source_planet_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_load_state",
+      "godot_symbol": "source_planet_load_state_result.ops",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.load()",
+      "java_expr": "        super.load();",
+      "rule": "super_load first, then loader descriptor ops in Java order.",
+      "tests": [
+        "test_c08_planet_load_registration",
+        "test_all_c08_planet_load_input_evidence_is_exact",
+        "test_planet_load_state",
+        "test_reference_graph_and_actual_c08_planet_load"
+      ],
+      "runtime_proof": "/root/C08PlanetLoadProof"
+    },
+    "source_sector_icon_state_input.content_icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_icon_state",
+      "godot_symbol": "source_sector_icon_state_input.content_icon",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.icon()",
+      "java_expr": "        return info.contentIcon != null ? info.contentIcon.uiIcon : info.icon == null ? (preset != null && preset.requireUnlock && preset.unlocked() && preset.uiIcon.found() ? preset.uiIcon : null) : Fonts.getLargeIcon(info.icon);",
+      "rule": "info.contentIcon descriptor {ui_icon} or null; wins first when present.",
+      "tests": [
+        "test_c08_sector_icon_registration",
+        "test_all_c08_sector_icon_input_evidence_is_exact",
+        "test_sector_icon_state",
+        "test_reference_graph_and_actual_c08_sector_icon"
+      ],
+      "runtime_proof": "/root/C08SectorIconProof"
+    },
+    "source_sector_icon_state_input.info_icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_icon_state",
+      "godot_symbol": "source_sector_icon_state_input.info_icon",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.icon()",
+      "java_expr": "        return info.contentIcon != null ? info.contentIcon.uiIcon : info.icon == null ? (preset != null && preset.requireUnlock && preset.unlocked() && preset.uiIcon.found() ? preset.uiIcon : null) : Fonts.getLargeIcon(info.icon);",
+      "rule": "info.icon name or null; null falls to the preset leg, present falls to Fonts.getLargeIcon.",
+      "tests": [
+        "test_c08_sector_icon_registration",
+        "test_all_c08_sector_icon_input_evidence_is_exact",
+        "test_sector_icon_state",
+        "test_reference_graph_and_actual_c08_sector_icon"
+      ],
+      "runtime_proof": "/root/C08SectorIconProof"
+    },
+    "source_sector_icon_state_input.preset": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_icon_state",
+      "godot_symbol": "source_sector_icon_state_input.preset",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.icon()",
+      "java_expr": "        return info.contentIcon != null ? info.contentIcon.uiIcon : info.icon == null ? (preset != null && preset.requireUnlock && preset.unlocked() && preset.uiIcon.found() ? preset.uiIcon : null) : Fonts.getLargeIcon(info.icon);",
+      "rule": "Preset descriptor {require_unlock, unlocked, ui_icon, ui_icon_found} or null; fields read only on the preset leg, Java short-circuit order.",
+      "tests": [
+        "test_c08_sector_icon_registration",
+        "test_all_c08_sector_icon_input_evidence_is_exact",
+        "test_sector_icon_state",
+        "test_reference_graph_and_actual_c08_sector_icon"
+      ],
+      "runtime_proof": "/root/C08SectorIconProof"
+    },
+    "source_sector_icon_state_input.large_icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_icon_state",
+      "godot_symbol": "source_sector_icon_state_input.large_icon",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.icon()",
+      "java_expr": "        return info.contentIcon != null ? info.contentIcon.uiIcon : info.icon == null ? (preset != null && preset.requireUnlock && preset.unlocked() && preset.uiIcon.found() ? preset.uiIcon : null) : Fonts.getLargeIcon(info.icon);",
+      "rule": "Fonts.getLargeIcon(info.icon) callee result precomputed; identity on the large-icon leg.",
+      "tests": [
+        "test_c08_sector_icon_registration",
+        "test_all_c08_sector_icon_input_evidence_is_exact",
+        "test_sector_icon_state",
+        "test_reference_graph_and_actual_c08_sector_icon"
+      ],
+      "runtime_proof": "/root/C08SectorIconProof"
+    },
+    "source_sector_icon_state_result.icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_icon_state",
+      "godot_symbol": "source_sector_icon_state_result.icon",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.icon()",
+      "java_expr": "        return info.contentIcon != null ? info.contentIcon.uiIcon : info.icon == null ? (preset != null && preset.requireUnlock && preset.unlocked() && preset.uiIcon.found() ? preset.uiIcon : null) : Fonts.getLargeIcon(info.icon);",
+      "rule": "Chosen TextureRegion descriptor or null, by identity.",
+      "tests": [
+        "test_c08_sector_icon_registration",
+        "test_all_c08_sector_icon_input_evidence_is_exact",
+        "test_sector_icon_state",
+        "test_reference_graph_and_actual_c08_sector_icon"
+      ],
+      "runtime_proof": "/root/C08SectorIconProof"
+    },
+    "source_sector_icon_state_result.branch": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_icon_state",
+      "godot_symbol": "source_sector_icon_state_result.branch",
+      "java_source": "core/src/mindustry/type/Sector.java",
+      "java_method": "Sector.icon()",
+      "java_expr": "        return info.contentIcon != null ? info.contentIcon.uiIcon : info.icon == null ? (preset != null && preset.requireUnlock && preset.unlocked() && preset.uiIcon.found() ? preset.uiIcon : null) : Fonts.getLargeIcon(info.icon);",
+      "rule": "Which ternary leg GD took: content, preset, none or large.",
+      "tests": [
+        "test_c08_sector_icon_registration",
+        "test_all_c08_sector_icon_input_evidence_is_exact",
+        "test_sector_icon_state",
+        "test_reference_graph_and_actual_c08_sector_icon"
+      ],
+      "runtime_proof": "/root/C08SectorIconProof"
+    },
+    "source_sector_preset_load_icon_state_input.terrain_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_load_icon_state",
+      "godot_symbol": "source_sector_preset_load_icon_state_input.terrain_present",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.loadIcon()",
+      "java_expr": "        if(Icon.terrain != null){",
+      "rule": "Icon.terrain != null precomputed; false leaves both icons untouched.",
+      "tests": [
+        "test_c08_sector_preset_load_icon_registration",
+        "test_all_c08_sector_preset_load_icon_input_evidence_is_exact",
+        "test_sector_preset_load_icon_state",
+        "test_reference_graph_and_actual_c08_sector_preset_load_icon"
+      ],
+      "runtime_proof": "/root/C08SectorPresetLoadIconProof"
+    },
+    "source_sector_preset_load_icon_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_load_icon_state",
+      "godot_symbol": "source_sector_preset_load_icon_state_input.name",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.loadIcon()",
+      "java_expr": "            uiIcon = fullIcon = Core.atlas.find(\"sector-\" + name, Icon.terrain.getRegion());",
+      "rule": "SectorPreset.name; GD builds the atlas key \"sector-\" + name verbatim.",
+      "tests": [
+        "test_c08_sector_preset_load_icon_registration",
+        "test_all_c08_sector_preset_load_icon_input_evidence_is_exact",
+        "test_sector_preset_load_icon_state",
+        "test_reference_graph_and_actual_c08_sector_preset_load_icon"
+      ],
+      "runtime_proof": "/root/C08SectorPresetLoadIconProof"
+    },
+    "source_sector_preset_load_icon_state_input.found_icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_load_icon_state",
+      "godot_symbol": "source_sector_preset_load_icon_state_input.found_icon",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.loadIcon()",
+      "java_expr": "            uiIcon = fullIcon = Core.atlas.find(\"sector-\" + name, Icon.terrain.getRegion());",
+      "rule": "Core.atlas.find callee result precomputed (terrain region fallback frame-side); identity into both icons.",
+      "tests": [
+        "test_c08_sector_preset_load_icon_registration",
+        "test_all_c08_sector_preset_load_icon_input_evidence_is_exact",
+        "test_sector_preset_load_icon_state",
+        "test_reference_graph_and_actual_c08_sector_preset_load_icon"
+      ],
+      "runtime_proof": "/root/C08SectorPresetLoadIconProof"
+    },
+    "source_sector_preset_load_icon_state_input.ui_icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_load_icon_state",
+      "godot_symbol": "source_sector_preset_load_icon_state_input.ui_icon",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.loadIcon()",
+      "java_expr": "            uiIcon = fullIcon = Core.atlas.find(\"sector-\" + name, Icon.terrain.getRegion());",
+      "rule": "Current uiIcon descriptor, kept when terrain absent.",
+      "tests": [
+        "test_c08_sector_preset_load_icon_registration",
+        "test_all_c08_sector_preset_load_icon_input_evidence_is_exact",
+        "test_sector_preset_load_icon_state",
+        "test_reference_graph_and_actual_c08_sector_preset_load_icon"
+      ],
+      "runtime_proof": "/root/C08SectorPresetLoadIconProof"
+    },
+    "source_sector_preset_load_icon_state_input.full_icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_load_icon_state",
+      "godot_symbol": "source_sector_preset_load_icon_state_input.full_icon",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.loadIcon()",
+      "java_expr": "            uiIcon = fullIcon = Core.atlas.find(\"sector-\" + name, Icon.terrain.getRegion());",
+      "rule": "Current fullIcon descriptor, kept when terrain absent.",
+      "tests": [
+        "test_c08_sector_preset_load_icon_registration",
+        "test_all_c08_sector_preset_load_icon_input_evidence_is_exact",
+        "test_sector_preset_load_icon_state",
+        "test_reference_graph_and_actual_c08_sector_preset_load_icon"
+      ],
+      "runtime_proof": "/root/C08SectorPresetLoadIconProof"
+    },
+    "source_sector_preset_load_icon_state_result.ui_icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_load_icon_state",
+      "godot_symbol": "source_sector_preset_load_icon_state_result.ui_icon",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.loadIcon()",
+      "java_expr": "            uiIcon = fullIcon = Core.atlas.find(\"sector-\" + name, Icon.terrain.getRegion());",
+      "rule": "Found icon or kept uiIcon, by identity; same object as full_icon on the find leg.",
+      "tests": [
+        "test_c08_sector_preset_load_icon_registration",
+        "test_all_c08_sector_preset_load_icon_input_evidence_is_exact",
+        "test_sector_preset_load_icon_state",
+        "test_reference_graph_and_actual_c08_sector_preset_load_icon"
+      ],
+      "runtime_proof": "/root/C08SectorPresetLoadIconProof"
+    },
+    "source_sector_preset_load_icon_state_result.full_icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_load_icon_state",
+      "godot_symbol": "source_sector_preset_load_icon_state_result.full_icon",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.loadIcon()",
+      "java_expr": "            uiIcon = fullIcon = Core.atlas.find(\"sector-\" + name, Icon.terrain.getRegion());",
+      "rule": "Found icon or kept fullIcon, by identity.",
+      "tests": [
+        "test_c08_sector_preset_load_icon_registration",
+        "test_all_c08_sector_preset_load_icon_input_evidence_is_exact",
+        "test_sector_preset_load_icon_state",
+        "test_reference_graph_and_actual_c08_sector_preset_load_icon"
+      ],
+      "runtime_proof": "/root/C08SectorPresetLoadIconProof"
+    },
+    "source_sector_preset_load_icon_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_preset_load_icon_state",
+      "godot_symbol": "source_sector_preset_load_icon_state_result.ops",
+      "java_source": "core/src/mindustry/type/SectorPreset.java",
+      "java_method": "SectorPreset.loadIcon()",
+      "java_expr": "        if(Icon.terrain != null){",
+      "rule": "One atlas_find descriptor op with GD-built key and terrain_region fallback; empty without terrain.",
+      "tests": [
+        "test_c08_sector_preset_load_icon_registration",
+        "test_all_c08_sector_preset_load_icon_input_evidence_is_exact",
+        "test_sector_preset_load_icon_state",
+        "test_reference_graph_and_actual_c08_sector_preset_load_icon"
+      ],
+      "runtime_proof": "/root/C08SectorPresetLoadIconProof"
+    },
+    "source_weather_update_state_state_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_update_state_state",
+      "godot_symbol": "source_weather_update_state_state_input.state",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.update(WeatherState)",
+      "java_expr": "    public void update(WeatherState state){",
+      "rule": "WeatherState descriptor; the Java body is empty, passed through untouched.",
+      "tests": [
+        "test_c08_weather_update_state_registration",
+        "test_all_c08_weather_update_state_input_evidence_is_exact",
+        "test_weather_update_state_state",
+        "test_reference_graph_and_actual_c08_weather_update_state"
+      ],
+      "runtime_proof": "/root/C08WeatherUpdateStateProof"
+    },
+    "source_weather_update_state_state_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_update_state_state",
+      "godot_symbol": "source_weather_update_state_state_result.state",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.update(WeatherState)",
+      "java_expr": "    public void update(WeatherState state){",
+      "rule": "The same state descriptor by identity; nothing mutated.",
+      "tests": [
+        "test_c08_weather_update_state_registration",
+        "test_all_c08_weather_update_state_input_evidence_is_exact",
+        "test_weather_update_state_state",
+        "test_reference_graph_and_actual_c08_weather_update_state"
+      ],
+      "runtime_proof": "/root/C08WeatherUpdateStateProof"
+    },
+    "source_weather_update_state_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_update_state_state",
+      "godot_symbol": "source_weather_update_state_state_result.ops",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.update(WeatherState)",
+      "java_expr": "    public void update(WeatherState state){",
+      "rule": "Always empty: the Java body has no statements.",
+      "tests": [
+        "test_c08_weather_update_state_registration",
+        "test_all_c08_weather_update_state_input_evidence_is_exact",
+        "test_weather_update_state_state",
+        "test_reference_graph_and_actual_c08_weather_update_state"
+      ],
+      "runtime_proof": "/root/C08WeatherUpdateStateProof"
+    },
+    "source_map_safe_texture_state_input.texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_safe_texture_state",
+      "godot_symbol": "source_map_safe_texture_state_input.texture",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.safeTexture()",
+      "java_expr": "        return texture == null ? Core.assets.get(\"sprites/error.png\") : texture;",
+      "rule": "Map.texture descriptor or null.",
+      "tests": [
+        "test_c08_map_safe_texture_registration",
+        "test_all_c08_map_safe_texture_input_evidence_is_exact",
+        "test_map_safe_texture_state",
+        "test_reference_graph_and_actual_c08_map_safe_texture"
+      ],
+      "runtime_proof": "/root/C08MapSafeTextureProof"
+    },
+    "source_map_safe_texture_state_input.error_texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_safe_texture_state",
+      "godot_symbol": "source_map_safe_texture_state_input.error_texture",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.safeTexture()",
+      "java_expr": "        return texture == null ? Core.assets.get(\"sprites/error.png\") : texture;",
+      "rule": "Core.assets.get(\"sprites/error.png\") callee result precomputed; identity on the null leg.",
+      "tests": [
+        "test_c08_map_safe_texture_registration",
+        "test_all_c08_map_safe_texture_input_evidence_is_exact",
+        "test_map_safe_texture_state",
+        "test_reference_graph_and_actual_c08_map_safe_texture"
+      ],
+      "runtime_proof": "/root/C08MapSafeTextureProof"
+    },
+    "source_map_safe_texture_state_result.texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_safe_texture_state",
+      "godot_symbol": "source_map_safe_texture_state_result.texture",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.safeTexture()",
+      "java_expr": "        return texture == null ? Core.assets.get(\"sprites/error.png\") : texture;",
+      "rule": "Own texture when present, else the error texture, by identity.",
+      "tests": [
+        "test_c08_map_safe_texture_registration",
+        "test_all_c08_map_safe_texture_input_evidence_is_exact",
+        "test_map_safe_texture_state",
+        "test_reference_graph_and_actual_c08_map_safe_texture"
+      ],
+      "runtime_proof": "/root/C08MapSafeTextureProof"
+    },
+    "source_map_safe_texture_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapState.source_map_safe_texture_state",
+      "godot_symbol": "source_map_safe_texture_state_result.ops",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "java_method": "Map.safeTexture()",
+      "java_expr": "        return texture == null ? Core.assets.get(\"sprites/error.png\") : texture;",
+      "rule": "assets_get descriptor op with the verbatim path only on the null leg.",
+      "tests": [
+        "test_c08_map_safe_texture_registration",
+        "test_all_c08_map_safe_texture_input_evidence_is_exact",
+        "test_map_safe_texture_state",
+        "test_reference_graph_and_actual_c08_map_safe_texture"
+      ],
+      "runtime_proof": "/root/C08MapSafeTextureProof"
+    },
+    "source_data_image_packer_unload_state_input.patch_atlas": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_image_packer_unload_state",
+      "godot_symbol": "source_data_image_packer_unload_state_input.patch_atlas",
+      "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+      "java_method": "DataImagePacker.unload()",
+      "java_expr": "        if(patchAtlas != null){",
+      "rule": "patchAtlas descriptor {textures, regions, region_map} or null; null is a no-op.",
+      "tests": [
+        "test_c08_data_image_packer_unload_registration",
+        "test_all_c08_data_image_packer_unload_input_evidence_is_exact",
+        "test_data_image_packer_unload_state",
+        "test_reference_graph_and_actual_c08_data_image_packer_unload"
+      ],
+      "runtime_proof": "/root/C08DataImagePackerUnloadProof"
+    },
+    "source_data_image_packer_unload_state_result.patch_atlas": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_image_packer_unload_state",
+      "godot_symbol": "source_data_image_packer_unload_state_result.patch_atlas",
+      "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+      "java_method": "DataImagePacker.unload()",
+      "java_expr": "            patchAtlas = null;",
+      "rule": "Always null after unload, both legs.",
+      "tests": [
+        "test_c08_data_image_packer_unload_registration",
+        "test_all_c08_data_image_packer_unload_input_evidence_is_exact",
+        "test_data_image_packer_unload_state",
+        "test_reference_graph_and_actual_c08_data_image_packer_unload"
+      ],
+      "runtime_proof": "/root/C08DataImagePackerUnloadProof"
+    },
+    "source_data_image_packer_unload_state_result.removed_textures": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_image_packer_unload_state",
+      "godot_symbol": "source_data_image_packer_unload_state_result.removed_textures",
+      "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+      "java_method": "DataImagePacker.unload()",
+      "java_expr": "                patchAtlas.getTextures().remove(texture);",
+      "rule": "Textures removed in visited order (descriptor end-state: all listed).",
+      "tests": [
+        "test_c08_data_image_packer_unload_registration",
+        "test_all_c08_data_image_packer_unload_input_evidence_is_exact",
+        "test_data_image_packer_unload_state",
+        "test_reference_graph_and_actual_c08_data_image_packer_unload"
+      ],
+      "runtime_proof": "/root/C08DataImagePackerUnloadProof"
+    },
+    "source_data_image_packer_unload_state_result.removed_regions": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_image_packer_unload_state",
+      "godot_symbol": "source_data_image_packer_unload_state_result.removed_regions",
+      "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+      "java_method": "DataImagePacker.unload()",
+      "java_expr": "                patchAtlas.getRegionMap().remove(region.name);",
+      "rule": "Region names removed from the region map, visited order.",
+      "tests": [
+        "test_c08_data_image_packer_unload_registration",
+        "test_all_c08_data_image_packer_unload_input_evidence_is_exact",
+        "test_data_image_packer_unload_state",
+        "test_reference_graph_and_actual_c08_data_image_packer_unload"
+      ],
+      "runtime_proof": "/root/C08DataImagePackerUnloadProof"
+    },
+    "source_data_image_packer_unload_state_result.region_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_image_packer_unload_state",
+      "godot_symbol": "source_data_image_packer_unload_state_result.region_map",
+      "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+      "java_method": "DataImagePacker.unload()",
+      "java_expr": "                patchAtlas.getRegionMap().remove(region.name);",
+      "rule": "Region map copy with the removed names pruned; input map not mutated.",
+      "tests": [
+        "test_c08_data_image_packer_unload_registration",
+        "test_all_c08_data_image_packer_unload_input_evidence_is_exact",
+        "test_data_image_packer_unload_state",
+        "test_reference_graph_and_actual_c08_data_image_packer_unload"
+      ],
+      "runtime_proof": "/root/C08DataImagePackerUnloadProof"
+    },
+    "source_data_image_packer_unload_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_image_packer_unload_state",
+      "godot_symbol": "source_data_image_packer_unload_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+      "java_method": "DataImagePacker.unload()",
+      "java_expr": "            patchAtlas.dispose();",
+      "rule": "dispose_patch_atlas descriptor op only when an atlas was present.",
+      "tests": [
+        "test_c08_data_image_packer_unload_registration",
+        "test_all_c08_data_image_packer_unload_input_evidence_is_exact",
+        "test_data_image_packer_unload_state",
+        "test_reference_graph_and_actual_c08_data_image_packer_unload"
+      ],
+      "runtime_proof": "/root/C08DataImagePackerUnloadProof"
+    },
+    "source_content_parser_resolve_state_input.base": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_resolve_state",
+      "godot_symbol": "source_content_parser_resolve_state_input.base",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.resolve(String)",
+      "java_expr": "    <T> Class<T> resolve(String base){",
+      "rule": "Class base name, passed verbatim to the two-arg overload.",
+      "tests": [
+        "test_c08_content_parser_resolve_registration",
+        "test_all_c08_content_parser_resolve_input_evidence_is_exact",
+        "test_content_parser_resolve_state",
+        "test_reference_graph_and_actual_c08_content_parser_resolve"
+      ],
+      "runtime_proof": "/root/C08ContentParserResolveProof"
+    },
+    "source_content_parser_resolve_state_input.resolved": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_resolve_state",
+      "godot_symbol": "source_content_parser_resolve_state_input.resolved",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.resolve(String)",
+      "java_expr": "        return resolve(base, null);",
+      "rule": "resolve(base, null) callee result precomputed; identity into the result, may be null.",
+      "tests": [
+        "test_c08_content_parser_resolve_registration",
+        "test_all_c08_content_parser_resolve_input_evidence_is_exact",
+        "test_content_parser_resolve_state",
+        "test_reference_graph_and_actual_c08_content_parser_resolve"
+      ],
+      "runtime_proof": "/root/C08ContentParserResolveProof"
+    },
+    "source_content_parser_resolve_state_result.resolved": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_resolve_state",
+      "godot_symbol": "source_content_parser_resolve_state_result.resolved",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.resolve(String)",
+      "java_expr": "        return resolve(base, null);",
+      "rule": "The delegate result by identity.",
+      "tests": [
+        "test_c08_content_parser_resolve_registration",
+        "test_all_c08_content_parser_resolve_input_evidence_is_exact",
+        "test_content_parser_resolve_state",
+        "test_reference_graph_and_actual_c08_content_parser_resolve"
+      ],
+      "runtime_proof": "/root/C08ContentParserResolveProof"
+    },
+    "source_content_parser_resolve_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_resolve_state",
+      "godot_symbol": "source_content_parser_resolve_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.resolve(String)",
+      "java_expr": "        return resolve(base, null);",
+      "rule": "One resolve descriptor op pinning def = null.",
+      "tests": [
+        "test_c08_content_parser_resolve_registration",
+        "test_all_c08_content_parser_resolve_input_evidence_is_exact",
+        "test_content_parser_resolve_state",
+        "test_reference_graph_and_actual_c08_content_parser_resolve"
+      ],
+      "runtime_proof": "/root/C08ContentParserResolveProof"
+    },
+    "source_content_parser_on_new_instance_state_input.object": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_on_new_instance_state",
+      "godot_symbol": "source_content_parser_on_new_instance_state_input.object",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.onNewInstance(Object, Class<?>)",
+      "java_expr": "    void onNewInstance(Object object, Class<?> type){}",
+      "rule": "New instance descriptor; the Java body is empty, passed through untouched.",
+      "tests": [
+        "test_c08_content_parser_on_new_instance_registration",
+        "test_all_c08_content_parser_on_new_instance_input_evidence_is_exact",
+        "test_content_parser_on_new_instance_state",
+        "test_reference_graph_and_actual_c08_content_parser_on_new_instance"
+      ],
+      "runtime_proof": "/root/C08ContentParserOnNewInstanceProof"
+    },
+    "source_content_parser_on_new_instance_state_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_on_new_instance_state",
+      "godot_symbol": "source_content_parser_on_new_instance_state_input.type",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.onNewInstance(Object, Class<?>)",
+      "java_expr": "    void onNewInstance(Object object, Class<?> type){}",
+      "rule": "Class token descriptor; untouched.",
+      "tests": [
+        "test_c08_content_parser_on_new_instance_registration",
+        "test_all_c08_content_parser_on_new_instance_input_evidence_is_exact",
+        "test_content_parser_on_new_instance_state",
+        "test_reference_graph_and_actual_c08_content_parser_on_new_instance"
+      ],
+      "runtime_proof": "/root/C08ContentParserOnNewInstanceProof"
+    },
+    "source_content_parser_on_new_instance_state_result.object": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_on_new_instance_state",
+      "godot_symbol": "source_content_parser_on_new_instance_state_result.object",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.onNewInstance(Object, Class<?>)",
+      "java_expr": "    void onNewInstance(Object object, Class<?> type){}",
+      "rule": "Same object descriptor by identity.",
+      "tests": [
+        "test_c08_content_parser_on_new_instance_registration",
+        "test_all_c08_content_parser_on_new_instance_input_evidence_is_exact",
+        "test_content_parser_on_new_instance_state",
+        "test_reference_graph_and_actual_c08_content_parser_on_new_instance"
+      ],
+      "runtime_proof": "/root/C08ContentParserOnNewInstanceProof"
+    },
+    "source_content_parser_on_new_instance_state_result.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_on_new_instance_state",
+      "godot_symbol": "source_content_parser_on_new_instance_state_result.type",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.onNewInstance(Object, Class<?>)",
+      "java_expr": "    void onNewInstance(Object object, Class<?> type){}",
+      "rule": "Same type token by identity.",
+      "tests": [
+        "test_c08_content_parser_on_new_instance_registration",
+        "test_all_c08_content_parser_on_new_instance_input_evidence_is_exact",
+        "test_content_parser_on_new_instance_state",
+        "test_reference_graph_and_actual_c08_content_parser_on_new_instance"
+      ],
+      "runtime_proof": "/root/C08ContentParserOnNewInstanceProof"
+    },
+    "source_content_parser_on_new_instance_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_on_new_instance_state",
+      "godot_symbol": "source_content_parser_on_new_instance_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.onNewInstance(Object, Class<?>)",
+      "java_expr": "    void onNewInstance(Object object, Class<?> type){}",
+      "rule": "Always empty: the Java body has no statements.",
+      "tests": [
+        "test_c08_content_parser_on_new_instance_registration",
+        "test_all_c08_content_parser_on_new_instance_input_evidence_is_exact",
+        "test_content_parser_on_new_instance_state",
+        "test_reference_graph_and_actual_c08_content_parser_on_new_instance"
+      ],
+      "runtime_proof": "/root/C08ContentParserOnNewInstanceProof"
+    },
+    "source_content_parser_get_json_state_input.parser": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_get_json_state",
+      "godot_symbol": "source_content_parser_get_json_state_input.parser",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.getJson()",
+      "java_expr": "        return parser;",
+      "rule": "parser field descriptor; returned by identity after checkInit.",
+      "tests": [
+        "test_c08_content_parser_get_json_registration",
+        "test_all_c08_content_parser_get_json_input_evidence_is_exact",
+        "test_content_parser_get_json_state",
+        "test_reference_graph_and_actual_c08_content_parser_get_json"
+      ],
+      "runtime_proof": "/root/C08ContentParserGetJsonProof"
+    },
+    "source_content_parser_get_json_state_result.parser": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_get_json_state",
+      "godot_symbol": "source_content_parser_get_json_state_result.parser",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.getJson()",
+      "java_expr": "        return parser;",
+      "rule": "The parser descriptor by identity.",
+      "tests": [
+        "test_c08_content_parser_get_json_registration",
+        "test_all_c08_content_parser_get_json_input_evidence_is_exact",
+        "test_content_parser_get_json_state",
+        "test_reference_graph_and_actual_c08_content_parser_get_json"
+      ],
+      "runtime_proof": "/root/C08ContentParserGetJsonProof"
+    },
+    "source_content_parser_get_json_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_get_json_state",
+      "godot_symbol": "source_content_parser_get_json_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.getJson()",
+      "java_expr": "        checkInit();",
+      "rule": "check_init descriptor op first, before the return.",
+      "tests": [
+        "test_c08_content_parser_get_json_registration",
+        "test_all_c08_content_parser_get_json_input_evidence_is_exact",
+        "test_content_parser_get_json_state",
+        "test_reference_graph_and_actual_c08_content_parser_get_json"
+      ],
+      "runtime_proof": "/root/C08ContentParserGetJsonProof"
     }
   },
   "version": 1

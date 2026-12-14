@@ -466,6 +466,15 @@ static func source_weather_remove_state(weather: Dictionary, entities: Array) ->
 	var entity: Variant = found.get("entity")
 	return {"entity": entity, "entity_ops": [{"op": "remove", "entity": entity}] if entity != null else [], "visited": found.get("visited")}
 
+# Weather.update(WeatherState) (N2775,
+# Weather.java:82-84): the Java body is empty,
+# ported faithfully -- state descriptor returned
+# by identity, ops always empty, nothing mutated.
+# Subclass overrides are other methods. After
+# remove (77) in Java order.
+static func source_weather_update_state_state(state: Dictionary) -> Dictionary:
+	return {"state": state, "ops": []}
+
 # Weather.isHidden() (N2583, Weather.java:268-270):
 #     @Override
 #     public boolean isHidden(){
@@ -2122,6 +2131,28 @@ static func source_item_seq_iterator_state(values: Array, item_names: Array) -> 
 static func source_planet_save_rules_state(planet_name: String, campaign_rules: Dictionary) -> Dictionary:
 	return {"settings_ops": [{"op": "put_json", "key": planet_name + "-campaign-rules", "value": campaign_rules}]}
 
+# Planet.loadRules() (N2775, Planet.java:255-257):
+# settings getJson descriptor; GD builds the key
+# name + "-campaign-rules" verbatim, loaded_rules
+# is the getJson callee result (the () ->
+# campaignRules supplier default precomputed
+# frame-side) returned by identity. Planet.stats()
+# F3 is not in this bundle. Between saveRules (251)
+# and loadStats (263) in Java order.
+static func source_planet_load_rules_state(planet_name: String, campaign_rules: Dictionary, loaded_rules: Dictionary) -> Dictionary:
+	return {"campaign_rules": loaded_rules, "ops": [{"op": "get_json", "key": planet_name + "-campaign-rules"}]}
+
+# Planet.loadStats() (N2775, Planet.java:263-268):
+# only a null statParent loads own stats (key
+# name + "-campaign-stats" built in GD, loaded
+# callee result by identity); a present statParent
+# keeps the current campaign_stats, no ops.
+# Between loadRules (255) and saveStats (270).
+static func source_planet_load_stats_state(planet_name: String, stat_parent: Variant, campaign_stats: Dictionary, loaded_stats: Dictionary) -> Dictionary:
+	if stat_parent == null:
+		return {"campaign_stats": loaded_stats, "ops": [{"op": "get_json", "key": planet_name + "-campaign-stats"}]}
+	return {"campaign_stats": campaign_stats, "ops": []}
+
 # Planet.saveStats() (N2746, Planet.java:270-276):
 # a distinct statParent delegates the save to the
 # parent; a null or self statParent writes this
@@ -2394,6 +2425,40 @@ static func source_planet_get_transform_state(position: Vector3, rotation: float
 	var c: float = cos(angle)
 	var s: float = sin(angle)
 	return {"transform": [c, 0.0, -s, 0.0, 0.0, 1.0, 0.0, 0.0, s, 0.0, c, 0.0, position.x, position.y, position.z, 1.0]}
+
+# Planet.reloadMesh() (N2775, Planet.java:411-418):
+# headless returns before anything (mesh kept, no
+# ops); otherwise the old mesh is disposed only
+# when present, then the meshLoader.get() callee
+# result replaces it by identity. After
+# getTransform (406) in Java order.
+static func source_planet_reload_mesh_state(headless: bool, mesh: Variant, new_mesh: Variant) -> Dictionary:
+	if headless:
+		return {"mesh": mesh, "ops": []}
+	var ops: Array = []
+	if mesh != null:
+		ops.append(["dispose_mesh"])
+	return {"mesh": new_mesh, "ops": ops}
+
+# Planet.load() (N2775, Planet.java:436-444):
+# super_load descriptor always first; headless
+# keeps all three meshes; otherwise mesh/cloudMesh
+# loader results by identity and gridMesh only
+# when grid is present, ops in Java order. The
+# generic decl line is owned by N2774 and not
+# re-quoted in the register. After reloadMesh
+# (411) in Java order.
+static func source_planet_load_state(headless: bool, grid_present: bool, mesh: Variant, cloud_mesh: Variant, grid_mesh: Variant, loaded_mesh: Variant, loaded_cloud_mesh: Variant, loaded_grid_mesh: Variant) -> Dictionary:
+	var ops: Array = [["super_load"]]
+	if headless:
+		return {"mesh": mesh, "cloud_mesh": cloud_mesh, "grid_mesh": grid_mesh, "ops": ops}
+	ops.append(["mesh_loader_get"])
+	ops.append(["cloud_mesh_loader_get"])
+	var next_grid_mesh: Variant = grid_mesh
+	if grid_present:
+		next_grid_mesh = loaded_grid_mesh
+		ops.append(["grid_mesh_loader_get"])
+	return {"mesh": loaded_mesh, "cloud_mesh": loaded_cloud_mesh, "grid_mesh": next_grid_mesh, "ops": ops}
 
 # Planet.getSector(Ptile) (N2613, Planet.java:494-495):
 #     public Sector getSector(Ptile tile){
@@ -3083,6 +3148,23 @@ static func source_sector_set_name_state(info: Dictionary, name: Variant) -> Dic
 # never the live SectorInfo. Nullable return
 # lives in the Dictionary envelope (the N2653
 # validator rule). After name (Java 153) and
+# Sector.icon() (N2775, Sector.java:170-172):
+# ternary chain with Java short-circuit order:
+# contentIcon.uiIcon first; else info.icon null
+# falls to the preset leg (requireUnlock &&
+# unlocked() && uiIcon.found(), else null); else
+# the Fonts.getLargeIcon callee result. Branch
+# pinned in the envelope. Between setName (165)
+# and iconChar (174) in Java order.
+static func source_sector_icon_state(content_icon: Variant, info_icon: Variant, preset: Variant, large_icon: Variant) -> Dictionary:
+	if content_icon != null:
+		return {"icon": content_icon.get("ui_icon"), "branch": "content"}
+	if info_icon == null:
+		if preset != null and bool(preset.get("require_unlock", false)) and bool(preset.get("unlocked", false)) and bool(preset.get("ui_icon_found", false)):
+			return {"icon": preset.get("ui_icon"), "branch": "preset"}
+		return {"icon": null, "branch": "none"}
+	return {"icon": large_icon, "branch": "large"}
+
 # before hasSave (Java 186) in Java order.
 static func source_sector_icon_char_state(content_emoji, icon_present: bool, icon_char: String) -> Dictionary:
 	if content_emoji != null:
@@ -3786,6 +3868,18 @@ static func source_sector_preset_init_state(shield_sectors: Array, sector: Varia
 	for other in shield_sectors:
 		shield_targets.append([other, sector])
 	return {"shield_targets": shield_targets}
+
+# SectorPreset.loadIcon() (N2775,
+# SectorPreset.java:116-120): Icon.terrain guard;
+# present -> atlas_find descriptor (key
+# "sector-" + name built in GD, terrain region
+# fallback) and the found icon assigned to BOTH
+# ui_icon and full_icon by identity; absent keeps
+# both, no ops. After init (106) in Java order.
+static func source_sector_preset_load_icon_state(terrain_present: bool, name: String, found_icon: Variant, ui_icon: Variant, full_icon: Variant) -> Dictionary:
+	if terrain_present:
+		return {"ui_icon": found_icon, "full_icon": found_icon, "ops": [{"op": "atlas_find", "key": "sector-" + name, "fallback": "terrain_region"}]}
+	return {"ui_icon": ui_icon, "full_icon": full_icon, "ops": []}
 
 # Liquid.init() (N2688, Liquid.java:83-98): gases
 # always boil, get a copied transparent color that

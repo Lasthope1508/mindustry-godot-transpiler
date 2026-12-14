@@ -266,6 +266,14 @@ static func source_content_parser_supply_state(type_name: String, constructor_fo
 # resolve(type, FlyingAI.class) returns, then hand
 # back controller::get. Frame: the resolve result
 # arrives as a precomputed class descriptor; GD
+# ContentParser.resolve(String) (N2775,
+# ContentParser.java:1425-1427): delegate
+# descriptor resolve(base, null), def pinned null,
+# base verbatim; resolved callee result by
+# identity. Overload bodies are other methods.
+static func source_content_parser_resolve_state(base: String, resolved: Variant) -> Dictionary:
+	return {"resolved": resolved, "ops": [["resolve", base, null]]}
+
 # delegates to the supply sibling above.
 static func source_content_parser_resolve_controller_state(type: String, resolved: Dictionary) -> Dictionary:
 	var supplied: Dictionary = source_content_parser_supply_state(resolved.get("type_name", ""), resolved.get("constructor_found", false), resolved.get("instance"), resolved.get("instance_throws", false))
@@ -333,3 +341,19 @@ static func source_content_parser_warn_state(current_content: Variant, current_f
 # like Java. Nothing is logged.
 static func source_content_parser_warn_context_state(current_content: Variant, current_file: Variant, string: String, format: Array) -> Dictionary:
 	return {"dispatch": "warn", "string": string, "format": format}
+
+# ContentParser.onNewInstance(Object, Class<?>)
+# (N2775, ContentParser.java:1470): the Java body
+# is empty, ported faithfully -- object/type
+# descriptors by identity, ops always empty.
+# After warnContext (1466) in Java order.
+static func source_content_parser_on_new_instance_state(object: Variant, type: Variant) -> Dictionary:
+	return {"object": object, "type": type, "ops": []}
+
+# ContentParser.getJson() (N2775,
+# ContentParser.java:1472-1475): check_init
+# descriptor op pinned before the return; parser
+# descriptor by identity. checkInit body is the
+# already-ported sibling, not re-ported here.
+static func source_content_parser_get_json_state(parser: Variant) -> Dictionary:
+	return {"parser": parser, "ops": [["check_init"]]}

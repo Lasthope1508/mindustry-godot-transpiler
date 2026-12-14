@@ -15,6 +15,17 @@ class_name SourceMapState
 static func source_map_get_hight_score_state(settings_key: String, value: int) -> Dictionary:
 	return {"hight_score": value}
 
+# Map.safeTexture() (N2775, Map.java:70-72):
+# own texture by identity with no ops when
+# present; null takes the assets.get callee
+# result and pins the verbatim path
+# "sprites/error.png". Between getHightScore (66)
+# and setHighScore (82) in Java order.
+static func source_map_safe_texture_state(texture: Variant, error_texture: Variant) -> Dictionary:
+	if texture == null:
+		return {"texture": error_texture, "ops": [["assets_get", "sprites/error.png"]]}
+	return {"texture": texture, "ops": []}
+
 # Map.setHighScore(int) (N2744, Map.java:82-84): settings-put
 # descriptor; GD builds the hiscore key from the file name
 # without extension plus the steamid tag (empty default).
