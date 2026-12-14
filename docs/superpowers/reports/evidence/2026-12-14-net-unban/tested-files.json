@@ -1,0 +1,11 @@
+{
+  "godot-mindustry/src/game/SourceAdministrationState.gd": "16c24f05b066bcc0e5c194580c58ffc0e4026f78364c08e444cb1cd2d6136711",
+  "tools/mindustry_godot_transpiler/register_c08_administration_unban_player_ip.py": "70128b41725e905fe3b90a26bd01b2f7941deea4b9aa7199e3a0e96c796f99cf",
+  "tools/mindustry_godot_transpiler/tests/test_c08_administration_unban_player_ip.py": "2b41c455020752a4c7f54f62dd9e2ea31708a7324b81f6fd18ab0eab3a452748",
+  "godot-mindustry/tools/runtime_proofs/C08AdministrationUnbanPlayerIpProof.gd": "aefaa198d741e4d801b641721ab49b539710e1054a5933dc0fb570aa2a2d9775",
+  "godot-mindustry/tools/runtime_proofs/C08AdministrationUnbanPlayerIpProof.tscn": "3589c74988f20a806cc2e3f47984deb6410413ac301dd4aabee255b7c3c7b70f",
+  "tools/mindustry_godot_transpiler/register_c08_administration_unban_player_id.py": "a1fe85babc514a82fffff2ef1d8bd95a8adfb5e87aa0f9081561791f99e6d8c8",
+  "tools/mindustry_godot_transpiler/tests/test_c08_administration_unban_player_id.py": "370b8e0478647e1d20e1ea61e18425b596d9bae795a7282b09fd9c38a3efb6b9",
+  "godot-mindustry/tools/runtime_proofs/C08AdministrationUnbanPlayerIdProof.gd": "6e15cd5abc57bd5c77824cb095023b44e37abefd948cc9b97b83678f98ca5b9c",
+  "godot-mindustry/tools/runtime_proofs/C08AdministrationUnbanPlayerIdProof.tscn": "44128afc963317e36336073d68f623df08d55ff5e587d5354e0c3296353a5bc5"
+}

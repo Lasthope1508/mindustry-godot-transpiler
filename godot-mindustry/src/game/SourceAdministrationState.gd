@@ -905,3 +905,34 @@ static func source_administration_get_create_info_state(id: String, state: Dicti
 	var created: bool = not player_info.has(id)
 	var info := _administration_get_create_info(state, id)
 	return {"state": state, "modified": state.get("modified", false), "info": info, "created": created}
+
+# Administration.java:256-276. State projection only: event_fired describes
+# PlayerIpUnbanEvent; generated dispatch and live Events.fire remain open.
+# Seq.remove(ip, false) removes the first equal occurrence, preserving aliases.
+static func source_administration_unban_player_ip_state(ip: String, state: Dictionary) -> Dictionary:
+	var banned_ips: Array = state["banned_ips"]
+	var found: bool = banned_ips.has(ip)
+	var player_info: Dictionary = state["player_info"]
+	for info: Dictionary in player_info.values():
+		if Array(info["ips"]).has(ip):
+			info["banned"] = false
+			found = true
+	banned_ips.erase(ip)
+	if found:
+		source_administration_save_state(state)
+	return {"state": state, "modified": state["modified"], "unbanned": found, "event_fired": found}
+
+# Administration.java:279-291. getCreateInfo runs before the guard, so a
+# missing ID is created/saved even when this method returns false.
+# Arc Seq.removeAll removes ONE match for EACH element of info.ips.
+# Event player lookup and live dispatch remain open (zero method credit).
+static func source_administration_unban_player_id_state(id: String, state: Dictionary) -> Dictionary:
+	var info: Dictionary = _administration_get_create_info(state, id)
+	if not info.get("banned", false):
+		return {"state": state, "modified": state["modified"], "unbanned": false, "event_fired": false}
+	info["banned"] = false
+	var banned_ips: Array = state["banned_ips"]
+	for ip in info["ips"]:
+		banned_ips.erase(ip)
+	source_administration_save_state(state)
+	return {"state": state, "modified": state["modified"], "unbanned": true, "event_fired": true}

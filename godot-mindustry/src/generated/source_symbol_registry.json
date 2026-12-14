@@ -280895,10 +280895,9 @@
       "java_expr": "    public void forceSave(){",
       "rule": "Administration state snapshot with modified, loaded, player_info, kicked_ips, banned_ips, whitelist, subnet_bans and banned_names; mutated in place.",
       "tests": [
-        "test_c08_administration_force_save_registration",
-        "test_all_c08_administration_force_save_input_evidence_is_exact",
-        "test_administration_force_save_state",
-        "test_reference_graph_and_actual_c08_administration_force_save"
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
       ],
       "runtime_proof": "/root/C08AdministrationForceSaveProof"
     },
@@ -280911,10 +280910,9 @@
       "java_expr": "            modified = false;",
       "rule": "Same state Dictionary after the guarded settings write and modified reset.",
       "tests": [
-        "test_c08_administration_force_save_registration",
-        "test_all_c08_administration_force_save_input_evidence_is_exact",
-        "test_administration_force_save_state",
-        "test_reference_graph_and_actual_c08_administration_force_save"
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
       ],
       "runtime_proof": "/root/C08AdministrationForceSaveProof"
     },
@@ -280927,10 +280925,9 @@
       "java_expr": "            modified = false;",
       "rule": "Modified flag after forceSave; false only when both modified and loaded were true.",
       "tests": [
-        "test_c08_administration_force_save_registration",
-        "test_all_c08_administration_force_save_input_evidence_is_exact",
-        "test_administration_force_save_state",
-        "test_reference_graph_and_actual_c08_administration_force_save"
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
       ],
       "runtime_proof": "/root/C08AdministrationForceSaveProof"
     },
@@ -280943,10 +280940,9 @@
       "java_expr": "        if(modified && loaded){",
       "rule": "Whether the guarded settings write branch executed.",
       "tests": [
-        "test_c08_administration_force_save_registration",
-        "test_all_c08_administration_force_save_input_evidence_is_exact",
-        "test_administration_force_save_state",
-        "test_reference_graph_and_actual_c08_administration_force_save"
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
       ],
       "runtime_proof": "/root/C08AdministrationForceSaveProof"
     },
@@ -280959,10 +280955,9 @@
       "java_expr": "    public boolean banPlayerIP(String ip){",
       "rule": "IP to add to bannedIPs.",
       "tests": [
-        "test_c08_administration_ban_player_ip_registration",
-        "test_all_c08_administration_ban_player_ip_input_evidence_is_exact",
-        "test_administration_ban_player_ip_state",
-        "test_reference_graph_and_actual_c08_administration_ban_player_ip"
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
       ],
       "runtime_proof": "/root/C08AdministrationBanPlayerIpProof"
     },
@@ -280975,10 +280970,9 @@
       "java_expr": "        for(PlayerInfo info : playerInfo.values()){",
       "rule": "Administration state snapshot with banned_ips and PlayerInfo ips/banned fields; mutated in place.",
       "tests": [
-        "test_c08_administration_ban_player_ip_registration",
-        "test_all_c08_administration_ban_player_ip_input_evidence_is_exact",
-        "test_administration_ban_player_ip_state",
-        "test_reference_graph_and_actual_c08_administration_ban_player_ip"
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
       ],
       "runtime_proof": "/root/C08AdministrationBanPlayerIpProof"
     },
@@ -280991,10 +280985,9 @@
       "java_expr": "        bannedIPs.add(ip);",
       "rule": "Same state Dictionary after matching PlayerInfo entries are marked banned and IP is appended.",
       "tests": [
-        "test_c08_administration_ban_player_ip_registration",
-        "test_all_c08_administration_ban_player_ip_input_evidence_is_exact",
-        "test_administration_ban_player_ip_state",
-        "test_reference_graph_and_actual_c08_administration_ban_player_ip"
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
       ],
       "runtime_proof": "/root/C08AdministrationBanPlayerIpProof"
     },
@@ -281007,10 +281000,9 @@
       "java_expr": "        save();",
       "rule": "Modified flag after a newly applied ban; duplicate bans preserve the prior flag.",
       "tests": [
-        "test_c08_administration_ban_player_ip_registration",
-        "test_all_c08_administration_ban_player_ip_input_evidence_is_exact",
-        "test_administration_ban_player_ip_state",
-        "test_reference_graph_and_actual_c08_administration_ban_player_ip"
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
       ],
       "runtime_proof": "/root/C08AdministrationBanPlayerIpProof"
     },
@@ -281023,10 +281015,9 @@
       "java_expr": "        return true;",
       "rule": "Whether the IP was newly banned; duplicate IP returns false.",
       "tests": [
-        "test_c08_administration_ban_player_ip_registration",
-        "test_all_c08_administration_ban_player_ip_input_evidence_is_exact",
-        "test_administration_ban_player_ip_state",
-        "test_reference_graph_and_actual_c08_administration_ban_player_ip"
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
       ],
       "runtime_proof": "/root/C08AdministrationBanPlayerIpProof"
     },
@@ -281039,10 +281030,9 @@
       "java_expr": "        Events.fire(new PlayerIpBanEvent(ip));",
       "rule": "Derived proof marker for the source PlayerIpBanEvent side effect.",
       "tests": [
-        "test_c08_administration_ban_player_ip_registration",
-        "test_all_c08_administration_ban_player_ip_input_evidence_is_exact",
-        "test_administration_ban_player_ip_state",
-        "test_reference_graph_and_actual_c08_administration_ban_player_ip"
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
       ],
       "runtime_proof": "/root/C08AdministrationBanPlayerIpProof"
     },
@@ -281055,10 +281045,9 @@
       "java_expr": "    public boolean banPlayerID(String id){",
       "rule": "Player UUID key into the player_info frame.",
       "tests": [
-        "test_c08_administration_ban_player_id_registration",
-        "test_all_c08_administration_ban_player_id_input_evidence_is_exact",
-        "test_administration_ban_player_id_state",
-        "test_reference_graph_and_actual_c08_administration_ban_player_id"
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
       ],
       "runtime_proof": "/root/C08AdministrationBanPlayerIdProof"
     },
@@ -281071,10 +281060,9 @@
       "java_expr": "        getCreateInfo(id).banned = true;",
       "rule": "Administration state snapshot with player_info and banned fields; mutated in place.",
       "tests": [
-        "test_c08_administration_ban_player_id_registration",
-        "test_all_c08_administration_ban_player_id_input_evidence_is_exact",
-        "test_administration_ban_player_id_state",
-        "test_reference_graph_and_actual_c08_administration_ban_player_id"
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
       ],
       "runtime_proof": "/root/C08AdministrationBanPlayerIdProof"
     },
@@ -281087,10 +281075,9 @@
       "java_expr": "        getCreateInfo(id).banned = true;",
       "rule": "Same state Dictionary with the selected PlayerInfo marked banned.",
       "tests": [
-        "test_c08_administration_ban_player_id_registration",
-        "test_all_c08_administration_ban_player_id_input_evidence_is_exact",
-        "test_administration_ban_player_id_state",
-        "test_reference_graph_and_actual_c08_administration_ban_player_id"
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
       ],
       "runtime_proof": "/root/C08AdministrationBanPlayerIdProof"
     },
@@ -281103,10 +281090,9 @@
       "java_expr": "        save();",
       "rule": "Modified flag after a newly applied ID ban; duplicate bans preserve the prior flag.",
       "tests": [
-        "test_c08_administration_ban_player_id_registration",
-        "test_all_c08_administration_ban_player_id_input_evidence_is_exact",
-        "test_administration_ban_player_id_state",
-        "test_reference_graph_and_actual_c08_administration_ban_player_id"
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
       ],
       "runtime_proof": "/root/C08AdministrationBanPlayerIdProof"
     },
@@ -281119,10 +281105,9 @@
       "java_expr": "        return true;",
       "rule": "Whether the ID was newly banned; duplicate ID returns false.",
       "tests": [
-        "test_c08_administration_ban_player_id_registration",
-        "test_all_c08_administration_ban_player_id_input_evidence_is_exact",
-        "test_administration_ban_player_id_state",
-        "test_reference_graph_and_actual_c08_administration_ban_player_id"
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
       ],
       "runtime_proof": "/root/C08AdministrationBanPlayerIdProof"
     },
@@ -281135,12 +281120,191 @@
       "java_expr": "        Events.fire(new PlayerBanEvent(Groups.player.find(p -> id.equals(p.uuid())), id));",
       "rule": "Derived proof marker for the source PlayerBanEvent side effect.",
       "tests": [
-        "test_c08_administration_ban_player_id_registration",
-        "test_all_c08_administration_ban_player_id_input_evidence_is_exact",
-        "test_administration_ban_player_id_state",
-        "test_reference_graph_and_actual_c08_administration_ban_player_id"
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
       ],
       "runtime_proof": "/root/C08AdministrationBanPlayerIdProof"
+    },
+    "source_administration_unban_player_ip_input.ip": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_unban_player_ip_state",
+      "godot_symbol": "source_administration_unban_player_ip_input.ip",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unbanPlayerIP(String)",
+      "java_expr": "    public boolean unbanPlayerIP(String ip){",
+      "rule": "Exact unban method argument; non-null string frame boundary.",
+      "tests": [
+        "test_registration",
+        "test_source_authority",
+        "test_actual_godot"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIpProof"
+    },
+    "source_administration_unban_player_ip_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_unban_player_ip_state",
+      "godot_symbol": "source_administration_unban_player_ip_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unbanPlayerIP(String)",
+      "java_expr": "    public boolean unbanPlayerIP(String ip){",
+      "rule": "Existing Administration frame: player_info, banned_ips, modified; aliased mutation.",
+      "tests": [
+        "test_registration",
+        "test_source_authority",
+        "test_actual_godot"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIpProof"
+    },
+    "source_administration_unban_player_ip_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_unban_player_ip_state",
+      "godot_symbol": "source_administration_unban_player_ip_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unbanPlayerIP(String)",
+      "java_expr": "    public boolean unbanPlayerIP(String ip){",
+      "rule": "Same input frame object after source-ordered mutations.",
+      "tests": [
+        "test_registration",
+        "test_source_authority",
+        "test_actual_godot"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIpProof"
+    },
+    "source_administration_unban_player_ip_result.modified": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_unban_player_ip_state",
+      "godot_symbol": "source_administration_unban_player_ip_result.modified",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unbanPlayerIP(String)",
+      "java_expr": "save();",
+      "rule": "Canonical save() marks modified; guard/no-match preserves current flag.",
+      "tests": [
+        "test_registration",
+        "test_source_authority",
+        "test_actual_godot"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIpProof"
+    },
+    "source_administration_unban_player_ip_result.unbanned": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_unban_player_ip_state",
+      "godot_symbol": "source_administration_unban_player_ip_result.unbanned",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unbanPlayerIP(String)",
+      "java_expr": "return found;",
+      "rule": "Source boolean result; getCreateInfo precedes the ID guard.",
+      "tests": [
+        "test_registration",
+        "test_source_authority",
+        "test_actual_godot"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIpProof"
+    },
+    "source_administration_unban_player_ip_result.event_fired": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_unban_player_ip_state",
+      "godot_symbol": "source_administration_unban_player_ip_result.event_fired",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unbanPlayerIP(String)",
+      "java_expr": "            Events.fire(new PlayerIpUnbanEvent(ip));",
+      "rule": "Call-plan observation only: live event dispatch and player lookup remain open.",
+      "tests": [
+        "test_registration",
+        "test_source_authority",
+        "test_actual_godot"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIpProof"
+    },
+    "source_administration_unban_player_id_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_unban_player_id_state",
+      "godot_symbol": "source_administration_unban_player_id_input.id",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unbanPlayerID(String)",
+      "java_expr": "    public boolean unbanPlayerID(String id){",
+      "rule": "Exact unban method argument; non-null string frame boundary.",
+      "tests": [
+        "test_registration",
+        "test_source_authority",
+        "test_actual_godot"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIdProof"
+    },
+    "source_administration_unban_player_id_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_unban_player_id_state",
+      "godot_symbol": "source_administration_unban_player_id_input.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unbanPlayerID(String)",
+      "java_expr": "    public boolean unbanPlayerID(String id){",
+      "rule": "Existing Administration frame: player_info, banned_ips, modified; aliased mutation.",
+      "tests": [
+        "test_registration",
+        "test_source_authority",
+        "test_actual_godot"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIdProof"
+    },
+    "source_administration_unban_player_id_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_unban_player_id_state",
+      "godot_symbol": "source_administration_unban_player_id_result.state",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unbanPlayerID(String)",
+      "java_expr": "    public boolean unbanPlayerID(String id){",
+      "rule": "Same input frame object after source-ordered mutations.",
+      "tests": [
+        "test_registration",
+        "test_source_authority",
+        "test_actual_godot"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIdProof"
+    },
+    "source_administration_unban_player_id_result.modified": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_unban_player_id_state",
+      "godot_symbol": "source_administration_unban_player_id_result.modified",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unbanPlayerID(String)",
+      "java_expr": "save();",
+      "rule": "Canonical save() marks modified; guard/no-match preserves current flag.",
+      "tests": [
+        "test_registration",
+        "test_source_authority",
+        "test_actual_godot"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIdProof"
+    },
+    "source_administration_unban_player_id_result.unbanned": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_unban_player_id_state",
+      "godot_symbol": "source_administration_unban_player_id_result.unbanned",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unbanPlayerID(String)",
+      "java_expr": "return true;",
+      "rule": "Source boolean result; getCreateInfo precedes the ID guard.",
+      "tests": [
+        "test_registration",
+        "test_source_authority",
+        "test_actual_godot"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIdProof"
+    },
+    "source_administration_unban_player_id_result.event_fired": {
+      "status": "source-backed",
+      "godot_owner": "SourceAdministrationState.source_administration_unban_player_id_state",
+      "godot_symbol": "source_administration_unban_player_id_result.event_fired",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_method": "Administration.unbanPlayerID(String)",
+      "java_expr": "        Events.fire(new PlayerUnbanEvent(Groups.player.find(p -> id.equals(p.uuid())), id));",
+      "rule": "Call-plan observation only: live event dispatch and player lookup remain open.",
+      "tests": [
+        "test_registration",
+        "test_source_authority",
+        "test_actual_godot"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIdProof"
     }
   },
   "version": 1

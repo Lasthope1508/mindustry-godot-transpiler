@@ -147913,20 +147913,17 @@
         "source_administration_force_save_result.persisted"
       ],
       "tests": [
-        "test_c08_administration_force_save_registration",
-        "test_all_c08_administration_force_save_input_evidence_is_exact",
-        "test_administration_force_save_state",
-        "test_reference_graph_and_actual_c08_administration_force_save"
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
       ],
       "runtime_proof": "/root/C08AdministrationForceSaveProof",
       "deferred_exprs": [
-        "Administration.forceSave() Windows Godot proof -- debt in GOAL.md section 5: the N3023 proof runs headless on Linux here and waits for a Windows Godot run.",
-        "Administration.forceSave() is CLEAN, verified at HEAD a203eeab: java_method `Administration.forceSave()` is 0-hit in the ledger and every distinctive decl/body line is 0-hit in ledger exact_exprs; the shared getCreateInfo call line also appears in N2616 (different method) and the class line is decl-share, so the decl+body pair is clean. No twin-register needed.",
-        "Boundary (recorded 2026-12-11): Administration Tier-C (5 methods) transferred to the Windows line per docs/superpowers/handoffs/2026-12-08-c08-net-tier-c-transfer.md; cross-check of draft C8-33 section 6.3 + draft C8-30 section A.3 shows the transferred 5 are the ban/unban IP/ID family + forceSave (or the ban family incl. banPlayer) -- these 6 save-flag mutators are outside that set and stay on the VM line. banPlayer/banIP/unbanIP/banID/unbanID/forceSave are NOT ported here.",
-        "Frame (C8-33 SLOT-B8): state Dictionary mutated in place; save() only sets modified = true, the settings write lives in forceSave (Windows line, not ported).",
-        "The other five methods of the N3023 bundle are separate GD functions in the same slice, each with its own register script -- this script ports ONLY Administration.forceSave().",
-        "CANONICAL-ONLY bundle (no java_source under /type/): no mirror contract is created in the type JSONs for N3023."
-      ]
+        "State adapter only: generated Administration receiver binding and live server caller remain open.",
+        "No settings/backend write or live Events.fire is performed by these projections; markers are not runtime side effects.",
+        "Zero source-method completion credit until generated/live closure and complete gate."
+      ],
+      "source_method_credit": 0
     },
     "N3024": {
       "status": "done",
@@ -147956,18 +147953,17 @@
         "source_administration_ban_player_ip_result.event_fired"
       ],
       "tests": [
-        "test_c08_administration_ban_player_ip_registration",
-        "test_all_c08_administration_ban_player_ip_input_evidence_is_exact",
-        "test_administration_ban_player_ip_state",
-        "test_reference_graph_and_actual_c08_administration_ban_player_ip"
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
       ],
       "runtime_proof": "/root/C08AdministrationBanPlayerIpProof",
       "deferred_exprs": [
-        "Administration.banPlayerIP() source settings backend is represented by the persisted result flag; the Godot adapter does not write host Core.settings.",
-        "Administration.banPlayerIP() exact source expressions are registered and independently verified against Administration.java.",
-        "The remaining four Administration Tier-C methods are separate Windows slices and are not claimed by this register script.",
-        "CANONICAL-ONLY: no java_source is under /type/, so no mirror contract is created in the type JSONs."
-      ]
+        "State adapter only: generated Administration receiver binding and live server caller remain open.",
+        "No settings/backend write or live Events.fire is performed by these projections; markers are not runtime side effects.",
+        "Zero source-method completion credit until generated/live closure and complete gate."
+      ],
+      "source_method_credit": 0
     },
     "N3025": {
       "status": "done",
@@ -147994,17 +147990,103 @@
         "source_administration_ban_player_id_result.event_fired"
       ],
       "tests": [
-        "test_c08_administration_ban_player_id_registration",
-        "test_all_c08_administration_ban_player_id_input_evidence_is_exact",
-        "test_administration_ban_player_id_state",
-        "test_reference_graph_and_actual_c08_administration_ban_player_id"
+        "test_registration",
+        "test_exact_source_and_state_contract",
+        "test_reference_graph_and_actual"
       ],
       "runtime_proof": "/root/C08AdministrationBanPlayerIdProof",
       "deferred_exprs": [
-        "Administration.banPlayerID() source settings backend is represented by the persisted result flag; the Godot adapter does not write host Core.settings.",
-        "Administration.banPlayerID() exact source expressions are registered and independently verified against Administration.java.",
-        "The remaining four Administration Tier-C methods are separate Windows slices and are not claimed by this register script.",
-        "CANONICAL-ONLY: no java_source is under /type/, so no mirror contract is created in the type JSONs."
+        "State adapter only: generated Administration receiver binding and live server caller remain open.",
+        "No settings/backend write or live Events.fire is performed by these projections; markers are not runtime side effects.",
+        "Zero source-method completion credit until generated/live closure and complete gate."
+      ],
+      "source_method_credit": 0
+    },
+    "N3026": {
+      "status": "done",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_class": "mindustry.net.Administration",
+      "java_method": "Administration.unbanPlayerIP(String)",
+      "godot_owner": "SourceAdministrationState.source_administration_unban_player_ip_state",
+      "exact_exprs": [
+        "    public boolean unbanPlayerIP(String ip){",
+        "        boolean found = bannedIPs.contains(ip, false);",
+        "",
+        "        for(PlayerInfo info : playerInfo.values()){",
+        "            if(info.ips.contains(ip, false)){",
+        "                info.banned = false;",
+        "                found = true;",
+        "            }",
+        "        }",
+        "",
+        "        bannedIPs.remove(ip, false);",
+        "",
+        "        if(found){",
+        "            save();",
+        "            Events.fire(new PlayerIpUnbanEvent(ip));",
+        "        }",
+        "        return found;",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_administration_unban_player_ip_input.ip",
+        "source_administration_unban_player_ip_input.state",
+        "source_administration_unban_player_ip_result.state",
+        "source_administration_unban_player_ip_result.modified",
+        "source_administration_unban_player_ip_result.unbanned",
+        "source_administration_unban_player_ip_result.event_fired"
+      ],
+      "tests": [
+        "test_registration",
+        "test_source_authority",
+        "test_actual_godot"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIpProof",
+      "source_method_credit": 0,
+      "deferred_exprs": [
+        "Generated Administration receiver binding and live server lifecycle remain open.",
+        "event_fired is a call-plan marker, not execution of Events.fire or Groups.player lookup.",
+        "No additional OS run required after actual matching Godot evidence passes."
+      ]
+    },
+    "N3027": {
+      "status": "done",
+      "java_source": "core/src/mindustry/net/Administration.java",
+      "java_class": "mindustry.net.Administration",
+      "java_method": "Administration.unbanPlayerID(String)",
+      "godot_owner": "SourceAdministrationState.source_administration_unban_player_id_state",
+      "exact_exprs": [
+        "    public boolean unbanPlayerID(String id){",
+        "        PlayerInfo info = getCreateInfo(id);",
+        "",
+        "        if(!info.banned) return false;",
+        "",
+        "        info.banned = false;",
+        "        bannedIPs.removeAll(info.ips, false);",
+        "        save();",
+        "        Events.fire(new PlayerUnbanEvent(Groups.player.find(p -> id.equals(p.uuid())), id));",
+        "        return true;",
+        "    }"
+      ],
+      "source_symbols": [
+        "source_administration_unban_player_id_input.id",
+        "source_administration_unban_player_id_input.state",
+        "source_administration_unban_player_id_result.state",
+        "source_administration_unban_player_id_result.modified",
+        "source_administration_unban_player_id_result.unbanned",
+        "source_administration_unban_player_id_result.event_fired"
+      ],
+      "tests": [
+        "test_registration",
+        "test_source_authority",
+        "test_actual_godot"
+      ],
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIdProof",
+      "source_method_credit": 0,
+      "deferred_exprs": [
+        "Generated Administration receiver binding and live server lifecycle remain open.",
+        "event_fired is a call-plan marker, not execution of Events.fire or Groups.player lookup.",
+        "No additional OS run required after actual matching Godot evidence passes."
       ]
     }
   },

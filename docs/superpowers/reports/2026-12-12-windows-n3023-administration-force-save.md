@@ -29,3 +29,11 @@ headquarter invariant. It does not claim a host settings-file write.
 The remaining Administration Tier C methods are separate slices:
 `banPlayerIP`, `banPlayerID`, `unbanPlayerIP`, and `unbanPlayerID`. The wrapper
 `banPlayer(String)` is not a sixth allocation.
+
+## 2026-12-14 acceptance correction
+
+The prior PASS covers the state adapter only. The cited tested_source is its
+pre-change parent, not a frozen implementation snapshot. No complete gate or
+GUI/MCP acceptance was captured for that historical update. Generated binding,
+settings/event execution and live callers remain open; source-method credit is
+zero. Do not subtract this adapter from the 62-method completion backlog.

@@ -1,22 +1,5 @@
-"""Administration.forceSave() register (N3023, bundled).
-
-Administration.forceSave() (core/src/mindustry/net/Administration.java) is one of the six bundled
-methods of N3023 (batch C8-43, C8-33 SLOT-B8, Tier B, CANONICAL-ONLY).
-Frame: state Dictionary mutated in place; forceSave writes the six settings payloads only when modified and loaded are both true, then resets modified.
-
-Boundary (recorded 2026-12-11): Administration Tier-C (5 methods) transferred to the Windows line per docs/superpowers/handoffs/2026-12-08-c08-net-tier-c-transfer.md; cross-check of draft C8-33 section 6.3 + draft C8-30 section A.3 shows the transferred 5 are the ban/unban IP/ID family + forceSave (or the ban family incl. banPlayer) -- these 6 save-flag mutators are outside that set and stay on the VM line. banPlayer/banIP/unbanIP/banID/unbanID/forceSave are NOT ported here.
-
-NOT a twin-register: java_method is 0-hit in the ledger and every distinctive decl/body line is 0-hit in ledger exact_exprs; the shared call line `PlayerInfo info = getCreateInfo(id);` also appears in N2616 (a different method) and the class line is decl-share, so the decl+body pair is clean. No twin-register needed.
-One slice source for the method itself: core/src/mindustry/net/Administration.java.
-
-Bundled-slice note: this script registers ONLY Administration.forceSave(). The other
-five methods of N3023 (Administration.removeSubnetBan(String); Administration.addSubnetBan(String); Administration.addNameBan(String); Administration.adminPlayer(String, String); Administration.unAdminPlayer(String); Administration.forceSave()) have their own register scripts
-and merge into the SAME N3023 ledger entry (combined java_method /
-godot_owner / runtime_proof joined with "; ", the N1800/N1999
-precedent); the merge is idempotent and order preserving, so the
-scripts run in draft order. CANONICAL-ONLY: no java_source is under
-/type/, so NO mirror contract is created in the type
-JSONs for this bundle.
+"""N3023: Administration.forceSave() state projection, zero method-completion credit.
+Generated binding, live settings/event dispatch and server lifecycle remain open.
 """
 import json
 import sys
@@ -30,19 +13,14 @@ GODOT = ROOT / 'godot-mindustry'
 JAVA_FILE = 'core/src/mindustry/net/Administration.java'
 PROOF = '/root/C08AdministrationForceSaveProof'
 OWNER = 'SourceAdministrationState.source_administration_force_save_state'
-TESTS = ['test_c08_administration_force_save_registration', 'test_all_c08_administration_force_save_input_evidence_is_exact', 'test_administration_force_save_state', 'test_reference_graph_and_actual_c08_administration_force_save']
+TESTS = ['test_registration', 'test_exact_source_and_state_contract', 'test_reference_graph_and_actual']
 SLICE_SOURCES = ['core/src/mindustry/net/Administration.java']
 EXACT_EXPRS = ['public class Administration{', '    private boolean modified, loaded;', '    public void forceSave(){', '        if(modified && loaded){', '            Core.settings.putJson("player-data", playerInfo);', '            Core.settings.putJson("ip-kicks", kickedIPs);', '            Core.settings.putJson("ip-bans", String.class, bannedIPs);', '            Core.settings.putJson("whitelist-ids", String.class, whitelist);', '            Core.settings.putJson("banned-subnets", String.class, subnetBans);', '            Core.settings.putJson("banned-names", String.class, bannedNames.map(Pattern::pattern));', '            modified = false;']
 JAVA_METHOD = 'Administration.forceSave()'
 
 # DEFERRED is defined locally (the N2487 lesson: never
 # import a DEFERRED list from another register script).
-DEFERRED = [
-    'Administration.forceSave() source settings backend is represented by the persisted result flag; the Godot adapter does not write host Core.settings.',
-    'Administration.forceSave() exact source expressions are registered and independently verified against Administration.java.',
-    'The remaining four Administration Tier-C methods are separate Windows slices and are not claimed by this register script.',
-    'CANONICAL-ONLY: no java_source is under /type/, so no mirror contract is created in the type JSONs.',
-]
+DEFERRED = ['State adapter only: generated Administration receiver binding and live server caller remain open.', 'No settings/backend write or live Events.fire is performed by these projections; markers are not runtime side effects.', 'Zero source-method completion credit until generated/live closure and complete gate.']
 
 def _merge_combined(existing, own):
     parts = [part for part in (existing or '').split('; ') if part]
@@ -128,6 +106,7 @@ def main():
     existing = ledger.get('N3023', {})
     source_symbols.upsert_source_slice(GODOT, 'N3023', dict(
         status='done',
+        source_method_credit=0,
         java_source=_merge_combined(existing.get('java_source', ''), JAVA_FILE),
         java_class=_merge_combined(existing.get('java_class', ''), 'mindustry.net.Administration'),
         java_method=_merge_combined(existing.get('java_method', ''), JAVA_METHOD),

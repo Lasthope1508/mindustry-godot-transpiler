@@ -221042,7 +221042,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/world/blocks/defense/turrets/ContinuousLiquidTurret.java",
           "java_expr": "ammoTypes.get(b.liquids.current())",
-          "rule": "The building's current liquid, b.liquids.current() \u00e2\u20ac\u201d the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
+          "rule": "The building's current liquid, b.liquids.current() \u2014 the last received/loaded liquid (LiquidModule.java:80-83); the port reads it from the liquid module's \"current\" via SourceLiquidModuleState.source_current_state and passes the liquid name on the frame.",
           "used_by": [
             "SourceConsumeState.source_cost_multiplier_for_block_state"
           ]
@@ -243364,7 +243364,7 @@
           "status": "source-backed",
           "java_source": "core/src/mindustry/world/blocks/production/Drill.java",
           "java_expr": "Item item = to == null ? null : to.drop();",
-          "rule": "The drop of the linked tile found by the tier-req search (`Item item = to == null ? null : to.drop();`, Drill.java:163), or null when no linked tile drops an item; the search itself (`Tile to = tile.getLinkedTilesAs(this, tempTiles).find(...)`, :162) is deferred to the caller (the batch-8 scope \u00c2\u00a72.6) -- this slice never ports it.",
+          "rule": "The drop of the linked tile found by the tier-req search (`Item item = to == null ? null : to.drop();`, Drill.java:163), or null when no linked tile drops an item; the search itself (`Tile to = tile.getLinkedTilesAs(this, tempTiles).find(...)`, :162) is deferred to the caller (the batch-8 scope \u00a72.6) -- this slice never ports it.",
           "used_by": [
             "SourceBurstDrillBuildState.source_drill_draw_place_state"
           ]
@@ -340593,6 +340593,162 @@
       },
       "runtime_proof": "/root/C08AdministrationBanPlayerIdProof",
       "rule": "Source-backed Administration.banPlayerID() state from Administration.java."
+    },
+    "source_administration_unban_player_ip_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_unban_player_ip_state",
+      "source_slice": "N3026",
+      "keys": {
+        "ip": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public boolean unbanPlayerIP(String ip){",
+          "rule": "Exact unban method argument; non-null string frame boundary.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_unban_player_ip_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public boolean unbanPlayerIP(String ip){",
+          "rule": "Existing Administration frame: player_info, banned_ips, modified; aliased mutation.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_unban_player_ip_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIpProof",
+      "rule": "Source-backed unban state projection; no generated/live closure claim."
+    },
+    "source_administration_unban_player_ip_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_unban_player_ip_state",
+      "source_slice": "N3026",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public boolean unbanPlayerIP(String ip){",
+          "rule": "Same input frame object after source-ordered mutations.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_unban_player_ip_state"
+          ]
+        },
+        "modified": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "save();",
+          "rule": "Canonical save() marks modified; guard/no-match preserves current flag.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_unban_player_ip_state"
+          ]
+        },
+        "unbanned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "return found;",
+          "rule": "Source boolean result; getCreateInfo precedes the ID guard.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_unban_player_ip_state"
+          ]
+        },
+        "event_fired": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "            Events.fire(new PlayerIpUnbanEvent(ip));",
+          "rule": "Call-plan observation only: live event dispatch and player lookup remain open.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_unban_player_ip_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIpProof",
+      "rule": "Source-backed unban state projection; no generated/live closure claim."
+    },
+    "source_administration_unban_player_id_input": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_unban_player_id_state",
+      "source_slice": "N3027",
+      "keys": {
+        "id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public boolean unbanPlayerID(String id){",
+          "rule": "Exact unban method argument; non-null string frame boundary.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_unban_player_id_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public boolean unbanPlayerID(String id){",
+          "rule": "Existing Administration frame: player_info, banned_ips, modified; aliased mutation.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_unban_player_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIdProof",
+      "rule": "Source-backed unban state projection; no generated/live closure claim."
+    },
+    "source_administration_unban_player_id_result": {
+      "status": "active",
+      "owner": "SourceAdministrationState.source_administration_unban_player_id_state",
+      "source_slice": "N3027",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "    public boolean unbanPlayerID(String id){",
+          "rule": "Same input frame object after source-ordered mutations.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_unban_player_id_state"
+          ]
+        },
+        "modified": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "save();",
+          "rule": "Canonical save() marks modified; guard/no-match preserves current flag.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_unban_player_id_state"
+          ]
+        },
+        "unbanned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "return true;",
+          "rule": "Source boolean result; getCreateInfo precedes the ID guard.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_unban_player_id_state"
+          ]
+        },
+        "event_fired": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Administration.java",
+          "java_expr": "        Events.fire(new PlayerUnbanEvent(Groups.player.find(p -> id.equals(p.uuid())), id));",
+          "rule": "Call-plan observation only: live event dispatch and player lookup remain open.",
+          "used_by": [
+            "SourceAdministrationState.source_administration_unban_player_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AdministrationUnbanPlayerIdProof",
+      "rule": "Source-backed unban state projection; no generated/live closure claim."
     }
   },
   "version": 1
