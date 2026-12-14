@@ -289705,6 +289705,758 @@
         "test_reference_graph_and_actual_c08_class_loader_closer_close"
       ],
       "runtime_proof": "/root/C08ClassLoaderCloserCloseProof"
+    },
+    "source_map_objectives_objective_marker_read_state_input.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_read_state",
+      "godot_symbol": "source_map_objectives_objective_marker_read_state_input.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.read(Json, JsonValue)",
+      "java_expr": "        public void read(Json json, JsonValue jsonData){",
+      "rule": "This marker descriptor; identity preserved.",
+      "tests": [
+        "test_c08_map_objectives_objective_marker_read_registration",
+        "test_all_c08_map_objectives_objective_marker_read_input_evidence_is_exact",
+        "test_map_objectives_objective_marker_read_state",
+        "test_reference_graph_and_actual_c08_map_objectives_objective_marker_read"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerReadProof"
+    },
+    "source_map_objectives_objective_marker_read_state_input.has_texture_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_read_state",
+      "godot_symbol": "source_map_objectives_objective_marker_read_state_input.has_texture_name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.read(Json, JsonValue)",
+      "java_expr": "            if(jsonData.has(\"textureName\")) setTexture(jsonData.getString(\"textureName\"));",
+      "rule": "jsonData.has(textureName) result, precomputed.",
+      "tests": [
+        "test_c08_map_objectives_objective_marker_read_registration",
+        "test_all_c08_map_objectives_objective_marker_read_input_evidence_is_exact",
+        "test_map_objectives_objective_marker_read_state",
+        "test_reference_graph_and_actual_c08_map_objectives_objective_marker_read"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerReadProof"
+    },
+    "source_map_objectives_objective_marker_read_state_input.texture_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_read_state",
+      "godot_symbol": "source_map_objectives_objective_marker_read_state_input.texture_name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.read(Json, JsonValue)",
+      "java_expr": "            if(jsonData.has(\"textureName\")) setTexture(jsonData.getString(\"textureName\"));",
+      "rule": "jsonData.getString(textureName) value, only evaluated when present.",
+      "tests": [
+        "test_c08_map_objectives_objective_marker_read_registration",
+        "test_all_c08_map_objectives_objective_marker_read_input_evidence_is_exact",
+        "test_map_objectives_objective_marker_read_state",
+        "test_reference_graph_and_actual_c08_map_objectives_objective_marker_read"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerReadProof"
+    },
+    "source_map_objectives_objective_marker_read_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_read_state",
+      "godot_symbol": "source_map_objectives_objective_marker_read_state_result.calls",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.read(Json, JsonValue)",
+      "java_expr": "            json.readFields(this, jsonData);",
+      "rule": "json_read_fields op first; set_texture op appended only when textureName present.",
+      "tests": [
+        "test_c08_map_objectives_objective_marker_read_registration",
+        "test_all_c08_map_objectives_objective_marker_read_input_evidence_is_exact",
+        "test_map_objectives_objective_marker_read_state",
+        "test_reference_graph_and_actual_c08_map_objectives_objective_marker_read"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerReadProof"
+    },
+    "source_map_objectives_objective_marker_read_state_result.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_read_state",
+      "godot_symbol": "source_map_objectives_objective_marker_read_state_result.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.read(Json, JsonValue)",
+      "java_expr": "        public void read(Json json, JsonValue jsonData){",
+      "rule": "The same marker, identity preserved.",
+      "tests": [
+        "test_c08_map_objectives_objective_marker_read_registration",
+        "test_all_c08_map_objectives_objective_marker_read_input_evidence_is_exact",
+        "test_map_objectives_objective_marker_read_state",
+        "test_reference_graph_and_actual_c08_map_objectives_objective_marker_read"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerReadProof"
+    },
+    "source_map_objectives_objective_marker_read_state_result.has_texture_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_read_state",
+      "godot_symbol": "source_map_objectives_objective_marker_read_state_result.has_texture_name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.read(Json, JsonValue)",
+      "java_expr": "            if(jsonData.has(\"textureName\")) setTexture(jsonData.getString(\"textureName\"));",
+      "rule": "Echo of the has() branch.",
+      "tests": [
+        "test_c08_map_objectives_objective_marker_read_registration",
+        "test_all_c08_map_objectives_objective_marker_read_input_evidence_is_exact",
+        "test_map_objectives_objective_marker_read_state",
+        "test_reference_graph_and_actual_c08_map_objectives_objective_marker_read"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerReadProof"
+    },
+    "source_map_objectives_objective_marker_read_state_result.texture_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_read_state",
+      "godot_symbol": "source_map_objectives_objective_marker_read_state_result.texture_name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.ObjectiveMarker.read(Json, JsonValue)",
+      "java_expr": "            if(jsonData.has(\"textureName\")) setTexture(jsonData.getString(\"textureName\"));",
+      "rule": "Texture name passed to setTexture, or null when absent (getString not evaluated).",
+      "tests": [
+        "test_c08_map_objectives_objective_marker_read_registration",
+        "test_all_c08_map_objectives_objective_marker_read_input_evidence_is_exact",
+        "test_map_objectives_objective_marker_read_state",
+        "test_reference_graph_and_actual_c08_map_objectives_objective_marker_read"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerReadProof"
+    },
+    "source_map_objectives_texture_marker_set_texture_state_input.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_texture_marker_set_texture_state_input.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureMarker.setTexture(Object)",
+      "java_expr": "        public void setTexture(Object texture){",
+      "rule": "This marker descriptor; copied, input not mutated.",
+      "tests": [
+        "test_c08_map_objectives_texture_marker_set_texture_registration",
+        "test_all_c08_map_objectives_texture_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_texture_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerSetTextureProof"
+    },
+    "source_map_objectives_texture_marker_set_texture_state_input.texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_texture_marker_set_texture_state_input.texture",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureMarker.setTexture(Object)",
+      "java_expr": "            this.texture.value = texture;",
+      "rule": "Texture object assigned to texture.value; identity preserved.",
+      "tests": [
+        "test_c08_map_objectives_texture_marker_set_texture_registration",
+        "test_all_c08_map_objectives_texture_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_texture_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerSetTextureProof"
+    },
+    "source_map_objectives_texture_marker_set_texture_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_texture_marker_set_texture_state_input.headless",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureMarker.setTexture(Object)",
+      "java_expr": "            if(headless) return;",
+      "rule": "Headless flag guard.",
+      "tests": [
+        "test_c08_map_objectives_texture_marker_set_texture_registration",
+        "test_all_c08_map_objectives_texture_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_texture_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerSetTextureProof"
+    },
+    "source_map_objectives_texture_marker_set_texture_state_input.fetched_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_texture_marker_set_texture_state_input.fetched_region",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureMarker.setTexture(Object)",
+      "java_expr": "            if(fetchedRegion == null) fetchedRegion = new TextureRegion();",
+      "rule": "Current fetchedRegion descriptor, or null.",
+      "tests": [
+        "test_c08_map_objectives_texture_marker_set_texture_registration",
+        "test_all_c08_map_objectives_texture_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_texture_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerSetTextureProof"
+    },
+    "source_map_objectives_texture_marker_set_texture_state_input.lookup_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_texture_marker_set_texture_state_input.lookup_result",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureMarker.setTexture(Object)",
+      "java_expr": "            lookupRegion(texture, fetchedRegion);",
+      "rule": "Region after lookupRegion writes into fetchedRegion, precomputed.",
+      "tests": [
+        "test_c08_map_objectives_texture_marker_set_texture_registration",
+        "test_all_c08_map_objectives_texture_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_texture_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerSetTextureProof"
+    },
+    "source_map_objectives_texture_marker_set_texture_state_result.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_texture_marker_set_texture_state_result.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureMarker.setTexture(Object)",
+      "java_expr": "            this.texture.value = texture;",
+      "rule": "Marker copy with texture_value set.",
+      "tests": [
+        "test_c08_map_objectives_texture_marker_set_texture_registration",
+        "test_all_c08_map_objectives_texture_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_texture_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerSetTextureProof"
+    },
+    "source_map_objectives_texture_marker_set_texture_state_result.texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_texture_marker_set_texture_state_result.texture",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureMarker.setTexture(Object)",
+      "java_expr": "            this.texture.value = texture;",
+      "rule": "The assigned texture, identity preserved.",
+      "tests": [
+        "test_c08_map_objectives_texture_marker_set_texture_registration",
+        "test_all_c08_map_objectives_texture_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_texture_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerSetTextureProof"
+    },
+    "source_map_objectives_texture_marker_set_texture_state_result.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_texture_marker_set_texture_state_result.headless",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureMarker.setTexture(Object)",
+      "java_expr": "            if(headless) return;",
+      "rule": "Echo of the headless guard.",
+      "tests": [
+        "test_c08_map_objectives_texture_marker_set_texture_registration",
+        "test_all_c08_map_objectives_texture_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_texture_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerSetTextureProof"
+    },
+    "source_map_objectives_texture_marker_set_texture_state_result.fetched_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_texture_marker_set_texture_state_result.fetched_region",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureMarker.setTexture(Object)",
+      "java_expr": "            lookupRegion(texture, fetchedRegion);",
+      "rule": "Input region when headless, else the lookup result.",
+      "tests": [
+        "test_c08_map_objectives_texture_marker_set_texture_registration",
+        "test_all_c08_map_objectives_texture_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_texture_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerSetTextureProof"
+    },
+    "source_map_objectives_texture_marker_set_texture_state_result.created_fetched_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_texture_marker_set_texture_state_result.created_fetched_region",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureMarker.setTexture(Object)",
+      "java_expr": "            if(fetchedRegion == null) fetchedRegion = new TextureRegion();",
+      "rule": "True only when a fresh TextureRegion was created.",
+      "tests": [
+        "test_c08_map_objectives_texture_marker_set_texture_registration",
+        "test_all_c08_map_objectives_texture_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_texture_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerSetTextureProof"
+    },
+    "source_map_objectives_texture_marker_set_texture_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_texture_marker_set_texture_state_result.calls",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureMarker.setTexture(Object)",
+      "java_expr": "            lookupRegion(texture, fetchedRegion);",
+      "rule": "lookup_region op, empty when headless.",
+      "tests": [
+        "test_c08_map_objectives_texture_marker_set_texture_registration",
+        "test_all_c08_map_objectives_texture_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_texture_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerSetTextureProof"
+    },
+    "source_map_objectives_quad_marker_set_texture_state_input.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_texture_state_input.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setTexture(Object)",
+      "java_expr": "        public void setTexture(Object texture){",
+      "rule": "This marker descriptor with vertices; copied, input not mutated.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_texture_registration",
+        "test_all_c08_map_objectives_quad_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetTextureProof"
+    },
+    "source_map_objectives_quad_marker_set_texture_state_input.texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_texture_state_input.texture",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setTexture(Object)",
+      "java_expr": "            this.texture.value = texture;",
+      "rule": "Texture object assigned to texture.value; identity preserved.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_texture_registration",
+        "test_all_c08_map_objectives_quad_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetTextureProof"
+    },
+    "source_map_objectives_quad_marker_set_texture_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_texture_state_input.headless",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setTexture(Object)",
+      "java_expr": "            if(headless) return;",
+      "rule": "Headless flag guard.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_texture_registration",
+        "test_all_c08_map_objectives_quad_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetTextureProof"
+    },
+    "source_map_objectives_quad_marker_set_texture_state_input.fetched_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_texture_state_input.fetched_region",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setTexture(Object)",
+      "java_expr": "            boolean firstUpdate = fetchedRegion == null;",
+      "rule": "Current fetchedRegion descriptor, or null on first update.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_texture_registration",
+        "test_all_c08_map_objectives_quad_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetTextureProof"
+    },
+    "source_map_objectives_quad_marker_set_texture_state_input.map_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_texture_state_input.map_region",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setTexture(Object)",
+      "java_expr": "                if(mapRegion){",
+      "rule": "mapRegion flag before the call.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_texture_registration",
+        "test_all_c08_map_objectives_quad_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetTextureProof"
+    },
+    "source_map_objectives_quad_marker_set_texture_state_input.lookup_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_texture_state_input.lookup_result",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setTexture(Object)",
+      "java_expr": "            lookupRegion(texture, fetchedRegion);",
+      "rule": "Post-lookup region {u,u2,v,v2,clamp_u,clamp_v}, precomputed.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_texture_registration",
+        "test_all_c08_map_objectives_quad_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetTextureProof"
+    },
+    "source_map_objectives_quad_marker_set_texture_state_input.old_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_texture_state_input.old_region",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setTexture(Object)",
+      "java_expr": "            Tmp.tr1.set(fetchedRegion);",
+      "rule": "Pre-lookup region copy {u,u2,v,v2} held in Tmp.tr1.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_texture_registration",
+        "test_all_c08_map_objectives_quad_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetTextureProof"
+    },
+    "source_map_objectives_quad_marker_set_texture_state_result.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_texture_state_result.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setTexture(Object)",
+      "java_expr": "            this.texture.value = texture;",
+      "rule": "Marker copy with texture_value, vertices and map_region updated.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_texture_registration",
+        "test_all_c08_map_objectives_quad_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetTextureProof"
+    },
+    "source_map_objectives_quad_marker_set_texture_state_result.texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_texture_state_result.texture",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setTexture(Object)",
+      "java_expr": "            this.texture.value = texture;",
+      "rule": "The assigned texture, identity preserved.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_texture_registration",
+        "test_all_c08_map_objectives_quad_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetTextureProof"
+    },
+    "source_map_objectives_quad_marker_set_texture_state_result.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_texture_state_result.headless",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setTexture(Object)",
+      "java_expr": "            if(headless) return;",
+      "rule": "Echo of the headless guard.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_texture_registration",
+        "test_all_c08_map_objectives_quad_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetTextureProof"
+    },
+    "source_map_objectives_quad_marker_set_texture_state_result.first_update": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_texture_state_result.first_update",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setTexture(Object)",
+      "java_expr": "            boolean firstUpdate = fetchedRegion == null;",
+      "rule": "True when fetchedRegion was null (never true when headless).",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_texture_registration",
+        "test_all_c08_map_objectives_quad_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetTextureProof"
+    },
+    "source_map_objectives_quad_marker_set_texture_state_result.map_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_texture_state_result.map_region",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setTexture(Object)",
+      "java_expr": "                    mapRegion = false;",
+      "rule": "mapRegion after the call; cleared only on first update with mapRegion set.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_texture_registration",
+        "test_all_c08_map_objectives_quad_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetTextureProof"
+    },
+    "source_map_objectives_quad_marker_set_texture_state_result.fetched_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_texture_state_result.fetched_region",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setTexture(Object)",
+      "java_expr": "            lookupRegion(texture, fetchedRegion);",
+      "rule": "Input region when headless, else the lookup result.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_texture_registration",
+        "test_all_c08_map_objectives_quad_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetTextureProof"
+    },
+    "source_map_objectives_quad_marker_set_texture_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state",
+      "godot_symbol": "source_map_objectives_quad_marker_set_texture_state_result.calls",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.setTexture(Object)",
+      "java_expr": "            lookupRegion(texture, fetchedRegion);",
+      "rule": "lookup_region op, empty when headless.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_texture_registration",
+        "test_all_c08_map_objectives_quad_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetTextureProof"
+    },
+    "source_map_objectives_quad_marker_unmap_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_unmap_state",
+      "godot_symbol": "source_map_objectives_quad_marker_unmap_state_input.x",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.unmap(float, float, float)",
+      "java_expr": "        private static float unmap(float x, float from, float to){",
+      "rule": "Value to unmap.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_unmap_registration",
+        "test_all_c08_map_objectives_quad_marker_unmap_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_unmap_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_unmap"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerUnmapProof"
+    },
+    "source_map_objectives_quad_marker_unmap_state_input.from": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_unmap_state",
+      "godot_symbol": "source_map_objectives_quad_marker_unmap_state_input.from",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.unmap(float, float, float)",
+      "java_expr": "            if(Mathf.equal(from, to)) return x;",
+      "rule": "Range start.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_unmap_registration",
+        "test_all_c08_map_objectives_quad_marker_unmap_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_unmap_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_unmap"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerUnmapProof"
+    },
+    "source_map_objectives_quad_marker_unmap_state_input.to": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_unmap_state",
+      "godot_symbol": "source_map_objectives_quad_marker_unmap_state_input.to",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.unmap(float, float, float)",
+      "java_expr": "            if(Mathf.equal(from, to)) return x;",
+      "rule": "Range end.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_unmap_registration",
+        "test_all_c08_map_objectives_quad_marker_unmap_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_unmap_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_unmap"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerUnmapProof"
+    },
+    "source_map_objectives_quad_marker_unmap_state_result.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_unmap_state",
+      "godot_symbol": "source_map_objectives_quad_marker_unmap_state_result.value",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.unmap(float, float, float)",
+      "java_expr": "            return (x - from) / (to - from);",
+      "rule": "x when equal within epsilon, else the unmapped float32 value.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_unmap_registration",
+        "test_all_c08_map_objectives_quad_marker_unmap_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_unmap_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_unmap"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerUnmapProof"
+    },
+    "source_map_objectives_quad_marker_unmap_state_result.equal": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_unmap_state",
+      "godot_symbol": "source_map_objectives_quad_marker_unmap_state_result.equal",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.QuadMarker.unmap(float, float, float)",
+      "java_expr": "            if(Mathf.equal(from, to)) return x;",
+      "rule": "Mathf.equal(from,to) guard result.",
+      "tests": [
+        "test_c08_map_objectives_quad_marker_unmap_registration",
+        "test_all_c08_map_objectives_quad_marker_unmap_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_unmap_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_unmap"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerUnmapProof"
+    },
+    "source_map_objectives_prepare_texture_state_input.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_prepare_texture_state",
+      "godot_symbol": "source_map_objectives_prepare_texture_state_input.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.prepareTexture(ObjectiveMarker, Object)",
+      "java_expr": "    private static void prepareTexture(ObjectiveMarker marker, Object texture){",
+      "rule": "Marker descriptor; identity preserved.",
+      "tests": [
+        "test_c08_map_objectives_prepare_texture_registration",
+        "test_all_c08_map_objectives_prepare_texture_input_evidence_is_exact",
+        "test_map_objectives_prepare_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_prepare_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesPrepareTextureProof"
+    },
+    "source_map_objectives_prepare_texture_state_input.kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_prepare_texture_state",
+      "godot_symbol": "source_map_objectives_prepare_texture_state_input.kind",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.prepareTexture(ObjectiveMarker, Object)",
+      "java_expr": "        if(texture instanceof LogicDisplayBuild d && d.isAdded()){",
+      "rule": "logic_display, canvas, or other: instanceof result precomputed.",
+      "tests": [
+        "test_c08_map_objectives_prepare_texture_registration",
+        "test_all_c08_map_objectives_prepare_texture_input_evidence_is_exact",
+        "test_map_objectives_prepare_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_prepare_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesPrepareTextureProof"
+    },
+    "source_map_objectives_prepare_texture_state_input.is_added": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_prepare_texture_state",
+      "godot_symbol": "source_map_objectives_prepare_texture_state_input.is_added",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.prepareTexture(ObjectiveMarker, Object)",
+      "java_expr": "        if(texture instanceof LogicDisplayBuild d && d.isAdded()){",
+      "rule": "isAdded() result; only evaluated for display/canvas kinds.",
+      "tests": [
+        "test_c08_map_objectives_prepare_texture_registration",
+        "test_all_c08_map_objectives_prepare_texture_input_evidence_is_exact",
+        "test_map_objectives_prepare_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_prepare_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesPrepareTextureProof"
+    },
+    "source_map_objectives_prepare_texture_state_input.resource_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_prepare_texture_state",
+      "godot_symbol": "source_map_objectives_prepare_texture_state_input.resource_present",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.prepareTexture(ObjectiveMarker, Object)",
+      "java_expr": "            if(d.buffer == null || d.buffer.isDisposed()){",
+      "rule": "Buffer/texture non-null.",
+      "tests": [
+        "test_c08_map_objectives_prepare_texture_registration",
+        "test_all_c08_map_objectives_prepare_texture_input_evidence_is_exact",
+        "test_map_objectives_prepare_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_prepare_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesPrepareTextureProof"
+    },
+    "source_map_objectives_prepare_texture_state_input.resource_disposed": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_prepare_texture_state",
+      "godot_symbol": "source_map_objectives_prepare_texture_state_input.resource_disposed",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.prepareTexture(ObjectiveMarker, Object)",
+      "java_expr": "            if(c.texture == null || c.texture.isDisposed()){",
+      "rule": "isDisposed() result; only evaluated when present.",
+      "tests": [
+        "test_c08_map_objectives_prepare_texture_registration",
+        "test_all_c08_map_objectives_prepare_texture_input_evidence_is_exact",
+        "test_map_objectives_prepare_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_prepare_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesPrepareTextureProof"
+    },
+    "source_map_objectives_prepare_texture_state_result.calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_prepare_texture_state",
+      "godot_symbol": "source_map_objectives_prepare_texture_state_result.calls",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.prepareTexture(ObjectiveMarker, Object)",
+      "java_expr": "                marker.setTexture(\"error\");",
+      "rule": "set_texture error, process_commands, update_texture, or empty.",
+      "tests": [
+        "test_c08_map_objectives_prepare_texture_registration",
+        "test_all_c08_map_objectives_prepare_texture_input_evidence_is_exact",
+        "test_map_objectives_prepare_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_prepare_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesPrepareTextureProof"
+    },
+    "source_map_objectives_prepare_texture_state_result.marker": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_prepare_texture_state",
+      "godot_symbol": "source_map_objectives_prepare_texture_state_result.marker",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.prepareTexture(ObjectiveMarker, Object)",
+      "java_expr": "    private static void prepareTexture(ObjectiveMarker marker, Object texture){",
+      "rule": "The same marker, identity preserved.",
+      "tests": [
+        "test_c08_map_objectives_prepare_texture_registration",
+        "test_all_c08_map_objectives_prepare_texture_input_evidence_is_exact",
+        "test_map_objectives_prepare_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_prepare_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesPrepareTextureProof"
+    },
+    "source_map_objectives_prepare_texture_state_result.branch": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_prepare_texture_state",
+      "godot_symbol": "source_map_objectives_prepare_texture_state_result.branch",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.prepareTexture(ObjectiveMarker, Object)",
+      "java_expr": "        }else if(texture instanceof CanvasBuild c && c.isAdded()){",
+      "rule": "display_error, display_process, canvas_error, canvas_update, or none.",
+      "tests": [
+        "test_c08_map_objectives_prepare_texture_registration",
+        "test_all_c08_map_objectives_prepare_texture_input_evidence_is_exact",
+        "test_map_objectives_prepare_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_prepare_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesPrepareTextureProof"
+    },
+    "source_map_objectives_prepare_texture_state_result.added_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_prepare_texture_state",
+      "godot_symbol": "source_map_objectives_prepare_texture_state_result.added_evaluated",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.prepareTexture(ObjectiveMarker, Object)",
+      "java_expr": "        if(texture instanceof LogicDisplayBuild d && d.isAdded()){",
+      "rule": "True when kind matched and isAdded was evaluated.",
+      "tests": [
+        "test_c08_map_objectives_prepare_texture_registration",
+        "test_all_c08_map_objectives_prepare_texture_input_evidence_is_exact",
+        "test_map_objectives_prepare_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_prepare_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesPrepareTextureProof"
+    },
+    "source_map_objectives_prepare_texture_state_result.disposed_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_prepare_texture_state",
+      "godot_symbol": "source_map_objectives_prepare_texture_state_result.disposed_evaluated",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.prepareTexture(ObjectiveMarker, Object)",
+      "java_expr": "            if(d.buffer == null || d.buffer.isDisposed()){",
+      "rule": "True when isDisposed was evaluated (resource present).",
+      "tests": [
+        "test_c08_map_objectives_prepare_texture_registration",
+        "test_all_c08_map_objectives_prepare_texture_input_evidence_is_exact",
+        "test_map_objectives_prepare_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_prepare_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesPrepareTextureProof"
     }
   },
   "version": 1

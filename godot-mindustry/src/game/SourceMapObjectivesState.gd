@@ -1022,6 +1022,17 @@ static func source_map_objectives_objective_marker_write_state(marker: Dictionar
 	return {"calls": [["json_write_fields"]], "marker": marker, "fields": fields, "field_count": fields.size()}
 
 
+# MapObjectives.ObjectiveMarker.read (MapObjectives.java:810-813):
+# readFields descriptor first, then the textureName
+# has/getString branch verbatim -- set_texture op only
+# when the key is present, marker identity preserved.
+static func source_map_objectives_objective_marker_read_state(marker: Variant, has_texture_name: bool, texture_name: Variant) -> Dictionary:
+	var calls: Array = [["json_read_fields"]]
+	if has_texture_name:
+		calls.append(["set_texture", texture_name])
+	return {"calls": calls, "marker": marker, "has_texture_name": has_texture_name, "texture_name": texture_name if has_texture_name else null}
+
+
 # MapObjectives.PosMarker.control (MapObjectives.java:822-833):
 # super first, then pos.x/pos.y from p1/p2 times tilesize
 # (8), each NaN-skipped on its own.
@@ -1220,6 +1231,19 @@ static func source_map_objectives_texture_marker_control_state(marker: Dictionar
 	return {"marker": result}
 
 
+# MapObjectives.TextureMarker.setTexture
+# (MapObjectives.java:1269-1275): texture.value assigned
+# first, headless guard returns before region work,
+# fetchedRegion created only when null, lookupRegion
+# descriptor with the precomputed lookup result.
+static func source_map_objectives_texture_marker_set_texture_state(marker: Dictionary, texture: Variant, headless: bool, fetched_region: Variant, lookup_result: Variant) -> Dictionary:
+	var result := marker.duplicate(true)
+	result["texture_value"] = texture
+	if headless:
+		return {"marker": result, "texture": texture, "headless": true, "fetched_region": fetched_region, "created_fetched_region": false, "calls": []}
+	return {"marker": result, "texture": texture, "headless": false, "fetched_region": lookup_result, "created_fetched_region": fetched_region == null, "calls": [["lookup_region", texture]]}
+
+
 static func _marker_color_float_bits(value: float) -> float:
 	# arc Color.fromDouble then toFloatBits: components are
 	# byte/255f, packed ABGR via (int)(255 * component)
@@ -1301,6 +1325,53 @@ static func source_map_objectives_quad_marker_control_state(marker: Dictionary, 
 	return {"marker": result}
 
 
+static func _quad_marker_unmap(x: float, from: float, to: float) -> float:
+	# Mathf.equal(from, to): abs diff <= 0.000001f, float32.
+	if absf(_marker_f32(_marker_f32(from) - _marker_f32(to))) <= _marker_f32(0.000001):
+		return _marker_f32(x)
+	return _marker_f32(_marker_f32(_marker_f32(x) - _marker_f32(from)) / _marker_f32(_marker_f32(to) - _marker_f32(from)))
+
+
+# MapObjectives.QuadMarker.setTexture
+# (MapObjectives.java:1331-1354): texture.value first,
+# headless guard, firstUpdate from fetchedRegion null,
+# lookupRegion descriptor; first update with mapRegion
+# clears it and re-maps vertex uvs through setUv,
+# otherwise unmaps against the pre-lookup region copy
+# (Tmp.tr1) before setUv. The setUv region is the
+# post-lookup region in both branches.
+static func source_map_objectives_quad_marker_set_texture_state(marker: Dictionary, texture: Variant, headless: bool, fetched_region: Variant, map_region: bool, lookup_result: Dictionary, old_region: Dictionary) -> Dictionary:
+	var result := marker.duplicate(true)
+	result["texture_value"] = texture
+	result["map_region"] = map_region
+	if headless:
+		return {"marker": result, "texture": texture, "headless": true, "first_update": false, "map_region": map_region, "fetched_region": fetched_region, "calls": []}
+	var first_update: bool = fetched_region == null
+	var vertices: Array = result.get("vertices", [])
+	if first_update:
+		if map_region:
+			map_region = false
+			for i in 4:
+				_quad_marker_set_uv(vertices, i, float(vertices[i * 6 + 3]), float(vertices[i * 6 + 4]), false, lookup_result)
+	else:
+		for i in 4:
+			var u := _quad_marker_unmap(float(vertices[i * 6 + 3]), float(old_region.get("u", 0.0)), float(old_region.get("u2", 1.0)))
+			var v := _marker_f32(1.0 - _quad_marker_unmap(float(vertices[i * 6 + 4]), float(old_region.get("v", 0.0)), float(old_region.get("v2", 1.0))))
+			_quad_marker_set_uv(vertices, i, u, v, false, lookup_result)
+	result["vertices"] = vertices
+	result["map_region"] = map_region
+	return {"marker": result, "texture": texture, "headless": false, "first_update": first_update, "map_region": map_region, "fetched_region": lookup_result, "calls": [["lookup_region", texture]]}
+
+
+# MapObjectives.QuadMarker.unmap (MapObjectives.java:
+# 1356-1359): private in Java; epsilon-equal range
+# returns x unchanged, otherwise float32 unmap
+# arithmetic, NaN propagates.
+static func source_map_objectives_quad_marker_unmap_state(x: float, from: float, to: float) -> Dictionary:
+	var equal: bool = absf(_marker_f32(_marker_f32(from) - _marker_f32(to))) <= _marker_f32(0.000001)
+	return {"value": _quad_marker_unmap(x, from, to), "equal": equal}
+
+
 # MapObjectives.QuadMarker.setPos (MapObjectives.java:1361-1366):
 # private in Java; index guarded 0..3, x/y NaN-skipped
 # independently, both scaled by tilesize (8).
@@ -1334,6 +1405,27 @@ static func source_map_objectives_quad_marker_set_uv_state(marker: Dictionary, i
 	_quad_marker_set_uv(vertices, i, u, v, headless, region)
 	result["vertices"] = vertices
 	return {"marker": result}
+
+
+# MapObjectives.prepareTexture (MapObjectives.java:
+# 1415-1429): display/canvas kind plus isAdded guard in
+# Java order; null-or-disposed resource resets the
+# marker texture to error, otherwise the
+# processCommands/updateTexture descriptor. Short
+# circuit pinned: disposed not evaluated when the
+# resource is null, isAdded not evaluated for other
+# kinds.
+static func source_map_objectives_prepare_texture_state(marker: Variant, kind: String, is_added: bool, resource_present: bool, resource_disposed: bool) -> Dictionary:
+	var added_evaluated: bool = kind == "logic_display" or kind == "canvas"
+	if kind == "logic_display" and is_added:
+		if not resource_present or resource_disposed:
+			return {"calls": [["set_texture", "error"]], "marker": marker, "branch": "display_error", "added_evaluated": true, "disposed_evaluated": resource_present}
+		return {"calls": [["process_commands"]], "marker": marker, "branch": "display_process", "added_evaluated": true, "disposed_evaluated": true}
+	if kind == "canvas" and is_added:
+		if not resource_present or resource_disposed:
+			return {"calls": [["set_texture", "error"]], "marker": marker, "branch": "canvas_error", "added_evaluated": true, "disposed_evaluated": resource_present}
+		return {"calls": [["update_texture"]], "marker": marker, "branch": "canvas_update", "added_evaluated": true, "disposed_evaluated": true}
+	return {"calls": [], "marker": marker, "branch": "none", "added_evaluated": added_evaluated, "disposed_evaluated": false}
 
 
 # MapObjectives.TextureHolder.write

@@ -134010,6 +134010,240 @@
       ],
       "runtime_proof": "/root/C08ClassLoaderCloserCloseProof",
       "rule": "Source-backed ClassLoaderCloser.close(ClassLoader) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_objective_marker_read_state": {
+      "status": "active",
+      "source_slice": "N2769",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.ObjectiveMarker.read(Json, JsonValue)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Variant",
+          "schema": "source_map_objectives_objective_marker_read_state_input.marker"
+        },
+        {
+          "name": "has_texture_name",
+          "type": "bool",
+          "schema": "source_map_objectives_objective_marker_read_state_input.has_texture_name"
+        },
+        {
+          "name": "texture_name",
+          "type": "Variant",
+          "schema": "source_map_objectives_objective_marker_read_state_input.texture_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "calls",
+        "marker",
+        "has_texture_name",
+        "texture_name"
+      ],
+      "tests": [
+        "test_c08_map_objectives_objective_marker_read_registration",
+        "test_all_c08_map_objectives_objective_marker_read_input_evidence_is_exact",
+        "test_map_objectives_objective_marker_read_state",
+        "test_reference_graph_and_actual_c08_map_objectives_objective_marker_read"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerReadProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.read(Json, JsonValue) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state": {
+      "status": "active",
+      "source_slice": "N2769",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.TextureMarker.setTexture(Object)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_texture_marker_set_texture_state_input.marker"
+        },
+        {
+          "name": "texture",
+          "type": "Variant",
+          "schema": "source_map_objectives_texture_marker_set_texture_state_input.texture"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_map_objectives_texture_marker_set_texture_state_input.headless"
+        },
+        {
+          "name": "fetched_region",
+          "type": "Variant",
+          "schema": "source_map_objectives_texture_marker_set_texture_state_input.fetched_region"
+        },
+        {
+          "name": "lookup_result",
+          "type": "Variant",
+          "schema": "source_map_objectives_texture_marker_set_texture_state_input.lookup_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker",
+        "texture",
+        "headless",
+        "fetched_region",
+        "created_fetched_region",
+        "calls"
+      ],
+      "tests": [
+        "test_c08_map_objectives_texture_marker_set_texture_registration",
+        "test_all_c08_map_objectives_texture_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_texture_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_texture_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerSetTextureProof",
+      "rule": "Source-backed MapObjectives.TextureMarker.setTexture(Object) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state": {
+      "status": "active",
+      "source_slice": "N2769",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.QuadMarker.setTexture(Object)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_quad_marker_set_texture_state_input.marker"
+        },
+        {
+          "name": "texture",
+          "type": "Variant",
+          "schema": "source_map_objectives_quad_marker_set_texture_state_input.texture"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_map_objectives_quad_marker_set_texture_state_input.headless"
+        },
+        {
+          "name": "fetched_region",
+          "type": "Variant",
+          "schema": "source_map_objectives_quad_marker_set_texture_state_input.fetched_region"
+        },
+        {
+          "name": "map_region",
+          "type": "bool",
+          "schema": "source_map_objectives_quad_marker_set_texture_state_input.map_region"
+        },
+        {
+          "name": "lookup_result",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_quad_marker_set_texture_state_input.lookup_result"
+        },
+        {
+          "name": "old_region",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_quad_marker_set_texture_state_input.old_region"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker",
+        "texture",
+        "headless",
+        "first_update",
+        "map_region",
+        "fetched_region",
+        "calls"
+      ],
+      "tests": [
+        "test_c08_map_objectives_quad_marker_set_texture_registration",
+        "test_all_c08_map_objectives_quad_marker_set_texture_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetTextureProof",
+      "rule": "Source-backed MapObjectives.QuadMarker.setTexture(Object) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_quad_marker_unmap_state": {
+      "status": "active",
+      "source_slice": "N2769",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.QuadMarker.unmap(float, float, float)",
+      "params": [
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_map_objectives_quad_marker_unmap_state_input.x"
+        },
+        {
+          "name": "from",
+          "type": "float",
+          "schema": "source_map_objectives_quad_marker_unmap_state_input.from"
+        },
+        {
+          "name": "to",
+          "type": "float",
+          "schema": "source_map_objectives_quad_marker_unmap_state_input.to"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "value",
+        "equal"
+      ],
+      "tests": [
+        "test_c08_map_objectives_quad_marker_unmap_registration",
+        "test_all_c08_map_objectives_quad_marker_unmap_input_evidence_is_exact",
+        "test_map_objectives_quad_marker_unmap_state",
+        "test_reference_graph_and_actual_c08_map_objectives_quad_marker_unmap"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerUnmapProof",
+      "rule": "Source-backed MapObjectives.QuadMarker.unmap(float, float, float) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_prepare_texture_state": {
+      "status": "active",
+      "source_slice": "N2769",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.prepareTexture(ObjectiveMarker, Object)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Variant",
+          "schema": "source_map_objectives_prepare_texture_state_input.marker"
+        },
+        {
+          "name": "kind",
+          "type": "String",
+          "schema": "source_map_objectives_prepare_texture_state_input.kind"
+        },
+        {
+          "name": "is_added",
+          "type": "bool",
+          "schema": "source_map_objectives_prepare_texture_state_input.is_added"
+        },
+        {
+          "name": "resource_present",
+          "type": "bool",
+          "schema": "source_map_objectives_prepare_texture_state_input.resource_present"
+        },
+        {
+          "name": "resource_disposed",
+          "type": "bool",
+          "schema": "source_map_objectives_prepare_texture_state_input.resource_disposed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "calls",
+        "marker",
+        "branch",
+        "added_evaluated",
+        "disposed_evaluated"
+      ],
+      "tests": [
+        "test_c08_map_objectives_prepare_texture_registration",
+        "test_all_c08_map_objectives_prepare_texture_input_evidence_is_exact",
+        "test_map_objectives_prepare_texture_state",
+        "test_reference_graph_and_actual_c08_map_objectives_prepare_texture"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesPrepareTextureProof",
+      "rule": "Source-backed MapObjectives.prepareTexture(ObjectiveMarker, Object) state."
     }
   },
   "policy": {

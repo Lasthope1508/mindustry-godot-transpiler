@@ -347484,6 +347484,566 @@
       },
       "runtime_proof": "/root/C08ClassLoaderCloserCloseProof",
       "rule": "Source-backed ClassLoaderCloser.close(ClassLoader) state."
+    },
+    "source_map_objectives_objective_marker_read_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_read_state",
+      "source_slice": "N2769",
+      "keys": {
+        "marker": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void read(Json json, JsonValue jsonData){",
+          "rule": "This marker descriptor; identity preserved.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_read_state"
+          ]
+        },
+        "has_texture_name": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(jsonData.has(\"textureName\")) setTexture(jsonData.getString(\"textureName\"));",
+          "rule": "jsonData.has(textureName) result, precomputed.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_read_state"
+          ]
+        },
+        "texture_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(jsonData.has(\"textureName\")) setTexture(jsonData.getString(\"textureName\"));",
+          "rule": "jsonData.getString(textureName) value, only evaluated when present.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerReadProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.read(Json, JsonValue) state."
+    },
+    "source_map_objectives_objective_marker_read_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_read_state",
+      "source_slice": "N2769",
+      "keys": {
+        "calls": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            json.readFields(this, jsonData);",
+          "rule": "json_read_fields op first; set_texture op appended only when textureName present.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_read_state"
+          ]
+        },
+        "marker": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void read(Json json, JsonValue jsonData){",
+          "rule": "The same marker, identity preserved.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_read_state"
+          ]
+        },
+        "has_texture_name": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(jsonData.has(\"textureName\")) setTexture(jsonData.getString(\"textureName\"));",
+          "rule": "Echo of the has() branch.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_read_state"
+          ]
+        },
+        "texture_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(jsonData.has(\"textureName\")) setTexture(jsonData.getString(\"textureName\"));",
+          "rule": "Texture name passed to setTexture, or null when absent (getString not evaluated).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesObjectiveMarkerReadProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.read(Json, JsonValue) state."
+    },
+    "source_map_objectives_texture_marker_set_texture_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state",
+      "source_slice": "N2769",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void setTexture(Object texture){",
+          "rule": "This marker descriptor; copied, input not mutated.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state"
+          ]
+        },
+        "texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            this.texture.value = texture;",
+          "rule": "Texture object assigned to texture.value; identity preserved.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(headless) return;",
+          "rule": "Headless flag guard.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state"
+          ]
+        },
+        "fetched_region": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(fetchedRegion == null) fetchedRegion = new TextureRegion();",
+          "rule": "Current fetchedRegion descriptor, or null.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state"
+          ]
+        },
+        "lookup_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            lookupRegion(texture, fetchedRegion);",
+          "rule": "Region after lookupRegion writes into fetchedRegion, precomputed.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerSetTextureProof",
+      "rule": "Source-backed MapObjectives.TextureMarker.setTexture(Object) state."
+    },
+    "source_map_objectives_texture_marker_set_texture_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state",
+      "source_slice": "N2769",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            this.texture.value = texture;",
+          "rule": "Marker copy with texture_value set.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state"
+          ]
+        },
+        "texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            this.texture.value = texture;",
+          "rule": "The assigned texture, identity preserved.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(headless) return;",
+          "rule": "Echo of the headless guard.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state"
+          ]
+        },
+        "fetched_region": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            lookupRegion(texture, fetchedRegion);",
+          "rule": "Input region when headless, else the lookup result.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state"
+          ]
+        },
+        "created_fetched_region": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(fetchedRegion == null) fetchedRegion = new TextureRegion();",
+          "rule": "True only when a fresh TextureRegion was created.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state"
+          ]
+        },
+        "calls": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            lookupRegion(texture, fetchedRegion);",
+          "rule": "lookup_region op, empty when headless.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_texture_marker_set_texture_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesTextureMarkerSetTextureProof",
+      "rule": "Source-backed MapObjectives.TextureMarker.setTexture(Object) state."
+    },
+    "source_map_objectives_quad_marker_set_texture_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state",
+      "source_slice": "N2769",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void setTexture(Object texture){",
+          "rule": "This marker descriptor with vertices; copied, input not mutated.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state"
+          ]
+        },
+        "texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            this.texture.value = texture;",
+          "rule": "Texture object assigned to texture.value; identity preserved.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(headless) return;",
+          "rule": "Headless flag guard.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state"
+          ]
+        },
+        "fetched_region": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            boolean firstUpdate = fetchedRegion == null;",
+          "rule": "Current fetchedRegion descriptor, or null on first update.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state"
+          ]
+        },
+        "map_region": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                if(mapRegion){",
+          "rule": "mapRegion flag before the call.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state"
+          ]
+        },
+        "lookup_result": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            lookupRegion(texture, fetchedRegion);",
+          "rule": "Post-lookup region {u,u2,v,v2,clamp_u,clamp_v}, precomputed.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state"
+          ]
+        },
+        "old_region": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            Tmp.tr1.set(fetchedRegion);",
+          "rule": "Pre-lookup region copy {u,u2,v,v2} held in Tmp.tr1.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetTextureProof",
+      "rule": "Source-backed MapObjectives.QuadMarker.setTexture(Object) state."
+    },
+    "source_map_objectives_quad_marker_set_texture_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state",
+      "source_slice": "N2769",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            this.texture.value = texture;",
+          "rule": "Marker copy with texture_value, vertices and map_region updated.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state"
+          ]
+        },
+        "texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            this.texture.value = texture;",
+          "rule": "The assigned texture, identity preserved.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(headless) return;",
+          "rule": "Echo of the headless guard.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state"
+          ]
+        },
+        "first_update": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            boolean firstUpdate = fetchedRegion == null;",
+          "rule": "True when fetchedRegion was null (never true when headless).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state"
+          ]
+        },
+        "map_region": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                    mapRegion = false;",
+          "rule": "mapRegion after the call; cleared only on first update with mapRegion set.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state"
+          ]
+        },
+        "fetched_region": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            lookupRegion(texture, fetchedRegion);",
+          "rule": "Input region when headless, else the lookup result.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state"
+          ]
+        },
+        "calls": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            lookupRegion(texture, fetchedRegion);",
+          "rule": "lookup_region op, empty when headless.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_set_texture_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerSetTextureProof",
+      "rule": "Source-backed MapObjectives.QuadMarker.setTexture(Object) state."
+    },
+    "source_map_objectives_quad_marker_unmap_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_unmap_state",
+      "source_slice": "N2769",
+      "keys": {
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        private static float unmap(float x, float from, float to){",
+          "rule": "Value to unmap.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_unmap_state"
+          ]
+        },
+        "from": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(Mathf.equal(from, to)) return x;",
+          "rule": "Range start.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_unmap_state"
+          ]
+        },
+        "to": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(Mathf.equal(from, to)) return x;",
+          "rule": "Range end.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_unmap_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerUnmapProof",
+      "rule": "Source-backed MapObjectives.QuadMarker.unmap(float, float, float) state."
+    },
+    "source_map_objectives_quad_marker_unmap_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_quad_marker_unmap_state",
+      "source_slice": "N2769",
+      "keys": {
+        "value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return (x - from) / (to - from);",
+          "rule": "x when equal within epsilon, else the unmapped float32 value.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_unmap_state"
+          ]
+        },
+        "equal": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(Mathf.equal(from, to)) return x;",
+          "rule": "Mathf.equal(from,to) guard result.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_quad_marker_unmap_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesQuadMarkerUnmapProof",
+      "rule": "Source-backed MapObjectives.QuadMarker.unmap(float, float, float) state."
+    },
+    "source_map_objectives_prepare_texture_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_prepare_texture_state",
+      "source_slice": "N2769",
+      "keys": {
+        "marker": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "    private static void prepareTexture(ObjectiveMarker marker, Object texture){",
+          "rule": "Marker descriptor; identity preserved.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_prepare_texture_state"
+          ]
+        },
+        "kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        if(texture instanceof LogicDisplayBuild d && d.isAdded()){",
+          "rule": "logic_display, canvas, or other: instanceof result precomputed.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_prepare_texture_state"
+          ]
+        },
+        "is_added": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        if(texture instanceof LogicDisplayBuild d && d.isAdded()){",
+          "rule": "isAdded() result; only evaluated for display/canvas kinds.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_prepare_texture_state"
+          ]
+        },
+        "resource_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(d.buffer == null || d.buffer.isDisposed()){",
+          "rule": "Buffer/texture non-null.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_prepare_texture_state"
+          ]
+        },
+        "resource_disposed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(c.texture == null || c.texture.isDisposed()){",
+          "rule": "isDisposed() result; only evaluated when present.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_prepare_texture_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesPrepareTextureProof",
+      "rule": "Source-backed MapObjectives.prepareTexture(ObjectiveMarker, Object) state."
+    },
+    "source_map_objectives_prepare_texture_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_prepare_texture_state",
+      "source_slice": "N2769",
+      "keys": {
+        "calls": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                marker.setTexture(\"error\");",
+          "rule": "set_texture error, process_commands, update_texture, or empty.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_prepare_texture_state"
+          ]
+        },
+        "marker": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "    private static void prepareTexture(ObjectiveMarker marker, Object texture){",
+          "rule": "The same marker, identity preserved.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_prepare_texture_state"
+          ]
+        },
+        "branch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        }else if(texture instanceof CanvasBuild c && c.isAdded()){",
+          "rule": "display_error, display_process, canvas_error, canvas_update, or none.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_prepare_texture_state"
+          ]
+        },
+        "added_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        if(texture instanceof LogicDisplayBuild d && d.isAdded()){",
+          "rule": "True when kind matched and isAdded was evaluated.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_prepare_texture_state"
+          ]
+        },
+        "disposed_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(d.buffer == null || d.buffer.isDisposed()){",
+          "rule": "True when isDisposed was evaluated (resource present).",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_prepare_texture_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesPrepareTextureProof",
+      "rule": "Source-backed MapObjectives.prepareTexture(ObjectiveMarker, Object) state."
     }
   },
   "version": 1
