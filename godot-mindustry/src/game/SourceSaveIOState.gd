@@ -479,6 +479,70 @@ static func source_save_version_read_custom_chunks_state(entries: Array) -> Dict
 			skipped_names.append(chunk_name)
 	return {"ops": ops, "read_names": read_names, "skipped_names": skipped_names}
 
+# SaveVersion.writeTeamBlocks(DataOutput)
+# (SaveVersion.java:380-399, N2779): active team
+# list descriptor copied in GD, sharded appended
+# only when absent; write_int count, per team
+# write_int id/plans size, per plan write_short
+# x/y/rotation/block_id + write_object config.
+static func source_save_version_write_team_blocks_state(active_teams: Array, sharded_team: Variant) -> Dictionary:
+	var data: Array = active_teams.duplicate()
+	var sharded_id: int = int(sharded_team.get("team_id", -1)) if sharded_team is Dictionary else -1
+	var has_sharded: bool = false
+	for team in data:
+		if int(team.get("team_id", -2)) == sharded_id:
+			has_sharded = true
+	if not has_sharded:
+		data.append(sharded_team)
+	var ops: Array = [["write_int", data.size()]]
+	var team_ids: Array = []
+	for team in data:
+		team_ids.append(int(team.get("team_id", 0)))
+		ops.append(["write_int", int(team.get("team_id", 0))])
+		var plans: Array = team.get("plans", [])
+		ops.append(["write_int", plans.size()])
+		for block in plans:
+			ops.append(["write_short", wrapi(int(block.get("x", 0)), -32768, 32768)])
+			ops.append(["write_short", wrapi(int(block.get("y", 0)), -32768, 32768)])
+			ops.append(["write_short", wrapi(int(block.get("rotation", 0)), -32768, 32768)])
+			ops.append(["write_short", wrapi(int(block.get("block_id", 0)), -32768, 32768)])
+			ops.append(["write_object", block.get("config")])
+	return {"ops": ops, "team_ids": team_ids, "count": data.size()}
+
+# SaveVersion.writeWorldEntities(DataOutput)
+# (SaveVersion.java:401-413, N2779): write_int
+# serialize count first, non-serialize skipped,
+# per entity write_chunk b(classId)/i(id)/
+# before_write/write in lambda order.
+static func source_save_version_write_world_entities_state(entities: Array) -> Dictionary:
+	var written_ids: Array = []
+	for entity in entities:
+		if bool(entity.get("serialize", false)):
+			written_ids.append(int(entity.get("id", 0)))
+	var ops: Array = [["write_int", written_ids.size()]]
+	for entity in entities:
+		if not bool(entity.get("serialize", false)):
+			continue
+		ops.append(["write_chunk", [["b", int(entity.get("class_id", 0))], ["i", int(entity.get("id", 0))], ["before_write"], ["write"]]])
+	return {"ops": ops, "written_ids": written_ids, "count": written_ids.size()}
+
+# SaveVersion.writeEntityMapping(DataOutput)
+# (SaveVersion.java:415-421, N2779): write_short
+# size first, per entry write_short key +
+# write_utf value, visited-order.
+static func source_save_version_write_entity_mapping_state(entries: Array) -> Dictionary:
+	var ops: Array = [["write_short", wrapi(entries.size(), -32768, 32768)]]
+	for entry in entries:
+		ops.append(["write_short", wrapi(int(entry.get("key", 0)), -32768, 32768)])
+		ops.append(["write_utf", str(entry.get("value", ""))])
+	return {"ops": ops, "count": entries.size()}
+
+# SaveVersion.writeEntities(DataOutput)
+# (SaveVersion.java:423-427, N2779): delegate
+# descriptor mapping/team_blocks/world in order.
+static func source_save_version_write_entities_state() -> Dictionary:
+	return {"ops": [["write_entity_mapping"], ["write_team_blocks"], ["write_world_entities"]]}
+
 # SaveVersion.writeMarkers(DataOutput)
 # (SaveVersion.java:429-431, N2778): single
 # delegate descriptor, markers identity kept.
@@ -490,6 +554,28 @@ static func source_save_version_write_markers_state(markers: Variant) -> Diction
 # delegate descriptor, markers identity kept.
 static func source_save_version_read_markers_state(markers: Variant) -> Dictionary:
 	return {"ops": [["markers_read", markers]], "markers": markers}
+
+# SaveVersion.readEntityMapping(DataInput)
+# (SaveVersion.java:497-511, N2779): base idMap
+# descriptor copied in GD, read_short amount
+# first, per entry read_short id + read_utf name
+# + map(name) Prov descriptor assigned at id.
+static func source_save_version_read_entity_mapping_state(base_mapping: Array, entries: Array) -> Dictionary:
+	var mapping: Array = base_mapping.duplicate()
+	var ops: Array = [["read_short", entries.size()]]
+	for entry in entries:
+		ops.append(["read_short", int(entry.get("id", 0))])
+		ops.append(["read_utf", str(entry.get("name", ""))])
+		ops.append(["map", str(entry.get("name", ""))])
+		mapping[int(entry.get("id", 0))] = entry.get("prov")
+	return {"ops": ops, "mapping": mapping, "amount": entries.size()}
+
+# SaveVersion.readEntities(DataInput)
+# (SaveVersion.java:513-517, N2779): delegate
+# descriptor mapping/team_blocks/world(mapping),
+# mapping identity preserved.
+static func source_save_version_read_entities_state(mapping: Variant) -> Dictionary:
+	return {"ops": [["read_entity_mapping"], ["read_team_blocks"], ["read_world_entities", mapping]], "mapping": mapping}
 
 # SavePreviewLoader.loadAsync(AssetManager, String,
 # Fi, TextureParameter) (SavePreviewLoader.java:

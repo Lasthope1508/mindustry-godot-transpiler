@@ -296729,6 +296729,342 @@
         "test_reference_graph_and_actual_c08_save_version_read_markers"
       ],
       "runtime_proof": "/root/C08SaveVersionReadMarkersProof"
+    },
+    "source_save_version_write_team_blocks_state_input.active_teams": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_team_blocks_state",
+      "godot_symbol": "source_save_version_write_team_blocks_state_input.active_teams",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeTeamBlocks(DataOutput)",
+      "java_expr": "        Seq<TeamData> data = state.teams.getActive().copy();",
+      "rule": "state.teams.getActive() descriptor list; copied before mutation.",
+      "tests": [
+        "test_c08_save_version_write_team_blocks_registration",
+        "test_all_c08_save_version_write_team_blocks_input_evidence_is_exact",
+        "test_save_version_write_team_blocks_state",
+        "test_reference_graph_and_actual_c08_save_version_write_team_blocks"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteTeamBlocksProof"
+    },
+    "source_save_version_write_team_blocks_state_input.sharded_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_team_blocks_state",
+      "godot_symbol": "source_save_version_write_team_blocks_state_input.sharded_team",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeTeamBlocks(DataOutput)",
+      "java_expr": "        if(!data.contains(Team.sharded.data())) data.add(Team.sharded.data());",
+      "rule": "Team.sharded.data() descriptor; appended only when absent.",
+      "tests": [
+        "test_c08_save_version_write_team_blocks_registration",
+        "test_all_c08_save_version_write_team_blocks_input_evidence_is_exact",
+        "test_save_version_write_team_blocks_state",
+        "test_reference_graph_and_actual_c08_save_version_write_team_blocks"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteTeamBlocksProof"
+    },
+    "source_save_version_write_team_blocks_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_team_blocks_state",
+      "godot_symbol": "source_save_version_write_team_blocks_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeTeamBlocks(DataOutput)",
+      "java_expr": "        stream.writeInt(data.size);",
+      "rule": "Stream ops descriptor in Java order.",
+      "tests": [
+        "test_c08_save_version_write_team_blocks_registration",
+        "test_all_c08_save_version_write_team_blocks_input_evidence_is_exact",
+        "test_save_version_write_team_blocks_state",
+        "test_reference_graph_and_actual_c08_save_version_write_team_blocks"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteTeamBlocksProof"
+    },
+    "source_save_version_write_team_blocks_state_result.team_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_team_blocks_state",
+      "godot_symbol": "source_save_version_write_team_blocks_state_result.team_ids",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeTeamBlocks(DataOutput)",
+      "java_expr": "        for(TeamData team : data){",
+      "rule": "Team ids in visited order.",
+      "tests": [
+        "test_c08_save_version_write_team_blocks_registration",
+        "test_all_c08_save_version_write_team_blocks_input_evidence_is_exact",
+        "test_save_version_write_team_blocks_state",
+        "test_reference_graph_and_actual_c08_save_version_write_team_blocks"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteTeamBlocksProof"
+    },
+    "source_save_version_write_team_blocks_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_team_blocks_state",
+      "godot_symbol": "source_save_version_write_team_blocks_state_result.count",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeTeamBlocks(DataOutput)",
+      "java_expr": "        stream.writeInt(data.size);",
+      "rule": "data.size after sharded append.",
+      "tests": [
+        "test_c08_save_version_write_team_blocks_registration",
+        "test_all_c08_save_version_write_team_blocks_input_evidence_is_exact",
+        "test_save_version_write_team_blocks_state",
+        "test_reference_graph_and_actual_c08_save_version_write_team_blocks"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteTeamBlocksProof"
+    },
+    "source_save_version_write_world_entities_state_input.entities": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_world_entities_state",
+      "godot_symbol": "source_save_version_write_world_entities_state_input.entities",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeWorldEntities(DataOutput)",
+      "java_expr": "        stream.writeInt(Groups.all.count(Entityc::serialize));",
+      "rule": "Groups.all descriptor list with serialize/class_id/id.",
+      "tests": [
+        "test_c08_save_version_write_world_entities_registration",
+        "test_all_c08_save_version_write_world_entities_input_evidence_is_exact",
+        "test_save_version_write_world_entities_state",
+        "test_reference_graph_and_actual_c08_save_version_write_world_entities"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteWorldEntitiesProof"
+    },
+    "source_save_version_write_world_entities_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_world_entities_state",
+      "godot_symbol": "source_save_version_write_world_entities_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeWorldEntities(DataOutput)",
+      "java_expr": "        stream.writeInt(Groups.all.count(Entityc::serialize));",
+      "rule": "Stream ops descriptor in Java order.",
+      "tests": [
+        "test_c08_save_version_write_world_entities_registration",
+        "test_all_c08_save_version_write_world_entities_input_evidence_is_exact",
+        "test_save_version_write_world_entities_state",
+        "test_reference_graph_and_actual_c08_save_version_write_world_entities"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteWorldEntitiesProof"
+    },
+    "source_save_version_write_world_entities_state_result.written_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_world_entities_state",
+      "godot_symbol": "source_save_version_write_world_entities_state_result.written_ids",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeWorldEntities(DataOutput)",
+      "java_expr": "        for(Entityc entity : Groups.all){",
+      "rule": "Ids of serialize entities in visited order.",
+      "tests": [
+        "test_c08_save_version_write_world_entities_registration",
+        "test_all_c08_save_version_write_world_entities_input_evidence_is_exact",
+        "test_save_version_write_world_entities_state",
+        "test_reference_graph_and_actual_c08_save_version_write_world_entities"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteWorldEntitiesProof"
+    },
+    "source_save_version_write_world_entities_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_world_entities_state",
+      "godot_symbol": "source_save_version_write_world_entities_state_result.count",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeWorldEntities(DataOutput)",
+      "java_expr": "        stream.writeInt(Groups.all.count(Entityc::serialize));",
+      "rule": "Groups.all.count(serialize) computed in GD.",
+      "tests": [
+        "test_c08_save_version_write_world_entities_registration",
+        "test_all_c08_save_version_write_world_entities_input_evidence_is_exact",
+        "test_save_version_write_world_entities_state",
+        "test_reference_graph_and_actual_c08_save_version_write_world_entities"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteWorldEntitiesProof"
+    },
+    "source_save_version_write_entity_mapping_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_entity_mapping_state",
+      "godot_symbol": "source_save_version_write_entity_mapping_state_input.entries",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeEntityMapping(DataOutput)",
+      "java_expr": "        for(var entry : EntityMapping.customIdMap.entries()){",
+      "rule": "EntityMapping.customIdMap entries descriptor in visited order.",
+      "tests": [
+        "test_c08_save_version_write_entity_mapping_registration",
+        "test_all_c08_save_version_write_entity_mapping_input_evidence_is_exact",
+        "test_save_version_write_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_save_version_write_entity_mapping"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteEntityMappingProof"
+    },
+    "source_save_version_write_entity_mapping_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_entity_mapping_state",
+      "godot_symbol": "source_save_version_write_entity_mapping_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeEntityMapping(DataOutput)",
+      "java_expr": "        stream.writeShort(EntityMapping.customIdMap.size);",
+      "rule": "Stream ops descriptor in Java order.",
+      "tests": [
+        "test_c08_save_version_write_entity_mapping_registration",
+        "test_all_c08_save_version_write_entity_mapping_input_evidence_is_exact",
+        "test_save_version_write_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_save_version_write_entity_mapping"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteEntityMappingProof"
+    },
+    "source_save_version_write_entity_mapping_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_entity_mapping_state",
+      "godot_symbol": "source_save_version_write_entity_mapping_state_result.count",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeEntityMapping(DataOutput)",
+      "java_expr": "        stream.writeShort(EntityMapping.customIdMap.size);",
+      "rule": "customIdMap.size.",
+      "tests": [
+        "test_c08_save_version_write_entity_mapping_registration",
+        "test_all_c08_save_version_write_entity_mapping_input_evidence_is_exact",
+        "test_save_version_write_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_save_version_write_entity_mapping"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteEntityMappingProof"
+    },
+    "source_save_version_write_entities_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_entities_state",
+      "godot_symbol": "source_save_version_write_entities_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeEntities(DataOutput)",
+      "java_expr": "        writeEntityMapping(stream);",
+      "rule": "Delegate ops descriptor in Java order.",
+      "tests": [
+        "test_c08_save_version_write_entities_registration",
+        "test_all_c08_save_version_write_entities_input_evidence_is_exact",
+        "test_save_version_write_entities_state",
+        "test_reference_graph_and_actual_c08_save_version_write_entities"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteEntitiesProof"
+    },
+    "source_save_version_read_entity_mapping_state_input.base_mapping": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_entity_mapping_state",
+      "godot_symbol": "source_save_version_read_entity_mapping_state_input.base_mapping",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readEntityMapping(DataInput)",
+      "java_expr": "        Prov[] entityMapping = Arrays.copyOf(EntityMapping.idMap, EntityMapping.idMap.length);",
+      "rule": "EntityMapping.idMap descriptor; copied before mutation.",
+      "tests": [
+        "test_c08_save_version_read_entity_mapping_registration",
+        "test_all_c08_save_version_read_entity_mapping_input_evidence_is_exact",
+        "test_save_version_read_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_save_version_read_entity_mapping"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadEntityMappingProof"
+    },
+    "source_save_version_read_entity_mapping_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_entity_mapping_state",
+      "godot_symbol": "source_save_version_read_entity_mapping_state_input.entries",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readEntityMapping(DataInput)",
+      "java_expr": "        short amount = stream.readShort();",
+      "rule": "Stream entries descriptor: id/name/prov per entry.",
+      "tests": [
+        "test_c08_save_version_read_entity_mapping_registration",
+        "test_all_c08_save_version_read_entity_mapping_input_evidence_is_exact",
+        "test_save_version_read_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_save_version_read_entity_mapping"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadEntityMappingProof"
+    },
+    "source_save_version_read_entity_mapping_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_entity_mapping_state",
+      "godot_symbol": "source_save_version_read_entity_mapping_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readEntityMapping(DataInput)",
+      "java_expr": "        short amount = stream.readShort();",
+      "rule": "Stream ops descriptor in Java order.",
+      "tests": [
+        "test_c08_save_version_read_entity_mapping_registration",
+        "test_all_c08_save_version_read_entity_mapping_input_evidence_is_exact",
+        "test_save_version_read_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_save_version_read_entity_mapping"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadEntityMappingProof"
+    },
+    "source_save_version_read_entity_mapping_state_result.mapping": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_entity_mapping_state",
+      "godot_symbol": "source_save_version_read_entity_mapping_state_result.mapping",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readEntityMapping(DataInput)",
+      "java_expr": "            entityMapping[id] = EntityMapping.map(name);",
+      "rule": "Copied mapping with Prov replacements applied.",
+      "tests": [
+        "test_c08_save_version_read_entity_mapping_registration",
+        "test_all_c08_save_version_read_entity_mapping_input_evidence_is_exact",
+        "test_save_version_read_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_save_version_read_entity_mapping"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadEntityMappingProof"
+    },
+    "source_save_version_read_entity_mapping_state_result.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_entity_mapping_state",
+      "godot_symbol": "source_save_version_read_entity_mapping_state_result.amount",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readEntityMapping(DataInput)",
+      "java_expr": "        short amount = stream.readShort();",
+      "rule": "Short amount read first.",
+      "tests": [
+        "test_c08_save_version_read_entity_mapping_registration",
+        "test_all_c08_save_version_read_entity_mapping_input_evidence_is_exact",
+        "test_save_version_read_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_save_version_read_entity_mapping"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadEntityMappingProof"
+    },
+    "source_save_version_read_entities_state_input.mapping": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_entities_state",
+      "godot_symbol": "source_save_version_read_entities_state_input.mapping",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readEntities(DataInput)",
+      "java_expr": "        var mapping = readEntityMapping(stream);",
+      "rule": "Prov[] mapping descriptor-result from readEntityMapping; identity preserved.",
+      "tests": [
+        "test_c08_save_version_read_entities_registration",
+        "test_all_c08_save_version_read_entities_input_evidence_is_exact",
+        "test_save_version_read_entities_state",
+        "test_reference_graph_and_actual_c08_save_version_read_entities"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadEntitiesProof"
+    },
+    "source_save_version_read_entities_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_entities_state",
+      "godot_symbol": "source_save_version_read_entities_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readEntities(DataInput)",
+      "java_expr": "        var mapping = readEntityMapping(stream);",
+      "rule": "Delegate ops descriptor in Java order.",
+      "tests": [
+        "test_c08_save_version_read_entities_registration",
+        "test_all_c08_save_version_read_entities_input_evidence_is_exact",
+        "test_save_version_read_entities_state",
+        "test_reference_graph_and_actual_c08_save_version_read_entities"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadEntitiesProof"
+    },
+    "source_save_version_read_entities_state_result.mapping": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_entities_state",
+      "godot_symbol": "source_save_version_read_entities_state_result.mapping",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readEntities(DataInput)",
+      "java_expr": "        readWorldEntities(stream, mapping);",
+      "rule": "Mapping descriptor returned by identity.",
+      "tests": [
+        "test_c08_save_version_read_entities_registration",
+        "test_all_c08_save_version_read_entities_input_evidence_is_exact",
+        "test_save_version_read_entities_state",
+        "test_reference_graph_and_actual_c08_save_version_read_entities"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadEntitiesProof"
     }
   },
   "version": 1

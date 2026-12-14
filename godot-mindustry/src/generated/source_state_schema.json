@@ -353089,6 +353089,315 @@
       },
       "runtime_proof": "/root/C08SaveVersionReadMarkersProof",
       "rule": "Source-backed SaveVersion.readMarkers(DataInput) state."
+    },
+    "source_save_version_write_team_blocks_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_write_team_blocks_state",
+      "source_slice": "N2779",
+      "keys": {
+        "active_teams": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        Seq<TeamData> data = state.teams.getActive().copy();",
+          "rule": "state.teams.getActive() descriptor list; copied before mutation.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_team_blocks_state"
+          ]
+        },
+        "sharded_team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        if(!data.contains(Team.sharded.data())) data.add(Team.sharded.data());",
+          "rule": "Team.sharded.data() descriptor; appended only when absent.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_team_blocks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionWriteTeamBlocksProof",
+      "rule": "Source-backed SaveVersion.writeTeamBlocks(DataOutput) state."
+    },
+    "source_save_version_write_team_blocks_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_write_team_blocks_state",
+      "source_slice": "N2779",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        stream.writeInt(data.size);",
+          "rule": "Stream ops descriptor in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_team_blocks_state"
+          ]
+        },
+        "team_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        for(TeamData team : data){",
+          "rule": "Team ids in visited order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_team_blocks_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        stream.writeInt(data.size);",
+          "rule": "data.size after sharded append.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_team_blocks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionWriteTeamBlocksProof",
+      "rule": "Source-backed SaveVersion.writeTeamBlocks(DataOutput) state."
+    },
+    "source_save_version_write_world_entities_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_write_world_entities_state",
+      "source_slice": "N2779",
+      "keys": {
+        "entities": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        stream.writeInt(Groups.all.count(Entityc::serialize));",
+          "rule": "Groups.all descriptor list with serialize/class_id/id.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_world_entities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionWriteWorldEntitiesProof",
+      "rule": "Source-backed SaveVersion.writeWorldEntities(DataOutput) state."
+    },
+    "source_save_version_write_world_entities_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_write_world_entities_state",
+      "source_slice": "N2779",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        stream.writeInt(Groups.all.count(Entityc::serialize));",
+          "rule": "Stream ops descriptor in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_world_entities_state"
+          ]
+        },
+        "written_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        for(Entityc entity : Groups.all){",
+          "rule": "Ids of serialize entities in visited order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_world_entities_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        stream.writeInt(Groups.all.count(Entityc::serialize));",
+          "rule": "Groups.all.count(serialize) computed in GD.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_world_entities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionWriteWorldEntitiesProof",
+      "rule": "Source-backed SaveVersion.writeWorldEntities(DataOutput) state."
+    },
+    "source_save_version_write_entity_mapping_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_write_entity_mapping_state",
+      "source_slice": "N2779",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        for(var entry : EntityMapping.customIdMap.entries()){",
+          "rule": "EntityMapping.customIdMap entries descriptor in visited order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_entity_mapping_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionWriteEntityMappingProof",
+      "rule": "Source-backed SaveVersion.writeEntityMapping(DataOutput) state."
+    },
+    "source_save_version_write_entity_mapping_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_write_entity_mapping_state",
+      "source_slice": "N2779",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        stream.writeShort(EntityMapping.customIdMap.size);",
+          "rule": "Stream ops descriptor in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_entity_mapping_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        stream.writeShort(EntityMapping.customIdMap.size);",
+          "rule": "customIdMap.size.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_entity_mapping_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionWriteEntityMappingProof",
+      "rule": "Source-backed SaveVersion.writeEntityMapping(DataOutput) state."
+    },
+    "source_save_version_write_entities_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_write_entities_state",
+      "source_slice": "N2779",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        writeEntityMapping(stream);",
+          "rule": "Delegate ops descriptor in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_entities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionWriteEntitiesProof",
+      "rule": "Source-backed SaveVersion.writeEntities(DataOutput) state."
+    },
+    "source_save_version_read_entity_mapping_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_entity_mapping_state",
+      "source_slice": "N2779",
+      "keys": {
+        "base_mapping": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        Prov[] entityMapping = Arrays.copyOf(EntityMapping.idMap, EntityMapping.idMap.length);",
+          "rule": "EntityMapping.idMap descriptor; copied before mutation.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_entity_mapping_state"
+          ]
+        },
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        short amount = stream.readShort();",
+          "rule": "Stream entries descriptor: id/name/prov per entry.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_entity_mapping_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadEntityMappingProof",
+      "rule": "Source-backed SaveVersion.readEntityMapping(DataInput) state."
+    },
+    "source_save_version_read_entity_mapping_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_entity_mapping_state",
+      "source_slice": "N2779",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        short amount = stream.readShort();",
+          "rule": "Stream ops descriptor in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_entity_mapping_state"
+          ]
+        },
+        "mapping": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            entityMapping[id] = EntityMapping.map(name);",
+          "rule": "Copied mapping with Prov replacements applied.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_entity_mapping_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        short amount = stream.readShort();",
+          "rule": "Short amount read first.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_entity_mapping_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadEntityMappingProof",
+      "rule": "Source-backed SaveVersion.readEntityMapping(DataInput) state."
+    },
+    "source_save_version_read_entities_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_entities_state",
+      "source_slice": "N2779",
+      "keys": {
+        "mapping": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        var mapping = readEntityMapping(stream);",
+          "rule": "Prov[] mapping descriptor-result from readEntityMapping; identity preserved.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_entities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadEntitiesProof",
+      "rule": "Source-backed SaveVersion.readEntities(DataInput) state."
+    },
+    "source_save_version_read_entities_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_entities_state",
+      "source_slice": "N2779",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        var mapping = readEntityMapping(stream);",
+          "rule": "Delegate ops descriptor in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_entities_state"
+          ]
+        },
+        "mapping": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        readWorldEntities(stream, mapping);",
+          "rule": "Mapping descriptor returned by identity.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_entities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadEntitiesProof",
+      "rule": "Source-backed SaveVersion.readEntities(DataInput) state."
     }
   },
   "version": 1
