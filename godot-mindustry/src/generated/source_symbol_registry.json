@@ -287513,6 +287513,374 @@
         "test_reference_graph_and_actual_c08_file_tree_load_music"
       ],
       "runtime_proof": "/root/C08FileTreeLoadMusicProof"
+    },
+    "source_renderer_get_fluid_frames_state_input.fluid_frames_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_get_fluid_frames_state",
+      "godot_symbol": "source_renderer_get_fluid_frames_state_input.fluid_frames_present",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.getFluidFrames()",
+      "java_expr": "    public TextureRegion[][] getFluidFrames(){",
+      "rule": "fluidFrames non-null flag (guard leg 1).",
+      "tests": [
+        "test_c08_renderer_get_fluid_frames_registration",
+        "test_all_c08_renderer_get_fluid_frames_input_evidence_is_exact",
+        "test_renderer_get_fluid_frames_state",
+        "test_reference_graph_and_actual_c08_renderer_get_fluid_frames"
+      ],
+      "runtime_proof": "/root/C08RendererGetFluidFramesProof"
+    },
+    "source_renderer_get_fluid_frames_state_input.first_texture_disposed": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_get_fluid_frames_state",
+      "godot_symbol": "source_renderer_get_fluid_frames_state_input.first_texture_disposed",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.getFluidFrames()",
+      "java_expr": "        if(fluidFrames == null || fluidFrames[0][0].texture.isDisposed()){",
+      "rule": "fluidFrames[0][0].texture.isDisposed() flag (guard leg 2).",
+      "tests": [
+        "test_c08_renderer_get_fluid_frames_registration",
+        "test_all_c08_renderer_get_fluid_frames_input_evidence_is_exact",
+        "test_renderer_get_fluid_frames_state",
+        "test_reference_graph_and_actual_c08_renderer_get_fluid_frames"
+      ],
+      "runtime_proof": "/root/C08RendererGetFluidFramesProof"
+    },
+    "source_renderer_get_fluid_frames_state_input.fluid_frames": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_get_fluid_frames_state",
+      "godot_symbol": "source_renderer_get_fluid_frames_state_input.fluid_frames",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.getFluidFrames()",
+      "java_expr": "        return fluidFrames;",
+      "rule": "Current fluidFrames token returned when healthy.",
+      "tests": [
+        "test_c08_renderer_get_fluid_frames_registration",
+        "test_all_c08_renderer_get_fluid_frames_input_evidence_is_exact",
+        "test_renderer_get_fluid_frames_state",
+        "test_reference_graph_and_actual_c08_renderer_get_fluid_frames"
+      ],
+      "runtime_proof": "/root/C08RendererGetFluidFramesProof"
+    },
+    "source_renderer_get_fluid_frames_state_input.loaded_fluid_frames": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_get_fluid_frames_state",
+      "godot_symbol": "source_renderer_get_fluid_frames_state_input.loaded_fluid_frames",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.getFluidFrames()",
+      "java_expr": "            loadFluidFrames();",
+      "rule": "Frame token loadFluidFrames() leaves in the field.",
+      "tests": [
+        "test_c08_renderer_get_fluid_frames_registration",
+        "test_all_c08_renderer_get_fluid_frames_input_evidence_is_exact",
+        "test_renderer_get_fluid_frames_state",
+        "test_reference_graph_and_actual_c08_renderer_get_fluid_frames"
+      ],
+      "runtime_proof": "/root/C08RendererGetFluidFramesProof"
+    },
+    "source_renderer_get_fluid_frames_state_result.fluid_frames": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_get_fluid_frames_state",
+      "godot_symbol": "source_renderer_get_fluid_frames_state_result.fluid_frames",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.getFluidFrames()",
+      "java_expr": "        return fluidFrames;",
+      "rule": "Returned frame token (current or loaded, by identity).",
+      "tests": [
+        "test_c08_renderer_get_fluid_frames_registration",
+        "test_all_c08_renderer_get_fluid_frames_input_evidence_is_exact",
+        "test_renderer_get_fluid_frames_state",
+        "test_reference_graph_and_actual_c08_renderer_get_fluid_frames"
+      ],
+      "runtime_proof": "/root/C08RendererGetFluidFramesProof"
+    },
+    "source_renderer_get_fluid_frames_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_get_fluid_frames_state",
+      "godot_symbol": "source_renderer_get_fluid_frames_state_result.ops",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.getFluidFrames()",
+      "java_expr": "            loadFluidFrames();",
+      "rule": "Descriptor ops: load_fluid_frames only on reload.",
+      "tests": [
+        "test_c08_renderer_get_fluid_frames_registration",
+        "test_all_c08_renderer_get_fluid_frames_input_evidence_is_exact",
+        "test_renderer_get_fluid_frames_state",
+        "test_reference_graph_and_actual_c08_renderer_get_fluid_frames"
+      ],
+      "runtime_proof": "/root/C08RendererGetFluidFramesProof"
+    },
+    "source_renderer_get_fluid_frames_state_result.reloaded": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_get_fluid_frames_state",
+      "godot_symbol": "source_renderer_get_fluid_frames_state_result.reloaded",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.getFluidFrames()",
+      "java_expr": "            loadFluidFrames();",
+      "rule": "True when loadFluidFrames() ran.",
+      "tests": [
+        "test_c08_renderer_get_fluid_frames_registration",
+        "test_all_c08_renderer_get_fluid_frames_input_evidence_is_exact",
+        "test_renderer_get_fluid_frames_state",
+        "test_reference_graph_and_actual_c08_renderer_get_fluid_frames"
+      ],
+      "runtime_proof": "/root/C08RendererGetFluidFramesProof"
+    },
+    "source_renderer_get_fluid_frames_state_result.guard_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_get_fluid_frames_state",
+      "godot_symbol": "source_renderer_get_fluid_frames_state_result.guard_evaluated",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.getFluidFrames()",
+      "java_expr": "        if(fluidFrames == null || fluidFrames[0][0].texture.isDisposed()){",
+      "rule": "Guard legs evaluated before short-circuit (1-2).",
+      "tests": [
+        "test_c08_renderer_get_fluid_frames_registration",
+        "test_all_c08_renderer_get_fluid_frames_input_evidence_is_exact",
+        "test_renderer_get_fluid_frames_state",
+        "test_reference_graph_and_actual_c08_renderer_get_fluid_frames"
+      ],
+      "runtime_proof": "/root/C08RendererGetFluidFramesProof"
+    },
+    "source_renderer_update_all_darkness_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_update_all_darkness_state",
+      "godot_symbol": "source_renderer_update_all_darkness_state_result.ops",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.updateAllDarkness()",
+      "java_expr": "        minimap.updateAll();",
+      "rule": "Descriptor ops in Java order: blocks darkness, then minimap.",
+      "tests": [
+        "test_c08_renderer_update_all_darkness_registration",
+        "test_all_c08_renderer_update_all_darkness_input_evidence_is_exact",
+        "test_renderer_update_all_darkness_state",
+        "test_reference_graph_and_actual_c08_renderer_update_all_darkness"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateAllDarknessProof"
+    },
+    "source_renderer_dispose_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_dispose_state",
+      "godot_symbol": "source_renderer_dispose_state_result.ops",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.dispose()",
+      "java_expr": "        Events.fire(new DisposeEvent());",
+      "rule": "Descriptor ops: the single fire_event op.",
+      "tests": [
+        "test_c08_renderer_dispose_registration",
+        "test_all_c08_renderer_dispose_input_evidence_is_exact",
+        "test_renderer_dispose_state",
+        "test_reference_graph_and_actual_c08_renderer_dispose"
+      ],
+      "runtime_proof": "/root/C08RendererDisposeProof"
+    },
+    "source_renderer_dispose_state_result.event": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_dispose_state",
+      "godot_symbol": "source_renderer_dispose_state_result.event",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.dispose()",
+      "java_expr": "        Events.fire(new DisposeEvent());",
+      "rule": "Fired event name, verbatim DisposeEvent.",
+      "tests": [
+        "test_c08_renderer_dispose_registration",
+        "test_all_c08_renderer_dispose_input_evidence_is_exact",
+        "test_renderer_dispose_state",
+        "test_reference_graph_and_actual_c08_renderer_dispose"
+      ],
+      "runtime_proof": "/root/C08RendererDisposeProof"
+    },
+    "source_renderer_resume_state_input.bloom_setting": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_resume_state",
+      "godot_symbol": "source_renderer_resume_state_input.bloom_setting",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.resume()",
+      "java_expr": "        if(settings.getBool(\"bloom\") && bloom != null){",
+      "rule": "settings.getBool bloom flag (guard leg 1).",
+      "tests": [
+        "test_c08_renderer_resume_registration",
+        "test_all_c08_renderer_resume_input_evidence_is_exact",
+        "test_renderer_resume_state",
+        "test_reference_graph_and_actual_c08_renderer_resume"
+      ],
+      "runtime_proof": "/root/C08RendererResumeProof"
+    },
+    "source_renderer_resume_state_input.bloom_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_resume_state",
+      "godot_symbol": "source_renderer_resume_state_input.bloom_present",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.resume()",
+      "java_expr": "        if(settings.getBool(\"bloom\") && bloom != null){",
+      "rule": "bloom non-null flag (guard leg 2).",
+      "tests": [
+        "test_c08_renderer_resume_registration",
+        "test_all_c08_renderer_resume_input_evidence_is_exact",
+        "test_renderer_resume_state",
+        "test_reference_graph_and_actual_c08_renderer_resume"
+      ],
+      "runtime_proof": "/root/C08RendererResumeProof"
+    },
+    "source_renderer_resume_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_resume_state",
+      "godot_symbol": "source_renderer_resume_state_result.ops",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.resume()",
+      "java_expr": "            bloom.resume();",
+      "rule": "Descriptor ops: bloom_resume only when both legs pass.",
+      "tests": [
+        "test_c08_renderer_resume_registration",
+        "test_all_c08_renderer_resume_input_evidence_is_exact",
+        "test_renderer_resume_state",
+        "test_reference_graph_and_actual_c08_renderer_resume"
+      ],
+      "runtime_proof": "/root/C08RendererResumeProof"
+    },
+    "source_renderer_resume_state_result.resumed": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_resume_state",
+      "godot_symbol": "source_renderer_resume_state_result.resumed",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.resume()",
+      "java_expr": "            bloom.resume();",
+      "rule": "True only when bloom.resume() ran.",
+      "tests": [
+        "test_c08_renderer_resume_registration",
+        "test_all_c08_renderer_resume_input_evidence_is_exact",
+        "test_renderer_resume_state",
+        "test_reference_graph_and_actual_c08_renderer_resume"
+      ],
+      "runtime_proof": "/root/C08RendererResumeProof"
+    },
+    "source_renderer_resume_state_result.guard_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_resume_state",
+      "godot_symbol": "source_renderer_resume_state_result.guard_evaluated",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.resume()",
+      "java_expr": "        if(settings.getBool(\"bloom\") && bloom != null){",
+      "rule": "Guard legs evaluated before short-circuit (1-2).",
+      "tests": [
+        "test_c08_renderer_resume_registration",
+        "test_all_c08_renderer_resume_input_evidence_is_exact",
+        "test_renderer_resume_state",
+        "test_reference_graph_and_actual_c08_renderer_resume"
+      ],
+      "runtime_proof": "/root/C08RendererResumeProof"
+    },
+    "source_renderer_toggle_bloom_state_input.enabled": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_toggle_bloom_state",
+      "godot_symbol": "source_renderer_toggle_bloom_state_input.enabled",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.toggleBloom(boolean)",
+      "java_expr": "    public void toggleBloom(boolean enabled){",
+      "rule": "The enabled argument.",
+      "tests": [
+        "test_c08_renderer_toggle_bloom_registration",
+        "test_all_c08_renderer_toggle_bloom_input_evidence_is_exact",
+        "test_renderer_toggle_bloom_state",
+        "test_reference_graph_and_actual_c08_renderer_toggle_bloom"
+      ],
+      "runtime_proof": "/root/C08RendererToggleBloomProof"
+    },
+    "source_renderer_toggle_bloom_state_input.bloom_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_toggle_bloom_state",
+      "godot_symbol": "source_renderer_toggle_bloom_state_input.bloom_present",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.toggleBloom(boolean)",
+      "java_expr": "            if(bloom == null){",
+      "rule": "bloom non-null flag.",
+      "tests": [
+        "test_c08_renderer_toggle_bloom_registration",
+        "test_all_c08_renderer_toggle_bloom_input_evidence_is_exact",
+        "test_renderer_toggle_bloom_state",
+        "test_reference_graph_and_actual_c08_renderer_toggle_bloom"
+      ],
+      "runtime_proof": "/root/C08RendererToggleBloomProof"
+    },
+    "source_renderer_toggle_bloom_state_input.bloom": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_toggle_bloom_state",
+      "godot_symbol": "source_renderer_toggle_bloom_state_input.bloom",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.toggleBloom(boolean)",
+      "java_expr": "                bloom.dispose();",
+      "rule": "Current bloom token, kept by identity or disposed.",
+      "tests": [
+        "test_c08_renderer_toggle_bloom_registration",
+        "test_all_c08_renderer_toggle_bloom_input_evidence_is_exact",
+        "test_renderer_toggle_bloom_state",
+        "test_reference_graph_and_actual_c08_renderer_toggle_bloom"
+      ],
+      "runtime_proof": "/root/C08RendererToggleBloomProof"
+    },
+    "source_renderer_toggle_bloom_state_input.setup_bloom_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_toggle_bloom_state",
+      "godot_symbol": "source_renderer_toggle_bloom_state_input.setup_bloom_result",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.toggleBloom(boolean)",
+      "java_expr": "                setupBloom();",
+      "rule": "Bloom token setupBloom() leaves behind (null on setup failure).",
+      "tests": [
+        "test_c08_renderer_toggle_bloom_registration",
+        "test_all_c08_renderer_toggle_bloom_input_evidence_is_exact",
+        "test_renderer_toggle_bloom_state",
+        "test_reference_graph_and_actual_c08_renderer_toggle_bloom"
+      ],
+      "runtime_proof": "/root/C08RendererToggleBloomProof"
+    },
+    "source_renderer_toggle_bloom_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_toggle_bloom_state",
+      "godot_symbol": "source_renderer_toggle_bloom_state_result.ops",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.toggleBloom(boolean)",
+      "java_expr": "                bloom.dispose();",
+      "rule": "Descriptor ops: setup_bloom or bloom_dispose, empty on no-op branches.",
+      "tests": [
+        "test_c08_renderer_toggle_bloom_registration",
+        "test_all_c08_renderer_toggle_bloom_input_evidence_is_exact",
+        "test_renderer_toggle_bloom_state",
+        "test_reference_graph_and_actual_c08_renderer_toggle_bloom"
+      ],
+      "runtime_proof": "/root/C08RendererToggleBloomProof"
+    },
+    "source_renderer_toggle_bloom_state_result.bloom": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_toggle_bloom_state",
+      "godot_symbol": "source_renderer_toggle_bloom_state_result.bloom",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.toggleBloom(boolean)",
+      "java_expr": "                bloom = null;",
+      "rule": "Bloom field after the toggle (identity, fresh token, or null).",
+      "tests": [
+        "test_c08_renderer_toggle_bloom_registration",
+        "test_all_c08_renderer_toggle_bloom_input_evidence_is_exact",
+        "test_renderer_toggle_bloom_state",
+        "test_reference_graph_and_actual_c08_renderer_toggle_bloom"
+      ],
+      "runtime_proof": "/root/C08RendererToggleBloomProof"
+    },
+    "source_renderer_toggle_bloom_state_result.bloom_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_toggle_bloom_state",
+      "godot_symbol": "source_renderer_toggle_bloom_state_result.bloom_present",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.toggleBloom(boolean)",
+      "java_expr": "            if(bloom != null){",
+      "rule": "Whether bloom is non-null after the toggle.",
+      "tests": [
+        "test_c08_renderer_toggle_bloom_registration",
+        "test_all_c08_renderer_toggle_bloom_input_evidence_is_exact",
+        "test_renderer_toggle_bloom_state",
+        "test_reference_graph_and_actual_c08_renderer_toggle_bloom"
+      ],
+      "runtime_proof": "/root/C08RendererToggleBloomProof"
     }
   },
   "version": 1

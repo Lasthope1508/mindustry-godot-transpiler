@@ -56,6 +56,32 @@ static func source_renderer_add_custom_background_state(custom_backgrounds: Dict
 	result[name] = render
 	return {"custom_backgrounds": result, "name": name}
 
+# Renderer.getFluidFrames() (Renderer.java:144-149,
+# N2765): frame is a fluid-frames descriptor -- the
+# present flag, the first frame texture disposed flag
+# and the current/loaded frame tokens by identity.
+# The guard short-circuits: a null field never reads
+# the disposed flag (guard_evaluated pins it); either
+# leg reloads via the loadFluidFrames descriptor op
+# and returns the loaded token, otherwise the current
+# token is returned untouched. Main thread decided
+# 2026-12-14 this slot is NOT withdrawn to C11: the
+# settings/flag/delegate state is verifiable runtime
+# state, SourceRendererState precedent exists.
+static func source_renderer_get_fluid_frames_state(fluid_frames_present: bool, first_texture_disposed: bool, fluid_frames: Variant, loaded_fluid_frames: Variant) -> Dictionary:
+	if not fluid_frames_present:
+		return {"fluid_frames": loaded_fluid_frames, "ops": [["load_fluid_frames"]], "reloaded": true, "guard_evaluated": 1}
+	if first_texture_disposed:
+		return {"fluid_frames": loaded_fluid_frames, "ops": [["load_fluid_frames"]], "reloaded": true, "guard_evaluated": 2}
+	return {"fluid_frames": fluid_frames, "ops": [], "reloaded": false, "guard_evaluated": 2}
+
+# Renderer.updateAllDarkness() (Renderer.java:251-254,
+# N2765): delegate descriptor -- blocks darkness first,
+# minimap second, Java order, no other work. Not C11
+# per the main-thread decision recorded above.
+static func source_renderer_update_all_darkness_state() -> Dictionary:
+	return {"ops": [["blocks_update_darkness"], ["minimap_update_all"]]}
+
 # Renderer.isCutscene() (Renderer.java:257-258):
 #    public boolean isCutscene(){
 #        return landTime > 0;
@@ -75,6 +101,44 @@ static func source_renderer_is_cutscene_state(land_time: float) -> Dictionary:
 # the lazy GD ternary.
 static func source_renderer_land_scale_state(land_time: float, camera_scale: float) -> Dictionary:
 	return {"land_scale": camera_scale if land_time > 0.0 else 1.0}
+
+# Renderer.dispose() (Renderer.java:266-268, N2765):
+# flag/event descriptor -- fires exactly one
+# DisposeEvent, nothing else is torn down here.
+# Not C11 per the main-thread decision above.
+static func source_renderer_dispose_state() -> Dictionary:
+	return {"ops": [["fire_event", "DisposeEvent"]], "event": "DisposeEvent"}
+
+# Renderer.resume() (Renderer.java:271-275, N2765):
+# settings/bloom-present descriptor -- the bloom
+# setting leg short-circuits before the bloom null
+# check (guard_evaluated pins it); both true resumes
+# bloom, anything else is a no-op. Not C11 per the
+# main-thread decision above.
+static func source_renderer_resume_state(bloom_setting: bool, bloom_present: bool) -> Dictionary:
+	if not bloom_setting:
+		return {"ops": [], "resumed": false, "guard_evaluated": 1}
+	if not bloom_present:
+		return {"ops": [], "resumed": false, "guard_evaluated": 2}
+	return {"ops": [["bloom_resume"]], "resumed": true, "guard_evaluated": 2}
+
+# Renderer.toggleBloom(boolean) (Renderer.java:
+# 291-302, N2765): settings/bloom-present descriptor
+# with every Java branch kept -- enabling with bloom
+# present is a no-op keeping identity, enabling
+# absent runs the setupBloom descriptor op and takes
+# its result token (null when setup failed, as in
+# Java), disabling present disposes the token and
+# nulls the field, disabling absent is a no-op.
+# Not C11 per the main-thread decision above.
+static func source_renderer_toggle_bloom_state(enabled: bool, bloom_present: bool, bloom: Variant, setup_bloom_result: Variant) -> Dictionary:
+	if enabled:
+		if not bloom_present:
+			return {"ops": [["setup_bloom"]], "bloom": setup_bloom_result, "bloom_present": setup_bloom_result != null}
+		return {"ops": [], "bloom": bloom, "bloom_present": true}
+	if bloom_present:
+		return {"ops": [["bloom_dispose", bloom]], "bloom": null, "bloom_present": false}
+	return {"ops": [], "bloom": null, "bloom_present": false}
 
 # Renderer.scaleCamera(float) (Renderer.java:508-511, N2700):
 # Frame: pure float state; targetscale *= (amount / 4) + 1 in

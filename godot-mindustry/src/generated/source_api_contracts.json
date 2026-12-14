@@ -133147,6 +133147,162 @@
       ],
       "runtime_proof": "/root/C08FileTreeLoadMusicProof",
       "rule": "Source-backed FileTree.loadMusic(String) state."
+    },
+    "SourceRendererState.source_renderer_get_fluid_frames_state": {
+      "status": "active",
+      "source_slice": "N2765",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.getFluidFrames()",
+      "params": [
+        {
+          "name": "fluid_frames_present",
+          "type": "bool",
+          "schema": "source_renderer_get_fluid_frames_state_input.fluid_frames_present"
+        },
+        {
+          "name": "first_texture_disposed",
+          "type": "bool",
+          "schema": "source_renderer_get_fluid_frames_state_input.first_texture_disposed"
+        },
+        {
+          "name": "fluid_frames",
+          "type": "Variant",
+          "schema": "source_renderer_get_fluid_frames_state_input.fluid_frames"
+        },
+        {
+          "name": "loaded_fluid_frames",
+          "type": "Variant",
+          "schema": "source_renderer_get_fluid_frames_state_input.loaded_fluid_frames"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "fluid_frames",
+        "ops",
+        "reloaded",
+        "guard_evaluated"
+      ],
+      "tests": [
+        "test_c08_renderer_get_fluid_frames_registration",
+        "test_all_c08_renderer_get_fluid_frames_input_evidence_is_exact",
+        "test_renderer_get_fluid_frames_state",
+        "test_reference_graph_and_actual_c08_renderer_get_fluid_frames"
+      ],
+      "runtime_proof": "/root/C08RendererGetFluidFramesProof",
+      "rule": "Source-backed Renderer.getFluidFrames() state."
+    },
+    "SourceRendererState.source_renderer_update_all_darkness_state": {
+      "status": "active",
+      "source_slice": "N2765",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.updateAllDarkness()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_renderer_update_all_darkness_registration",
+        "test_all_c08_renderer_update_all_darkness_input_evidence_is_exact",
+        "test_renderer_update_all_darkness_state",
+        "test_reference_graph_and_actual_c08_renderer_update_all_darkness"
+      ],
+      "runtime_proof": "/root/C08RendererUpdateAllDarknessProof",
+      "rule": "Source-backed Renderer.updateAllDarkness() state."
+    },
+    "SourceRendererState.source_renderer_dispose_state": {
+      "status": "active",
+      "source_slice": "N2765",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.dispose()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "event"
+      ],
+      "tests": [
+        "test_c08_renderer_dispose_registration",
+        "test_all_c08_renderer_dispose_input_evidence_is_exact",
+        "test_renderer_dispose_state",
+        "test_reference_graph_and_actual_c08_renderer_dispose"
+      ],
+      "runtime_proof": "/root/C08RendererDisposeProof",
+      "rule": "Source-backed Renderer.dispose() state."
+    },
+    "SourceRendererState.source_renderer_resume_state": {
+      "status": "active",
+      "source_slice": "N2765",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.resume()",
+      "params": [
+        {
+          "name": "bloom_setting",
+          "type": "bool",
+          "schema": "source_renderer_resume_state_input.bloom_setting"
+        },
+        {
+          "name": "bloom_present",
+          "type": "bool",
+          "schema": "source_renderer_resume_state_input.bloom_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "resumed",
+        "guard_evaluated"
+      ],
+      "tests": [
+        "test_c08_renderer_resume_registration",
+        "test_all_c08_renderer_resume_input_evidence_is_exact",
+        "test_renderer_resume_state",
+        "test_reference_graph_and_actual_c08_renderer_resume"
+      ],
+      "runtime_proof": "/root/C08RendererResumeProof",
+      "rule": "Source-backed Renderer.resume() state."
+    },
+    "SourceRendererState.source_renderer_toggle_bloom_state": {
+      "status": "active",
+      "source_slice": "N2765",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "source_method": "Renderer.toggleBloom(boolean)",
+      "params": [
+        {
+          "name": "enabled",
+          "type": "bool",
+          "schema": "source_renderer_toggle_bloom_state_input.enabled"
+        },
+        {
+          "name": "bloom_present",
+          "type": "bool",
+          "schema": "source_renderer_toggle_bloom_state_input.bloom_present"
+        },
+        {
+          "name": "bloom",
+          "type": "Variant",
+          "schema": "source_renderer_toggle_bloom_state_input.bloom"
+        },
+        {
+          "name": "setup_bloom_result",
+          "type": "Variant",
+          "schema": "source_renderer_toggle_bloom_state_input.setup_bloom_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "bloom",
+        "bloom_present"
+      ],
+      "tests": [
+        "test_c08_renderer_toggle_bloom_registration",
+        "test_all_c08_renderer_toggle_bloom_input_evidence_is_exact",
+        "test_renderer_toggle_bloom_state",
+        "test_reference_graph_and_actual_c08_renderer_toggle_bloom"
+      ],
+      "runtime_proof": "/root/C08RendererToggleBloomProof",
+      "rule": "Source-backed Renderer.toggleBloom(boolean) state."
     }
   },
   "policy": {

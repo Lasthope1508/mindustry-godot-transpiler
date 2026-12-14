@@ -345754,6 +345754,308 @@
       },
       "runtime_proof": "/root/C08FileTreeLoadMusicProof",
       "rule": "Source-backed FileTree.loadMusic(String) state."
+    },
+    "source_renderer_get_fluid_frames_state_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_get_fluid_frames_state",
+      "source_slice": "N2765",
+      "keys": {
+        "fluid_frames_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public TextureRegion[][] getFluidFrames(){",
+          "rule": "fluidFrames non-null flag (guard leg 1).",
+          "used_by": [
+            "SourceRendererState.source_renderer_get_fluid_frames_state"
+          ]
+        },
+        "first_texture_disposed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(fluidFrames == null || fluidFrames[0][0].texture.isDisposed()){",
+          "rule": "fluidFrames[0][0].texture.isDisposed() flag (guard leg 2).",
+          "used_by": [
+            "SourceRendererState.source_renderer_get_fluid_frames_state"
+          ]
+        },
+        "fluid_frames": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        return fluidFrames;",
+          "rule": "Current fluidFrames token returned when healthy.",
+          "used_by": [
+            "SourceRendererState.source_renderer_get_fluid_frames_state"
+          ]
+        },
+        "loaded_fluid_frames": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            loadFluidFrames();",
+          "rule": "Frame token loadFluidFrames() leaves in the field.",
+          "used_by": [
+            "SourceRendererState.source_renderer_get_fluid_frames_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererGetFluidFramesProof",
+      "rule": "Source-backed Renderer.getFluidFrames() state."
+    },
+    "source_renderer_get_fluid_frames_state_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_get_fluid_frames_state",
+      "source_slice": "N2765",
+      "keys": {
+        "fluid_frames": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        return fluidFrames;",
+          "rule": "Returned frame token (current or loaded, by identity).",
+          "used_by": [
+            "SourceRendererState.source_renderer_get_fluid_frames_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            loadFluidFrames();",
+          "rule": "Descriptor ops: load_fluid_frames only on reload.",
+          "used_by": [
+            "SourceRendererState.source_renderer_get_fluid_frames_state"
+          ]
+        },
+        "reloaded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            loadFluidFrames();",
+          "rule": "True when loadFluidFrames() ran.",
+          "used_by": [
+            "SourceRendererState.source_renderer_get_fluid_frames_state"
+          ]
+        },
+        "guard_evaluated": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(fluidFrames == null || fluidFrames[0][0].texture.isDisposed()){",
+          "rule": "Guard legs evaluated before short-circuit (1-2).",
+          "used_by": [
+            "SourceRendererState.source_renderer_get_fluid_frames_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererGetFluidFramesProof",
+      "rule": "Source-backed Renderer.getFluidFrames() state."
+    },
+    "source_renderer_update_all_darkness_state_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_update_all_darkness_state",
+      "source_slice": "N2765",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        minimap.updateAll();",
+          "rule": "Descriptor ops in Java order: blocks darkness, then minimap.",
+          "used_by": [
+            "SourceRendererState.source_renderer_update_all_darkness_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererUpdateAllDarknessProof",
+      "rule": "Source-backed Renderer.updateAllDarkness() state."
+    },
+    "source_renderer_dispose_state_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_dispose_state",
+      "source_slice": "N2765",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        Events.fire(new DisposeEvent());",
+          "rule": "Descriptor ops: the single fire_event op.",
+          "used_by": [
+            "SourceRendererState.source_renderer_dispose_state"
+          ]
+        },
+        "event": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        Events.fire(new DisposeEvent());",
+          "rule": "Fired event name, verbatim DisposeEvent.",
+          "used_by": [
+            "SourceRendererState.source_renderer_dispose_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererDisposeProof",
+      "rule": "Source-backed Renderer.dispose() state."
+    },
+    "source_renderer_resume_state_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_resume_state",
+      "source_slice": "N2765",
+      "keys": {
+        "bloom_setting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(settings.getBool(\"bloom\") && bloom != null){",
+          "rule": "settings.getBool bloom flag (guard leg 1).",
+          "used_by": [
+            "SourceRendererState.source_renderer_resume_state"
+          ]
+        },
+        "bloom_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(settings.getBool(\"bloom\") && bloom != null){",
+          "rule": "bloom non-null flag (guard leg 2).",
+          "used_by": [
+            "SourceRendererState.source_renderer_resume_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererResumeProof",
+      "rule": "Source-backed Renderer.resume() state."
+    },
+    "source_renderer_resume_state_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_resume_state",
+      "source_slice": "N2765",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            bloom.resume();",
+          "rule": "Descriptor ops: bloom_resume only when both legs pass.",
+          "used_by": [
+            "SourceRendererState.source_renderer_resume_state"
+          ]
+        },
+        "resumed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            bloom.resume();",
+          "rule": "True only when bloom.resume() ran.",
+          "used_by": [
+            "SourceRendererState.source_renderer_resume_state"
+          ]
+        },
+        "guard_evaluated": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "        if(settings.getBool(\"bloom\") && bloom != null){",
+          "rule": "Guard legs evaluated before short-circuit (1-2).",
+          "used_by": [
+            "SourceRendererState.source_renderer_resume_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererResumeProof",
+      "rule": "Source-backed Renderer.resume() state."
+    },
+    "source_renderer_toggle_bloom_state_input": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_toggle_bloom_state",
+      "source_slice": "N2765",
+      "keys": {
+        "enabled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "    public void toggleBloom(boolean enabled){",
+          "rule": "The enabled argument.",
+          "used_by": [
+            "SourceRendererState.source_renderer_toggle_bloom_state"
+          ]
+        },
+        "bloom_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(bloom == null){",
+          "rule": "bloom non-null flag.",
+          "used_by": [
+            "SourceRendererState.source_renderer_toggle_bloom_state"
+          ]
+        },
+        "bloom": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                bloom.dispose();",
+          "rule": "Current bloom token, kept by identity or disposed.",
+          "used_by": [
+            "SourceRendererState.source_renderer_toggle_bloom_state"
+          ]
+        },
+        "setup_bloom_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                setupBloom();",
+          "rule": "Bloom token setupBloom() leaves behind (null on setup failure).",
+          "used_by": [
+            "SourceRendererState.source_renderer_toggle_bloom_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererToggleBloomProof",
+      "rule": "Source-backed Renderer.toggleBloom(boolean) state."
+    },
+    "source_renderer_toggle_bloom_state_result": {
+      "status": "active",
+      "owner": "SourceRendererState.source_renderer_toggle_bloom_state",
+      "source_slice": "N2765",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                bloom.dispose();",
+          "rule": "Descriptor ops: setup_bloom or bloom_dispose, empty on no-op branches.",
+          "used_by": [
+            "SourceRendererState.source_renderer_toggle_bloom_state"
+          ]
+        },
+        "bloom": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "                bloom = null;",
+          "rule": "Bloom field after the toggle (identity, fresh token, or null).",
+          "used_by": [
+            "SourceRendererState.source_renderer_toggle_bloom_state"
+          ]
+        },
+        "bloom_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Renderer.java",
+          "java_expr": "            if(bloom != null){",
+          "rule": "Whether bloom is non-null after the toggle.",
+          "used_by": [
+            "SourceRendererState.source_renderer_toggle_bloom_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RendererToggleBloomProof",
+      "rule": "Source-backed Renderer.toggleBloom(boolean) state."
     }
   },
   "version": 1
