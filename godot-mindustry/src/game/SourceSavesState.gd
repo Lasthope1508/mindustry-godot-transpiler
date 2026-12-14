@@ -13,6 +13,27 @@ class_name SourceSavesState
 # the Java order within the family.
 
 
+# Saves.clearOldMegabaseSectors() (Saves.java:50-62, N2766):
+# Frame: GD applies the verbatim 13-id serpuloRemoval
+# set and strict 146<build<157 window itself in Java
+# short-circuit order; clearInfo/delete are op
+# descriptors, input list not mutated. Before
+# getLastSector (196) in Java order.
+static func source_saves_clear_old_megabase_sectors_state(slots: Array) -> Dictionary:
+	var removal: Array = [27, 245, 244, 243, 242, 247, 246, 237, 150, 157, 138, 251, 103]
+	var remaining: Array = []
+	var removed: Array = []
+	var ops: Array = []
+	for slot in slots:
+		var matches: bool = slot.get("sector_present", false) and slot.get("planet_is_serpulo", false) and removal.has(slot.get("sector_id")) and slot.get("build", 0) < 157 and slot.get("build", 0) > 146
+		if matches:
+			removed.append(slot.get("file"))
+			ops.append(["clear_info", slot.get("file")])
+			ops.append(["delete_file", slot.get("file")])
+		else:
+			remaining.append(slot)
+	return {"saves": remaining, "removed": removed, "ops": ops}
+
 # Saves.getLastSector() (Saves.java.java:196-198):
 #     public @Nullable SaveSlot getLastSector(){
 #         return lastSectorSave;
@@ -65,6 +86,34 @@ static func source_saves_get_sector_file_state(save_dir: String, planet_name: St
 	return {"sector_file": save_dir + "/sector-" + planet_name + "-" + str(sector_id) + "." + extension}
 
 
+# Saves.saveSector(Sector) (Saves.java:253-263, N2766):
+# Frame: save-null creates the slot via the ported
+# getSectorFile sibling, setName from
+# nameWithoutExtension, appended to a copy of saves;
+# setAutosave(true)/save are op descriptors,
+# last_sector_save is the slot, settings put carries
+# getName. Between getSectorFile (249) and addSave.
+static func source_saves_save_sector_state(sector_save: Variant, save_dir: String, planet_name: String, sector_id: int, extension: String, saves: Array) -> Dictionary:
+	var slot: Dictionary
+	var next_saves: Array = saves.duplicate()
+	var settings_ops: Array = []
+	var ops: Array = []
+	if sector_save == null:
+		var file: String = source_saves_get_sector_file_state(save_dir, planet_name, sector_id, extension).get("sector_file")
+		var name: String = file.get_file().get_basename()
+		slot = {"file": file, "name": name}
+		settings_ops.append_array(source_saves_save_slot_set_name_state(file, name).get("settings_ops"))
+		next_saves.append(slot)
+		ops.append(["create_slot", file])
+		ops.append(["set_name", file, name])
+		ops.append(["add_to_saves", file])
+	else:
+		slot = sector_save
+	ops.append(["set_autosave", slot.get("file"), true])
+	ops.append(["slot_save", slot.get("file")])
+	settings_ops.append({"op": "put", "key": "last-sector-save", "value": slot.get("name")})
+	return {"sector_save": slot, "saves": next_saves, "last_sector_save": slot, "settings_ops": settings_ops, "ops": ops}
+
 # Saves.addSave(String) (Saves.java:265-271, N2743):
 # Frame: getNextSlotFile and setName are ported siblings;
 # the slot is a descriptor Dictionary, appended to a copy
@@ -77,6 +126,30 @@ static func source_saves_add_save_state(save_dir: String, extension: String, exi
 	var next_saves: Array = saves.duplicate()
 	next_saves.append(slot)
 	return {"slot": slot, "saves": next_saves, "settings_ops": settings_ops, "ops": [["set_name", file, name], ["add_to_saves", file], ["slot_save", file]]}
+
+# Saves.importSave(Fi) (Saves.java:273-282, N2766):
+# Frame: getNextSlotFile/importFile are ported
+# siblings; an importFile throw propagates as
+# IOException before setName/add/meta/current. On
+# success setName uses the source nameWithoutExtension,
+# slot with precomputed meta appended to a copy of
+# saves and becomes current. Between addSave (265)
+# and getNextSlotFile (284).
+static func source_saves_import_save_state(file: String, save_dir: String, extension: String, existing_files: Array, saves: Array, meta: Dictionary, preview_file: String, preview_exists: bool, requested_preview: bool, copy_throws: bool, error: String) -> Dictionary:
+	var slot_file: String = source_saves_get_next_slot_file_state(save_dir, extension, existing_files).get("file")
+	var imported: Dictionary = source_saves_save_slot_import_file_state(file, slot_file, preview_file, preview_exists, requested_preview, copy_throws, error)
+	var ops: Array = imported.get("ops").duplicate()
+	if imported.get("throws", false):
+		return {"slot": null, "saves": saves.duplicate(), "current": null, "settings_ops": [], "ops": ops, "throws": true, "error": imported.get("error")}
+	var name: String = file.get_file().get_basename()
+	var slot: Dictionary = {"file": slot_file, "name": name, "meta": meta}
+	var settings_ops: Array = source_saves_save_slot_set_name_state(slot_file, name).get("settings_ops")
+	var next_saves: Array = saves.duplicate()
+	next_saves.append(slot)
+	ops.append(["set_name", slot_file, name])
+	ops.append(["add_to_saves", slot_file])
+	ops.append(["get_meta", slot_file])
+	return {"slot": slot, "saves": next_saves, "current": slot, "settings_ops": settings_ops, "ops": ops, "throws": false, "error": ""}
 
 # Saves.getNextSlotFile() (Saves.java:284-291, N2730):
 # Frame: exists-list precomputed, Fi.child by
@@ -137,6 +210,22 @@ static func source_saves_delete_all_state(slots: Array) -> Dictionary:
 static func source_saves_save_slot_save_state(slot: Dictionary, file: String, total_playtime: int, meta: Dictionary, is_game: bool, current: Variant) -> Dictionary:
 	var next_current: Variant = slot if is_game else current
 	return {"meta": meta, "current": next_current, "total_playtime": total_playtime, "ops": [["save_io_save", file], ["get_meta", file], ["save_preview", file]]}
+
+# Saves.SaveSlot.savePreview() (Saves.java:343-355, N2766):
+# Frame: unload only when the load-preview path is
+# loaded, then the submit/writePng op;
+# requested_preview clears only after a successful
+# write, a throw logs err and keeps the flag.
+# Between save (330) and index (369).
+static func source_saves_save_slot_save_preview_state(load_preview_path: String, asset_loaded: bool, preview_file: String, requested_preview: bool, write_throws: bool, error: String) -> Dictionary:
+	var ops: Array = []
+	if asset_loaded:
+		ops.append(["unload", load_preview_path])
+	ops.append(["submit_preview_write", preview_file])
+	if write_throws:
+		ops.append(["log_err", error])
+		return {"ops": ops, "requested_preview": requested_preview}
+	return {"ops": ops, "requested_preview": false}
 
 # Saves.SaveSlot.index() (Saves.java:369-371):
 #     private String index(){
@@ -363,3 +452,27 @@ static func source_saves_save_slot_export_file_state(file: String, to_file: Stri
 	if op_throws:
 		return {"ops": ops, "embed_assets": embed, "throws": true, "error": "IOException: " + error}
 	return {"ops": ops, "embed_assets": embed, "throws": false, "error": ""}
+
+# Saves.SaveSlot.delete() (Saves.java:487-500, N2766):
+# Frame: backup/file/remove/current-null/asset-unload
+# ops in verbatim Java order; backup delete only when
+# it exists, identity remove from a copy of saves,
+# current nulled only on identity match, preview
+# unload only when loaded. After exportFile (473).
+static func source_saves_save_slot_delete_state(slot: Dictionary, file: String, backup_file: String, backup_exists: bool, saves: Array, current: Variant, load_preview_path: String, asset_loaded: bool) -> Dictionary:
+	var ops: Array = []
+	if backup_exists:
+		ops.append(["delete_backup", backup_file])
+	ops.append(["delete_file", file])
+	var remaining: Array = []
+	var removed: bool = false
+	for entry in saves:
+		if not removed and is_same(entry, slot):
+			removed = true
+		else:
+			remaining.append(entry)
+	ops.append(["remove_from_saves", file])
+	var next_current: Variant = null if is_same(current, slot) else current
+	if asset_loaded:
+		ops.append(["unload", load_preview_path])
+	return {"saves": remaining, "current": next_current, "ops": ops}
