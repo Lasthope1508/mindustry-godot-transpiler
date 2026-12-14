@@ -12,7 +12,7 @@ null/reference semantics and live server caller/event lifecycle remain open.
 Similarly N3023–N3025 do not complete the settings/event side effects of their
 Java methods. Their earlier completion claims were too broad and are corrected
 in GOAL, own ledger credit, register documentation and historical reports.
-Do not report net debt as 57/62 completed on the strength of these helpers.
+Do not derive a remaining total of 57/62 merely because these five helpers passed.
 
 ## Actual validation
 
@@ -39,16 +39,59 @@ allocation audit are in the same evidence directory.
 
 ## Publication state
 
-Targeted/projection acceptance only. Complete integrated mirror/full gate and
-PR #52 required-check review remain pending before merge. Main was fetched by
-explicit refspec to d31bf3f20 (N2755); rebase must preserve every incoming
-SSOT key/value and Windows entries. The remote's narrow default fetch refspec
-was the reason prior plain fetches retained an old origin/main.
+Semantic acceptance remains state-adapter/projection scope. PR #52 was rebased and pushed at
+`7f9378710f98a6877fc5a2c0f12caaf4349ae167` on explicitly fetched main
+`d31bf3f208dfb389689ea6f93efa58ea54fc6fc7` (N2755). Reviewed key-wise union
+retains every main value and key order: registry 17,983 + 58 Windows entries,
+ledger 2,209 + 10, contracts 3,203 + 5, schema 6,011 + 13. The narrow default
+fetch refspec explains the earlier stale origin/main; use an explicit main refspec.
+
+The independent canonical emitted-file metadata mirror and integrated full gate
+have passed: **12,115/12,115 tests, 92,370 subtests, 221 chunks, zero failures,
+errors or skips**. The first 23 passing chunks were retained only under the
+reviewed environment-recovery conditions below; the failed chunk was rerun.
+Terminal verification checked every chunk/log/census count, all 10,638 frozen
+file hashes, both engine binaries/version, dependency heads, ended parent/child
+identities, released run lock and free TCP 7777. This is not a C12 complete
+physical regeneration or release claim. Current upstream dependency junctions were
+restored to pinned Mindustry `2bdedfed25932ebf11330d3584092c50e2e26d96` and Arc
+`f30acd23ece4b626b755660d56c1b0d4aaf46aed`, locally only. The earlier import/link
+RED remains retained and none of its failed chunks is reused as GREEN.
+
+This record describes validation before merge. PR #52 is ready for review;
+main/head/checks/mergeability must be reviewed immediately before merge.
+Consult the linked PR for its current merge state.
+
+## Gate environment recovery
+
+The dependency-restored attempt stopped after 2,400 tests: one BulletHandler
+failure at engine discovery (`GODOT_BIN` unset and no `godot` alias), zero errors.
+It did not reach a behavior assertion. RED logs/results remain preserved.
+
+Only the external gate driver environment changed: `GODOT_BIN` now names the
+same installed Godot 4.6.2 console executable. Runtime, SSOT, test sources and
+assertions are unchanged. Parent/child identities ended, the run lock released,
+TCP 7777 was free, and all 10,638 frozen file hashes matched before recovery.
+The standalone BulletHandler rerun passed all four tests.
+
+The new attempt retains only the first 23 passing chunks (2,300 tests).
+Its audited dependency closure contains 601 test modules and no GODOT_BIN
+reader; production Python/GDScript also does not read that variable. The failed
+chunk was not copied, and its complete 100-test rerun passed. All remaining
+chunks completed successfully. Final evidence retains this provenance and the
+original RED rather than describing the failed attempt as GREEN.
+
+## Final evidence
+
+- [Terminal verification](evidence/2026-12-14-net-unban/d31-integration-terminal-verification.json)
+- [Archive manifest](evidence/2026-12-14-net-unban/d31-integration-full-gate-manifest.json)
+- [Full gate, recovery audit and retained RED](evidence/2026-12-14-net-unban/d31-integration-full-gate.zip):
+  471 verified archive members; SHA256 `fe0b7111dae7d7eaf99cb369c1e55e8c7584768ed76a5c855ac10cbd0f123064`.
 
 ## Next
 
-Rebase PR #52; run final source validation; only then make ready and merge if
-checks pass. PlayerAction's three actual receiver methods are the next clean
+Refresh main and the exact publication head; merge PR #52 only if final
+required checks and mergeability pass. PlayerAction's three actual receiver methods are the next clean
 Windows-owned cluster, preserving all 17 fields and exact reset omissions.
 Keep VM N2449–N2999, net Tier A/B and mod-C untouched. Wave36 evidence through
 N2498 is integration-snapshot-specific, not transferable by slice number to main.

@@ -66,4 +66,3 @@ GREEN; cũng không lặp N2324–N2498 khi implementation không đổi.
 - Net Tier C còn cần signature reconciliation/FREE-check và triển khai tuần tự.
 - Không có proof queue bắt buộc mới trong N2324–N2498 hoặc các C8 family đã có
   evidence.
-

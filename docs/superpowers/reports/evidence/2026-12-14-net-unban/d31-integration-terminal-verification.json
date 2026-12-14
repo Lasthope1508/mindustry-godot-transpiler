@@ -1,0 +1,63 @@
+{
+  "verified_at": "2026-12-14T12:39:37.706102+07:00",
+  "tested_code_head": "7f9378710f98a6877fc5a2c0f12caaf4349ae167",
+  "integrated_main": "d31bf3f208dfb389689ea6f93efa58ea54fc6fc7",
+  "counts": {
+    "tests": 12115,
+    "subtests": 92370
+  },
+  "chunks": 221,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "frozen_files": 10638,
+  "frozen_hashes_unchanged": true,
+  "all_chunk_log_counts_verified": true,
+  "owned_process_identities_ended": true,
+  "run_lock_absent": true,
+  "tcp7777_free": true,
+  "dependency_heads_verified": {
+    "mindustry-upstream": "2bdedfed25932ebf11330d3584092c50e2e26d96",
+    "arc-upstream": "f30acd23ece4b626b755660d56c1b0d4aaf46aed"
+  },
+  "seconds": 8357.659969568253,
+  "retained_passing_chunks": {
+    "initial_attempt": "net-unban-main-d31-depsfixed-gate-20261214",
+    "retained_passed_chunks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "retained_tests": 2300,
+    "failed_chunk_23_not_reused": true,
+    "test_modules_dependency_closure": 601,
+    "prior_passed_godot_bin_readers": [],
+    "runtime_and_test_sources_changed": false,
+    "basis": "Identical frozen source; only GODOT_BIN added; no prior passing module/dependency reads it; same installed engine executable."
+  },
+  "limitations": [
+    "Metadata mirror is not complete physical regeneration",
+    "Administration N3023-N3027 are state adapters with zero completed Java-method credit",
+    "Historical integration wave36 evidence is snapshot-specific"
+  ]
+}
