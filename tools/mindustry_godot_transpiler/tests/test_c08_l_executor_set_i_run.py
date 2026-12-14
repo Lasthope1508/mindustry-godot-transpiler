@@ -29,8 +29,10 @@ class C08LExecutorSetIRunTests(unittest.TestCase):
         self.assertTrue('N3019' in ledger, 'missing selected SetI.run source registration')
         self.assertEqual(ledger['N3019']['java_method'], 'LExecutor.SetI.run(LExecutor exec)')
         self.assertEqual(ledger['N3019']['source_method_credit'], 1)
-        self.assertEqual(hashlib.sha256(JAVA.read_bytes()).hexdigest(),
-                         'b88608160ec9ba7dc12057325c27cc9a995d7b8bcec08354ac0265f9e1761f38')
+        # Normalize line endings: Windows checkouts hash the CRLF form.
+        self.assertEqual(hashlib.sha256(
+            JAVA.read_bytes().replace(b'\r\n', b'\n')).hexdigest(),
+            'dc274d04381cfc6255ce234f0efde996333212c53cc3f7ab6bb54ab557c3ba88')
 
     def test_actual_nested_generation_preserves_entire_outer(self):
         with tempfile.TemporaryDirectory() as temporary:
