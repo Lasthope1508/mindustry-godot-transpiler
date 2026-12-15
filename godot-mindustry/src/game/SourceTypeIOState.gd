@@ -807,6 +807,78 @@ static func source_type_io_write_marker_control_state(is_null: bool, ordinal: in
 static func source_type_io_read_marker_control_state(value: int) -> Dictionary:
 	var names: Array[String] = ["remove", "world", "minimap", "autoscale", "pos", "endPos", "drawLayer", "color", "radius", "stroke", "outline", "rotation", "shape", "arc", "flushText", "fontSize", "textHeight", "textAlign", "lineAlign", "labelFlags", "texture", "textureSize", "posi", "uvi", "colori"]
 	return {"marker_control": "LMarkerControl." + names[value]}
+# TypeIO.writeRules(Writes, Rules) (N2796, TypeIO.java:841-846):
+# Frame: stream-descriptor + JsonIO-callee-result
+# (main thread confirmed 2026-12-16): json_string is
+# the JsonIO.write(rules) result; GD writes the int
+# UTF-8 byte length then the signed bytes. A null
+# callee string throws on getBytes before any op.
+static func source_type_io_write_rules_state(is_null: bool, json_string: String) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	var bytes := json_string.to_utf8_buffer()
+	var values: Array = []
+	for value in bytes:
+		values.append(wrapi(value, -128, 128))
+	return {"ops": [["i", bytes.size()], ["bytes", values]], "throws": false}
+
+# TypeIO.readRules(Reads) (N2796, TypeIO.java:848-854):
+# Frame: length is the already-read int; length over
+# 100000 throws before reading bytes (100000 passes);
+# negative length throws on the byte array alloc;
+# else UTF-8 decode and echo the JsonIO.read result.
+static func source_type_io_read_rules_state(length: int, bytes: PackedByteArray, parsed: Variant) -> Dictionary:
+	if length > 100000:
+		return {"throws": true, "message": "Rules too long", "string": "", "result": null}
+	if length < 0:
+		return {"throws": true, "message": str(length), "string": "", "result": null}
+	return {"throws": false, "message": "", "string": bytes.get_string_from_utf8(), "result": parsed}
+
+# TypeIO.writeObjectives(Writes, MapObjectives) (N2796, TypeIO.java:856-861):
+# Frame: same shape as writeRules with the
+# JsonIO.write(executor) callee-result string.
+static func source_type_io_write_objectives_state(is_null: bool, json_string: String) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	var bytes := json_string.to_utf8_buffer()
+	var values: Array = []
+	for value in bytes:
+		values.append(wrapi(value, -128, 128))
+	return {"ops": [["i", bytes.size()], ["bytes", values]], "throws": false}
+
+# TypeIO.readObjectives(Reads) (N2796, TypeIO.java:863-868):
+# Frame: length at or over 60000 throws with the
+# length appended (60000 itself throws, unlike
+# readRules); negative length throws on alloc.
+static func source_type_io_read_objectives_state(length: int, bytes: PackedByteArray, parsed: Variant) -> Dictionary:
+	if length >= 60000:
+		return {"throws": true, "message": "Objectives bytes too long: " + str(length), "string": "", "result": null}
+	if length < 0:
+		return {"throws": true, "message": str(length), "string": "", "result": null}
+	return {"throws": false, "message": "", "string": bytes.get_string_from_utf8(), "result": parsed}
+
+# TypeIO.writeObjectiveMarker(Writes, ObjectiveMarker) (N2796, TypeIO.java:870-875):
+# Frame: same shape as writeRules with the
+# JsonIO.json.toJson(marker, ...) callee string.
+static func source_type_io_write_objective_marker_state(is_null: bool, json_string: String) -> Dictionary:
+	if is_null:
+		return {"ops": [], "throws": true}
+	var bytes := json_string.to_utf8_buffer()
+	var values: Array = []
+	for value in bytes:
+		values.append(wrapi(value, -128, 128))
+	return {"ops": [["i", bytes.size()], ["bytes", values]], "throws": false}
+
+# TypeIO.readObjectiveMarker(Reads) (N2796, TypeIO.java:877-882):
+# Frame: length over maxByteArraySize (40000) throws
+# (40000 passes); negative length throws on alloc.
+static func source_type_io_read_objective_marker_state(length: int, bytes: PackedByteArray, parsed: Variant) -> Dictionary:
+	if length > 40000:
+		return {"throws": true, "message": "Objective marker too long", "string": "", "result": null}
+	if length < 0:
+		return {"throws": true, "message": str(length), "string": "", "result": null}
+	return {"throws": false, "message": "", "string": bytes.get_string_from_utf8(), "result": parsed}
+
 # TypeIO.writeVecNullable (N2712, TypeIO.java:884-891):
 # public static void writeVecNullable(Writes write, @Nullable Vec2 v){
 # if(v == null){ write.f(Float.NaN); write.f(Float.NaN); }

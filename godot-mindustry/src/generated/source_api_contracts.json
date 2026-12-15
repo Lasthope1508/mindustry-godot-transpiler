@@ -141124,6 +141124,213 @@
       ],
       "runtime_proof": "/root/C08TypeIOWritePlansProof",
       "rule": "Source-backed TypeIO.writePlans(Writes, BuildPlan[]) state."
+    },
+    "SourceTypeIOState.source_type_io_write_rules_state": {
+      "status": "active",
+      "source_slice": "N2796",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeRules(Writes, Rules)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_rules_state_input.is_null"
+        },
+        {
+          "name": "json_string",
+          "type": "String",
+          "schema": "source_type_io_write_rules_state_input.json_string"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_rules_registration",
+        "test_all_c08_type_io_write_rules_input_evidence_is_exact",
+        "test_type_io_write_rules_state",
+        "test_reference_graph_and_actual_c08_type_io_write_rules"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteRulesProof",
+      "rule": "Source-backed TypeIO.writeRules(Writes, Rules) state."
+    },
+    "SourceTypeIOState.source_type_io_read_rules_state": {
+      "status": "active",
+      "source_slice": "N2796",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readRules(Reads)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_type_io_read_rules_state_input.length"
+        },
+        {
+          "name": "bytes",
+          "type": "PackedByteArray",
+          "schema": "source_type_io_read_rules_state_input.bytes"
+        },
+        {
+          "name": "parsed",
+          "type": "Variant",
+          "schema": "source_type_io_read_rules_state_input.parsed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "throws",
+        "message",
+        "string",
+        "result"
+      ],
+      "tests": [
+        "test_c08_type_io_read_rules_registration",
+        "test_all_c08_type_io_read_rules_input_evidence_is_exact",
+        "test_type_io_read_rules_state",
+        "test_reference_graph_and_actual_c08_type_io_read_rules"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadRulesProof",
+      "rule": "Source-backed TypeIO.readRules(Reads) state."
+    },
+    "SourceTypeIOState.source_type_io_write_objectives_state": {
+      "status": "active",
+      "source_slice": "N2796",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeObjectives(Writes, MapObjectives)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_objectives_state_input.is_null"
+        },
+        {
+          "name": "json_string",
+          "type": "String",
+          "schema": "source_type_io_write_objectives_state_input.json_string"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_objectives_registration",
+        "test_all_c08_type_io_write_objectives_input_evidence_is_exact",
+        "test_type_io_write_objectives_state",
+        "test_reference_graph_and_actual_c08_type_io_write_objectives"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteObjectivesProof",
+      "rule": "Source-backed TypeIO.writeObjectives(Writes, MapObjectives) state."
+    },
+    "SourceTypeIOState.source_type_io_read_objectives_state": {
+      "status": "active",
+      "source_slice": "N2796",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readObjectives(Reads)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_type_io_read_objectives_state_input.length"
+        },
+        {
+          "name": "bytes",
+          "type": "PackedByteArray",
+          "schema": "source_type_io_read_objectives_state_input.bytes"
+        },
+        {
+          "name": "parsed",
+          "type": "Variant",
+          "schema": "source_type_io_read_objectives_state_input.parsed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "throws",
+        "message",
+        "string",
+        "result"
+      ],
+      "tests": [
+        "test_c08_type_io_read_objectives_registration",
+        "test_all_c08_type_io_read_objectives_input_evidence_is_exact",
+        "test_type_io_read_objectives_state",
+        "test_reference_graph_and_actual_c08_type_io_read_objectives"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectivesProof",
+      "rule": "Source-backed TypeIO.readObjectives(Reads) state."
+    },
+    "SourceTypeIOState.source_type_io_write_objective_marker_state": {
+      "status": "active",
+      "source_slice": "N2796",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeObjectiveMarker(Writes, ObjectiveMarker)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_objective_marker_state_input.is_null"
+        },
+        {
+          "name": "json_string",
+          "type": "String",
+          "schema": "source_type_io_write_objective_marker_state_input.json_string"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_objective_marker_registration",
+        "test_all_c08_type_io_write_objective_marker_input_evidence_is_exact",
+        "test_type_io_write_objective_marker_state",
+        "test_reference_graph_and_actual_c08_type_io_write_objective_marker"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteObjectiveMarkerProof",
+      "rule": "Source-backed TypeIO.writeObjectiveMarker(Writes, ObjectiveMarker) state."
+    },
+    "SourceTypeIOState.source_type_io_read_objective_marker_state": {
+      "status": "active",
+      "source_slice": "N2796",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readObjectiveMarker(Reads)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_type_io_read_objective_marker_state_input.length"
+        },
+        {
+          "name": "bytes",
+          "type": "PackedByteArray",
+          "schema": "source_type_io_read_objective_marker_state_input.bytes"
+        },
+        {
+          "name": "parsed",
+          "type": "Variant",
+          "schema": "source_type_io_read_objective_marker_state_input.parsed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "throws",
+        "message",
+        "string",
+        "result"
+      ],
+      "tests": [
+        "test_c08_type_io_read_objective_marker_registration",
+        "test_all_c08_type_io_read_objective_marker_input_evidence_is_exact",
+        "test_type_io_read_objective_marker_state",
+        "test_reference_graph_and_actual_c08_type_io_read_objective_marker"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectiveMarkerProof",
+      "rule": "Source-backed TypeIO.readObjectiveMarker(Reads) state."
     }
   },
   "policy": {

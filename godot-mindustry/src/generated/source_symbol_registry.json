@@ -308137,6 +308137,534 @@
         "test_reference_graph_and_actual_c08_type_io_write_plans"
       ],
       "runtime_proof": "/root/C08TypeIOWritePlansProof"
+    },
+    "source_type_io_write_rules_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_rules_state",
+      "godot_symbol": "source_type_io_write_rules_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeRules(Writes, Rules)",
+      "java_expr": "    public static void writeRules(Writes write, Rules rules){",
+      "rule": "Whether the JsonIO.write(rules) callee result string is null; getBytes then throws before any op.",
+      "tests": [
+        "test_c08_type_io_write_rules_registration",
+        "test_all_c08_type_io_write_rules_input_evidence_is_exact",
+        "test_type_io_write_rules_state",
+        "test_reference_graph_and_actual_c08_type_io_write_rules"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteRulesProof"
+    },
+    "source_type_io_write_rules_state_input.json_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_rules_state",
+      "godot_symbol": "source_type_io_write_rules_state_input.json_string",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeRules(Writes, Rules)",
+      "java_expr": "        String string = JsonIO.write(rules);",
+      "rule": "The JsonIO.write(rules) callee-result string (F2 body NOT ported), encoded UTF-8 via charset.",
+      "tests": [
+        "test_c08_type_io_write_rules_registration",
+        "test_all_c08_type_io_write_rules_input_evidence_is_exact",
+        "test_type_io_write_rules_state",
+        "test_reference_graph_and_actual_c08_type_io_write_rules"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteRulesProof"
+    },
+    "source_type_io_write_rules_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_rules_state",
+      "godot_symbol": "source_type_io_write_rules_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeRules(Writes, Rules)",
+      "java_expr": "        write.i(bytes.length);",
+      "rule": "Stream descriptor ops: int byte length then the signed bytes.",
+      "tests": [
+        "test_c08_type_io_write_rules_registration",
+        "test_all_c08_type_io_write_rules_input_evidence_is_exact",
+        "test_type_io_write_rules_state",
+        "test_reference_graph_and_actual_c08_type_io_write_rules"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteRulesProof"
+    },
+    "source_type_io_write_rules_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_rules_state",
+      "godot_symbol": "source_type_io_write_rules_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeRules(Writes, Rules)",
+      "java_expr": "        byte[] bytes = string.getBytes(charset);",
+      "rule": "Whether a null callee-result string threw.",
+      "tests": [
+        "test_c08_type_io_write_rules_registration",
+        "test_all_c08_type_io_write_rules_input_evidence_is_exact",
+        "test_type_io_write_rules_state",
+        "test_reference_graph_and_actual_c08_type_io_write_rules"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteRulesProof"
+    },
+    "source_type_io_read_rules_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_rules_state",
+      "godot_symbol": "source_type_io_read_rules_state_input.length",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readRules(Reads)",
+      "java_expr": "        int length = read.i();",
+      "rule": "The already-read int length prefix.",
+      "tests": [
+        "test_c08_type_io_read_rules_registration",
+        "test_all_c08_type_io_read_rules_input_evidence_is_exact",
+        "test_type_io_read_rules_state",
+        "test_reference_graph_and_actual_c08_type_io_read_rules"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadRulesProof"
+    },
+    "source_type_io_read_rules_state_input.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_rules_state",
+      "godot_symbol": "source_type_io_read_rules_state_input.bytes",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readRules(Reads)",
+      "java_expr": "        String string = new String(read.b(new byte[length]), charset);",
+      "rule": "The length bytes read.b produced, decoded UTF-8 via charset.",
+      "tests": [
+        "test_c08_type_io_read_rules_registration",
+        "test_all_c08_type_io_read_rules_input_evidence_is_exact",
+        "test_type_io_read_rules_state",
+        "test_reference_graph_and_actual_c08_type_io_read_rules"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadRulesProof"
+    },
+    "source_type_io_read_rules_state_input.parsed": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_rules_state",
+      "godot_symbol": "source_type_io_read_rules_state_input.parsed",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readRules(Reads)",
+      "java_expr": "        return JsonIO.read(Rules.class, string);",
+      "rule": "The JsonIO.read(Rules.class, string) callee-result descriptor (F2 body NOT ported).",
+      "tests": [
+        "test_c08_type_io_read_rules_registration",
+        "test_all_c08_type_io_read_rules_input_evidence_is_exact",
+        "test_type_io_read_rules_state",
+        "test_reference_graph_and_actual_c08_type_io_read_rules"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadRulesProof"
+    },
+    "source_type_io_read_rules_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_rules_state",
+      "godot_symbol": "source_type_io_read_rules_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readRules(Reads)",
+      "java_expr": "        if(length > 100_000) throw new ArcRuntimeException(\"Rules too long\");",
+      "rule": "Whether length > 100000 or negative threw.",
+      "tests": [
+        "test_c08_type_io_read_rules_registration",
+        "test_all_c08_type_io_read_rules_input_evidence_is_exact",
+        "test_type_io_read_rules_state",
+        "test_reference_graph_and_actual_c08_type_io_read_rules"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadRulesProof"
+    },
+    "source_type_io_read_rules_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_rules_state",
+      "godot_symbol": "source_type_io_read_rules_state_result.message",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readRules(Reads)",
+      "java_expr": "        if(length > 100_000) throw new ArcRuntimeException(\"Rules too long\");",
+      "rule": "The verbatim throw message, empty when no throw.",
+      "tests": [
+        "test_c08_type_io_read_rules_registration",
+        "test_all_c08_type_io_read_rules_input_evidence_is_exact",
+        "test_type_io_read_rules_state",
+        "test_reference_graph_and_actual_c08_type_io_read_rules"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadRulesProof"
+    },
+    "source_type_io_read_rules_state_result.string": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_rules_state",
+      "godot_symbol": "source_type_io_read_rules_state_result.string",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readRules(Reads)",
+      "java_expr": "        String string = new String(read.b(new byte[length]), charset);",
+      "rule": "The decoded UTF-8 string fed to JsonIO.read.",
+      "tests": [
+        "test_c08_type_io_read_rules_registration",
+        "test_all_c08_type_io_read_rules_input_evidence_is_exact",
+        "test_type_io_read_rules_state",
+        "test_reference_graph_and_actual_c08_type_io_read_rules"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadRulesProof"
+    },
+    "source_type_io_read_rules_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_rules_state",
+      "godot_symbol": "source_type_io_read_rules_state_result.result",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readRules(Reads)",
+      "java_expr": "        return JsonIO.read(Rules.class, string);",
+      "rule": "The parsed callee-result descriptor, null on throw.",
+      "tests": [
+        "test_c08_type_io_read_rules_registration",
+        "test_all_c08_type_io_read_rules_input_evidence_is_exact",
+        "test_type_io_read_rules_state",
+        "test_reference_graph_and_actual_c08_type_io_read_rules"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadRulesProof"
+    },
+    "source_type_io_write_objectives_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_objectives_state",
+      "godot_symbol": "source_type_io_write_objectives_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeObjectives(Writes, MapObjectives)",
+      "java_expr": "    public static void writeObjectives(Writes write, MapObjectives executor){",
+      "rule": "Whether the JsonIO.write(executor) callee result string is null; getBytes then throws before any op.",
+      "tests": [
+        "test_c08_type_io_write_objectives_registration",
+        "test_all_c08_type_io_write_objectives_input_evidence_is_exact",
+        "test_type_io_write_objectives_state",
+        "test_reference_graph_and_actual_c08_type_io_write_objectives"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteObjectivesProof"
+    },
+    "source_type_io_write_objectives_state_input.json_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_objectives_state",
+      "godot_symbol": "source_type_io_write_objectives_state_input.json_string",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeObjectives(Writes, MapObjectives)",
+      "java_expr": "        String string = JsonIO.write(executor);",
+      "rule": "The JsonIO.write(executor) callee-result string (F2 body NOT ported), encoded UTF-8 via charset.",
+      "tests": [
+        "test_c08_type_io_write_objectives_registration",
+        "test_all_c08_type_io_write_objectives_input_evidence_is_exact",
+        "test_type_io_write_objectives_state",
+        "test_reference_graph_and_actual_c08_type_io_write_objectives"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteObjectivesProof"
+    },
+    "source_type_io_write_objectives_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_objectives_state",
+      "godot_symbol": "source_type_io_write_objectives_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeObjectives(Writes, MapObjectives)",
+      "java_expr": "        write.i(bytes.length);",
+      "rule": "Stream descriptor ops: int byte length then the signed bytes.",
+      "tests": [
+        "test_c08_type_io_write_objectives_registration",
+        "test_all_c08_type_io_write_objectives_input_evidence_is_exact",
+        "test_type_io_write_objectives_state",
+        "test_reference_graph_and_actual_c08_type_io_write_objectives"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteObjectivesProof"
+    },
+    "source_type_io_write_objectives_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_objectives_state",
+      "godot_symbol": "source_type_io_write_objectives_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeObjectives(Writes, MapObjectives)",
+      "java_expr": "        byte[] bytes = string.getBytes(charset);",
+      "rule": "Whether a null callee-result string threw.",
+      "tests": [
+        "test_c08_type_io_write_objectives_registration",
+        "test_all_c08_type_io_write_objectives_input_evidence_is_exact",
+        "test_type_io_write_objectives_state",
+        "test_reference_graph_and_actual_c08_type_io_write_objectives"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteObjectivesProof"
+    },
+    "source_type_io_read_objectives_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_objectives_state",
+      "godot_symbol": "source_type_io_read_objectives_state_input.length",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readObjectives(Reads)",
+      "java_expr": "        int length = read.i();",
+      "rule": "The already-read int length prefix.",
+      "tests": [
+        "test_c08_type_io_read_objectives_registration",
+        "test_all_c08_type_io_read_objectives_input_evidence_is_exact",
+        "test_type_io_read_objectives_state",
+        "test_reference_graph_and_actual_c08_type_io_read_objectives"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectivesProof"
+    },
+    "source_type_io_read_objectives_state_input.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_objectives_state",
+      "godot_symbol": "source_type_io_read_objectives_state_input.bytes",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readObjectives(Reads)",
+      "java_expr": "        String string = new String(read.b(new byte[length]), charset);",
+      "rule": "The length bytes read.b produced, decoded UTF-8 via charset.",
+      "tests": [
+        "test_c08_type_io_read_objectives_registration",
+        "test_all_c08_type_io_read_objectives_input_evidence_is_exact",
+        "test_type_io_read_objectives_state",
+        "test_reference_graph_and_actual_c08_type_io_read_objectives"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectivesProof"
+    },
+    "source_type_io_read_objectives_state_input.parsed": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_objectives_state",
+      "godot_symbol": "source_type_io_read_objectives_state_input.parsed",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readObjectives(Reads)",
+      "java_expr": "        return JsonIO.read(MapObjectives.class, string);",
+      "rule": "The JsonIO.read(MapObjectives.class, string) callee-result descriptor (F2 body NOT ported).",
+      "tests": [
+        "test_c08_type_io_read_objectives_registration",
+        "test_all_c08_type_io_read_objectives_input_evidence_is_exact",
+        "test_type_io_read_objectives_state",
+        "test_reference_graph_and_actual_c08_type_io_read_objectives"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectivesProof"
+    },
+    "source_type_io_read_objectives_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_objectives_state",
+      "godot_symbol": "source_type_io_read_objectives_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readObjectives(Reads)",
+      "java_expr": "        if(length >= 60_000) throw new RuntimeException(\"Objectives bytes too long: \" + length);",
+      "rule": "Whether length >= 60000 or negative threw.",
+      "tests": [
+        "test_c08_type_io_read_objectives_registration",
+        "test_all_c08_type_io_read_objectives_input_evidence_is_exact",
+        "test_type_io_read_objectives_state",
+        "test_reference_graph_and_actual_c08_type_io_read_objectives"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectivesProof"
+    },
+    "source_type_io_read_objectives_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_objectives_state",
+      "godot_symbol": "source_type_io_read_objectives_state_result.message",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readObjectives(Reads)",
+      "java_expr": "        if(length >= 60_000) throw new RuntimeException(\"Objectives bytes too long: \" + length);",
+      "rule": "The verbatim throw message with length appended, empty when no throw.",
+      "tests": [
+        "test_c08_type_io_read_objectives_registration",
+        "test_all_c08_type_io_read_objectives_input_evidence_is_exact",
+        "test_type_io_read_objectives_state",
+        "test_reference_graph_and_actual_c08_type_io_read_objectives"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectivesProof"
+    },
+    "source_type_io_read_objectives_state_result.string": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_objectives_state",
+      "godot_symbol": "source_type_io_read_objectives_state_result.string",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readObjectives(Reads)",
+      "java_expr": "        String string = new String(read.b(new byte[length]), charset);",
+      "rule": "The decoded UTF-8 string fed to JsonIO.read.",
+      "tests": [
+        "test_c08_type_io_read_objectives_registration",
+        "test_all_c08_type_io_read_objectives_input_evidence_is_exact",
+        "test_type_io_read_objectives_state",
+        "test_reference_graph_and_actual_c08_type_io_read_objectives"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectivesProof"
+    },
+    "source_type_io_read_objectives_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_objectives_state",
+      "godot_symbol": "source_type_io_read_objectives_state_result.result",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readObjectives(Reads)",
+      "java_expr": "        return JsonIO.read(MapObjectives.class, string);",
+      "rule": "The parsed callee-result descriptor, null on throw.",
+      "tests": [
+        "test_c08_type_io_read_objectives_registration",
+        "test_all_c08_type_io_read_objectives_input_evidence_is_exact",
+        "test_type_io_read_objectives_state",
+        "test_reference_graph_and_actual_c08_type_io_read_objectives"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectivesProof"
+    },
+    "source_type_io_write_objective_marker_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_objective_marker_state",
+      "godot_symbol": "source_type_io_write_objective_marker_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeObjectiveMarker(Writes, ObjectiveMarker)",
+      "java_expr": "    public static void writeObjectiveMarker(Writes write, ObjectiveMarker marker){",
+      "rule": "Whether the JsonIO.json.toJson(marker, ...) callee result string is null; getBytes then throws before any op.",
+      "tests": [
+        "test_c08_type_io_write_objective_marker_registration",
+        "test_all_c08_type_io_write_objective_marker_input_evidence_is_exact",
+        "test_type_io_write_objective_marker_state",
+        "test_reference_graph_and_actual_c08_type_io_write_objective_marker"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteObjectiveMarkerProof"
+    },
+    "source_type_io_write_objective_marker_state_input.json_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_objective_marker_state",
+      "godot_symbol": "source_type_io_write_objective_marker_state_input.json_string",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeObjectiveMarker(Writes, ObjectiveMarker)",
+      "java_expr": "        String string = JsonIO.json.toJson(marker, MapObjectives.ObjectiveMarker.class);",
+      "rule": "The JsonIO.json.toJson(marker, MapObjectives.ObjectiveMarker.class) callee-result string (F2 body NOT ported), encoded UTF-8 via charset.",
+      "tests": [
+        "test_c08_type_io_write_objective_marker_registration",
+        "test_all_c08_type_io_write_objective_marker_input_evidence_is_exact",
+        "test_type_io_write_objective_marker_state",
+        "test_reference_graph_and_actual_c08_type_io_write_objective_marker"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteObjectiveMarkerProof"
+    },
+    "source_type_io_write_objective_marker_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_objective_marker_state",
+      "godot_symbol": "source_type_io_write_objective_marker_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeObjectiveMarker(Writes, ObjectiveMarker)",
+      "java_expr": "        write.i(bytes.length);",
+      "rule": "Stream descriptor ops: int byte length then the signed bytes.",
+      "tests": [
+        "test_c08_type_io_write_objective_marker_registration",
+        "test_all_c08_type_io_write_objective_marker_input_evidence_is_exact",
+        "test_type_io_write_objective_marker_state",
+        "test_reference_graph_and_actual_c08_type_io_write_objective_marker"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteObjectiveMarkerProof"
+    },
+    "source_type_io_write_objective_marker_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_objective_marker_state",
+      "godot_symbol": "source_type_io_write_objective_marker_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writeObjectiveMarker(Writes, ObjectiveMarker)",
+      "java_expr": "        byte[] bytes = string.getBytes(charset);",
+      "rule": "Whether a null callee-result string threw.",
+      "tests": [
+        "test_c08_type_io_write_objective_marker_registration",
+        "test_all_c08_type_io_write_objective_marker_input_evidence_is_exact",
+        "test_type_io_write_objective_marker_state",
+        "test_reference_graph_and_actual_c08_type_io_write_objective_marker"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteObjectiveMarkerProof"
+    },
+    "source_type_io_read_objective_marker_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_objective_marker_state",
+      "godot_symbol": "source_type_io_read_objective_marker_state_input.length",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readObjectiveMarker(Reads)",
+      "java_expr": "        int length = read.i();",
+      "rule": "The already-read int length prefix.",
+      "tests": [
+        "test_c08_type_io_read_objective_marker_registration",
+        "test_all_c08_type_io_read_objective_marker_input_evidence_is_exact",
+        "test_type_io_read_objective_marker_state",
+        "test_reference_graph_and_actual_c08_type_io_read_objective_marker"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectiveMarkerProof"
+    },
+    "source_type_io_read_objective_marker_state_input.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_objective_marker_state",
+      "godot_symbol": "source_type_io_read_objective_marker_state_input.bytes",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readObjectiveMarker(Reads)",
+      "java_expr": "        String string = new String(read.b(new byte[length]), charset);",
+      "rule": "The length bytes read.b produced, decoded UTF-8 via charset.",
+      "tests": [
+        "test_c08_type_io_read_objective_marker_registration",
+        "test_all_c08_type_io_read_objective_marker_input_evidence_is_exact",
+        "test_type_io_read_objective_marker_state",
+        "test_reference_graph_and_actual_c08_type_io_read_objective_marker"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectiveMarkerProof"
+    },
+    "source_type_io_read_objective_marker_state_input.parsed": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_objective_marker_state",
+      "godot_symbol": "source_type_io_read_objective_marker_state_input.parsed",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readObjectiveMarker(Reads)",
+      "java_expr": "        return JsonIO.read(MapObjectives.ObjectiveMarker.class, string);",
+      "rule": "The JsonIO.read(MapObjectives.ObjectiveMarker.class, string) callee-result descriptor (F2 body NOT ported).",
+      "tests": [
+        "test_c08_type_io_read_objective_marker_registration",
+        "test_all_c08_type_io_read_objective_marker_input_evidence_is_exact",
+        "test_type_io_read_objective_marker_state",
+        "test_reference_graph_and_actual_c08_type_io_read_objective_marker"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectiveMarkerProof"
+    },
+    "source_type_io_read_objective_marker_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_objective_marker_state",
+      "godot_symbol": "source_type_io_read_objective_marker_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readObjectiveMarker(Reads)",
+      "java_expr": "        if(length > maxByteArraySize) throw new ArcRuntimeException(\"Objective marker too long\");",
+      "rule": "Whether length > maxByteArraySize (40000) or negative threw.",
+      "tests": [
+        "test_c08_type_io_read_objective_marker_registration",
+        "test_all_c08_type_io_read_objective_marker_input_evidence_is_exact",
+        "test_type_io_read_objective_marker_state",
+        "test_reference_graph_and_actual_c08_type_io_read_objective_marker"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectiveMarkerProof"
+    },
+    "source_type_io_read_objective_marker_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_objective_marker_state",
+      "godot_symbol": "source_type_io_read_objective_marker_state_result.message",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readObjectiveMarker(Reads)",
+      "java_expr": "        if(length > maxByteArraySize) throw new ArcRuntimeException(\"Objective marker too long\");",
+      "rule": "The verbatim throw message, empty when no throw.",
+      "tests": [
+        "test_c08_type_io_read_objective_marker_registration",
+        "test_all_c08_type_io_read_objective_marker_input_evidence_is_exact",
+        "test_type_io_read_objective_marker_state",
+        "test_reference_graph_and_actual_c08_type_io_read_objective_marker"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectiveMarkerProof"
+    },
+    "source_type_io_read_objective_marker_state_result.string": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_objective_marker_state",
+      "godot_symbol": "source_type_io_read_objective_marker_state_result.string",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readObjectiveMarker(Reads)",
+      "java_expr": "        String string = new String(read.b(new byte[length]), charset);",
+      "rule": "The decoded UTF-8 string fed to JsonIO.read.",
+      "tests": [
+        "test_c08_type_io_read_objective_marker_registration",
+        "test_all_c08_type_io_read_objective_marker_input_evidence_is_exact",
+        "test_type_io_read_objective_marker_state",
+        "test_reference_graph_and_actual_c08_type_io_read_objective_marker"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectiveMarkerProof"
+    },
+    "source_type_io_read_objective_marker_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_objective_marker_state",
+      "godot_symbol": "source_type_io_read_objective_marker_state_result.result",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readObjectiveMarker(Reads)",
+      "java_expr": "        return JsonIO.read(MapObjectives.ObjectiveMarker.class, string);",
+      "rule": "The parsed callee-result descriptor, null on throw.",
+      "tests": [
+        "test_c08_type_io_read_objective_marker_registration",
+        "test_all_c08_type_io_read_objective_marker_input_evidence_is_exact",
+        "test_type_io_read_objective_marker_state",
+        "test_reference_graph_and_actual_c08_type_io_read_objective_marker"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadObjectiveMarkerProof"
     }
   },
   "version": 1

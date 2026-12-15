@@ -361794,6 +361794,444 @@
       },
       "runtime_proof": "/root/C08TypeIOWritePlansProof",
       "rule": "Source-backed TypeIO.writePlans(Writes, BuildPlan[]) state."
+    },
+    "source_type_io_write_rules_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_rules_state",
+      "source_slice": "N2796",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "    public static void writeRules(Writes write, Rules rules){",
+          "rule": "Whether the JsonIO.write(rules) callee result string is null; getBytes then throws before any op.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_rules_state"
+          ]
+        },
+        "json_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        String string = JsonIO.write(rules);",
+          "rule": "The JsonIO.write(rules) callee-result string (F2 body NOT ported), encoded UTF-8 via charset.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteRulesProof",
+      "rule": "Source-backed TypeIO.writeRules(Writes, Rules) state."
+    },
+    "source_type_io_write_rules_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_rules_state",
+      "source_slice": "N2796",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.i(bytes.length);",
+          "rule": "Stream descriptor ops: int byte length then the signed bytes.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_rules_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        byte[] bytes = string.getBytes(charset);",
+          "rule": "Whether a null callee-result string threw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteRulesProof",
+      "rule": "Source-backed TypeIO.writeRules(Writes, Rules) state."
+    },
+    "source_type_io_read_rules_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_rules_state",
+      "source_slice": "N2796",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int length = read.i();",
+          "rule": "The already-read int length prefix.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_rules_state"
+          ]
+        },
+        "bytes": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        String string = new String(read.b(new byte[length]), charset);",
+          "rule": "The length bytes read.b produced, decoded UTF-8 via charset.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_rules_state"
+          ]
+        },
+        "parsed": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return JsonIO.read(Rules.class, string);",
+          "rule": "The JsonIO.read(Rules.class, string) callee-result descriptor (F2 body NOT ported).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadRulesProof",
+      "rule": "Source-backed TypeIO.readRules(Reads) state."
+    },
+    "source_type_io_read_rules_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_rules_state",
+      "source_slice": "N2796",
+      "keys": {
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        if(length > 100_000) throw new ArcRuntimeException(\"Rules too long\");",
+          "rule": "Whether length > 100000 or negative threw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_rules_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        if(length > 100_000) throw new ArcRuntimeException(\"Rules too long\");",
+          "rule": "The verbatim throw message, empty when no throw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_rules_state"
+          ]
+        },
+        "string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        String string = new String(read.b(new byte[length]), charset);",
+          "rule": "The decoded UTF-8 string fed to JsonIO.read.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_rules_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return JsonIO.read(Rules.class, string);",
+          "rule": "The parsed callee-result descriptor, null on throw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadRulesProof",
+      "rule": "Source-backed TypeIO.readRules(Reads) state."
+    },
+    "source_type_io_write_objectives_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_objectives_state",
+      "source_slice": "N2796",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "    public static void writeObjectives(Writes write, MapObjectives executor){",
+          "rule": "Whether the JsonIO.write(executor) callee result string is null; getBytes then throws before any op.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_objectives_state"
+          ]
+        },
+        "json_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        String string = JsonIO.write(executor);",
+          "rule": "The JsonIO.write(executor) callee-result string (F2 body NOT ported), encoded UTF-8 via charset.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_objectives_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteObjectivesProof",
+      "rule": "Source-backed TypeIO.writeObjectives(Writes, MapObjectives) state."
+    },
+    "source_type_io_write_objectives_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_objectives_state",
+      "source_slice": "N2796",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.i(bytes.length);",
+          "rule": "Stream descriptor ops: int byte length then the signed bytes.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_objectives_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        byte[] bytes = string.getBytes(charset);",
+          "rule": "Whether a null callee-result string threw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_objectives_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteObjectivesProof",
+      "rule": "Source-backed TypeIO.writeObjectives(Writes, MapObjectives) state."
+    },
+    "source_type_io_read_objectives_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_objectives_state",
+      "source_slice": "N2796",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int length = read.i();",
+          "rule": "The already-read int length prefix.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_objectives_state"
+          ]
+        },
+        "bytes": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        String string = new String(read.b(new byte[length]), charset);",
+          "rule": "The length bytes read.b produced, decoded UTF-8 via charset.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_objectives_state"
+          ]
+        },
+        "parsed": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return JsonIO.read(MapObjectives.class, string);",
+          "rule": "The JsonIO.read(MapObjectives.class, string) callee-result descriptor (F2 body NOT ported).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_objectives_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadObjectivesProof",
+      "rule": "Source-backed TypeIO.readObjectives(Reads) state."
+    },
+    "source_type_io_read_objectives_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_objectives_state",
+      "source_slice": "N2796",
+      "keys": {
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        if(length >= 60_000) throw new RuntimeException(\"Objectives bytes too long: \" + length);",
+          "rule": "Whether length >= 60000 or negative threw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_objectives_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        if(length >= 60_000) throw new RuntimeException(\"Objectives bytes too long: \" + length);",
+          "rule": "The verbatim throw message with length appended, empty when no throw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_objectives_state"
+          ]
+        },
+        "string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        String string = new String(read.b(new byte[length]), charset);",
+          "rule": "The decoded UTF-8 string fed to JsonIO.read.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_objectives_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return JsonIO.read(MapObjectives.class, string);",
+          "rule": "The parsed callee-result descriptor, null on throw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_objectives_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadObjectivesProof",
+      "rule": "Source-backed TypeIO.readObjectives(Reads) state."
+    },
+    "source_type_io_write_objective_marker_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_objective_marker_state",
+      "source_slice": "N2796",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "    public static void writeObjectiveMarker(Writes write, ObjectiveMarker marker){",
+          "rule": "Whether the JsonIO.json.toJson(marker, ...) callee result string is null; getBytes then throws before any op.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_objective_marker_state"
+          ]
+        },
+        "json_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        String string = JsonIO.json.toJson(marker, MapObjectives.ObjectiveMarker.class);",
+          "rule": "The JsonIO.json.toJson(marker, MapObjectives.ObjectiveMarker.class) callee-result string (F2 body NOT ported), encoded UTF-8 via charset.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_objective_marker_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteObjectiveMarkerProof",
+      "rule": "Source-backed TypeIO.writeObjectiveMarker(Writes, ObjectiveMarker) state."
+    },
+    "source_type_io_write_objective_marker_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_objective_marker_state",
+      "source_slice": "N2796",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.i(bytes.length);",
+          "rule": "Stream descriptor ops: int byte length then the signed bytes.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_objective_marker_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        byte[] bytes = string.getBytes(charset);",
+          "rule": "Whether a null callee-result string threw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_objective_marker_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteObjectiveMarkerProof",
+      "rule": "Source-backed TypeIO.writeObjectiveMarker(Writes, ObjectiveMarker) state."
+    },
+    "source_type_io_read_objective_marker_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_objective_marker_state",
+      "source_slice": "N2796",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int length = read.i();",
+          "rule": "The already-read int length prefix.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_objective_marker_state"
+          ]
+        },
+        "bytes": {
+          "type": "PackedByteArray",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        String string = new String(read.b(new byte[length]), charset);",
+          "rule": "The length bytes read.b produced, decoded UTF-8 via charset.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_objective_marker_state"
+          ]
+        },
+        "parsed": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return JsonIO.read(MapObjectives.ObjectiveMarker.class, string);",
+          "rule": "The JsonIO.read(MapObjectives.ObjectiveMarker.class, string) callee-result descriptor (F2 body NOT ported).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_objective_marker_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadObjectiveMarkerProof",
+      "rule": "Source-backed TypeIO.readObjectiveMarker(Reads) state."
+    },
+    "source_type_io_read_objective_marker_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_objective_marker_state",
+      "source_slice": "N2796",
+      "keys": {
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        if(length > maxByteArraySize) throw new ArcRuntimeException(\"Objective marker too long\");",
+          "rule": "Whether length > maxByteArraySize (40000) or negative threw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_objective_marker_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        if(length > maxByteArraySize) throw new ArcRuntimeException(\"Objective marker too long\");",
+          "rule": "The verbatim throw message, empty when no throw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_objective_marker_state"
+          ]
+        },
+        "string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        String string = new String(read.b(new byte[length]), charset);",
+          "rule": "The decoded UTF-8 string fed to JsonIO.read.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_objective_marker_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return JsonIO.read(MapObjectives.ObjectiveMarker.class, string);",
+          "rule": "The parsed callee-result descriptor, null on throw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_objective_marker_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadObjectiveMarkerProof",
+      "rule": "Source-backed TypeIO.readObjectiveMarker(Reads) state."
     }
   },
   "version": 1
