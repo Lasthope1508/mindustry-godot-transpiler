@@ -58,6 +58,60 @@ static func source_unit_type_create_state(type_desc: Dictionary, team: Variant, 
 		ops.append({"op": "set_lifetime", "lifetime": type_desc.get("lifetime")})
 	return {"unit": unit, "ops": ops, "elevation": elevation, "command_assigned": command_assigned}
 
+# UnitType.spawn(Team, float, float, float,
+# Cons<Unit>) (N2800, UnitType.java:573-605): the
+# offset needs segmentUnits > 1 and a Segmentc
+# sample, the chain needs segmentUnits > 1 and a
+# Segmentc out; the loop creates segmentUnits extra
+# units behind the head, end type only on the last
+# iteration, cons called for head and each segment.
+# After create (554) and before the spawn delegates
+# (607) in Java order.
+static func source_unit_type_spawn_cons_state(type_desc: Dictionary, team: Variant, x: float, y: float, rotation: float, cons: Variant, sample_is_segmentc: bool, out_is_segmentc: bool, units: Array) -> Dictionary:
+	var segment_units: int = int(type_desc.get("segment_units", 1))
+	var segment_spacing: float = float(type_desc.get("segment_spacing", 0.0))
+	var offset_x: float = 0.0
+	var offset_y: float = 0.0
+	if segment_units > 1 and sample_is_segmentc:
+		var offset: Vector2 = Vector2(cos(deg_to_rad(rotation)), sin(deg_to_rad(rotation))) * (segment_spacing * segment_units / 2.0)
+		offset_x = offset.x
+		offset_y = offset.y
+	var ops: Array = []
+	var spawned: Array = []
+	var out: Dictionary = units[0]
+	out["type"] = type_desc
+	out["team"] = team
+	out["rotation"] = rotation
+	out["x"] = x + offset_x
+	out["y"] = y + offset_y
+	spawned.append(out)
+	ops.append({"op": "create", "type": type_desc, "team": team, "unit": out})
+	ops.append({"op": "set", "unit": out, "x": out.get("x"), "y": out.get("y"), "rotation": rotation})
+	ops.append({"op": "add", "unit": out})
+	if cons != null:
+		ops.append({"op": "cons_get", "unit": out})
+	if segment_units > 1 and out_is_segmentc:
+		var last: Dictionary = out
+		var seg_type: Variant = type_desc.get("segment_unit") if type_desc.get("segment_unit") != null else type_desc
+		for i in range(segment_units):
+			var next_type: Variant = type_desc.get("segment_end_unit") if i == segment_units - 1 and type_desc.get("segment_end_unit") != null else seg_type
+			var next: Dictionary = units[i + 1]
+			var back: Vector2 = Vector2(cos(deg_to_rad(rotation)), sin(deg_to_rad(rotation))) * (segment_spacing * (i + 1))
+			next["type"] = next_type
+			next["team"] = team
+			next["x"] = x - back.x + offset_x
+			next["y"] = y - back.y + offset_y
+			next["rotation"] = rotation
+			spawned.append(next)
+			ops.append({"op": "create", "type": next_type, "team": team, "unit": next})
+			ops.append({"op": "set", "unit": next, "x": next.get("x"), "y": next.get("y"), "rotation": rotation})
+			ops.append({"op": "add", "unit": next})
+			ops.append({"op": "add_child", "parent": last, "child": next})
+			if cons != null:
+				ops.append({"op": "cons_get", "unit": next})
+			last = next
+	return {"unit": out, "units": spawned, "ops": ops, "offset_x": offset_x, "offset_y": offset_y}
+
 # UnitType.spawn(Team, float, float, float) (N2783,
 # UnitType.java:607-609): delegates to the Cons
 # overload with a null cons (descriptor op; that
@@ -94,6 +148,17 @@ static func source_unit_type_spawn_team_position_state(team: Variant, pos: Dicti
 static func source_unit_type_spawn_position_state(default_team: Variant, pos: Dictionary) -> Dictionary:
 	var result: Dictionary = source_unit_type_spawn_team_position_state(default_team, pos)
 	result["chain"] = ["spawn_position"] + result.get("chain", [])
+	return result
+
+# UnitType.spawn(Position, Team) (N2800,
+# UnitType.java:627-629): delegates to
+# spawn(Team, Position) with the arguments swapped.
+# After spawn(Position) (623) and before hasWeapons
+# (631) in Java order.
+static func source_unit_type_spawn_position_team_state(pos: Dictionary, team: Variant) -> Dictionary:
+	var result: Dictionary = source_unit_type_spawn_team_position_state(team, pos)
+	result["chain"] = ["spawn_position_team"] + result.get("chain", [])
+	result["pos"] = pos
 	return result
 
 static func has_weapons_state(weapons: Array) -> Dictionary:
@@ -324,6 +389,80 @@ static func source_unit_type_weapons_dps_sum_state(weapons_dps: Array) -> Dictio
 	for value in weapons_dps:
 		total += float(value)
 	return {"weapons_dps_sum": total}
+
+# UnitType.createIcons(MultiPacker) (N2800,
+# UnitType.java:1222-1298): super first, then the
+# null-constructor throw with its exact message;
+# atlas regions without an existing outline get one
+# packed; the outlines block walks outlineSeq plus
+# the optional leg base, crawler segment outlines
+# and the weapon filter; tank treads crop a 1-wide
+# slice and roll frames with pull offset and mod.
+# After estimateDps (1132) and before getBuildTime
+# (1317) in Java order.
+static func source_unit_type_create_icons_state(type_desc: Dictionary, packer: Variant, sample: Variant, to_outline: Array, outline_targets: Array, leg_base_target: Variant, weapons: Array, tread_pixels: Array) -> Dictionary:
+	var ops: Array = [{"op": "super_create_icons", "packer": packer}]
+	var outline_color: Variant = type_desc.get("outline_color")
+	var outline_radius: Variant = type_desc.get("outline_radius")
+	if not type_desc.get("constructor_present"):
+		var message: String = "No constructor set up for unit '" + str(type_desc.get("name")) + "', add this argument to your units field: `constructor = UnitEntity::create`"
+		return {"ops": ops, "throws": true, "message": message, "sample": null, "tread_frames": []}
+	ops.append({"op": "constructor_get"})
+	ops.append({"op": "get_regions_to_outline"})
+	for region in to_outline:
+		if region.get("is_atlas") and not region.get("outline_exists"):
+			var region_name: String = str(region.get("name"))
+			ops.append({"op": "packer_get", "name": region_name})
+			ops.append({"op": "pixmaps_outline", "name": region_name, "outline_color": outline_color, "outline_radius": outline_radius})
+			ops.append({"op": "check_bleed", "name": region_name})
+			ops.append({"op": "packer_add", "page": "main", "name": region_name + "-outline"})
+			ops.append({"op": "dispose", "name": region_name})
+	if type_desc.get("outlines"):
+		var targets: Array = outline_targets.duplicate()
+		if type_desc.get("leg_base_exists"):
+			targets.append(leg_base_target)
+		for target in targets:
+			if not target.get("found"):
+				continue
+			var always: bool = bool(type_desc.get("always_create_outline")) and bool(target.get("is_region"))
+			ops.append({"op": "make_outline", "page": "main", "target": target.get("name"), "always": always, "outline_color": outline_color, "outline_radius": outline_radius})
+		if type_desc.get("sample_is_crawlc"):
+			var segment_names: Array = type_desc.get("segment_region_names", [])
+			for i in range(int(type_desc.get("segments", 0))):
+				ops.append({"op": "make_outline_segment", "region": segment_names[i], "name": str(type_desc.get("name")) + "-segment-outline" + str(i), "outline_color": outline_color, "outline_radius": outline_radius})
+		for weapon in weapons:
+			var weapon_name: String = str(weapon.get("name"))
+			var mod_name: Variant = type_desc.get("mod_name")
+			if weapon_name != "" and (mod_name == null or weapon_name.begins_with(str(mod_name))) and (weapon.get("top") or not weapon.get("outlined") or weapon.get("parts_under")):
+				var weapon_always: bool = not weapon.get("top") or bool(weapon.get("parts_under"))
+				ops.append({"op": "make_outline", "page": "main", "target": weapon.get("region_name"), "always": weapon_always, "outline_color": outline_color, "outline_radius": outline_radius})
+	var tread_frames: Array = []
+	if type_desc.get("sample_is_tankc"):
+		ops.append({"op": "packer_get_tread"})
+		var rects: Array = type_desc.get("tread_rects", [])
+		for r in range(rects.size()):
+			var rect: Dictionary = rects[r]
+			var crop_x: int = int(float(rect.get("x")) + float(type_desc.get("tread_width")) / 2.0)
+			var crop_y: int = int(float(rect.get("y")) + float(type_desc.get("tread_height")) / 2.0)
+			var slice_height: int = int(float(rect.get("height")))
+			var slice: Array = []
+			for yy in range(slice_height):
+				slice.append(tread_pixels[crop_y + yy][crop_x])
+			for i in range(int(type_desc.get("tread_frames", 0))):
+				var pull_offset: int = int(type_desc.get("tread_pull_offset", 0))
+				var frame: Array = []
+				for yy in range(slice_height):
+					var idx: int = yy + i
+					if idx >= slice_height:
+						idx -= slice_height
+						idx += pull_offset
+						idx = ((idx % slice_height) + slice_height) % slice_height
+					frame.append(slice[idx])
+				tread_frames.append(frame)
+				ops.append({"op": "packer_add", "page": "main", "name": str(type_desc.get("name")) + "-treads" + str(r) + "-" + str(i), "frame": frame})
+				ops.append({"op": "dispose_frame", "name": str(type_desc.get("name")) + "-treads" + str(r) + "-" + str(i)})
+			ops.append({"op": "dispose_slice", "rect": r})
+	return {"ops": ops, "throws": false, "message": null, "sample": sample, "tread_frames": tread_frames}
 
 # UnitType.postInit() (N2687, UnitType.java:536-548):
 # an unset database tag becomes the air, naval or

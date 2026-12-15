@@ -2591,6 +2591,21 @@ static func source_planet_reload_mesh_state(headless: bool, mesh: Variant, new_m
 		ops.append(["dispose_mesh"])
 	return {"mesh": new_mesh, "ops": ops}
 
+# Planet.reloadMeshAsync() (N2800, Planet.java:420-433):
+# headless returns before submitting; otherwise the
+# executor computes the loader result and the posted
+# runnable disposes the old mesh only when present,
+# then assigns by identity. After reloadMesh (411)
+# and before load (436) in Java order.
+static func source_planet_reload_mesh_async_state(headless: bool, mesh: Variant, new_mesh: Variant) -> Dictionary:
+	if headless:
+		return {"mesh": mesh, "ops": []}
+	var ops: Array = [["submit_async"], ["mesh_loader_get"], ["post_to_app"]]
+	if mesh != null:
+		ops.append(["dispose_mesh"])
+	ops.append(["assign_mesh"])
+	return {"mesh": new_mesh, "ops": ops}
+
 # Planet.load() (N2775, Planet.java:436-444):
 # super_load descriptor always first; headless
 # keeps all three meshes; otherwise mesh/cloudMesh
@@ -2610,6 +2625,56 @@ static func source_planet_load_state(headless: bool, grid_present: bool, mesh: V
 		next_grid_mesh = loaded_grid_mesh
 		ops.append(["grid_mesh_loader_get"])
 	return {"mesh": loaded_mesh, "cloud_mesh": loaded_cloud_mesh, "grid_mesh": next_grid_mesh, "ops": ops}
+
+# Planet.init() (N2800, Planet.java:447-475): rules
+# and stats legs first; the tech tree find runs only
+# when unset and may still yield null; database tab
+# and planet registration need tree plus
+# autoAssignPlanet; every sector loads info, and
+# with a generator every sector generates before
+# updateBaseCoverage; clipRadius only rises. After
+# load (436) in Java order.
+static func source_planet_init_state(tech_tree: Variant, found_tech_tree: Variant, auto_assign_planet: bool, sectors: Array, generator_present: bool, clip_radius: float, radius: float, atmosphere_rad_out: float) -> Dictionary:
+	var ops: Array = [["apply_default_rules"], ["load_rules"], ["load_stats"]]
+	var tree: Variant = tech_tree
+	if tree == null:
+		ops.append(["find_tech_tree_root"])
+		tree = found_tech_tree
+	if tree != null and auto_assign_planet:
+		ops.append(["add_database_tab"])
+		ops.append(["add_planet"])
+	for sector in sectors:
+		ops.append(["load_info", sector])
+	if generator_present:
+		for sector in sectors:
+			ops.append(["generate_sector", sector])
+		ops.append(["update_base_coverage"])
+	return {"ops": ops, "tech_tree": tree, "clip_radius": maxf(clip_radius, radius + atmosphere_rad_out + 0.5)}
+
+# Planet.getData() (N2800, Planet.java:477-491): the
+# file lookup runs only when loadPlanetData and no
+# cached data; a missing file leaves data null; the
+# JsonIO callee result is assigned and in-bounds
+# attack sectors are marked, duplicates kept. After
+# init (447) and before getSector (494) in Java
+# order.
+static func source_planet_get_data_state(load_planet_data: bool, data: Variant, planet_name: String, file_exists: bool, parsed_data: Variant, sectors_size: int) -> Dictionary:
+	var ops: Array = []
+	var file_path: Variant = null
+	var enemy_base_sectors: Array = []
+	var result_data: Variant = data
+	if load_planet_data and data == null:
+		file_path = "planets/" + planet_name + ".json"
+		ops.append(["tree_get", file_path])
+		if file_exists:
+			ops.append(["read_string", file_path])
+			ops.append(["json_read"])
+			result_data = parsed_data
+			for i in parsed_data.get("attack_sectors", []):
+				if i >= 0 and i < sectors_size:
+					enemy_base_sectors.append(i)
+					ops.append(["mark_enemy_base", i])
+	return {"data": result_data, "ops": ops, "file_path": file_path, "enemy_base_sectors": enemy_base_sectors}
 
 # Planet.getSector(Ptile) (N2613, Planet.java:494-495):
 #     public Sector getSector(Ptile tile){

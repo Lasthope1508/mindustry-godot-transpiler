@@ -141885,6 +141885,574 @@
       "runtime_proof": "/root/C08PayloadSeqWriteProof; /root/C08PayloadSeqReadProof; /root/C08MapLocalesWriteProof; /root/C08MapLocalesReadProof; /root/C08UnlockableContentSetStatsProof; /root/C08UnlockableContentCreateIconsProof",
       "rule": "Source-backed PayloadSeq.write(Writes); PayloadSeq.read(Reads); MapLocales.write(Json); MapLocales.read(Json,JsonValue); UnlockableContent.setStats(); UnlockableContent.createIcons(MultiPacker) state.",
       "return_type": "Dictionary"
+    },
+    "SourceContentRegistryRuntimeState.source_planet_reload_mesh_async_state": {
+      "status": "active",
+      "source_slice": "N2800",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.reloadMeshAsync()",
+      "params": [
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_planet_reload_mesh_async_state_input.headless"
+        },
+        {
+          "name": "mesh",
+          "type": "Variant",
+          "schema": "source_planet_reload_mesh_async_state_input.mesh"
+        },
+        {
+          "name": "new_mesh",
+          "type": "Variant",
+          "schema": "source_planet_reload_mesh_async_state_input.new_mesh"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "mesh",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_planet_reload_mesh_async_registration",
+        "test_all_c08_planet_reload_mesh_async_input_evidence_is_exact",
+        "test_planet_reload_mesh_async_state",
+        "test_reference_graph_and_actual_c08_planet_reload_mesh_async"
+      ],
+      "runtime_proof": "/root/C08PlanetReloadMeshAsyncProof",
+      "rule": "Source-backed Planet.reloadMeshAsync() state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_init_state": {
+      "status": "active",
+      "source_slice": "N2800",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.init()",
+      "params": [
+        {
+          "name": "tech_tree",
+          "type": "Variant",
+          "schema": "source_planet_init_state_input.tech_tree"
+        },
+        {
+          "name": "found_tech_tree",
+          "type": "Variant",
+          "schema": "source_planet_init_state_input.found_tech_tree"
+        },
+        {
+          "name": "auto_assign_planet",
+          "type": "bool",
+          "schema": "source_planet_init_state_input.auto_assign_planet"
+        },
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_planet_init_state_input.sectors"
+        },
+        {
+          "name": "generator_present",
+          "type": "bool",
+          "schema": "source_planet_init_state_input.generator_present"
+        },
+        {
+          "name": "clip_radius",
+          "type": "float",
+          "schema": "source_planet_init_state_input.clip_radius"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_init_state_input.radius"
+        },
+        {
+          "name": "atmosphere_rad_out",
+          "type": "float",
+          "schema": "source_planet_init_state_input.atmosphere_rad_out"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "tech_tree",
+        "clip_radius"
+      ],
+      "tests": [
+        "test_c08_planet_init_registration",
+        "test_all_c08_planet_init_input_evidence_is_exact",
+        "test_planet_init_state",
+        "test_reference_graph_and_actual_c08_planet_init"
+      ],
+      "runtime_proof": "/root/C08PlanetInitProof",
+      "rule": "Source-backed Planet.init() state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_get_data_state": {
+      "status": "active",
+      "source_slice": "N2800",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.getData()",
+      "params": [
+        {
+          "name": "load_planet_data",
+          "type": "bool",
+          "schema": "source_planet_get_data_state_input.load_planet_data"
+        },
+        {
+          "name": "data",
+          "type": "Variant",
+          "schema": "source_planet_get_data_state_input.data"
+        },
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_planet_get_data_state_input.planet_name"
+        },
+        {
+          "name": "file_exists",
+          "type": "bool",
+          "schema": "source_planet_get_data_state_input.file_exists"
+        },
+        {
+          "name": "parsed_data",
+          "type": "Variant",
+          "schema": "source_planet_get_data_state_input.parsed_data"
+        },
+        {
+          "name": "sectors_size",
+          "type": "int",
+          "schema": "source_planet_get_data_state_input.sectors_size"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "data",
+        "ops",
+        "file_path",
+        "enemy_base_sectors"
+      ],
+      "tests": [
+        "test_c08_planet_get_data_registration",
+        "test_all_c08_planet_get_data_input_evidence_is_exact",
+        "test_planet_get_data_state",
+        "test_reference_graph_and_actual_c08_planet_get_data"
+      ],
+      "runtime_proof": "/root/C08PlanetGetDataProof",
+      "rule": "Source-backed Planet.getData() state."
+    },
+    "SourceUnitTypeState.source_unit_type_spawn_cons_state": {
+      "status": "active",
+      "source_slice": "N2800",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.spawn(Team, float, float, float, Cons<Unit>)",
+      "params": [
+        {
+          "name": "type_desc",
+          "type": "Dictionary",
+          "schema": "source_unit_type_spawn_cons_state_input.type_desc"
+        },
+        {
+          "name": "team",
+          "type": "Variant",
+          "schema": "source_unit_type_spawn_cons_state_input.team"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_unit_type_spawn_cons_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_unit_type_spawn_cons_state_input.y"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_unit_type_spawn_cons_state_input.rotation"
+        },
+        {
+          "name": "cons",
+          "type": "Variant",
+          "schema": "source_unit_type_spawn_cons_state_input.cons"
+        },
+        {
+          "name": "sample_is_segmentc",
+          "type": "bool",
+          "schema": "source_unit_type_spawn_cons_state_input.sample_is_segmentc"
+        },
+        {
+          "name": "out_is_segmentc",
+          "type": "bool",
+          "schema": "source_unit_type_spawn_cons_state_input.out_is_segmentc"
+        },
+        {
+          "name": "units",
+          "type": "Array",
+          "schema": "source_unit_type_spawn_cons_state_input.units"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "unit",
+        "units",
+        "ops",
+        "offset_x",
+        "offset_y"
+      ],
+      "tests": [
+        "test_c08_unit_type_spawn_cons_registration",
+        "test_all_c08_unit_type_spawn_cons_input_evidence_is_exact",
+        "test_unit_type_spawn_cons_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_cons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnConsProof",
+      "rule": "Source-backed UnitType.spawn(Team, float, float, float, Cons<Unit>) state."
+    },
+    "SourceUnitTypeState.source_unit_type_spawn_position_team_state": {
+      "status": "active",
+      "source_slice": "N2800",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.spawn(Position, Team)",
+      "params": [
+        {
+          "name": "pos",
+          "type": "Dictionary",
+          "schema": "source_unit_type_spawn_position_team_state_input.pos"
+        },
+        {
+          "name": "team",
+          "type": "Variant",
+          "schema": "source_unit_type_spawn_position_team_state_input.team"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "team",
+        "x",
+        "y",
+        "rotation",
+        "cons",
+        "chain",
+        "delegate_op",
+        "pos"
+      ],
+      "tests": [
+        "test_c08_unit_type_spawn_position_team_registration",
+        "test_all_c08_unit_type_spawn_position_team_input_evidence_is_exact",
+        "test_unit_type_spawn_position_team_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position_team"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionTeamProof",
+      "rule": "Source-backed UnitType.spawn(Position, Team) state."
+    },
+    "SourceUnitTypeState.source_unit_type_create_icons_state": {
+      "status": "active",
+      "source_slice": "N2800",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.createIcons(MultiPacker)",
+      "params": [
+        {
+          "name": "type_desc",
+          "type": "Dictionary",
+          "schema": "source_unit_type_create_icons_state_input.type_desc"
+        },
+        {
+          "name": "packer",
+          "type": "Variant",
+          "schema": "source_unit_type_create_icons_state_input.packer"
+        },
+        {
+          "name": "sample",
+          "type": "Variant",
+          "schema": "source_unit_type_create_icons_state_input.sample"
+        },
+        {
+          "name": "to_outline",
+          "type": "Array",
+          "schema": "source_unit_type_create_icons_state_input.to_outline"
+        },
+        {
+          "name": "outline_targets",
+          "type": "Array",
+          "schema": "source_unit_type_create_icons_state_input.outline_targets"
+        },
+        {
+          "name": "leg_base_target",
+          "type": "Variant",
+          "schema": "source_unit_type_create_icons_state_input.leg_base_target"
+        },
+        {
+          "name": "weapons",
+          "type": "Array",
+          "schema": "source_unit_type_create_icons_state_input.weapons"
+        },
+        {
+          "name": "tread_pixels",
+          "type": "Array",
+          "schema": "source_unit_type_create_icons_state_input.tread_pixels"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws",
+        "message",
+        "sample",
+        "tread_frames"
+      ],
+      "tests": [
+        "test_c08_unit_type_create_icons_registration",
+        "test_all_c08_unit_type_create_icons_input_evidence_is_exact",
+        "test_unit_type_create_icons_state",
+        "test_reference_graph_and_actual_c08_unit_type_create_icons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateIconsProof",
+      "rule": "Source-backed UnitType.createIcons(MultiPacker) state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_reload_mesh_async_state; SourceContentRegistryRuntimeState.source_planet_init_state; SourceContentRegistryRuntimeState.source_planet_get_data_state; SourceUnitTypeState.source_unit_type_spawn_cons_state; SourceUnitTypeState.source_unit_type_spawn_position_team_state; SourceUnitTypeState.source_unit_type_create_icons_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_planet_reload_mesh_async_state; SourceContentRegistryRuntimeState.source_planet_init_state; SourceContentRegistryRuntimeState.source_planet_get_data_state; SourceUnitTypeState.source_unit_type_spawn_cons_state; SourceUnitTypeState.source_unit_type_spawn_position_team_state; SourceUnitTypeState.source_unit_type_create_icons_state",
+      "status": "active",
+      "source_slice": "N2800",
+      "java_source": "core/src/mindustry/type/Planet.java; core/src/mindustry/type/Planet.java; core/src/mindustry/type/Planet.java; core/src/mindustry/type/UnitType.java; core/src/mindustry/type/UnitType.java; core/src/mindustry/type/UnitType.java",
+      "source_method": "Planet.reloadMeshAsync(); Planet.init(); Planet.getData(); UnitType.spawn(Team, float, float, float, Cons<Unit>); UnitType.spawn(Position, Team); UnitType.createIcons(MultiPacker)",
+      "params": [
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_planet_reload_mesh_async_state_input.headless"
+        },
+        {
+          "name": "mesh",
+          "type": "Variant",
+          "schema": "source_planet_reload_mesh_async_state_input.mesh"
+        },
+        {
+          "name": "new_mesh",
+          "type": "Variant",
+          "schema": "source_planet_reload_mesh_async_state_input.new_mesh"
+        },
+        {
+          "name": "tech_tree",
+          "type": "Variant",
+          "schema": "source_planet_init_state_input.tech_tree"
+        },
+        {
+          "name": "found_tech_tree",
+          "type": "Variant",
+          "schema": "source_planet_init_state_input.found_tech_tree"
+        },
+        {
+          "name": "auto_assign_planet",
+          "type": "bool",
+          "schema": "source_planet_init_state_input.auto_assign_planet"
+        },
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_planet_init_state_input.sectors"
+        },
+        {
+          "name": "generator_present",
+          "type": "bool",
+          "schema": "source_planet_init_state_input.generator_present"
+        },
+        {
+          "name": "clip_radius",
+          "type": "float",
+          "schema": "source_planet_init_state_input.clip_radius"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_init_state_input.radius"
+        },
+        {
+          "name": "atmosphere_rad_out",
+          "type": "float",
+          "schema": "source_planet_init_state_input.atmosphere_rad_out"
+        },
+        {
+          "name": "load_planet_data",
+          "type": "bool",
+          "schema": "source_planet_get_data_state_input.load_planet_data"
+        },
+        {
+          "name": "data",
+          "type": "Variant",
+          "schema": "source_planet_get_data_state_input.data"
+        },
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_planet_get_data_state_input.planet_name"
+        },
+        {
+          "name": "file_exists",
+          "type": "bool",
+          "schema": "source_planet_get_data_state_input.file_exists"
+        },
+        {
+          "name": "parsed_data",
+          "type": "Variant",
+          "schema": "source_planet_get_data_state_input.parsed_data"
+        },
+        {
+          "name": "sectors_size",
+          "type": "int",
+          "schema": "source_planet_get_data_state_input.sectors_size"
+        },
+        {
+          "name": "type_desc",
+          "type": "Dictionary",
+          "schema": "source_unit_type_spawn_cons_state_input.type_desc"
+        },
+        {
+          "name": "team",
+          "type": "Variant",
+          "schema": "source_unit_type_spawn_cons_state_input.team"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_unit_type_spawn_cons_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_unit_type_spawn_cons_state_input.y"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_unit_type_spawn_cons_state_input.rotation"
+        },
+        {
+          "name": "cons",
+          "type": "Variant",
+          "schema": "source_unit_type_spawn_cons_state_input.cons"
+        },
+        {
+          "name": "sample_is_segmentc",
+          "type": "bool",
+          "schema": "source_unit_type_spawn_cons_state_input.sample_is_segmentc"
+        },
+        {
+          "name": "out_is_segmentc",
+          "type": "bool",
+          "schema": "source_unit_type_spawn_cons_state_input.out_is_segmentc"
+        },
+        {
+          "name": "units",
+          "type": "Array",
+          "schema": "source_unit_type_spawn_cons_state_input.units"
+        },
+        {
+          "name": "pos",
+          "type": "Dictionary",
+          "schema": "source_unit_type_spawn_position_team_state_input.pos"
+        },
+        {
+          "name": "team",
+          "type": "Variant",
+          "schema": "source_unit_type_spawn_position_team_state_input.team"
+        },
+        {
+          "name": "type_desc",
+          "type": "Dictionary",
+          "schema": "source_unit_type_create_icons_state_input.type_desc"
+        },
+        {
+          "name": "packer",
+          "type": "Variant",
+          "schema": "source_unit_type_create_icons_state_input.packer"
+        },
+        {
+          "name": "sample",
+          "type": "Variant",
+          "schema": "source_unit_type_create_icons_state_input.sample"
+        },
+        {
+          "name": "to_outline",
+          "type": "Array",
+          "schema": "source_unit_type_create_icons_state_input.to_outline"
+        },
+        {
+          "name": "outline_targets",
+          "type": "Array",
+          "schema": "source_unit_type_create_icons_state_input.outline_targets"
+        },
+        {
+          "name": "leg_base_target",
+          "type": "Variant",
+          "schema": "source_unit_type_create_icons_state_input.leg_base_target"
+        },
+        {
+          "name": "weapons",
+          "type": "Array",
+          "schema": "source_unit_type_create_icons_state_input.weapons"
+        },
+        {
+          "name": "tread_pixels",
+          "type": "Array",
+          "schema": "source_unit_type_create_icons_state_input.tread_pixels"
+        }
+      ],
+      "return_keys": [
+        "mesh",
+        "ops",
+        "ops",
+        "tech_tree",
+        "clip_radius",
+        "data",
+        "ops",
+        "file_path",
+        "enemy_base_sectors",
+        "unit",
+        "units",
+        "ops",
+        "offset_x",
+        "offset_y",
+        "team",
+        "x",
+        "y",
+        "rotation",
+        "cons",
+        "chain",
+        "delegate_op",
+        "pos",
+        "ops",
+        "throws",
+        "message",
+        "sample",
+        "tread_frames"
+      ],
+      "tests": [
+        "test_c08_planet_reload_mesh_async_registration",
+        "test_all_c08_planet_reload_mesh_async_input_evidence_is_exact",
+        "test_planet_reload_mesh_async_state",
+        "test_reference_graph_and_actual_c08_planet_reload_mesh_async",
+        "test_c08_planet_init_registration",
+        "test_all_c08_planet_init_input_evidence_is_exact",
+        "test_planet_init_state",
+        "test_reference_graph_and_actual_c08_planet_init",
+        "test_c08_planet_get_data_registration",
+        "test_all_c08_planet_get_data_input_evidence_is_exact",
+        "test_planet_get_data_state",
+        "test_reference_graph_and_actual_c08_planet_get_data",
+        "test_c08_unit_type_spawn_cons_registration",
+        "test_all_c08_unit_type_spawn_cons_input_evidence_is_exact",
+        "test_unit_type_spawn_cons_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_cons",
+        "test_c08_unit_type_spawn_position_team_registration",
+        "test_all_c08_unit_type_spawn_position_team_input_evidence_is_exact",
+        "test_unit_type_spawn_position_team_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position_team",
+        "test_c08_unit_type_create_icons_registration",
+        "test_all_c08_unit_type_create_icons_input_evidence_is_exact",
+        "test_unit_type_create_icons_state",
+        "test_reference_graph_and_actual_c08_unit_type_create_icons"
+      ],
+      "runtime_proof": "/root/C08PlanetReloadMeshAsyncProof; /root/C08PlanetInitProof; /root/C08PlanetGetDataProof; /root/C08UnitTypeSpawnConsProof; /root/C08UnitTypeSpawnPositionTeamProof; /root/C08UnitTypeCreateIconsProof",
+      "rule": "Source-backed Planet.reloadMeshAsync(); Planet.init(); Planet.getData(); UnitType.spawn(Team, float, float, float, Cons<Unit>); UnitType.spawn(Position, Team); UnitType.createIcons(MultiPacker) state.",
+      "return_type": "Dictionary"
     }
   },
   "policy": {

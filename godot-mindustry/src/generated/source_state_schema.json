@@ -363358,6 +363358,744 @@
       },
       "runtime_proof": "/root/C08UnlockableContentCreateIconsProof",
       "rule": "Source-backed UnlockableContent.createIcons(MultiPacker) state."
+    },
+    "source_planet_reload_mesh_async_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_reload_mesh_async_state",
+      "source_slice": "N2800",
+      "keys": {
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(headless) return;",
+          "rule": "Headless flag: returns before submitting anything.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_reload_mesh_async_state"
+          ]
+        },
+        "mesh": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "                if(mesh != null){",
+          "rule": "Current mesh identity, disposed inside the posted runnable only when present.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_reload_mesh_async_state"
+          ]
+        },
+        "new_mesh": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            var newMesh = meshLoader.get();",
+          "rule": "meshLoader.get() callee result computed on the executor thread.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_reload_mesh_async_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetReloadMeshAsyncProof",
+      "rule": "Source-backed Planet.reloadMeshAsync() state."
+    },
+    "source_planet_reload_mesh_async_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_reload_mesh_async_state",
+      "source_slice": "N2800",
+      "keys": {
+        "mesh": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "                mesh = newMesh;",
+          "rule": "Mesh after the posted runnable: the loader result by identity, or the old mesh when headless.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_reload_mesh_async_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        mainExecutor.submit(() -> {",
+          "rule": "Descriptor ops in Java order: submit, loader get, app post, optional dispose, assign.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_reload_mesh_async_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetReloadMeshAsyncProof",
+      "rule": "Source-backed Planet.reloadMeshAsync() state."
+    },
+    "source_planet_init_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_init_state",
+      "source_slice": "N2800",
+      "keys": {
+        "tech_tree": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(techTree == null){",
+          "rule": "Current techTree identity; null triggers the roots find.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_init_state"
+          ]
+        },
+        "found_tech_tree": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            techTree = TechTree.roots.find(n -> n.planet == this);",
+          "rule": "TechTree.roots.find callee result, may itself be null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_init_state"
+          ]
+        },
+        "auto_assign_planet": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(techTree != null && autoAssignPlanet){",
+          "rule": "autoAssignPlanet flag gating the database tab and planet registration.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_init_state"
+          ]
+        },
+        "sectors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        for(Sector sector : sectors){",
+          "rule": "Sector identities in Seq order for loadInfo and generateSector.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_init_state"
+          ]
+        },
+        "generator_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(generator != null){",
+          "rule": "Whether a generator is set; gates generateSector loop and updateBaseCoverage.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_init_state"
+          ]
+        },
+        "clip_radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        clipRadius = Math.max(clipRadius, radius + atmosphereRadOut + 0.5f);",
+          "rule": "Current clipRadius, only ever raised by the max.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_init_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        clipRadius = Math.max(clipRadius, radius + atmosphereRadOut + 0.5f);",
+          "rule": "Planet radius feeding the clip radius floor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_init_state"
+          ]
+        },
+        "atmosphere_rad_out": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        clipRadius = Math.max(clipRadius, radius + atmosphereRadOut + 0.5f);",
+          "rule": "Atmosphere outer radius feeding the clip radius floor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetInitProof",
+      "rule": "Source-backed Planet.init() state."
+    },
+    "source_planet_init_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_init_state",
+      "source_slice": "N2800",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        applyDefaultRules(campaignRules);",
+          "rule": "Descriptor ops in Java order: rules, stats, tech tree, sectors, generator.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_init_state"
+          ]
+        },
+        "tech_tree": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            techTree = TechTree.roots.find(n -> n.planet == this);",
+          "rule": "Tech tree after init: preset, found, or still null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_init_state"
+          ]
+        },
+        "clip_radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        clipRadius = Math.max(clipRadius, radius + atmosphereRadOut + 0.5f);",
+          "rule": "max(clipRadius, radius + atmosphereRadOut + 0.5).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetInitProof",
+      "rule": "Source-backed Planet.init() state."
+    },
+    "source_planet_get_data_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_get_data_state",
+      "source_slice": "N2800",
+      "keys": {
+        "load_planet_data": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(loadPlanetData && data == null){",
+          "rule": "loadPlanetData flag; false returns data untouched.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_data_state"
+          ]
+        },
+        "data": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(loadPlanetData && data == null){",
+          "rule": "Cached PlanetData identity; non-null skips the file entirely.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_data_state"
+          ]
+        },
+        "planet_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Fi file = tree.get(\"planets/\" + name + \".json\");",
+          "rule": "Planet name building the planets/<name>.json path.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_data_state"
+          ]
+        },
+        "file_exists": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            if(file.exists()){",
+          "rule": "Whether the data file exists in the tree.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_data_state"
+          ]
+        },
+        "parsed_data": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "                data = JsonIO.read(PlanetData.class, file.readString());",
+          "rule": "JsonIO.read callee result with attack_sectors, assigned only when the file exists.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_data_state"
+          ]
+        },
+        "sectors_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "                if(i >= 0 && i < sectors.size){",
+          "rule": "Sector count bounding attack sector indices.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGetDataProof",
+      "rule": "Source-backed Planet.getData() state."
+    },
+    "source_planet_get_data_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_get_data_state",
+      "source_slice": "N2800",
+      "keys": {
+        "data": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return data;",
+          "rule": "PlanetData after the call: cached, parsed, or still null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_data_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Fi file = tree.get(\"planets/\" + name + \".json\");",
+          "rule": "Descriptor ops: tree get, optional readString/JsonIO read, per-sector marks.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_data_state"
+          ]
+        },
+        "file_path": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Fi file = tree.get(\"planets/\" + name + \".json\");",
+          "rule": "planets/<name>.json when the lookup ran, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_data_state"
+          ]
+        },
+        "enemy_base_sectors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "                    sectors.get(i).generateEnemyBase = true;",
+          "rule": "In-bounds attack sector indices marked generateEnemyBase, duplicates kept.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGetDataProof",
+      "rule": "Source-backed Planet.getData() state."
+    },
+    "source_unit_type_spawn_cons_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_spawn_cons_state",
+      "source_slice": "N2800",
+      "keys": {
+        "type_desc": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Unit out = create(team);",
+          "rule": "Type descriptor: segment_units, segment_spacing, segment_unit, segment_end_unit identities.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_cons_state"
+          ]
+        },
+        "team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Unit out = create(team);",
+          "rule": "Team identity passed to every create.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_cons_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        out.set(x + offsetX, y + offsetY);",
+          "rule": "Spawn x before the segment offset.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_cons_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        out.set(x + offsetX, y + offsetY);",
+          "rule": "Spawn y before the segment offset.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_cons_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        out.rotation = rotation;",
+          "rule": "Rotation in degrees for trns and every unit.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_cons_state"
+          ]
+        },
+        "cons": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(cons != null) cons.get(out);",
+          "rule": "Cons callback identity or null; called for out and each segment.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_cons_state"
+          ]
+        },
+        "sample_is_segmentc": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(segmentUnits > 1 && sample instanceof Segmentc){",
+          "rule": "sample instanceof Segmentc gates only the offset computation.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_cons_state"
+          ]
+        },
+        "out_is_segmentc": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(segmentUnits > 1 && out instanceof Segmentc){",
+          "rule": "out instanceof Segmentc gates only the segment chain.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_cons_state"
+          ]
+        },
+        "units": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                Unit next = type.create(team);",
+          "rule": "Precomputed created unit dicts: out first, then one per segment iteration.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_cons_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSpawnConsProof",
+      "rule": "Source-backed UnitType.spawn(Team, float, float, float, Cons<Unit>) state."
+    },
+    "source_unit_type_spawn_cons_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_spawn_cons_state",
+      "source_slice": "N2800",
+      "keys": {
+        "unit": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return out;",
+          "rule": "The head unit dict with type, team, position and rotation set.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_cons_state"
+          ]
+        },
+        "units": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                ((Segmentc)last).addChild(next);",
+          "rule": "All spawned unit dicts in spawn order (segmentUnits + 1 when chained).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_cons_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        out.add();",
+          "rule": "Descriptor ops in Java order: create, set, add, cons, chain legs.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_cons_state"
+          ]
+        },
+        "offset_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            offsetX = Tmp.v1.x;",
+          "rule": "trns(rotation, segmentSpacing * segmentUnits / 2).x or 0.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_cons_state"
+          ]
+        },
+        "offset_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            offsetY = Tmp.v1.y;",
+          "rule": "trns(rotation, segmentSpacing * segmentUnits / 2).y or 0.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_cons_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSpawnConsProof",
+      "rule": "Source-backed UnitType.spawn(Team, float, float, float, Cons<Unit>) state."
+    },
+    "source_unit_type_spawn_position_team_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_spawn_position_team_state",
+      "source_slice": "N2800",
+      "keys": {
+        "pos": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, pos);",
+          "rule": "Position descriptor with x/y read by the delegate.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_team_state"
+          ]
+        },
+        "team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, pos);",
+          "rule": "Team identity forwarded as the first delegate argument.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_team_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionTeamProof",
+      "rule": "Source-backed UnitType.spawn(Position, Team) state."
+    },
+    "source_unit_type_spawn_position_team_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_spawn_position_team_state",
+      "source_slice": "N2800",
+      "keys": {
+        "team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, pos);",
+          "rule": "Team after delegation.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_team_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, pos);",
+          "rule": "pos x after delegation.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_team_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, pos);",
+          "rule": "pos y after delegation.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_team_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, pos);",
+          "rule": "Rotation defaults to 0 through the delegate chain.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_team_state"
+          ]
+        },
+        "cons": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, pos);",
+          "rule": "Cons defaults to null through the delegate chain.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_team_state"
+          ]
+        },
+        "chain": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, pos);",
+          "rule": "Delegate chain names from this overload down to spawn_cons.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_team_state"
+          ]
+        },
+        "delegate_op": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, pos);",
+          "rule": "Terminal spawn_cons descriptor op.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_team_state"
+          ]
+        },
+        "pos": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, pos);",
+          "rule": "Position identity carried through.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_team_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionTeamProof",
+      "rule": "Source-backed UnitType.spawn(Position, Team) state."
+    },
+    "source_unit_type_create_icons_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_create_icons_state",
+      "source_slice": "N2800",
+      "keys": {
+        "type_desc": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(constructor == null) throw new IllegalArgumentException(\"No constructor set up for unit '\" + name + \"', add this argument to your units field: `constructor = UnitEntity::create`\");",
+          "rule": "Type descriptor: name, constructor_present, outlines, outline flags/color/radius, leg-base, segments, mod name, sample kinds, tread rects/frames/pull offset/size.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_icons_state"
+          ]
+        },
+        "packer": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        super.createIcons(packer);",
+          "rule": "MultiPacker identity forwarded to super and every packer leg.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_icons_state"
+          ]
+        },
+        "sample": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        sample = constructor.get();",
+          "rule": "constructor.get() callee result assigned to sample.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_icons_state"
+          ]
+        },
+        "to_outline": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        getRegionsToOutline(toOutline);",
+          "rule": "getRegionsToOutline results: is_atlas, name, outline_exists per region.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_icons_state"
+          ]
+        },
+        "outline_targets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Seq<TextureRegion> outlineSeq = Seq.with(region, jointRegion, footRegion, baseJointRegion, legRegion, treadRegion);",
+          "rule": "The six outlineSeq regions: name, found, is_region identity flag.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_icons_state"
+          ]
+        },
+        "leg_base_target": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                outlineSeq.add(legBaseRegion);",
+          "rule": "legBaseRegion descriptor appended only when the atlas has <name>-leg-base.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_icons_state"
+          ]
+        },
+        "weapons": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            for(Weapon weapon : weapons){",
+          "rule": "Weapon descriptors: name, top, outlined, parts_under, region_name.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_icons_state"
+          ]
+        },
+        "tread_pixels": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                Pixmap slice = pix.crop((int)(treadRect.x + pix.width/2f), (int)(treadRect.y + pix.height/2f), 1, (int)treadRect.height);",
+          "rule": "Tread pixmap raw pixels as rows for the 1-wide slice crop.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_icons_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeCreateIconsProof",
+      "rule": "Source-backed UnitType.createIcons(MultiPacker) state."
+    },
+    "source_unit_type_create_icons_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_create_icons_state",
+      "source_slice": "N2800",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        super.createIcons(packer);",
+          "rule": "Descriptor ops in Java order: super, constructor, outlines, weapons, treads.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_icons_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(constructor == null) throw new IllegalArgumentException(\"No constructor set up for unit '\" + name + \"', add this argument to your units field: `constructor = UnitEntity::create`\");",
+          "rule": "True only for the null-constructor IllegalArgumentException.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_icons_state"
+          ]
+        },
+        "message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(constructor == null) throw new IllegalArgumentException(\"No constructor set up for unit '\" + name + \"', add this argument to your units field: `constructor = UnitEntity::create`\");",
+          "rule": "Exact exception message or null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_icons_state"
+          ]
+        },
+        "sample": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        sample = constructor.get();",
+          "rule": "Sample identity after constructor.get(), null when it threw.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_icons_state"
+          ]
+        },
+        "tread_frames": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                    packer.add(PageType.main, name + \"-treads\" + r + \"-\" + i, frame);",
+          "rule": "Computed tread frame pixel columns in packer-add order.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_icons_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeCreateIconsProof",
+      "rule": "Source-backed UnitType.createIcons(MultiPacker) state."
     }
   },
   "version": 1

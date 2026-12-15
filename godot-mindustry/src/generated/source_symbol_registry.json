@@ -310121,6 +310121,1014 @@
         "test_reference_graph_and_actual_c08_unlockable_content_create_icons"
       ],
       "runtime_proof": "/root/C08UnlockableContentCreateIconsProof"
+    },
+    "source_planet_reload_mesh_async_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_reload_mesh_async_state",
+      "godot_symbol": "source_planet_reload_mesh_async_state_input.headless",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.reloadMeshAsync()",
+      "java_expr": "        if(headless) return;",
+      "rule": "Headless flag: returns before submitting anything.",
+      "tests": [
+        "test_c08_planet_reload_mesh_async_registration",
+        "test_all_c08_planet_reload_mesh_async_input_evidence_is_exact",
+        "test_planet_reload_mesh_async_state",
+        "test_reference_graph_and_actual_c08_planet_reload_mesh_async"
+      ],
+      "runtime_proof": "/root/C08PlanetReloadMeshAsyncProof"
+    },
+    "source_planet_reload_mesh_async_state_input.mesh": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_reload_mesh_async_state",
+      "godot_symbol": "source_planet_reload_mesh_async_state_input.mesh",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.reloadMeshAsync()",
+      "java_expr": "                if(mesh != null){",
+      "rule": "Current mesh identity, disposed inside the posted runnable only when present.",
+      "tests": [
+        "test_c08_planet_reload_mesh_async_registration",
+        "test_all_c08_planet_reload_mesh_async_input_evidence_is_exact",
+        "test_planet_reload_mesh_async_state",
+        "test_reference_graph_and_actual_c08_planet_reload_mesh_async"
+      ],
+      "runtime_proof": "/root/C08PlanetReloadMeshAsyncProof"
+    },
+    "source_planet_reload_mesh_async_state_input.new_mesh": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_reload_mesh_async_state",
+      "godot_symbol": "source_planet_reload_mesh_async_state_input.new_mesh",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.reloadMeshAsync()",
+      "java_expr": "            var newMesh = meshLoader.get();",
+      "rule": "meshLoader.get() callee result computed on the executor thread.",
+      "tests": [
+        "test_c08_planet_reload_mesh_async_registration",
+        "test_all_c08_planet_reload_mesh_async_input_evidence_is_exact",
+        "test_planet_reload_mesh_async_state",
+        "test_reference_graph_and_actual_c08_planet_reload_mesh_async"
+      ],
+      "runtime_proof": "/root/C08PlanetReloadMeshAsyncProof"
+    },
+    "source_planet_reload_mesh_async_state_result.mesh": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_reload_mesh_async_state",
+      "godot_symbol": "source_planet_reload_mesh_async_state_result.mesh",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.reloadMeshAsync()",
+      "java_expr": "                mesh = newMesh;",
+      "rule": "Mesh after the posted runnable: the loader result by identity, or the old mesh when headless.",
+      "tests": [
+        "test_c08_planet_reload_mesh_async_registration",
+        "test_all_c08_planet_reload_mesh_async_input_evidence_is_exact",
+        "test_planet_reload_mesh_async_state",
+        "test_reference_graph_and_actual_c08_planet_reload_mesh_async"
+      ],
+      "runtime_proof": "/root/C08PlanetReloadMeshAsyncProof"
+    },
+    "source_planet_reload_mesh_async_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_reload_mesh_async_state",
+      "godot_symbol": "source_planet_reload_mesh_async_state_result.ops",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.reloadMeshAsync()",
+      "java_expr": "        mainExecutor.submit(() -> {",
+      "rule": "Descriptor ops in Java order: submit, loader get, app post, optional dispose, assign.",
+      "tests": [
+        "test_c08_planet_reload_mesh_async_registration",
+        "test_all_c08_planet_reload_mesh_async_input_evidence_is_exact",
+        "test_planet_reload_mesh_async_state",
+        "test_reference_graph_and_actual_c08_planet_reload_mesh_async"
+      ],
+      "runtime_proof": "/root/C08PlanetReloadMeshAsyncProof"
+    },
+    "source_planet_init_state_input.tech_tree": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_init_state",
+      "godot_symbol": "source_planet_init_state_input.tech_tree",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.init()",
+      "java_expr": "        if(techTree == null){",
+      "rule": "Current techTree identity; null triggers the roots find.",
+      "tests": [
+        "test_c08_planet_init_registration",
+        "test_all_c08_planet_init_input_evidence_is_exact",
+        "test_planet_init_state",
+        "test_reference_graph_and_actual_c08_planet_init"
+      ],
+      "runtime_proof": "/root/C08PlanetInitProof"
+    },
+    "source_planet_init_state_input.found_tech_tree": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_init_state",
+      "godot_symbol": "source_planet_init_state_input.found_tech_tree",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.init()",
+      "java_expr": "            techTree = TechTree.roots.find(n -> n.planet == this);",
+      "rule": "TechTree.roots.find callee result, may itself be null.",
+      "tests": [
+        "test_c08_planet_init_registration",
+        "test_all_c08_planet_init_input_evidence_is_exact",
+        "test_planet_init_state",
+        "test_reference_graph_and_actual_c08_planet_init"
+      ],
+      "runtime_proof": "/root/C08PlanetInitProof"
+    },
+    "source_planet_init_state_input.auto_assign_planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_init_state",
+      "godot_symbol": "source_planet_init_state_input.auto_assign_planet",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.init()",
+      "java_expr": "        if(techTree != null && autoAssignPlanet){",
+      "rule": "autoAssignPlanet flag gating the database tab and planet registration.",
+      "tests": [
+        "test_c08_planet_init_registration",
+        "test_all_c08_planet_init_input_evidence_is_exact",
+        "test_planet_init_state",
+        "test_reference_graph_and_actual_c08_planet_init"
+      ],
+      "runtime_proof": "/root/C08PlanetInitProof"
+    },
+    "source_planet_init_state_input.sectors": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_init_state",
+      "godot_symbol": "source_planet_init_state_input.sectors",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.init()",
+      "java_expr": "        for(Sector sector : sectors){",
+      "rule": "Sector identities in Seq order for loadInfo and generateSector.",
+      "tests": [
+        "test_c08_planet_init_registration",
+        "test_all_c08_planet_init_input_evidence_is_exact",
+        "test_planet_init_state",
+        "test_reference_graph_and_actual_c08_planet_init"
+      ],
+      "runtime_proof": "/root/C08PlanetInitProof"
+    },
+    "source_planet_init_state_input.generator_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_init_state",
+      "godot_symbol": "source_planet_init_state_input.generator_present",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.init()",
+      "java_expr": "        if(generator != null){",
+      "rule": "Whether a generator is set; gates generateSector loop and updateBaseCoverage.",
+      "tests": [
+        "test_c08_planet_init_registration",
+        "test_all_c08_planet_init_input_evidence_is_exact",
+        "test_planet_init_state",
+        "test_reference_graph_and_actual_c08_planet_init"
+      ],
+      "runtime_proof": "/root/C08PlanetInitProof"
+    },
+    "source_planet_init_state_input.clip_radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_init_state",
+      "godot_symbol": "source_planet_init_state_input.clip_radius",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.init()",
+      "java_expr": "        clipRadius = Math.max(clipRadius, radius + atmosphereRadOut + 0.5f);",
+      "rule": "Current clipRadius, only ever raised by the max.",
+      "tests": [
+        "test_c08_planet_init_registration",
+        "test_all_c08_planet_init_input_evidence_is_exact",
+        "test_planet_init_state",
+        "test_reference_graph_and_actual_c08_planet_init"
+      ],
+      "runtime_proof": "/root/C08PlanetInitProof"
+    },
+    "source_planet_init_state_input.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_init_state",
+      "godot_symbol": "source_planet_init_state_input.radius",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.init()",
+      "java_expr": "        clipRadius = Math.max(clipRadius, radius + atmosphereRadOut + 0.5f);",
+      "rule": "Planet radius feeding the clip radius floor.",
+      "tests": [
+        "test_c08_planet_init_registration",
+        "test_all_c08_planet_init_input_evidence_is_exact",
+        "test_planet_init_state",
+        "test_reference_graph_and_actual_c08_planet_init"
+      ],
+      "runtime_proof": "/root/C08PlanetInitProof"
+    },
+    "source_planet_init_state_input.atmosphere_rad_out": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_init_state",
+      "godot_symbol": "source_planet_init_state_input.atmosphere_rad_out",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.init()",
+      "java_expr": "        clipRadius = Math.max(clipRadius, radius + atmosphereRadOut + 0.5f);",
+      "rule": "Atmosphere outer radius feeding the clip radius floor.",
+      "tests": [
+        "test_c08_planet_init_registration",
+        "test_all_c08_planet_init_input_evidence_is_exact",
+        "test_planet_init_state",
+        "test_reference_graph_and_actual_c08_planet_init"
+      ],
+      "runtime_proof": "/root/C08PlanetInitProof"
+    },
+    "source_planet_init_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_init_state",
+      "godot_symbol": "source_planet_init_state_result.ops",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.init()",
+      "java_expr": "        applyDefaultRules(campaignRules);",
+      "rule": "Descriptor ops in Java order: rules, stats, tech tree, sectors, generator.",
+      "tests": [
+        "test_c08_planet_init_registration",
+        "test_all_c08_planet_init_input_evidence_is_exact",
+        "test_planet_init_state",
+        "test_reference_graph_and_actual_c08_planet_init"
+      ],
+      "runtime_proof": "/root/C08PlanetInitProof"
+    },
+    "source_planet_init_state_result.tech_tree": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_init_state",
+      "godot_symbol": "source_planet_init_state_result.tech_tree",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.init()",
+      "java_expr": "            techTree = TechTree.roots.find(n -> n.planet == this);",
+      "rule": "Tech tree after init: preset, found, or still null.",
+      "tests": [
+        "test_c08_planet_init_registration",
+        "test_all_c08_planet_init_input_evidence_is_exact",
+        "test_planet_init_state",
+        "test_reference_graph_and_actual_c08_planet_init"
+      ],
+      "runtime_proof": "/root/C08PlanetInitProof"
+    },
+    "source_planet_init_state_result.clip_radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_init_state",
+      "godot_symbol": "source_planet_init_state_result.clip_radius",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.init()",
+      "java_expr": "        clipRadius = Math.max(clipRadius, radius + atmosphereRadOut + 0.5f);",
+      "rule": "max(clipRadius, radius + atmosphereRadOut + 0.5).",
+      "tests": [
+        "test_c08_planet_init_registration",
+        "test_all_c08_planet_init_input_evidence_is_exact",
+        "test_planet_init_state",
+        "test_reference_graph_and_actual_c08_planet_init"
+      ],
+      "runtime_proof": "/root/C08PlanetInitProof"
+    },
+    "source_planet_get_data_state_input.load_planet_data": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_data_state",
+      "godot_symbol": "source_planet_get_data_state_input.load_planet_data",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getData()",
+      "java_expr": "        if(loadPlanetData && data == null){",
+      "rule": "loadPlanetData flag; false returns data untouched.",
+      "tests": [
+        "test_c08_planet_get_data_registration",
+        "test_all_c08_planet_get_data_input_evidence_is_exact",
+        "test_planet_get_data_state",
+        "test_reference_graph_and_actual_c08_planet_get_data"
+      ],
+      "runtime_proof": "/root/C08PlanetGetDataProof"
+    },
+    "source_planet_get_data_state_input.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_data_state",
+      "godot_symbol": "source_planet_get_data_state_input.data",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getData()",
+      "java_expr": "        if(loadPlanetData && data == null){",
+      "rule": "Cached PlanetData identity; non-null skips the file entirely.",
+      "tests": [
+        "test_c08_planet_get_data_registration",
+        "test_all_c08_planet_get_data_input_evidence_is_exact",
+        "test_planet_get_data_state",
+        "test_reference_graph_and_actual_c08_planet_get_data"
+      ],
+      "runtime_proof": "/root/C08PlanetGetDataProof"
+    },
+    "source_planet_get_data_state_input.planet_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_data_state",
+      "godot_symbol": "source_planet_get_data_state_input.planet_name",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getData()",
+      "java_expr": "            Fi file = tree.get(\"planets/\" + name + \".json\");",
+      "rule": "Planet name building the planets/<name>.json path.",
+      "tests": [
+        "test_c08_planet_get_data_registration",
+        "test_all_c08_planet_get_data_input_evidence_is_exact",
+        "test_planet_get_data_state",
+        "test_reference_graph_and_actual_c08_planet_get_data"
+      ],
+      "runtime_proof": "/root/C08PlanetGetDataProof"
+    },
+    "source_planet_get_data_state_input.file_exists": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_data_state",
+      "godot_symbol": "source_planet_get_data_state_input.file_exists",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getData()",
+      "java_expr": "            if(file.exists()){",
+      "rule": "Whether the data file exists in the tree.",
+      "tests": [
+        "test_c08_planet_get_data_registration",
+        "test_all_c08_planet_get_data_input_evidence_is_exact",
+        "test_planet_get_data_state",
+        "test_reference_graph_and_actual_c08_planet_get_data"
+      ],
+      "runtime_proof": "/root/C08PlanetGetDataProof"
+    },
+    "source_planet_get_data_state_input.parsed_data": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_data_state",
+      "godot_symbol": "source_planet_get_data_state_input.parsed_data",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getData()",
+      "java_expr": "                data = JsonIO.read(PlanetData.class, file.readString());",
+      "rule": "JsonIO.read callee result with attack_sectors, assigned only when the file exists.",
+      "tests": [
+        "test_c08_planet_get_data_registration",
+        "test_all_c08_planet_get_data_input_evidence_is_exact",
+        "test_planet_get_data_state",
+        "test_reference_graph_and_actual_c08_planet_get_data"
+      ],
+      "runtime_proof": "/root/C08PlanetGetDataProof"
+    },
+    "source_planet_get_data_state_input.sectors_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_data_state",
+      "godot_symbol": "source_planet_get_data_state_input.sectors_size",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getData()",
+      "java_expr": "                if(i >= 0 && i < sectors.size){",
+      "rule": "Sector count bounding attack sector indices.",
+      "tests": [
+        "test_c08_planet_get_data_registration",
+        "test_all_c08_planet_get_data_input_evidence_is_exact",
+        "test_planet_get_data_state",
+        "test_reference_graph_and_actual_c08_planet_get_data"
+      ],
+      "runtime_proof": "/root/C08PlanetGetDataProof"
+    },
+    "source_planet_get_data_state_result.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_data_state",
+      "godot_symbol": "source_planet_get_data_state_result.data",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getData()",
+      "java_expr": "        return data;",
+      "rule": "PlanetData after the call: cached, parsed, or still null.",
+      "tests": [
+        "test_c08_planet_get_data_registration",
+        "test_all_c08_planet_get_data_input_evidence_is_exact",
+        "test_planet_get_data_state",
+        "test_reference_graph_and_actual_c08_planet_get_data"
+      ],
+      "runtime_proof": "/root/C08PlanetGetDataProof"
+    },
+    "source_planet_get_data_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_data_state",
+      "godot_symbol": "source_planet_get_data_state_result.ops",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getData()",
+      "java_expr": "            Fi file = tree.get(\"planets/\" + name + \".json\");",
+      "rule": "Descriptor ops: tree get, optional readString/JsonIO read, per-sector marks.",
+      "tests": [
+        "test_c08_planet_get_data_registration",
+        "test_all_c08_planet_get_data_input_evidence_is_exact",
+        "test_planet_get_data_state",
+        "test_reference_graph_and_actual_c08_planet_get_data"
+      ],
+      "runtime_proof": "/root/C08PlanetGetDataProof"
+    },
+    "source_planet_get_data_state_result.file_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_data_state",
+      "godot_symbol": "source_planet_get_data_state_result.file_path",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getData()",
+      "java_expr": "            Fi file = tree.get(\"planets/\" + name + \".json\");",
+      "rule": "planets/<name>.json when the lookup ran, else null.",
+      "tests": [
+        "test_c08_planet_get_data_registration",
+        "test_all_c08_planet_get_data_input_evidence_is_exact",
+        "test_planet_get_data_state",
+        "test_reference_graph_and_actual_c08_planet_get_data"
+      ],
+      "runtime_proof": "/root/C08PlanetGetDataProof"
+    },
+    "source_planet_get_data_state_result.enemy_base_sectors": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_data_state",
+      "godot_symbol": "source_planet_get_data_state_result.enemy_base_sectors",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getData()",
+      "java_expr": "                    sectors.get(i).generateEnemyBase = true;",
+      "rule": "In-bounds attack sector indices marked generateEnemyBase, duplicates kept.",
+      "tests": [
+        "test_c08_planet_get_data_registration",
+        "test_all_c08_planet_get_data_input_evidence_is_exact",
+        "test_planet_get_data_state",
+        "test_reference_graph_and_actual_c08_planet_get_data"
+      ],
+      "runtime_proof": "/root/C08PlanetGetDataProof"
+    },
+    "source_unit_type_spawn_cons_state_input.type_desc": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_cons_state",
+      "godot_symbol": "source_unit_type_spawn_cons_state_input.type_desc",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float, Cons<Unit>)",
+      "java_expr": "        Unit out = create(team);",
+      "rule": "Type descriptor: segment_units, segment_spacing, segment_unit, segment_end_unit identities.",
+      "tests": [
+        "test_c08_unit_type_spawn_cons_registration",
+        "test_all_c08_unit_type_spawn_cons_input_evidence_is_exact",
+        "test_unit_type_spawn_cons_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_cons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnConsProof"
+    },
+    "source_unit_type_spawn_cons_state_input.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_cons_state",
+      "godot_symbol": "source_unit_type_spawn_cons_state_input.team",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float, Cons<Unit>)",
+      "java_expr": "        Unit out = create(team);",
+      "rule": "Team identity passed to every create.",
+      "tests": [
+        "test_c08_unit_type_spawn_cons_registration",
+        "test_all_c08_unit_type_spawn_cons_input_evidence_is_exact",
+        "test_unit_type_spawn_cons_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_cons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnConsProof"
+    },
+    "source_unit_type_spawn_cons_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_cons_state",
+      "godot_symbol": "source_unit_type_spawn_cons_state_input.x",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float, Cons<Unit>)",
+      "java_expr": "        out.set(x + offsetX, y + offsetY);",
+      "rule": "Spawn x before the segment offset.",
+      "tests": [
+        "test_c08_unit_type_spawn_cons_registration",
+        "test_all_c08_unit_type_spawn_cons_input_evidence_is_exact",
+        "test_unit_type_spawn_cons_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_cons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnConsProof"
+    },
+    "source_unit_type_spawn_cons_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_cons_state",
+      "godot_symbol": "source_unit_type_spawn_cons_state_input.y",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float, Cons<Unit>)",
+      "java_expr": "        out.set(x + offsetX, y + offsetY);",
+      "rule": "Spawn y before the segment offset.",
+      "tests": [
+        "test_c08_unit_type_spawn_cons_registration",
+        "test_all_c08_unit_type_spawn_cons_input_evidence_is_exact",
+        "test_unit_type_spawn_cons_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_cons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnConsProof"
+    },
+    "source_unit_type_spawn_cons_state_input.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_cons_state",
+      "godot_symbol": "source_unit_type_spawn_cons_state_input.rotation",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float, Cons<Unit>)",
+      "java_expr": "        out.rotation = rotation;",
+      "rule": "Rotation in degrees for trns and every unit.",
+      "tests": [
+        "test_c08_unit_type_spawn_cons_registration",
+        "test_all_c08_unit_type_spawn_cons_input_evidence_is_exact",
+        "test_unit_type_spawn_cons_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_cons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnConsProof"
+    },
+    "source_unit_type_spawn_cons_state_input.cons": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_cons_state",
+      "godot_symbol": "source_unit_type_spawn_cons_state_input.cons",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float, Cons<Unit>)",
+      "java_expr": "        if(cons != null) cons.get(out);",
+      "rule": "Cons callback identity or null; called for out and each segment.",
+      "tests": [
+        "test_c08_unit_type_spawn_cons_registration",
+        "test_all_c08_unit_type_spawn_cons_input_evidence_is_exact",
+        "test_unit_type_spawn_cons_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_cons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnConsProof"
+    },
+    "source_unit_type_spawn_cons_state_input.sample_is_segmentc": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_cons_state",
+      "godot_symbol": "source_unit_type_spawn_cons_state_input.sample_is_segmentc",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float, Cons<Unit>)",
+      "java_expr": "        if(segmentUnits > 1 && sample instanceof Segmentc){",
+      "rule": "sample instanceof Segmentc gates only the offset computation.",
+      "tests": [
+        "test_c08_unit_type_spawn_cons_registration",
+        "test_all_c08_unit_type_spawn_cons_input_evidence_is_exact",
+        "test_unit_type_spawn_cons_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_cons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnConsProof"
+    },
+    "source_unit_type_spawn_cons_state_input.out_is_segmentc": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_cons_state",
+      "godot_symbol": "source_unit_type_spawn_cons_state_input.out_is_segmentc",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float, Cons<Unit>)",
+      "java_expr": "        if(segmentUnits > 1 && out instanceof Segmentc){",
+      "rule": "out instanceof Segmentc gates only the segment chain.",
+      "tests": [
+        "test_c08_unit_type_spawn_cons_registration",
+        "test_all_c08_unit_type_spawn_cons_input_evidence_is_exact",
+        "test_unit_type_spawn_cons_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_cons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnConsProof"
+    },
+    "source_unit_type_spawn_cons_state_input.units": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_cons_state",
+      "godot_symbol": "source_unit_type_spawn_cons_state_input.units",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float, Cons<Unit>)",
+      "java_expr": "                Unit next = type.create(team);",
+      "rule": "Precomputed created unit dicts: out first, then one per segment iteration.",
+      "tests": [
+        "test_c08_unit_type_spawn_cons_registration",
+        "test_all_c08_unit_type_spawn_cons_input_evidence_is_exact",
+        "test_unit_type_spawn_cons_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_cons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnConsProof"
+    },
+    "source_unit_type_spawn_cons_state_result.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_cons_state",
+      "godot_symbol": "source_unit_type_spawn_cons_state_result.unit",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float, Cons<Unit>)",
+      "java_expr": "        return out;",
+      "rule": "The head unit dict with type, team, position and rotation set.",
+      "tests": [
+        "test_c08_unit_type_spawn_cons_registration",
+        "test_all_c08_unit_type_spawn_cons_input_evidence_is_exact",
+        "test_unit_type_spawn_cons_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_cons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnConsProof"
+    },
+    "source_unit_type_spawn_cons_state_result.units": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_cons_state",
+      "godot_symbol": "source_unit_type_spawn_cons_state_result.units",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float, Cons<Unit>)",
+      "java_expr": "                ((Segmentc)last).addChild(next);",
+      "rule": "All spawned unit dicts in spawn order (segmentUnits + 1 when chained).",
+      "tests": [
+        "test_c08_unit_type_spawn_cons_registration",
+        "test_all_c08_unit_type_spawn_cons_input_evidence_is_exact",
+        "test_unit_type_spawn_cons_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_cons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnConsProof"
+    },
+    "source_unit_type_spawn_cons_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_cons_state",
+      "godot_symbol": "source_unit_type_spawn_cons_state_result.ops",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float, Cons<Unit>)",
+      "java_expr": "        out.add();",
+      "rule": "Descriptor ops in Java order: create, set, add, cons, chain legs.",
+      "tests": [
+        "test_c08_unit_type_spawn_cons_registration",
+        "test_all_c08_unit_type_spawn_cons_input_evidence_is_exact",
+        "test_unit_type_spawn_cons_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_cons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnConsProof"
+    },
+    "source_unit_type_spawn_cons_state_result.offset_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_cons_state",
+      "godot_symbol": "source_unit_type_spawn_cons_state_result.offset_x",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float, Cons<Unit>)",
+      "java_expr": "            offsetX = Tmp.v1.x;",
+      "rule": "trns(rotation, segmentSpacing * segmentUnits / 2).x or 0.",
+      "tests": [
+        "test_c08_unit_type_spawn_cons_registration",
+        "test_all_c08_unit_type_spawn_cons_input_evidence_is_exact",
+        "test_unit_type_spawn_cons_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_cons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnConsProof"
+    },
+    "source_unit_type_spawn_cons_state_result.offset_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_cons_state",
+      "godot_symbol": "source_unit_type_spawn_cons_state_result.offset_y",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float, Cons<Unit>)",
+      "java_expr": "            offsetY = Tmp.v1.y;",
+      "rule": "trns(rotation, segmentSpacing * segmentUnits / 2).y or 0.",
+      "tests": [
+        "test_c08_unit_type_spawn_cons_registration",
+        "test_all_c08_unit_type_spawn_cons_input_evidence_is_exact",
+        "test_unit_type_spawn_cons_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_cons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnConsProof"
+    },
+    "source_unit_type_spawn_position_team_state_input.pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_team_state",
+      "godot_symbol": "source_unit_type_spawn_position_team_state_input.pos",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position, Team)",
+      "java_expr": "        return spawn(team, pos);",
+      "rule": "Position descriptor with x/y read by the delegate.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_team_registration",
+        "test_all_c08_unit_type_spawn_position_team_input_evidence_is_exact",
+        "test_unit_type_spawn_position_team_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position_team"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionTeamProof"
+    },
+    "source_unit_type_spawn_position_team_state_input.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_team_state",
+      "godot_symbol": "source_unit_type_spawn_position_team_state_input.team",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position, Team)",
+      "java_expr": "        return spawn(team, pos);",
+      "rule": "Team identity forwarded as the first delegate argument.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_team_registration",
+        "test_all_c08_unit_type_spawn_position_team_input_evidence_is_exact",
+        "test_unit_type_spawn_position_team_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position_team"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionTeamProof"
+    },
+    "source_unit_type_spawn_position_team_state_result.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_team_state",
+      "godot_symbol": "source_unit_type_spawn_position_team_state_result.team",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position, Team)",
+      "java_expr": "        return spawn(team, pos);",
+      "rule": "Team after delegation.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_team_registration",
+        "test_all_c08_unit_type_spawn_position_team_input_evidence_is_exact",
+        "test_unit_type_spawn_position_team_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position_team"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionTeamProof"
+    },
+    "source_unit_type_spawn_position_team_state_result.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_team_state",
+      "godot_symbol": "source_unit_type_spawn_position_team_state_result.x",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position, Team)",
+      "java_expr": "        return spawn(team, pos);",
+      "rule": "pos x after delegation.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_team_registration",
+        "test_all_c08_unit_type_spawn_position_team_input_evidence_is_exact",
+        "test_unit_type_spawn_position_team_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position_team"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionTeamProof"
+    },
+    "source_unit_type_spawn_position_team_state_result.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_team_state",
+      "godot_symbol": "source_unit_type_spawn_position_team_state_result.y",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position, Team)",
+      "java_expr": "        return spawn(team, pos);",
+      "rule": "pos y after delegation.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_team_registration",
+        "test_all_c08_unit_type_spawn_position_team_input_evidence_is_exact",
+        "test_unit_type_spawn_position_team_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position_team"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionTeamProof"
+    },
+    "source_unit_type_spawn_position_team_state_result.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_team_state",
+      "godot_symbol": "source_unit_type_spawn_position_team_state_result.rotation",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position, Team)",
+      "java_expr": "        return spawn(team, pos);",
+      "rule": "Rotation defaults to 0 through the delegate chain.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_team_registration",
+        "test_all_c08_unit_type_spawn_position_team_input_evidence_is_exact",
+        "test_unit_type_spawn_position_team_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position_team"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionTeamProof"
+    },
+    "source_unit_type_spawn_position_team_state_result.cons": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_team_state",
+      "godot_symbol": "source_unit_type_spawn_position_team_state_result.cons",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position, Team)",
+      "java_expr": "        return spawn(team, pos);",
+      "rule": "Cons defaults to null through the delegate chain.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_team_registration",
+        "test_all_c08_unit_type_spawn_position_team_input_evidence_is_exact",
+        "test_unit_type_spawn_position_team_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position_team"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionTeamProof"
+    },
+    "source_unit_type_spawn_position_team_state_result.chain": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_team_state",
+      "godot_symbol": "source_unit_type_spawn_position_team_state_result.chain",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position, Team)",
+      "java_expr": "        return spawn(team, pos);",
+      "rule": "Delegate chain names from this overload down to spawn_cons.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_team_registration",
+        "test_all_c08_unit_type_spawn_position_team_input_evidence_is_exact",
+        "test_unit_type_spawn_position_team_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position_team"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionTeamProof"
+    },
+    "source_unit_type_spawn_position_team_state_result.delegate_op": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_team_state",
+      "godot_symbol": "source_unit_type_spawn_position_team_state_result.delegate_op",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position, Team)",
+      "java_expr": "        return spawn(team, pos);",
+      "rule": "Terminal spawn_cons descriptor op.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_team_registration",
+        "test_all_c08_unit_type_spawn_position_team_input_evidence_is_exact",
+        "test_unit_type_spawn_position_team_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position_team"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionTeamProof"
+    },
+    "source_unit_type_spawn_position_team_state_result.pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_team_state",
+      "godot_symbol": "source_unit_type_spawn_position_team_state_result.pos",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position, Team)",
+      "java_expr": "        return spawn(team, pos);",
+      "rule": "Position identity carried through.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_team_registration",
+        "test_all_c08_unit_type_spawn_position_team_input_evidence_is_exact",
+        "test_unit_type_spawn_position_team_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position_team"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionTeamProof"
+    },
+    "source_unit_type_create_icons_state_input.type_desc": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_icons_state",
+      "godot_symbol": "source_unit_type_create_icons_state_input.type_desc",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.createIcons(MultiPacker)",
+      "java_expr": "        if(constructor == null) throw new IllegalArgumentException(\"No constructor set up for unit '\" + name + \"', add this argument to your units field: `constructor = UnitEntity::create`\");",
+      "rule": "Type descriptor: name, constructor_present, outlines, outline flags/color/radius, leg-base, segments, mod name, sample kinds, tread rects/frames/pull offset/size.",
+      "tests": [
+        "test_c08_unit_type_create_icons_registration",
+        "test_all_c08_unit_type_create_icons_input_evidence_is_exact",
+        "test_unit_type_create_icons_state",
+        "test_reference_graph_and_actual_c08_unit_type_create_icons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateIconsProof"
+    },
+    "source_unit_type_create_icons_state_input.packer": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_icons_state",
+      "godot_symbol": "source_unit_type_create_icons_state_input.packer",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.createIcons(MultiPacker)",
+      "java_expr": "        super.createIcons(packer);",
+      "rule": "MultiPacker identity forwarded to super and every packer leg.",
+      "tests": [
+        "test_c08_unit_type_create_icons_registration",
+        "test_all_c08_unit_type_create_icons_input_evidence_is_exact",
+        "test_unit_type_create_icons_state",
+        "test_reference_graph_and_actual_c08_unit_type_create_icons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateIconsProof"
+    },
+    "source_unit_type_create_icons_state_input.sample": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_icons_state",
+      "godot_symbol": "source_unit_type_create_icons_state_input.sample",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.createIcons(MultiPacker)",
+      "java_expr": "        sample = constructor.get();",
+      "rule": "constructor.get() callee result assigned to sample.",
+      "tests": [
+        "test_c08_unit_type_create_icons_registration",
+        "test_all_c08_unit_type_create_icons_input_evidence_is_exact",
+        "test_unit_type_create_icons_state",
+        "test_reference_graph_and_actual_c08_unit_type_create_icons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateIconsProof"
+    },
+    "source_unit_type_create_icons_state_input.to_outline": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_icons_state",
+      "godot_symbol": "source_unit_type_create_icons_state_input.to_outline",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.createIcons(MultiPacker)",
+      "java_expr": "        getRegionsToOutline(toOutline);",
+      "rule": "getRegionsToOutline results: is_atlas, name, outline_exists per region.",
+      "tests": [
+        "test_c08_unit_type_create_icons_registration",
+        "test_all_c08_unit_type_create_icons_input_evidence_is_exact",
+        "test_unit_type_create_icons_state",
+        "test_reference_graph_and_actual_c08_unit_type_create_icons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateIconsProof"
+    },
+    "source_unit_type_create_icons_state_input.outline_targets": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_icons_state",
+      "godot_symbol": "source_unit_type_create_icons_state_input.outline_targets",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.createIcons(MultiPacker)",
+      "java_expr": "            Seq<TextureRegion> outlineSeq = Seq.with(region, jointRegion, footRegion, baseJointRegion, legRegion, treadRegion);",
+      "rule": "The six outlineSeq regions: name, found, is_region identity flag.",
+      "tests": [
+        "test_c08_unit_type_create_icons_registration",
+        "test_all_c08_unit_type_create_icons_input_evidence_is_exact",
+        "test_unit_type_create_icons_state",
+        "test_reference_graph_and_actual_c08_unit_type_create_icons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateIconsProof"
+    },
+    "source_unit_type_create_icons_state_input.leg_base_target": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_icons_state",
+      "godot_symbol": "source_unit_type_create_icons_state_input.leg_base_target",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.createIcons(MultiPacker)",
+      "java_expr": "                outlineSeq.add(legBaseRegion);",
+      "rule": "legBaseRegion descriptor appended only when the atlas has <name>-leg-base.",
+      "tests": [
+        "test_c08_unit_type_create_icons_registration",
+        "test_all_c08_unit_type_create_icons_input_evidence_is_exact",
+        "test_unit_type_create_icons_state",
+        "test_reference_graph_and_actual_c08_unit_type_create_icons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateIconsProof"
+    },
+    "source_unit_type_create_icons_state_input.weapons": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_icons_state",
+      "godot_symbol": "source_unit_type_create_icons_state_input.weapons",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.createIcons(MultiPacker)",
+      "java_expr": "            for(Weapon weapon : weapons){",
+      "rule": "Weapon descriptors: name, top, outlined, parts_under, region_name.",
+      "tests": [
+        "test_c08_unit_type_create_icons_registration",
+        "test_all_c08_unit_type_create_icons_input_evidence_is_exact",
+        "test_unit_type_create_icons_state",
+        "test_reference_graph_and_actual_c08_unit_type_create_icons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateIconsProof"
+    },
+    "source_unit_type_create_icons_state_input.tread_pixels": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_icons_state",
+      "godot_symbol": "source_unit_type_create_icons_state_input.tread_pixels",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.createIcons(MultiPacker)",
+      "java_expr": "                Pixmap slice = pix.crop((int)(treadRect.x + pix.width/2f), (int)(treadRect.y + pix.height/2f), 1, (int)treadRect.height);",
+      "rule": "Tread pixmap raw pixels as rows for the 1-wide slice crop.",
+      "tests": [
+        "test_c08_unit_type_create_icons_registration",
+        "test_all_c08_unit_type_create_icons_input_evidence_is_exact",
+        "test_unit_type_create_icons_state",
+        "test_reference_graph_and_actual_c08_unit_type_create_icons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateIconsProof"
+    },
+    "source_unit_type_create_icons_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_icons_state",
+      "godot_symbol": "source_unit_type_create_icons_state_result.ops",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.createIcons(MultiPacker)",
+      "java_expr": "        super.createIcons(packer);",
+      "rule": "Descriptor ops in Java order: super, constructor, outlines, weapons, treads.",
+      "tests": [
+        "test_c08_unit_type_create_icons_registration",
+        "test_all_c08_unit_type_create_icons_input_evidence_is_exact",
+        "test_unit_type_create_icons_state",
+        "test_reference_graph_and_actual_c08_unit_type_create_icons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateIconsProof"
+    },
+    "source_unit_type_create_icons_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_icons_state",
+      "godot_symbol": "source_unit_type_create_icons_state_result.throws",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.createIcons(MultiPacker)",
+      "java_expr": "        if(constructor == null) throw new IllegalArgumentException(\"No constructor set up for unit '\" + name + \"', add this argument to your units field: `constructor = UnitEntity::create`\");",
+      "rule": "True only for the null-constructor IllegalArgumentException.",
+      "tests": [
+        "test_c08_unit_type_create_icons_registration",
+        "test_all_c08_unit_type_create_icons_input_evidence_is_exact",
+        "test_unit_type_create_icons_state",
+        "test_reference_graph_and_actual_c08_unit_type_create_icons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateIconsProof"
+    },
+    "source_unit_type_create_icons_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_icons_state",
+      "godot_symbol": "source_unit_type_create_icons_state_result.message",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.createIcons(MultiPacker)",
+      "java_expr": "        if(constructor == null) throw new IllegalArgumentException(\"No constructor set up for unit '\" + name + \"', add this argument to your units field: `constructor = UnitEntity::create`\");",
+      "rule": "Exact exception message or null.",
+      "tests": [
+        "test_c08_unit_type_create_icons_registration",
+        "test_all_c08_unit_type_create_icons_input_evidence_is_exact",
+        "test_unit_type_create_icons_state",
+        "test_reference_graph_and_actual_c08_unit_type_create_icons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateIconsProof"
+    },
+    "source_unit_type_create_icons_state_result.sample": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_icons_state",
+      "godot_symbol": "source_unit_type_create_icons_state_result.sample",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.createIcons(MultiPacker)",
+      "java_expr": "        sample = constructor.get();",
+      "rule": "Sample identity after constructor.get(), null when it threw.",
+      "tests": [
+        "test_c08_unit_type_create_icons_registration",
+        "test_all_c08_unit_type_create_icons_input_evidence_is_exact",
+        "test_unit_type_create_icons_state",
+        "test_reference_graph_and_actual_c08_unit_type_create_icons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateIconsProof"
+    },
+    "source_unit_type_create_icons_state_result.tread_frames": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_icons_state",
+      "godot_symbol": "source_unit_type_create_icons_state_result.tread_frames",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.createIcons(MultiPacker)",
+      "java_expr": "                    packer.add(PageType.main, name + \"-treads\" + r + \"-\" + i, frame);",
+      "rule": "Computed tread frame pixel columns in packer-add order.",
+      "tests": [
+        "test_c08_unit_type_create_icons_registration",
+        "test_all_c08_unit_type_create_icons_input_evidence_is_exact",
+        "test_unit_type_create_icons_state",
+        "test_reference_graph_and_actual_c08_unit_type_create_icons"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateIconsProof"
     }
   },
   "version": 1
