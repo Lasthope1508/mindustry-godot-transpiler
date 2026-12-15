@@ -41,6 +41,24 @@ static func source_ui_get_icon_state(name: String, icon_present: bool, icon: Str
 static func source_ui_get_icon_string_state(name: String, def: String, icon_present: bool, icon: String, fallback_icon: String) -> Dictionary:
 	return {"icon": icon if icon_present else fallback_icon}
 
+# UI.loadAnd(Runnable) (N2794, UI.java:288-290):
+# delegate to the text overload with the
+# verbatim default text; Runnable is a
+# descriptor token. Before loadAnd(String,
+# Runnable) (292) in Java order.
+static func source_ui_load_and_delegate_state(call: Variant) -> Dictionary:
+	return {"ops": [["load_and", "@loading", call]], "text": "@loading"}
+
+
+# UI.loadAnd(String, Runnable) (N2794,
+# UI.java:292-298): loadfrag show, then a
+# 7f run-task running the call and hiding
+# the fragment. Descriptor ops in Java
+# order. Before hasAnnouncement (616).
+static func source_ui_load_and_text_state(text: String, call: Variant) -> Dictionary:
+	return {"ops": [["loadfrag_show", text], ["run_task", 7.0], ["call_run", call], ["loadfrag_hide"]], "delay": 7.0}
+
+
 # UI.hasAnnouncement() (N2628, UI.java:616-617):
 #     public boolean hasAnnouncement(){
 #         return lastAnnouncement != null && lastAnnouncement.parent != null;

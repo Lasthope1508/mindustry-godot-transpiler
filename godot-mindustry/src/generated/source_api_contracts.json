@@ -140536,6 +140536,372 @@
       ],
       "runtime_proof": "/root/C08DataBundleLoaderLoadProof",
       "rule": "Source-backed DataBundleLoader.load(Seq<BundleAsset>) state."
+    },
+    "SourceUIState.source_ui_load_and_text_state": {
+      "status": "active",
+      "source_slice": "N2794",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.loadAnd(String, Runnable)",
+      "params": [
+        {
+          "name": "text",
+          "type": "String",
+          "schema": "source_ui_load_and_text_state_input.text"
+        },
+        {
+          "name": "call",
+          "type": "Variant",
+          "schema": "source_ui_load_and_text_state_input.call"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "delay"
+      ],
+      "tests": [
+        "test_c08_ui_load_and_text_registration",
+        "test_all_c08_ui_load_and_text_input_evidence_is_exact",
+        "test_ui_load_and_text_state",
+        "test_reference_graph_and_actual_c08_ui_load_and_text"
+      ],
+      "runtime_proof": "/root/C08UiLoadAndTextProof",
+      "rule": "Source-backed UI.loadAnd(String, Runnable) state."
+    },
+    "SourceMapObjectivesState.source_map_objective_validate_state": {
+      "status": "active",
+      "source_slice": "N2794",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjective.validate()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_map_objective_validate_registration",
+        "test_all_c08_map_objective_validate_input_evidence_is_exact",
+        "test_map_objective_validate_state",
+        "test_reference_graph_and_actual_c08_map_objective_validate"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveValidateProof",
+      "rule": "Source-backed MapObjective.validate() state."
+    },
+    "SourceUIState.source_ui_load_and_delegate_state": {
+      "status": "active",
+      "source_slice": "N2794",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "source_method": "UI.loadAnd(Runnable)",
+      "params": [
+        {
+          "name": "call",
+          "type": "Variant",
+          "schema": "source_ui_load_and_delegate_state_input.call"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "text"
+      ],
+      "tests": [
+        "test_c08_ui_load_and_delegate_registration",
+        "test_all_c08_ui_load_and_delegate_input_evidence_is_exact",
+        "test_ui_load_and_delegate_state",
+        "test_reference_graph_and_actual_c08_ui_load_and_delegate"
+      ],
+      "runtime_proof": "/root/C08UiLoadAndDelegateProof",
+      "rule": "Source-backed UI.loadAnd(Runnable) state."
+    },
+    "SourceSchematicState.source_schematics_load_file_state": {
+      "status": "active",
+      "source_slice": "N2794",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.loadFile(Fi)",
+      "params": [
+        {
+          "name": "file",
+          "type": "Dictionary",
+          "schema": "source_schematics_load_file_state_input.file"
+        },
+        {
+          "name": "all",
+          "type": "Array",
+          "schema": "source_schematics_load_file_state_input.all"
+        },
+        {
+          "name": "schematic_extension",
+          "type": "String",
+          "schema": "source_schematics_load_file_state_input.schematic_extension"
+        },
+        {
+          "name": "schematic_directory",
+          "type": "String",
+          "schema": "source_schematics_load_file_state_input.schematic_directory"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "schematic",
+        "all",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_schematics_load_file_registration",
+        "test_all_c08_schematics_load_file_input_evidence_is_exact",
+        "test_schematics_load_file_state",
+        "test_reference_graph_and_actual_c08_schematics_load_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadFileProof",
+      "rule": "Source-backed Schematics.loadFile(Fi) state."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_generate_empty_state": {
+      "status": "active",
+      "source_slice": "N2794",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.generate()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_basic_generator_generate_empty_registration",
+        "test_all_c08_basic_generator_generate_empty_input_evidence_is_exact",
+        "test_basic_generator_generate_empty_state",
+        "test_reference_graph_and_actual_c08_basic_generator_generate_empty"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorGenerateEmptyProof",
+      "rule": "Source-backed BasicGenerator.generate() state."
+    },
+    "SourcePlanetGeneratorState.source_planet_generator_get_locked_icon_state": {
+      "status": "active",
+      "source_slice": "N2794",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "source_method": "PlanetGenerator.getLockedIcon(Sector)",
+      "params": [
+        {
+          "name": "preset_present",
+          "type": "bool",
+          "schema": "source_planet_generator_get_locked_icon_state_input.preset_present"
+        },
+        {
+          "name": "allow_launch_to_numbered",
+          "type": "bool",
+          "schema": "source_planet_generator_get_locked_icon_state_input.allow_launch_to_numbered"
+        },
+        {
+          "name": "lock_icon",
+          "type": "Variant",
+          "schema": "source_planet_generator_get_locked_icon_state_input.lock_icon"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "icon"
+      ],
+      "tests": [
+        "test_c08_planet_generator_get_locked_icon_registration",
+        "test_all_c08_planet_generator_get_locked_icon_input_evidence_is_exact",
+        "test_planet_generator_get_locked_icon_state",
+        "test_reference_graph_and_actual_c08_planet_generator_get_locked_icon"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGetLockedIconProof",
+      "rule": "Source-backed PlanetGenerator.getLockedIcon(Sector) state."
+    },
+    "SourcePlanetGeneratorState.source_base_generator_is_taken_state": {
+      "status": "active",
+      "source_slice": "N2794",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "source_method": "BaseGenerator.isTaken(Block, int, int)",
+      "params": [
+        {
+          "name": "block_size",
+          "type": "int",
+          "schema": "source_base_generator_is_taken_state_input.block_size"
+        },
+        {
+          "name": "block_offset",
+          "type": "float",
+          "schema": "source_base_generator_is_taken_state_input.block_offset"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_base_generator_is_taken_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_base_generator_is_taken_state_input.y"
+        },
+        {
+          "name": "tilesize",
+          "type": "int",
+          "schema": "source_base_generator_is_taken_state_input.tilesize"
+        },
+        {
+          "name": "enemy_core_within",
+          "type": "bool",
+          "schema": "source_base_generator_is_taken_state_input.enemy_core_within"
+        },
+        {
+          "name": "enemy_core_build_radius",
+          "type": "float",
+          "schema": "source_base_generator_is_taken_state_input.enemy_core_build_radius"
+        },
+        {
+          "name": "overlaps",
+          "type": "Array",
+          "schema": "source_base_generator_is_taken_state_input.overlaps"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_taken",
+        "visited",
+        "center_x",
+        "center_y",
+        "radius",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_base_generator_is_taken_registration",
+        "test_all_c08_base_generator_is_taken_input_evidence_is_exact",
+        "test_base_generator_is_taken_state",
+        "test_reference_graph_and_actual_c08_base_generator_is_taken"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorIsTakenProof",
+      "rule": "Source-backed BaseGenerator.isTaken(Block, int, int) state."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_on_sector_captured_state": {
+      "status": "active",
+      "source_slice": "N2794",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.onSectorCaptured(Sector)",
+      "params": [
+        {
+          "name": "sector",
+          "type": "Variant",
+          "schema": "source_serpulo_on_sector_captured_state_input.sector"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "sector"
+      ],
+      "tests": [
+        "test_c08_serpulo_on_sector_captured_registration",
+        "test_all_c08_serpulo_on_sector_captured_input_evidence_is_exact",
+        "test_serpulo_on_sector_captured_state",
+        "test_reference_graph_and_actual_c08_serpulo_on_sector_captured"
+      ],
+      "runtime_proof": "/root/C08SerpuloOnSectorCapturedProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.onSectorCaptured(Sector) state."
+    },
+    "SourceMapObjectivesState.source_timer_objective_update_state": {
+      "status": "active",
+      "source_slice": "N2794",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "TimerObjective.update()",
+      "params": [
+        {
+          "name": "countup",
+          "type": "float",
+          "schema": "source_timer_objective_update_state_input.countup"
+        },
+        {
+          "name": "delta",
+          "type": "float",
+          "schema": "source_timer_objective_update_state_input.delta"
+        },
+        {
+          "name": "duration",
+          "type": "float",
+          "schema": "source_timer_objective_update_state_input.duration"
+        },
+        {
+          "name": "multiplier",
+          "type": "float",
+          "schema": "source_timer_objective_update_state_input.multiplier"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "countup",
+        "threshold",
+        "done"
+      ],
+      "tests": [
+        "test_c08_timer_objective_update_registration",
+        "test_all_c08_timer_objective_update_input_evidence_is_exact",
+        "test_timer_objective_update_state",
+        "test_reference_graph_and_actual_c08_timer_objective_update"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveUpdateProof",
+      "rule": "Source-backed TimerObjective.update() state."
+    },
+    "SourcePlanetGeneratorState.source_planet_generator_noise_state": {
+      "status": "active",
+      "source_slice": "N2794",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "source_method": "PlanetGenerator.noise(float, float, double, double, double, double)",
+      "params": [
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_planet_generator_noise_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_planet_generator_noise_state_input.y"
+        },
+        {
+          "name": "octaves",
+          "type": "float",
+          "schema": "source_planet_generator_noise_state_input.octaves"
+        },
+        {
+          "name": "falloff",
+          "type": "float",
+          "schema": "source_planet_generator_noise_state_input.falloff"
+        },
+        {
+          "name": "scl",
+          "type": "float",
+          "schema": "source_planet_generator_noise_state_input.scl"
+        },
+        {
+          "name": "mag",
+          "type": "float",
+          "schema": "source_planet_generator_noise_state_input.mag"
+        },
+        {
+          "name": "projected",
+          "type": "Vector3",
+          "schema": "source_planet_generator_noise_state_input.projected"
+        },
+        {
+          "name": "noise_result",
+          "type": "float",
+          "schema": "source_planet_generator_noise_state_input.noise_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "value",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_planet_generator_noise_registration",
+        "test_all_c08_planet_generator_noise_input_evidence_is_exact",
+        "test_planet_generator_noise_state",
+        "test_reference_graph_and_actual_c08_planet_generator_noise"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorNoiseProof",
+      "rule": "Source-backed PlanetGenerator.noise(float, float, double, double, double, double) state."
     }
   },
   "policy": {

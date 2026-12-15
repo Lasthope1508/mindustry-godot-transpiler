@@ -360624,6 +360624,708 @@
       },
       "runtime_proof": "/root/C08DataBundleLoaderLoadProof",
       "rule": "Source-backed DataBundleLoader.load(Seq<BundleAsset>) state."
+    },
+    "source_ui_load_and_text_state_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_load_and_text_state",
+      "source_slice": "N2794",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "    public void loadAnd(String text, Runnable call){",
+          "rule": "Loading text shown by loadfrag.",
+          "used_by": [
+            "SourceUIState.source_ui_load_and_text_state"
+          ]
+        },
+        "call": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "            call.run();",
+          "rule": "Runnable descriptor token run after the delay.",
+          "used_by": [
+            "SourceUIState.source_ui_load_and_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UiLoadAndTextProof",
+      "rule": "Source-backed UI.loadAnd(String, Runnable) state."
+    },
+    "source_ui_load_and_text_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_load_and_text_state",
+      "source_slice": "N2794",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        loadfrag.show(text);",
+          "rule": "Descriptor ops: show, run_task 7f, call run, hide.",
+          "used_by": [
+            "SourceUIState.source_ui_load_and_text_state"
+          ]
+        },
+        "delay": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        Time.runTask(7f, () -> {",
+          "rule": "Time.runTask delay verbatim 7f.",
+          "used_by": [
+            "SourceUIState.source_ui_load_and_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UiLoadAndTextProof",
+      "rule": "Source-backed UI.loadAnd(String, Runnable) state."
+    },
+    "source_map_objective_validate_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objective_validate_state",
+      "source_slice": "N2794",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void validate(){",
+          "rule": "Empty base hook: no ops, no field mutation.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objective_validate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectiveValidateProof",
+      "rule": "Source-backed MapObjective.validate() state."
+    },
+    "source_ui_load_and_delegate_state_input": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_load_and_delegate_state",
+      "source_slice": "N2794",
+      "keys": {
+        "call": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        loadAnd(\"@loading\", call);",
+          "rule": "Runnable descriptor token forwarded to the text overload.",
+          "used_by": [
+            "SourceUIState.source_ui_load_and_delegate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UiLoadAndDelegateProof",
+      "rule": "Source-backed UI.loadAnd(Runnable) state."
+    },
+    "source_ui_load_and_delegate_state_result": {
+      "status": "active",
+      "owner": "SourceUIState.source_ui_load_and_delegate_state",
+      "source_slice": "N2794",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        loadAnd(\"@loading\", call);",
+          "rule": "Single delegate op with the verbatim default text.",
+          "used_by": [
+            "SourceUIState.source_ui_load_and_delegate_state"
+          ]
+        },
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/UI.java",
+          "java_expr": "        loadAnd(\"@loading\", call);",
+          "rule": "Default loading text verbatim.",
+          "used_by": [
+            "SourceUIState.source_ui_load_and_delegate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UiLoadAndDelegateProof",
+      "rule": "Source-backed UI.loadAnd(Runnable) state."
+    },
+    "source_schematics_load_file_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_load_file_state",
+      "source_slice": "N2794",
+      "keys": {
+        "file": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    private @Nullable Schematic loadFile(Fi file){",
+          "rule": "File descriptor: name, extension, read result schematic or read_throws error.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_file_state"
+          ]
+        },
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            all.add(s);",
+          "rule": "Schematic list descriptor before the load.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_file_state"
+          ]
+        },
+        "schematic_extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(!file.extension().equals(schematicExtension)) return null;",
+          "rule": "Vars.schematicExtension precomputed by the frame.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_file_state"
+          ]
+        },
+        "schematic_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            if(!s.file.parent().equals(schematicDirectory)){",
+          "rule": "Schematic directory path descriptor.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsLoadFileProof",
+      "rule": "Source-backed Schematics.loadFile(Fi) state."
+    },
+    "source_schematics_load_file_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_load_file_state",
+      "source_slice": "N2794",
+      "keys": {
+        "schematic": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            return s;",
+          "rule": "Loaded schematic descriptor, or null on wrong extension / read throw.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_file_state"
+          ]
+        },
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            all.add(s);",
+          "rule": "Schematic list after the load (input not mutated).",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_file_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            checkLoadout(s, true);",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsLoadFileProof",
+      "rule": "Source-backed Schematics.loadFile(Fi) state."
+    },
+    "source_basic_generator_generate_empty_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_generate_empty_state",
+      "source_slice": "N2794",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    protected void generate(){",
+          "rule": "Empty protected hook: no ops.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_generate_empty_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorGenerateEmptyProof",
+      "rule": "Source-backed BasicGenerator.generate() state."
+    },
+    "source_planet_generator_get_locked_icon_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_planet_generator_get_locked_icon_state",
+      "source_slice": "N2794",
+      "keys": {
+        "preset_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        return (hovered.preset == null && !hovered.planet.allowLaunchToNumbered ? null : Fonts.getLargeIcon(\"lock\"));",
+          "rule": "hovered.preset != null precomputed.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_get_locked_icon_state"
+          ]
+        },
+        "allow_launch_to_numbered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        return (hovered.preset == null && !hovered.planet.allowLaunchToNumbered ? null : Fonts.getLargeIcon(\"lock\"));",
+          "rule": "hovered.planet.allowLaunchToNumbered precomputed.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_get_locked_icon_state"
+          ]
+        },
+        "lock_icon": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        return (hovered.preset == null && !hovered.planet.allowLaunchToNumbered ? null : Fonts.getLargeIcon(\"lock\"));",
+          "rule": "Fonts.getLargeIcon(\"lock\") descriptor token.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_get_locked_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGeneratorGetLockedIconProof",
+      "rule": "Source-backed PlanetGenerator.getLockedIcon(Sector) state."
+    },
+    "source_planet_generator_get_locked_icon_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_planet_generator_get_locked_icon_state",
+      "source_slice": "N2794",
+      "keys": {
+        "icon": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        return (hovered.preset == null && !hovered.planet.allowLaunchToNumbered ? null : Fonts.getLargeIcon(\"lock\"));",
+          "rule": "Null only for a preset-less sector on a no-numbered-launch planet, else the lock icon.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_get_locked_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGeneratorGetLockedIconProof",
+      "rule": "Source-backed PlanetGenerator.getLockedIcon(Sector) state."
+    },
+    "source_base_generator_is_taken_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_base_generator_is_taken_state",
+      "source_slice": "N2794",
+      "keys": {
+        "block_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        int offsetx = -(block.size - 1) / 2;",
+          "rule": "block.size.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_is_taken_state"
+          ]
+        },
+        "block_offset": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        if(state.teams.anyEnemyCoresWithin(state.rules.waveTeam, x * tilesize + block.offset, y * tilesize + block.offset, state.rules.enemyCoreBuildRadius + tilesize)) return true;",
+          "rule": "block.offset.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_is_taken_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "    static boolean isTaken(Block block, int x, int y){",
+          "rule": "Tile x.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_is_taken_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "    static boolean isTaken(Block block, int x, int y){",
+          "rule": "Tile y.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_is_taken_state"
+          ]
+        },
+        "tilesize": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        if(state.teams.anyEnemyCoresWithin(state.rules.waveTeam, x * tilesize + block.offset, y * tilesize + block.offset, state.rules.enemyCoreBuildRadius + tilesize)) return true;",
+          "rule": "Vars.tilesize precomputed by the frame.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_is_taken_state"
+          ]
+        },
+        "enemy_core_within": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        if(state.teams.anyEnemyCoresWithin(state.rules.waveTeam, x * tilesize + block.offset, y * tilesize + block.offset, state.rules.enemyCoreBuildRadius + tilesize)) return true;",
+          "rule": "anyEnemyCoresWithin result precomputed.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_is_taken_state"
+          ]
+        },
+        "enemy_core_build_radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        if(state.teams.anyEnemyCoresWithin(state.rules.waveTeam, x * tilesize + block.offset, y * tilesize + block.offset, state.rules.enemyCoreBuildRadius + tilesize)) return true;",
+          "rule": "state.rules.enemyCoreBuildRadius.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_is_taken_state"
+          ]
+        },
+        "overlaps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "                if(overlaps(dx + offsetx + x, dy + offsety + y)){",
+          "rule": "Overlapping tile coordinates [x, y] descriptor set.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_is_taken_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BaseGeneratorIsTakenProof",
+      "rule": "Source-backed BaseGenerator.isTaken(Block, int, int) state."
+    },
+    "source_base_generator_is_taken_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_base_generator_is_taken_state",
+      "source_slice": "N2794",
+      "keys": {
+        "is_taken": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        return false;",
+          "rule": "True on enemy core within radius or any padded footprint tile overlapping.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_is_taken_state"
+          ]
+        },
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        for(int dx = -pad; dx < block.size + pad; dx++){",
+          "rule": "Footprint tiles visited in dx-then-dy order until the first overlap.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_is_taken_state"
+          ]
+        },
+        "center_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        if(state.teams.anyEnemyCoresWithin(state.rules.waveTeam, x * tilesize + block.offset, y * tilesize + block.offset, state.rules.enemyCoreBuildRadius + tilesize)) return true;",
+          "rule": "x * tilesize + block.offset.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_is_taken_state"
+          ]
+        },
+        "center_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        if(state.teams.anyEnemyCoresWithin(state.rules.waveTeam, x * tilesize + block.offset, y * tilesize + block.offset, state.rules.enemyCoreBuildRadius + tilesize)) return true;",
+          "rule": "y * tilesize + block.offset.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_is_taken_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        if(state.teams.anyEnemyCoresWithin(state.rules.waveTeam, x * tilesize + block.offset, y * tilesize + block.offset, state.rules.enemyCoreBuildRadius + tilesize)) return true;",
+          "rule": "enemyCoreBuildRadius + tilesize.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_is_taken_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+          "java_expr": "        if(state.teams.anyEnemyCoresWithin(state.rules.waveTeam, x * tilesize + block.offset, y * tilesize + block.offset, state.rules.enemyCoreBuildRadius + tilesize)) return true;",
+          "rule": "Enemy-core query descriptor op with computed args.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_base_generator_is_taken_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BaseGeneratorIsTakenProof",
+      "rule": "Source-backed BaseGenerator.isTaken(Block, int, int) state."
+    },
+    "source_serpulo_on_sector_captured_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_on_sector_captured_state",
+      "source_slice": "N2794",
+      "keys": {
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "    public void onSectorCaptured(Sector sector){",
+          "rule": "Sector descriptor token, identity passthrough.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_on_sector_captured_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloOnSectorCapturedProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.onSectorCaptured(Sector) state."
+    },
+    "source_serpulo_on_sector_captured_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_on_sector_captured_state",
+      "source_slice": "N2794",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        sector.planet.reloadMeshAsync();",
+          "rule": "Single mesh reload descriptor op.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_on_sector_captured_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "    public void onSectorCaptured(Sector sector){",
+          "rule": "Sector identity passthrough, null included.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_on_sector_captured_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloOnSectorCapturedProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.onSectorCaptured(Sector) state."
+    },
+    "source_timer_objective_update_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_timer_objective_update_state",
+      "source_slice": "N2794",
+      "keys": {
+        "countup": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return (countup += Time.delta) >= duration * state.rules.objectiveTimerMultiplier;",
+          "rule": "Elapsed countup before this tick.",
+          "used_by": [
+            "SourceMapObjectivesState.source_timer_objective_update_state"
+          ]
+        },
+        "delta": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return (countup += Time.delta) >= duration * state.rules.objectiveTimerMultiplier;",
+          "rule": "Time.delta precomputed.",
+          "used_by": [
+            "SourceMapObjectivesState.source_timer_objective_update_state"
+          ]
+        },
+        "duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return (countup += Time.delta) >= duration * state.rules.objectiveTimerMultiplier;",
+          "rule": "Timer duration.",
+          "used_by": [
+            "SourceMapObjectivesState.source_timer_objective_update_state"
+          ]
+        },
+        "multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return (countup += Time.delta) >= duration * state.rules.objectiveTimerMultiplier;",
+          "rule": "state.rules.objectiveTimerMultiplier.",
+          "used_by": [
+            "SourceMapObjectivesState.source_timer_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TimerObjectiveUpdateProof",
+      "rule": "Source-backed TimerObjective.update() state."
+    },
+    "source_timer_objective_update_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_timer_objective_update_state",
+      "source_slice": "N2794",
+      "keys": {
+        "countup": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return (countup += Time.delta) >= duration * state.rules.objectiveTimerMultiplier;",
+          "rule": "countup after += Time.delta, float32.",
+          "used_by": [
+            "SourceMapObjectivesState.source_timer_objective_update_state"
+          ]
+        },
+        "threshold": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return (countup += Time.delta) >= duration * state.rules.objectiveTimerMultiplier;",
+          "rule": "duration * objectiveTimerMultiplier, float32.",
+          "used_by": [
+            "SourceMapObjectivesState.source_timer_objective_update_state"
+          ]
+        },
+        "done": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            return (countup += Time.delta) >= duration * state.rules.objectiveTimerMultiplier;",
+          "rule": "countup >= threshold, inclusive.",
+          "used_by": [
+            "SourceMapObjectivesState.source_timer_objective_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TimerObjectiveUpdateProof",
+      "rule": "Source-backed TimerObjective.update() state."
+    },
+    "source_planet_generator_noise_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_planet_generator_noise_state",
+      "source_slice": "N2794",
+      "keys": {
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        Vec3 v = sector.rect.project(x, y);",
+          "rule": "Project x.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_noise_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        Vec3 v = sector.rect.project(x, y);",
+          "rule": "Project y.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_noise_state"
+          ]
+        },
+        "octaves": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        return Simplex.noise3d(0, octaves, falloff, 1f / scl, v.x, v.y, v.z) * (float)mag;",
+          "rule": "Simplex octaves.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_noise_state"
+          ]
+        },
+        "falloff": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        return Simplex.noise3d(0, octaves, falloff, 1f / scl, v.x, v.y, v.z) * (float)mag;",
+          "rule": "Simplex persistence.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_noise_state"
+          ]
+        },
+        "scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        return Simplex.noise3d(0, octaves, falloff, 1f / scl, v.x, v.y, v.z) * (float)mag;",
+          "rule": "Scale divisor, inverted as 1f / scl.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_noise_state"
+          ]
+        },
+        "mag": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        return Simplex.noise3d(0, octaves, falloff, 1f / scl, v.x, v.y, v.z) * (float)mag;",
+          "rule": "Magnitude, cast to float in Java.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_noise_state"
+          ]
+        },
+        "projected": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        Vec3 v = sector.rect.project(x, y);",
+          "rule": "sector.rect.project(x, y) precomputed.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_noise_state"
+          ]
+        },
+        "noise_result": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        return Simplex.noise3d(0, octaves, falloff, 1f / scl, v.x, v.y, v.z) * (float)mag;",
+          "rule": "Simplex.noise3d result precomputed (noise-value frame).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_noise_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGeneratorNoiseProof",
+      "rule": "Source-backed PlanetGenerator.noise(float, float, double, double, double, double) state."
+    },
+    "source_planet_generator_noise_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_planet_generator_noise_state",
+      "source_slice": "N2794",
+      "keys": {
+        "value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        return Simplex.noise3d(0, octaves, falloff, 1f / scl, v.x, v.y, v.z) * (float)mag;",
+          "rule": "noise_result * (float)mag.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_noise_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+          "java_expr": "        Vec3 v = sector.rect.project(x, y);",
+          "rule": "Project then simplex_noise3d descriptor ops with seed 0 and 1f / scl.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_planet_generator_noise_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGeneratorNoiseProof",
+      "rule": "Source-backed PlanetGenerator.noise(float, float, double, double, double, double) state."
     }
   },
   "version": 1

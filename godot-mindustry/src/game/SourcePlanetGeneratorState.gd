@@ -31,6 +31,17 @@ static func source_planet_generator_before_save_write_state(sector: Variant) -> 
 static func source_planet_generator_get_locked_text_state(lock_icon: String, locked_text: String) -> Dictionary:
 	return {"locked_text": "[gray]" + lock_icon + " " + locked_text}
 
+# PlanetGenerator.getLockedIcon(Sector)
+# (N2794, PlanetGenerator.java:50-52):
+# null only when preset is null and the
+# planet disallows numbered launches;
+# otherwise the large lock icon token.
+# After getLockedText (46), before
+# allowLanding (55) in Java order.
+static func source_planet_generator_get_locked_icon_state(preset_present: bool, allow_launch_to_numbered: bool, lock_icon: Variant) -> Dictionary:
+	return {"icon": null if (not preset_present and not allow_launch_to_numbered) else lock_icon}
+
+
 # PlanetGenerator.allowLanding(Sector) (N2629, PlanetGenerator.java:55-56):
 #     public boolean allowLanding(Sector sector){
 #         return sector.planet.allowLaunchToNumbered && (sector.hasBase() || sector.near().contains(Sector::hasBase));
@@ -258,6 +269,19 @@ static func source_planet_generator_add_weather_state(tiles: Array, current_weat
 static func source_blank_planet_generator_add_weather_state(weather: Array) -> Dictionary:
 	return {"weather": weather}
 
+# PlanetGenerator.noise(float, float,
+# double, double, double, double)
+# (N2794, PlanetGenerator.java:167-170):
+# project then Simplex.noise3d seed 0
+# with 1f / scl, scaled by (float)mag;
+# projected point and noise result are
+# precomputed descriptor values. Before
+# getSizeScl (173) in Java order.
+static func source_planet_generator_noise_state(x: float, y: float, octaves: float, falloff: float, scl: float, mag: float, projected: Vector3, noise_result: float) -> Dictionary:
+	var value: float = PackedFloat32Array([noise_result * PackedFloat32Array([mag])[0]])[0]
+	return {"value": value, "ops": [["project", x, y], ["simplex_noise3d", 0, octaves, falloff, 1.0 / scl, projected.x, projected.y, projected.z]]}
+
+
 # PlanetGenerator.getSizeScl() (N2593, PlanetGenerator.java:173-175):
 #     public float getSizeScl(){
 #         return 3200;
@@ -364,6 +388,16 @@ static func source_erekir_planet_generator_raw_height_state(seed: int, octaves: 
 static func source_erekir_planet_generator_raw_temp_state(seed: int, position: Vector3, noise_result: float) -> Dictionary:
 	var temp: float = position.distance_to(Vector3(0, 0, 1)) * 2.2 - noise_result * 2.9
 	return {"temp": temp, "ops": [["simplex_noise3d", seed, 8, 0.54, 1.4, 10.0 + position.x, 10.0 + position.y, 10.0 + position.z]]}
+
+# SerpuloPlanetGenerator.onSectorCaptured
+# (N2794, SerpuloPlanetGenerator.java:
+# 72-74): sector identity plus one mesh
+# reload descriptor op, same shape as
+# onSectorLost (N2787). Before
+# onSectorLost (77) in Java order.
+static func source_serpulo_on_sector_captured_state(sector: Variant) -> Dictionary:
+	return {"ops": [{"op": "reload_mesh_async"}], "sector": sector}
+
 
 # SerpuloPlanetGenerator.onSectorLost (N2787,
 # SerpuloPlanetGenerator.java:77-79): sector
@@ -529,6 +563,15 @@ static func source_tantros_planet_generator_get_size_scl_state() -> Dictionary:
 # (Java 39) in Java order.
 static func source_tantros_planet_generator_add_weather_state(sector: Variant, rules: Variant) -> Dictionary:
 	return {"ops": [], "sector": sector, "rules": rules}
+
+# BasicGenerator.generate() (N2794,
+# BasicGenerator.java:40-42): empty
+# protected hook. Zero-param, ops fresh
+# empty. Before median (44) in Java
+# order.
+static func source_basic_generator_generate_empty_state() -> Dictionary:
+	return {"ops": []}
+
 
 # BasicGenerator.median(int) (N2725, BasicGenerator.java:44-46):
 # delegate with percentile exactly 0.5.
@@ -1077,6 +1120,35 @@ static func source_base_generator_set_state(item: String, ores: Dictionary, ore_
 	if ore_floors.has(item):
 		return {"ops": [["set_floor", ore_floors[item]]]}
 	return {"ops": []}
+
+# BaseGenerator.isTaken(Block, int, int)
+# (N2794, BaseGenerator.java:283-299):
+# enemy-core radius query short-circuits;
+# otherwise the padded footprint scan,
+# dx outer / dy inner, first overlap
+# wins. Query result and overlap set are
+# precomputed descriptors; tilesize is
+# handed in. After set (275), before
+# overlaps (301) in Java order.
+static func source_base_generator_is_taken_state(block_size: int, block_offset: float, x: int, y: int, tilesize: int, enemy_core_within: bool, enemy_core_build_radius: float, overlaps: Array) -> Dictionary:
+	var center_x: float = x * tilesize + block_offset
+	var center_y: float = y * tilesize + block_offset
+	var radius: float = enemy_core_build_radius + tilesize
+	var ops: Array = [["any_enemy_cores_within", center_x, center_y, radius]]
+	if enemy_core_within:
+		return {"is_taken": true, "visited": [], "center_x": center_x, "center_y": center_y, "radius": radius, "ops": ops}
+	var offsetx: int = -(block_size - 1) / 2
+	var offsety: int = -(block_size - 1) / 2
+	var pad: int = 1
+	var visited: Array = []
+	for dx in range(-pad, block_size + pad):
+		for dy in range(-pad, block_size + pad):
+			var tile: Array = [dx + offsetx + x, dy + offsety + y]
+			visited.append(tile)
+			if overlaps.has(tile):
+				return {"is_taken": true, "visited": visited, "center_x": center_x, "center_y": center_y, "radius": radius, "ops": ops}
+	return {"is_taken": false, "visited": visited, "center_x": center_x, "center_y": center_y, "radius": radius, "ops": ops}
+
 
 # BaseGenerator.overlaps(int, int) (N2749,
 # BaseGenerator.java:301-305): missing tile or

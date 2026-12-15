@@ -306697,6 +306697,870 @@
         "test_reference_graph_and_actual_c08_data_bundle_loader_load"
       ],
       "runtime_proof": "/root/C08DataBundleLoaderLoadProof"
+    },
+    "source_ui_load_and_text_state_input.text": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_and_text_state",
+      "godot_symbol": "source_ui_load_and_text_state_input.text",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadAnd(String, Runnable)",
+      "java_expr": "    public void loadAnd(String text, Runnable call){",
+      "rule": "Loading text shown by loadfrag.",
+      "tests": [
+        "test_c08_ui_load_and_text_registration",
+        "test_all_c08_ui_load_and_text_input_evidence_is_exact",
+        "test_ui_load_and_text_state",
+        "test_reference_graph_and_actual_c08_ui_load_and_text"
+      ],
+      "runtime_proof": "/root/C08UiLoadAndTextProof"
+    },
+    "source_ui_load_and_text_state_input.call": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_and_text_state",
+      "godot_symbol": "source_ui_load_and_text_state_input.call",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadAnd(String, Runnable)",
+      "java_expr": "            call.run();",
+      "rule": "Runnable descriptor token run after the delay.",
+      "tests": [
+        "test_c08_ui_load_and_text_registration",
+        "test_all_c08_ui_load_and_text_input_evidence_is_exact",
+        "test_ui_load_and_text_state",
+        "test_reference_graph_and_actual_c08_ui_load_and_text"
+      ],
+      "runtime_proof": "/root/C08UiLoadAndTextProof"
+    },
+    "source_ui_load_and_text_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_and_text_state",
+      "godot_symbol": "source_ui_load_and_text_state_result.ops",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadAnd(String, Runnable)",
+      "java_expr": "        loadfrag.show(text);",
+      "rule": "Descriptor ops: show, run_task 7f, call run, hide.",
+      "tests": [
+        "test_c08_ui_load_and_text_registration",
+        "test_all_c08_ui_load_and_text_input_evidence_is_exact",
+        "test_ui_load_and_text_state",
+        "test_reference_graph_and_actual_c08_ui_load_and_text"
+      ],
+      "runtime_proof": "/root/C08UiLoadAndTextProof"
+    },
+    "source_ui_load_and_text_state_result.delay": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_and_text_state",
+      "godot_symbol": "source_ui_load_and_text_state_result.delay",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadAnd(String, Runnable)",
+      "java_expr": "        Time.runTask(7f, () -> {",
+      "rule": "Time.runTask delay verbatim 7f.",
+      "tests": [
+        "test_c08_ui_load_and_text_registration",
+        "test_all_c08_ui_load_and_text_input_evidence_is_exact",
+        "test_ui_load_and_text_state",
+        "test_reference_graph_and_actual_c08_ui_load_and_text"
+      ],
+      "runtime_proof": "/root/C08UiLoadAndTextProof"
+    },
+    "source_map_objective_validate_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objective_validate_state",
+      "godot_symbol": "source_map_objective_validate_state_result.ops",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjective.validate()",
+      "java_expr": "        public void validate(){",
+      "rule": "Empty base hook: no ops, no field mutation.",
+      "tests": [
+        "test_c08_map_objective_validate_registration",
+        "test_all_c08_map_objective_validate_input_evidence_is_exact",
+        "test_map_objective_validate_state",
+        "test_reference_graph_and_actual_c08_map_objective_validate"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveValidateProof"
+    },
+    "source_ui_load_and_delegate_state_input.call": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_and_delegate_state",
+      "godot_symbol": "source_ui_load_and_delegate_state_input.call",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadAnd(Runnable)",
+      "java_expr": "        loadAnd(\"@loading\", call);",
+      "rule": "Runnable descriptor token forwarded to the text overload.",
+      "tests": [
+        "test_c08_ui_load_and_delegate_registration",
+        "test_all_c08_ui_load_and_delegate_input_evidence_is_exact",
+        "test_ui_load_and_delegate_state",
+        "test_reference_graph_and_actual_c08_ui_load_and_delegate"
+      ],
+      "runtime_proof": "/root/C08UiLoadAndDelegateProof"
+    },
+    "source_ui_load_and_delegate_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_and_delegate_state",
+      "godot_symbol": "source_ui_load_and_delegate_state_result.ops",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadAnd(Runnable)",
+      "java_expr": "        loadAnd(\"@loading\", call);",
+      "rule": "Single delegate op with the verbatim default text.",
+      "tests": [
+        "test_c08_ui_load_and_delegate_registration",
+        "test_all_c08_ui_load_and_delegate_input_evidence_is_exact",
+        "test_ui_load_and_delegate_state",
+        "test_reference_graph_and_actual_c08_ui_load_and_delegate"
+      ],
+      "runtime_proof": "/root/C08UiLoadAndDelegateProof"
+    },
+    "source_ui_load_and_delegate_state_result.text": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_and_delegate_state",
+      "godot_symbol": "source_ui_load_and_delegate_state_result.text",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadAnd(Runnable)",
+      "java_expr": "        loadAnd(\"@loading\", call);",
+      "rule": "Default loading text verbatim.",
+      "tests": [
+        "test_c08_ui_load_and_delegate_registration",
+        "test_all_c08_ui_load_and_delegate_input_evidence_is_exact",
+        "test_ui_load_and_delegate_state",
+        "test_reference_graph_and_actual_c08_ui_load_and_delegate"
+      ],
+      "runtime_proof": "/root/C08UiLoadAndDelegateProof"
+    },
+    "source_schematics_load_file_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_file_state",
+      "godot_symbol": "source_schematics_load_file_state_input.file",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.loadFile(Fi)",
+      "java_expr": "    private @Nullable Schematic loadFile(Fi file){",
+      "rule": "File descriptor: name, extension, read result schematic or read_throws error.",
+      "tests": [
+        "test_c08_schematics_load_file_registration",
+        "test_all_c08_schematics_load_file_input_evidence_is_exact",
+        "test_schematics_load_file_state",
+        "test_reference_graph_and_actual_c08_schematics_load_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadFileProof"
+    },
+    "source_schematics_load_file_state_input.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_file_state",
+      "godot_symbol": "source_schematics_load_file_state_input.all",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.loadFile(Fi)",
+      "java_expr": "            all.add(s);",
+      "rule": "Schematic list descriptor before the load.",
+      "tests": [
+        "test_c08_schematics_load_file_registration",
+        "test_all_c08_schematics_load_file_input_evidence_is_exact",
+        "test_schematics_load_file_state",
+        "test_reference_graph_and_actual_c08_schematics_load_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadFileProof"
+    },
+    "source_schematics_load_file_state_input.schematic_extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_file_state",
+      "godot_symbol": "source_schematics_load_file_state_input.schematic_extension",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.loadFile(Fi)",
+      "java_expr": "        if(!file.extension().equals(schematicExtension)) return null;",
+      "rule": "Vars.schematicExtension precomputed by the frame.",
+      "tests": [
+        "test_c08_schematics_load_file_registration",
+        "test_all_c08_schematics_load_file_input_evidence_is_exact",
+        "test_schematics_load_file_state",
+        "test_reference_graph_and_actual_c08_schematics_load_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadFileProof"
+    },
+    "source_schematics_load_file_state_input.schematic_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_file_state",
+      "godot_symbol": "source_schematics_load_file_state_input.schematic_directory",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.loadFile(Fi)",
+      "java_expr": "            if(!s.file.parent().equals(schematicDirectory)){",
+      "rule": "Schematic directory path descriptor.",
+      "tests": [
+        "test_c08_schematics_load_file_registration",
+        "test_all_c08_schematics_load_file_input_evidence_is_exact",
+        "test_schematics_load_file_state",
+        "test_reference_graph_and_actual_c08_schematics_load_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadFileProof"
+    },
+    "source_schematics_load_file_state_result.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_file_state",
+      "godot_symbol": "source_schematics_load_file_state_result.schematic",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.loadFile(Fi)",
+      "java_expr": "            return s;",
+      "rule": "Loaded schematic descriptor, or null on wrong extension / read throw.",
+      "tests": [
+        "test_c08_schematics_load_file_registration",
+        "test_all_c08_schematics_load_file_input_evidence_is_exact",
+        "test_schematics_load_file_state",
+        "test_reference_graph_and_actual_c08_schematics_load_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadFileProof"
+    },
+    "source_schematics_load_file_state_result.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_file_state",
+      "godot_symbol": "source_schematics_load_file_state_result.all",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.loadFile(Fi)",
+      "java_expr": "            all.add(s);",
+      "rule": "Schematic list after the load (input not mutated).",
+      "tests": [
+        "test_c08_schematics_load_file_registration",
+        "test_all_c08_schematics_load_file_input_evidence_is_exact",
+        "test_schematics_load_file_state",
+        "test_reference_graph_and_actual_c08_schematics_load_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadFileProof"
+    },
+    "source_schematics_load_file_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_file_state",
+      "godot_symbol": "source_schematics_load_file_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.loadFile(Fi)",
+      "java_expr": "            checkLoadout(s, true);",
+      "rule": "Descriptor ops in Java order.",
+      "tests": [
+        "test_c08_schematics_load_file_registration",
+        "test_all_c08_schematics_load_file_input_evidence_is_exact",
+        "test_schematics_load_file_state",
+        "test_reference_graph_and_actual_c08_schematics_load_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadFileProof"
+    },
+    "source_basic_generator_generate_empty_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_generate_empty_state",
+      "godot_symbol": "source_basic_generator_generate_empty_state_result.ops",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.generate()",
+      "java_expr": "    protected void generate(){",
+      "rule": "Empty protected hook: no ops.",
+      "tests": [
+        "test_c08_basic_generator_generate_empty_registration",
+        "test_all_c08_basic_generator_generate_empty_input_evidence_is_exact",
+        "test_basic_generator_generate_empty_state",
+        "test_reference_graph_and_actual_c08_basic_generator_generate_empty"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorGenerateEmptyProof"
+    },
+    "source_planet_generator_get_locked_icon_state_input.preset_present": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_get_locked_icon_state",
+      "godot_symbol": "source_planet_generator_get_locked_icon_state_input.preset_present",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.getLockedIcon(Sector)",
+      "java_expr": "        return (hovered.preset == null && !hovered.planet.allowLaunchToNumbered ? null : Fonts.getLargeIcon(\"lock\"));",
+      "rule": "hovered.preset != null precomputed.",
+      "tests": [
+        "test_c08_planet_generator_get_locked_icon_registration",
+        "test_all_c08_planet_generator_get_locked_icon_input_evidence_is_exact",
+        "test_planet_generator_get_locked_icon_state",
+        "test_reference_graph_and_actual_c08_planet_generator_get_locked_icon"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGetLockedIconProof"
+    },
+    "source_planet_generator_get_locked_icon_state_input.allow_launch_to_numbered": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_get_locked_icon_state",
+      "godot_symbol": "source_planet_generator_get_locked_icon_state_input.allow_launch_to_numbered",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.getLockedIcon(Sector)",
+      "java_expr": "        return (hovered.preset == null && !hovered.planet.allowLaunchToNumbered ? null : Fonts.getLargeIcon(\"lock\"));",
+      "rule": "hovered.planet.allowLaunchToNumbered precomputed.",
+      "tests": [
+        "test_c08_planet_generator_get_locked_icon_registration",
+        "test_all_c08_planet_generator_get_locked_icon_input_evidence_is_exact",
+        "test_planet_generator_get_locked_icon_state",
+        "test_reference_graph_and_actual_c08_planet_generator_get_locked_icon"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGetLockedIconProof"
+    },
+    "source_planet_generator_get_locked_icon_state_input.lock_icon": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_get_locked_icon_state",
+      "godot_symbol": "source_planet_generator_get_locked_icon_state_input.lock_icon",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.getLockedIcon(Sector)",
+      "java_expr": "        return (hovered.preset == null && !hovered.planet.allowLaunchToNumbered ? null : Fonts.getLargeIcon(\"lock\"));",
+      "rule": "Fonts.getLargeIcon(\"lock\") descriptor token.",
+      "tests": [
+        "test_c08_planet_generator_get_locked_icon_registration",
+        "test_all_c08_planet_generator_get_locked_icon_input_evidence_is_exact",
+        "test_planet_generator_get_locked_icon_state",
+        "test_reference_graph_and_actual_c08_planet_generator_get_locked_icon"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGetLockedIconProof"
+    },
+    "source_planet_generator_get_locked_icon_state_result.icon": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_get_locked_icon_state",
+      "godot_symbol": "source_planet_generator_get_locked_icon_state_result.icon",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.getLockedIcon(Sector)",
+      "java_expr": "        return (hovered.preset == null && !hovered.planet.allowLaunchToNumbered ? null : Fonts.getLargeIcon(\"lock\"));",
+      "rule": "Null only for a preset-less sector on a no-numbered-launch planet, else the lock icon.",
+      "tests": [
+        "test_c08_planet_generator_get_locked_icon_registration",
+        "test_all_c08_planet_generator_get_locked_icon_input_evidence_is_exact",
+        "test_planet_generator_get_locked_icon_state",
+        "test_reference_graph_and_actual_c08_planet_generator_get_locked_icon"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGetLockedIconProof"
+    },
+    "source_base_generator_is_taken_state_input.block_size": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_is_taken_state",
+      "godot_symbol": "source_base_generator_is_taken_state_input.block_size",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.isTaken(Block, int, int)",
+      "java_expr": "        int offsetx = -(block.size - 1) / 2;",
+      "rule": "block.size.",
+      "tests": [
+        "test_c08_base_generator_is_taken_registration",
+        "test_all_c08_base_generator_is_taken_input_evidence_is_exact",
+        "test_base_generator_is_taken_state",
+        "test_reference_graph_and_actual_c08_base_generator_is_taken"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorIsTakenProof"
+    },
+    "source_base_generator_is_taken_state_input.block_offset": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_is_taken_state",
+      "godot_symbol": "source_base_generator_is_taken_state_input.block_offset",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.isTaken(Block, int, int)",
+      "java_expr": "        if(state.teams.anyEnemyCoresWithin(state.rules.waveTeam, x * tilesize + block.offset, y * tilesize + block.offset, state.rules.enemyCoreBuildRadius + tilesize)) return true;",
+      "rule": "block.offset.",
+      "tests": [
+        "test_c08_base_generator_is_taken_registration",
+        "test_all_c08_base_generator_is_taken_input_evidence_is_exact",
+        "test_base_generator_is_taken_state",
+        "test_reference_graph_and_actual_c08_base_generator_is_taken"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorIsTakenProof"
+    },
+    "source_base_generator_is_taken_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_is_taken_state",
+      "godot_symbol": "source_base_generator_is_taken_state_input.x",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.isTaken(Block, int, int)",
+      "java_expr": "    static boolean isTaken(Block block, int x, int y){",
+      "rule": "Tile x.",
+      "tests": [
+        "test_c08_base_generator_is_taken_registration",
+        "test_all_c08_base_generator_is_taken_input_evidence_is_exact",
+        "test_base_generator_is_taken_state",
+        "test_reference_graph_and_actual_c08_base_generator_is_taken"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorIsTakenProof"
+    },
+    "source_base_generator_is_taken_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_is_taken_state",
+      "godot_symbol": "source_base_generator_is_taken_state_input.y",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.isTaken(Block, int, int)",
+      "java_expr": "    static boolean isTaken(Block block, int x, int y){",
+      "rule": "Tile y.",
+      "tests": [
+        "test_c08_base_generator_is_taken_registration",
+        "test_all_c08_base_generator_is_taken_input_evidence_is_exact",
+        "test_base_generator_is_taken_state",
+        "test_reference_graph_and_actual_c08_base_generator_is_taken"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorIsTakenProof"
+    },
+    "source_base_generator_is_taken_state_input.tilesize": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_is_taken_state",
+      "godot_symbol": "source_base_generator_is_taken_state_input.tilesize",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.isTaken(Block, int, int)",
+      "java_expr": "        if(state.teams.anyEnemyCoresWithin(state.rules.waveTeam, x * tilesize + block.offset, y * tilesize + block.offset, state.rules.enemyCoreBuildRadius + tilesize)) return true;",
+      "rule": "Vars.tilesize precomputed by the frame.",
+      "tests": [
+        "test_c08_base_generator_is_taken_registration",
+        "test_all_c08_base_generator_is_taken_input_evidence_is_exact",
+        "test_base_generator_is_taken_state",
+        "test_reference_graph_and_actual_c08_base_generator_is_taken"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorIsTakenProof"
+    },
+    "source_base_generator_is_taken_state_input.enemy_core_within": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_is_taken_state",
+      "godot_symbol": "source_base_generator_is_taken_state_input.enemy_core_within",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.isTaken(Block, int, int)",
+      "java_expr": "        if(state.teams.anyEnemyCoresWithin(state.rules.waveTeam, x * tilesize + block.offset, y * tilesize + block.offset, state.rules.enemyCoreBuildRadius + tilesize)) return true;",
+      "rule": "anyEnemyCoresWithin result precomputed.",
+      "tests": [
+        "test_c08_base_generator_is_taken_registration",
+        "test_all_c08_base_generator_is_taken_input_evidence_is_exact",
+        "test_base_generator_is_taken_state",
+        "test_reference_graph_and_actual_c08_base_generator_is_taken"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorIsTakenProof"
+    },
+    "source_base_generator_is_taken_state_input.enemy_core_build_radius": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_is_taken_state",
+      "godot_symbol": "source_base_generator_is_taken_state_input.enemy_core_build_radius",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.isTaken(Block, int, int)",
+      "java_expr": "        if(state.teams.anyEnemyCoresWithin(state.rules.waveTeam, x * tilesize + block.offset, y * tilesize + block.offset, state.rules.enemyCoreBuildRadius + tilesize)) return true;",
+      "rule": "state.rules.enemyCoreBuildRadius.",
+      "tests": [
+        "test_c08_base_generator_is_taken_registration",
+        "test_all_c08_base_generator_is_taken_input_evidence_is_exact",
+        "test_base_generator_is_taken_state",
+        "test_reference_graph_and_actual_c08_base_generator_is_taken"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorIsTakenProof"
+    },
+    "source_base_generator_is_taken_state_input.overlaps": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_is_taken_state",
+      "godot_symbol": "source_base_generator_is_taken_state_input.overlaps",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.isTaken(Block, int, int)",
+      "java_expr": "                if(overlaps(dx + offsetx + x, dy + offsety + y)){",
+      "rule": "Overlapping tile coordinates [x, y] descriptor set.",
+      "tests": [
+        "test_c08_base_generator_is_taken_registration",
+        "test_all_c08_base_generator_is_taken_input_evidence_is_exact",
+        "test_base_generator_is_taken_state",
+        "test_reference_graph_and_actual_c08_base_generator_is_taken"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorIsTakenProof"
+    },
+    "source_base_generator_is_taken_state_result.is_taken": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_is_taken_state",
+      "godot_symbol": "source_base_generator_is_taken_state_result.is_taken",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.isTaken(Block, int, int)",
+      "java_expr": "        return false;",
+      "rule": "True on enemy core within radius or any padded footprint tile overlapping.",
+      "tests": [
+        "test_c08_base_generator_is_taken_registration",
+        "test_all_c08_base_generator_is_taken_input_evidence_is_exact",
+        "test_base_generator_is_taken_state",
+        "test_reference_graph_and_actual_c08_base_generator_is_taken"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorIsTakenProof"
+    },
+    "source_base_generator_is_taken_state_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_is_taken_state",
+      "godot_symbol": "source_base_generator_is_taken_state_result.visited",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.isTaken(Block, int, int)",
+      "java_expr": "        for(int dx = -pad; dx < block.size + pad; dx++){",
+      "rule": "Footprint tiles visited in dx-then-dy order until the first overlap.",
+      "tests": [
+        "test_c08_base_generator_is_taken_registration",
+        "test_all_c08_base_generator_is_taken_input_evidence_is_exact",
+        "test_base_generator_is_taken_state",
+        "test_reference_graph_and_actual_c08_base_generator_is_taken"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorIsTakenProof"
+    },
+    "source_base_generator_is_taken_state_result.center_x": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_is_taken_state",
+      "godot_symbol": "source_base_generator_is_taken_state_result.center_x",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.isTaken(Block, int, int)",
+      "java_expr": "        if(state.teams.anyEnemyCoresWithin(state.rules.waveTeam, x * tilesize + block.offset, y * tilesize + block.offset, state.rules.enemyCoreBuildRadius + tilesize)) return true;",
+      "rule": "x * tilesize + block.offset.",
+      "tests": [
+        "test_c08_base_generator_is_taken_registration",
+        "test_all_c08_base_generator_is_taken_input_evidence_is_exact",
+        "test_base_generator_is_taken_state",
+        "test_reference_graph_and_actual_c08_base_generator_is_taken"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorIsTakenProof"
+    },
+    "source_base_generator_is_taken_state_result.center_y": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_is_taken_state",
+      "godot_symbol": "source_base_generator_is_taken_state_result.center_y",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.isTaken(Block, int, int)",
+      "java_expr": "        if(state.teams.anyEnemyCoresWithin(state.rules.waveTeam, x * tilesize + block.offset, y * tilesize + block.offset, state.rules.enemyCoreBuildRadius + tilesize)) return true;",
+      "rule": "y * tilesize + block.offset.",
+      "tests": [
+        "test_c08_base_generator_is_taken_registration",
+        "test_all_c08_base_generator_is_taken_input_evidence_is_exact",
+        "test_base_generator_is_taken_state",
+        "test_reference_graph_and_actual_c08_base_generator_is_taken"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorIsTakenProof"
+    },
+    "source_base_generator_is_taken_state_result.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_is_taken_state",
+      "godot_symbol": "source_base_generator_is_taken_state_result.radius",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.isTaken(Block, int, int)",
+      "java_expr": "        if(state.teams.anyEnemyCoresWithin(state.rules.waveTeam, x * tilesize + block.offset, y * tilesize + block.offset, state.rules.enemyCoreBuildRadius + tilesize)) return true;",
+      "rule": "enemyCoreBuildRadius + tilesize.",
+      "tests": [
+        "test_c08_base_generator_is_taken_registration",
+        "test_all_c08_base_generator_is_taken_input_evidence_is_exact",
+        "test_base_generator_is_taken_state",
+        "test_reference_graph_and_actual_c08_base_generator_is_taken"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorIsTakenProof"
+    },
+    "source_base_generator_is_taken_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_base_generator_is_taken_state",
+      "godot_symbol": "source_base_generator_is_taken_state_result.ops",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "java_method": "BaseGenerator.isTaken(Block, int, int)",
+      "java_expr": "        if(state.teams.anyEnemyCoresWithin(state.rules.waveTeam, x * tilesize + block.offset, y * tilesize + block.offset, state.rules.enemyCoreBuildRadius + tilesize)) return true;",
+      "rule": "Enemy-core query descriptor op with computed args.",
+      "tests": [
+        "test_c08_base_generator_is_taken_registration",
+        "test_all_c08_base_generator_is_taken_input_evidence_is_exact",
+        "test_base_generator_is_taken_state",
+        "test_reference_graph_and_actual_c08_base_generator_is_taken"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorIsTakenProof"
+    },
+    "source_serpulo_on_sector_captured_state_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_on_sector_captured_state",
+      "godot_symbol": "source_serpulo_on_sector_captured_state_input.sector",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.onSectorCaptured(Sector)",
+      "java_expr": "    public void onSectorCaptured(Sector sector){",
+      "rule": "Sector descriptor token, identity passthrough.",
+      "tests": [
+        "test_c08_serpulo_on_sector_captured_registration",
+        "test_all_c08_serpulo_on_sector_captured_input_evidence_is_exact",
+        "test_serpulo_on_sector_captured_state",
+        "test_reference_graph_and_actual_c08_serpulo_on_sector_captured"
+      ],
+      "runtime_proof": "/root/C08SerpuloOnSectorCapturedProof"
+    },
+    "source_serpulo_on_sector_captured_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_on_sector_captured_state",
+      "godot_symbol": "source_serpulo_on_sector_captured_state_result.ops",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.onSectorCaptured(Sector)",
+      "java_expr": "        sector.planet.reloadMeshAsync();",
+      "rule": "Single mesh reload descriptor op.",
+      "tests": [
+        "test_c08_serpulo_on_sector_captured_registration",
+        "test_all_c08_serpulo_on_sector_captured_input_evidence_is_exact",
+        "test_serpulo_on_sector_captured_state",
+        "test_reference_graph_and_actual_c08_serpulo_on_sector_captured"
+      ],
+      "runtime_proof": "/root/C08SerpuloOnSectorCapturedProof"
+    },
+    "source_serpulo_on_sector_captured_state_result.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_on_sector_captured_state",
+      "godot_symbol": "source_serpulo_on_sector_captured_state_result.sector",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.onSectorCaptured(Sector)",
+      "java_expr": "    public void onSectorCaptured(Sector sector){",
+      "rule": "Sector identity passthrough, null included.",
+      "tests": [
+        "test_c08_serpulo_on_sector_captured_registration",
+        "test_all_c08_serpulo_on_sector_captured_input_evidence_is_exact",
+        "test_serpulo_on_sector_captured_state",
+        "test_reference_graph_and_actual_c08_serpulo_on_sector_captured"
+      ],
+      "runtime_proof": "/root/C08SerpuloOnSectorCapturedProof"
+    },
+    "source_timer_objective_update_state_input.countup": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_timer_objective_update_state",
+      "godot_symbol": "source_timer_objective_update_state_input.countup",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "TimerObjective.update()",
+      "java_expr": "            return (countup += Time.delta) >= duration * state.rules.objectiveTimerMultiplier;",
+      "rule": "Elapsed countup before this tick.",
+      "tests": [
+        "test_c08_timer_objective_update_registration",
+        "test_all_c08_timer_objective_update_input_evidence_is_exact",
+        "test_timer_objective_update_state",
+        "test_reference_graph_and_actual_c08_timer_objective_update"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveUpdateProof"
+    },
+    "source_timer_objective_update_state_input.delta": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_timer_objective_update_state",
+      "godot_symbol": "source_timer_objective_update_state_input.delta",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "TimerObjective.update()",
+      "java_expr": "            return (countup += Time.delta) >= duration * state.rules.objectiveTimerMultiplier;",
+      "rule": "Time.delta precomputed.",
+      "tests": [
+        "test_c08_timer_objective_update_registration",
+        "test_all_c08_timer_objective_update_input_evidence_is_exact",
+        "test_timer_objective_update_state",
+        "test_reference_graph_and_actual_c08_timer_objective_update"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveUpdateProof"
+    },
+    "source_timer_objective_update_state_input.duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_timer_objective_update_state",
+      "godot_symbol": "source_timer_objective_update_state_input.duration",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "TimerObjective.update()",
+      "java_expr": "            return (countup += Time.delta) >= duration * state.rules.objectiveTimerMultiplier;",
+      "rule": "Timer duration.",
+      "tests": [
+        "test_c08_timer_objective_update_registration",
+        "test_all_c08_timer_objective_update_input_evidence_is_exact",
+        "test_timer_objective_update_state",
+        "test_reference_graph_and_actual_c08_timer_objective_update"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveUpdateProof"
+    },
+    "source_timer_objective_update_state_input.multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_timer_objective_update_state",
+      "godot_symbol": "source_timer_objective_update_state_input.multiplier",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "TimerObjective.update()",
+      "java_expr": "            return (countup += Time.delta) >= duration * state.rules.objectiveTimerMultiplier;",
+      "rule": "state.rules.objectiveTimerMultiplier.",
+      "tests": [
+        "test_c08_timer_objective_update_registration",
+        "test_all_c08_timer_objective_update_input_evidence_is_exact",
+        "test_timer_objective_update_state",
+        "test_reference_graph_and_actual_c08_timer_objective_update"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveUpdateProof"
+    },
+    "source_timer_objective_update_state_result.countup": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_timer_objective_update_state",
+      "godot_symbol": "source_timer_objective_update_state_result.countup",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "TimerObjective.update()",
+      "java_expr": "            return (countup += Time.delta) >= duration * state.rules.objectiveTimerMultiplier;",
+      "rule": "countup after += Time.delta, float32.",
+      "tests": [
+        "test_c08_timer_objective_update_registration",
+        "test_all_c08_timer_objective_update_input_evidence_is_exact",
+        "test_timer_objective_update_state",
+        "test_reference_graph_and_actual_c08_timer_objective_update"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveUpdateProof"
+    },
+    "source_timer_objective_update_state_result.threshold": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_timer_objective_update_state",
+      "godot_symbol": "source_timer_objective_update_state_result.threshold",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "TimerObjective.update()",
+      "java_expr": "            return (countup += Time.delta) >= duration * state.rules.objectiveTimerMultiplier;",
+      "rule": "duration * objectiveTimerMultiplier, float32.",
+      "tests": [
+        "test_c08_timer_objective_update_registration",
+        "test_all_c08_timer_objective_update_input_evidence_is_exact",
+        "test_timer_objective_update_state",
+        "test_reference_graph_and_actual_c08_timer_objective_update"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveUpdateProof"
+    },
+    "source_timer_objective_update_state_result.done": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_timer_objective_update_state",
+      "godot_symbol": "source_timer_objective_update_state_result.done",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "TimerObjective.update()",
+      "java_expr": "            return (countup += Time.delta) >= duration * state.rules.objectiveTimerMultiplier;",
+      "rule": "countup >= threshold, inclusive.",
+      "tests": [
+        "test_c08_timer_objective_update_registration",
+        "test_all_c08_timer_objective_update_input_evidence_is_exact",
+        "test_timer_objective_update_state",
+        "test_reference_graph_and_actual_c08_timer_objective_update"
+      ],
+      "runtime_proof": "/root/C08TimerObjectiveUpdateProof"
+    },
+    "source_planet_generator_noise_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_noise_state",
+      "godot_symbol": "source_planet_generator_noise_state_input.x",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.noise(float, float, double, double, double, double)",
+      "java_expr": "        Vec3 v = sector.rect.project(x, y);",
+      "rule": "Project x.",
+      "tests": [
+        "test_c08_planet_generator_noise_registration",
+        "test_all_c08_planet_generator_noise_input_evidence_is_exact",
+        "test_planet_generator_noise_state",
+        "test_reference_graph_and_actual_c08_planet_generator_noise"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorNoiseProof"
+    },
+    "source_planet_generator_noise_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_noise_state",
+      "godot_symbol": "source_planet_generator_noise_state_input.y",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.noise(float, float, double, double, double, double)",
+      "java_expr": "        Vec3 v = sector.rect.project(x, y);",
+      "rule": "Project y.",
+      "tests": [
+        "test_c08_planet_generator_noise_registration",
+        "test_all_c08_planet_generator_noise_input_evidence_is_exact",
+        "test_planet_generator_noise_state",
+        "test_reference_graph_and_actual_c08_planet_generator_noise"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorNoiseProof"
+    },
+    "source_planet_generator_noise_state_input.octaves": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_noise_state",
+      "godot_symbol": "source_planet_generator_noise_state_input.octaves",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.noise(float, float, double, double, double, double)",
+      "java_expr": "        return Simplex.noise3d(0, octaves, falloff, 1f / scl, v.x, v.y, v.z) * (float)mag;",
+      "rule": "Simplex octaves.",
+      "tests": [
+        "test_c08_planet_generator_noise_registration",
+        "test_all_c08_planet_generator_noise_input_evidence_is_exact",
+        "test_planet_generator_noise_state",
+        "test_reference_graph_and_actual_c08_planet_generator_noise"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorNoiseProof"
+    },
+    "source_planet_generator_noise_state_input.falloff": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_noise_state",
+      "godot_symbol": "source_planet_generator_noise_state_input.falloff",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.noise(float, float, double, double, double, double)",
+      "java_expr": "        return Simplex.noise3d(0, octaves, falloff, 1f / scl, v.x, v.y, v.z) * (float)mag;",
+      "rule": "Simplex persistence.",
+      "tests": [
+        "test_c08_planet_generator_noise_registration",
+        "test_all_c08_planet_generator_noise_input_evidence_is_exact",
+        "test_planet_generator_noise_state",
+        "test_reference_graph_and_actual_c08_planet_generator_noise"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorNoiseProof"
+    },
+    "source_planet_generator_noise_state_input.scl": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_noise_state",
+      "godot_symbol": "source_planet_generator_noise_state_input.scl",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.noise(float, float, double, double, double, double)",
+      "java_expr": "        return Simplex.noise3d(0, octaves, falloff, 1f / scl, v.x, v.y, v.z) * (float)mag;",
+      "rule": "Scale divisor, inverted as 1f / scl.",
+      "tests": [
+        "test_c08_planet_generator_noise_registration",
+        "test_all_c08_planet_generator_noise_input_evidence_is_exact",
+        "test_planet_generator_noise_state",
+        "test_reference_graph_and_actual_c08_planet_generator_noise"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorNoiseProof"
+    },
+    "source_planet_generator_noise_state_input.mag": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_noise_state",
+      "godot_symbol": "source_planet_generator_noise_state_input.mag",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.noise(float, float, double, double, double, double)",
+      "java_expr": "        return Simplex.noise3d(0, octaves, falloff, 1f / scl, v.x, v.y, v.z) * (float)mag;",
+      "rule": "Magnitude, cast to float in Java.",
+      "tests": [
+        "test_c08_planet_generator_noise_registration",
+        "test_all_c08_planet_generator_noise_input_evidence_is_exact",
+        "test_planet_generator_noise_state",
+        "test_reference_graph_and_actual_c08_planet_generator_noise"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorNoiseProof"
+    },
+    "source_planet_generator_noise_state_input.projected": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_noise_state",
+      "godot_symbol": "source_planet_generator_noise_state_input.projected",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.noise(float, float, double, double, double, double)",
+      "java_expr": "        Vec3 v = sector.rect.project(x, y);",
+      "rule": "sector.rect.project(x, y) precomputed.",
+      "tests": [
+        "test_c08_planet_generator_noise_registration",
+        "test_all_c08_planet_generator_noise_input_evidence_is_exact",
+        "test_planet_generator_noise_state",
+        "test_reference_graph_and_actual_c08_planet_generator_noise"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorNoiseProof"
+    },
+    "source_planet_generator_noise_state_input.noise_result": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_noise_state",
+      "godot_symbol": "source_planet_generator_noise_state_input.noise_result",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.noise(float, float, double, double, double, double)",
+      "java_expr": "        return Simplex.noise3d(0, octaves, falloff, 1f / scl, v.x, v.y, v.z) * (float)mag;",
+      "rule": "Simplex.noise3d result precomputed (noise-value frame).",
+      "tests": [
+        "test_c08_planet_generator_noise_registration",
+        "test_all_c08_planet_generator_noise_input_evidence_is_exact",
+        "test_planet_generator_noise_state",
+        "test_reference_graph_and_actual_c08_planet_generator_noise"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorNoiseProof"
+    },
+    "source_planet_generator_noise_state_result.value": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_noise_state",
+      "godot_symbol": "source_planet_generator_noise_state_result.value",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.noise(float, float, double, double, double, double)",
+      "java_expr": "        return Simplex.noise3d(0, octaves, falloff, 1f / scl, v.x, v.y, v.z) * (float)mag;",
+      "rule": "noise_result * (float)mag.",
+      "tests": [
+        "test_c08_planet_generator_noise_registration",
+        "test_all_c08_planet_generator_noise_input_evidence_is_exact",
+        "test_planet_generator_noise_state",
+        "test_reference_graph_and_actual_c08_planet_generator_noise"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorNoiseProof"
+    },
+    "source_planet_generator_noise_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_noise_state",
+      "godot_symbol": "source_planet_generator_noise_state_result.ops",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.noise(float, float, double, double, double, double)",
+      "java_expr": "        Vec3 v = sector.rect.project(x, y);",
+      "rule": "Project then simplex_noise3d descriptor ops with seed 0 and 1f / scl.",
+      "tests": [
+        "test_c08_planet_generator_noise_registration",
+        "test_all_c08_planet_generator_noise_input_evidence_is_exact",
+        "test_planet_generator_noise_state",
+        "test_reference_graph_and_actual_c08_planet_generator_noise"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorNoiseProof"
     }
   },
   "version": 1

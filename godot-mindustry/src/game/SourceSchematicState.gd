@@ -196,6 +196,36 @@ static func source_schematics_load_loadouts_state(defaults: Array, loadouts: Dic
 	return {"loadouts": current_loadouts, "default_loadouts": current_defaults}
 
 
+# Schematics.loadFile(Fi) (N2794,
+# Schematics.java:138-157): extension
+# gate, read descriptor, all.add then
+# checkLoadout(s, true), steamid tag
+# only for external (workshop) parents,
+# Throwable catch logs and returns null.
+# Inputs not mutated. After loadLoadouts
+# (108), before all (159) in Java order.
+static func source_schematics_load_file_state(file: Dictionary, all: Array, schematic_extension: String, schematic_directory: String) -> Dictionary:
+	var all_out: Array = all.duplicate()
+	if file.get("extension", "") != schematic_extension:
+		return {"schematic": null, "all": all_out, "ops": []}
+	var ops: Array = [["read", file.get("name", "")]]
+	if file.get("read_throws", false):
+		ops.append(["log_err", "Failed to read schematic from file '@'", file.get("name", "")])
+		ops.append(["log_err", file.get("error")])
+		return {"schematic": null, "all": all_out, "ops": ops}
+	var schem_in: Dictionary = file.get("schematic", {})
+	var schem: Dictionary = schem_in.duplicate()
+	var tags: Dictionary = schem_in.get("tags", {}).duplicate()
+	schem["tags"] = tags
+	all_out.append(schem)
+	ops.append(["all_add", schem.get("name", "")])
+	ops.append(["check_loadout", schem.get("name", ""), true])
+	if schem.get("file_parent", "") != schematic_directory:
+		tags["steamid"] = schem.get("file_parent_name", "")
+		ops.append(["tags_put", "steamid", schem.get("file_parent_name", "")])
+	return {"schematic": schem, "all": all_out, "ops": ops}
+
+
 # Schematics.all() (Schematics.java:159-161):
 #     public Seq<Schematic> all(){
 #         return all;

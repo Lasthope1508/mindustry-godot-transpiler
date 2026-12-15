@@ -430,6 +430,16 @@ static func source_map_objectives_map_objective_type_name_state(class_simple_nam
 	return {"type_name": localized if localized != null else class_simple_name.replace("Objective", "")}
 
 
+# MapObjective.validate() (N2794,
+# MapObjectives.java:291-293): empty
+# base-class hook; subclass bodies live
+# in N2681/N2682. Zero-param, ops fresh
+# empty. After typeName (285), before
+# ResearchObjective.toString (322).
+static func source_map_objective_validate_state() -> Dictionary:
+	return {"ops": []}
+
+
 # MapObjectives.ResearchObjective.toString() (MapObjectives.java:322-324):
 #     public String toString(){
 #         return "research: " + content;
@@ -867,6 +877,18 @@ static func source_map_objectives_build_count_objective_validate_state(block: Va
 # Frame: unit is the nullable descriptor; dagger is the frame default.
 static func source_map_objectives_unit_count_objective_validate_state(unit: Variant, dagger: Variant) -> Dictionary:
 	return {"unit": dagger if unit == null else unit}
+
+
+# TimerObjective.update() (N2794,
+# MapObjectives.java:531-533): countup
+# accumulates Time.delta, done at
+# duration * objectiveTimerMultiplier
+# inclusive; float32 arithmetic.
+# Before reset (536) in Java order.
+static func source_timer_objective_update_state(countup: float, delta: float, duration: float, multiplier: float) -> Dictionary:
+	var new_countup: float = PackedFloat32Array([countup + delta])[0]
+	var threshold: float = PackedFloat32Array([duration * multiplier])[0]
+	return {"countup": new_countup, "threshold": threshold, "done": new_countup >= threshold}
 
 
 # MapObjectives.TimerObjective.reset() (MapObjectives.java:536-538):
