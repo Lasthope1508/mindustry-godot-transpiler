@@ -138387,6 +138387,288 @@
       "runtime_proof": "/root/C08UnitTypeCreateProof; /root/C08UnitTypeSpawnRotationProof; /root/C08UnitTypeSpawnXyProof; /root/C08UnitTypeSpawnXyDefaultProof; /root/C08UnitTypeSpawnTeamPositionProof; /root/C08UnitTypeSpawnPositionProof",
       "rule": "Source-backed UnitType.create(Team); UnitType.spawn(Team, float, float, float); UnitType.spawn(Team, float, float); UnitType.spawn(float, float); UnitType.spawn(Team, Position); UnitType.spawn(Position) state.",
       "return_type": "Dictionary"
+    },
+    "SourceMapsState.source_maps_load_internal_map_state": {
+      "status": "active",
+      "source_slice": "N2784",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.loadInternalMap(String)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_maps_load_internal_map_state_input.name"
+        },
+        {
+          "name": "map_extension",
+          "type": "String",
+          "schema": "source_maps_load_internal_map_state_input.map_extension"
+        },
+        {
+          "name": "created_map",
+          "type": "Dictionary",
+          "schema": "source_maps_load_internal_map_state_input.created_map"
+        },
+        {
+          "name": "create_throws",
+          "type": "bool",
+          "schema": "source_maps_load_internal_map_state_input.create_throws"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_maps_load_internal_map_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "file",
+        "map",
+        "ops",
+        "thrown",
+        "wrapped",
+        "cause",
+        "added_to_list"
+      ],
+      "tests": [
+        "test_c08_maps_load_internal_map_registration",
+        "test_all_c08_maps_load_internal_map_input_evidence_is_exact",
+        "test_maps_load_internal_map_state",
+        "test_reference_graph_and_actual_c08_maps_load_internal_map"
+      ],
+      "runtime_proof": "/root/C08MapsLoadInternalMapProof",
+      "rule": "Source-backed Maps.loadInternalMap(String) state."
+    },
+    "SourceMapsState.source_maps_write_cache_state": {
+      "status": "active",
+      "source_slice": "N2784",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.writeCache(Map)",
+      "params": [
+        {
+          "name": "cache_file",
+          "type": "String",
+          "schema": "source_maps_write_cache_state_input.cache_file"
+        },
+        {
+          "name": "spawns",
+          "type": "int",
+          "schema": "source_maps_write_cache_state_input.spawns"
+        },
+        {
+          "name": "teams",
+          "type": "Array",
+          "schema": "source_maps_write_cache_state_input.teams"
+        },
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_maps_write_cache_state_input.throws_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_maps_write_cache_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "bytes",
+        "thrown",
+        "error",
+        "completed",
+        "stream_closed"
+      ],
+      "tests": [
+        "test_c08_maps_write_cache_registration",
+        "test_all_c08_maps_write_cache_input_evidence_is_exact",
+        "test_maps_write_cache_state",
+        "test_reference_graph_and_actual_c08_maps_write_cache"
+      ],
+      "runtime_proof": "/root/C08MapsWriteCacheProof",
+      "rule": "Source-backed Maps.writeCache(Map) state."
+    },
+    "SourceMapsState.source_maps_read_cache_state": {
+      "status": "active",
+      "source_slice": "N2784",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.readCache(Map)",
+      "params": [
+        {
+          "name": "cache_file",
+          "type": "String",
+          "schema": "source_maps_read_cache_state_input.cache_file"
+        },
+        {
+          "name": "version_byte",
+          "type": "int",
+          "schema": "source_maps_read_cache_state_input.version_byte"
+        },
+        {
+          "name": "spawns",
+          "type": "int",
+          "schema": "source_maps_read_cache_state_input.spawns"
+        },
+        {
+          "name": "teamsize_byte",
+          "type": "int",
+          "schema": "source_maps_read_cache_state_input.teamsize_byte"
+        },
+        {
+          "name": "team_bytes",
+          "type": "Array",
+          "schema": "source_maps_read_cache_state_input.team_bytes"
+        },
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_maps_read_cache_state_input.throws_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_maps_read_cache_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "spawns",
+        "teamsize",
+        "teams",
+        "thrown",
+        "error",
+        "completed",
+        "stream_closed"
+      ],
+      "tests": [
+        "test_c08_maps_read_cache_registration",
+        "test_all_c08_maps_read_cache_input_evidence_is_exact",
+        "test_maps_read_cache_state",
+        "test_reference_graph_and_actual_c08_maps_read_cache"
+      ],
+      "runtime_proof": "/root/C08MapsReadCacheProof",
+      "rule": "Source-backed Maps.readCache(Map) state."
+    },
+    "SourceMapsState.source_maps_load_map_state": {
+      "status": "active",
+      "source_slice": "N2784",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.loadMap(Fi, boolean)",
+      "params": [
+        {
+          "name": "file",
+          "type": "String",
+          "schema": "source_maps_load_map_state_input.file"
+        },
+        {
+          "name": "custom",
+          "type": "bool",
+          "schema": "source_maps_load_map_state_input.custom"
+        },
+        {
+          "name": "created_map",
+          "type": "Dictionary",
+          "schema": "source_maps_load_map_state_input.created_map"
+        },
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_load_map_state_input.maps"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "map",
+        "maps",
+        "ops",
+        "thrown",
+        "error"
+      ],
+      "tests": [
+        "test_c08_maps_load_map_registration",
+        "test_all_c08_maps_load_map_input_evidence_is_exact",
+        "test_maps_load_map_state",
+        "test_reference_graph_and_actual_c08_maps_load_map"
+      ],
+      "runtime_proof": "/root/C08MapsLoadMapProof",
+      "rule": "Source-backed Maps.loadMap(Fi, boolean) state."
+    },
+    "SourceMapsState.source_maps_next_arrays_state": {
+      "status": "active",
+      "source_slice": "N2784",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.ShuffleMode.next(Gamemode, Map, Seq<Map>...)",
+      "params": [
+        {
+          "name": "mode",
+          "type": "String",
+          "schema": "source_maps_next_arrays_state_input.mode"
+        },
+        {
+          "name": "prev",
+          "type": "Variant",
+          "schema": "source_maps_next_arrays_state_input.prev"
+        },
+        {
+          "name": "map_arrays",
+          "type": "Array",
+          "schema": "source_maps_next_arrays_state_input.map_arrays"
+        },
+        {
+          "name": "shuffled",
+          "type": "Array",
+          "schema": "source_maps_next_arrays_state_input.shuffled"
+        },
+        {
+          "name": "pvp_maps",
+          "type": "Array",
+          "schema": "source_maps_next_arrays_state_input.pvp_maps"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "next",
+        "flattened",
+        "visited",
+        "size"
+      ],
+      "tests": [
+        "test_c08_maps_next_arrays_registration",
+        "test_all_c08_maps_next_arrays_input_evidence_is_exact",
+        "test_maps_next_arrays_state",
+        "test_reference_graph_and_actual_c08_maps_next_arrays"
+      ],
+      "runtime_proof": "/root/C08MapsNextArraysProof",
+      "rule": "Source-backed Maps.ShuffleMode.next(Gamemode, Map, Seq<Map>...) state."
+    },
+    "SourceMapState.source_map_rules_state": {
+      "status": "active",
+      "source_slice": "N2784",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.rules()",
+      "params": [
+        {
+          "name": "rules_result",
+          "type": "Dictionary",
+          "schema": "source_map_rules_state_input.rules_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "rules",
+        "ops",
+        "base_fresh"
+      ],
+      "tests": [
+        "test_c08_map_rules_registration",
+        "test_all_c08_map_rules_input_evidence_is_exact",
+        "test_map_rules_state",
+        "test_reference_graph_and_actual_c08_map_rules"
+      ],
+      "runtime_proof": "/root/C08MapRulesProof",
+      "rule": "Source-backed Map.rules() state."
     }
   },
   "policy": {

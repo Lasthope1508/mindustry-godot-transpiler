@@ -162,6 +162,18 @@ static func source_maps_by_name_state(map_name: String, maps: Array) -> Dictiona
 			return {"map": entry}
 	return {"map": null}
 
+# Maps.loadInternalMap(String) (N2784, Maps.java:121-129):
+# file descriptor; GD builds the internal path,
+# createMap callee result by identity, IOException
+# wrapped with cause kept; never added to the list.
+# Between byName (105) and reload (181).
+static func source_maps_load_internal_map_state(map_name: String, map_extension: String, created_map: Dictionary, create_throws: bool, error: String) -> Dictionary:
+	var file: String = "maps/" + map_name + "." + map_extension
+	var ops: Array = [["tree_get", file], ["create_map", file, false]]
+	if create_throws:
+		return {"file": file, "map": null, "ops": ops, "thrown": true, "wrapped": "RuntimeException", "cause": error, "added_to_list": false}
+	return {"file": file, "map": created_map, "ops": ops, "thrown": false, "wrapped": "", "cause": "", "added_to_list": false}
+
 # Maps.reload() (N2763, Maps.java:181-190): dispose
 # non-null textures in visited order (same descriptor
 # twice disposes once), clear the list, then load.
@@ -289,6 +301,75 @@ static func source_maps_create_all_previews_state(preview_list: Array) -> Dictio
 static func source_maps_queue_new_preview_state(preview_list: Array, map: Dictionary) -> Dictionary:
 	return {"preview_list": preview_list.duplicate(), "queued": map, "ops": [["app_post", "preview_list_add"]]}
 
+# Maps.writeCache(Map) (N2784, Maps.java:438-448):
+# stream descriptor; version byte, spawns int,
+# teamsize and team ids as low bytes in iterator
+# order; close runs also on throw, error unwrapped.
+# Between queueNewPreview (412) and findFile (462).
+static func source_maps_write_cache_state(cache_file: String, spawns: int, teams: Array, throws_at: String, error: String) -> Dictionary:
+	var ops: Array = []
+	var bytes: Array = []
+	if throws_at == "open":
+		return {"ops": ops, "bytes": bytes, "thrown": true, "error": error, "completed": false, "stream_closed": false}
+	ops.append(["open_write", cache_file, false, 8192])
+	if throws_at == "write_version":
+		ops.append(["close_stream"])
+		return {"ops": ops, "bytes": bytes, "thrown": true, "error": error, "completed": false, "stream_closed": true}
+	ops.append(["write_byte", 0])
+	bytes.append(0)
+	if throws_at == "write_spawns":
+		ops.append(["close_stream"])
+		return {"ops": ops, "bytes": bytes, "thrown": true, "error": error, "completed": false, "stream_closed": true}
+	ops.append(["write_int", spawns])
+	if throws_at == "write_teamsize":
+		ops.append(["close_stream"])
+		return {"ops": ops, "bytes": bytes, "thrown": true, "error": error, "completed": false, "stream_closed": true}
+	ops.append(["write_byte", teams.size() & 255])
+	bytes.append(teams.size() & 255)
+	for team in teams:
+		if throws_at == "write_team":
+			ops.append(["close_stream"])
+			return {"ops": ops, "bytes": bytes, "thrown": true, "error": error, "completed": false, "stream_closed": true}
+		ops.append(["write_byte", int(team) & 255])
+		bytes.append(int(team) & 255)
+	ops.append(["close_stream"])
+	return {"ops": ops, "bytes": bytes, "thrown": false, "error": "", "completed": true, "stream_closed": true}
+
+# Maps.readCache(Map) (N2784, Maps.java:450-459):
+# stream descriptor; version byte discarded, spawns
+# assigned, teamsize signed byte (negative reads
+# no teams), unsigned team bytes added in order;
+# close runs also on throw, error unwrapped.
+# Between writeCache (438) and findFile (462).
+static func source_maps_read_cache_state(cache_file: String, version_byte: int, spawns: int, teamsize_byte: int, team_bytes: Array, throws_at: String, error: String) -> Dictionary:
+	var ops: Array = []
+	var teams: Array = []
+	var teamsize: int = wrapi(teamsize_byte, -128, 128)
+	if throws_at == "open":
+		return {"ops": ops, "spawns": -1, "teamsize": teamsize, "teams": teams, "thrown": true, "error": error, "completed": false, "stream_closed": false}
+	ops.append(["open_read", cache_file, 8192])
+	if throws_at == "read_version":
+		ops.append(["close_stream"])
+		return {"ops": ops, "spawns": -1, "teamsize": teamsize, "teams": teams, "thrown": true, "error": error, "completed": false, "stream_closed": true}
+	ops.append(["read_byte_discard", version_byte & 255])
+	if throws_at == "read_spawns":
+		ops.append(["close_stream"])
+		return {"ops": ops, "spawns": -1, "teamsize": teamsize, "teams": teams, "thrown": true, "error": error, "completed": false, "stream_closed": true}
+	ops.append(["read_int", spawns])
+	if throws_at == "read_teamsize":
+		ops.append(["close_stream"])
+		return {"ops": ops, "spawns": spawns, "teamsize": teamsize, "teams": teams, "thrown": true, "error": error, "completed": false, "stream_closed": true}
+	ops.append(["read_byte", teamsize])
+	for i in range(maxi(teamsize, 0)):
+		if throws_at == "read_team":
+			ops.append(["close_stream"])
+			return {"ops": ops, "spawns": spawns, "teamsize": teamsize, "teams": teams, "thrown": true, "error": error, "completed": false, "stream_closed": true}
+		var team: int = (int(team_bytes[i]) & 255) if i < team_bytes.size() else -1
+		ops.append(["read_byte_unsigned", team])
+		teams.append(team)
+	ops.append(["close_stream"])
+	return {"ops": ops, "spawns": spawns, "teamsize": teamsize, "teams": teams, "thrown": false, "error": "", "completed": true, "stream_closed": true}
+
 # Maps.findFile(String) (N2744, Maps.java:462-475): sanitize in
 # GD with the arc Strings.sanitizeFilename rules (dot names,
 # reserved Windows names prefixed, unsafe chars to underscore),
@@ -320,6 +401,43 @@ static func source_maps_find_file_state(unsanitized_name: String, custom_map_dir
 		index += 1
 		file = custom_map_directory + "/" + name + "_" + str(index) + ".msav"
 	return {"file": file, "name": name, "index": index}
+
+# Maps.loadMap(Fi, boolean) (N2784, Maps.java:477-487):
+# createMap descriptor; null name throws verbatim
+# and the list is untouched, otherwise append then
+# sort op, map returned by identity. Input list
+# is not mutated. Between findFile (462) and
+# ShuffleMode.next static (506).
+static func source_maps_load_map_state(file: String, custom: bool, created_map: Dictionary, maps: Array) -> Dictionary:
+	var ops: Array = [["create_map", file, custom]]
+	if created_map.get("name") == null:
+		return {"map": null, "maps": maps.duplicate(), "ops": ops, "thrown": true, "error": "Map name cannot be empty! File: " + file}
+	var out: Array = maps.duplicate()
+	out.append(created_map)
+	ops.append(["maps_add"])
+	ops.append(["maps_sort"])
+	return {"map": created_map, "maps": out, "ops": ops, "thrown": false, "error": ""}
+
+# Maps.ShuffleMode.next(Gamemode, Map, Seq...) (N2784,
+# Maps.java:506-511): flatten arrays in order, walk
+# the precomputed shuffled order, first entry that
+# is not prev (or size one) and valid wins; the
+# shuffle itself is never modeled. Between loadMap
+# (477) and ShuffleMode.valid (513).
+static func source_maps_next_arrays_state(mode: String, prev: Variant, map_arrays: Array, shuffled: Array, pvp_maps: Array) -> Dictionary:
+	var flattened: Array = []
+	var flat_entries: Array = []
+	for arr in map_arrays:
+		for entry in arr:
+			flat_entries.append(entry)
+			flattened.append(entry.get("name"))
+	var visited: Array = []
+	for entry in shuffled:
+		visited.append(entry.get("name"))
+		var not_prev: bool = prev == null or not is_same(entry, prev)
+		if (not_prev or flat_entries.size() == 1) and source_maps_shuffle_mode_valid_state(mode, entry.get("custom", false), entry.get("file_name", ""), pvp_maps).get("valid"):
+			return {"next": entry, "flattened": flattened, "visited": visited, "size": flat_entries.size()}
+	return {"next": null, "flattened": flattened, "visited": visited, "size": flat_entries.size()}
 
 # depends on this.
 static func source_maps_shuffle_mode_valid_state(mode_name: String, map_custom: bool, map_file_name: String, pvp_maps: Array) -> Dictionary:

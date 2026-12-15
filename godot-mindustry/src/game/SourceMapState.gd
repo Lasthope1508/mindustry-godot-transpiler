@@ -41,6 +41,13 @@ static func source_map_set_high_score_state(file_name_without_extension: String,
 static func source_map_apply_rules_state(mode: String, rules_result: Dictionary) -> Dictionary:
 	return {"mode": mode, "ops": [["mode_apply", mode], ["rules"]], "rules": rules_result}
 
+# Map.rules() (N2784, Map.java:97-99): delegate
+# descriptor; fresh Rules base, callee result by
+# identity; the rules(Rules) body is not ported.
+# Between applyRules (87) and filters (121).
+static func source_map_rules_state(rules_result: Dictionary) -> Dictionary:
+	return {"rules": rules_result, "ops": [["new_rules"], ["rules"]], "base_fresh": true}
+
 # Map.filters() (N2744, Map.java:121-126): the build-version /
 # genfilters condition verbatim; legacy maps get the empty list,
 # otherwise the precomputed readFilters result descriptor.

@@ -355886,6 +355886,714 @@
       },
       "runtime_proof": "/root/C08UnitTypeSpawnPositionProof",
       "rule": "Source-backed UnitType.spawn(Position) state."
+    },
+    "source_maps_load_internal_map_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_load_internal_map_state",
+      "source_slice": "N2784",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public Map loadInternalMap(String name){",
+          "rule": "Map name; GD builds the internal path.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_internal_map_state"
+          ]
+        },
+        "map_extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        Fi file = tree.get(\"maps/\" + name + \".\" + mapExtension);",
+          "rule": "Vars.mapExtension descriptor (msav).",
+          "used_by": [
+            "SourceMapsState.source_maps_load_internal_map_state"
+          ]
+        },
+        "created_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            return MapIO.createMap(file, false);",
+          "rule": "MapIO.createMap callee result descriptor.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_internal_map_state"
+          ]
+        },
+        "create_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        }catch(IOException e){",
+          "rule": "True when createMap throws IOException.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_internal_map_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        }catch(IOException e){",
+          "rule": "IOException cause descriptor kept under the wrap.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_internal_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsLoadInternalMapProof",
+      "rule": "Source-backed Maps.loadInternalMap(String) state."
+    },
+    "source_maps_load_internal_map_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_load_internal_map_state",
+      "source_slice": "N2784",
+      "keys": {
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        Fi file = tree.get(\"maps/\" + name + \".\" + mapExtension);",
+          "rule": "Internal map path built in GD.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_internal_map_state"
+          ]
+        },
+        "map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            return MapIO.createMap(file, false);",
+          "rule": "Created map descriptor; null on throw.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_internal_map_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        Fi file = tree.get(\"maps/\" + name + \".\" + mapExtension);",
+          "rule": "tree_get then create_map ops.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_internal_map_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        }catch(IOException e){",
+          "rule": "True on IOException.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_internal_map_state"
+          ]
+        },
+        "wrapped": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        }catch(IOException e){",
+          "rule": "RuntimeException on throw; empty on success.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_internal_map_state"
+          ]
+        },
+        "cause": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        }catch(IOException e){",
+          "rule": "Original IOException cause; empty on success.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_internal_map_state"
+          ]
+        },
+        "added_to_list": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public Map loadInternalMap(String name){",
+          "rule": "Always false: internal maps are not added to the map list.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_internal_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsLoadInternalMapProof",
+      "rule": "Source-backed Maps.loadInternalMap(String) state."
+    },
+    "source_maps_write_cache_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_write_cache_state",
+      "source_slice": "N2784",
+      "keys": {
+        "cache_file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        try(DataOutputStream stream = new DataOutputStream(map.cacheFile().write(false, Streams.defaultBufferSize))){",
+          "rule": "Map.cacheFile() path descriptor.",
+          "used_by": [
+            "SourceMapsState.source_maps_write_cache_state"
+          ]
+        },
+        "spawns": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            stream.writeInt(map.spawns);",
+          "rule": "Map spawns count written as write_int.",
+          "used_by": [
+            "SourceMapsState.source_maps_write_cache_state"
+          ]
+        },
+        "teams": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            stream.write(map.teams.size);",
+          "rule": "Team ids in IntSet iterator order; each written as low byte.",
+          "used_by": [
+            "SourceMapsState.source_maps_write_cache_state"
+          ]
+        },
+        "throws_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            stream.write(0);",
+          "rule": "Which descriptor step throws: open/write_version/write_spawns/write_teamsize/write_team, empty for success.",
+          "used_by": [
+            "SourceMapsState.source_maps_write_cache_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            stream.write(0);",
+          "rule": "IOException descriptor propagated unwrapped.",
+          "used_by": [
+            "SourceMapsState.source_maps_write_cache_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsWriteCacheProof",
+      "rule": "Source-backed Maps.writeCache(Map) state."
+    },
+    "source_maps_write_cache_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_write_cache_state",
+      "source_slice": "N2784",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            stream.write(0);",
+          "rule": "Stream descriptor ops in Java order, close last.",
+          "used_by": [
+            "SourceMapsState.source_maps_write_cache_state"
+          ]
+        },
+        "bytes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            stream.write(0);",
+          "rule": "Byte values written before any throw, low-byte narrowed.",
+          "used_by": [
+            "SourceMapsState.source_maps_write_cache_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            stream.write(0);",
+          "rule": "True when a descriptor step throws.",
+          "used_by": [
+            "SourceMapsState.source_maps_write_cache_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            stream.write(0);",
+          "rule": "Propagated IOException; empty on success.",
+          "used_by": [
+            "SourceMapsState.source_maps_write_cache_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                stream.write(iter.next());",
+          "rule": "True when every team byte is written.",
+          "used_by": [
+            "SourceMapsState.source_maps_write_cache_state"
+          ]
+        },
+        "stream_closed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        try(DataOutputStream stream = new DataOutputStream(map.cacheFile().write(false, Streams.defaultBufferSize))){",
+          "rule": "Try-with-resources always closes once opened.",
+          "used_by": [
+            "SourceMapsState.source_maps_write_cache_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsWriteCacheProof",
+      "rule": "Source-backed Maps.writeCache(Map) state."
+    },
+    "source_maps_read_cache_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_read_cache_state",
+      "source_slice": "N2784",
+      "keys": {
+        "cache_file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        try(DataInputStream stream = new DataInputStream(map.cacheFile().read(Streams.defaultBufferSize))){",
+          "rule": "Map.cacheFile() path descriptor.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_cache_state"
+          ]
+        },
+        "version_byte": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            stream.read(); //version",
+          "rule": "Version byte read and discarded.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_cache_state"
+          ]
+        },
+        "spawns": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            map.spawns = stream.readInt();",
+          "rule": "readInt result assigned to map.spawns.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_cache_state"
+          ]
+        },
+        "teamsize_byte": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            int teamsize = stream.readByte();",
+          "rule": "Raw teamsize byte; GD narrows to signed byte.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_cache_state"
+          ]
+        },
+        "team_bytes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                map.teams.add(stream.read());",
+          "rule": "Unsigned read() results in stream order.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_cache_state"
+          ]
+        },
+        "throws_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            stream.read(); //version",
+          "rule": "Which descriptor step throws: open/read_version/read_spawns/read_teamsize/read_team, empty for success.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_cache_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            stream.read(); //version",
+          "rule": "IOException descriptor propagated unwrapped.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_cache_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsReadCacheProof",
+      "rule": "Source-backed Maps.readCache(Map) state."
+    },
+    "source_maps_read_cache_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_read_cache_state",
+      "source_slice": "N2784",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            stream.read(); //version",
+          "rule": "Stream descriptor ops in Java order, close last.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_cache_state"
+          ]
+        },
+        "spawns": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            map.spawns = stream.readInt();",
+          "rule": "Assigned spawns; -1 before the read step.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_cache_state"
+          ]
+        },
+        "teamsize": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            int teamsize = stream.readByte();",
+          "rule": "Signed teamsize after byte narrowing.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_cache_state"
+          ]
+        },
+        "teams": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                map.teams.add(stream.read());",
+          "rule": "Team ids added, at most teamsize entries.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_cache_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            stream.read(); //version",
+          "rule": "True when a descriptor step throws.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_cache_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            stream.read(); //version",
+          "rule": "Propagated IOException; empty on success.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_cache_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                map.teams.add(stream.read());",
+          "rule": "True when the loop finishes.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_cache_state"
+          ]
+        },
+        "stream_closed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        try(DataInputStream stream = new DataInputStream(map.cacheFile().read(Streams.defaultBufferSize))){",
+          "rule": "Try-with-resources always closes once opened.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_cache_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsReadCacheProof",
+      "rule": "Source-backed Maps.readCache(Map) state."
+    },
+    "source_maps_load_map_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_load_map_state",
+      "source_slice": "N2784",
+      "keys": {
+        "file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    private Map loadMap(Fi file, boolean custom) throws IOException{",
+          "rule": "Map file path descriptor.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_map_state"
+          ]
+        },
+        "custom": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        Map map = MapIO.createMap(file, custom);",
+          "rule": "Custom flag passed to createMap.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_map_state"
+          ]
+        },
+        "created_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        Map map = MapIO.createMap(file, custom);",
+          "rule": "createMap result descriptor with a name key (null name throws).",
+          "used_by": [
+            "SourceMapsState.source_maps_load_map_state"
+          ]
+        },
+        "maps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        maps.add(map);",
+          "rule": "Current map list descriptor; not mutated.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsLoadMapProof",
+      "rule": "Source-backed Maps.loadMap(Fi, boolean) state."
+    },
+    "source_maps_load_map_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_load_map_state",
+      "source_slice": "N2784",
+      "keys": {
+        "map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return map;",
+          "rule": "Created map by identity; null on throw.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_map_state"
+          ]
+        },
+        "maps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        maps.add(map);",
+          "rule": "List with the map appended on success; unchanged on throw.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_map_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        Map map = MapIO.createMap(file, custom);",
+          "rule": "create_map, then add and sort on success.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_map_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            throw new IOException(\"Map name cannot be empty! File: \" + file);",
+          "rule": "True when the map name is null.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_map_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            throw new IOException(\"Map name cannot be empty! File: \" + file);",
+          "rule": "Verbatim IOException message; empty on success.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsLoadMapProof",
+      "rule": "Source-backed Maps.loadMap(Fi, boolean) state."
+    },
+    "source_maps_next_arrays_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_next_arrays_state",
+      "source_slice": "N2784",
+      "keys": {
+        "mode": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        private static Map next(Gamemode mode, Map prev, Seq<Map>... mapArray){",
+          "rule": "Gamemode name descriptor.",
+          "used_by": [
+            "SourceMapsState.source_maps_next_arrays_state"
+          ]
+        },
+        "prev": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            return maps.find(m -> (m != prev || maps.size == 1) && valid(mode, m));",
+          "rule": "Previous map descriptor by identity, or null.",
+          "used_by": [
+            "SourceMapsState.source_maps_next_arrays_state"
+          ]
+        },
+        "map_arrays": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            Seq<Map> maps = Seq.withArrays((Object[])mapArray);",
+          "rule": "Arrays of map entry descriptors flattened in order.",
+          "used_by": [
+            "SourceMapsState.source_maps_next_arrays_state"
+          ]
+        },
+        "shuffled": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            maps.shuffle();",
+          "rule": "Precomputed shuffle result, same entry objects.",
+          "used_by": [
+            "SourceMapsState.source_maps_next_arrays_state"
+          ]
+        },
+        "pvp_maps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            return maps.find(m -> (m != prev || maps.size == 1) && valid(mode, m));",
+          "rule": "pvpMaps name list for the valid check.",
+          "used_by": [
+            "SourceMapsState.source_maps_next_arrays_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsNextArraysProof",
+      "rule": "Source-backed Maps.ShuffleMode.next(Gamemode, Map, Seq<Map>...) state."
+    },
+    "source_maps_next_arrays_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_next_arrays_state",
+      "source_slice": "N2784",
+      "keys": {
+        "next": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            return maps.find(m -> (m != prev || maps.size == 1) && valid(mode, m));",
+          "rule": "First matching entry by identity; null when none.",
+          "used_by": [
+            "SourceMapsState.source_maps_next_arrays_state"
+          ]
+        },
+        "flattened": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            Seq<Map> maps = Seq.withArrays((Object[])mapArray);",
+          "rule": "Flattened entry names in array order.",
+          "used_by": [
+            "SourceMapsState.source_maps_next_arrays_state"
+          ]
+        },
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            return maps.find(m -> (m != prev || maps.size == 1) && valid(mode, m));",
+          "rule": "Entry names examined in shuffled order until the find stops.",
+          "used_by": [
+            "SourceMapsState.source_maps_next_arrays_state"
+          ]
+        },
+        "size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            return maps.find(m -> (m != prev || maps.size == 1) && valid(mode, m));",
+          "rule": "Flattened size used by the size == 1 exception.",
+          "used_by": [
+            "SourceMapsState.source_maps_next_arrays_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsNextArraysProof",
+      "rule": "Source-backed Maps.ShuffleMode.next(Gamemode, Map, Seq<Map>...) state."
+    },
+    "source_map_rules_state_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_rules_state",
+      "source_slice": "N2784",
+      "keys": {
+        "rules_result": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return rules(new Rules());",
+          "rule": "rules(Rules) callee result descriptor.",
+          "used_by": [
+            "SourceMapState.source_map_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapRulesProof",
+      "rule": "Source-backed Map.rules() state."
+    },
+    "source_map_rules_state_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_rules_state",
+      "source_slice": "N2784",
+      "keys": {
+        "rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return rules(new Rules());",
+          "rule": "Callee result by identity.",
+          "used_by": [
+            "SourceMapState.source_map_rules_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return rules(new Rules());",
+          "rule": "new_rules then rules delegate ops.",
+          "used_by": [
+            "SourceMapState.source_map_rules_state"
+          ]
+        },
+        "base_fresh": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "        return rules(new Rules());",
+          "rule": "Always true: the base is a fresh Rules.",
+          "used_by": [
+            "SourceMapState.source_map_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapRulesProof",
+      "rule": "Source-backed Map.rules() state."
     }
   },
   "version": 1
