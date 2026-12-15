@@ -140459,6 +140459,83 @@
       ],
       "runtime_proof": "/root/C08SaveVersionWriteContentHeaderProof",
       "rule": "Source-backed SaveVersion.writeContentHeader(DataOutput) state."
+    },
+    "SourceDataManagerState.source_data_audio_loader_load_state": {
+      "status": "active",
+      "source_slice": "N2793",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "source_method": "DataAudioLoader.load(Seq<SoundAsset>, Seq<MusicAsset>)",
+      "params": [
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_data_audio_loader_load_state_input.headless"
+        },
+        {
+          "name": "audio_initialized",
+          "type": "bool",
+          "schema": "source_data_audio_loader_load_state_input.audio_initialized"
+        },
+        {
+          "name": "sounds",
+          "type": "Array",
+          "schema": "source_data_audio_loader_load_state_input.sounds"
+        },
+        {
+          "name": "musics",
+          "type": "Array",
+          "schema": "source_data_audio_loader_load_state_input.musics"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "loaded_sounds",
+        "loaded_music",
+        "registered",
+        "next_sound_id"
+      ],
+      "tests": [
+        "test_c08_data_audio_loader_load_registration",
+        "test_all_c08_data_audio_loader_load_input_evidence_is_exact",
+        "test_data_audio_loader_load_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_load"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderLoadProof",
+      "rule": "Source-backed DataAudioLoader.load(Seq<SoundAsset>, Seq<MusicAsset>) state."
+    },
+    "SourceDataManagerState.source_data_bundle_loader_load_state": {
+      "status": "active",
+      "source_slice": "N2793",
+      "java_source": "core/src/mindustry/mod/DataBundleLoader.java",
+      "source_method": "DataBundleLoader.load(Seq<BundleAsset>)",
+      "params": [
+        {
+          "name": "assets",
+          "type": "Array",
+          "schema": "source_data_bundle_loader_load_state_input.assets"
+        },
+        {
+          "name": "bundles",
+          "type": "Array",
+          "schema": "source_data_bundle_loader_load_state_input.bundles"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "locale_to_bundles",
+        "original_properties",
+        "properties"
+      ],
+      "tests": [
+        "test_c08_data_bundle_loader_load_registration",
+        "test_all_c08_data_bundle_loader_load_input_evidence_is_exact",
+        "test_data_bundle_loader_load_state",
+        "test_reference_graph_and_actual_c08_data_bundle_loader_load"
+      ],
+      "runtime_proof": "/root/C08DataBundleLoaderLoadProof",
+      "rule": "Source-backed DataBundleLoader.load(Seq<BundleAsset>) state."
     }
   },
   "policy": {

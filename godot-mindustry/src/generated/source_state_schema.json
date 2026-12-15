@@ -360438,6 +360438,192 @@
       },
       "runtime_proof": "/root/C08SaveVersionWriteContentHeaderProof",
       "rule": "Source-backed SaveVersion.writeContentHeader(DataOutput) state."
+    },
+    "source_data_audio_loader_load_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_audio_loader_load_state",
+      "source_slice": "N2793",
+      "keys": {
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+          "java_expr": "            Sound sound = Vars.headless || file == null ? new Sound() : Sound.createStream(file);",
+          "rule": "Vars.headless gating fresh creation and asset registration.",
+          "used_by": [
+            "SourceDataManagerState.source_data_audio_loader_load_state"
+          ]
+        },
+        "audio_initialized": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+          "java_expr": "            if(Vars.headless || !Core.audio.initialized() || sound.file == null) continue;",
+          "rule": "Core.audio.initialized() gating asset registration.",
+          "used_by": [
+            "SourceDataManagerState.source_data_audio_loader_load_state"
+          ]
+        },
+        "sounds": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+          "java_expr": "        for(var asset : sounds){",
+          "rule": "Sound asset descriptors name/cache_file in visited order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_audio_loader_load_state"
+          ]
+        },
+        "musics": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+          "java_expr": "        for(var asset : musics){",
+          "rule": "Music asset descriptors name/cache_file in visited order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_audio_loader_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAudioLoaderLoadProof",
+      "rule": "Source-backed DataAudioLoader.load(Seq<SoundAsset>, Seq<MusicAsset>) state."
+    },
+    "source_data_audio_loader_load_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_audio_loader_load_state",
+      "source_slice": "N2793",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+          "java_expr": "            Sounds.registerSound(sound, nextSoundId ++);",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_audio_loader_load_state"
+          ]
+        },
+        "loaded_sounds": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+          "java_expr": "            loadedSounds.add(sound);",
+          "rule": "Created sound descriptors visited order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_audio_loader_load_state"
+          ]
+        },
+        "loaded_music": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+          "java_expr": "            loadedMusic.add(music);",
+          "rule": "Created music descriptors visited order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_audio_loader_load_state"
+          ]
+        },
+        "registered": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+          "java_expr": "            registered.add(prefix + asset.name);",
+          "rule": "dp- prefixed registered asset names visited order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_audio_loader_load_state"
+          ]
+        },
+        "next_sound_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+          "java_expr": "        int nextSoundId = soundIdOffset + 1;",
+          "rule": "Next sound id after the load, starting at 100001.",
+          "used_by": [
+            "SourceDataManagerState.source_data_audio_loader_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAudioLoaderLoadProof",
+      "rule": "Source-backed DataAudioLoader.load(Seq<SoundAsset>, Seq<MusicAsset>) state."
+    },
+    "source_data_bundle_loader_load_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_bundle_loader_load_state",
+      "source_slice": "N2793",
+      "keys": {
+        "assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataBundleLoader.java",
+          "java_expr": "            localeToBundles.get(asset.name, Seq::new).add(asset);",
+          "rule": "Bundle asset descriptors name/cache_file/loaded_properties/load_throws in visited order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_bundle_loader_load_state"
+          ]
+        },
+        "bundles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataBundleLoader.java",
+          "java_expr": "        while(bundle != null){",
+          "rule": "Bundle chain descriptors locale/properties in parent order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_bundle_loader_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataBundleLoaderLoadProof",
+      "rule": "Source-backed DataBundleLoader.load(Seq<BundleAsset>) state."
+    },
+    "source_data_bundle_loader_load_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_bundle_loader_load_state",
+      "source_slice": "N2793",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataBundleLoader.java",
+          "java_expr": "                        PropertiesUtils.load(bundle.getProperties(), asset.getCacheFileNoNull().reader());",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_bundle_loader_load_state"
+          ]
+        },
+        "locale_to_bundles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataBundleLoader.java",
+          "java_expr": "        ObjectMap<String, Seq<BundleAsset>> localeToBundles = new ObjectMap<>();",
+          "rule": "Grouped asset names per target file name.",
+          "used_by": [
+            "SourceDataManagerState.source_data_bundle_loader_load_state"
+          ]
+        },
+        "original_properties": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataBundleLoader.java",
+          "java_expr": "                originalProperties.put(bundle, bundle.getProperties().copy());",
+          "rule": "Saved original properties keyed by bundle chain index.",
+          "used_by": [
+            "SourceDataManagerState.source_data_bundle_loader_load_state"
+          ]
+        },
+        "properties": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataBundleLoader.java",
+          "java_expr": "            String localeName = bundle.getLocale().toString();",
+          "rule": "Final bundle properties per chain index.",
+          "used_by": [
+            "SourceDataManagerState.source_data_bundle_loader_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataBundleLoaderLoadProof",
+      "rule": "Source-backed DataBundleLoader.load(Seq<BundleAsset>) state."
     }
   },
   "version": 1

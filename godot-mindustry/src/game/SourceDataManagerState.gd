@@ -329,3 +329,93 @@ static func source_data_image_packer_unload_state(patch_atlas: Variant) -> Dicti
 		removed_regions.append(region_name)
 		region_map.erase(region_name)
 	return {"patch_atlas": null, "removed_textures": patch_atlas.get("textures", []).duplicate(), "removed_regions": removed_regions, "region_map": region_map, "ops": [["dispose_patch_atlas"]]}
+
+# DataAudioLoader.load(Seq<SoundAsset>,
+# Seq<MusicAsset>) (N2793, DataAudioLoader.java:
+# 19-46): sound/music asset list descriptor in
+# visited order, headless branch verbatim. Frame:
+# each asset descriptor carries name + cache_file
+# token (null when absent); a headless or
+# cache-less asset yields a fresh empty sound/music
+# whose file is null, otherwise a streamed one
+# carrying the cache file. Sounds register with
+# ids from soundIdOffset + 1 = 100001 upward in
+# visited order (music gets no id); the asset
+# manager registration with the dp- prefix is
+# skipped when headless, audio uninitialized, or
+# the created file is null. Inputs not mutated.
+static func source_data_audio_loader_load_state(headless: bool, audio_initialized: bool, sounds: Array, musics: Array) -> Dictionary:
+	var ops: Array = []
+	var loaded_sounds: Array = []
+	var loaded_music: Array = []
+	var registered: Array = []
+	var next_sound_id: int = 100001
+	for asset in sounds:
+		var cache_file: Variant = asset.get("cache_file")
+		var fresh: bool = headless or cache_file == null
+		var sound: Dictionary = {"asset": asset.get("name"), "kind": "new" if fresh else "stream", "file": null if fresh else cache_file}
+		ops.append(["create_sound", asset.get("name"), sound.get("kind")])
+		loaded_sounds.append(sound)
+		ops.append(["register_sound", asset.get("name"), next_sound_id])
+		next_sound_id += 1
+		if headless or not audio_initialized or sound.get("file") == null:
+			continue
+		ops.append(["add_asset", "dp-" + str(asset.get("name")), "Sound"])
+		registered.append("dp-" + str(asset.get("name")))
+	for asset in musics:
+		var cache_file: Variant = asset.get("cache_file")
+		var fresh: bool = headless or cache_file == null
+		var music: Dictionary = {"asset": asset.get("name"), "kind": "new" if fresh else "create", "file": null if fresh else cache_file}
+		ops.append(["create_music", asset.get("name"), music.get("kind")])
+		loaded_music.append(music)
+		if headless or not audio_initialized or music.get("file") == null:
+			continue
+		ops.append(["add_asset", "dp-" + str(asset.get("name")), "Music"])
+		registered.append("dp-" + str(asset.get("name")))
+	return {"ops": ops, "loaded_sounds": loaded_sounds, "loaded_music": loaded_music, "registered": registered, "next_sound_id": next_sound_id}
+
+# DataBundleLoader.load(Seq<BundleAsset>) (N2793,
+# DataBundleLoader.java:12-42): bundle asset list
+# descriptor in visited order. Frame: empty assets
+# return at once; cache-less assets are skipped
+# while grouping by asset name; the bundle chain
+# descriptors (locale + properties) are walked in
+# order, target file bundle or bundle_<locale>,
+# originals saved before the first replacement
+# load, each replacement merges its loaded
+# properties, a throwing load logs and continues
+# with the next asset. Inputs not mutated.
+static func source_data_bundle_loader_load_state(assets: Array, bundles: Array) -> Dictionary:
+	var properties: Array = []
+	for bundle in bundles:
+		properties.append(bundle.get("properties", {}).duplicate())
+	if assets.is_empty():
+		return {"ops": [], "locale_to_bundles": {}, "original_properties": {}, "properties": properties}
+	var ops: Array = []
+	var locale_to_bundles: Dictionary = {}
+	var grouped: Dictionary = {}
+	for asset in assets:
+		if asset.get("cache_file") == null:
+			continue
+		var group_name: String = str(asset.get("name"))
+		if not grouped.has(group_name):
+			grouped[group_name] = []
+			locale_to_bundles[group_name] = []
+		grouped[group_name].append(asset)
+		locale_to_bundles[group_name].append(asset.get("name"))
+	var original_properties: Dictionary = {}
+	for index in bundles.size():
+		var locale_name: String = str(bundles[index].get("locale", ""))
+		var target: String = "bundle" + ("" if locale_name.is_empty() else "_" + locale_name)
+		if not grouped.has(target):
+			continue
+		original_properties[str(index)] = properties[index].duplicate()
+		ops.append(["save_original", target])
+		for asset in grouped[target]:
+			if asset.get("load_throws", false):
+				ops.append(["log_err", "Error loading bundles", asset.get("name")])
+				continue
+			for key in asset.get("loaded_properties", {}):
+				properties[index][key] = asset.get("loaded_properties", {})[key]
+			ops.append(["load_properties", target, asset.get("name")])
+	return {"ops": ops, "locale_to_bundles": locale_to_bundles, "original_properties": original_properties, "properties": properties}

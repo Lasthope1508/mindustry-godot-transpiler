@@ -306457,6 +306457,246 @@
         "test_reference_graph_and_actual_c08_save_version_write_content_header"
       ],
       "runtime_proof": "/root/C08SaveVersionWriteContentHeaderProof"
+    },
+    "source_data_audio_loader_load_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_audio_loader_load_state",
+      "godot_symbol": "source_data_audio_loader_load_state_input.headless",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "java_method": "DataAudioLoader.load(Seq<SoundAsset>, Seq<MusicAsset>)",
+      "java_expr": "            Sound sound = Vars.headless || file == null ? new Sound() : Sound.createStream(file);",
+      "rule": "Vars.headless gating fresh creation and asset registration.",
+      "tests": [
+        "test_c08_data_audio_loader_load_registration",
+        "test_all_c08_data_audio_loader_load_input_evidence_is_exact",
+        "test_data_audio_loader_load_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_load"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderLoadProof"
+    },
+    "source_data_audio_loader_load_state_input.audio_initialized": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_audio_loader_load_state",
+      "godot_symbol": "source_data_audio_loader_load_state_input.audio_initialized",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "java_method": "DataAudioLoader.load(Seq<SoundAsset>, Seq<MusicAsset>)",
+      "java_expr": "            if(Vars.headless || !Core.audio.initialized() || sound.file == null) continue;",
+      "rule": "Core.audio.initialized() gating asset registration.",
+      "tests": [
+        "test_c08_data_audio_loader_load_registration",
+        "test_all_c08_data_audio_loader_load_input_evidence_is_exact",
+        "test_data_audio_loader_load_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_load"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderLoadProof"
+    },
+    "source_data_audio_loader_load_state_input.sounds": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_audio_loader_load_state",
+      "godot_symbol": "source_data_audio_loader_load_state_input.sounds",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "java_method": "DataAudioLoader.load(Seq<SoundAsset>, Seq<MusicAsset>)",
+      "java_expr": "        for(var asset : sounds){",
+      "rule": "Sound asset descriptors name/cache_file in visited order.",
+      "tests": [
+        "test_c08_data_audio_loader_load_registration",
+        "test_all_c08_data_audio_loader_load_input_evidence_is_exact",
+        "test_data_audio_loader_load_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_load"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderLoadProof"
+    },
+    "source_data_audio_loader_load_state_input.musics": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_audio_loader_load_state",
+      "godot_symbol": "source_data_audio_loader_load_state_input.musics",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "java_method": "DataAudioLoader.load(Seq<SoundAsset>, Seq<MusicAsset>)",
+      "java_expr": "        for(var asset : musics){",
+      "rule": "Music asset descriptors name/cache_file in visited order.",
+      "tests": [
+        "test_c08_data_audio_loader_load_registration",
+        "test_all_c08_data_audio_loader_load_input_evidence_is_exact",
+        "test_data_audio_loader_load_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_load"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderLoadProof"
+    },
+    "source_data_audio_loader_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_audio_loader_load_state",
+      "godot_symbol": "source_data_audio_loader_load_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "java_method": "DataAudioLoader.load(Seq<SoundAsset>, Seq<MusicAsset>)",
+      "java_expr": "            Sounds.registerSound(sound, nextSoundId ++);",
+      "rule": "Descriptor ops in Java order.",
+      "tests": [
+        "test_c08_data_audio_loader_load_registration",
+        "test_all_c08_data_audio_loader_load_input_evidence_is_exact",
+        "test_data_audio_loader_load_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_load"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderLoadProof"
+    },
+    "source_data_audio_loader_load_state_result.loaded_sounds": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_audio_loader_load_state",
+      "godot_symbol": "source_data_audio_loader_load_state_result.loaded_sounds",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "java_method": "DataAudioLoader.load(Seq<SoundAsset>, Seq<MusicAsset>)",
+      "java_expr": "            loadedSounds.add(sound);",
+      "rule": "Created sound descriptors visited order.",
+      "tests": [
+        "test_c08_data_audio_loader_load_registration",
+        "test_all_c08_data_audio_loader_load_input_evidence_is_exact",
+        "test_data_audio_loader_load_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_load"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderLoadProof"
+    },
+    "source_data_audio_loader_load_state_result.loaded_music": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_audio_loader_load_state",
+      "godot_symbol": "source_data_audio_loader_load_state_result.loaded_music",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "java_method": "DataAudioLoader.load(Seq<SoundAsset>, Seq<MusicAsset>)",
+      "java_expr": "            loadedMusic.add(music);",
+      "rule": "Created music descriptors visited order.",
+      "tests": [
+        "test_c08_data_audio_loader_load_registration",
+        "test_all_c08_data_audio_loader_load_input_evidence_is_exact",
+        "test_data_audio_loader_load_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_load"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderLoadProof"
+    },
+    "source_data_audio_loader_load_state_result.registered": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_audio_loader_load_state",
+      "godot_symbol": "source_data_audio_loader_load_state_result.registered",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "java_method": "DataAudioLoader.load(Seq<SoundAsset>, Seq<MusicAsset>)",
+      "java_expr": "            registered.add(prefix + asset.name);",
+      "rule": "dp- prefixed registered asset names visited order.",
+      "tests": [
+        "test_c08_data_audio_loader_load_registration",
+        "test_all_c08_data_audio_loader_load_input_evidence_is_exact",
+        "test_data_audio_loader_load_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_load"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderLoadProof"
+    },
+    "source_data_audio_loader_load_state_result.next_sound_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_audio_loader_load_state",
+      "godot_symbol": "source_data_audio_loader_load_state_result.next_sound_id",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "java_method": "DataAudioLoader.load(Seq<SoundAsset>, Seq<MusicAsset>)",
+      "java_expr": "        int nextSoundId = soundIdOffset + 1;",
+      "rule": "Next sound id after the load, starting at 100001.",
+      "tests": [
+        "test_c08_data_audio_loader_load_registration",
+        "test_all_c08_data_audio_loader_load_input_evidence_is_exact",
+        "test_data_audio_loader_load_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_load"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderLoadProof"
+    },
+    "source_data_bundle_loader_load_state_input.assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_bundle_loader_load_state",
+      "godot_symbol": "source_data_bundle_loader_load_state_input.assets",
+      "java_source": "core/src/mindustry/mod/DataBundleLoader.java",
+      "java_method": "DataBundleLoader.load(Seq<BundleAsset>)",
+      "java_expr": "            localeToBundles.get(asset.name, Seq::new).add(asset);",
+      "rule": "Bundle asset descriptors name/cache_file/loaded_properties/load_throws in visited order.",
+      "tests": [
+        "test_c08_data_bundle_loader_load_registration",
+        "test_all_c08_data_bundle_loader_load_input_evidence_is_exact",
+        "test_data_bundle_loader_load_state",
+        "test_reference_graph_and_actual_c08_data_bundle_loader_load"
+      ],
+      "runtime_proof": "/root/C08DataBundleLoaderLoadProof"
+    },
+    "source_data_bundle_loader_load_state_input.bundles": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_bundle_loader_load_state",
+      "godot_symbol": "source_data_bundle_loader_load_state_input.bundles",
+      "java_source": "core/src/mindustry/mod/DataBundleLoader.java",
+      "java_method": "DataBundleLoader.load(Seq<BundleAsset>)",
+      "java_expr": "        while(bundle != null){",
+      "rule": "Bundle chain descriptors locale/properties in parent order.",
+      "tests": [
+        "test_c08_data_bundle_loader_load_registration",
+        "test_all_c08_data_bundle_loader_load_input_evidence_is_exact",
+        "test_data_bundle_loader_load_state",
+        "test_reference_graph_and_actual_c08_data_bundle_loader_load"
+      ],
+      "runtime_proof": "/root/C08DataBundleLoaderLoadProof"
+    },
+    "source_data_bundle_loader_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_bundle_loader_load_state",
+      "godot_symbol": "source_data_bundle_loader_load_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataBundleLoader.java",
+      "java_method": "DataBundleLoader.load(Seq<BundleAsset>)",
+      "java_expr": "                        PropertiesUtils.load(bundle.getProperties(), asset.getCacheFileNoNull().reader());",
+      "rule": "Descriptor ops in Java order.",
+      "tests": [
+        "test_c08_data_bundle_loader_load_registration",
+        "test_all_c08_data_bundle_loader_load_input_evidence_is_exact",
+        "test_data_bundle_loader_load_state",
+        "test_reference_graph_and_actual_c08_data_bundle_loader_load"
+      ],
+      "runtime_proof": "/root/C08DataBundleLoaderLoadProof"
+    },
+    "source_data_bundle_loader_load_state_result.locale_to_bundles": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_bundle_loader_load_state",
+      "godot_symbol": "source_data_bundle_loader_load_state_result.locale_to_bundles",
+      "java_source": "core/src/mindustry/mod/DataBundleLoader.java",
+      "java_method": "DataBundleLoader.load(Seq<BundleAsset>)",
+      "java_expr": "        ObjectMap<String, Seq<BundleAsset>> localeToBundles = new ObjectMap<>();",
+      "rule": "Grouped asset names per target file name.",
+      "tests": [
+        "test_c08_data_bundle_loader_load_registration",
+        "test_all_c08_data_bundle_loader_load_input_evidence_is_exact",
+        "test_data_bundle_loader_load_state",
+        "test_reference_graph_and_actual_c08_data_bundle_loader_load"
+      ],
+      "runtime_proof": "/root/C08DataBundleLoaderLoadProof"
+    },
+    "source_data_bundle_loader_load_state_result.original_properties": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_bundle_loader_load_state",
+      "godot_symbol": "source_data_bundle_loader_load_state_result.original_properties",
+      "java_source": "core/src/mindustry/mod/DataBundleLoader.java",
+      "java_method": "DataBundleLoader.load(Seq<BundleAsset>)",
+      "java_expr": "                originalProperties.put(bundle, bundle.getProperties().copy());",
+      "rule": "Saved original properties keyed by bundle chain index.",
+      "tests": [
+        "test_c08_data_bundle_loader_load_registration",
+        "test_all_c08_data_bundle_loader_load_input_evidence_is_exact",
+        "test_data_bundle_loader_load_state",
+        "test_reference_graph_and_actual_c08_data_bundle_loader_load"
+      ],
+      "runtime_proof": "/root/C08DataBundleLoaderLoadProof"
+    },
+    "source_data_bundle_loader_load_state_result.properties": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_bundle_loader_load_state",
+      "godot_symbol": "source_data_bundle_loader_load_state_result.properties",
+      "java_source": "core/src/mindustry/mod/DataBundleLoader.java",
+      "java_method": "DataBundleLoader.load(Seq<BundleAsset>)",
+      "java_expr": "            String localeName = bundle.getLocale().toString();",
+      "rule": "Final bundle properties per chain index.",
+      "tests": [
+        "test_c08_data_bundle_loader_load_registration",
+        "test_all_c08_data_bundle_loader_load_input_evidence_is_exact",
+        "test_data_bundle_loader_load_state",
+        "test_reference_graph_and_actual_c08_data_bundle_loader_load"
+      ],
+      "runtime_proof": "/root/C08DataBundleLoaderLoadProof"
     }
   },
   "version": 1
