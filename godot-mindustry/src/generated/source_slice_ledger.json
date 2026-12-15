@@ -154160,6 +154160,78 @@
         "SaveFileReader.CustomChunk.read(DataInput, int) is CLEAN, verified FREE-check 6 steps at HEAD b6b637c0 (2026-12-16): java_method 0-hit (whitespace-normalized, `(` terminator, prefix and shorthand forms too), decl+body pair 0-hit in ledger exact_exprs, registry 0 source_save_file_reader_custom_chunk_read_state symbols, planned test/register/proof files absent, GD symbol 0-hit, N2797 free. No twin-register needed. Owned lines not re-quoted: no owned lines.",
         "Frame: interface default delegates to read(stream); length ignored entirely (zero/negative/huge same single read_stream op); read throw propagates with error text. MAIN THREAD XÁC NHẬN stream-descriptor frame khi cấp số 2026-12-16 (tiền lệ N2778-N2781/N2791/N2795); readMeta JsonIO chỉ callee-result, không port thân F2. (research C8-39 SLOT-B3)"
       ]
+    },
+    "N2798": {
+      "status": "done",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_class": "mindustry.io.SaveVersion",
+      "java_method": "SaveVersion.readTeamBlocks(DataInput); SaveVersion.readWorldEntities(DataInput, Prov[])",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_team_blocks_state; SourceSaveIOState.source_save_version_read_world_entities_state",
+      "exact_exprs": [
+        "    public void readTeamBlocks(DataInput stream) throws IOException{",
+        "        int teamc = stream.readInt();",
+        "        var reads = new Reads(stream);",
+        "            Team team = Team.get(stream.readInt());",
+        "            data.plans.ensureCapacity(Math.min(blocks, 1000));",
+        "                short x = stream.readShort(), y = stream.readShort(), rot = stream.readShort(), bid = stream.readShort();",
+        "                var obj = TypeIO.readObject(reads);",
+        "                if(set.add(Point2.pack(x, y))){",
+        "                    data.plans.addLast(new BlockPlan(x, y, rot, content.block(bid), obj));",
+        "    public void readWorldEntities(DataInput stream, Prov[] mapping) throws IOException{",
+        "        IntSet used = new IntSet();",
+        "        Seq<Entityc> reassign = new Seq<>();",
+        "        for(int j = 0; j < amount; j++){",
+        "            readChunkReads(stream, (in, len) -> {",
+        "                int typeid = in.ub();",
+        "                if(mapping[typeid] == null){",
+        "                    in.skip(len - 1);",
+        "                int id = in.i();",
+        "                Entityc entity = (Entityc)mapping[typeid].get();",
+        "                EntityGroup.checkNextId(id);",
+        "                entity.id(id);",
+        "                entity.read(in);",
+        "                if(used.add(id)){",
+        "                    Log.warn(\"Duplicate entity ID in save: @ (@)\", id, entity);",
+        "                    reassign.add(entity);",
+        "            ent.id(EntityGroup.nextId());",
+        "        Groups.all.each(Entityc::afterReadAll);"
+      ],
+      "source_symbols": [
+        "source_save_version_read_team_blocks_state_input.teams",
+        "source_save_version_read_team_blocks_state_result.ops",
+        "source_save_version_read_team_blocks_state_result.teams",
+        "source_save_version_read_team_blocks_state_result.count",
+        "source_save_version_read_world_entities_state_input.amount",
+        "source_save_version_read_world_entities_state_input.entries",
+        "source_save_version_read_world_entities_state_input.next_ids",
+        "source_save_version_read_world_entities_state_result.ops",
+        "source_save_version_read_world_entities_state_result.added",
+        "source_save_version_read_world_entities_state_result.used_ids",
+        "source_save_version_read_world_entities_state_result.reassigned",
+        "source_save_version_read_world_entities_state_result.count"
+      ],
+      "tests": [
+        "test_c08_save_version_read_team_blocks_registration",
+        "test_all_c08_save_version_read_team_blocks_input_evidence_is_exact",
+        "test_save_version_read_team_blocks_state",
+        "test_reference_graph_and_actual_c08_save_version_read_team_blocks",
+        "test_c08_save_version_read_world_entities_registration",
+        "test_all_c08_save_version_read_world_entities_input_evidence_is_exact",
+        "test_save_version_read_world_entities_state",
+        "test_reference_graph_and_actual_c08_save_version_read_world_entities"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadTeamBlocksProof; /root/C08SaveVersionReadWorldEntitiesProof",
+      "deferred_exprs": [
+        "SaveVersion.readTeamBlocks(DataInput) Windows Godot proof -- debt in GOAL.md section 5: the N2798 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "SaveVersion.readTeamBlocks(DataInput) is CLEAN, verified FREE-check 6 steps at HEAD e21cb435 (2026-12-16): java_method 0-hit (whitespace-normalized, `(` terminator, prefix and shorthand forms too), decl+body pair 0-hit in ledger exact_exprs, registry 0 source_save_version_read_team_blocks_state symbols, planned test/register/proof files absent, GD symbol 0-hit, N2798 free. No twin-register needed. Owned lines not re-quoted: call lines in N2779, amount line in N2778.",
+        "Frame: read_int teamc, new Reads, per team Team.get(read_int) id wrapped ((byte)id)&0xff, read_int blocks, plans clear + ensureCapacity(min(blocks,1000)), per block read_short x/y/rot/bid + TypeIO.readObject config (read even for duplicates), Point2.pack dedupe first-wins addLast BlockPlan. MAIN THREAD XÁC NHẬN stream + entity-descriptor frame khi cấp số 2026-12-16 (tiền lệ N2782/N2783/N2779). (research C8-39 SLOT-C1)",
+        "Canonical-only slice: io/ has no /type/ segment, so nothing mirrors into the type JSONs (the N2778/N2796 precedent).",
+        "Bundled-slice note: this script registers ONLY its own method. The other methods of the N2798 bundle (SaveVersion.readTeamBlocks(DataInput); SaveVersion.readWorldEntities(DataInput, Prov[])) have their own register scripts and merge into the SAME N2798 ledger entry (combined java_method / godot_owner / runtime_proof joined with '; ', the N1800/N2585 precedent); the merge is idempotent and order preserving, so the scripts run in bundle order and any single run leaves the entry coherent.",
+        "GD home: stem convention -- both in SourceSaveIOState.gd in Java order readTeamBlocks 437/readWorldEntities 461 (after readMarkers 433, before readEntityMapping 497). Canonical-only: io/ has no /type/, no mirror.",
+        "SaveVersion.readWorldEntities(DataInput, Prov[]) Windows Godot proof -- debt in GOAL.md section 5: the N2798 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "SaveVersion.readWorldEntities(DataInput, Prov[]) is CLEAN, verified FREE-check 6 steps at HEAD e21cb435 (2026-12-16): java_method 0-hit (whitespace-normalized, `(` terminator, prefix and shorthand forms too), decl+body pair 0-hit in ledger exact_exprs, registry 0 source_save_version_read_world_entities_state symbols, planned test/register/proof files absent, GD symbol 0-hit, N2798 free. No twin-register needed. Owned lines not re-quoted: call lines in N2779, amount line in N2778.",
+        "Frame: read_int amount, per chunk readChunkReads: ub typeid, unmapped mapping skips len-1 and returns, else i id, mapping get, checkNextId, entity.id, entity.read, used.add gates entity.add else Log.warn duplicate + reassign queue; reassign loop nextId + add; Groups.all afterReadAll last even for negative amount. MAIN THREAD XÁC NHẬN stream + entity-descriptor frame khi cấp số 2026-12-16 (tiền lệ N2782/N2783/N2779). (research C8-39 SLOT-C1)"
+      ]
     }
   },
   "version": 1

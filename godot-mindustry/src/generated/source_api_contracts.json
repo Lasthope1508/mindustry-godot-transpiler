@@ -141563,6 +141563,72 @@
       ],
       "runtime_proof": "/root/C08SaveFileReaderCustomChunkReadProof",
       "rule": "Source-backed SaveFileReader.CustomChunk.read(DataInput, int) state."
+    },
+    "SourceSaveIOState.source_save_version_read_team_blocks_state": {
+      "status": "active",
+      "source_slice": "N2798",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "source_method": "SaveVersion.readTeamBlocks(DataInput)",
+      "params": [
+        {
+          "name": "teams",
+          "type": "Array",
+          "schema": "source_save_version_read_team_blocks_state_input.teams"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "teams",
+        "count"
+      ],
+      "tests": [
+        "test_c08_save_version_read_team_blocks_registration",
+        "test_all_c08_save_version_read_team_blocks_input_evidence_is_exact",
+        "test_save_version_read_team_blocks_state",
+        "test_reference_graph_and_actual_c08_save_version_read_team_blocks"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadTeamBlocksProof",
+      "rule": "Source-backed SaveVersion.readTeamBlocks(DataInput) state."
+    },
+    "SourceSaveIOState.source_save_version_read_world_entities_state": {
+      "status": "active",
+      "source_slice": "N2798",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "source_method": "SaveVersion.readWorldEntities(DataInput, Prov[])",
+      "params": [
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_save_version_read_world_entities_state_input.amount"
+        },
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_save_version_read_world_entities_state_input.entries"
+        },
+        {
+          "name": "next_ids",
+          "type": "Array",
+          "schema": "source_save_version_read_world_entities_state_input.next_ids"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "added",
+        "used_ids",
+        "reassigned",
+        "count"
+      ],
+      "tests": [
+        "test_c08_save_version_read_world_entities_registration",
+        "test_all_c08_save_version_read_world_entities_input_evidence_is_exact",
+        "test_save_version_read_world_entities_state",
+        "test_reference_graph_and_actual_c08_save_version_read_world_entities"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadWorldEntitiesProof",
+      "rule": "Source-backed SaveVersion.readWorldEntities(DataInput, Prov[]) state."
     }
   },
   "policy": {

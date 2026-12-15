@@ -931,6 +931,98 @@ static func source_save_version_write_markers_state(markers: Variant) -> Diction
 static func source_save_version_read_markers_state(markers: Variant) -> Dictionary:
 	return {"ops": [["markers_read", markers]], "markers": markers}
 
+# SaveVersion.readTeamBlocks(DataInput)
+# (SaveVersion.java:437-459, N2798): read_int
+# teamc first, new Reads, per team Team.get of
+# read_int (id wraps ((byte)id)&0xff), read_int
+# blocks, plans cleared, capacity capped at
+# min(blocks, 1000), per block read_short
+# x/y/rot/bid + read_object config (config read
+# even for duplicates), packed-position dedupe
+# keeps the first plan only.
+static func source_save_version_read_team_blocks_state(teams: Array) -> Dictionary:
+	var ops: Array = [["read_int", teams.size()], ["new_reads"]]
+	var out_teams: Array = []
+	for team in teams:
+		var raw_id: int = int(team.get("team_id", 0))
+		var team_id: int = raw_id & 0xff
+		var blocks: Array = team.get("blocks", [])
+		var block_count: int = int(team.get("blocks_count", blocks.size()))
+		ops.append(["read_int", raw_id])
+		ops.append(["team_get", team_id])
+		ops.append(["team_data", team_id])
+		ops.append(["read_int", block_count])
+		ops.append(["plans_clear", team_id])
+		var capacity: int = mini(block_count, 1000)
+		ops.append(["ensure_capacity", capacity])
+		var seen: Array = []
+		var plans: Array = []
+		var limit: int = mini(block_count, blocks.size())
+		for j in range(maxi(limit, 0)):
+			var block: Dictionary = blocks[j]
+			var x: int = wrapi(int(block.get("x", 0)), -32768, 32768)
+			var y: int = wrapi(int(block.get("y", 0)), -32768, 32768)
+			var rotation: int = wrapi(int(block.get("rotation", 0)), -32768, 32768)
+			var block_id: int = wrapi(int(block.get("block_id", 0)), -32768, 32768)
+			ops.append(["read_short", x])
+			ops.append(["read_short", y])
+			ops.append(["read_short", rotation])
+			ops.append(["read_short", block_id])
+			ops.append(["read_object", block.get("config")])
+			var packed: int = (x << 16) | (y & 0xffff)
+			if not seen.has(packed):
+				seen.append(packed)
+				plans.append({"x": x, "y": y, "rotation": rotation, "block_id": block_id, "config": block.get("config")})
+		out_teams.append({"team_id": team_id, "capacity": capacity, "plans": plans})
+	return {"ops": ops, "teams": out_teams, "count": teams.size()}
+
+# SaveVersion.readWorldEntities(DataInput, Prov[])
+# (SaveVersion.java:461-495, N2798): read_int
+# amount first, per chunk ub typeid; unmapped
+# type skips len-1 bytes and returns; mapped
+# reads i id, creates entity, checkNextId,
+# sets id, entity read, first-seen id adds,
+# duplicate id warns and queues reassignment;
+# reassigned get nextId and add after the loop;
+# afterReadAll runs last, even for negative
+# amount.
+static func source_save_version_read_world_entities_state(amount: int, entries: Array, next_ids: Array) -> Dictionary:
+	var ops: Array = [["read_int", amount]]
+	var used_ids: Array = []
+	var reassign: Array = []
+	var added: Array = []
+	var limit: int = mini(amount, entries.size())
+	for j in range(maxi(limit, 0)):
+		var entry: Dictionary = entries[j]
+		var type_id: int = int(entry.get("type_id", 0))
+		var chunk_ops: Array = [["ub", type_id]]
+		if not bool(entry.get("mapped", false)):
+			chunk_ops.append(["skip", int(entry.get("length", 0)) - 1])
+			ops.append(["read_chunk", chunk_ops])
+			continue
+		var id: int = int(entry.get("id", 0))
+		chunk_ops.append(["i", id])
+		chunk_ops.append(["entity_get", type_id])
+		chunk_ops.append(["check_next_id", id])
+		chunk_ops.append(["set_id", id])
+		chunk_ops.append(["entity_read"])
+		if not used_ids.has(id):
+			used_ids.append(id)
+			chunk_ops.append(["add"])
+			added.append({"id": id, "entity": entry.get("entity")})
+		else:
+			chunk_ops.append(["warn_duplicate", id, entry.get("entity")])
+			reassign.append(entry.get("entity"))
+		ops.append(["read_chunk", chunk_ops])
+	for i in range(reassign.size()):
+		var next_id: int = int(next_ids[i]) if i < next_ids.size() else 0
+		ops.append(["next_id", next_id])
+		ops.append(["set_id", next_id])
+		ops.append(["add"])
+		added.append({"id": next_id, "entity": reassign[i]})
+	ops.append(["after_read_all"])
+	return {"ops": ops, "added": added, "used_ids": used_ids, "reassigned": reassign.size(), "count": amount}
+
 # SaveVersion.readEntityMapping(DataInput)
 # (SaveVersion.java:497-511, N2779): base idMap
 # descriptor copied in GD, read_short amount

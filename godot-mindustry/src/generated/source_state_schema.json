@@ -362864,6 +362864,162 @@
       },
       "runtime_proof": "/root/C08SaveFileReaderCustomChunkReadProof",
       "rule": "Source-backed SaveFileReader.CustomChunk.read(DataInput, int) state."
+    },
+    "source_save_version_read_team_blocks_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_team_blocks_state",
+      "source_slice": "N2798",
+      "keys": {
+        "teams": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            Team team = Team.get(stream.readInt());",
+          "rule": "Per-team descriptor: raw team id + block plan entries.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_team_blocks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadTeamBlocksProof",
+      "rule": "Source-backed SaveVersion.readTeamBlocks(DataInput) state."
+    },
+    "source_save_version_read_team_blocks_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_team_blocks_state",
+      "source_slice": "N2798",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        int teamc = stream.readInt();",
+          "rule": "Stream op descriptor in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_team_blocks_state"
+          ]
+        },
+        "teams": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "                    data.plans.addLast(new BlockPlan(x, y, rot, content.block(bid), obj));",
+          "rule": "Per-team wrapped id, capacity and deduped plans.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_team_blocks_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        int teamc = stream.readInt();",
+          "rule": "Team count read first.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_team_blocks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadTeamBlocksProof",
+      "rule": "Source-backed SaveVersion.readTeamBlocks(DataInput) state."
+    },
+    "source_save_version_read_world_entities_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_world_entities_state",
+      "source_slice": "N2798",
+      "keys": {
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        for(int j = 0; j < amount; j++){",
+          "rule": "Entity chunk count read first.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_world_entities_state"
+          ]
+        },
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "                int typeid = in.ub();",
+          "rule": "Per-chunk descriptor: type id, mapped flag, length, id, entity.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_world_entities_state"
+          ]
+        },
+        "next_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            ent.id(EntityGroup.nextId());",
+          "rule": "Precomputed EntityGroup.nextId() results for reassignment.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_world_entities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadWorldEntitiesProof",
+      "rule": "Source-backed SaveVersion.readWorldEntities(DataInput, Prov[]) state."
+    },
+    "source_save_version_read_world_entities_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_world_entities_state",
+      "source_slice": "N2798",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            readChunkReads(stream, (in, len) -> {",
+          "rule": "Chunk op descriptor in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_world_entities_state"
+          ]
+        },
+        "added": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "                if(used.add(id)){",
+          "rule": "Entities added with final ids, in add order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_world_entities_state"
+          ]
+        },
+        "used_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        IntSet used = new IntSet();",
+          "rule": "Ids accepted on first sight.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_world_entities_state"
+          ]
+        },
+        "reassigned": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "                    reassign.add(entity);",
+          "rule": "Duplicate-id entities queued for reassignment.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_world_entities_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        for(int j = 0; j < amount; j++){",
+          "rule": "Echoed amount.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_world_entities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadWorldEntitiesProof",
+      "rule": "Source-backed SaveVersion.readWorldEntities(DataInput, Prov[]) state."
     }
   },
   "version": 1
