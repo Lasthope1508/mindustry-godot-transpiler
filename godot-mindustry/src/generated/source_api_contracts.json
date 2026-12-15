@@ -140387,6 +140387,78 @@
       ],
       "runtime_proof": "/root/C08SaveVersionWriteDataPatchesProof",
       "rule": "Source-backed SaveVersion.writeDataPatches(DataOutput, boolean) state."
+    },
+    "SourceSaveIOState.source_save_version_read_content_header_state": {
+      "status": "active",
+      "source_slice": "N2792",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "source_method": "SaveVersion.readContentHeader(DataInput)",
+      "params": [
+        {
+          "name": "version",
+          "type": "int",
+          "schema": "source_save_version_read_content_header_state_input.version"
+        },
+        {
+          "name": "mapped",
+          "type": "int",
+          "schema": "source_save_version_read_content_header_state_input.mapped"
+        },
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_save_version_read_content_header_state_input.entries"
+        },
+        {
+          "name": "fallback",
+          "type": "Dictionary",
+          "schema": "source_save_version_read_content_header_state_input.fallback"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "map",
+        "mapped",
+        "thrown",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_save_version_read_content_header_registration",
+        "test_all_c08_save_version_read_content_header_input_evidence_is_exact",
+        "test_save_version_read_content_header_state",
+        "test_reference_graph_and_actual_c08_save_version_read_content_header"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadContentHeaderProof",
+      "rule": "Source-backed SaveVersion.readContentHeader(DataInput) state."
+    },
+    "SourceSaveIOState.source_save_version_write_content_header_state": {
+      "status": "active",
+      "source_slice": "N2792",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "source_method": "SaveVersion.writeContentHeader(DataOutput)",
+      "params": [
+        {
+          "name": "groups",
+          "type": "Array",
+          "schema": "source_save_version_write_content_header_state_input.groups"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "mappable",
+        "written"
+      ],
+      "tests": [
+        "test_c08_save_version_write_content_header_registration",
+        "test_all_c08_save_version_write_content_header_input_evidence_is_exact",
+        "test_save_version_write_content_header_state",
+        "test_reference_graph_and_actual_c08_save_version_write_content_header"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteContentHeaderProof",
+      "rule": "Source-backed SaveVersion.writeContentHeader(DataOutput) state."
     }
   },
   "policy": {

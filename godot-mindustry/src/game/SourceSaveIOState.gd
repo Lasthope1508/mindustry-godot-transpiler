@@ -848,6 +848,68 @@ static func source_save_version_write_data_patches_state(force_embed: bool, asse
 			ops.append(["write", asset.get("byte_hash")])
 	return {"ops": ops, "count": assets.size(), "embed_flags": embed_flags}
 
+# SaveVersion.readContentHeader(DataInput)
+# (SaveVersion.java:580-607, N2792): read
+# unsigned byte mapped count, per entry read_byte
+# type ordinal into ContentType.all (18 entries),
+# read_short total, read_utf names resolved via
+# getByName with the block-only fallback map; set
+# temporary mapper, then versions below 11 fire
+# the patch load event with an empty asset list.
+static func source_save_version_read_content_header_state(version: int, mapped: int, entries: Array, fallback: Dictionary) -> Dictionary:
+	var mapped_count: int = wrapi(mapped, 0, 256)
+	var ops: Array = [["read_unsigned_byte", mapped_count]]
+	var map: Array = []
+	for i in 18:
+		map.append([])
+	for i in mapped_count:
+		var entry: Dictionary = entries[i]
+		var type_ordinal: int = wrapi(int(entry.get("type_byte", 0)), -128, 128)
+		ops.append(["read_byte", type_ordinal])
+		if type_ordinal < 0 or type_ordinal >= 18:
+			return {"ops": ops, "map": map, "mapped": mapped_count, "thrown": true, "error": "ArrayIndexOutOfBoundsException: Index " + str(type_ordinal) + " out of bounds for length 18", "completed": false}
+		var total: int = wrapi(int(entry.get("total", 0)), -32768, 32768)
+		ops.append(["read_short", total])
+		if total < 0:
+			return {"ops": ops, "map": map, "mapped": mapped_count, "thrown": true, "error": "NegativeArraySizeException: " + str(total), "completed": false}
+		var row: Array = []
+		var names: Array = entry.get("names", [])
+		for j in total:
+			var item: Dictionary = names[j]
+			var name: String = str(item.get("name", ""))
+			ops.append(["read_utf", name])
+			var lookup: String = str(fallback.get(name, name)) if type_ordinal == 1 else name
+			ops.append(["get_by_name", type_ordinal, lookup])
+			row.append(item.get("resolved"))
+		map[type_ordinal] = row
+	ops.append(["set_temporary_mapper", map])
+	if version < 11:
+		ops.append(["fire_data_patch_load", []])
+		ops.append(["data_load", []])
+	return {"ops": ops, "map": map, "mapped": mapped_count, "thrown": false, "error": "", "completed": true}
+
+# SaveVersion.writeContentHeader(DataOutput)
+# (SaveVersion.java:609-629, N2792): count groups
+# whose first entry is mappable, write_byte that
+# count, then per qualifying group write_byte type
+# ordinal, write_short size, write_utf each name
+# in visited order.
+static func source_save_version_write_content_header_state(groups: Array) -> Dictionary:
+	var mappable: int = 0
+	for group in groups:
+		if int(group.get("size", 0)) > 0 and bool(group.get("first_mappable", false)):
+			mappable += 1
+	var ops: Array = [["write_byte", wrapi(mappable, -128, 128)]]
+	var written: int = 0
+	for group in groups:
+		if int(group.get("size", 0)) > 0 and bool(group.get("first_mappable", false)):
+			ops.append(["write_byte", wrapi(int(group.get("type_ordinal", 0)), -128, 128)])
+			ops.append(["write_short", wrapi(int(group.get("size", 0)), -32768, 32768)])
+			for name in group.get("names", []):
+				ops.append(["write_utf", str(name)])
+				written += 1
+	return {"ops": ops, "mappable": mappable, "written": written}
+
 # SavePreviewLoader.loadAsync(AssetManager, String,
 # Fi, TextureParameter) (SavePreviewLoader.java:
 # 15-22, N2774): sibling path precomputed; super

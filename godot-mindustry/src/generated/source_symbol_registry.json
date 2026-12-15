@@ -306233,6 +306233,230 @@
         "test_reference_graph_and_actual_c08_save_version_write_data_patches"
       ],
       "runtime_proof": "/root/C08SaveVersionWriteDataPatchesProof"
+    },
+    "source_save_version_read_content_header_state_input.version": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_content_header_state",
+      "godot_symbol": "source_save_version_read_content_header_state_input.version",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readContentHeader(DataInput)",
+      "java_expr": "        if(version < 11){",
+      "rule": "Save version gating the below-11 patch load event hack.",
+      "tests": [
+        "test_c08_save_version_read_content_header_registration",
+        "test_all_c08_save_version_read_content_header_input_evidence_is_exact",
+        "test_save_version_read_content_header_state",
+        "test_reference_graph_and_actual_c08_save_version_read_content_header"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadContentHeaderProof"
+    },
+    "source_save_version_read_content_header_state_input.mapped": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_content_header_state",
+      "godot_symbol": "source_save_version_read_content_header_state_input.mapped",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readContentHeader(DataInput)",
+      "java_expr": "        int mapped = stream.readUnsignedByte();",
+      "rule": "Mapped type count read_unsigned_byte descriptor value.",
+      "tests": [
+        "test_c08_save_version_read_content_header_registration",
+        "test_all_c08_save_version_read_content_header_input_evidence_is_exact",
+        "test_save_version_read_content_header_state",
+        "test_reference_graph_and_actual_c08_save_version_read_content_header"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadContentHeaderProof"
+    },
+    "source_save_version_read_content_header_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_content_header_state",
+      "godot_symbol": "source_save_version_read_content_header_state_input.entries",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readContentHeader(DataInput)",
+      "java_expr": "            ContentType type = ContentType.all[stream.readByte()];",
+      "rule": "Per-type stream descriptor entries: type_byte/total/names(name+resolved token) in visited order.",
+      "tests": [
+        "test_c08_save_version_read_content_header_registration",
+        "test_all_c08_save_version_read_content_header_input_evidence_is_exact",
+        "test_save_version_read_content_header_state",
+        "test_reference_graph_and_actual_c08_save_version_read_content_header"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadContentHeaderProof"
+    },
+    "source_save_version_read_content_header_state_input.fallback": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_content_header_state",
+      "godot_symbol": "source_save_version_read_content_header_state_input.fallback",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readContentHeader(DataInput)",
+      "java_expr": "                map[type.ordinal()][j] = content.getByName(type, type == ContentType.block ? fallback.get(name, name) : name);",
+      "rule": "Block name fallback map, applied only for ContentType.block.",
+      "tests": [
+        "test_c08_save_version_read_content_header_registration",
+        "test_all_c08_save_version_read_content_header_input_evidence_is_exact",
+        "test_save_version_read_content_header_state",
+        "test_reference_graph_and_actual_c08_save_version_read_content_header"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadContentHeaderProof"
+    },
+    "source_save_version_read_content_header_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_content_header_state",
+      "godot_symbol": "source_save_version_read_content_header_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readContentHeader(DataInput)",
+      "java_expr": "        content.setTemporaryMapper(map);",
+      "rule": "Stream descriptor ops in Java order, truncated at a throw.",
+      "tests": [
+        "test_c08_save_version_read_content_header_registration",
+        "test_all_c08_save_version_read_content_header_input_evidence_is_exact",
+        "test_save_version_read_content_header_state",
+        "test_reference_graph_and_actual_c08_save_version_read_content_header"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadContentHeaderProof"
+    },
+    "source_save_version_read_content_header_state_result.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_content_header_state",
+      "godot_symbol": "source_save_version_read_content_header_state_result.map",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readContentHeader(DataInput)",
+      "java_expr": "        MappableContent[][] map = new MappableContent[ContentType.all.length][0];",
+      "rule": "Temporary mapper rows per ContentType ordinal, resolved tokens visited order.",
+      "tests": [
+        "test_c08_save_version_read_content_header_registration",
+        "test_all_c08_save_version_read_content_header_input_evidence_is_exact",
+        "test_save_version_read_content_header_state",
+        "test_reference_graph_and_actual_c08_save_version_read_content_header"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadContentHeaderProof"
+    },
+    "source_save_version_read_content_header_state_result.mapped": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_content_header_state",
+      "godot_symbol": "source_save_version_read_content_header_state_result.mapped",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readContentHeader(DataInput)",
+      "java_expr": "        int mapped = stream.readUnsignedByte();",
+      "rule": "Unsigned mapped count actually read.",
+      "tests": [
+        "test_c08_save_version_read_content_header_registration",
+        "test_all_c08_save_version_read_content_header_input_evidence_is_exact",
+        "test_save_version_read_content_header_state",
+        "test_reference_graph_and_actual_c08_save_version_read_content_header"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadContentHeaderProof"
+    },
+    "source_save_version_read_content_header_state_result.thrown": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_content_header_state",
+      "godot_symbol": "source_save_version_read_content_header_state_result.thrown",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readContentHeader(DataInput)",
+      "java_expr": "            ContentType type = ContentType.all[stream.readByte()];",
+      "rule": "Whether the read threw.",
+      "tests": [
+        "test_c08_save_version_read_content_header_registration",
+        "test_all_c08_save_version_read_content_header_input_evidence_is_exact",
+        "test_save_version_read_content_header_state",
+        "test_reference_graph_and_actual_c08_save_version_read_content_header"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadContentHeaderProof"
+    },
+    "source_save_version_read_content_header_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_content_header_state",
+      "godot_symbol": "source_save_version_read_content_header_state_result.error",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readContentHeader(DataInput)",
+      "java_expr": "            map[type.ordinal()] = new MappableContent[total];",
+      "rule": "Exact throw message, empty on success.",
+      "tests": [
+        "test_c08_save_version_read_content_header_registration",
+        "test_all_c08_save_version_read_content_header_input_evidence_is_exact",
+        "test_save_version_read_content_header_state",
+        "test_reference_graph_and_actual_c08_save_version_read_content_header"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadContentHeaderProof"
+    },
+    "source_save_version_read_content_header_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_content_header_state",
+      "godot_symbol": "source_save_version_read_content_header_state_result.completed",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readContentHeader(DataInput)",
+      "java_expr": "        content.setTemporaryMapper(map);",
+      "rule": "Whether the mapper was set.",
+      "tests": [
+        "test_c08_save_version_read_content_header_registration",
+        "test_all_c08_save_version_read_content_header_input_evidence_is_exact",
+        "test_save_version_read_content_header_state",
+        "test_reference_graph_and_actual_c08_save_version_read_content_header"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadContentHeaderProof"
+    },
+    "source_save_version_write_content_header_state_input.groups": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_content_header_state",
+      "godot_symbol": "source_save_version_write_content_header_state_input.groups",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeContentHeader(DataOutput)",
+      "java_expr": "        Seq<Content>[] map = content.getContentMap();",
+      "rule": "Content map groups descriptor: size/first_mappable/type_ordinal/names in visited order.",
+      "tests": [
+        "test_c08_save_version_write_content_header_registration",
+        "test_all_c08_save_version_write_content_header_input_evidence_is_exact",
+        "test_save_version_write_content_header_state",
+        "test_reference_graph_and_actual_c08_save_version_write_content_header"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteContentHeaderProof"
+    },
+    "source_save_version_write_content_header_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_content_header_state",
+      "godot_symbol": "source_save_version_write_content_header_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeContentHeader(DataOutput)",
+      "java_expr": "        stream.writeByte(mappable);",
+      "rule": "Stream descriptor ops in Java order.",
+      "tests": [
+        "test_c08_save_version_write_content_header_registration",
+        "test_all_c08_save_version_write_content_header_input_evidence_is_exact",
+        "test_save_version_write_content_header_state",
+        "test_reference_graph_and_actual_c08_save_version_write_content_header"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteContentHeaderProof"
+    },
+    "source_save_version_write_content_header_state_result.mappable": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_content_header_state",
+      "godot_symbol": "source_save_version_write_content_header_state_result.mappable",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeContentHeader(DataOutput)",
+      "java_expr": "        int mappable = 0;",
+      "rule": "Count of non-empty mappable groups written first.",
+      "tests": [
+        "test_c08_save_version_write_content_header_registration",
+        "test_all_c08_save_version_write_content_header_input_evidence_is_exact",
+        "test_save_version_write_content_header_state",
+        "test_reference_graph_and_actual_c08_save_version_write_content_header"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteContentHeaderProof"
+    },
+    "source_save_version_write_content_header_state_result.written": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_content_header_state",
+      "godot_symbol": "source_save_version_write_content_header_state_result.written",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeContentHeader(DataOutput)",
+      "java_expr": "                    stream.writeUTF(((MappableContent)c).name);",
+      "rule": "Number of names written.",
+      "tests": [
+        "test_c08_save_version_write_content_header_registration",
+        "test_all_c08_save_version_write_content_header_input_evidence_is_exact",
+        "test_save_version_write_content_header_state",
+        "test_reference_graph_and_actual_c08_save_version_write_content_header"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteContentHeaderProof"
     }
   },
   "version": 1

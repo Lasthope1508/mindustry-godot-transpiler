@@ -360262,6 +360262,182 @@
       },
       "runtime_proof": "/root/C08SaveVersionWriteDataPatchesProof",
       "rule": "Source-backed SaveVersion.writeDataPatches(DataOutput, boolean) state."
+    },
+    "source_save_version_read_content_header_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_content_header_state",
+      "source_slice": "N2792",
+      "keys": {
+        "version": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        if(version < 11){",
+          "rule": "Save version gating the below-11 patch load event hack.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_content_header_state"
+          ]
+        },
+        "mapped": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        int mapped = stream.readUnsignedByte();",
+          "rule": "Mapped type count read_unsigned_byte descriptor value.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_content_header_state"
+          ]
+        },
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            ContentType type = ContentType.all[stream.readByte()];",
+          "rule": "Per-type stream descriptor entries: type_byte/total/names(name+resolved token) in visited order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_content_header_state"
+          ]
+        },
+        "fallback": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "                map[type.ordinal()][j] = content.getByName(type, type == ContentType.block ? fallback.get(name, name) : name);",
+          "rule": "Block name fallback map, applied only for ContentType.block.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_content_header_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadContentHeaderProof",
+      "rule": "Source-backed SaveVersion.readContentHeader(DataInput) state."
+    },
+    "source_save_version_read_content_header_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_content_header_state",
+      "source_slice": "N2792",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        content.setTemporaryMapper(map);",
+          "rule": "Stream descriptor ops in Java order, truncated at a throw.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_content_header_state"
+          ]
+        },
+        "map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        MappableContent[][] map = new MappableContent[ContentType.all.length][0];",
+          "rule": "Temporary mapper rows per ContentType ordinal, resolved tokens visited order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_content_header_state"
+          ]
+        },
+        "mapped": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        int mapped = stream.readUnsignedByte();",
+          "rule": "Unsigned mapped count actually read.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_content_header_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            ContentType type = ContentType.all[stream.readByte()];",
+          "rule": "Whether the read threw.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_content_header_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            map[type.ordinal()] = new MappableContent[total];",
+          "rule": "Exact throw message, empty on success.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_content_header_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        content.setTemporaryMapper(map);",
+          "rule": "Whether the mapper was set.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_content_header_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadContentHeaderProof",
+      "rule": "Source-backed SaveVersion.readContentHeader(DataInput) state."
+    },
+    "source_save_version_write_content_header_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_write_content_header_state",
+      "source_slice": "N2792",
+      "keys": {
+        "groups": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        Seq<Content>[] map = content.getContentMap();",
+          "rule": "Content map groups descriptor: size/first_mappable/type_ordinal/names in visited order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_content_header_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionWriteContentHeaderProof",
+      "rule": "Source-backed SaveVersion.writeContentHeader(DataOutput) state."
+    },
+    "source_save_version_write_content_header_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_write_content_header_state",
+      "source_slice": "N2792",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        stream.writeByte(mappable);",
+          "rule": "Stream descriptor ops in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_content_header_state"
+          ]
+        },
+        "mappable": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        int mappable = 0;",
+          "rule": "Count of non-empty mappable groups written first.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_content_header_state"
+          ]
+        },
+        "written": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "                    stream.writeUTF(((MappableContent)c).name);",
+          "rule": "Number of names written.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_content_header_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionWriteContentHeaderProof",
+      "rule": "Source-backed SaveVersion.writeContentHeader(DataOutput) state."
     }
   },
   "version": 1
