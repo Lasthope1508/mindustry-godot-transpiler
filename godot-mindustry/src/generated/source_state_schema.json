@@ -361326,6 +361326,474 @@
       },
       "runtime_proof": "/root/C08PlanetGeneratorNoiseProof",
       "rule": "Source-backed PlanetGenerator.noise(float, float, double, double, double, double) state."
+    },
+    "source_type_io_write_plans_queue_net_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_plans_queue_net_state",
+      "source_slice": "N2795",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "    public static void writePlansQueueNet(Writes write, Queue<BuildPlan> plans){",
+          "rule": "Whether the plan queue is null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_plans_queue_net_state"
+          ]
+        },
+        "used": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int used = getMaxPlans(plans);",
+          "rule": "getMaxPlans callee-result count actually written.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_plans_queue_net_state"
+          ]
+        },
+        "plans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            writePlan(write, plans.get(i));",
+          "rule": "Plan descriptor tokens in queue order.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_plans_queue_net_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWritePlansQueueNetProof",
+      "rule": "Source-backed TypeIO.writePlansQueueNet(Writes, Queue<BuildPlan>) state."
+    },
+    "source_type_io_write_plans_queue_net_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_plans_queue_net_state",
+      "source_slice": "N2795",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.i(used);",
+          "rule": "Stream descriptor ops in Java order, truncated at a throw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_plans_queue_net_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int used = getMaxPlans(plans);",
+          "rule": "Number of writePlan ops emitted.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_plans_queue_net_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            writePlan(write, plans.get(i));",
+          "rule": "Whether indexing past the queue threw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_plans_queue_net_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWritePlansQueueNetProof",
+      "rule": "Source-backed TypeIO.writePlansQueueNet(Writes, Queue<BuildPlan>) state."
+    },
+    "source_type_io_read_plans_queue_net_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_plans_queue_net_state",
+      "source_slice": "N2795",
+      "keys": {
+        "used": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int used = read.i();",
+          "rule": "Plan count read_int descriptor value.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plans_queue_net_state"
+          ]
+        },
+        "plans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            out.add(readPlan(read));",
+          "rule": "readPlan callee-result plan tokens in stream order.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plans_queue_net_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadPlansQueueNetProof",
+      "rule": "Source-backed TypeIO.readPlansQueueNet(Reads) state."
+    },
+    "source_type_io_read_plans_queue_net_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_plans_queue_net_state",
+      "source_slice": "N2795",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int used = read.i();",
+          "rule": "Stream descriptor ops in Java order, truncated at a throw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plans_queue_net_state"
+          ]
+        },
+        "result": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        var out = new Queue<BuildPlan>();",
+          "rule": "Queue of plan tokens, empty when null or thrown.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plans_queue_net_state"
+          ]
+        },
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        if(used == -1) return null;",
+          "rule": "Whether the returned queue is null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plans_queue_net_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        if(used > maxSyncedPlans) throw new RuntimeException(\"Queue too long: \" + used);",
+          "rule": "Exact throw message, empty on success.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plans_queue_net_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        if(used > maxSyncedPlans) throw new RuntimeException(\"Queue too long: \" + used);",
+          "rule": "Whether the read threw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plans_queue_net_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadPlansQueueNetProof",
+      "rule": "Source-backed TypeIO.readPlansQueueNet(Reads) state."
+    },
+    "source_type_io_read_plans_queue_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_plans_queue_state",
+      "source_slice": "N2795",
+      "keys": {
+        "used": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int used = read.i();",
+          "rule": "Plan count read_int descriptor value, uncapped.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plans_queue_state"
+          ]
+        },
+        "plans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            out.add(readPlan(read));",
+          "rule": "readPlan callee-result plan tokens in stream order.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plans_queue_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadPlansQueueProof",
+      "rule": "Source-backed TypeIO.readPlansQueue(Reads) state."
+    },
+    "source_type_io_read_plans_queue_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_plans_queue_state",
+      "source_slice": "N2795",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int used = read.i();",
+          "rule": "Stream descriptor ops in Java order.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plans_queue_state"
+          ]
+        },
+        "result": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        var out = new Queue<BuildPlan>();",
+          "rule": "Queue of plan tokens, empty when null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plans_queue_state"
+          ]
+        },
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        if(used == -1) return null;",
+          "rule": "Whether the returned queue is null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plans_queue_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadPlansQueueProof",
+      "rule": "Source-backed TypeIO.readPlansQueue(Reads) state."
+    },
+    "source_type_io_write_plan_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_plan_state",
+      "source_slice": "N2795",
+      "keys": {
+        "plan": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "    public static void writePlan(Writes write, BuildPlan plan){",
+          "rule": "Plan descriptor: is_null/breaking/x/y/block_is_null/block_id/rotation/config_ops.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_plan_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWritePlanProof",
+      "rule": "Source-backed TypeIO.writePlan(Writes, BuildPlan) state."
+    },
+    "source_type_io_write_plan_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_plan_state",
+      "source_slice": "N2795",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.i(Point2.pack(plan.x, plan.y));",
+          "rule": "Stream descriptor ops in Java order, truncated at a throw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_plan_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(plan.breaking ? (byte)1 : 0);",
+          "rule": "Whether a null plan or null block threw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_plan_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWritePlanProof",
+      "rule": "Source-backed TypeIO.writePlan(Writes, BuildPlan) state."
+    },
+    "source_type_io_read_plan_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_plan_state",
+      "source_slice": "N2795",
+      "keys": {
+        "type_byte": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        if(type == 1){ //remove",
+          "rule": "Plan type read_byte descriptor value, signed byte.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plan_state"
+          ]
+        },
+        "position": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int position = read.i();",
+          "rule": "Packed Point2 position read_int descriptor value.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plan_state"
+          ]
+        },
+        "tile_is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        if(world.tile(position) == null){",
+          "rule": "Whether world.tile(position) is null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plan_state"
+          ]
+        },
+        "block_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            short block = read.s();",
+          "rule": "Block id read_short descriptor value.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plan_state"
+          ]
+        },
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            current = new BuildPlan(Point2.x(position), Point2.y(position), rotation, content.block(block));",
+          "rule": "content.block callee-result block token.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plan_state"
+          ]
+        },
+        "rotation": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            byte rotation = read.b();",
+          "rule": "Rotation read_byte descriptor value, signed byte.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plan_state"
+          ]
+        },
+        "has_config_byte": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            boolean hasConfig = read.b() == 1;",
+          "rule": "Has-config read_byte descriptor value.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plan_state"
+          ]
+        },
+        "config": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            Object config = readObjectSafe(read);",
+          "rule": "readObjectSafe callee-result config (F1 body not ported).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plan_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadPlanProof",
+      "rule": "Source-backed TypeIO.readPlan(Reads) state."
+    },
+    "source_type_io_read_plan_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_plan_state",
+      "source_slice": "N2795",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int position = read.i();",
+          "rule": "Stream descriptor ops in Java order.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plan_state"
+          ]
+        },
+        "plan": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            current = new BuildPlan(Point2.x(position), Point2.y(position));",
+          "rule": "Plan descriptor, empty when null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plan_state"
+          ]
+        },
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        if(world.tile(position) == null){",
+          "rule": "Whether the returned plan is null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plan_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadPlanProof",
+      "rule": "Source-backed TypeIO.readPlan(Reads) state."
+    },
+    "source_type_io_write_plans_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_plans_state",
+      "source_slice": "N2795",
+      "keys": {
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "    public static void writePlans(Writes write, BuildPlan[] plans){",
+          "rule": "Whether the plan array is null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_plans_state"
+          ]
+        },
+        "plans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            writePlan(write, plan);",
+          "rule": "Plan descriptor tokens in array order.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_plans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWritePlansProof",
+      "rule": "Source-backed TypeIO.writePlans(Writes, BuildPlan[]) state."
+    },
+    "source_type_io_write_plans_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_plans_state",
+      "source_slice": "N2795",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.s((short)plans.length);",
+          "rule": "Stream descriptor ops in Java order.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_plans_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.s((short)plans.length);",
+          "rule": "Number of writePlan ops emitted.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_plans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWritePlansProof",
+      "rule": "Source-backed TypeIO.writePlans(Writes, BuildPlan[]) state."
     }
   },
   "version": 1

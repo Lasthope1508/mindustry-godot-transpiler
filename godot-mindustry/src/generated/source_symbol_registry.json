@@ -307561,6 +307561,582 @@
         "test_reference_graph_and_actual_c08_planet_generator_noise"
       ],
       "runtime_proof": "/root/C08PlanetGeneratorNoiseProof"
+    },
+    "source_type_io_write_plans_queue_net_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_plans_queue_net_state",
+      "godot_symbol": "source_type_io_write_plans_queue_net_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePlansQueueNet(Writes, Queue<BuildPlan>)",
+      "java_expr": "    public static void writePlansQueueNet(Writes write, Queue<BuildPlan> plans){",
+      "rule": "Whether the plan queue is null.",
+      "tests": [
+        "test_c08_type_io_write_plans_queue_net_registration",
+        "test_all_c08_type_io_write_plans_queue_net_input_evidence_is_exact",
+        "test_type_io_write_plans_queue_net_state",
+        "test_reference_graph_and_actual_c08_type_io_write_plans_queue_net"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePlansQueueNetProof"
+    },
+    "source_type_io_write_plans_queue_net_state_input.used": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_plans_queue_net_state",
+      "godot_symbol": "source_type_io_write_plans_queue_net_state_input.used",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePlansQueueNet(Writes, Queue<BuildPlan>)",
+      "java_expr": "        int used = getMaxPlans(plans);",
+      "rule": "getMaxPlans callee-result count actually written.",
+      "tests": [
+        "test_c08_type_io_write_plans_queue_net_registration",
+        "test_all_c08_type_io_write_plans_queue_net_input_evidence_is_exact",
+        "test_type_io_write_plans_queue_net_state",
+        "test_reference_graph_and_actual_c08_type_io_write_plans_queue_net"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePlansQueueNetProof"
+    },
+    "source_type_io_write_plans_queue_net_state_input.plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_plans_queue_net_state",
+      "godot_symbol": "source_type_io_write_plans_queue_net_state_input.plans",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePlansQueueNet(Writes, Queue<BuildPlan>)",
+      "java_expr": "            writePlan(write, plans.get(i));",
+      "rule": "Plan descriptor tokens in queue order.",
+      "tests": [
+        "test_c08_type_io_write_plans_queue_net_registration",
+        "test_all_c08_type_io_write_plans_queue_net_input_evidence_is_exact",
+        "test_type_io_write_plans_queue_net_state",
+        "test_reference_graph_and_actual_c08_type_io_write_plans_queue_net"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePlansQueueNetProof"
+    },
+    "source_type_io_write_plans_queue_net_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_plans_queue_net_state",
+      "godot_symbol": "source_type_io_write_plans_queue_net_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePlansQueueNet(Writes, Queue<BuildPlan>)",
+      "java_expr": "        write.i(used);",
+      "rule": "Stream descriptor ops in Java order, truncated at a throw.",
+      "tests": [
+        "test_c08_type_io_write_plans_queue_net_registration",
+        "test_all_c08_type_io_write_plans_queue_net_input_evidence_is_exact",
+        "test_type_io_write_plans_queue_net_state",
+        "test_reference_graph_and_actual_c08_type_io_write_plans_queue_net"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePlansQueueNetProof"
+    },
+    "source_type_io_write_plans_queue_net_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_plans_queue_net_state",
+      "godot_symbol": "source_type_io_write_plans_queue_net_state_result.count",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePlansQueueNet(Writes, Queue<BuildPlan>)",
+      "java_expr": "        int used = getMaxPlans(plans);",
+      "rule": "Number of writePlan ops emitted.",
+      "tests": [
+        "test_c08_type_io_write_plans_queue_net_registration",
+        "test_all_c08_type_io_write_plans_queue_net_input_evidence_is_exact",
+        "test_type_io_write_plans_queue_net_state",
+        "test_reference_graph_and_actual_c08_type_io_write_plans_queue_net"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePlansQueueNetProof"
+    },
+    "source_type_io_write_plans_queue_net_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_plans_queue_net_state",
+      "godot_symbol": "source_type_io_write_plans_queue_net_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePlansQueueNet(Writes, Queue<BuildPlan>)",
+      "java_expr": "            writePlan(write, plans.get(i));",
+      "rule": "Whether indexing past the queue threw.",
+      "tests": [
+        "test_c08_type_io_write_plans_queue_net_registration",
+        "test_all_c08_type_io_write_plans_queue_net_input_evidence_is_exact",
+        "test_type_io_write_plans_queue_net_state",
+        "test_reference_graph_and_actual_c08_type_io_write_plans_queue_net"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePlansQueueNetProof"
+    },
+    "source_type_io_read_plans_queue_net_state_input.used": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plans_queue_net_state",
+      "godot_symbol": "source_type_io_read_plans_queue_net_state_input.used",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlansQueueNet(Reads)",
+      "java_expr": "        int used = read.i();",
+      "rule": "Plan count read_int descriptor value.",
+      "tests": [
+        "test_c08_type_io_read_plans_queue_net_registration",
+        "test_all_c08_type_io_read_plans_queue_net_input_evidence_is_exact",
+        "test_type_io_read_plans_queue_net_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans_queue_net"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansQueueNetProof"
+    },
+    "source_type_io_read_plans_queue_net_state_input.plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plans_queue_net_state",
+      "godot_symbol": "source_type_io_read_plans_queue_net_state_input.plans",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlansQueueNet(Reads)",
+      "java_expr": "            out.add(readPlan(read));",
+      "rule": "readPlan callee-result plan tokens in stream order.",
+      "tests": [
+        "test_c08_type_io_read_plans_queue_net_registration",
+        "test_all_c08_type_io_read_plans_queue_net_input_evidence_is_exact",
+        "test_type_io_read_plans_queue_net_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans_queue_net"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansQueueNetProof"
+    },
+    "source_type_io_read_plans_queue_net_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plans_queue_net_state",
+      "godot_symbol": "source_type_io_read_plans_queue_net_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlansQueueNet(Reads)",
+      "java_expr": "        int used = read.i();",
+      "rule": "Stream descriptor ops in Java order, truncated at a throw.",
+      "tests": [
+        "test_c08_type_io_read_plans_queue_net_registration",
+        "test_all_c08_type_io_read_plans_queue_net_input_evidence_is_exact",
+        "test_type_io_read_plans_queue_net_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans_queue_net"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansQueueNetProof"
+    },
+    "source_type_io_read_plans_queue_net_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plans_queue_net_state",
+      "godot_symbol": "source_type_io_read_plans_queue_net_state_result.result",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlansQueueNet(Reads)",
+      "java_expr": "        var out = new Queue<BuildPlan>();",
+      "rule": "Queue of plan tokens, empty when null or thrown.",
+      "tests": [
+        "test_c08_type_io_read_plans_queue_net_registration",
+        "test_all_c08_type_io_read_plans_queue_net_input_evidence_is_exact",
+        "test_type_io_read_plans_queue_net_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans_queue_net"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansQueueNetProof"
+    },
+    "source_type_io_read_plans_queue_net_state_result.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plans_queue_net_state",
+      "godot_symbol": "source_type_io_read_plans_queue_net_state_result.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlansQueueNet(Reads)",
+      "java_expr": "        if(used == -1) return null;",
+      "rule": "Whether the returned queue is null.",
+      "tests": [
+        "test_c08_type_io_read_plans_queue_net_registration",
+        "test_all_c08_type_io_read_plans_queue_net_input_evidence_is_exact",
+        "test_type_io_read_plans_queue_net_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans_queue_net"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansQueueNetProof"
+    },
+    "source_type_io_read_plans_queue_net_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plans_queue_net_state",
+      "godot_symbol": "source_type_io_read_plans_queue_net_state_result.error",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlansQueueNet(Reads)",
+      "java_expr": "        if(used > maxSyncedPlans) throw new RuntimeException(\"Queue too long: \" + used);",
+      "rule": "Exact throw message, empty on success.",
+      "tests": [
+        "test_c08_type_io_read_plans_queue_net_registration",
+        "test_all_c08_type_io_read_plans_queue_net_input_evidence_is_exact",
+        "test_type_io_read_plans_queue_net_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans_queue_net"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansQueueNetProof"
+    },
+    "source_type_io_read_plans_queue_net_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plans_queue_net_state",
+      "godot_symbol": "source_type_io_read_plans_queue_net_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlansQueueNet(Reads)",
+      "java_expr": "        if(used > maxSyncedPlans) throw new RuntimeException(\"Queue too long: \" + used);",
+      "rule": "Whether the read threw.",
+      "tests": [
+        "test_c08_type_io_read_plans_queue_net_registration",
+        "test_all_c08_type_io_read_plans_queue_net_input_evidence_is_exact",
+        "test_type_io_read_plans_queue_net_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans_queue_net"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansQueueNetProof"
+    },
+    "source_type_io_read_plans_queue_state_input.used": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plans_queue_state",
+      "godot_symbol": "source_type_io_read_plans_queue_state_input.used",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlansQueue(Reads)",
+      "java_expr": "        int used = read.i();",
+      "rule": "Plan count read_int descriptor value, uncapped.",
+      "tests": [
+        "test_c08_type_io_read_plans_queue_registration",
+        "test_all_c08_type_io_read_plans_queue_input_evidence_is_exact",
+        "test_type_io_read_plans_queue_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans_queue"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansQueueProof"
+    },
+    "source_type_io_read_plans_queue_state_input.plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plans_queue_state",
+      "godot_symbol": "source_type_io_read_plans_queue_state_input.plans",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlansQueue(Reads)",
+      "java_expr": "            out.add(readPlan(read));",
+      "rule": "readPlan callee-result plan tokens in stream order.",
+      "tests": [
+        "test_c08_type_io_read_plans_queue_registration",
+        "test_all_c08_type_io_read_plans_queue_input_evidence_is_exact",
+        "test_type_io_read_plans_queue_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans_queue"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansQueueProof"
+    },
+    "source_type_io_read_plans_queue_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plans_queue_state",
+      "godot_symbol": "source_type_io_read_plans_queue_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlansQueue(Reads)",
+      "java_expr": "        int used = read.i();",
+      "rule": "Stream descriptor ops in Java order.",
+      "tests": [
+        "test_c08_type_io_read_plans_queue_registration",
+        "test_all_c08_type_io_read_plans_queue_input_evidence_is_exact",
+        "test_type_io_read_plans_queue_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans_queue"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansQueueProof"
+    },
+    "source_type_io_read_plans_queue_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plans_queue_state",
+      "godot_symbol": "source_type_io_read_plans_queue_state_result.result",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlansQueue(Reads)",
+      "java_expr": "        var out = new Queue<BuildPlan>();",
+      "rule": "Queue of plan tokens, empty when null.",
+      "tests": [
+        "test_c08_type_io_read_plans_queue_registration",
+        "test_all_c08_type_io_read_plans_queue_input_evidence_is_exact",
+        "test_type_io_read_plans_queue_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans_queue"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansQueueProof"
+    },
+    "source_type_io_read_plans_queue_state_result.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plans_queue_state",
+      "godot_symbol": "source_type_io_read_plans_queue_state_result.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlansQueue(Reads)",
+      "java_expr": "        if(used == -1) return null;",
+      "rule": "Whether the returned queue is null.",
+      "tests": [
+        "test_c08_type_io_read_plans_queue_registration",
+        "test_all_c08_type_io_read_plans_queue_input_evidence_is_exact",
+        "test_type_io_read_plans_queue_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans_queue"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansQueueProof"
+    },
+    "source_type_io_write_plan_state_input.plan": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_plan_state",
+      "godot_symbol": "source_type_io_write_plan_state_input.plan",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePlan(Writes, BuildPlan)",
+      "java_expr": "    public static void writePlan(Writes write, BuildPlan plan){",
+      "rule": "Plan descriptor: is_null/breaking/x/y/block_is_null/block_id/rotation/config_ops.",
+      "tests": [
+        "test_c08_type_io_write_plan_registration",
+        "test_all_c08_type_io_write_plan_input_evidence_is_exact",
+        "test_type_io_write_plan_state",
+        "test_reference_graph_and_actual_c08_type_io_write_plan"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePlanProof"
+    },
+    "source_type_io_write_plan_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_plan_state",
+      "godot_symbol": "source_type_io_write_plan_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePlan(Writes, BuildPlan)",
+      "java_expr": "        write.i(Point2.pack(plan.x, plan.y));",
+      "rule": "Stream descriptor ops in Java order, truncated at a throw.",
+      "tests": [
+        "test_c08_type_io_write_plan_registration",
+        "test_all_c08_type_io_write_plan_input_evidence_is_exact",
+        "test_type_io_write_plan_state",
+        "test_reference_graph_and_actual_c08_type_io_write_plan"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePlanProof"
+    },
+    "source_type_io_write_plan_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_plan_state",
+      "godot_symbol": "source_type_io_write_plan_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePlan(Writes, BuildPlan)",
+      "java_expr": "        write.b(plan.breaking ? (byte)1 : 0);",
+      "rule": "Whether a null plan or null block threw.",
+      "tests": [
+        "test_c08_type_io_write_plan_registration",
+        "test_all_c08_type_io_write_plan_input_evidence_is_exact",
+        "test_type_io_write_plan_state",
+        "test_reference_graph_and_actual_c08_type_io_write_plan"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePlanProof"
+    },
+    "source_type_io_read_plan_state_input.type_byte": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plan_state",
+      "godot_symbol": "source_type_io_read_plan_state_input.type_byte",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlan(Reads)",
+      "java_expr": "        if(type == 1){ //remove",
+      "rule": "Plan type read_byte descriptor value, signed byte.",
+      "tests": [
+        "test_c08_type_io_read_plan_registration",
+        "test_all_c08_type_io_read_plan_input_evidence_is_exact",
+        "test_type_io_read_plan_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plan"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlanProof"
+    },
+    "source_type_io_read_plan_state_input.position": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plan_state",
+      "godot_symbol": "source_type_io_read_plan_state_input.position",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlan(Reads)",
+      "java_expr": "        int position = read.i();",
+      "rule": "Packed Point2 position read_int descriptor value.",
+      "tests": [
+        "test_c08_type_io_read_plan_registration",
+        "test_all_c08_type_io_read_plan_input_evidence_is_exact",
+        "test_type_io_read_plan_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plan"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlanProof"
+    },
+    "source_type_io_read_plan_state_input.tile_is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plan_state",
+      "godot_symbol": "source_type_io_read_plan_state_input.tile_is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlan(Reads)",
+      "java_expr": "        if(world.tile(position) == null){",
+      "rule": "Whether world.tile(position) is null.",
+      "tests": [
+        "test_c08_type_io_read_plan_registration",
+        "test_all_c08_type_io_read_plan_input_evidence_is_exact",
+        "test_type_io_read_plan_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plan"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlanProof"
+    },
+    "source_type_io_read_plan_state_input.block_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plan_state",
+      "godot_symbol": "source_type_io_read_plan_state_input.block_id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlan(Reads)",
+      "java_expr": "            short block = read.s();",
+      "rule": "Block id read_short descriptor value.",
+      "tests": [
+        "test_c08_type_io_read_plan_registration",
+        "test_all_c08_type_io_read_plan_input_evidence_is_exact",
+        "test_type_io_read_plan_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plan"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlanProof"
+    },
+    "source_type_io_read_plan_state_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plan_state",
+      "godot_symbol": "source_type_io_read_plan_state_input.block",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlan(Reads)",
+      "java_expr": "            current = new BuildPlan(Point2.x(position), Point2.y(position), rotation, content.block(block));",
+      "rule": "content.block callee-result block token.",
+      "tests": [
+        "test_c08_type_io_read_plan_registration",
+        "test_all_c08_type_io_read_plan_input_evidence_is_exact",
+        "test_type_io_read_plan_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plan"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlanProof"
+    },
+    "source_type_io_read_plan_state_input.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plan_state",
+      "godot_symbol": "source_type_io_read_plan_state_input.rotation",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlan(Reads)",
+      "java_expr": "            byte rotation = read.b();",
+      "rule": "Rotation read_byte descriptor value, signed byte.",
+      "tests": [
+        "test_c08_type_io_read_plan_registration",
+        "test_all_c08_type_io_read_plan_input_evidence_is_exact",
+        "test_type_io_read_plan_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plan"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlanProof"
+    },
+    "source_type_io_read_plan_state_input.has_config_byte": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plan_state",
+      "godot_symbol": "source_type_io_read_plan_state_input.has_config_byte",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlan(Reads)",
+      "java_expr": "            boolean hasConfig = read.b() == 1;",
+      "rule": "Has-config read_byte descriptor value.",
+      "tests": [
+        "test_c08_type_io_read_plan_registration",
+        "test_all_c08_type_io_read_plan_input_evidence_is_exact",
+        "test_type_io_read_plan_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plan"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlanProof"
+    },
+    "source_type_io_read_plan_state_input.config": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plan_state",
+      "godot_symbol": "source_type_io_read_plan_state_input.config",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlan(Reads)",
+      "java_expr": "            Object config = readObjectSafe(read);",
+      "rule": "readObjectSafe callee-result config (F1 body not ported).",
+      "tests": [
+        "test_c08_type_io_read_plan_registration",
+        "test_all_c08_type_io_read_plan_input_evidence_is_exact",
+        "test_type_io_read_plan_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plan"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlanProof"
+    },
+    "source_type_io_read_plan_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plan_state",
+      "godot_symbol": "source_type_io_read_plan_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlan(Reads)",
+      "java_expr": "        int position = read.i();",
+      "rule": "Stream descriptor ops in Java order.",
+      "tests": [
+        "test_c08_type_io_read_plan_registration",
+        "test_all_c08_type_io_read_plan_input_evidence_is_exact",
+        "test_type_io_read_plan_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plan"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlanProof"
+    },
+    "source_type_io_read_plan_state_result.plan": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plan_state",
+      "godot_symbol": "source_type_io_read_plan_state_result.plan",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlan(Reads)",
+      "java_expr": "            current = new BuildPlan(Point2.x(position), Point2.y(position));",
+      "rule": "Plan descriptor, empty when null.",
+      "tests": [
+        "test_c08_type_io_read_plan_registration",
+        "test_all_c08_type_io_read_plan_input_evidence_is_exact",
+        "test_type_io_read_plan_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plan"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlanProof"
+    },
+    "source_type_io_read_plan_state_result.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plan_state",
+      "godot_symbol": "source_type_io_read_plan_state_result.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlan(Reads)",
+      "java_expr": "        if(world.tile(position) == null){",
+      "rule": "Whether the returned plan is null.",
+      "tests": [
+        "test_c08_type_io_read_plan_registration",
+        "test_all_c08_type_io_read_plan_input_evidence_is_exact",
+        "test_type_io_read_plan_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plan"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlanProof"
+    },
+    "source_type_io_write_plans_state_input.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_plans_state",
+      "godot_symbol": "source_type_io_write_plans_state_input.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePlans(Writes, BuildPlan[])",
+      "java_expr": "    public static void writePlans(Writes write, BuildPlan[] plans){",
+      "rule": "Whether the plan array is null.",
+      "tests": [
+        "test_c08_type_io_write_plans_registration",
+        "test_all_c08_type_io_write_plans_input_evidence_is_exact",
+        "test_type_io_write_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_write_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePlansProof"
+    },
+    "source_type_io_write_plans_state_input.plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_plans_state",
+      "godot_symbol": "source_type_io_write_plans_state_input.plans",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePlans(Writes, BuildPlan[])",
+      "java_expr": "            writePlan(write, plan);",
+      "rule": "Plan descriptor tokens in array order.",
+      "tests": [
+        "test_c08_type_io_write_plans_registration",
+        "test_all_c08_type_io_write_plans_input_evidence_is_exact",
+        "test_type_io_write_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_write_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePlansProof"
+    },
+    "source_type_io_write_plans_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_plans_state",
+      "godot_symbol": "source_type_io_write_plans_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePlans(Writes, BuildPlan[])",
+      "java_expr": "        write.s((short)plans.length);",
+      "rule": "Stream descriptor ops in Java order.",
+      "tests": [
+        "test_c08_type_io_write_plans_registration",
+        "test_all_c08_type_io_write_plans_input_evidence_is_exact",
+        "test_type_io_write_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_write_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePlansProof"
+    },
+    "source_type_io_write_plans_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_write_plans_state",
+      "godot_symbol": "source_type_io_write_plans_state_result.count",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.writePlans(Writes, BuildPlan[])",
+      "java_expr": "        write.s((short)plans.length);",
+      "rule": "Number of writePlan ops emitted.",
+      "tests": [
+        "test_c08_type_io_write_plans_registration",
+        "test_all_c08_type_io_write_plans_input_evidence_is_exact",
+        "test_type_io_write_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_write_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePlansProof"
     }
   },
   "version": 1

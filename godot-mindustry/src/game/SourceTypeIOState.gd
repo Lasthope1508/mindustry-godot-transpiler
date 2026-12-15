@@ -416,6 +416,121 @@ static func source_type_io_get_max_plans_state(plan_count: int, max_synced_plans
 			break
 	return {"used": used}
 
+# TypeIO.writePlansQueueNet (N2795, TypeIO.java:500-512):
+# null queue writes int -1 and returns; otherwise
+# the getMaxPlans callee result (used) is written
+# as int, then writePlan per index below used in
+# visited order. Stream-descriptor frame (main
+# thread confirmed 2026-12-15, C8-38 B1-B4
+# precedent): ops list, no live stream in GD.
+# used past the descriptor list throws keeping
+# partial ops.
+static func source_type_io_write_plans_queue_net_state(is_null: bool, used: int, plans: Array) -> Dictionary:
+	if is_null:
+		return {"ops": [["i", -1]], "count": 0, "throws": false}
+	var ops: Array = [["i", used]]
+	var count: int = 0
+	for i in range(used):
+		if i >= plans.size():
+			return {"ops": ops, "count": count, "throws": true}
+		ops.append(["write_plan", plans[i]])
+		count += 1
+	return {"ops": ops, "count": count, "throws": false}
+
+# TypeIO.readPlansQueueNet (N2795, TypeIO.java:514-523):
+# read int used; -1 returns a null queue; used over
+# maxSyncedPlans (20, TypeIO.java:40) throws the
+# exact Queue too long message before any readPlan;
+# otherwise readPlan per index into a fresh queue.
+# used below -1 skips the loop: empty queue.
+static func source_type_io_read_plans_queue_net_state(used: int, plans: Array) -> Dictionary:
+	var ops: Array = [["read_i", used]]
+	if used == -1:
+		return {"ops": ops, "result": [], "is_null": true, "error": "", "throws": false}
+	if used > 20:
+		return {"ops": ops, "result": [], "is_null": false, "error": "Queue too long: " + str(used), "throws": true}
+	var result: Array = []
+	for i in range(used):
+		ops.append(["read_plan", plans[i]])
+		result.append(plans[i])
+	return {"ops": ops, "result": result, "is_null": false, "error": "", "throws": false}
+
+# TypeIO.readPlansQueue (N2795, TypeIO.java:525-534):
+# save-side shape WITHOUT the maxSyncedPlans cap;
+# -1 returns a null queue, otherwise readPlan per
+# index in visited order; used below -1 returns an
+# empty queue.
+static func source_type_io_read_plans_queue_state(used: int, plans: Array) -> Dictionary:
+	var ops: Array = [["read_i", used]]
+	if used == -1:
+		return {"ops": ops, "result": [], "is_null": true}
+	var result: Array = []
+	for i in range(used):
+		ops.append(["read_plan", plans[i]])
+		result.append(plans[i])
+	return {"ops": ops, "result": result, "is_null": false}
+
+# TypeIO.writePlan (N2795, TypeIO.java:536-545):
+# byte breaking 1/0, int Point2.pack(x, y) with arc
+# short narrowing; breaking stops there. Place
+# writes short block id, byte rotation (narrowed),
+# byte 1 (always has config), then the writeObject
+# config callee-result ops -- the F1 writeObject
+# body is NOT ported here. Null plan throws before
+# any op; null block throws after the pack op.
+static func source_type_io_write_plan_state(plan: Dictionary) -> Dictionary:
+	if plan.get("is_null", false):
+		return {"ops": [], "throws": true}
+	var breaking: bool = plan.get("breaking", false)
+	var packed: int = (wrapi(plan.get("x", 0), -32768, 32768) << 16) | (wrapi(plan.get("y", 0), -32768, 32768) & 0xFFFF)
+	var ops: Array = [["b", 1 if breaking else 0], ["i", wrapi(packed, -2147483648, 2147483648)]]
+	if not breaking:
+		if plan.get("block_is_null", false):
+			return {"ops": ops, "throws": true}
+		ops.append(["s", wrapi(plan.get("block_id", 0), -32768, 32768)])
+		ops.append(["b", wrapi(plan.get("rotation", 0), -128, 128)])
+		ops.append(["b", 1])
+		ops.append_array(plan.get("config_ops", []))
+	return {"ops": ops, "throws": false}
+
+# TypeIO.readPlan (N2795, TypeIO.java:547-572):
+# byte type and int packed position first; a null
+# world tile returns a null plan with no further
+# reads. Type exactly 1 is a breaking plan at the
+# unpacked point. Any other type reads short
+# block, byte rotation, byte hasConfig (== 1
+# exactly) and ALWAYS the readObjectSafe config
+# callee result (legacy; F1 body not ported),
+# assigning config only when hasConfig.
+static func source_type_io_read_plan_state(type_byte: int, position: int, tile_is_null: bool, block_id: int, block: Variant, rotation: int, has_config_byte: int, config: Variant) -> Dictionary:
+	var ops: Array = [["read_b", wrapi(type_byte, -128, 128)], ["read_i", position]]
+	if tile_is_null:
+		return {"ops": ops, "plan": {}, "is_null": true}
+	var x: int = position >> 16
+	var y: int = wrapi(position, -32768, 32768)
+	if wrapi(type_byte, -128, 128) == 1:
+		return {"ops": ops, "plan": {"x": x, "y": y, "breaking": true, "rotation": 0, "block": null, "config": null}, "is_null": false}
+	ops.append(["read_s", wrapi(block_id, -32768, 32768)])
+	ops.append(["read_b", wrapi(rotation, -128, 128)])
+	ops.append(["read_b", wrapi(has_config_byte, -128, 128)])
+	ops.append(["read_object_safe", config])
+	var plan: Dictionary = {"x": x, "y": y, "breaking": false, "rotation": wrapi(rotation, -128, 128), "block": block, "config": null}
+	if wrapi(has_config_byte, -128, 128) == 1:
+		plan["config"] = config
+	return {"ops": ops, "plan": plan, "is_null": false}
+
+# TypeIO.writePlans (N2795, TypeIO.java:574-583):
+# null array writes short -1 and returns; otherwise
+# short length narrowed wrapi, then writePlan per
+# element in visited order.
+static func source_type_io_write_plans_state(is_null: bool, plans: Array) -> Dictionary:
+	if is_null:
+		return {"ops": [["s", -1]], "count": 0}
+	var ops: Array = [["s", wrapi(plans.size(), -32768, 32768)]]
+	for plan in plans:
+		ops.append(["write_plan", plan])
+	return {"ops": ops, "count": plans.size()}
+
 # TypeIO.writeClientPlans (N2714, TypeIO.java:602-618):
 # public static void writeClientPlans(Writes write, ClientBuildPlans plans){
 # if(plans == null){ write.s(0); return; }

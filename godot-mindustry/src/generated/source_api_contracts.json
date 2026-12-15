@@ -140902,6 +140902,228 @@
       ],
       "runtime_proof": "/root/C08PlanetGeneratorNoiseProof",
       "rule": "Source-backed PlanetGenerator.noise(float, float, double, double, double, double) state."
+    },
+    "SourceTypeIOState.source_type_io_write_plans_queue_net_state": {
+      "status": "active",
+      "source_slice": "N2795",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writePlansQueueNet(Writes, Queue<BuildPlan>)",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_plans_queue_net_state_input.is_null"
+        },
+        {
+          "name": "used",
+          "type": "int",
+          "schema": "source_type_io_write_plans_queue_net_state_input.used"
+        },
+        {
+          "name": "plans",
+          "type": "Array",
+          "schema": "source_type_io_write_plans_queue_net_state_input.plans"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "count",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_plans_queue_net_registration",
+        "test_all_c08_type_io_write_plans_queue_net_input_evidence_is_exact",
+        "test_type_io_write_plans_queue_net_state",
+        "test_reference_graph_and_actual_c08_type_io_write_plans_queue_net"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePlansQueueNetProof",
+      "rule": "Source-backed TypeIO.writePlansQueueNet(Writes, Queue<BuildPlan>) state."
+    },
+    "SourceTypeIOState.source_type_io_read_plans_queue_net_state": {
+      "status": "active",
+      "source_slice": "N2795",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readPlansQueueNet(Reads)",
+      "params": [
+        {
+          "name": "used",
+          "type": "int",
+          "schema": "source_type_io_read_plans_queue_net_state_input.used"
+        },
+        {
+          "name": "plans",
+          "type": "Array",
+          "schema": "source_type_io_read_plans_queue_net_state_input.plans"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "is_null",
+        "error",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_read_plans_queue_net_registration",
+        "test_all_c08_type_io_read_plans_queue_net_input_evidence_is_exact",
+        "test_type_io_read_plans_queue_net_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans_queue_net"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansQueueNetProof",
+      "rule": "Source-backed TypeIO.readPlansQueueNet(Reads) state."
+    },
+    "SourceTypeIOState.source_type_io_read_plans_queue_state": {
+      "status": "active",
+      "source_slice": "N2795",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readPlansQueue(Reads)",
+      "params": [
+        {
+          "name": "used",
+          "type": "int",
+          "schema": "source_type_io_read_plans_queue_state_input.used"
+        },
+        {
+          "name": "plans",
+          "type": "Array",
+          "schema": "source_type_io_read_plans_queue_state_input.plans"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "is_null"
+      ],
+      "tests": [
+        "test_c08_type_io_read_plans_queue_registration",
+        "test_all_c08_type_io_read_plans_queue_input_evidence_is_exact",
+        "test_type_io_read_plans_queue_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans_queue"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansQueueProof",
+      "rule": "Source-backed TypeIO.readPlansQueue(Reads) state."
+    },
+    "SourceTypeIOState.source_type_io_write_plan_state": {
+      "status": "active",
+      "source_slice": "N2795",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writePlan(Writes, BuildPlan)",
+      "params": [
+        {
+          "name": "plan",
+          "type": "Dictionary",
+          "schema": "source_type_io_write_plan_state_input.plan"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_plan_registration",
+        "test_all_c08_type_io_write_plan_input_evidence_is_exact",
+        "test_type_io_write_plan_state",
+        "test_reference_graph_and_actual_c08_type_io_write_plan"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePlanProof",
+      "rule": "Source-backed TypeIO.writePlan(Writes, BuildPlan) state."
+    },
+    "SourceTypeIOState.source_type_io_read_plan_state": {
+      "status": "active",
+      "source_slice": "N2795",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readPlan(Reads)",
+      "params": [
+        {
+          "name": "type_byte",
+          "type": "int",
+          "schema": "source_type_io_read_plan_state_input.type_byte"
+        },
+        {
+          "name": "position",
+          "type": "int",
+          "schema": "source_type_io_read_plan_state_input.position"
+        },
+        {
+          "name": "tile_is_null",
+          "type": "bool",
+          "schema": "source_type_io_read_plan_state_input.tile_is_null"
+        },
+        {
+          "name": "block_id",
+          "type": "int",
+          "schema": "source_type_io_read_plan_state_input.block_id"
+        },
+        {
+          "name": "block",
+          "type": "Variant",
+          "schema": "source_type_io_read_plan_state_input.block"
+        },
+        {
+          "name": "rotation",
+          "type": "int",
+          "schema": "source_type_io_read_plan_state_input.rotation"
+        },
+        {
+          "name": "has_config_byte",
+          "type": "int",
+          "schema": "source_type_io_read_plan_state_input.has_config_byte"
+        },
+        {
+          "name": "config",
+          "type": "Variant",
+          "schema": "source_type_io_read_plan_state_input.config"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "plan",
+        "is_null"
+      ],
+      "tests": [
+        "test_c08_type_io_read_plan_registration",
+        "test_all_c08_type_io_read_plan_input_evidence_is_exact",
+        "test_type_io_read_plan_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plan"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlanProof",
+      "rule": "Source-backed TypeIO.readPlan(Reads) state."
+    },
+    "SourceTypeIOState.source_type_io_write_plans_state": {
+      "status": "active",
+      "source_slice": "N2795",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writePlans(Writes, BuildPlan[])",
+      "params": [
+        {
+          "name": "is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_plans_state_input.is_null"
+        },
+        {
+          "name": "plans",
+          "type": "Array",
+          "schema": "source_type_io_write_plans_state_input.plans"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "count"
+      ],
+      "tests": [
+        "test_c08_type_io_write_plans_registration",
+        "test_all_c08_type_io_write_plans_input_evidence_is_exact",
+        "test_type_io_write_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_write_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOWritePlansProof",
+      "rule": "Source-backed TypeIO.writePlans(Writes, BuildPlan[]) state."
     }
   },
   "policy": {
