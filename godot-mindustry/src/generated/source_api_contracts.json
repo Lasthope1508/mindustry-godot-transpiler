@@ -138875,6 +138875,414 @@
       ],
       "runtime_proof": "/root/C08BlankPlanetGeneratorGenerateProof",
       "rule": "Source-backed BlankPlanetGenerator.generate(Tiles, Sector, WorldParams) state."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_ores_state": {
+      "status": "active",
+      "source_slice": "N2786",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.ores(Seq<Block>)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_ores_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_ores_input.height"
+        },
+        {
+          "name": "ore",
+          "type": "Array",
+          "schema": "source_basic_generator_ores_input.ore"
+        },
+        {
+          "name": "has_surface",
+          "type": "Array",
+          "schema": "source_basic_generator_ores_input.has_surface"
+        },
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_basic_generator_ores_input.entries"
+        },
+        {
+          "name": "noise_first",
+          "type": "Array",
+          "schema": "source_basic_generator_ores_input.noise_first"
+        },
+        {
+          "name": "noise_second",
+          "type": "Array",
+          "schema": "source_basic_generator_ores_input.noise_second"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ore",
+        "visited",
+        "noise_second_evaluated"
+      ],
+      "tests": [
+        "test_c08_basic_generator_ores_registration",
+        "test_all_c08_basic_generator_ores_input_evidence_is_exact",
+        "test_basic_generator_ores_state",
+        "test_reference_graph_and_actual_c08_basic_generator_ores"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorOresProof",
+      "rule": "Source-backed BasicGenerator.ores(Seq<Block>) state."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_ore_state": {
+      "status": "active",
+      "source_slice": "N2786",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.ore(Block, Block, float, float)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_ore_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_ore_input.height"
+        },
+        {
+          "name": "ore",
+          "type": "Array",
+          "schema": "source_basic_generator_ore_input.ore"
+        },
+        {
+          "name": "floor",
+          "type": "Array",
+          "schema": "source_basic_generator_ore_input.floor"
+        },
+        {
+          "name": "dest",
+          "type": "String",
+          "schema": "source_basic_generator_ore_input.dest"
+        },
+        {
+          "name": "src",
+          "type": "String",
+          "schema": "source_basic_generator_ore_input.src"
+        },
+        {
+          "name": "i",
+          "type": "float",
+          "schema": "source_basic_generator_ore_input.i"
+        },
+        {
+          "name": "thresh",
+          "type": "float",
+          "schema": "source_basic_generator_ore_input.thresh"
+        },
+        {
+          "name": "noise_first",
+          "type": "Array",
+          "schema": "source_basic_generator_ore_input.noise_first"
+        },
+        {
+          "name": "noise_second",
+          "type": "Array",
+          "schema": "source_basic_generator_ore_input.noise_second"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ore",
+        "visited",
+        "noise_second_evaluated"
+      ],
+      "tests": [
+        "test_c08_basic_generator_ore_registration",
+        "test_all_c08_basic_generator_ore_input_evidence_is_exact",
+        "test_basic_generator_ore_state",
+        "test_reference_graph_and_actual_c08_basic_generator_ore"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorOreProof",
+      "rule": "Source-backed BasicGenerator.ore(Block, Block, float, float) state."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_terrain_state": {
+      "status": "active",
+      "source_slice": "N2786",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.terrain(Block, float, float, float)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_terrain_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_terrain_input.height"
+        },
+        {
+          "name": "block",
+          "type": "Array",
+          "schema": "source_basic_generator_terrain_input.block"
+        },
+        {
+          "name": "dst",
+          "type": "String",
+          "schema": "source_basic_generator_terrain_input.dst"
+        },
+        {
+          "name": "scl",
+          "type": "float",
+          "schema": "source_basic_generator_terrain_input.scl"
+        },
+        {
+          "name": "mag",
+          "type": "float",
+          "schema": "source_basic_generator_terrain_input.mag"
+        },
+        {
+          "name": "cmag",
+          "type": "float",
+          "schema": "source_basic_generator_terrain_input.cmag"
+        },
+        {
+          "name": "noise",
+          "type": "Array",
+          "schema": "source_basic_generator_terrain_input.noise"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "rocks",
+        "visited"
+      ],
+      "tests": [
+        "test_c08_basic_generator_terrain_registration",
+        "test_all_c08_basic_generator_terrain_input_evidence_is_exact",
+        "test_basic_generator_terrain_state",
+        "test_reference_graph_and_actual_c08_basic_generator_terrain"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorTerrainProof",
+      "rule": "Source-backed BasicGenerator.terrain(Block, float, float, float) state."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_overlay_state": {
+      "status": "active",
+      "source_slice": "N2786",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.overlay(Block, Block, float, int, float, float, float)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_overlay_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_overlay_input.height"
+        },
+        {
+          "name": "ore",
+          "type": "Array",
+          "schema": "source_basic_generator_overlay_input.ore"
+        },
+        {
+          "name": "floor_token",
+          "type": "String",
+          "schema": "source_basic_generator_overlay_input.floor_token"
+        },
+        {
+          "name": "block_token",
+          "type": "String",
+          "schema": "source_basic_generator_overlay_input.block_token"
+        },
+        {
+          "name": "chance",
+          "type": "float",
+          "schema": "source_basic_generator_overlay_input.chance"
+        },
+        {
+          "name": "octaves",
+          "type": "int",
+          "schema": "source_basic_generator_overlay_input.octaves"
+        },
+        {
+          "name": "falloff",
+          "type": "float",
+          "schema": "source_basic_generator_overlay_input.falloff"
+        },
+        {
+          "name": "scl",
+          "type": "float",
+          "schema": "source_basic_generator_overlay_input.scl"
+        },
+        {
+          "name": "threshold",
+          "type": "float",
+          "schema": "source_basic_generator_overlay_input.threshold"
+        },
+        {
+          "name": "noise",
+          "type": "Array",
+          "schema": "source_basic_generator_overlay_input.noise"
+        },
+        {
+          "name": "chance_result",
+          "type": "Array",
+          "schema": "source_basic_generator_overlay_input.chance_result"
+        },
+        {
+          "name": "tile_floor",
+          "type": "Array",
+          "schema": "source_basic_generator_overlay_input.tile_floor"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ore",
+        "visited",
+        "chance_evaluated"
+      ],
+      "tests": [
+        "test_c08_basic_generator_overlay_registration",
+        "test_all_c08_basic_generator_overlay_input_evidence_is_exact",
+        "test_basic_generator_overlay_state",
+        "test_reference_graph_and_actual_c08_basic_generator_overlay"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorOverlayProof",
+      "rule": "Source-backed BasicGenerator.overlay(Block, Block, float, int, float, float, float) state."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_scatter_state": {
+      "status": "active",
+      "source_slice": "N2786",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.scatter(Block, Block, float)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_scatter_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_scatter_input.height"
+        },
+        {
+          "name": "floor",
+          "type": "Array",
+          "schema": "source_basic_generator_scatter_input.floor"
+        },
+        {
+          "name": "block",
+          "type": "Array",
+          "schema": "source_basic_generator_scatter_input.block"
+        },
+        {
+          "name": "target",
+          "type": "String",
+          "schema": "source_basic_generator_scatter_input.target"
+        },
+        {
+          "name": "dst",
+          "type": "String",
+          "schema": "source_basic_generator_scatter_input.dst"
+        },
+        {
+          "name": "chance",
+          "type": "float",
+          "schema": "source_basic_generator_scatter_input.chance"
+        },
+        {
+          "name": "chance_result",
+          "type": "Array",
+          "schema": "source_basic_generator_scatter_input.chance_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "floor",
+        "block",
+        "visited"
+      ],
+      "tests": [
+        "test_c08_basic_generator_scatter_registration",
+        "test_all_c08_basic_generator_scatter_input_evidence_is_exact",
+        "test_basic_generator_scatter_state",
+        "test_reference_graph_and_actual_c08_basic_generator_scatter"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorScatterProof",
+      "rule": "Source-backed BasicGenerator.scatter(Block, Block, float) state."
+    },
+    "SourcePlanetGeneratorState.source_basic_generator_decoration_state": {
+      "status": "active",
+      "source_slice": "N2786",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "source_method": "BasicGenerator.decoration(float)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_basic_generator_decoration_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_basic_generator_decoration_input.height"
+        },
+        {
+          "name": "block",
+          "type": "Array",
+          "schema": "source_basic_generator_decoration_input.block"
+        },
+        {
+          "name": "floor_decoration",
+          "type": "Array",
+          "schema": "source_basic_generator_decoration_input.floor_decoration"
+        },
+        {
+          "name": "has_surface",
+          "type": "Array",
+          "schema": "source_basic_generator_decoration_input.has_surface"
+        },
+        {
+          "name": "air_block",
+          "type": "String",
+          "schema": "source_basic_generator_decoration_input.air_block"
+        },
+        {
+          "name": "chance",
+          "type": "float",
+          "schema": "source_basic_generator_decoration_input.chance"
+        },
+        {
+          "name": "chance_result",
+          "type": "Array",
+          "schema": "source_basic_generator_decoration_input.chance_result"
+        },
+        {
+          "name": "near_block",
+          "type": "Array",
+          "schema": "source_basic_generator_decoration_input.near_block"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "visited",
+        "chance_evaluated",
+        "near_checked"
+      ],
+      "tests": [
+        "test_c08_basic_generator_decoration_registration",
+        "test_all_c08_basic_generator_decoration_input_evidence_is_exact",
+        "test_basic_generator_decoration_state",
+        "test_reference_graph_and_actual_c08_basic_generator_decoration"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorDecorationProof",
+      "rule": "Source-backed BasicGenerator.decoration(float) state."
     }
   },
   "policy": {

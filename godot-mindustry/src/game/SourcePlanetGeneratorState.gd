@@ -540,6 +540,48 @@ static func source_basic_generator_median_full_state(width: int, height: int, fl
 		out_block[i] = blocks[i]
 	return {"floor_id": out_floor, "block_id": out_block, "throws": false}
 
+# BasicGenerator.ores(Seq) (N2786,
+# BasicGenerator.java:80-94): entries scanned
+# last-to-first with break; strict thresholds on
+# the precomputed noise pair; no-surface skip.
+static func source_basic_generator_ores_state(width: int, height: int, ore: Array, has_surface: Array, entries: Array, noise_first: Array, noise_second: Array) -> Dictionary:
+	var out_ore: Array = ore.duplicate()
+	var visited: Array = []
+	var second_evaluated: int = 0
+	for x in range(width) if width > 0 else []:
+		for y in range(height) if height > 0 else []:
+			visited.append([x, y])
+			var idx: int = y * width + x
+			if not has_surface[idx]:
+				continue
+			for i in range(entries.size() - 1, -1, -1):
+				if absf(0.5 - float(noise_first[idx][i])) > 0.26:
+					second_evaluated += 1
+					if absf(0.5 - float(noise_second[idx][i])) > 0.37:
+						out_ore[idx] = entries[i]
+						break
+	return {"ore": out_ore, "visited": visited, "noise_second_evaluated": second_evaluated}
+
+# BasicGenerator.ore(Block, Block, float, float)
+# (N2786, BasicGenerator.java:96-105): floor
+# identity gate, both thresholds scaled by
+# thresh, strict, second noise short-circuited.
+static func source_basic_generator_ore_state(width: int, height: int, ore: Array, floor: Array, dest: String, src: String, _i: float, thresh: float, noise_first: Array, noise_second: Array) -> Dictionary:
+	var out_ore: Array = ore.duplicate()
+	var visited: Array = []
+	var second_evaluated: int = 0
+	for x in range(width) if width > 0 else []:
+		for y in range(height) if height > 0 else []:
+			visited.append([x, y])
+			var idx: int = y * width + x
+			if floor[idx] != src:
+				continue
+			if absf(0.5 - float(noise_first[idx])) > 0.26 * thresh:
+				second_evaluated += 1
+				if absf(0.5 - float(noise_second[idx])) > 0.37 * thresh:
+					out_ore[idx] = dest
+	return {"ore": out_ore, "visited": visited, "noise_second_evaluated": second_evaluated}
+
 # BasicGenerator.cliffs() (N2717, BasicGenerator.java:155-176):
 # row-major grid frame; pass 1 turns static tiles with a
 # non-static d8 neighbour into cliff and writes the signed
@@ -568,6 +610,49 @@ static func source_basic_generator_cliffs_state(width: int, height: int, block: 
 			out_block[i] = air_block
 	return {"block": out_block, "data": out_data}
 
+# BasicGenerator.terrain(Block, float, float,
+# float) (N2786, BasicGenerator.java:181-196):
+# rocks from precomputed noise, centre distance
+# and the edge transition bonus; strict > 0.9.
+static func source_basic_generator_terrain_state(width: int, height: int, block: Array, dst: String, _scl: float, mag: float, cmag: float, noise: Array) -> Dictionary:
+	var out_block: Array = block.duplicate()
+	var rocks_out: Array = []
+	var visited: Array = []
+	for i in range(width * height):
+		rocks_out.append(0.0)
+	for x in range(width) if width > 0 else []:
+		for y in range(height) if height > 0 else []:
+			visited.append([x, y])
+			var idx: int = y * width + x
+			var dx: float = float(x) / float(width) - 0.5
+			var dy: float = float(y) / float(height) - 0.5
+			var rocks: float = float(noise[idx]) * mag + sqrt(dx * dx + dy * dy) * cmag
+			var edge_dist: float = minf(float(x), minf(float(y), minf(absf(float(x - (width - 1))), absf(float(y - (height - 1))))))
+			if edge_dist < 5.0:
+				rocks += (5.0 - edge_dist) / 5.0 / 1.5
+			rocks_out[idx] = rocks
+			if rocks > 0.9:
+				out_block[idx] = dst
+	return {"block": out_block, "rocks": rocks_out, "visited": visited}
+
+# BasicGenerator.overlay(Block, Block, float,
+# int, float, float, float) (N2786,
+# BasicGenerator.java:210-216): noise, then
+# chance, then live floor identity, in order.
+static func source_basic_generator_overlay_state(width: int, height: int, ore: Array, floor_token: String, block_token: String, _chance: float, _octaves: int, _falloff: float, _scl: float, threshold: float, noise: Array, chance_result: Array, tile_floor: Array) -> Dictionary:
+	var out_ore: Array = ore.duplicate()
+	var visited: Array = []
+	var chance_evaluated: int = 0
+	for x in range(width) if width > 0 else []:
+		for y in range(height) if height > 0 else []:
+			visited.append([x, y])
+			var idx: int = y * width + x
+			if float(noise[idx]) > threshold:
+				chance_evaluated += 1
+				if chance_result[idx] and tile_floor[idx] == floor_token:
+					out_ore[idx] = block_token
+	return {"ore": out_ore, "visited": visited, "chance_evaluated": chance_evaluated}
+
 # BasicGenerator.tech() (N2767,
 # BasicGenerator.java:218-220): delegate to the
 # 3-block overload with the dark panel floors and
@@ -577,6 +662,25 @@ static func source_basic_generator_cliffs_state(width: int, height: int, block: 
 # each (274) in Java order.
 static func source_basic_generator_tech_state() -> Dictionary:
 	return {"ops": [["tech", "dark-panel-3", "dark-panel-4", "dark-metal"]]}
+
+# BasicGenerator.scatter(Block, Block, float)
+# (N2786, BasicGenerator.java:263-272): chance
+# gate, floor target wins via else-if.
+static func source_basic_generator_scatter_state(width: int, height: int, floor: Array, block: Array, target: String, dst: String, _chance: float, chance_result: Array) -> Dictionary:
+	var out_floor: Array = floor.duplicate()
+	var out_block: Array = block.duplicate()
+	var visited: Array = []
+	for x in range(width) if width > 0 else []:
+		for y in range(height) if height > 0 else []:
+			visited.append([x, y])
+			var idx: int = y * width + x
+			if not chance_result[idx]:
+				continue
+			if out_floor[idx] == target:
+				out_floor[idx] = dst
+			elif out_block[idx] == target:
+				out_block[idx] = dst
+	return {"floor": out_floor, "block": out_block, "visited": visited}
 
 # BasicGenerator.each(Intc2) (N2725, BasicGenerator.java:274-278):
 # callback coordinates in x-major visited order.
@@ -694,6 +798,33 @@ static func source_basic_generator_near_block_state(tiles: Dictionary, width: in
 				if tiles.has(key) and tiles[key] == block:
 					return {"near_block": true}
 	return {"near_block": false}
+
+# BasicGenerator.decoration(float) (N2786,
+# BasicGenerator.java:392-405): blocking d4
+# neighbour returns before chance; then chance,
+# surface and air block, in that order.
+static func source_basic_generator_decoration_state(width: int, height: int, block: Array, floor_decoration: Array, has_surface: Array, air_block: String, _chance: float, chance_result: Array, near_block: Array) -> Dictionary:
+	var out_block: Array = block.duplicate()
+	var visited: Array = []
+	var chance_evaluated: int = 0
+	var near_checked: int = 0
+	for x in range(width) if width > 0 else []:
+		for y in range(height) if height > 0 else []:
+			visited.append([x, y])
+			var idx: int = y * width + x
+			var blocked: bool = false
+			for i in range(4):
+				near_checked += 1
+				var near: Variant = near_block[idx][i]
+				if near != null and near != air_block:
+					blocked = true
+					break
+			if blocked:
+				continue
+			chance_evaluated += 1
+			if chance_result[idx] and has_surface[idx] and out_block[idx] == air_block:
+				out_block[idx] = floor_decoration[idx]
+	return {"block": out_block, "visited": visited, "chance_evaluated": chance_evaluated, "near_checked": near_checked}
 
 # BasicGenerator.blend(Block, Block, float) (N2717,
 # BasicGenerator.java:407-423): live row-major scan, source
