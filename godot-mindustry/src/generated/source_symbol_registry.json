@@ -304441,6 +304441,758 @@
         "test_reference_graph_and_actual_c08_content_parser_make_class"
       ],
       "runtime_proof": "/root/C08ContentParserMakeClassProof"
+    },
+    "source_data_patcher_apply_state_input.patches": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_state",
+      "godot_symbol": "source_data_patcher_apply_state_input.patches",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>, Seq<ContentAsset>)",
+      "java_expr": "    public void apply(Seq<PatchAsset> patches, Seq<ContentAsset> content){",
+      "rule": "Seq<PatchAsset> patches handed to the three-arg apply.",
+      "tests": [
+        "test_c08_data_patcher_apply_registration",
+        "test_all_c08_data_patcher_apply_input_evidence_is_exact",
+        "test_data_patcher_apply_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyProof"
+    },
+    "source_data_patcher_apply_state_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_state",
+      "godot_symbol": "source_data_patcher_apply_state_input.content",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>, Seq<ContentAsset>)",
+      "java_expr": "    public void apply(Seq<PatchAsset> patches, Seq<ContentAsset> content){",
+      "rule": "Seq<ContentAsset> content handed to the three-arg apply.",
+      "tests": [
+        "test_c08_data_patcher_apply_registration",
+        "test_all_c08_data_patcher_apply_input_evidence_is_exact",
+        "test_data_patcher_apply_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyProof"
+    },
+    "source_data_patcher_apply_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_state",
+      "godot_symbol": "source_data_patcher_apply_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>, Seq<ContentAsset>)",
+      "java_expr": "        apply(patches, content, true);",
+      "rule": "Single apply delegate descriptor op.",
+      "tests": [
+        "test_c08_data_patcher_apply_registration",
+        "test_all_c08_data_patcher_apply_input_evidence_is_exact",
+        "test_data_patcher_apply_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyProof"
+    },
+    "source_data_patcher_apply_state_result.reload_content_world": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_state",
+      "godot_symbol": "source_data_patcher_apply_state_result.reload_content_world",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>, Seq<ContentAsset>)",
+      "java_expr": "        apply(patches, content, true);",
+      "rule": "The reloadContentWorld literal true.",
+      "tests": [
+        "test_c08_data_patcher_apply_registration",
+        "test_all_c08_data_patcher_apply_input_evidence_is_exact",
+        "test_data_patcher_apply_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyProof"
+    },
+    "source_data_patcher_call_content_remove_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_call_content_remove_state",
+      "godot_symbol": "source_data_patcher_call_content_remove_state_input.content_map",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.callContentRemove()",
+      "java_expr": "        for(var arr : Vars.content.getContentMap()){",
+      "rule": "Content map rows of {token, is_modded, mod_is_dp_mod, removed} descriptors.",
+      "tests": [
+        "test_c08_data_patcher_call_content_remove_registration",
+        "test_all_c08_data_patcher_call_content_remove_input_evidence_is_exact",
+        "test_data_patcher_call_content_remove_state",
+        "test_reference_graph_and_actual_c08_data_patcher_call_content_remove"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCallContentRemoveProof"
+    },
+    "source_data_patcher_call_content_remove_state_result.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_call_content_remove_state",
+      "godot_symbol": "source_data_patcher_call_content_remove_state_result.content_map",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.callContentRemove()",
+      "java_expr": "                    value.removed = true;",
+      "rule": "Copied content map with removed flags set on matches.",
+      "tests": [
+        "test_c08_data_patcher_call_content_remove_registration",
+        "test_all_c08_data_patcher_call_content_remove_input_evidence_is_exact",
+        "test_data_patcher_call_content_remove_state",
+        "test_reference_graph_and_actual_c08_data_patcher_call_content_remove"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCallContentRemoveProof"
+    },
+    "source_data_patcher_call_content_remove_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_call_content_remove_state",
+      "godot_symbol": "source_data_patcher_call_content_remove_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.callContentRemove()",
+      "java_expr": "                    value.removeContent();",
+      "rule": "removeContent descriptor ops in visited order.",
+      "tests": [
+        "test_c08_data_patcher_call_content_remove_registration",
+        "test_all_c08_data_patcher_call_content_remove_input_evidence_is_exact",
+        "test_data_patcher_call_content_remove_state",
+        "test_reference_graph_and_actual_c08_data_patcher_call_content_remove"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCallContentRemoveProof"
+    },
+    "source_data_patcher_call_content_remove_state_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_call_content_remove_state",
+      "godot_symbol": "source_data_patcher_call_content_remove_state_result.visited",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.callContentRemove()",
+      "java_expr": "            for(var value : arr){",
+      "rule": "Every visited token in row-major order.",
+      "tests": [
+        "test_c08_data_patcher_call_content_remove_registration",
+        "test_all_c08_data_patcher_call_content_remove_input_evidence_is_exact",
+        "test_data_patcher_call_content_remove_state",
+        "test_reference_graph_and_actual_c08_data_patcher_call_content_remove"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCallContentRemoveProof"
+    },
+    "source_data_patcher_fix_content_arrays_state_input.needs_array_fix": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state",
+      "godot_symbol": "source_data_patcher_fix_content_arrays_state_input.needs_array_fix",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.fixContentArrays()",
+      "java_expr": "        if(!needsArrayFix) return;",
+      "rule": "Static needsArrayFix gate.",
+      "tests": [
+        "test_c08_data_patcher_fix_content_arrays_registration",
+        "test_all_c08_data_patcher_fix_content_arrays_input_evidence_is_exact",
+        "test_data_patcher_fix_content_arrays_state",
+        "test_reference_graph_and_actual_c08_data_patcher_fix_content_arrays"
+      ],
+      "runtime_proof": "/root/C08DataPatcherFixContentArraysProof"
+    },
+    "source_data_patcher_fix_content_arrays_state_input.items": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state",
+      "godot_symbol": "source_data_patcher_fix_content_arrays_state_input.items",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.fixContentArrays()",
+      "java_expr": "        int items = Vars.content.items().size, liquids = Vars.content.liquids().size;",
+      "rule": "Vars.content.items().size precomputed.",
+      "tests": [
+        "test_c08_data_patcher_fix_content_arrays_registration",
+        "test_all_c08_data_patcher_fix_content_arrays_input_evidence_is_exact",
+        "test_data_patcher_fix_content_arrays_state",
+        "test_reference_graph_and_actual_c08_data_patcher_fix_content_arrays"
+      ],
+      "runtime_proof": "/root/C08DataPatcherFixContentArraysProof"
+    },
+    "source_data_patcher_fix_content_arrays_state_input.liquids": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state",
+      "godot_symbol": "source_data_patcher_fix_content_arrays_state_input.liquids",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.fixContentArrays()",
+      "java_expr": "        int items = Vars.content.items().size, liquids = Vars.content.liquids().size;",
+      "rule": "Vars.content.liquids().size precomputed.",
+      "tests": [
+        "test_c08_data_patcher_fix_content_arrays_registration",
+        "test_all_c08_data_patcher_fix_content_arrays_input_evidence_is_exact",
+        "test_data_patcher_fix_content_arrays_state",
+        "test_reference_graph_and_actual_c08_data_patcher_fix_content_arrays"
+      ],
+      "runtime_proof": "/root/C08DataPatcherFixContentArraysProof"
+    },
+    "source_data_patcher_fix_content_arrays_state_input.blocks": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state",
+      "godot_symbol": "source_data_patcher_fix_content_arrays_state_input.blocks",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.fixContentArrays()",
+      "java_expr": "        for(var block : Vars.content.blocks()){",
+      "rule": "Block descriptors {token, synthetic}.",
+      "tests": [
+        "test_c08_data_patcher_fix_content_arrays_registration",
+        "test_all_c08_data_patcher_fix_content_arrays_input_evidence_is_exact",
+        "test_data_patcher_fix_content_arrays_state",
+        "test_reference_graph_and_actual_c08_data_patcher_fix_content_arrays"
+      ],
+      "runtime_proof": "/root/C08DataPatcherFixContentArraysProof"
+    },
+    "source_data_patcher_fix_content_arrays_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state",
+      "godot_symbol": "source_data_patcher_fix_content_arrays_state_input.headless",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.fixContentArrays()",
+      "java_expr": "        if(!Vars.headless && Vars.ui != null && Vars.ui.editor != null && Vars.ui.editor.isShown()){",
+      "rule": "Vars.headless precomputed.",
+      "tests": [
+        "test_c08_data_patcher_fix_content_arrays_registration",
+        "test_all_c08_data_patcher_fix_content_arrays_input_evidence_is_exact",
+        "test_data_patcher_fix_content_arrays_state",
+        "test_reference_graph_and_actual_c08_data_patcher_fix_content_arrays"
+      ],
+      "runtime_proof": "/root/C08DataPatcherFixContentArraysProof"
+    },
+    "source_data_patcher_fix_content_arrays_state_input.ui_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state",
+      "godot_symbol": "source_data_patcher_fix_content_arrays_state_input.ui_present",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.fixContentArrays()",
+      "java_expr": "        if(!Vars.headless && Vars.ui != null && Vars.ui.editor != null && Vars.ui.editor.isShown()){",
+      "rule": "Vars.ui != null precomputed.",
+      "tests": [
+        "test_c08_data_patcher_fix_content_arrays_registration",
+        "test_all_c08_data_patcher_fix_content_arrays_input_evidence_is_exact",
+        "test_data_patcher_fix_content_arrays_state",
+        "test_reference_graph_and_actual_c08_data_patcher_fix_content_arrays"
+      ],
+      "runtime_proof": "/root/C08DataPatcherFixContentArraysProof"
+    },
+    "source_data_patcher_fix_content_arrays_state_input.editor_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state",
+      "godot_symbol": "source_data_patcher_fix_content_arrays_state_input.editor_present",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.fixContentArrays()",
+      "java_expr": "        if(!Vars.headless && Vars.ui != null && Vars.ui.editor != null && Vars.ui.editor.isShown()){",
+      "rule": "Vars.ui.editor != null precomputed.",
+      "tests": [
+        "test_c08_data_patcher_fix_content_arrays_registration",
+        "test_all_c08_data_patcher_fix_content_arrays_input_evidence_is_exact",
+        "test_data_patcher_fix_content_arrays_state",
+        "test_reference_graph_and_actual_c08_data_patcher_fix_content_arrays"
+      ],
+      "runtime_proof": "/root/C08DataPatcherFixContentArraysProof"
+    },
+    "source_data_patcher_fix_content_arrays_state_input.editor_shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state",
+      "godot_symbol": "source_data_patcher_fix_content_arrays_state_input.editor_shown",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.fixContentArrays()",
+      "java_expr": "        if(!Vars.headless && Vars.ui != null && Vars.ui.editor != null && Vars.ui.editor.isShown()){",
+      "rule": "editor.isShown() precomputed.",
+      "tests": [
+        "test_c08_data_patcher_fix_content_arrays_registration",
+        "test_all_c08_data_patcher_fix_content_arrays_input_evidence_is_exact",
+        "test_data_patcher_fix_content_arrays_state",
+        "test_reference_graph_and_actual_c08_data_patcher_fix_content_arrays"
+      ],
+      "runtime_proof": "/root/C08DataPatcherFixContentArraysProof"
+    },
+    "source_data_patcher_fix_content_arrays_state_input.world_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state",
+      "godot_symbol": "source_data_patcher_fix_content_arrays_state_input.world_width",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.fixContentArrays()",
+      "java_expr": "            int wh = Vars.world.width() * Vars.world.height();",
+      "rule": "Vars.world.width() precomputed.",
+      "tests": [
+        "test_c08_data_patcher_fix_content_arrays_registration",
+        "test_all_c08_data_patcher_fix_content_arrays_input_evidence_is_exact",
+        "test_data_patcher_fix_content_arrays_state",
+        "test_reference_graph_and_actual_c08_data_patcher_fix_content_arrays"
+      ],
+      "runtime_proof": "/root/C08DataPatcherFixContentArraysProof"
+    },
+    "source_data_patcher_fix_content_arrays_state_input.world_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state",
+      "godot_symbol": "source_data_patcher_fix_content_arrays_state_input.world_height",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.fixContentArrays()",
+      "java_expr": "            int wh = Vars.world.width() * Vars.world.height();",
+      "rule": "Vars.world.height() precomputed.",
+      "tests": [
+        "test_c08_data_patcher_fix_content_arrays_registration",
+        "test_all_c08_data_patcher_fix_content_arrays_input_evidence_is_exact",
+        "test_data_patcher_fix_content_arrays_state",
+        "test_reference_graph_and_actual_c08_data_patcher_fix_content_arrays"
+      ],
+      "runtime_proof": "/root/C08DataPatcherFixContentArraysProof"
+    },
+    "source_data_patcher_fix_content_arrays_state_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state",
+      "godot_symbol": "source_data_patcher_fix_content_arrays_state_input.tiles",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.fixContentArrays()",
+      "java_expr": "                var b = Vars.world.tiles.geti(i).build;",
+      "rule": "Tile descriptors {build} in geti order.",
+      "tests": [
+        "test_c08_data_patcher_fix_content_arrays_registration",
+        "test_all_c08_data_patcher_fix_content_arrays_input_evidence_is_exact",
+        "test_data_patcher_fix_content_arrays_state",
+        "test_reference_graph_and_actual_c08_data_patcher_fix_content_arrays"
+      ],
+      "runtime_proof": "/root/C08DataPatcherFixContentArraysProof"
+    },
+    "source_data_patcher_fix_content_arrays_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state",
+      "godot_symbol": "source_data_patcher_fix_content_arrays_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.fixContentArrays()",
+      "java_expr": "            block.checkContentArrayCapacity(items, liquids);",
+      "rule": "Capacity descriptor ops in Java order.",
+      "tests": [
+        "test_c08_data_patcher_fix_content_arrays_registration",
+        "test_all_c08_data_patcher_fix_content_arrays_input_evidence_is_exact",
+        "test_data_patcher_fix_content_arrays_state",
+        "test_reference_graph_and_actual_c08_data_patcher_fix_content_arrays"
+      ],
+      "runtime_proof": "/root/C08DataPatcherFixContentArraysProof"
+    },
+    "source_data_patcher_fix_content_arrays_state_result.needs_array_fix": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state",
+      "godot_symbol": "source_data_patcher_fix_content_arrays_state_result.needs_array_fix",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.fixContentArrays()",
+      "java_expr": "        needsArrayFix = false;",
+      "rule": "needsArrayFix after the call.",
+      "tests": [
+        "test_c08_data_patcher_fix_content_arrays_registration",
+        "test_all_c08_data_patcher_fix_content_arrays_input_evidence_is_exact",
+        "test_data_patcher_fix_content_arrays_state",
+        "test_reference_graph_and_actual_c08_data_patcher_fix_content_arrays"
+      ],
+      "runtime_proof": "/root/C08DataPatcherFixContentArraysProof"
+    },
+    "source_data_patcher_fix_content_arrays_state_result.editor_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state",
+      "godot_symbol": "source_data_patcher_fix_content_arrays_state_result.editor_evaluated",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.fixContentArrays()",
+      "java_expr": "        if(!Vars.headless && Vars.ui != null && Vars.ui.editor != null && Vars.ui.editor.isShown()){",
+      "rule": "Whether the editor branch condition was reached.",
+      "tests": [
+        "test_c08_data_patcher_fix_content_arrays_registration",
+        "test_all_c08_data_patcher_fix_content_arrays_input_evidence_is_exact",
+        "test_data_patcher_fix_content_arrays_state",
+        "test_reference_graph_and_actual_c08_data_patcher_fix_content_arrays"
+      ],
+      "runtime_proof": "/root/C08DataPatcherFixContentArraysProof"
+    },
+    "source_data_patcher_fix_content_arrays_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state",
+      "godot_symbol": "source_data_patcher_fix_content_arrays_state_result.throws",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.fixContentArrays()",
+      "java_expr": "                var b = Vars.world.tiles.geti(i).build;",
+      "rule": "IndexOutOfBoundsException when tiles are shorter than width*height, else null.",
+      "tests": [
+        "test_c08_data_patcher_fix_content_arrays_registration",
+        "test_all_c08_data_patcher_fix_content_arrays_input_evidence_is_exact",
+        "test_data_patcher_fix_content_arrays_state",
+        "test_reference_graph_and_actual_c08_data_patcher_fix_content_arrays"
+      ],
+      "runtime_proof": "/root/C08DataPatcherFixContentArraysProof"
+    },
+    "source_data_patcher_created_state_input.object": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_created_state",
+      "godot_symbol": "source_data_patcher_created_state_input.object",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.created(Object)",
+      "java_expr": "    void created(Object object){",
+      "rule": "Object descriptor {token, kind, name}.",
+      "tests": [
+        "test_c08_data_patcher_created_registration",
+        "test_all_c08_data_patcher_created_input_evidence_is_exact",
+        "test_data_patcher_created_state",
+        "test_reference_graph_and_actual_c08_data_patcher_created"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCreatedProof"
+    },
+    "source_data_patcher_created_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_created_state",
+      "godot_symbol": "source_data_patcher_created_state_input.headless",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.created(Object)",
+      "java_expr": "        if(!Vars.headless){",
+      "rule": "Vars.headless precomputed.",
+      "tests": [
+        "test_c08_data_patcher_created_registration",
+        "test_all_c08_data_patcher_created_input_evidence_is_exact",
+        "test_data_patcher_created_state",
+        "test_reference_graph_and_actual_c08_data_patcher_created"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCreatedProof"
+    },
+    "source_data_patcher_created_state_input.visit_stack": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_created_state",
+      "godot_symbol": "source_data_patcher_created_state_input.visit_stack",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.created(Object)",
+      "java_expr": "            //find last item on the stack that can be mapped to this part or weapon",
+      "rule": "Visit stack descriptors {token, kind, name, is_mappable_content, is_block}.",
+      "tests": [
+        "test_c08_data_patcher_created_registration",
+        "test_all_c08_data_patcher_created_input_evidence_is_exact",
+        "test_data_patcher_created_state",
+        "test_reference_graph_and_actual_c08_data_patcher_created"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCreatedProof"
+    },
+    "source_data_patcher_created_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_created_state",
+      "godot_symbol": "source_data_patcher_created_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.created(Object)",
+      "java_expr": "            weapon.init();",
+      "rule": "init/postInit/load descriptor ops in Java order.",
+      "tests": [
+        "test_c08_data_patcher_created_registration",
+        "test_all_c08_data_patcher_created_input_evidence_is_exact",
+        "test_data_patcher_created_state",
+        "test_reference_graph_and_actual_c08_data_patcher_created"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCreatedProof"
+    },
+    "source_data_patcher_created_state_result.parent": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_created_state",
+      "godot_symbol": "source_data_patcher_created_state_result.parent",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.created(Object)",
+      "java_expr": "            Object parent = null;",
+      "rule": "Parent token found on the visit stack, or null.",
+      "tests": [
+        "test_c08_data_patcher_created_registration",
+        "test_all_c08_data_patcher_created_input_evidence_is_exact",
+        "test_data_patcher_created_state",
+        "test_reference_graph_and_actual_c08_data_patcher_created"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCreatedProof"
+    },
+    "source_data_patcher_created_state_result.parent_search_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_created_state",
+      "godot_symbol": "source_data_patcher_created_state_result.parent_search_evaluated",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.created(Object)",
+      "java_expr": "        if(!Vars.headless){",
+      "rule": "False when headless skips the parent search.",
+      "tests": [
+        "test_c08_data_patcher_created_registration",
+        "test_all_c08_data_patcher_created_input_evidence_is_exact",
+        "test_data_patcher_created_state",
+        "test_reference_graph_and_actual_c08_data_patcher_created"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCreatedProof"
+    },
+    "source_data_patcher_modified_field_state_input.applied": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_modified_field_state",
+      "godot_symbol": "source_data_patcher_modified_field_state_input.applied",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.modifiedField(Object, String, Object)",
+      "java_expr": "        if(!applied || target == null) return;",
+      "rule": "Instance applied flag.",
+      "tests": [
+        "test_c08_data_patcher_modified_field_registration",
+        "test_all_c08_data_patcher_modified_field_input_evidence_is_exact",
+        "test_data_patcher_modified_field_state",
+        "test_reference_graph_and_actual_c08_data_patcher_modified_field"
+      ],
+      "runtime_proof": "/root/C08DataPatcherModifiedFieldProof"
+    },
+    "source_data_patcher_modified_field_state_input.target": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_modified_field_state",
+      "godot_symbol": "source_data_patcher_modified_field_state_input.target",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.modifiedField(Object, String, Object)",
+      "java_expr": "    void modifiedField(Object target, String field, Object value){",
+      "rule": "Target token, or null.",
+      "tests": [
+        "test_c08_data_patcher_modified_field_registration",
+        "test_all_c08_data_patcher_modified_field_input_evidence_is_exact",
+        "test_data_patcher_modified_field_state",
+        "test_reference_graph_and_actual_c08_data_patcher_modified_field"
+      ],
+      "runtime_proof": "/root/C08DataPatcherModifiedFieldProof"
+    },
+    "source_data_patcher_modified_field_state_input.field": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_modified_field_state",
+      "godot_symbol": "source_data_patcher_modified_field_state_input.field",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.modifiedField(Object, String, Object)",
+      "java_expr": "    void modifiedField(Object target, String field, Object value){",
+      "rule": "Field name or index text.",
+      "tests": [
+        "test_c08_data_patcher_modified_field_registration",
+        "test_all_c08_data_patcher_modified_field_input_evidence_is_exact",
+        "test_data_patcher_modified_field_state",
+        "test_reference_graph_and_actual_c08_data_patcher_modified_field"
+      ],
+      "runtime_proof": "/root/C08DataPatcherModifiedFieldProof"
+    },
+    "source_data_patcher_modified_field_state_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_modified_field_state",
+      "godot_symbol": "source_data_patcher_modified_field_state_input.value",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.modifiedField(Object, String, Object)",
+      "java_expr": "    void modifiedField(Object target, String field, Object value){",
+      "rule": "New value descriptor.",
+      "tests": [
+        "test_c08_data_patcher_modified_field_registration",
+        "test_all_c08_data_patcher_modified_field_input_evidence_is_exact",
+        "test_data_patcher_modified_field_state",
+        "test_reference_graph_and_actual_c08_data_patcher_modified_field"
+      ],
+      "runtime_proof": "/root/C08DataPatcherModifiedFieldProof"
+    },
+    "source_data_patcher_modified_field_state_input.meta": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_modified_field_state",
+      "godot_symbol": "source_data_patcher_modified_field_state_input.meta",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.modifiedField(Object, String, Object)",
+      "java_expr": "        var meta = fields.get(field);",
+      "rule": "Field metadata descriptor {field_token}, or null.",
+      "tests": [
+        "test_c08_data_patcher_modified_field_registration",
+        "test_all_c08_data_patcher_modified_field_input_evidence_is_exact",
+        "test_data_patcher_modified_field_state",
+        "test_reference_graph_and_actual_c08_data_patcher_modified_field"
+      ],
+      "runtime_proof": "/root/C08DataPatcherModifiedFieldProof"
+    },
+    "source_data_patcher_modified_field_state_input.usedpatches_has_record": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_modified_field_state",
+      "godot_symbol": "source_data_patcher_modified_field_state_input.usedpatches_has_record",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.modifiedField(Object, String, Object)",
+      "java_expr": "            if(usedpatches.add(record)){",
+      "rule": "Whether usedpatches already holds the record.",
+      "tests": [
+        "test_c08_data_patcher_modified_field_registration",
+        "test_all_c08_data_patcher_modified_field_input_evidence_is_exact",
+        "test_data_patcher_modified_field_state",
+        "test_reference_graph_and_actual_c08_data_patcher_modified_field"
+      ],
+      "runtime_proof": "/root/C08DataPatcherModifiedFieldProof"
+    },
+    "source_data_patcher_modified_field_state_input.target_is_seq": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_modified_field_state",
+      "godot_symbol": "source_data_patcher_modified_field_state_input.target_is_seq",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.modifiedField(Object, String, Object)",
+      "java_expr": "        }else if(target instanceof Seq<?> || target.getClass().isArray()){",
+      "rule": "target instanceof Seq precomputed.",
+      "tests": [
+        "test_c08_data_patcher_modified_field_registration",
+        "test_all_c08_data_patcher_modified_field_input_evidence_is_exact",
+        "test_data_patcher_modified_field_state",
+        "test_reference_graph_and_actual_c08_data_patcher_modified_field"
+      ],
+      "runtime_proof": "/root/C08DataPatcherModifiedFieldProof"
+    },
+    "source_data_patcher_modified_field_state_input.target_is_array": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_modified_field_state",
+      "godot_symbol": "source_data_patcher_modified_field_state_input.target_is_array",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.modifiedField(Object, String, Object)",
+      "java_expr": "        }else if(target instanceof Seq<?> || target.getClass().isArray()){",
+      "rule": "target class isArray precomputed.",
+      "tests": [
+        "test_c08_data_patcher_modified_field_registration",
+        "test_all_c08_data_patcher_modified_field_input_evidence_is_exact",
+        "test_data_patcher_modified_field_state",
+        "test_reference_graph_and_actual_c08_data_patcher_modified_field"
+      ],
+      "runtime_proof": "/root/C08DataPatcherModifiedFieldProof"
+    },
+    "source_data_patcher_modified_field_state_input.target_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_modified_field_state",
+      "godot_symbol": "source_data_patcher_modified_field_state_input.target_text",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.modifiedField(Object, String, Object)",
+      "java_expr": "            warn(\"Missing field \" + field + \" for object \" + target);",
+      "rule": "String.valueOf(target) for the missing-field warn.",
+      "tests": [
+        "test_c08_data_patcher_modified_field_registration",
+        "test_all_c08_data_patcher_modified_field_input_evidence_is_exact",
+        "test_data_patcher_modified_field_state",
+        "test_reference_graph_and_actual_c08_data_patcher_modified_field"
+      ],
+      "runtime_proof": "/root/C08DataPatcherModifiedFieldProof"
+    },
+    "source_data_patcher_modified_field_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_modified_field_state",
+      "godot_symbol": "source_data_patcher_modified_field_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.modifiedField(Object, String, Object)",
+      "java_expr": "                resetters.add(() -> {",
+      "rule": "usedpatches/resetters descriptor ops.",
+      "tests": [
+        "test_c08_data_patcher_modified_field_registration",
+        "test_all_c08_data_patcher_modified_field_input_evidence_is_exact",
+        "test_data_patcher_modified_field_state",
+        "test_reference_graph_and_actual_c08_data_patcher_modified_field"
+      ],
+      "runtime_proof": "/root/C08DataPatcherModifiedFieldProof"
+    },
+    "source_data_patcher_modified_field_state_result.warnings": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_modified_field_state",
+      "godot_symbol": "source_data_patcher_modified_field_state_result.warnings",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.modifiedField(Object, String, Object)",
+      "java_expr": "            warn(\"Missing field \" + field + \" for object \" + target);",
+      "rule": "Missing-field warn lines.",
+      "tests": [
+        "test_c08_data_patcher_modified_field_registration",
+        "test_all_c08_data_patcher_modified_field_input_evidence_is_exact",
+        "test_data_patcher_modified_field_state",
+        "test_reference_graph_and_actual_c08_data_patcher_modified_field"
+      ],
+      "runtime_proof": "/root/C08DataPatcherModifiedFieldProof"
+    },
+    "source_data_patcher_modified_field_state_result.reset_registered": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_modified_field_state",
+      "godot_symbol": "source_data_patcher_modified_field_state_result.reset_registered",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.modifiedField(Object, String, Object)",
+      "java_expr": "                resetters.add(() -> {",
+      "rule": "Whether a resetter was registered.",
+      "tests": [
+        "test_c08_data_patcher_modified_field_registration",
+        "test_all_c08_data_patcher_modified_field_input_evidence_is_exact",
+        "test_data_patcher_modified_field_state",
+        "test_reference_graph_and_actual_c08_data_patcher_modified_field"
+      ],
+      "runtime_proof": "/root/C08DataPatcherModifiedFieldProof"
+    },
+    "source_data_patcher_modified_field_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_modified_field_state",
+      "godot_symbol": "source_data_patcher_modified_field_state_result.throws",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.modifiedField(Object, String, Object)",
+      "java_expr": "            int i = Integer.parseInt(field);",
+      "rule": "NumberFormatException on a bad index, else null.",
+      "tests": [
+        "test_c08_data_patcher_modified_field_registration",
+        "test_all_c08_data_patcher_modified_field_input_evidence_is_exact",
+        "test_data_patcher_modified_field_state",
+        "test_reference_graph_and_actual_c08_data_patcher_modified_field"
+      ],
+      "runtime_proof": "/root/C08DataPatcherModifiedFieldProof"
+    },
+    "source_data_patcher_convert_key_type_state_input.string": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_convert_key_type_state",
+      "godot_symbol": "source_data_patcher_convert_key_type_state_input.string",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.convertKeyType(String, Class<?>)",
+      "java_expr": "    Object convertKeyType(String string, Class<?> type){",
+      "rule": "Key string to convert.",
+      "tests": [
+        "test_c08_data_patcher_convert_key_type_registration",
+        "test_all_c08_data_patcher_convert_key_type_input_evidence_is_exact",
+        "test_data_patcher_convert_key_type_state",
+        "test_reference_graph_and_actual_c08_data_patcher_convert_key_type"
+      ],
+      "runtime_proof": "/root/C08DataPatcherConvertKeyTypeProof"
+    },
+    "source_data_patcher_convert_key_type_state_input.type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_convert_key_type_state",
+      "godot_symbol": "source_data_patcher_convert_key_type_state_input.type_name",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.convertKeyType(String, Class<?>)",
+      "java_expr": "    Object convertKeyType(String string, Class<?> type){",
+      "rule": "Target Class name.",
+      "tests": [
+        "test_c08_data_patcher_convert_key_type_registration",
+        "test_all_c08_data_patcher_convert_key_type_input_evidence_is_exact",
+        "test_data_patcher_convert_key_type_state",
+        "test_reference_graph_and_actual_c08_data_patcher_convert_key_type"
+      ],
+      "runtime_proof": "/root/C08DataPatcherConvertKeyTypeProof"
+    },
+    "source_data_patcher_convert_key_type_state_input.converted": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_convert_key_type_state",
+      "godot_symbol": "source_data_patcher_convert_key_type_state_input.converted",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.convertKeyType(String, Class<?>)",
+      "java_expr": "        return parser.getJson().fromJson(type, string);",
+      "rule": "Precomputed parser.getJson().fromJson result.",
+      "tests": [
+        "test_c08_data_patcher_convert_key_type_registration",
+        "test_all_c08_data_patcher_convert_key_type_input_evidence_is_exact",
+        "test_data_patcher_convert_key_type_state",
+        "test_reference_graph_and_actual_c08_data_patcher_convert_key_type"
+      ],
+      "runtime_proof": "/root/C08DataPatcherConvertKeyTypeProof"
+    },
+    "source_data_patcher_convert_key_type_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_convert_key_type_state",
+      "godot_symbol": "source_data_patcher_convert_key_type_state_result.result",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.convertKeyType(String, Class<?>)",
+      "java_expr": "        return parser.getJson().fromJson(type, string);",
+      "rule": "The converted key, identity passthrough.",
+      "tests": [
+        "test_c08_data_patcher_convert_key_type_registration",
+        "test_all_c08_data_patcher_convert_key_type_input_evidence_is_exact",
+        "test_data_patcher_convert_key_type_state",
+        "test_reference_graph_and_actual_c08_data_patcher_convert_key_type"
+      ],
+      "runtime_proof": "/root/C08DataPatcherConvertKeyTypeProof"
+    },
+    "source_data_patcher_convert_key_type_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_convert_key_type_state",
+      "godot_symbol": "source_data_patcher_convert_key_type_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.convertKeyType(String, Class<?>)",
+      "java_expr": "        return parser.getJson().fromJson(type, string);",
+      "rule": "Single fromJson descriptor op with swapped arg order.",
+      "tests": [
+        "test_c08_data_patcher_convert_key_type_registration",
+        "test_all_c08_data_patcher_convert_key_type_input_evidence_is_exact",
+        "test_data_patcher_convert_key_type_state",
+        "test_reference_graph_and_actual_c08_data_patcher_convert_key_type"
+      ],
+      "runtime_proof": "/root/C08DataPatcherConvertKeyTypeProof"
     }
   },
   "version": 1

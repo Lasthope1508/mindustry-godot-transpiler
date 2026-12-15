@@ -139765,6 +139765,283 @@
       ],
       "runtime_proof": "/root/C08ContentParserMakeClassProof",
       "rule": "Source-backed ContentParser.make(Class<T>) state from ContentParser.java."
+    },
+    "SourceDataPatcherState.source_data_patcher_apply_state": {
+      "status": "active",
+      "source_slice": "N2789",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.apply(Seq<PatchAsset>, Seq<ContentAsset>)",
+      "params": [
+        {
+          "name": "patches",
+          "type": "Array",
+          "schema": "source_data_patcher_apply_state_input.patches"
+        },
+        {
+          "name": "content",
+          "type": "Array",
+          "schema": "source_data_patcher_apply_state_input.content"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "reload_content_world"
+      ],
+      "tests": [
+        "test_c08_data_patcher_apply_registration",
+        "test_all_c08_data_patcher_apply_input_evidence_is_exact",
+        "test_data_patcher_apply_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyProof",
+      "rule": "Source-backed DataPatcher.apply(Seq<PatchAsset>, Seq<ContentAsset>) state from DataPatcher.java."
+    },
+    "SourceDataPatcherState.source_data_patcher_call_content_remove_state": {
+      "status": "active",
+      "source_slice": "N2789",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.callContentRemove()",
+      "params": [
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_data_patcher_call_content_remove_state_input.content_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content_map",
+        "ops",
+        "visited"
+      ],
+      "tests": [
+        "test_c08_data_patcher_call_content_remove_registration",
+        "test_all_c08_data_patcher_call_content_remove_input_evidence_is_exact",
+        "test_data_patcher_call_content_remove_state",
+        "test_reference_graph_and_actual_c08_data_patcher_call_content_remove"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCallContentRemoveProof",
+      "rule": "Source-backed DataPatcher.callContentRemove() state from DataPatcher.java."
+    },
+    "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state": {
+      "status": "active",
+      "source_slice": "N2789",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.fixContentArrays()",
+      "params": [
+        {
+          "name": "needs_array_fix",
+          "type": "bool",
+          "schema": "source_data_patcher_fix_content_arrays_state_input.needs_array_fix"
+        },
+        {
+          "name": "items",
+          "type": "int",
+          "schema": "source_data_patcher_fix_content_arrays_state_input.items"
+        },
+        {
+          "name": "liquids",
+          "type": "int",
+          "schema": "source_data_patcher_fix_content_arrays_state_input.liquids"
+        },
+        {
+          "name": "blocks",
+          "type": "Array",
+          "schema": "source_data_patcher_fix_content_arrays_state_input.blocks"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_data_patcher_fix_content_arrays_state_input.headless"
+        },
+        {
+          "name": "ui_present",
+          "type": "bool",
+          "schema": "source_data_patcher_fix_content_arrays_state_input.ui_present"
+        },
+        {
+          "name": "editor_present",
+          "type": "bool",
+          "schema": "source_data_patcher_fix_content_arrays_state_input.editor_present"
+        },
+        {
+          "name": "editor_shown",
+          "type": "bool",
+          "schema": "source_data_patcher_fix_content_arrays_state_input.editor_shown"
+        },
+        {
+          "name": "world_width",
+          "type": "int",
+          "schema": "source_data_patcher_fix_content_arrays_state_input.world_width"
+        },
+        {
+          "name": "world_height",
+          "type": "int",
+          "schema": "source_data_patcher_fix_content_arrays_state_input.world_height"
+        },
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_data_patcher_fix_content_arrays_state_input.tiles"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "needs_array_fix",
+        "editor_evaluated",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_data_patcher_fix_content_arrays_registration",
+        "test_all_c08_data_patcher_fix_content_arrays_input_evidence_is_exact",
+        "test_data_patcher_fix_content_arrays_state",
+        "test_reference_graph_and_actual_c08_data_patcher_fix_content_arrays"
+      ],
+      "runtime_proof": "/root/C08DataPatcherFixContentArraysProof",
+      "rule": "Source-backed DataPatcher.fixContentArrays() state from DataPatcher.java."
+    },
+    "SourceDataPatcherState.source_data_patcher_created_state": {
+      "status": "active",
+      "source_slice": "N2789",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.created(Object)",
+      "params": [
+        {
+          "name": "object",
+          "type": "Dictionary",
+          "schema": "source_data_patcher_created_state_input.object"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_data_patcher_created_state_input.headless"
+        },
+        {
+          "name": "visit_stack",
+          "type": "Array",
+          "schema": "source_data_patcher_created_state_input.visit_stack"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "parent",
+        "parent_search_evaluated"
+      ],
+      "tests": [
+        "test_c08_data_patcher_created_registration",
+        "test_all_c08_data_patcher_created_input_evidence_is_exact",
+        "test_data_patcher_created_state",
+        "test_reference_graph_and_actual_c08_data_patcher_created"
+      ],
+      "runtime_proof": "/root/C08DataPatcherCreatedProof",
+      "rule": "Source-backed DataPatcher.created(Object) state from DataPatcher.java."
+    },
+    "SourceDataPatcherState.source_data_patcher_modified_field_state": {
+      "status": "active",
+      "source_slice": "N2789",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.modifiedField(Object, String, Object)",
+      "params": [
+        {
+          "name": "applied",
+          "type": "bool",
+          "schema": "source_data_patcher_modified_field_state_input.applied"
+        },
+        {
+          "name": "target",
+          "type": "Variant",
+          "schema": "source_data_patcher_modified_field_state_input.target"
+        },
+        {
+          "name": "field",
+          "type": "String",
+          "schema": "source_data_patcher_modified_field_state_input.field"
+        },
+        {
+          "name": "value",
+          "type": "Variant",
+          "schema": "source_data_patcher_modified_field_state_input.value"
+        },
+        {
+          "name": "meta",
+          "type": "Variant",
+          "schema": "source_data_patcher_modified_field_state_input.meta"
+        },
+        {
+          "name": "usedpatches_has_record",
+          "type": "bool",
+          "schema": "source_data_patcher_modified_field_state_input.usedpatches_has_record"
+        },
+        {
+          "name": "target_is_seq",
+          "type": "bool",
+          "schema": "source_data_patcher_modified_field_state_input.target_is_seq"
+        },
+        {
+          "name": "target_is_array",
+          "type": "bool",
+          "schema": "source_data_patcher_modified_field_state_input.target_is_array"
+        },
+        {
+          "name": "target_text",
+          "type": "String",
+          "schema": "source_data_patcher_modified_field_state_input.target_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "warnings",
+        "reset_registered",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_data_patcher_modified_field_registration",
+        "test_all_c08_data_patcher_modified_field_input_evidence_is_exact",
+        "test_data_patcher_modified_field_state",
+        "test_reference_graph_and_actual_c08_data_patcher_modified_field"
+      ],
+      "runtime_proof": "/root/C08DataPatcherModifiedFieldProof",
+      "rule": "Source-backed DataPatcher.modifiedField(Object, String, Object) state from DataPatcher.java."
+    },
+    "SourceDataPatcherState.source_data_patcher_convert_key_type_state": {
+      "status": "active",
+      "source_slice": "N2789",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.convertKeyType(String, Class<?>)",
+      "params": [
+        {
+          "name": "string",
+          "type": "String",
+          "schema": "source_data_patcher_convert_key_type_state_input.string"
+        },
+        {
+          "name": "type_name",
+          "type": "String",
+          "schema": "source_data_patcher_convert_key_type_state_input.type_name"
+        },
+        {
+          "name": "converted",
+          "type": "Variant",
+          "schema": "source_data_patcher_convert_key_type_state_input.converted"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_data_patcher_convert_key_type_registration",
+        "test_all_c08_data_patcher_convert_key_type_input_evidence_is_exact",
+        "test_data_patcher_convert_key_type_state",
+        "test_reference_graph_and_actual_c08_data_patcher_convert_key_type"
+      ],
+      "runtime_proof": "/root/C08DataPatcherConvertKeyTypeProof",
+      "rule": "Source-backed DataPatcher.convertKeyType(String, Class<?>) state from DataPatcher.java."
     }
   },
   "policy": {

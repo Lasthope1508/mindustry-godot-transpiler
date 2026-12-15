@@ -358890,6 +358890,584 @@
       },
       "runtime_proof": "/root/C08ContentParserMakeClassProof",
       "rule": "Source-backed ContentParser.make(Class<T>) state from ContentParser.java."
+    },
+    "source_data_patcher_apply_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_apply_state",
+      "source_slice": "N2789",
+      "keys": {
+        "patches": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    public void apply(Seq<PatchAsset> patches, Seq<ContentAsset> content){",
+          "rule": "Seq<PatchAsset> patches handed to the three-arg apply.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_state"
+          ]
+        },
+        "content": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    public void apply(Seq<PatchAsset> patches, Seq<ContentAsset> content){",
+          "rule": "Seq<ContentAsset> content handed to the three-arg apply.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherApplyProof",
+      "rule": "Source-backed DataPatcher.apply(Seq<PatchAsset>, Seq<ContentAsset>) state from DataPatcher.java."
+    },
+    "source_data_patcher_apply_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_apply_state",
+      "source_slice": "N2789",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        apply(patches, content, true);",
+          "rule": "Single apply delegate descriptor op.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_state"
+          ]
+        },
+        "reload_content_world": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        apply(patches, content, true);",
+          "rule": "The reloadContentWorld literal true.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherApplyProof",
+      "rule": "Source-backed DataPatcher.apply(Seq<PatchAsset>, Seq<ContentAsset>) state from DataPatcher.java."
+    },
+    "source_data_patcher_call_content_remove_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_call_content_remove_state",
+      "source_slice": "N2789",
+      "keys": {
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        for(var arr : Vars.content.getContentMap()){",
+          "rule": "Content map rows of {token, is_modded, mod_is_dp_mod, removed} descriptors.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_call_content_remove_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherCallContentRemoveProof",
+      "rule": "Source-backed DataPatcher.callContentRemove() state from DataPatcher.java."
+    },
+    "source_data_patcher_call_content_remove_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_call_content_remove_state",
+      "source_slice": "N2789",
+      "keys": {
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    value.removed = true;",
+          "rule": "Copied content map with removed flags set on matches.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_call_content_remove_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    value.removeContent();",
+          "rule": "removeContent descriptor ops in visited order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_call_content_remove_state"
+          ]
+        },
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            for(var value : arr){",
+          "rule": "Every visited token in row-major order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_call_content_remove_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherCallContentRemoveProof",
+      "rule": "Source-backed DataPatcher.callContentRemove() state from DataPatcher.java."
+    },
+    "source_data_patcher_fix_content_arrays_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state",
+      "source_slice": "N2789",
+      "keys": {
+        "needs_array_fix": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(!needsArrayFix) return;",
+          "rule": "Static needsArrayFix gate.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state"
+          ]
+        },
+        "items": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        int items = Vars.content.items().size, liquids = Vars.content.liquids().size;",
+          "rule": "Vars.content.items().size precomputed.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state"
+          ]
+        },
+        "liquids": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        int items = Vars.content.items().size, liquids = Vars.content.liquids().size;",
+          "rule": "Vars.content.liquids().size precomputed.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state"
+          ]
+        },
+        "blocks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        for(var block : Vars.content.blocks()){",
+          "rule": "Block descriptors {token, synthetic}.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(!Vars.headless && Vars.ui != null && Vars.ui.editor != null && Vars.ui.editor.isShown()){",
+          "rule": "Vars.headless precomputed.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state"
+          ]
+        },
+        "ui_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(!Vars.headless && Vars.ui != null && Vars.ui.editor != null && Vars.ui.editor.isShown()){",
+          "rule": "Vars.ui != null precomputed.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state"
+          ]
+        },
+        "editor_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(!Vars.headless && Vars.ui != null && Vars.ui.editor != null && Vars.ui.editor.isShown()){",
+          "rule": "Vars.ui.editor != null precomputed.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state"
+          ]
+        },
+        "editor_shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(!Vars.headless && Vars.ui != null && Vars.ui.editor != null && Vars.ui.editor.isShown()){",
+          "rule": "editor.isShown() precomputed.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state"
+          ]
+        },
+        "world_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            int wh = Vars.world.width() * Vars.world.height();",
+          "rule": "Vars.world.width() precomputed.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state"
+          ]
+        },
+        "world_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            int wh = Vars.world.width() * Vars.world.height();",
+          "rule": "Vars.world.height() precomputed.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state"
+          ]
+        },
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                var b = Vars.world.tiles.geti(i).build;",
+          "rule": "Tile descriptors {build} in geti order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherFixContentArraysProof",
+      "rule": "Source-backed DataPatcher.fixContentArrays() state from DataPatcher.java."
+    },
+    "source_data_patcher_fix_content_arrays_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state",
+      "source_slice": "N2789",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            block.checkContentArrayCapacity(items, liquids);",
+          "rule": "Capacity descriptor ops in Java order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state"
+          ]
+        },
+        "needs_array_fix": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        needsArrayFix = false;",
+          "rule": "needsArrayFix after the call.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state"
+          ]
+        },
+        "editor_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(!Vars.headless && Vars.ui != null && Vars.ui.editor != null && Vars.ui.editor.isShown()){",
+          "rule": "Whether the editor branch condition was reached.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state"
+          ]
+        },
+        "throws": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                var b = Vars.world.tiles.geti(i).build;",
+          "rule": "IndexOutOfBoundsException when tiles are shorter than width*height, else null.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_fix_content_arrays_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherFixContentArraysProof",
+      "rule": "Source-backed DataPatcher.fixContentArrays() state from DataPatcher.java."
+    },
+    "source_data_patcher_created_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_created_state",
+      "source_slice": "N2789",
+      "keys": {
+        "object": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void created(Object object){",
+          "rule": "Object descriptor {token, kind, name}.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_created_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(!Vars.headless){",
+          "rule": "Vars.headless precomputed.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_created_state"
+          ]
+        },
+        "visit_stack": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            //find last item on the stack that can be mapped to this part or weapon",
+          "rule": "Visit stack descriptors {token, kind, name, is_mappable_content, is_block}.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_created_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherCreatedProof",
+      "rule": "Source-backed DataPatcher.created(Object) state from DataPatcher.java."
+    },
+    "source_data_patcher_created_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_created_state",
+      "source_slice": "N2789",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            weapon.init();",
+          "rule": "init/postInit/load descriptor ops in Java order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_created_state"
+          ]
+        },
+        "parent": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            Object parent = null;",
+          "rule": "Parent token found on the visit stack, or null.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_created_state"
+          ]
+        },
+        "parent_search_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(!Vars.headless){",
+          "rule": "False when headless skips the parent search.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_created_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherCreatedProof",
+      "rule": "Source-backed DataPatcher.created(Object) state from DataPatcher.java."
+    },
+    "source_data_patcher_modified_field_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_modified_field_state",
+      "source_slice": "N2789",
+      "keys": {
+        "applied": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(!applied || target == null) return;",
+          "rule": "Instance applied flag.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_modified_field_state"
+          ]
+        },
+        "target": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void modifiedField(Object target, String field, Object value){",
+          "rule": "Target token, or null.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_modified_field_state"
+          ]
+        },
+        "field": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void modifiedField(Object target, String field, Object value){",
+          "rule": "Field name or index text.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_modified_field_state"
+          ]
+        },
+        "value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void modifiedField(Object target, String field, Object value){",
+          "rule": "New value descriptor.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_modified_field_state"
+          ]
+        },
+        "meta": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        var meta = fields.get(field);",
+          "rule": "Field metadata descriptor {field_token}, or null.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_modified_field_state"
+          ]
+        },
+        "usedpatches_has_record": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            if(usedpatches.add(record)){",
+          "rule": "Whether usedpatches already holds the record.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_modified_field_state"
+          ]
+        },
+        "target_is_seq": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        }else if(target instanceof Seq<?> || target.getClass().isArray()){",
+          "rule": "target instanceof Seq precomputed.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_modified_field_state"
+          ]
+        },
+        "target_is_array": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        }else if(target instanceof Seq<?> || target.getClass().isArray()){",
+          "rule": "target class isArray precomputed.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_modified_field_state"
+          ]
+        },
+        "target_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            warn(\"Missing field \" + field + \" for object \" + target);",
+          "rule": "String.valueOf(target) for the missing-field warn.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_modified_field_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherModifiedFieldProof",
+      "rule": "Source-backed DataPatcher.modifiedField(Object, String, Object) state from DataPatcher.java."
+    },
+    "source_data_patcher_modified_field_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_modified_field_state",
+      "source_slice": "N2789",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                resetters.add(() -> {",
+          "rule": "usedpatches/resetters descriptor ops.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_modified_field_state"
+          ]
+        },
+        "warnings": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            warn(\"Missing field \" + field + \" for object \" + target);",
+          "rule": "Missing-field warn lines.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_modified_field_state"
+          ]
+        },
+        "reset_registered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                resetters.add(() -> {",
+          "rule": "Whether a resetter was registered.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_modified_field_state"
+          ]
+        },
+        "throws": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            int i = Integer.parseInt(field);",
+          "rule": "NumberFormatException on a bad index, else null.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_modified_field_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherModifiedFieldProof",
+      "rule": "Source-backed DataPatcher.modifiedField(Object, String, Object) state from DataPatcher.java."
+    },
+    "source_data_patcher_convert_key_type_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_convert_key_type_state",
+      "source_slice": "N2789",
+      "keys": {
+        "string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    Object convertKeyType(String string, Class<?> type){",
+          "rule": "Key string to convert.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_convert_key_type_state"
+          ]
+        },
+        "type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    Object convertKeyType(String string, Class<?> type){",
+          "rule": "Target Class name.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_convert_key_type_state"
+          ]
+        },
+        "converted": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        return parser.getJson().fromJson(type, string);",
+          "rule": "Precomputed parser.getJson().fromJson result.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_convert_key_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherConvertKeyTypeProof",
+      "rule": "Source-backed DataPatcher.convertKeyType(String, Class<?>) state from DataPatcher.java."
+    },
+    "source_data_patcher_convert_key_type_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_convert_key_type_state",
+      "source_slice": "N2789",
+      "keys": {
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        return parser.getJson().fromJson(type, string);",
+          "rule": "The converted key, identity passthrough.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_convert_key_type_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        return parser.getJson().fromJson(type, string);",
+          "rule": "Single fromJson descriptor op with swapped arg order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_convert_key_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherConvertKeyTypeProof",
+      "rule": "Source-backed DataPatcher.convertKeyType(String, Class<?>) state from DataPatcher.java."
     }
   },
   "version": 1

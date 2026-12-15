@@ -62,6 +62,15 @@ static func source_data_patcher_is_patched_state(patched: bool) -> Dictionary:
 	return {"is_patched": patched}
 
 
+
+# DataPatcher.apply(Seq, Seq) (N2789,
+# DataPatcher.java:84-86): void delegate to the
+# three-arg apply with reloadContentWorld=true; the
+# heavy body is not slotted here. Between isPatched
+# (79) and unapply (265) in Java order.
+static func source_data_patcher_apply_state(patches: Array, content: Array) -> Dictionary:
+	return {"ops": [["apply", patches, content, true]], "reload_content_world": true}
+
 # DataPatcher.unapply() (N2768, DataPatcher.java:265-267):
 #     public void unapply(){
 #         unapply(true);
@@ -82,6 +91,56 @@ static func source_data_patcher_unapply_state() -> Dictionary:
 # an Array and GD returns the same Array.
 static func source_data_patcher_get_added_content_state(added_content: Array) -> Dictionary:
 	return {"added_content": added_content}
+
+
+# DataPatcher.callContentRemove() (N2789,
+# DataPatcher.java:302-311): rows of the content
+# map arrive as {token, is_modded, mod_is_dp_mod,
+# removed} descriptors; GD visits row-major, sets
+# removed on modded dpMod values and emits
+# removeContent ops. Input is not mutated. After
+# getAddedContent (298), Java order.
+static func source_data_patcher_call_content_remove_state(content_map: Array) -> Dictionary:
+	var next_map: Array = []
+	var ops: Array = []
+	var visited: Array = []
+	for row in content_map:
+		var next_row: Array = []
+		for value in row:
+			var copied: Dictionary = value.duplicate()
+			visited.append(copied.get("token"))
+			if copied.get("is_modded", false) and copied.get("mod_is_dp_mod", false):
+				copied["removed"] = true
+				ops.append(["remove_content", copied.get("token")])
+			next_row.append(copied)
+		next_map.append(next_row)
+	return {"content_map": next_map, "ops": ops, "visited": visited}
+
+# DataPatcher.fixContentArrays() (N2789,
+# DataPatcher.java:313-338): static; sizes and the
+# headless/ui/editor flags arrive precomputed.
+# Synthetic blocks get capacity ops; the editor
+# branch walks width*height tiles and the liquids
+# capacity receives items, exactly as Java.
+# needsArrayFix clears only at the end.
+static func source_data_patcher_fix_content_arrays_state(needs_array_fix: bool, items: int, liquids: int, blocks: Array, headless: bool, ui_present: bool, editor_present: bool, editor_shown: bool, world_width: int, world_height: int, tiles: Array) -> Dictionary:
+	if not needs_array_fix:
+		return {"ops": [], "needs_array_fix": false, "editor_evaluated": false, "throws": null}
+	var ops: Array = []
+	for block in blocks:
+		if block.get("synthetic", false):
+			ops.append(["check_content_array_capacity", block.get("token"), items, liquids])
+	if not headless and ui_present and editor_present and editor_shown:
+		var wh: int = world_width * world_height
+		for i in wh:
+			if i >= tiles.size():
+				return {"ops": ops, "needs_array_fix": true, "editor_evaluated": true, "throws": "IndexOutOfBoundsException"}
+			var build = tiles[i].get("build")
+			if build != null and build.get("has_items", false):
+				ops.append(["check_array_capacity", build.get("token"), "items", items])
+			if build != null and build.get("has_liquids", false):
+				ops.append(["check_array_capacity", build.get("token"), "liquids", items])
+	return {"ops": ops, "needs_array_fix": false, "editor_evaluated": true, "throws": null}
 
 # DataPatcher.visit(Object) (N2709, DataPatcher.java:340-345):
 #     void visit(Object object){
@@ -110,6 +169,44 @@ static func source_data_patcher_visit_state(state: Dictionary, object: Dictionar
 		registered = true
 	return {"state": next, "registered_after_patch": registered}
 
+
+
+# DataPatcher.created(Object) (N2789,
+# DataPatcher.java:347-377): the object arrives as
+# {token, kind, name} with kind weapon/content/
+# draw_part/draw_block/other; the visit stack as
+# descriptors. GD emits init/postInit ops, then --
+# unless headless -- finds the last stack entry
+# that is not the object and is Content or Weapon,
+# and emits the load branch op. After visit (340),
+# before resolve (684), Java order.
+static func source_data_patcher_created_state(object: Dictionary, headless: bool, visit_stack: Array) -> Dictionary:
+	var ops: Array = []
+	var kind: String = object.get("kind", "other")
+	if kind == "weapon":
+		ops.append(["init", object.get("token")])
+	elif kind == "content":
+		ops.append(["init", object.get("token")])
+		ops.append(["post_init", object.get("token")])
+	if headless:
+		return {"ops": ops, "parent": null, "parent_search_evaluated": false}
+	var parent = null
+	for i in range(visit_stack.size() - 1, -1, -1):
+		var entry: Dictionary = visit_stack[i]
+		if entry.get("token") != object.get("token") and (entry.get("kind") == "content" or entry.get("kind") == "weapon"):
+			parent = entry
+			break
+	if kind == "draw_part" and parent != null and parent.get("is_mappable_content", false):
+		ops.append(["load", object.get("token"), parent.get("name")])
+	elif kind == "draw_part" and parent != null and parent.get("kind") == "weapon":
+		ops.append(["load", object.get("token"), parent.get("name")])
+	elif kind == "draw_block" and parent != null and parent.get("is_block", false):
+		ops.append(["load", object.get("token"), parent.get("token")])
+	elif kind == "weapon":
+		ops.append(["load", object.get("token")])
+	elif kind == "content":
+		ops.append(["load", object.get("token")])
+	return {"ops": ops, "parent": null if parent == null else parent.get("token"), "parent_search_evaluated": true}
 
 # DataPatcher.resolve(Object, String, FieldData) (N2666, DataPatcher.java:684-743):
 #     Object[] resolve(Object object, String field, @Nullable FieldData metadata) throws Exception{
@@ -239,6 +336,60 @@ static func source_data_patcher_resolve_state(field: String, object_kind: String
 static func source_data_patcher_check_field_state(field_has_no_patch: bool, declaring_class_has_no_patch: bool) -> Dictionary:
 	return {"cannot_edit": field_has_no_patch or declaring_class_has_no_patch}
 
+
+# DataPatcher.modifiedField(Object, String, Object)
+# (N2789, DataPatcher.java:753-783): early return
+# unless applied with a non-null target; a meta
+# field registers a PatchRecord resetter gated by
+# usedpatches; Seq/array targets parse the field
+# as an index (bad index throws
+# NumberFormatException); otherwise the
+# missing-field warn fires. The resetter lambda
+# is described, never invoked. After checkField
+# (745), before reset (785), Java order.
+static func source_data_patcher_modified_field_state(applied: bool, target: Variant, field: String, value: Variant, meta: Variant, usedpatches_has_record: bool, target_is_seq: bool, target_is_array: bool, target_text: String) -> Dictionary:
+	if not applied or target == null:
+		return {"ops": [], "warnings": [], "reset_registered": false, "throws": null}
+	if meta != null:
+		if usedpatches_has_record:
+			return {"ops": [], "warnings": [], "reset_registered": false, "throws": null}
+		var record: Dictionary = {"target": target, "field": meta.get("field_token"), "value": value}
+		var resetter: Dictionary = {"kind": "field_set", "target": target, "field": meta.get("field_token"), "value": value, "wrap_throw": true}
+		return {"ops": [["usedpatches_add", record], ["resetters_add", resetter]], "warnings": [], "reset_registered": true, "throws": null}
+	if target_is_seq or target_is_array:
+		var parsed: Dictionary = _data_patcher_parse_int(field)
+		if not parsed.get("ok", false):
+			return {"ops": [], "warnings": [], "reset_registered": false, "throws": "NumberFormatException"}
+		var resetter2: Dictionary = {"kind": "seq_set" if target_is_seq else "array_set", "index": parsed.get("value"), "value": value}
+		return {"ops": [["resetters_add", resetter2]], "warnings": [], "reset_registered": true, "throws": null}
+	return {"ops": [], "warnings": ["Missing field " + field + " for object " + target_text], "reset_registered": false, "throws": null}
+
+# Java Integer.parseInt for the modifiedField index
+# leg: optional sign, digits only, int32 range.
+static func _data_patcher_parse_int(text: String) -> Dictionary:
+	if text.is_empty():
+		return {"ok": false}
+	var start: int = 0
+	var negative: bool = false
+	if text[0] == "-" or text[0] == "+":
+		negative = text[0] == "-"
+		start = 1
+	if start >= text.length():
+		return {"ok": false}
+	var value: int = 0
+	for i in range(start, text.length()):
+		var c: String = text[i]
+		if c < "0" or c > "9":
+			return {"ok": false}
+		value = value * 10 + (c.unicode_at(0) - 48)
+		if value > 2147483648:
+			return {"ok": false}
+	if negative:
+		value = -value
+	elif value > 2147483647:
+		return {"ok": false}
+	return {"ok": true, "value": value}
+
 # DataPatcher.reset(Runnable) (N2709, DataPatcher.java:785-787):
 #     void reset(Runnable run){
 #         resetters.add(run);
@@ -252,6 +403,16 @@ static func source_data_patcher_reset_state(state: Dictionary, callback: Variant
 	var next: Dictionary = _data_patcher_copy_state(state)
 	next["resetters"].append(callback)
 	return {"state": next}
+
+
+# DataPatcher.convertKeyType(String, Class)
+# (N2789, DataPatcher.java:789-791): delegate to
+# the parser Json fromJson with swapped arg order
+# (type, string); the converted key arrives
+# precomputed. After reset (785), before warn
+# (793), Java order.
+static func source_data_patcher_convert_key_type_state(string: String, type_name: String, converted: Variant) -> Dictionary:
+	return {"result": converted, "ops": [["from_json", type_name, string]]}
 
 # DataPatcher.warn(String, Object...) (N2709, DataPatcher.java:793-795):
 #     void warn(String error, Object... fmt){
