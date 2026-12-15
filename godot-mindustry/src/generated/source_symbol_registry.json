@@ -305193,6 +305193,822 @@
         "test_reference_graph_and_actual_c08_data_patcher_convert_key_type"
       ],
       "runtime_proof": "/root/C08DataPatcherConvertKeyTypeProof"
+    },
+    "source_bundle_asset_try_load_cache_state_input.cached_bundle": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_bundle_asset_try_load_cache_state",
+      "godot_symbol": "source_bundle_asset_try_load_cache_state_input.cached_bundle",
+      "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+      "java_method": "BundleAsset.tryLoadCache()",
+      "java_expr": "    public void tryLoadCache(){",
+      "rule": "Current cachedBundle; non-null returns immediately.",
+      "tests": [
+        "test_c08_bundle_asset_try_load_cache_registration",
+        "test_all_c08_bundle_asset_try_load_cache_input_evidence_is_exact",
+        "test_bundle_asset_try_load_cache_state",
+        "test_reference_graph_and_actual_c08_bundle_asset_try_load_cache"
+      ],
+      "runtime_proof": "/root/C08BundleAssetTryLoadCacheProof"
+    },
+    "source_bundle_asset_try_load_cache_state_input.cache_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_bundle_asset_try_load_cache_state",
+      "godot_symbol": "source_bundle_asset_try_load_cache_state_input.cache_file",
+      "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+      "java_method": "BundleAsset.tryLoadCache()",
+      "java_expr": "            Fi file = getCacheFile();",
+      "rule": "Cache file descriptor from getCacheFile, or null.",
+      "tests": [
+        "test_c08_bundle_asset_try_load_cache_registration",
+        "test_all_c08_bundle_asset_try_load_cache_input_evidence_is_exact",
+        "test_bundle_asset_try_load_cache_state",
+        "test_reference_graph_and_actual_c08_bundle_asset_try_load_cache"
+      ],
+      "runtime_proof": "/root/C08BundleAssetTryLoadCacheProof"
+    },
+    "source_bundle_asset_try_load_cache_state_input.loaded_bundle": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_bundle_asset_try_load_cache_state",
+      "godot_symbol": "source_bundle_asset_try_load_cache_state_input.loaded_bundle",
+      "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+      "java_method": "BundleAsset.tryLoadCache()",
+      "java_expr": "                PropertiesUtils.load(cachedBundle, file.reader());",
+      "rule": "PropertiesUtils.load result map, precomputed.",
+      "tests": [
+        "test_c08_bundle_asset_try_load_cache_registration",
+        "test_all_c08_bundle_asset_try_load_cache_input_evidence_is_exact",
+        "test_bundle_asset_try_load_cache_state",
+        "test_reference_graph_and_actual_c08_bundle_asset_try_load_cache"
+      ],
+      "runtime_proof": "/root/C08BundleAssetTryLoadCacheProof"
+    },
+    "source_bundle_asset_try_load_cache_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_bundle_asset_try_load_cache_state",
+      "godot_symbol": "source_bundle_asset_try_load_cache_state_input.error",
+      "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+      "java_method": "BundleAsset.tryLoadCache()",
+      "java_expr": "        }catch(Exception e){",
+      "rule": "Exception descriptor from getCacheFile/load, or null.",
+      "tests": [
+        "test_c08_bundle_asset_try_load_cache_registration",
+        "test_all_c08_bundle_asset_try_load_cache_input_evidence_is_exact",
+        "test_bundle_asset_try_load_cache_state",
+        "test_reference_graph_and_actual_c08_bundle_asset_try_load_cache"
+      ],
+      "runtime_proof": "/root/C08BundleAssetTryLoadCacheProof"
+    },
+    "source_bundle_asset_try_load_cache_state_result.cached_bundle": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_bundle_asset_try_load_cache_state",
+      "godot_symbol": "source_bundle_asset_try_load_cache_state_result.cached_bundle",
+      "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+      "java_method": "BundleAsset.tryLoadCache()",
+      "java_expr": "            cachedBundle = new OrderedMap<>();",
+      "rule": "Resulting cachedBundle; empty map stays assigned on error.",
+      "tests": [
+        "test_c08_bundle_asset_try_load_cache_registration",
+        "test_all_c08_bundle_asset_try_load_cache_input_evidence_is_exact",
+        "test_bundle_asset_try_load_cache_state",
+        "test_reference_graph_and_actual_c08_bundle_asset_try_load_cache"
+      ],
+      "runtime_proof": "/root/C08BundleAssetTryLoadCacheProof"
+    },
+    "source_bundle_asset_try_load_cache_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_bundle_asset_try_load_cache_state",
+      "godot_symbol": "source_bundle_asset_try_load_cache_state_result.ops",
+      "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+      "java_method": "BundleAsset.tryLoadCache()",
+      "java_expr": "                PropertiesUtils.load(cachedBundle, file.reader());",
+      "rule": "Ordered descriptor ops.",
+      "tests": [
+        "test_c08_bundle_asset_try_load_cache_registration",
+        "test_all_c08_bundle_asset_try_load_cache_input_evidence_is_exact",
+        "test_bundle_asset_try_load_cache_state",
+        "test_reference_graph_and_actual_c08_bundle_asset_try_load_cache"
+      ],
+      "runtime_proof": "/root/C08BundleAssetTryLoadCacheProof"
+    },
+    "source_content_asset_read_override_state_input.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_override_state",
+      "godot_symbol": "source_content_asset_read_override_state_input.path",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.readOverride(String, Fi, ContentType)",
+      "java_expr": "    public void readOverride(String path, Fi file, ContentType type) throws IOException{",
+      "rule": "Override path handed to setPath.",
+      "tests": [
+        "test_c08_content_asset_read_override_registration",
+        "test_all_c08_content_asset_read_override_input_evidence_is_exact",
+        "test_content_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_content_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadOverrideProof"
+    },
+    "source_content_asset_read_override_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_override_state",
+      "godot_symbol": "source_content_asset_read_override_state_input.file",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.readOverride(String, Fi, ContentType)",
+      "java_expr": "        data = file.readString();",
+      "rule": "Override file descriptor.",
+      "tests": [
+        "test_c08_content_asset_read_override_registration",
+        "test_all_c08_content_asset_read_override_input_evidence_is_exact",
+        "test_content_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_content_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadOverrideProof"
+    },
+    "source_content_asset_read_override_state_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_override_state",
+      "godot_symbol": "source_content_asset_read_override_state_input.type",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.readOverride(String, Fi, ContentType)",
+      "java_expr": "        this.type = type;",
+      "rule": "ContentType assigned first, as enum name.",
+      "tests": [
+        "test_c08_content_asset_read_override_registration",
+        "test_all_c08_content_asset_read_override_input_evidence_is_exact",
+        "test_content_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_content_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadOverrideProof"
+    },
+    "source_content_asset_read_override_state_input.file_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_override_state",
+      "godot_symbol": "source_content_asset_read_override_state_input.file_text",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.readOverride(String, Fi, ContentType)",
+      "java_expr": "        data = file.readString();",
+      "rule": "file.readString result, precomputed.",
+      "tests": [
+        "test_c08_content_asset_read_override_registration",
+        "test_all_c08_content_asset_read_override_input_evidence_is_exact",
+        "test_content_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_content_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadOverrideProof"
+    },
+    "source_content_asset_read_override_state_input.old_data": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_override_state",
+      "godot_symbol": "source_content_asset_read_override_state_input.old_data",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.readOverride(String, Fi, ContentType)",
+      "java_expr": "        data = file.readString();",
+      "rule": "Previous data, kept when readString throws.",
+      "tests": [
+        "test_c08_content_asset_read_override_registration",
+        "test_all_c08_content_asset_read_override_input_evidence_is_exact",
+        "test_content_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_content_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadOverrideProof"
+    },
+    "source_content_asset_read_override_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_override_state",
+      "godot_symbol": "source_content_asset_read_override_state_input.error",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.readOverride(String, Fi, ContentType)",
+      "java_expr": "        data = file.readString();",
+      "rule": "IOException descriptor from readString, or null.",
+      "tests": [
+        "test_c08_content_asset_read_override_registration",
+        "test_all_c08_content_asset_read_override_input_evidence_is_exact",
+        "test_content_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_content_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadOverrideProof"
+    },
+    "source_content_asset_read_override_state_result.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_override_state",
+      "godot_symbol": "source_content_asset_read_override_state_result.type",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.readOverride(String, Fi, ContentType)",
+      "java_expr": "        this.type = type;",
+      "rule": "Assigned type, mutated even on throw.",
+      "tests": [
+        "test_c08_content_asset_read_override_registration",
+        "test_all_c08_content_asset_read_override_input_evidence_is_exact",
+        "test_content_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_content_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadOverrideProof"
+    },
+    "source_content_asset_read_override_state_result.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_override_state",
+      "godot_symbol": "source_content_asset_read_override_state_result.path",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.readOverride(String, Fi, ContentType)",
+      "java_expr": "        setPath(path);",
+      "rule": "Normalized path from the setPath sibling.",
+      "tests": [
+        "test_c08_content_asset_read_override_registration",
+        "test_all_c08_content_asset_read_override_input_evidence_is_exact",
+        "test_content_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_content_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadOverrideProof"
+    },
+    "source_content_asset_read_override_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_override_state",
+      "godot_symbol": "source_content_asset_read_override_state_result.name",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.readOverride(String, Fi, ContentType)",
+      "java_expr": "        setPath(path);",
+      "rule": "Asset name from the setPath sibling.",
+      "tests": [
+        "test_c08_content_asset_read_override_registration",
+        "test_all_c08_content_asset_read_override_input_evidence_is_exact",
+        "test_content_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_content_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadOverrideProof"
+    },
+    "source_content_asset_read_override_state_result.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_override_state",
+      "godot_symbol": "source_content_asset_read_override_state_result.data",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.readOverride(String, Fi, ContentType)",
+      "java_expr": "        data = file.readString();",
+      "rule": "New data, or old data on throw.",
+      "tests": [
+        "test_c08_content_asset_read_override_registration",
+        "test_all_c08_content_asset_read_override_input_evidence_is_exact",
+        "test_content_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_content_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadOverrideProof"
+    },
+    "source_content_asset_read_override_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_override_state",
+      "godot_symbol": "source_content_asset_read_override_state_result.ops",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.readOverride(String, Fi, ContentType)",
+      "java_expr": "        data = file.readString();",
+      "rule": "Ordered descriptor ops.",
+      "tests": [
+        "test_c08_content_asset_read_override_registration",
+        "test_all_c08_content_asset_read_override_input_evidence_is_exact",
+        "test_content_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_content_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadOverrideProof"
+    },
+    "source_content_asset_read_override_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_override_state",
+      "godot_symbol": "source_content_asset_read_override_state_result.error",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.readOverride(String, Fi, ContentType)",
+      "java_expr": "        data = file.readString();",
+      "rule": "Propagated error descriptor or null.",
+      "tests": [
+        "test_c08_content_asset_read_override_registration",
+        "test_all_c08_content_asset_read_override_input_evidence_is_exact",
+        "test_content_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_content_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadOverrideProof"
+    },
+    "source_content_asset_read_state_input.content_types": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_state",
+      "godot_symbol": "source_content_asset_read_state_input.content_types",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.read(DataInput)",
+      "java_expr": "        type = ContentType.all[stream.readShort()];",
+      "rule": "ContentType.all names in declaration order.",
+      "tests": [
+        "test_c08_content_asset_read_registration",
+        "test_all_c08_content_asset_read_input_evidence_is_exact",
+        "test_content_asset_read_state",
+        "test_reference_graph_and_actual_c08_content_asset_read"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadProof"
+    },
+    "source_content_asset_read_state_input.type_ordinal": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_state",
+      "godot_symbol": "source_content_asset_read_state_input.type_ordinal",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.read(DataInput)",
+      "java_expr": "        type = ContentType.all[stream.readShort()];",
+      "rule": "readShort result indexing ContentType.all.",
+      "tests": [
+        "test_c08_content_asset_read_registration",
+        "test_all_c08_content_asset_read_input_evidence_is_exact",
+        "test_content_asset_read_state",
+        "test_reference_graph_and_actual_c08_content_asset_read"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadProof"
+    },
+    "source_content_asset_read_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_state",
+      "godot_symbol": "source_content_asset_read_state_input.length",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.read(DataInput)",
+      "java_expr": "        int len = stream.readInt();",
+      "rule": "readInt byte length.",
+      "tests": [
+        "test_c08_content_asset_read_registration",
+        "test_all_c08_content_asset_read_input_evidence_is_exact",
+        "test_content_asset_read_state",
+        "test_reference_graph_and_actual_c08_content_asset_read"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadProof"
+    },
+    "source_content_asset_read_state_input.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_state",
+      "godot_symbol": "source_content_asset_read_state_input.bytes",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.read(DataInput)",
+      "java_expr": "        stream.readFully(bytes);",
+      "rule": "readFully byte values 0-255.",
+      "tests": [
+        "test_c08_content_asset_read_registration",
+        "test_all_c08_content_asset_read_input_evidence_is_exact",
+        "test_content_asset_read_state",
+        "test_reference_graph_and_actual_c08_content_asset_read"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadProof"
+    },
+    "source_content_asset_read_state_result.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_state",
+      "godot_symbol": "source_content_asset_read_state_result.type",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.read(DataInput)",
+      "java_expr": "        type = ContentType.all[stream.readShort()];",
+      "rule": "Resolved type name, or null on index error.",
+      "tests": [
+        "test_c08_content_asset_read_registration",
+        "test_all_c08_content_asset_read_input_evidence_is_exact",
+        "test_content_asset_read_state",
+        "test_reference_graph_and_actual_c08_content_asset_read"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadProof"
+    },
+    "source_content_asset_read_state_result.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_state",
+      "godot_symbol": "source_content_asset_read_state_result.data",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.read(DataInput)",
+      "java_expr": "        data = new String(bytes, Strings.utf8);",
+      "rule": "UTF-8 decoded data, or null on error.",
+      "tests": [
+        "test_c08_content_asset_read_registration",
+        "test_all_c08_content_asset_read_input_evidence_is_exact",
+        "test_content_asset_read_state",
+        "test_reference_graph_and_actual_c08_content_asset_read"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadProof"
+    },
+    "source_content_asset_read_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_state",
+      "godot_symbol": "source_content_asset_read_state_result.ops",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.read(DataInput)",
+      "java_expr": "        stream.readFully(bytes);",
+      "rule": "Ordered stream descriptor ops.",
+      "tests": [
+        "test_c08_content_asset_read_registration",
+        "test_all_c08_content_asset_read_input_evidence_is_exact",
+        "test_content_asset_read_state",
+        "test_reference_graph_and_actual_c08_content_asset_read"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadProof"
+    },
+    "source_content_asset_read_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_read_state",
+      "godot_symbol": "source_content_asset_read_state_result.error",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.read(DataInput)",
+      "java_expr": "        byte[] bytes = new byte[len];",
+      "rule": "Index/negative-size error descriptor or null.",
+      "tests": [
+        "test_c08_content_asset_read_registration",
+        "test_all_c08_content_asset_read_input_evidence_is_exact",
+        "test_content_asset_read_state",
+        "test_reference_graph_and_actual_c08_content_asset_read"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadProof"
+    },
+    "source_content_asset_write_state_input.type_ordinal": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_write_state",
+      "godot_symbol": "source_content_asset_write_state_input.type_ordinal",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.write(DataOutput)",
+      "java_expr": "        stream.writeShort(type.ordinal());",
+      "rule": "type.ordinal written as short.",
+      "tests": [
+        "test_c08_content_asset_write_registration",
+        "test_all_c08_content_asset_write_input_evidence_is_exact",
+        "test_content_asset_write_state",
+        "test_reference_graph_and_actual_c08_content_asset_write"
+      ],
+      "runtime_proof": "/root/C08ContentAssetWriteProof"
+    },
+    "source_content_asset_write_state_input.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_write_state",
+      "godot_symbol": "source_content_asset_write_state_input.data",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.write(DataOutput)",
+      "java_expr": "        byte[] bytes = data.getBytes(Strings.utf8);",
+      "rule": "Data string encoded UTF-8 in GD.",
+      "tests": [
+        "test_c08_content_asset_write_registration",
+        "test_all_c08_content_asset_write_input_evidence_is_exact",
+        "test_content_asset_write_state",
+        "test_reference_graph_and_actual_c08_content_asset_write"
+      ],
+      "runtime_proof": "/root/C08ContentAssetWriteProof"
+    },
+    "source_content_asset_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_write_state",
+      "godot_symbol": "source_content_asset_write_state_result.ops",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.write(DataOutput)",
+      "java_expr": "        stream.write(bytes);",
+      "rule": "Ordered stream descriptor ops.",
+      "tests": [
+        "test_c08_content_asset_write_registration",
+        "test_all_c08_content_asset_write_input_evidence_is_exact",
+        "test_content_asset_write_state",
+        "test_reference_graph_and_actual_c08_content_asset_write"
+      ],
+      "runtime_proof": "/root/C08ContentAssetWriteProof"
+    },
+    "source_content_asset_write_state_result.byte_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_write_state",
+      "godot_symbol": "source_content_asset_write_state_result.byte_length",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.write(DataOutput)",
+      "java_expr": "        stream.writeInt(bytes.length);",
+      "rule": "UTF-8 byte length.",
+      "tests": [
+        "test_c08_content_asset_write_registration",
+        "test_all_c08_content_asset_write_input_evidence_is_exact",
+        "test_content_asset_write_state",
+        "test_reference_graph_and_actual_c08_content_asset_write"
+      ],
+      "runtime_proof": "/root/C08ContentAssetWriteProof"
+    },
+    "source_patch_asset_read_from_zip_state_input.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_from_zip_state",
+      "godot_symbol": "source_patch_asset_read_from_zip_state_input.path",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readFromZip(String, Fi)",
+      "java_expr": "    public void readFromZip(String path, Fi file){",
+      "rule": "Zip entry path handed to setPath.",
+      "tests": [
+        "test_c08_patch_asset_read_from_zip_registration",
+        "test_all_c08_patch_asset_read_from_zip_input_evidence_is_exact",
+        "test_patch_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadFromZipProof"
+    },
+    "source_patch_asset_read_from_zip_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_from_zip_state",
+      "godot_symbol": "source_patch_asset_read_from_zip_state_input.file",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readFromZip(String, Fi)",
+      "java_expr": "        patch = file.readString();",
+      "rule": "Zip file descriptor.",
+      "tests": [
+        "test_c08_patch_asset_read_from_zip_registration",
+        "test_all_c08_patch_asset_read_from_zip_input_evidence_is_exact",
+        "test_patch_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadFromZipProof"
+    },
+    "source_patch_asset_read_from_zip_state_input.file_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_from_zip_state",
+      "godot_symbol": "source_patch_asset_read_from_zip_state_input.file_text",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readFromZip(String, Fi)",
+      "java_expr": "        patch = file.readString();",
+      "rule": "file.readString result, precomputed.",
+      "tests": [
+        "test_c08_patch_asset_read_from_zip_registration",
+        "test_all_c08_patch_asset_read_from_zip_input_evidence_is_exact",
+        "test_patch_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadFromZipProof"
+    },
+    "source_patch_asset_read_from_zip_state_input.old_patch": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_from_zip_state",
+      "godot_symbol": "source_patch_asset_read_from_zip_state_input.old_patch",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readFromZip(String, Fi)",
+      "java_expr": "        patch = file.readString();",
+      "rule": "Previous patch, kept when readString throws.",
+      "tests": [
+        "test_c08_patch_asset_read_from_zip_registration",
+        "test_all_c08_patch_asset_read_from_zip_input_evidence_is_exact",
+        "test_patch_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadFromZipProof"
+    },
+    "source_patch_asset_read_from_zip_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_from_zip_state",
+      "godot_symbol": "source_patch_asset_read_from_zip_state_input.error",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readFromZip(String, Fi)",
+      "java_expr": "        patch = file.readString();",
+      "rule": "Error descriptor from readString, or null.",
+      "tests": [
+        "test_c08_patch_asset_read_from_zip_registration",
+        "test_all_c08_patch_asset_read_from_zip_input_evidence_is_exact",
+        "test_patch_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadFromZipProof"
+    },
+    "source_patch_asset_read_from_zip_state_result.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_from_zip_state",
+      "godot_symbol": "source_patch_asset_read_from_zip_state_result.path",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readFromZip(String, Fi)",
+      "java_expr": "        setPath(path);",
+      "rule": "Normalized path from the setPath sibling.",
+      "tests": [
+        "test_c08_patch_asset_read_from_zip_registration",
+        "test_all_c08_patch_asset_read_from_zip_input_evidence_is_exact",
+        "test_patch_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadFromZipProof"
+    },
+    "source_patch_asset_read_from_zip_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_from_zip_state",
+      "godot_symbol": "source_patch_asset_read_from_zip_state_result.name",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readFromZip(String, Fi)",
+      "java_expr": "        setPath(path);",
+      "rule": "Asset name from the setPath sibling.",
+      "tests": [
+        "test_c08_patch_asset_read_from_zip_registration",
+        "test_all_c08_patch_asset_read_from_zip_input_evidence_is_exact",
+        "test_patch_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadFromZipProof"
+    },
+    "source_patch_asset_read_from_zip_state_result.patch": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_from_zip_state",
+      "godot_symbol": "source_patch_asset_read_from_zip_state_result.patch",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readFromZip(String, Fi)",
+      "java_expr": "        patch = file.readString();",
+      "rule": "New patch, or old patch on throw.",
+      "tests": [
+        "test_c08_patch_asset_read_from_zip_registration",
+        "test_all_c08_patch_asset_read_from_zip_input_evidence_is_exact",
+        "test_patch_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadFromZipProof"
+    },
+    "source_patch_asset_read_from_zip_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_from_zip_state",
+      "godot_symbol": "source_patch_asset_read_from_zip_state_result.ops",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readFromZip(String, Fi)",
+      "java_expr": "        patch = file.readString();",
+      "rule": "Ordered descriptor ops.",
+      "tests": [
+        "test_c08_patch_asset_read_from_zip_registration",
+        "test_all_c08_patch_asset_read_from_zip_input_evidence_is_exact",
+        "test_patch_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadFromZipProof"
+    },
+    "source_patch_asset_read_from_zip_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_from_zip_state",
+      "godot_symbol": "source_patch_asset_read_from_zip_state_result.error",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readFromZip(String, Fi)",
+      "java_expr": "        patch = file.readString();",
+      "rule": "Propagated error descriptor or null.",
+      "tests": [
+        "test_c08_patch_asset_read_from_zip_registration",
+        "test_all_c08_patch_asset_read_from_zip_input_evidence_is_exact",
+        "test_patch_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadFromZipProof"
+    },
+    "source_patch_asset_read_override_state_input.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_override_state",
+      "godot_symbol": "source_patch_asset_read_override_state_input.path",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readOverride(String, Fi)",
+      "java_expr": "    public void readOverride(String path, Fi file) throws IOException{",
+      "rule": "Override path handed to setPath.",
+      "tests": [
+        "test_c08_patch_asset_read_override_registration",
+        "test_all_c08_patch_asset_read_override_input_evidence_is_exact",
+        "test_patch_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadOverrideProof"
+    },
+    "source_patch_asset_read_override_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_override_state",
+      "godot_symbol": "source_patch_asset_read_override_state_input.file",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readOverride(String, Fi)",
+      "java_expr": "        patch = Jval.read(file.readString()).toString(Jformat.plain);",
+      "rule": "Override file descriptor.",
+      "tests": [
+        "test_c08_patch_asset_read_override_registration",
+        "test_all_c08_patch_asset_read_override_input_evidence_is_exact",
+        "test_patch_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadOverrideProof"
+    },
+    "source_patch_asset_read_override_state_input.file_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_override_state",
+      "godot_symbol": "source_patch_asset_read_override_state_input.file_text",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readOverride(String, Fi)",
+      "java_expr": "        patch = Jval.read(file.readString()).toString(Jformat.plain);",
+      "rule": "file.readString result, precomputed.",
+      "tests": [
+        "test_c08_patch_asset_read_override_registration",
+        "test_all_c08_patch_asset_read_override_input_evidence_is_exact",
+        "test_patch_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadOverrideProof"
+    },
+    "source_patch_asset_read_override_state_input.plain_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_override_state",
+      "godot_symbol": "source_patch_asset_read_override_state_input.plain_text",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readOverride(String, Fi)",
+      "java_expr": "        patch = Jval.read(file.readString()).toString(Jformat.plain);",
+      "rule": "Jval plain-format result, precomputed.",
+      "tests": [
+        "test_c08_patch_asset_read_override_registration",
+        "test_all_c08_patch_asset_read_override_input_evidence_is_exact",
+        "test_patch_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadOverrideProof"
+    },
+    "source_patch_asset_read_override_state_input.old_patch": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_override_state",
+      "godot_symbol": "source_patch_asset_read_override_state_input.old_patch",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readOverride(String, Fi)",
+      "java_expr": "        patch = Jval.read(file.readString()).toString(Jformat.plain);",
+      "rule": "Previous patch, kept on throw.",
+      "tests": [
+        "test_c08_patch_asset_read_override_registration",
+        "test_all_c08_patch_asset_read_override_input_evidence_is_exact",
+        "test_patch_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadOverrideProof"
+    },
+    "source_patch_asset_read_override_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_override_state",
+      "godot_symbol": "source_patch_asset_read_override_state_input.error",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readOverride(String, Fi)",
+      "java_expr": "        patch = Jval.read(file.readString()).toString(Jformat.plain);",
+      "rule": "Error descriptor, or null.",
+      "tests": [
+        "test_c08_patch_asset_read_override_registration",
+        "test_all_c08_patch_asset_read_override_input_evidence_is_exact",
+        "test_patch_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadOverrideProof"
+    },
+    "source_patch_asset_read_override_state_result.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_override_state",
+      "godot_symbol": "source_patch_asset_read_override_state_result.path",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readOverride(String, Fi)",
+      "java_expr": "        setPath(path);",
+      "rule": "Normalized path from the setPath sibling.",
+      "tests": [
+        "test_c08_patch_asset_read_override_registration",
+        "test_all_c08_patch_asset_read_override_input_evidence_is_exact",
+        "test_patch_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadOverrideProof"
+    },
+    "source_patch_asset_read_override_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_override_state",
+      "godot_symbol": "source_patch_asset_read_override_state_result.name",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readOverride(String, Fi)",
+      "java_expr": "        setPath(path);",
+      "rule": "Asset name from the setPath sibling.",
+      "tests": [
+        "test_c08_patch_asset_read_override_registration",
+        "test_all_c08_patch_asset_read_override_input_evidence_is_exact",
+        "test_patch_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadOverrideProof"
+    },
+    "source_patch_asset_read_override_state_result.patch": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_override_state",
+      "godot_symbol": "source_patch_asset_read_override_state_result.patch",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readOverride(String, Fi)",
+      "java_expr": "        patch = Jval.read(file.readString()).toString(Jformat.plain);",
+      "rule": "Plain-format patch, or old patch on throw.",
+      "tests": [
+        "test_c08_patch_asset_read_override_registration",
+        "test_all_c08_patch_asset_read_override_input_evidence_is_exact",
+        "test_patch_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadOverrideProof"
+    },
+    "source_patch_asset_read_override_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_override_state",
+      "godot_symbol": "source_patch_asset_read_override_state_result.ops",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readOverride(String, Fi)",
+      "java_expr": "        patch = Jval.read(file.readString()).toString(Jformat.plain);",
+      "rule": "Ordered descriptor ops.",
+      "tests": [
+        "test_c08_patch_asset_read_override_registration",
+        "test_all_c08_patch_asset_read_override_input_evidence_is_exact",
+        "test_patch_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadOverrideProof"
+    },
+    "source_patch_asset_read_override_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_override_state",
+      "godot_symbol": "source_patch_asset_read_override_state_result.error",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.readOverride(String, Fi)",
+      "java_expr": "        patch = Jval.read(file.readString()).toString(Jformat.plain);",
+      "rule": "Propagated error descriptor or null.",
+      "tests": [
+        "test_c08_patch_asset_read_override_registration",
+        "test_all_c08_patch_asset_read_override_input_evidence_is_exact",
+        "test_patch_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadOverrideProof"
     }
   },
   "version": 1

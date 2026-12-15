@@ -21,6 +21,30 @@ class_name SourceDataAssetState
 # Function order follows the Java order within
 # the family.
 
+# BundleAsset.tryLoadCache() (N2790,
+# BundleAsset.java:11-22): no-op when a bundle
+# is already cached; otherwise an empty map is
+# assigned BEFORE the cache file is read, so a
+# failure leaves the empty map in place and is
+# only logged. Frame: cache-file descriptor --
+# the file token, the PropertiesUtils.load
+# result and any error arrive precomputed; GD
+# decides the early return, the empty-map
+# assignment and the op order. Before
+# updateData (25) in Java order.
+static func source_bundle_asset_try_load_cache_state(cached_bundle: Variant, cache_file: Variant, loaded_bundle: Variant, error: Variant) -> Dictionary:
+	if cached_bundle != null:
+		return {"cached_bundle": cached_bundle, "ops": []}
+	var ops: Array = [["get_cache_file"]]
+	if cache_file == null:
+		return {"cached_bundle": {}, "ops": ops}
+	ops.append(["properties_load", cache_file])
+	if error != null:
+		ops.append(["log_err", error])
+		return {"cached_bundle": {}, "ops": ops}
+	return {"cached_bundle": loaded_bundle, "ops": ops}
+
+
 # BundleAsset.updateData(byte[]) (N2723,
 # BundleAsset.java:25-28): runs the super
 # DataAsset.updateData port first, then clears
@@ -48,6 +72,23 @@ static func source_bundle_asset_update_data_state(data: Array, hash_to_file: Dic
 static func source_bundle_asset_get_type_state() -> Dictionary:
 	return {"type": "DataAssetType.bundle"}
 
+# ContentAsset.readOverride(String, Fi,
+# ContentType) (N2790, ContentAsset.java:39-43):
+# type is assigned and setPath runs BEFORE the
+# file is read, so a read failure keeps the new
+# type/path and the old data. Frame: file
+# descriptor -- the readString result and any
+# error arrive precomputed; GD calls the
+# already-ported setPath sibling itself.
+# Before getData (51) in Java order.
+static func source_content_asset_read_override_state(path: String, file: Variant, type: String, file_text: String, old_data: String, error: Variant) -> Dictionary:
+	var set_path: Dictionary = source_data_asset_set_path_state(path)
+	var ops: Array = [["read_string", file]]
+	if error != null:
+		return {"type": type, "path": set_path.get("path"), "name": set_path.get("name"), "data": old_data, "ops": ops, "error": error}
+	return {"type": type, "path": set_path.get("path"), "name": set_path.get("name"), "data": file_text, "ops": ops, "error": null}
+
+
 # ContentAsset.getData() (ContentAsset.java:51-52):
 #     @Override
 #     public byte[] getData(){
@@ -72,6 +113,44 @@ static func source_content_asset_get_data_state(data: String) -> Dictionary:
 # exactly six overrides; this is one.
 static func source_content_asset_get_type_state() -> Dictionary:
 	return {"type": "DataAssetType.content"}
+
+# ContentAsset.read(DataInput) (N2790,
+# ContentAsset.java:61-67): short type ordinal,
+# int length, then exactly that many bytes
+# decoded as UTF-8. Frame: stream descriptor --
+# the readShort/readInt/readFully results
+# arrive precomputed; GD indexes the type list
+# (out-of-range and negative length keep the
+# Java exception shapes) and decodes itself.
+# The generic decl line is already owned by
+# N2740 and is not re-extracted. After getType
+# (56) in Java order.
+static func source_content_asset_read_state(content_types: Array, type_ordinal: int, length: int, bytes: Array) -> Dictionary:
+	var ops: Array = [["read_short"], ["read_int"], ["read_fully", length]]
+	if type_ordinal < 0 or type_ordinal >= content_types.size():
+		return {"type": null, "data": null, "ops": ops, "error": {"error": "ArrayIndexOutOfBoundsException", "index": type_ordinal}}
+	if length < 0:
+		return {"type": content_types[type_ordinal], "data": null, "ops": ops, "error": {"error": "NegativeArraySizeException", "length": length}}
+	var packed := PackedByteArray()
+	for value in bytes:
+		packed.append(int(value))
+	return {"type": content_types[type_ordinal], "data": packed.get_string_from_utf8(), "ops": ops, "error": null}
+
+
+# ContentAsset.write(DataOutput) (N2790,
+# ContentAsset.java:70-75): short type ordinal,
+# int byte length, then the UTF-8 bytes.
+# Frame: stream descriptor -- GD encodes the
+# data itself and emits the three ops in Java
+# order. The generic decl line is already
+# owned by N2740 and is not re-extracted.
+static func source_content_asset_write_state(type_ordinal: int, data: String) -> Dictionary:
+	var packed := data.to_utf8_buffer()
+	var bytes: Array = []
+	for value in packed:
+		bytes.append(int(value))
+	return {"ops": [["write_short", type_ordinal], ["write_int", bytes.size()], ["write", bytes]], "byte_length": bytes.size()}
+
 
 # ImageAsset.isGenerated() (ImageAsset.java:12-13):
 #     public boolean isGenerated(){
@@ -109,6 +188,39 @@ static func source_image_asset_get_type_state() -> Dictionary:
 # exactly six overrides; this is one.
 static func source_music_asset_get_type_state() -> Dictionary:
 	return {"type": "DataAssetType.music"}
+
+# PatchAsset.readFromZip(String, Fi) (N2790,
+# PatchAsset.java:39-42): setPath runs before
+# the file is read, so a read failure keeps
+# the new path and the old patch; unlike the
+# base readFromZip there is no hash/cache
+# bookkeeping. Frame: zip file descriptor --
+# the readString result and any error arrive
+# precomputed; GD calls the setPath sibling.
+# Before getData (34) in Java order.
+static func source_patch_asset_read_from_zip_state(path: String, file: Variant, file_text: String, old_patch: String, error: Variant) -> Dictionary:
+	var set_path: Dictionary = source_data_asset_set_path_state(path)
+	var ops: Array = [["read_string", file]]
+	if error != null:
+		return {"path": set_path.get("path"), "name": set_path.get("name"), "patch": old_patch, "ops": ops, "error": error}
+	return {"path": set_path.get("path"), "name": set_path.get("name"), "patch": file_text, "ops": ops, "error": null}
+
+
+# PatchAsset.readOverride(String, Fi) (N2790,
+# PatchAsset.java:45-48): setPath first, then
+# the patch is the plain-format reprint of the
+# parsed file text; a failure keeps the new
+# path and the old patch, with no hash/cache
+# bookkeeping unlike the base readOverride.
+# Frame: file descriptor -- the readString and
+# plain-format results arrive precomputed.
+static func source_patch_asset_read_override_state(path: String, file: Variant, file_text: String, plain_text: String, old_patch: String, error: Variant) -> Dictionary:
+	var set_path: Dictionary = source_data_asset_set_path_state(path)
+	var ops: Array = [["read_string", file], ["jval_read", file_text], ["to_string", "plain"]]
+	if error != null:
+		return {"path": set_path.get("path"), "name": set_path.get("name"), "patch": old_patch, "ops": ops, "error": error}
+	return {"path": set_path.get("path"), "name": set_path.get("name"), "patch": plain_text, "ops": ops, "error": null}
+
 
 # PatchAsset.getData() (PatchAsset.java:34-35):
 #     @Override

@@ -140042,6 +140042,279 @@
       ],
       "runtime_proof": "/root/C08DataPatcherConvertKeyTypeProof",
       "rule": "Source-backed DataPatcher.convertKeyType(String, Class<?>) state from DataPatcher.java."
+    },
+    "SourceDataAssetState.source_bundle_asset_try_load_cache_state": {
+      "status": "active",
+      "source_slice": "N2790",
+      "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+      "source_method": "BundleAsset.tryLoadCache()",
+      "params": [
+        {
+          "name": "cached_bundle",
+          "type": "Variant",
+          "schema": "source_bundle_asset_try_load_cache_state_input.cached_bundle"
+        },
+        {
+          "name": "cache_file",
+          "type": "Variant",
+          "schema": "source_bundle_asset_try_load_cache_state_input.cache_file"
+        },
+        {
+          "name": "loaded_bundle",
+          "type": "Variant",
+          "schema": "source_bundle_asset_try_load_cache_state_input.loaded_bundle"
+        },
+        {
+          "name": "error",
+          "type": "Variant",
+          "schema": "source_bundle_asset_try_load_cache_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "cached_bundle",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_bundle_asset_try_load_cache_registration",
+        "test_all_c08_bundle_asset_try_load_cache_input_evidence_is_exact",
+        "test_bundle_asset_try_load_cache_state",
+        "test_reference_graph_and_actual_c08_bundle_asset_try_load_cache"
+      ],
+      "runtime_proof": "/root/C08BundleAssetTryLoadCacheProof",
+      "rule": "Source-backed BundleAsset.tryLoadCache() state from BundleAsset.java."
+    },
+    "SourceDataAssetState.source_content_asset_read_override_state": {
+      "status": "active",
+      "source_slice": "N2790",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "source_method": "ContentAsset.readOverride(String, Fi, ContentType)",
+      "params": [
+        {
+          "name": "path",
+          "type": "String",
+          "schema": "source_content_asset_read_override_state_input.path"
+        },
+        {
+          "name": "file",
+          "type": "Variant",
+          "schema": "source_content_asset_read_override_state_input.file"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_content_asset_read_override_state_input.type"
+        },
+        {
+          "name": "file_text",
+          "type": "String",
+          "schema": "source_content_asset_read_override_state_input.file_text"
+        },
+        {
+          "name": "old_data",
+          "type": "String",
+          "schema": "source_content_asset_read_override_state_input.old_data"
+        },
+        {
+          "name": "error",
+          "type": "Variant",
+          "schema": "source_content_asset_read_override_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "type",
+        "path",
+        "name",
+        "data",
+        "ops",
+        "error"
+      ],
+      "tests": [
+        "test_c08_content_asset_read_override_registration",
+        "test_all_c08_content_asset_read_override_input_evidence_is_exact",
+        "test_content_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_content_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadOverrideProof",
+      "rule": "Source-backed ContentAsset.readOverride(String, Fi, ContentType) state from ContentAsset.java."
+    },
+    "SourceDataAssetState.source_content_asset_read_state": {
+      "status": "active",
+      "source_slice": "N2790",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "source_method": "ContentAsset.read(DataInput)",
+      "params": [
+        {
+          "name": "content_types",
+          "type": "Array",
+          "schema": "source_content_asset_read_state_input.content_types"
+        },
+        {
+          "name": "type_ordinal",
+          "type": "int",
+          "schema": "source_content_asset_read_state_input.type_ordinal"
+        },
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_content_asset_read_state_input.length"
+        },
+        {
+          "name": "bytes",
+          "type": "Array",
+          "schema": "source_content_asset_read_state_input.bytes"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "type",
+        "data",
+        "ops",
+        "error"
+      ],
+      "tests": [
+        "test_c08_content_asset_read_registration",
+        "test_all_c08_content_asset_read_input_evidence_is_exact",
+        "test_content_asset_read_state",
+        "test_reference_graph_and_actual_c08_content_asset_read"
+      ],
+      "runtime_proof": "/root/C08ContentAssetReadProof",
+      "rule": "Source-backed ContentAsset.read(DataInput) state from ContentAsset.java."
+    },
+    "SourceDataAssetState.source_content_asset_write_state": {
+      "status": "active",
+      "source_slice": "N2790",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "source_method": "ContentAsset.write(DataOutput)",
+      "params": [
+        {
+          "name": "type_ordinal",
+          "type": "int",
+          "schema": "source_content_asset_write_state_input.type_ordinal"
+        },
+        {
+          "name": "data",
+          "type": "String",
+          "schema": "source_content_asset_write_state_input.data"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "byte_length"
+      ],
+      "tests": [
+        "test_c08_content_asset_write_registration",
+        "test_all_c08_content_asset_write_input_evidence_is_exact",
+        "test_content_asset_write_state",
+        "test_reference_graph_and_actual_c08_content_asset_write"
+      ],
+      "runtime_proof": "/root/C08ContentAssetWriteProof",
+      "rule": "Source-backed ContentAsset.write(DataOutput) state from ContentAsset.java."
+    },
+    "SourceDataAssetState.source_patch_asset_read_from_zip_state": {
+      "status": "active",
+      "source_slice": "N2790",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "source_method": "PatchAsset.readFromZip(String, Fi)",
+      "params": [
+        {
+          "name": "path",
+          "type": "String",
+          "schema": "source_patch_asset_read_from_zip_state_input.path"
+        },
+        {
+          "name": "file",
+          "type": "Variant",
+          "schema": "source_patch_asset_read_from_zip_state_input.file"
+        },
+        {
+          "name": "file_text",
+          "type": "String",
+          "schema": "source_patch_asset_read_from_zip_state_input.file_text"
+        },
+        {
+          "name": "old_patch",
+          "type": "String",
+          "schema": "source_patch_asset_read_from_zip_state_input.old_patch"
+        },
+        {
+          "name": "error",
+          "type": "Variant",
+          "schema": "source_patch_asset_read_from_zip_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "path",
+        "name",
+        "patch",
+        "ops",
+        "error"
+      ],
+      "tests": [
+        "test_c08_patch_asset_read_from_zip_registration",
+        "test_all_c08_patch_asset_read_from_zip_input_evidence_is_exact",
+        "test_patch_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadFromZipProof",
+      "rule": "Source-backed PatchAsset.readFromZip(String, Fi) state from PatchAsset.java."
+    },
+    "SourceDataAssetState.source_patch_asset_read_override_state": {
+      "status": "active",
+      "source_slice": "N2790",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "source_method": "PatchAsset.readOverride(String, Fi)",
+      "params": [
+        {
+          "name": "path",
+          "type": "String",
+          "schema": "source_patch_asset_read_override_state_input.path"
+        },
+        {
+          "name": "file",
+          "type": "Variant",
+          "schema": "source_patch_asset_read_override_state_input.file"
+        },
+        {
+          "name": "file_text",
+          "type": "String",
+          "schema": "source_patch_asset_read_override_state_input.file_text"
+        },
+        {
+          "name": "plain_text",
+          "type": "String",
+          "schema": "source_patch_asset_read_override_state_input.plain_text"
+        },
+        {
+          "name": "old_patch",
+          "type": "String",
+          "schema": "source_patch_asset_read_override_state_input.old_patch"
+        },
+        {
+          "name": "error",
+          "type": "Variant",
+          "schema": "source_patch_asset_read_override_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "path",
+        "name",
+        "patch",
+        "ops",
+        "error"
+      ],
+      "tests": [
+        "test_c08_patch_asset_read_override_registration",
+        "test_all_c08_patch_asset_read_override_input_evidence_is_exact",
+        "test_patch_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadOverrideProof",
+      "rule": "Source-backed PatchAsset.readOverride(String, Fi) state from PatchAsset.java."
     }
   },
   "policy": {

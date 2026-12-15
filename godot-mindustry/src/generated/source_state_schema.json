@@ -359468,6 +359468,624 @@
       },
       "runtime_proof": "/root/C08DataPatcherConvertKeyTypeProof",
       "rule": "Source-backed DataPatcher.convertKeyType(String, Class<?>) state from DataPatcher.java."
+    },
+    "source_bundle_asset_try_load_cache_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_bundle_asset_try_load_cache_state",
+      "source_slice": "N2790",
+      "keys": {
+        "cached_bundle": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+          "java_expr": "    public void tryLoadCache(){",
+          "rule": "Current cachedBundle; non-null returns immediately.",
+          "used_by": [
+            "SourceDataAssetState.source_bundle_asset_try_load_cache_state"
+          ]
+        },
+        "cache_file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+          "java_expr": "            Fi file = getCacheFile();",
+          "rule": "Cache file descriptor from getCacheFile, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_bundle_asset_try_load_cache_state"
+          ]
+        },
+        "loaded_bundle": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+          "java_expr": "                PropertiesUtils.load(cachedBundle, file.reader());",
+          "rule": "PropertiesUtils.load result map, precomputed.",
+          "used_by": [
+            "SourceDataAssetState.source_bundle_asset_try_load_cache_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+          "java_expr": "        }catch(Exception e){",
+          "rule": "Exception descriptor from getCacheFile/load, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_bundle_asset_try_load_cache_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BundleAssetTryLoadCacheProof",
+      "rule": "Source-backed BundleAsset.tryLoadCache() state from BundleAsset.java."
+    },
+    "source_bundle_asset_try_load_cache_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_bundle_asset_try_load_cache_state",
+      "source_slice": "N2790",
+      "keys": {
+        "cached_bundle": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+          "java_expr": "            cachedBundle = new OrderedMap<>();",
+          "rule": "Resulting cachedBundle; empty map stays assigned on error.",
+          "used_by": [
+            "SourceDataAssetState.source_bundle_asset_try_load_cache_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/BundleAsset.java",
+          "java_expr": "                PropertiesUtils.load(cachedBundle, file.reader());",
+          "rule": "Ordered descriptor ops.",
+          "used_by": [
+            "SourceDataAssetState.source_bundle_asset_try_load_cache_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BundleAssetTryLoadCacheProof",
+      "rule": "Source-backed BundleAsset.tryLoadCache() state from BundleAsset.java."
+    },
+    "source_content_asset_read_override_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_content_asset_read_override_state",
+      "source_slice": "N2790",
+      "keys": {
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "    public void readOverride(String path, Fi file, ContentType type) throws IOException{",
+          "rule": "Override path handed to setPath.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_override_state"
+          ]
+        },
+        "file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        data = file.readString();",
+          "rule": "Override file descriptor.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_override_state"
+          ]
+        },
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        this.type = type;",
+          "rule": "ContentType assigned first, as enum name.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_override_state"
+          ]
+        },
+        "file_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        data = file.readString();",
+          "rule": "file.readString result, precomputed.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_override_state"
+          ]
+        },
+        "old_data": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        data = file.readString();",
+          "rule": "Previous data, kept when readString throws.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_override_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        data = file.readString();",
+          "rule": "IOException descriptor from readString, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_override_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentAssetReadOverrideProof",
+      "rule": "Source-backed ContentAsset.readOverride(String, Fi, ContentType) state from ContentAsset.java."
+    },
+    "source_content_asset_read_override_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_content_asset_read_override_state",
+      "source_slice": "N2790",
+      "keys": {
+        "type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        this.type = type;",
+          "rule": "Assigned type, mutated even on throw.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_override_state"
+          ]
+        },
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        setPath(path);",
+          "rule": "Normalized path from the setPath sibling.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_override_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        setPath(path);",
+          "rule": "Asset name from the setPath sibling.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_override_state"
+          ]
+        },
+        "data": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        data = file.readString();",
+          "rule": "New data, or old data on throw.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_override_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        data = file.readString();",
+          "rule": "Ordered descriptor ops.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_override_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        data = file.readString();",
+          "rule": "Propagated error descriptor or null.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_override_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentAssetReadOverrideProof",
+      "rule": "Source-backed ContentAsset.readOverride(String, Fi, ContentType) state from ContentAsset.java."
+    },
+    "source_content_asset_read_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_content_asset_read_state",
+      "source_slice": "N2790",
+      "keys": {
+        "content_types": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        type = ContentType.all[stream.readShort()];",
+          "rule": "ContentType.all names in declaration order.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_state"
+          ]
+        },
+        "type_ordinal": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        type = ContentType.all[stream.readShort()];",
+          "rule": "readShort result indexing ContentType.all.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_state"
+          ]
+        },
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        int len = stream.readInt();",
+          "rule": "readInt byte length.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_state"
+          ]
+        },
+        "bytes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        stream.readFully(bytes);",
+          "rule": "readFully byte values 0-255.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentAssetReadProof",
+      "rule": "Source-backed ContentAsset.read(DataInput) state from ContentAsset.java."
+    },
+    "source_content_asset_read_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_content_asset_read_state",
+      "source_slice": "N2790",
+      "keys": {
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        type = ContentType.all[stream.readShort()];",
+          "rule": "Resolved type name, or null on index error.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_state"
+          ]
+        },
+        "data": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        data = new String(bytes, Strings.utf8);",
+          "rule": "UTF-8 decoded data, or null on error.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        stream.readFully(bytes);",
+          "rule": "Ordered stream descriptor ops.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        byte[] bytes = new byte[len];",
+          "rule": "Index/negative-size error descriptor or null.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentAssetReadProof",
+      "rule": "Source-backed ContentAsset.read(DataInput) state from ContentAsset.java."
+    },
+    "source_content_asset_write_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_content_asset_write_state",
+      "source_slice": "N2790",
+      "keys": {
+        "type_ordinal": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        stream.writeShort(type.ordinal());",
+          "rule": "type.ordinal written as short.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_write_state"
+          ]
+        },
+        "data": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        byte[] bytes = data.getBytes(Strings.utf8);",
+          "rule": "Data string encoded UTF-8 in GD.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentAssetWriteProof",
+      "rule": "Source-backed ContentAsset.write(DataOutput) state from ContentAsset.java."
+    },
+    "source_content_asset_write_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_content_asset_write_state",
+      "source_slice": "N2790",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        stream.write(bytes);",
+          "rule": "Ordered stream descriptor ops.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_write_state"
+          ]
+        },
+        "byte_length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        stream.writeInt(bytes.length);",
+          "rule": "UTF-8 byte length.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentAssetWriteProof",
+      "rule": "Source-backed ContentAsset.write(DataOutput) state from ContentAsset.java."
+    },
+    "source_patch_asset_read_from_zip_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_patch_asset_read_from_zip_state",
+      "source_slice": "N2790",
+      "keys": {
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "    public void readFromZip(String path, Fi file){",
+          "rule": "Zip entry path handed to setPath.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_from_zip_state"
+          ]
+        },
+        "file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = file.readString();",
+          "rule": "Zip file descriptor.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_from_zip_state"
+          ]
+        },
+        "file_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = file.readString();",
+          "rule": "file.readString result, precomputed.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_from_zip_state"
+          ]
+        },
+        "old_patch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = file.readString();",
+          "rule": "Previous patch, kept when readString throws.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_from_zip_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = file.readString();",
+          "rule": "Error descriptor from readString, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_from_zip_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PatchAssetReadFromZipProof",
+      "rule": "Source-backed PatchAsset.readFromZip(String, Fi) state from PatchAsset.java."
+    },
+    "source_patch_asset_read_from_zip_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_patch_asset_read_from_zip_state",
+      "source_slice": "N2790",
+      "keys": {
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        setPath(path);",
+          "rule": "Normalized path from the setPath sibling.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_from_zip_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        setPath(path);",
+          "rule": "Asset name from the setPath sibling.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_from_zip_state"
+          ]
+        },
+        "patch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = file.readString();",
+          "rule": "New patch, or old patch on throw.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_from_zip_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = file.readString();",
+          "rule": "Ordered descriptor ops.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_from_zip_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = file.readString();",
+          "rule": "Propagated error descriptor or null.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_from_zip_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PatchAssetReadFromZipProof",
+      "rule": "Source-backed PatchAsset.readFromZip(String, Fi) state from PatchAsset.java."
+    },
+    "source_patch_asset_read_override_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_patch_asset_read_override_state",
+      "source_slice": "N2790",
+      "keys": {
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "    public void readOverride(String path, Fi file) throws IOException{",
+          "rule": "Override path handed to setPath.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_override_state"
+          ]
+        },
+        "file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = Jval.read(file.readString()).toString(Jformat.plain);",
+          "rule": "Override file descriptor.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_override_state"
+          ]
+        },
+        "file_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = Jval.read(file.readString()).toString(Jformat.plain);",
+          "rule": "file.readString result, precomputed.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_override_state"
+          ]
+        },
+        "plain_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = Jval.read(file.readString()).toString(Jformat.plain);",
+          "rule": "Jval plain-format result, precomputed.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_override_state"
+          ]
+        },
+        "old_patch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = Jval.read(file.readString()).toString(Jformat.plain);",
+          "rule": "Previous patch, kept on throw.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_override_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = Jval.read(file.readString()).toString(Jformat.plain);",
+          "rule": "Error descriptor, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_override_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PatchAssetReadOverrideProof",
+      "rule": "Source-backed PatchAsset.readOverride(String, Fi) state from PatchAsset.java."
+    },
+    "source_patch_asset_read_override_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_patch_asset_read_override_state",
+      "source_slice": "N2790",
+      "keys": {
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        setPath(path);",
+          "rule": "Normalized path from the setPath sibling.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_override_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        setPath(path);",
+          "rule": "Asset name from the setPath sibling.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_override_state"
+          ]
+        },
+        "patch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = Jval.read(file.readString()).toString(Jformat.plain);",
+          "rule": "Plain-format patch, or old patch on throw.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_override_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = Jval.read(file.readString()).toString(Jformat.plain);",
+          "rule": "Ordered descriptor ops.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_override_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = Jval.read(file.readString()).toString(Jformat.plain);",
+          "rule": "Propagated error descriptor or null.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_override_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PatchAssetReadOverrideProof",
+      "rule": "Source-backed PatchAsset.readOverride(String, Fi) state from PatchAsset.java."
     }
   },
   "version": 1
