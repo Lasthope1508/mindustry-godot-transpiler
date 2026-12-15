@@ -254,6 +254,25 @@ static func source_save_io_write_state(file_path: String, write_throws: bool, wr
 	result["options_default"] = true
 	return result
 
+# SaveIO.write(OutputStream, SaveOptions)
+# (SaveIO.java:126-137, N2781): fire save-write
+# event first, get_version, write header bytes,
+# write_int version, ver_write options; any throw
+# wrapped in RuntimeException with cause kept;
+# try-with-resources closes the stream also on
+# throw. Stream-descriptor frame confirmed
+# 2026-12-15.
+static func source_save_io_write_stream_state(options: Dictionary, version: int, throws_at: String, error: String) -> Dictionary:
+	var steps: Array = [["fire", ["fire_save_write_event"]], ["get_version", ["get_version", version]], ["write_header", ["write_header", [77, 83, 65, 86]]], ["write_int", ["write_int", version]], ["ver_write", ["ver_write", options]]]
+	var ops: Array = []
+	for entry in steps:
+		ops.append(entry[1])
+		if throws_at == entry[0]:
+			ops.append(["close_stream"])
+			return {"ops": ops, "version": version, "error": error, "cause": error, "wrapped": "RuntimeException", "thrown": true, "completed": false, "stream_closed": true}
+	ops.append(["close_stream"])
+	return {"ops": ops, "version": version, "error": "", "cause": "", "wrapped": "", "thrown": false, "completed": true, "stream_closed": true}
+
 # SaveIO.load(String) (SaveIO.java:139-141):
 #     public static void load(String saveName) throws SaveException{
 #         load(saveDirectory.child(saveName + ".msav"));
@@ -274,6 +293,72 @@ static func source_save_io_load_name_state(save_directory: String, save_name: St
 # After load(String) (139) in Java order.
 static func source_save_io_load_file_state(file_path: String, load_throws: bool, load_error: String) -> Dictionary:
 	return {"file": file_path, "context": "world_context", "delegate": "load_file_context", "ops": [["load", file_path, "world_context"]], "throws": load_throws, "error": load_error if load_throws else ""}
+
+# SaveIO.load(Fi, WorldContext)
+# (SaveIO.java:147-160, N2781): load inflater
+# descriptor with bufferSize 8192; on
+# SaveException log then backup sibling: backup
+# exists loads backup (its throw propagates
+# unwrapped), else rethrow with e.getCause() as
+# the error. Stream-descriptor frame confirmed
+# 2026-12-15.
+static func source_save_io_load_file_context_state(parent_path: String, file_name: String, extension: String, context: Variant, load_throws: bool, error: String, cause: String, backup_exists: bool, backup_load_throws: bool, backup_error: String) -> Dictionary:
+	var file_path: String = parent_path + "/" + file_name + "." + extension
+	var backup_file: String = parent_path + "/" + file_name + "-backup." + extension
+	var ops: Array = [["load", file_path, 8192, context]]
+	if not load_throws:
+		return {"ops": ops, "file": file_path, "backup_file": backup_file, "used_backup": false, "error": "", "cause": "", "thrown": false, "completed": true}
+	ops.append(["log_err", error])
+	if backup_exists:
+		ops.append(["load_backup", backup_file, 8192, context])
+		if backup_load_throws:
+			return {"ops": ops, "file": file_path, "backup_file": backup_file, "used_backup": true, "error": backup_error, "cause": "", "thrown": true, "completed": false}
+		return {"ops": ops, "file": file_path, "backup_file": backup_file, "used_backup": true, "error": "", "cause": "", "thrown": false, "completed": true}
+	return {"ops": ops, "file": file_path, "backup_file": backup_file, "used_backup": false, "error": cause, "cause": cause, "thrown": true, "completed": false}
+
+# SaveIO.load(InputStream, WorldContext)
+# (SaveIO.java:163-180, N2781): logic reset,
+# read header, read_int version; unknown version
+# throws the verbatim message; ver_read then
+# fire save-load event; catch wraps in
+# SaveException with cause kept; finally clears
+# generating + temporary mapper also on throw;
+# try-with-resources closes stream then counter
+# last. Stream-descriptor frame confirmed
+# 2026-12-15.
+static func source_save_io_load_stream_context_state(version: int, version_known: bool, context: Variant, context_is_map: bool, throws_at: String, error: String) -> Dictionary:
+	var steps: Array = [["logic_reset", ["logic_reset"]], ["read_header", ["read_header"]], ["read_int", ["read_int", version]]]
+	var ops: Array = []
+	for entry in steps:
+		ops.append(entry[1])
+		if throws_at == entry[0]:
+			ops.append(["set_generating", false])
+			ops.append(["set_temporary_mapper", null])
+			ops.append(["close_stream"])
+			ops.append(["close_counter"])
+			return {"ops": ops, "version": version, "error": error, "cause": error, "wrapped": "SaveException", "thrown": true, "completed": false, "generating": false, "mapper_cleared": true}
+	if not version_known:
+		var message: String = "Unknown save version: " + str(version) + ". Are you trying to load a save from a newer version?"
+		ops.append(["set_generating", false])
+		ops.append(["set_temporary_mapper", null])
+		ops.append(["close_stream"])
+		ops.append(["close_counter"])
+		return {"ops": ops, "version": version, "error": message, "cause": message, "wrapped": "SaveException", "thrown": true, "completed": false, "generating": false, "mapper_cleared": true}
+	ops.append(["ver_read", version, context])
+	if throws_at == "ver_read":
+		ops.append(["set_generating", false])
+		ops.append(["set_temporary_mapper", null])
+		ops.append(["close_stream"])
+		ops.append(["close_counter"])
+		return {"ops": ops, "version": version, "error": error, "cause": error, "wrapped": "SaveException", "thrown": true, "completed": false, "generating": false, "mapper_cleared": true}
+	ops.append(["fire_save_load_event", context_is_map])
+	ops.append(["set_generating", false])
+	ops.append(["set_temporary_mapper", null])
+	ops.append(["close_stream"])
+	ops.append(["close_counter"])
+	if throws_at == "fire":
+		return {"ops": ops, "version": version, "error": error, "cause": error, "wrapped": "SaveException", "thrown": true, "completed": false, "generating": false, "mapper_cleared": true}
+	return {"ops": ops, "version": version, "error": "", "cause": "", "wrapped": "", "thrown": false, "completed": true, "generating": false, "mapper_cleared": true}
 
 # SaveIO.getVersion() (SaveIO.java:182-184):
 #     public static SaveVersion getVersion(){
@@ -549,6 +634,60 @@ static func source_save_version_read_custom_chunks_state(entries: Array) -> Dict
 			ops.append(["skip_chunk", chunk_name])
 			skipped_names.append(chunk_name)
 	return {"ops": ops, "read_names": read_names, "skipped_names": skipped_names}
+
+# SaveVersion.writeMeta(DataOutput, StringMap)
+# (SaveVersion.java:112-149, N2781): campaign
+# prepare/save-info descriptor, node_save per
+# tech node in order, result starts as tags copy
+# (null tags empty) then merged defaults
+# overwrite tags; values stringified Java-style
+# in GD; JsonIO values are callee-result
+# descriptors (body not quoted, F2 untouched);
+# non-headless with no control dereferences
+# control.input for controlledType and throws
+# before the write. Stream-descriptor frame
+# confirmed 2026-12-15.
+static func source_save_version_write_meta_state(tags: Variant, is_campaign: bool, tech_nodes: Array, saved_millis: int, headless: bool, total_playtime: int, build: int, map_name: String, wave: int, tick: float, wavetime: float, stats_json: String, rules_json: String, sector_preset: Variant, locales_json: String, mods_json: String, control_present: bool, control_groups_json: String, width: int, height: int, viewpos: String, controlled_type: Variant, cores_empty: bool, player_present: bool, player_team_id: int, default_team_id: int, external_assets_size: int) -> Dictionary:
+	var ops: Array = []
+	if is_campaign:
+		ops.append(["sector_prepare"])
+		ops.append(["sector_save_info"])
+	for node_name in tech_nodes:
+		ops.append(["node_save", str(node_name)])
+	if not headless and not control_present:
+		return {"ops": ops, "result": {}, "count": 0, "error": "NullPointerException", "thrown": true, "completed": false}
+	var result: Dictionary = {}
+	if tags is Dictionary:
+		for key in tags:
+			result[str(key)] = str(tags[key])
+	var tick_text: String = str(tick)
+	if not tick_text.contains(".") and not tick_text.contains("e") and not tick_text.contains("inf") and not tick_text.contains("nan"):
+		tick_text += ".0"
+	var wavetime_text: String = str(wavetime)
+	if not wavetime_text.contains(".") and not wavetime_text.contains("e") and not wavetime_text.contains("inf") and not wavetime_text.contains("nan"):
+		wavetime_text += ".0"
+	result["saved"] = str(saved_millis)
+	result["playtime"] = str(0 if headless else total_playtime)
+	result["build"] = str(build)
+	result["mapname"] = map_name
+	result["wave"] = str(wave)
+	result["tick"] = tick_text
+	result["wavetime"] = wavetime_text
+	result["stats"] = stats_json
+	result["rules"] = rules_json
+	result["sectorPreset"] = str(sector_preset) if sector_preset != null else ""
+	result["locales"] = locales_json
+	result["mods"] = mods_json
+	result["controlGroups"] = "null" if headless or not control_present else control_groups_json
+	result["width"] = str(width)
+	result["height"] = str(height)
+	result["viewpos"] = viewpos
+	result["controlledType"] = "null" if headless or controlled_type == null else str(controlled_type)
+	result["nocores"] = "true" if cores_empty else "false"
+	result["playerteam"] = str(player_team_id if player_present else default_team_id)
+	result["hasExternalAssets"] = "true" if external_assets_size > 0 else "false"
+	ops.append(["write_string_map"])
+	return {"ops": ops, "result": result, "count": result.size(), "error": "", "thrown": false, "completed": true}
 
 # SaveVersion.writeTeamBlocks(DataOutput)
 # (SaveVersion.java:380-399, N2779): active team

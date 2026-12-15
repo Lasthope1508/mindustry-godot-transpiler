@@ -137322,6 +137322,348 @@
       ],
       "runtime_proof": "/root/C08SaveFileReaderWriteStringMapProof",
       "rule": "Source-backed SaveFileReader.writeStringMap(DataOutput, ObjectMap<String, String>) state."
+    },
+    "SourceSaveIOState.source_save_io_write_stream_state": {
+      "status": "active",
+      "source_slice": "N2781",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.write(OutputStream, SaveOptions)",
+      "params": [
+        {
+          "name": "options",
+          "type": "Dictionary",
+          "schema": "source_save_io_write_stream_state_input.options"
+        },
+        {
+          "name": "version",
+          "type": "int",
+          "schema": "source_save_io_write_stream_state_input.version"
+        },
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_save_io_write_stream_state_input.throws_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_save_io_write_stream_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "version",
+        "error",
+        "cause",
+        "wrapped",
+        "thrown",
+        "completed",
+        "stream_closed"
+      ],
+      "tests": [
+        "test_c08_save_io_write_stream_registration",
+        "test_all_c08_save_io_write_stream_input_evidence_is_exact",
+        "test_save_io_write_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_write_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIoWriteStreamProof",
+      "rule": "Source-backed SaveIO.write(OutputStream, SaveOptions) state."
+    },
+    "SourceSaveIOState.source_save_io_load_file_context_state": {
+      "status": "active",
+      "source_slice": "N2781",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.load(Fi, WorldContext)",
+      "params": [
+        {
+          "name": "parent_path",
+          "type": "String",
+          "schema": "source_save_io_load_file_context_state_input.parent_path"
+        },
+        {
+          "name": "file_name",
+          "type": "String",
+          "schema": "source_save_io_load_file_context_state_input.file_name"
+        },
+        {
+          "name": "extension",
+          "type": "String",
+          "schema": "source_save_io_load_file_context_state_input.extension"
+        },
+        {
+          "name": "context",
+          "type": "Variant",
+          "schema": "source_save_io_load_file_context_state_input.context"
+        },
+        {
+          "name": "load_throws",
+          "type": "bool",
+          "schema": "source_save_io_load_file_context_state_input.load_throws"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_save_io_load_file_context_state_input.error"
+        },
+        {
+          "name": "cause",
+          "type": "String",
+          "schema": "source_save_io_load_file_context_state_input.cause"
+        },
+        {
+          "name": "backup_exists",
+          "type": "bool",
+          "schema": "source_save_io_load_file_context_state_input.backup_exists"
+        },
+        {
+          "name": "backup_load_throws",
+          "type": "bool",
+          "schema": "source_save_io_load_file_context_state_input.backup_load_throws"
+        },
+        {
+          "name": "backup_error",
+          "type": "String",
+          "schema": "source_save_io_load_file_context_state_input.backup_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "file",
+        "backup_file",
+        "used_backup",
+        "error",
+        "cause",
+        "thrown",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_save_io_load_file_context_registration",
+        "test_all_c08_save_io_load_file_context_input_evidence_is_exact",
+        "test_save_io_load_file_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadFileContextProof",
+      "rule": "Source-backed SaveIO.load(Fi, WorldContext) state."
+    },
+    "SourceSaveIOState.source_save_io_load_stream_context_state": {
+      "status": "active",
+      "source_slice": "N2781",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "source_method": "SaveIO.load(InputStream, WorldContext)",
+      "params": [
+        {
+          "name": "version",
+          "type": "int",
+          "schema": "source_save_io_load_stream_context_state_input.version"
+        },
+        {
+          "name": "version_known",
+          "type": "bool",
+          "schema": "source_save_io_load_stream_context_state_input.version_known"
+        },
+        {
+          "name": "context",
+          "type": "Variant",
+          "schema": "source_save_io_load_stream_context_state_input.context"
+        },
+        {
+          "name": "context_is_map",
+          "type": "bool",
+          "schema": "source_save_io_load_stream_context_state_input.context_is_map"
+        },
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_save_io_load_stream_context_state_input.throws_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_save_io_load_stream_context_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "version",
+        "error",
+        "cause",
+        "wrapped",
+        "thrown",
+        "completed",
+        "generating",
+        "mapper_cleared"
+      ],
+      "tests": [
+        "test_c08_save_io_load_stream_context_registration",
+        "test_all_c08_save_io_load_stream_context_input_evidence_is_exact",
+        "test_save_io_load_stream_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_stream_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadStreamContextProof",
+      "rule": "Source-backed SaveIO.load(InputStream, WorldContext) state."
+    },
+    "SourceSaveIOState.source_save_version_write_meta_state": {
+      "status": "active",
+      "source_slice": "N2781",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "source_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "params": [
+        {
+          "name": "tags",
+          "type": "Variant",
+          "schema": "source_save_version_write_meta_state_input.tags"
+        },
+        {
+          "name": "is_campaign",
+          "type": "bool",
+          "schema": "source_save_version_write_meta_state_input.is_campaign"
+        },
+        {
+          "name": "tech_nodes",
+          "type": "Array",
+          "schema": "source_save_version_write_meta_state_input.tech_nodes"
+        },
+        {
+          "name": "saved_millis",
+          "type": "int",
+          "schema": "source_save_version_write_meta_state_input.saved_millis"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_save_version_write_meta_state_input.headless"
+        },
+        {
+          "name": "total_playtime",
+          "type": "int",
+          "schema": "source_save_version_write_meta_state_input.total_playtime"
+        },
+        {
+          "name": "build",
+          "type": "int",
+          "schema": "source_save_version_write_meta_state_input.build"
+        },
+        {
+          "name": "map_name",
+          "type": "String",
+          "schema": "source_save_version_write_meta_state_input.map_name"
+        },
+        {
+          "name": "wave",
+          "type": "int",
+          "schema": "source_save_version_write_meta_state_input.wave"
+        },
+        {
+          "name": "tick",
+          "type": "float",
+          "schema": "source_save_version_write_meta_state_input.tick"
+        },
+        {
+          "name": "wavetime",
+          "type": "float",
+          "schema": "source_save_version_write_meta_state_input.wavetime"
+        },
+        {
+          "name": "stats_json",
+          "type": "String",
+          "schema": "source_save_version_write_meta_state_input.stats_json"
+        },
+        {
+          "name": "rules_json",
+          "type": "String",
+          "schema": "source_save_version_write_meta_state_input.rules_json"
+        },
+        {
+          "name": "sector_preset",
+          "type": "Variant",
+          "schema": "source_save_version_write_meta_state_input.sector_preset"
+        },
+        {
+          "name": "locales_json",
+          "type": "String",
+          "schema": "source_save_version_write_meta_state_input.locales_json"
+        },
+        {
+          "name": "mods_json",
+          "type": "String",
+          "schema": "source_save_version_write_meta_state_input.mods_json"
+        },
+        {
+          "name": "control_present",
+          "type": "bool",
+          "schema": "source_save_version_write_meta_state_input.control_present"
+        },
+        {
+          "name": "control_groups_json",
+          "type": "String",
+          "schema": "source_save_version_write_meta_state_input.control_groups_json"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_save_version_write_meta_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_save_version_write_meta_state_input.height"
+        },
+        {
+          "name": "viewpos",
+          "type": "String",
+          "schema": "source_save_version_write_meta_state_input.viewpos"
+        },
+        {
+          "name": "controlled_type",
+          "type": "Variant",
+          "schema": "source_save_version_write_meta_state_input.controlled_type"
+        },
+        {
+          "name": "cores_empty",
+          "type": "bool",
+          "schema": "source_save_version_write_meta_state_input.cores_empty"
+        },
+        {
+          "name": "player_present",
+          "type": "bool",
+          "schema": "source_save_version_write_meta_state_input.player_present"
+        },
+        {
+          "name": "player_team_id",
+          "type": "int",
+          "schema": "source_save_version_write_meta_state_input.player_team_id"
+        },
+        {
+          "name": "default_team_id",
+          "type": "int",
+          "schema": "source_save_version_write_meta_state_input.default_team_id"
+        },
+        {
+          "name": "external_assets_size",
+          "type": "int",
+          "schema": "source_save_version_write_meta_state_input.external_assets_size"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "count",
+        "error",
+        "thrown",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof",
+      "rule": "Source-backed SaveVersion.writeMeta(DataOutput, StringMap) state."
     }
   },
   "policy": {

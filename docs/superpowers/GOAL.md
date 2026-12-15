@@ -1020,6 +1020,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2778 `C08SaveVersionReadProof` + `C08SaveVersionWriteProof` + `C08SaveVersionWriteCustomChunksProof` + `C08SaveVersionReadCustomChunksProof` + `C08SaveVersionWriteMarkersProof` + `C08SaveVersionReadMarkersProof` — Linux GREEN 2026-12-15 (8 key each). First commit: 2be691a4.
 - [ ] N2779 `C08SaveVersionWriteTeamBlocksProof` + `C08SaveVersionWriteWorldEntitiesProof` + `C08SaveVersionWriteEntityMappingProof` + `C08SaveVersionWriteEntitiesProof` + `C08SaveVersionReadEntityMappingProof` + `C08SaveVersionReadEntitiesProof` — Linux GREEN 2026-12-15 (8 key each). First commit: 680a1fa8.
 - [ ] N2780 `C08SaveFileReaderReadRegionProof` + `C08SaveFileReaderWriteRegionProof` + `C08SaveFileReaderWriteChunkProof` + `C08SaveFileReaderReadChunkProof` + `C08SaveFileReaderSkipChunkProof` + `C08SaveFileReaderWriteStringMapProof` — Linux GREEN 2026-12-15 (8 key each). First commit: 5b578a38.
+- [ ] N2781 `C08SaveIoWriteStreamProof` + `C08SaveIoLoadFileContextProof` + `C08SaveIoLoadStreamContextProof` + `C08SaveVersionWriteMetaProof` — Linux GREEN 2026-12-15 (8 key each). First commit: abd63195.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

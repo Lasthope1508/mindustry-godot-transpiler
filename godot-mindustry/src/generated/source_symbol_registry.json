@@ -297801,6 +297801,1254 @@
         "test_reference_graph_and_actual_c08_save_file_reader_write_string_map"
       ],
       "runtime_proof": "/root/C08SaveFileReaderWriteStringMapProof"
+    },
+    "source_save_io_write_stream_state_input.options": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_stream_state",
+      "godot_symbol": "source_save_io_write_stream_state_input.options",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(OutputStream, SaveOptions)",
+      "java_expr": "            ver.write(stream, options);",
+      "rule": "SaveOptions descriptor passed to ver.write.",
+      "tests": [
+        "test_c08_save_io_write_stream_registration",
+        "test_all_c08_save_io_write_stream_input_evidence_is_exact",
+        "test_save_io_write_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_write_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIoWriteStreamProof"
+    },
+    "source_save_io_write_stream_state_input.version": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_stream_state",
+      "godot_symbol": "source_save_io_write_stream_state_input.version",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(OutputStream, SaveOptions)",
+      "java_expr": "            stream.write(header);",
+      "rule": "getVersion().version descriptor; written as write_int.",
+      "tests": [
+        "test_c08_save_io_write_stream_registration",
+        "test_all_c08_save_io_write_stream_input_evidence_is_exact",
+        "test_save_io_write_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_write_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIoWriteStreamProof"
+    },
+    "source_save_io_write_stream_state_input.throws_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_stream_state",
+      "godot_symbol": "source_save_io_write_stream_state_input.throws_at",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(OutputStream, SaveOptions)",
+      "java_expr": "            Events.fire(new SaveWriteEvent());",
+      "rule": "Which descriptor step throws: fire/get_version/write_header/write_int/ver_write, empty for success.",
+      "tests": [
+        "test_c08_save_io_write_stream_registration",
+        "test_all_c08_save_io_write_stream_input_evidence_is_exact",
+        "test_save_io_write_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_write_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIoWriteStreamProof"
+    },
+    "source_save_io_write_stream_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_stream_state",
+      "godot_symbol": "source_save_io_write_stream_state_input.error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(OutputStream, SaveOptions)",
+      "java_expr": "            Events.fire(new SaveWriteEvent());",
+      "rule": "Cause descriptor preserved under the RuntimeException wrap.",
+      "tests": [
+        "test_c08_save_io_write_stream_registration",
+        "test_all_c08_save_io_write_stream_input_evidence_is_exact",
+        "test_save_io_write_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_write_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIoWriteStreamProof"
+    },
+    "source_save_io_write_stream_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_stream_state",
+      "godot_symbol": "source_save_io_write_stream_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(OutputStream, SaveOptions)",
+      "java_expr": "            Events.fire(new SaveWriteEvent());",
+      "rule": "Stream descriptor ops in Java order, close last (try-with-resources).",
+      "tests": [
+        "test_c08_save_io_write_stream_registration",
+        "test_all_c08_save_io_write_stream_input_evidence_is_exact",
+        "test_save_io_write_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_write_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIoWriteStreamProof"
+    },
+    "source_save_io_write_stream_state_result.version": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_stream_state",
+      "godot_symbol": "source_save_io_write_stream_state_result.version",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(OutputStream, SaveOptions)",
+      "java_expr": "            stream.write(header);",
+      "rule": "Version written.",
+      "tests": [
+        "test_c08_save_io_write_stream_registration",
+        "test_all_c08_save_io_write_stream_input_evidence_is_exact",
+        "test_save_io_write_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_write_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIoWriteStreamProof"
+    },
+    "source_save_io_write_stream_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_stream_state",
+      "godot_symbol": "source_save_io_write_stream_state_result.error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(OutputStream, SaveOptions)",
+      "java_expr": "            Events.fire(new SaveWriteEvent());",
+      "rule": "Wrapped error descriptor; empty on success.",
+      "tests": [
+        "test_c08_save_io_write_stream_registration",
+        "test_all_c08_save_io_write_stream_input_evidence_is_exact",
+        "test_save_io_write_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_write_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIoWriteStreamProof"
+    },
+    "source_save_io_write_stream_state_result.cause": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_stream_state",
+      "godot_symbol": "source_save_io_write_stream_state_result.cause",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(OutputStream, SaveOptions)",
+      "java_expr": "            Events.fire(new SaveWriteEvent());",
+      "rule": "Original cause; empty on success.",
+      "tests": [
+        "test_c08_save_io_write_stream_registration",
+        "test_all_c08_save_io_write_stream_input_evidence_is_exact",
+        "test_save_io_write_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_write_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIoWriteStreamProof"
+    },
+    "source_save_io_write_stream_state_result.wrapped": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_stream_state",
+      "godot_symbol": "source_save_io_write_stream_state_result.wrapped",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(OutputStream, SaveOptions)",
+      "java_expr": "            Events.fire(new SaveWriteEvent());",
+      "rule": "RuntimeException on throw; empty on success.",
+      "tests": [
+        "test_c08_save_io_write_stream_registration",
+        "test_all_c08_save_io_write_stream_input_evidence_is_exact",
+        "test_save_io_write_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_write_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIoWriteStreamProof"
+    },
+    "source_save_io_write_stream_state_result.thrown": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_stream_state",
+      "godot_symbol": "source_save_io_write_stream_state_result.thrown",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(OutputStream, SaveOptions)",
+      "java_expr": "            Events.fire(new SaveWriteEvent());",
+      "rule": "True when a descriptor step throws.",
+      "tests": [
+        "test_c08_save_io_write_stream_registration",
+        "test_all_c08_save_io_write_stream_input_evidence_is_exact",
+        "test_save_io_write_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_write_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIoWriteStreamProof"
+    },
+    "source_save_io_write_stream_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_stream_state",
+      "godot_symbol": "source_save_io_write_stream_state_result.completed",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(OutputStream, SaveOptions)",
+      "java_expr": "            Events.fire(new SaveWriteEvent());",
+      "rule": "True when ver.write completes.",
+      "tests": [
+        "test_c08_save_io_write_stream_registration",
+        "test_all_c08_save_io_write_stream_input_evidence_is_exact",
+        "test_save_io_write_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_write_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIoWriteStreamProof"
+    },
+    "source_save_io_write_stream_state_result.stream_closed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_write_stream_state",
+      "godot_symbol": "source_save_io_write_stream_state_result.stream_closed",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.write(OutputStream, SaveOptions)",
+      "java_expr": "        try(DataOutputStream stream = new DataOutputStream(os)){",
+      "rule": "Try-with-resources always closes the DataOutputStream.",
+      "tests": [
+        "test_c08_save_io_write_stream_registration",
+        "test_all_c08_save_io_write_stream_input_evidence_is_exact",
+        "test_save_io_write_stream_state",
+        "test_reference_graph_and_actual_c08_save_io_write_stream"
+      ],
+      "runtime_proof": "/root/C08SaveIoWriteStreamProof"
+    },
+    "source_save_io_load_file_context_state_input.parent_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_file_context_state",
+      "godot_symbol": "source_save_io_load_file_context_state_input.parent_path",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(Fi, WorldContext)",
+      "java_expr": "            Fi backup = file.sibling(file.name() + \"-backup.\" + file.extension());",
+      "rule": "File parent descriptor for the backup sibling path.",
+      "tests": [
+        "test_c08_save_io_load_file_context_registration",
+        "test_all_c08_save_io_load_file_context_input_evidence_is_exact",
+        "test_save_io_load_file_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadFileContextProof"
+    },
+    "source_save_io_load_file_context_state_input.file_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_file_context_state",
+      "godot_symbol": "source_save_io_load_file_context_state_input.file_name",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(Fi, WorldContext)",
+      "java_expr": "            Fi backup = file.sibling(file.name() + \"-backup.\" + file.extension());",
+      "rule": "File name descriptor; backup is name + \"-backup.\" + extension.",
+      "tests": [
+        "test_c08_save_io_load_file_context_registration",
+        "test_all_c08_save_io_load_file_context_input_evidence_is_exact",
+        "test_save_io_load_file_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadFileContextProof"
+    },
+    "source_save_io_load_file_context_state_input.extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_file_context_state",
+      "godot_symbol": "source_save_io_load_file_context_state_input.extension",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(Fi, WorldContext)",
+      "java_expr": "            Fi backup = file.sibling(file.name() + \"-backup.\" + file.extension());",
+      "rule": "File extension descriptor.",
+      "tests": [
+        "test_c08_save_io_load_file_context_registration",
+        "test_all_c08_save_io_load_file_context_input_evidence_is_exact",
+        "test_save_io_load_file_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadFileContextProof"
+    },
+    "source_save_io_load_file_context_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_file_context_state",
+      "godot_symbol": "source_save_io_load_file_context_state_input.context",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(Fi, WorldContext)",
+      "java_expr": "            load(new InflaterInputStream(file.read(bufferSize)), context);",
+      "rule": "WorldContext descriptor passed to both loads.",
+      "tests": [
+        "test_c08_save_io_load_file_context_registration",
+        "test_all_c08_save_io_load_file_context_input_evidence_is_exact",
+        "test_save_io_load_file_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadFileContextProof"
+    },
+    "source_save_io_load_file_context_state_input.load_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_file_context_state",
+      "godot_symbol": "source_save_io_load_file_context_state_input.load_throws",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(Fi, WorldContext)",
+      "java_expr": "        }catch(SaveException e){",
+      "rule": "Whether the primary load descriptor throws SaveException.",
+      "tests": [
+        "test_c08_save_io_load_file_context_registration",
+        "test_all_c08_save_io_load_file_context_input_evidence_is_exact",
+        "test_save_io_load_file_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadFileContextProof"
+    },
+    "source_save_io_load_file_context_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_file_context_state",
+      "godot_symbol": "source_save_io_load_file_context_state_input.error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(Fi, WorldContext)",
+      "java_expr": "        }catch(SaveException e){",
+      "rule": "Primary SaveException descriptor.",
+      "tests": [
+        "test_c08_save_io_load_file_context_registration",
+        "test_all_c08_save_io_load_file_context_input_evidence_is_exact",
+        "test_save_io_load_file_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadFileContextProof"
+    },
+    "source_save_io_load_file_context_state_input.cause": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_file_context_state",
+      "godot_symbol": "source_save_io_load_file_context_state_input.cause",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(Fi, WorldContext)",
+      "java_expr": "                throw new SaveException(e.getCause());",
+      "rule": "e.getCause() descriptor; becomes the rethrown error when no backup.",
+      "tests": [
+        "test_c08_save_io_load_file_context_registration",
+        "test_all_c08_save_io_load_file_context_input_evidence_is_exact",
+        "test_save_io_load_file_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadFileContextProof"
+    },
+    "source_save_io_load_file_context_state_input.backup_exists": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_file_context_state",
+      "godot_symbol": "source_save_io_load_file_context_state_input.backup_exists",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(Fi, WorldContext)",
+      "java_expr": "            if(backup.exists()){",
+      "rule": "Whether the backup sibling exists.",
+      "tests": [
+        "test_c08_save_io_load_file_context_registration",
+        "test_all_c08_save_io_load_file_context_input_evidence_is_exact",
+        "test_save_io_load_file_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadFileContextProof"
+    },
+    "source_save_io_load_file_context_state_input.backup_load_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_file_context_state",
+      "godot_symbol": "source_save_io_load_file_context_state_input.backup_load_throws",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(Fi, WorldContext)",
+      "java_expr": "                load(new InflaterInputStream(backup.read(bufferSize)), context);",
+      "rule": "Whether the backup load descriptor throws.",
+      "tests": [
+        "test_c08_save_io_load_file_context_registration",
+        "test_all_c08_save_io_load_file_context_input_evidence_is_exact",
+        "test_save_io_load_file_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadFileContextProof"
+    },
+    "source_save_io_load_file_context_state_input.backup_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_file_context_state",
+      "godot_symbol": "source_save_io_load_file_context_state_input.backup_error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(Fi, WorldContext)",
+      "java_expr": "                load(new InflaterInputStream(backup.read(bufferSize)), context);",
+      "rule": "Backup load error descriptor, propagated unwrapped.",
+      "tests": [
+        "test_c08_save_io_load_file_context_registration",
+        "test_all_c08_save_io_load_file_context_input_evidence_is_exact",
+        "test_save_io_load_file_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadFileContextProof"
+    },
+    "source_save_io_load_file_context_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_file_context_state",
+      "godot_symbol": "source_save_io_load_file_context_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(Fi, WorldContext)",
+      "java_expr": "            load(new InflaterInputStream(file.read(bufferSize)), context);",
+      "rule": "Load/log/backup descriptor ops in Java order.",
+      "tests": [
+        "test_c08_save_io_load_file_context_registration",
+        "test_all_c08_save_io_load_file_context_input_evidence_is_exact",
+        "test_save_io_load_file_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadFileContextProof"
+    },
+    "source_save_io_load_file_context_state_result.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_file_context_state",
+      "godot_symbol": "source_save_io_load_file_context_state_result.file",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(Fi, WorldContext)",
+      "java_expr": "            load(new InflaterInputStream(file.read(bufferSize)), context);",
+      "rule": "Primary file path descriptor.",
+      "tests": [
+        "test_c08_save_io_load_file_context_registration",
+        "test_all_c08_save_io_load_file_context_input_evidence_is_exact",
+        "test_save_io_load_file_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadFileContextProof"
+    },
+    "source_save_io_load_file_context_state_result.backup_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_file_context_state",
+      "godot_symbol": "source_save_io_load_file_context_state_result.backup_file",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(Fi, WorldContext)",
+      "java_expr": "            Fi backup = file.sibling(file.name() + \"-backup.\" + file.extension());",
+      "rule": "Backup sibling path built in GD.",
+      "tests": [
+        "test_c08_save_io_load_file_context_registration",
+        "test_all_c08_save_io_load_file_context_input_evidence_is_exact",
+        "test_save_io_load_file_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadFileContextProof"
+    },
+    "source_save_io_load_file_context_state_result.used_backup": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_file_context_state",
+      "godot_symbol": "source_save_io_load_file_context_state_result.used_backup",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(Fi, WorldContext)",
+      "java_expr": "            if(backup.exists()){",
+      "rule": "True when the backup load runs.",
+      "tests": [
+        "test_c08_save_io_load_file_context_registration",
+        "test_all_c08_save_io_load_file_context_input_evidence_is_exact",
+        "test_save_io_load_file_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadFileContextProof"
+    },
+    "source_save_io_load_file_context_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_file_context_state",
+      "godot_symbol": "source_save_io_load_file_context_state_result.error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(Fi, WorldContext)",
+      "java_expr": "                throw new SaveException(e.getCause());",
+      "rule": "Final error descriptor; empty on success.",
+      "tests": [
+        "test_c08_save_io_load_file_context_registration",
+        "test_all_c08_save_io_load_file_context_input_evidence_is_exact",
+        "test_save_io_load_file_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadFileContextProof"
+    },
+    "source_save_io_load_file_context_state_result.cause": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_file_context_state",
+      "godot_symbol": "source_save_io_load_file_context_state_result.cause",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(Fi, WorldContext)",
+      "java_expr": "                throw new SaveException(e.getCause());",
+      "rule": "Cause descriptor on the no-backup rethrow.",
+      "tests": [
+        "test_c08_save_io_load_file_context_registration",
+        "test_all_c08_save_io_load_file_context_input_evidence_is_exact",
+        "test_save_io_load_file_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadFileContextProof"
+    },
+    "source_save_io_load_file_context_state_result.thrown": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_file_context_state",
+      "godot_symbol": "source_save_io_load_file_context_state_result.thrown",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(Fi, WorldContext)",
+      "java_expr": "        }catch(SaveException e){",
+      "rule": "True when an error propagates.",
+      "tests": [
+        "test_c08_save_io_load_file_context_registration",
+        "test_all_c08_save_io_load_file_context_input_evidence_is_exact",
+        "test_save_io_load_file_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadFileContextProof"
+    },
+    "source_save_io_load_file_context_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_file_context_state",
+      "godot_symbol": "source_save_io_load_file_context_state_result.completed",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(Fi, WorldContext)",
+      "java_expr": "            load(new InflaterInputStream(file.read(bufferSize)), context);",
+      "rule": "True when a load completes.",
+      "tests": [
+        "test_c08_save_io_load_file_context_registration",
+        "test_all_c08_save_io_load_file_context_input_evidence_is_exact",
+        "test_save_io_load_file_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_file_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadFileContextProof"
+    },
+    "source_save_io_load_stream_context_state_input.version": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_stream_context_state",
+      "godot_symbol": "source_save_io_load_stream_context_state_input.version",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(InputStream, WorldContext)",
+      "java_expr": "    public static void load(InputStream is, WorldContext context) throws SaveException{",
+      "rule": "Version int descriptor read from the stream.",
+      "tests": [
+        "test_c08_save_io_load_stream_context_registration",
+        "test_all_c08_save_io_load_stream_context_input_evidence_is_exact",
+        "test_save_io_load_stream_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_stream_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadStreamContextProof"
+    },
+    "source_save_io_load_stream_context_state_input.version_known": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_stream_context_state",
+      "godot_symbol": "source_save_io_load_stream_context_state_input.version_known",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(InputStream, WorldContext)",
+      "java_expr": "    public static void load(InputStream is, WorldContext context) throws SaveException{",
+      "rule": "Whether versions.get(version) is non-null.",
+      "tests": [
+        "test_c08_save_io_load_stream_context_registration",
+        "test_all_c08_save_io_load_stream_context_input_evidence_is_exact",
+        "test_save_io_load_stream_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_stream_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadStreamContextProof"
+    },
+    "source_save_io_load_stream_context_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_stream_context_state",
+      "godot_symbol": "source_save_io_load_stream_context_state_input.context",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(InputStream, WorldContext)",
+      "java_expr": "            ver.read(stream, counter, context);",
+      "rule": "WorldContext descriptor passed to ver.read.",
+      "tests": [
+        "test_c08_save_io_load_stream_context_registration",
+        "test_all_c08_save_io_load_stream_context_input_evidence_is_exact",
+        "test_save_io_load_stream_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_stream_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadStreamContextProof"
+    },
+    "source_save_io_load_stream_context_state_input.context_is_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_stream_context_state",
+      "godot_symbol": "source_save_io_load_stream_context_state_input.context_is_map",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(InputStream, WorldContext)",
+      "java_expr": "            Events.fire(new SaveLoadEvent(context.isMap()));",
+      "rule": "context.isMap() descriptor for SaveLoadEvent.",
+      "tests": [
+        "test_c08_save_io_load_stream_context_registration",
+        "test_all_c08_save_io_load_stream_context_input_evidence_is_exact",
+        "test_save_io_load_stream_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_stream_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadStreamContextProof"
+    },
+    "source_save_io_load_stream_context_state_input.throws_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_stream_context_state",
+      "godot_symbol": "source_save_io_load_stream_context_state_input.throws_at",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(InputStream, WorldContext)",
+      "java_expr": "        try(CounterInputStream counter = new CounterInputStream(is); DataInputStream stream = new DataInputStream(counter)){",
+      "rule": "Which descriptor step throws: logic_reset/read_header/read_int/ver_read/fire, empty for success.",
+      "tests": [
+        "test_c08_save_io_load_stream_context_registration",
+        "test_all_c08_save_io_load_stream_context_input_evidence_is_exact",
+        "test_save_io_load_stream_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_stream_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadStreamContextProof"
+    },
+    "source_save_io_load_stream_context_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_stream_context_state",
+      "godot_symbol": "source_save_io_load_stream_context_state_input.error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(InputStream, WorldContext)",
+      "java_expr": "        try(CounterInputStream counter = new CounterInputStream(is); DataInputStream stream = new DataInputStream(counter)){",
+      "rule": "Cause descriptor preserved under the SaveException wrap.",
+      "tests": [
+        "test_c08_save_io_load_stream_context_registration",
+        "test_all_c08_save_io_load_stream_context_input_evidence_is_exact",
+        "test_save_io_load_stream_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_stream_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadStreamContextProof"
+    },
+    "source_save_io_load_stream_context_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_stream_context_state",
+      "godot_symbol": "source_save_io_load_stream_context_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(InputStream, WorldContext)",
+      "java_expr": "            logic.reset();",
+      "rule": "Load descriptor ops in Java order, finally and closes last.",
+      "tests": [
+        "test_c08_save_io_load_stream_context_registration",
+        "test_all_c08_save_io_load_stream_context_input_evidence_is_exact",
+        "test_save_io_load_stream_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_stream_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadStreamContextProof"
+    },
+    "source_save_io_load_stream_context_state_result.version": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_stream_context_state",
+      "godot_symbol": "source_save_io_load_stream_context_state_result.version",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(InputStream, WorldContext)",
+      "java_expr": "    public static void load(InputStream is, WorldContext context) throws SaveException{",
+      "rule": "Version read.",
+      "tests": [
+        "test_c08_save_io_load_stream_context_registration",
+        "test_all_c08_save_io_load_stream_context_input_evidence_is_exact",
+        "test_save_io_load_stream_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_stream_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadStreamContextProof"
+    },
+    "source_save_io_load_stream_context_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_stream_context_state",
+      "godot_symbol": "source_save_io_load_stream_context_state_result.error",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(InputStream, WorldContext)",
+      "java_expr": "        try(CounterInputStream counter = new CounterInputStream(is); DataInputStream stream = new DataInputStream(counter)){",
+      "rule": "Wrapped error descriptor; empty on success.",
+      "tests": [
+        "test_c08_save_io_load_stream_context_registration",
+        "test_all_c08_save_io_load_stream_context_input_evidence_is_exact",
+        "test_save_io_load_stream_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_stream_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadStreamContextProof"
+    },
+    "source_save_io_load_stream_context_state_result.cause": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_stream_context_state",
+      "godot_symbol": "source_save_io_load_stream_context_state_result.cause",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(InputStream, WorldContext)",
+      "java_expr": "        try(CounterInputStream counter = new CounterInputStream(is); DataInputStream stream = new DataInputStream(counter)){",
+      "rule": "Original cause; empty on success.",
+      "tests": [
+        "test_c08_save_io_load_stream_context_registration",
+        "test_all_c08_save_io_load_stream_context_input_evidence_is_exact",
+        "test_save_io_load_stream_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_stream_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadStreamContextProof"
+    },
+    "source_save_io_load_stream_context_state_result.wrapped": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_stream_context_state",
+      "godot_symbol": "source_save_io_load_stream_context_state_result.wrapped",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(InputStream, WorldContext)",
+      "java_expr": "        try(CounterInputStream counter = new CounterInputStream(is); DataInputStream stream = new DataInputStream(counter)){",
+      "rule": "SaveException on throw; empty on success.",
+      "tests": [
+        "test_c08_save_io_load_stream_context_registration",
+        "test_all_c08_save_io_load_stream_context_input_evidence_is_exact",
+        "test_save_io_load_stream_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_stream_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadStreamContextProof"
+    },
+    "source_save_io_load_stream_context_state_result.thrown": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_stream_context_state",
+      "godot_symbol": "source_save_io_load_stream_context_state_result.thrown",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(InputStream, WorldContext)",
+      "java_expr": "        try(CounterInputStream counter = new CounterInputStream(is); DataInputStream stream = new DataInputStream(counter)){",
+      "rule": "True when a step throws or the version is unknown.",
+      "tests": [
+        "test_c08_save_io_load_stream_context_registration",
+        "test_all_c08_save_io_load_stream_context_input_evidence_is_exact",
+        "test_save_io_load_stream_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_stream_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadStreamContextProof"
+    },
+    "source_save_io_load_stream_context_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_stream_context_state",
+      "godot_symbol": "source_save_io_load_stream_context_state_result.completed",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(InputStream, WorldContext)",
+      "java_expr": "            Events.fire(new SaveLoadEvent(context.isMap()));",
+      "rule": "True when SaveLoadEvent fires.",
+      "tests": [
+        "test_c08_save_io_load_stream_context_registration",
+        "test_all_c08_save_io_load_stream_context_input_evidence_is_exact",
+        "test_save_io_load_stream_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_stream_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadStreamContextProof"
+    },
+    "source_save_io_load_stream_context_state_result.generating": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_stream_context_state",
+      "godot_symbol": "source_save_io_load_stream_context_state_result.generating",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(InputStream, WorldContext)",
+      "java_expr": "            world.setGenerating(false);",
+      "rule": "Finally always setGenerating(false).",
+      "tests": [
+        "test_c08_save_io_load_stream_context_registration",
+        "test_all_c08_save_io_load_stream_context_input_evidence_is_exact",
+        "test_save_io_load_stream_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_stream_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadStreamContextProof"
+    },
+    "source_save_io_load_stream_context_state_result.mapper_cleared": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_io_load_stream_context_state",
+      "godot_symbol": "source_save_io_load_stream_context_state_result.mapper_cleared",
+      "java_source": "core/src/mindustry/io/SaveIO.java",
+      "java_method": "SaveIO.load(InputStream, WorldContext)",
+      "java_expr": "            world.setGenerating(false);",
+      "rule": "Finally always clears the temporary mapper.",
+      "tests": [
+        "test_c08_save_io_load_stream_context_registration",
+        "test_all_c08_save_io_load_stream_context_input_evidence_is_exact",
+        "test_save_io_load_stream_context_state",
+        "test_reference_graph_and_actual_c08_save_io_load_stream_context"
+      ],
+      "runtime_proof": "/root/C08SaveIoLoadStreamContextProof"
+    },
+    "source_save_version_write_meta_state_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.tags",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "        if(tags != null) result.putAll(tags);",
+      "rule": "StringMap tags descriptor; null means empty result start.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.is_campaign": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.is_campaign",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "        if(state.isCampaign()){",
+      "rule": "state.isCampaign() descriptor.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.tech_nodes": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.tech_nodes",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            node.save();",
+      "rule": "TechTree.all node name descriptors, saved in order.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.saved_millis": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.saved_millis",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"saved\", Time.millis(),",
+      "rule": "Time.millis() descriptor.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.headless",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"playtime\", headless ? 0 : control.saves.getTotalPlaytime(),",
+      "rule": "headless descriptor for playtime/controlGroups/controlledType.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.total_playtime": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.total_playtime",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"playtime\", headless ? 0 : control.saves.getTotalPlaytime(),",
+      "rule": "control.saves.getTotalPlaytime() descriptor.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.build": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.build",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"build\", Version.build,",
+      "rule": "Version.build descriptor.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.map_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.map_name",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"mapname\", state.map.name(),",
+      "rule": "state.map.name() descriptor.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.wave",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"wave\", state.wave,",
+      "rule": "state.wave descriptor.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.tick": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.tick",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"tick\", state.tick,",
+      "rule": "state.tick descriptor; Java float stringification in GD.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.wavetime": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.wavetime",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"wavetime\", state.wavetime,",
+      "rule": "state.wavetime descriptor; Java float stringification in GD.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.stats_json": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.stats_json",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"stats\", JsonIO.write(state.stats),",
+      "rule": "JsonIO.write(state.stats) callee-result descriptor.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.rules_json": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.rules_json",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"rules\", JsonIO.write(state.rules),",
+      "rule": "JsonIO.write(state.rules) callee-result descriptor.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.sector_preset": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.sector_preset",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"sectorPreset\", state.rules.sector != null && state.rules.sector.preset != null ? state.rules.sector.preset.name : \"\", //empty string is a placeholder for null (null is possible but may be finicky)",
+      "rule": "Sector preset name descriptor; null becomes empty string.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.locales_json": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.locales_json",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"locales\", JsonIO.write(state.mapLocales),",
+      "rule": "JsonIO.write(state.mapLocales) callee-result descriptor.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.mods_json": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.mods_json",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"mods\", JsonIO.write(mods.getModStrings().toArray(String.class)),",
+      "rule": "JsonIO.write(mod strings) callee-result descriptor.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.control_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.control_present",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"controlGroups\", headless || control == null ? \"null\" : JsonIO.write(control.input.controlGroups),",
+      "rule": "Whether control is non-null.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.control_groups_json": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.control_groups_json",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"controlGroups\", headless || control == null ? \"null\" : JsonIO.write(control.input.controlGroups),",
+      "rule": "JsonIO.write(controlGroups) callee-result descriptor.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.width",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"width\", world.width(),",
+      "rule": "world.width() descriptor.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.height",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"height\", world.height(),",
+      "rule": "world.height() descriptor.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.viewpos": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.viewpos",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"viewpos\", Tmp.v1.set(player == null ? Vec2.ZERO : player).toString(),",
+      "rule": "Tmp.v1 viewpos toString callee-result descriptor.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.controlled_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.controlled_type",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"controlledType\", headless || control.input.controlledType == null ? \"null\" : control.input.controlledType.name,",
+      "rule": "controlledType name descriptor; null becomes \"null\".",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.cores_empty": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.cores_empty",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"nocores\", state.rules.defaultTeam.cores().isEmpty(),",
+      "rule": "defaultTeam cores isEmpty descriptor for nocores.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.player_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.player_present",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"playerteam\", player == null ? state.rules.defaultTeam.id : player.team().id,",
+      "rule": "Whether player is non-null.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.player_team_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.player_team_id",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"playerteam\", player == null ? state.rules.defaultTeam.id : player.team().id,",
+      "rule": "player.team().id descriptor.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.default_team_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.default_team_id",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"playerteam\", player == null ? state.rules.defaultTeam.id : player.team().id,",
+      "rule": "state.rules.defaultTeam.id descriptor.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_input.external_assets_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_input.external_assets_size",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"hasExternalAssets\", state.data.getAllExternalAssets().size > 0",
+      "rule": "getAllExternalAssets().size descriptor; hasExternalAssets is size > 0.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "        writeStringMap(stream, result.merge(StringMap.of(",
+      "rule": "Campaign/node_save/write_string_map descriptor ops in Java order.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_result.result",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "        StringMap result = new StringMap();",
+      "rule": "Merged StringMap descriptor; defaults overwrite tags.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_result.count",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "        writeStringMap(stream, result.merge(StringMap.of(",
+      "rule": "Merged entry count.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_result.error",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"controlledType\", headless || control.input.controlledType == null ? \"null\" : control.input.controlledType.name,",
+      "rule": "NullPointerException descriptor on non-headless no-control; empty otherwise.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_result.thrown": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_result.thrown",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "            \"controlledType\", headless || control.input.controlledType == null ? \"null\" : control.input.controlledType.name,",
+      "rule": "True on the controlledType null dereference.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_save_version_write_meta_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_meta_state",
+      "godot_symbol": "source_save_version_write_meta_state_result.completed",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMeta(DataOutput, StringMap)",
+      "java_expr": "        writeStringMap(stream, result.merge(StringMap.of(",
+      "rule": "True when write_string_map runs.",
+      "tests": [
+        "test_c08_save_version_write_meta_registration",
+        "test_all_c08_save_version_write_meta_input_evidence_is_exact",
+        "test_save_version_write_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_write_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
     }
   },
   "version": 1
