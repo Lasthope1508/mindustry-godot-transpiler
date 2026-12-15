@@ -139283,6 +139283,253 @@
       ],
       "runtime_proof": "/root/C08BasicGeneratorDecorationProof",
       "rule": "Source-backed BasicGenerator.decoration(float) state."
+    },
+    "SourcePlanetGeneratorState.source_erekir_planet_generator_get_height_state": {
+      "status": "active",
+      "source_slice": "N2787",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "source_method": "ErekirPlanetGenerator.getHeight(Vec3)",
+      "params": [
+        {
+          "name": "raw_height",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_get_height_input.raw_height"
+        },
+        {
+          "name": "height_pow",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_get_height_input.height_pow"
+        },
+        {
+          "name": "height_mult",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_get_height_input.height_mult"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "height"
+      ],
+      "tests": [
+        "test_c08_erekir_planet_generator_get_height_registration",
+        "test_all_c08_erekir_planet_generator_get_height_input_evidence_is_exact",
+        "test_erekir_planet_generator_get_height_state",
+        "test_reference_graph_and_actual_c08_erekir_planet_generator_get_height"
+      ],
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorGetHeightProof",
+      "rule": "Source-backed ErekirPlanetGenerator.getHeight(Vec3) state."
+    },
+    "SourcePlanetGeneratorState.source_erekir_planet_generator_get_color_state": {
+      "status": "active",
+      "source_slice": "N2787",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "source_method": "ErekirPlanetGenerator.getColor(Vec3, Color)",
+      "params": [
+        {
+          "name": "block",
+          "type": "String",
+          "schema": "source_erekir_planet_generator_get_color_input.block"
+        },
+        {
+          "name": "map_color",
+          "type": "Color",
+          "schema": "source_erekir_planet_generator_get_color_input.map_color"
+        },
+        {
+          "name": "albedo",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_get_color_input.albedo"
+        },
+        {
+          "name": "crystal_map_color",
+          "type": "Color",
+          "schema": "source_erekir_planet_generator_get_color_input.crystal_map_color"
+        },
+        {
+          "name": "crystal_albedo",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_get_color_input.crystal_albedo"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "color",
+        "swapped"
+      ],
+      "tests": [
+        "test_c08_erekir_planet_generator_get_color_registration",
+        "test_all_c08_erekir_planet_generator_get_color_input_evidence_is_exact",
+        "test_erekir_planet_generator_get_color_state",
+        "test_reference_graph_and_actual_c08_erekir_planet_generator_get_color"
+      ],
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorGetColorProof",
+      "rule": "Source-backed ErekirPlanetGenerator.getColor(Vec3, Color) state."
+    },
+    "SourcePlanetGeneratorState.source_erekir_planet_generator_raw_height_state": {
+      "status": "active",
+      "source_slice": "N2787",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "source_method": "ErekirPlanetGenerator.rawHeight(Vec3)",
+      "params": [
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_erekir_planet_generator_raw_height_input.seed"
+        },
+        {
+          "name": "octaves",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_raw_height_input.octaves"
+        },
+        {
+          "name": "persistence",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_raw_height_input.persistence"
+        },
+        {
+          "name": "height_scl",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_raw_height_input.height_scl"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_erekir_planet_generator_raw_height_input.position"
+        },
+        {
+          "name": "noise_result",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_raw_height_input.noise_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "height",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_erekir_planet_generator_raw_height_registration",
+        "test_all_c08_erekir_planet_generator_raw_height_input_evidence_is_exact",
+        "test_erekir_planet_generator_raw_height_state",
+        "test_reference_graph_and_actual_c08_erekir_planet_generator_raw_height"
+      ],
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorRawHeightProof",
+      "rule": "Source-backed ErekirPlanetGenerator.rawHeight(Vec3) state."
+    },
+    "SourcePlanetGeneratorState.source_erekir_planet_generator_raw_temp_state": {
+      "status": "active",
+      "source_slice": "N2787",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "source_method": "ErekirPlanetGenerator.rawTemp(Vec3)",
+      "params": [
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_erekir_planet_generator_raw_temp_input.seed"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_erekir_planet_generator_raw_temp_input.position"
+        },
+        {
+          "name": "noise_result",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_raw_temp_input.noise_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "temp",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_erekir_planet_generator_raw_temp_registration",
+        "test_all_c08_erekir_planet_generator_raw_temp_input_evidence_is_exact",
+        "test_erekir_planet_generator_raw_temp_state",
+        "test_reference_graph_and_actual_c08_erekir_planet_generator_raw_temp"
+      ],
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorRawTempProof",
+      "rule": "Source-backed ErekirPlanetGenerator.rawTemp(Vec3) state."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_planet_generator_on_sector_lost_state": {
+      "status": "active",
+      "source_slice": "N2787",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.onSectorLost(Sector)",
+      "params": [
+        {
+          "name": "sector",
+          "type": "Variant",
+          "schema": "source_serpulo_planet_generator_on_sector_lost_input.sector"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "sector"
+      ],
+      "tests": [
+        "test_c08_serpulo_planet_generator_on_sector_lost_registration",
+        "test_all_c08_serpulo_planet_generator_on_sector_lost_input_evidence_is_exact",
+        "test_serpulo_planet_generator_on_sector_lost_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_on_sector_lost"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorOnSectorLostProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.onSectorLost(Sector) state."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_planet_generator_post_generate_state": {
+      "status": "active",
+      "source_slice": "N2787",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.postGenerate(Tiles)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Variant",
+          "schema": "source_serpulo_planet_generator_post_generate_input.tiles"
+        },
+        {
+          "name": "has_enemy_base",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_post_generate_input.has_enemy_base"
+        },
+        {
+          "name": "ground_spawns",
+          "type": "int",
+          "schema": "source_serpulo_planet_generator_post_generate_input.ground_spawns"
+        },
+        {
+          "name": "threat",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_post_generate_input.threat"
+        },
+        {
+          "name": "sector_id",
+          "type": "int",
+          "schema": "source_serpulo_planet_generator_post_generate_input.sector_id"
+        },
+        {
+          "name": "attack_mode",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_post_generate_input.attack_mode"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tiles",
+        "ops",
+        "spawns_set"
+      ],
+      "tests": [
+        "test_c08_serpulo_planet_generator_post_generate_registration",
+        "test_all_c08_serpulo_planet_generator_post_generate_input_evidence_is_exact",
+        "test_serpulo_planet_generator_post_generate_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_post_generate"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorPostGenerateProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.postGenerate(Tiles) state."
     }
   },
   "policy": {

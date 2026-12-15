@@ -357894,6 +357894,484 @@
       },
       "runtime_proof": "/root/C08BasicGeneratorDecorationProof",
       "rule": "Source-backed BasicGenerator.decoration(float) state."
+    },
+    "source_erekir_planet_generator_get_height_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_erekir_planet_generator_get_height_state",
+      "source_slice": "N2787",
+      "keys": {
+        "raw_height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        return Mathf.pow(rawHeight(position), heightPow) * heightMult;",
+          "rule": "Precomputed rawHeight(position) value; the Simplex body is not ported.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_height_state"
+          ]
+        },
+        "height_pow": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "    public float heightScl = 0.9f, octaves = 8, persistence = 0.7f, heightPow = 3f, heightMult = 1.6f;",
+          "rule": "heightPow field value (Java default 3f).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_height_state"
+          ]
+        },
+        "height_mult": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "    public float heightScl = 0.9f, octaves = 8, persistence = 0.7f, heightPow = 3f, heightMult = 1.6f;",
+          "rule": "heightMult field value (Java default 1.6f).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_height_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorGetHeightProof",
+      "rule": "Source-backed ErekirPlanetGenerator.getHeight(Vec3) state."
+    },
+    "source_erekir_planet_generator_get_height_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_erekir_planet_generator_get_height_state",
+      "source_slice": "N2787",
+      "keys": {
+        "height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        return Mathf.pow(rawHeight(position), heightPow) * heightMult;",
+          "rule": "pow(raw_height, height_pow) * height_mult computed in GD.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_height_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorGetHeightProof",
+      "rule": "Source-backed ErekirPlanetGenerator.getHeight(Vec3) state."
+    },
+    "source_erekir_planet_generator_get_color_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_erekir_planet_generator_get_color_state",
+      "source_slice": "N2787",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        Block block = getBlock(position);",
+          "rule": "Precomputed getBlock(position) block name; getBlock body not ported here.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_color_state"
+          ]
+        },
+        "map_color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        out.set(block.mapColor).a(1f - block.albedo);",
+          "rule": "block.mapColor precomputed.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_color_state"
+          ]
+        },
+        "albedo": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        out.set(block.mapColor).a(1f - block.albedo);",
+          "rule": "block.albedo precomputed.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_color_state"
+          ]
+        },
+        "crystal_map_color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        if(block == Blocks.crystallineStone) block = Blocks.crystalFloor;",
+          "rule": "Blocks.crystalFloor.mapColor, used after the crystalline-stone swap.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_color_state"
+          ]
+        },
+        "crystal_albedo": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        if(block == Blocks.crystallineStone) block = Blocks.crystalFloor;",
+          "rule": "Blocks.crystalFloor.albedo, used after the swap.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorGetColorProof",
+      "rule": "Source-backed ErekirPlanetGenerator.getColor(Vec3, Color) state."
+    },
+    "source_erekir_planet_generator_get_color_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_erekir_planet_generator_get_color_state",
+      "source_slice": "N2787",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        if(block == Blocks.crystallineStone) block = Blocks.crystalFloor;",
+          "rule": "Effective block name after the crystalline-stone to crystal-floor swap.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_color_state"
+          ]
+        },
+        "color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        out.set(block.mapColor).a(1f - block.albedo);",
+          "rule": "Out color: mapColor rgb with alpha 1 - albedo, whole-Color value.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_color_state"
+          ]
+        },
+        "swapped": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        if(block == Blocks.crystallineStone) block = Blocks.crystalFloor;",
+          "rule": "True only for crystalline-stone.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorGetColorProof",
+      "rule": "Source-backed ErekirPlanetGenerator.getColor(Vec3, Color) state."
+    },
+    "source_erekir_planet_generator_raw_height_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_erekir_planet_generator_raw_height_state",
+      "source_slice": "N2787",
+      "keys": {
+        "seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        return Simplex.noise3d(seed, octaves, persistence, 1f/heightScl, 10f + position.x, 10f + position.y, 10f + position.z);",
+          "rule": "Generator seed field.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_raw_height_state"
+          ]
+        },
+        "octaves": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "    public float heightScl = 0.9f, octaves = 8, persistence = 0.7f, heightPow = 3f, heightMult = 1.6f;",
+          "rule": "octaves field value (Java default 8).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_raw_height_state"
+          ]
+        },
+        "persistence": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "    public float heightScl = 0.9f, octaves = 8, persistence = 0.7f, heightPow = 3f, heightMult = 1.6f;",
+          "rule": "persistence field value (Java default 0.7f).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_raw_height_state"
+          ]
+        },
+        "height_scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "    public float heightScl = 0.9f, octaves = 8, persistence = 0.7f, heightPow = 3f, heightMult = 1.6f;",
+          "rule": "heightScl field value (Java default 0.9f); GD computes 1/height_scl.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_raw_height_state"
+          ]
+        },
+        "position": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        return Simplex.noise3d(seed, octaves, persistence, 1f/heightScl, 10f + position.x, 10f + position.y, 10f + position.z);",
+          "rule": "Sphere position; GD adds the 10f offset per component.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_raw_height_state"
+          ]
+        },
+        "noise_result": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        return Simplex.noise3d(seed, octaves, persistence, 1f/heightScl, 10f + position.x, 10f + position.y, 10f + position.z);",
+          "rule": "Precomputed Simplex.noise3d result; bit-exact body not ported.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_raw_height_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorRawHeightProof",
+      "rule": "Source-backed ErekirPlanetGenerator.rawHeight(Vec3) state."
+    },
+    "source_erekir_planet_generator_raw_height_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_erekir_planet_generator_raw_height_state",
+      "source_slice": "N2787",
+      "keys": {
+        "height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        return Simplex.noise3d(seed, octaves, persistence, 1f/heightScl, 10f + position.x, 10f + position.y, 10f + position.z);",
+          "rule": "The precomputed noise value returned unchanged.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_raw_height_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        return Simplex.noise3d(seed, octaves, persistence, 1f/heightScl, 10f + position.x, 10f + position.y, 10f + position.z);",
+          "rule": "One simplex_noise3d descriptor op with GD-computed scale and offsets.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_raw_height_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorRawHeightProof",
+      "rule": "Source-backed ErekirPlanetGenerator.rawHeight(Vec3) state."
+    },
+    "source_erekir_planet_generator_raw_temp_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_erekir_planet_generator_raw_temp_state",
+      "source_slice": "N2787",
+      "keys": {
+        "seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        return position.dst(0, 0, 1)*2.2f - Simplex.noise3d(seed, 8, 0.54f, 1.4f, 10f + position.x, 10f + position.y, 10f + position.z) * 2.9f;",
+          "rule": "Generator seed field.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_raw_temp_state"
+          ]
+        },
+        "position": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        return position.dst(0, 0, 1)*2.2f - Simplex.noise3d(seed, 8, 0.54f, 1.4f, 10f + position.x, 10f + position.y, 10f + position.z) * 2.9f;",
+          "rule": "Sphere position; GD computes dst to (0,0,1) and the +10 offsets.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_raw_temp_state"
+          ]
+        },
+        "noise_result": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        return position.dst(0, 0, 1)*2.2f - Simplex.noise3d(seed, 8, 0.54f, 1.4f, 10f + position.x, 10f + position.y, 10f + position.z) * 2.9f;",
+          "rule": "Precomputed Simplex.noise3d(seed, 8, 0.54f, 1.4f, ...) result.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_raw_temp_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorRawTempProof",
+      "rule": "Source-backed ErekirPlanetGenerator.rawTemp(Vec3) state."
+    },
+    "source_erekir_planet_generator_raw_temp_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_erekir_planet_generator_raw_temp_state",
+      "source_slice": "N2787",
+      "keys": {
+        "temp": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        return position.dst(0, 0, 1)*2.2f - Simplex.noise3d(seed, 8, 0.54f, 1.4f, 10f + position.x, 10f + position.y, 10f + position.z) * 2.9f;",
+          "rule": "dst*2.2 - noise*2.9 computed in GD.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_raw_temp_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        return position.dst(0, 0, 1)*2.2f - Simplex.noise3d(seed, 8, 0.54f, 1.4f, 10f + position.x, 10f + position.y, 10f + position.z) * 2.9f;",
+          "rule": "One simplex_noise3d descriptor op with the literal 8/0.54/1.4 params.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_raw_temp_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorRawTempProof",
+      "rule": "Source-backed ErekirPlanetGenerator.rawTemp(Vec3) state."
+    },
+    "source_serpulo_planet_generator_on_sector_lost_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_on_sector_lost_state",
+      "source_slice": "N2787",
+      "keys": {
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "    public void onSectorLost(Sector sector){",
+          "rule": "Sector identity passthrough, null included; frame never dereferences it.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_on_sector_lost_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorOnSectorLostProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.onSectorLost(Sector) state."
+    },
+    "source_serpulo_planet_generator_on_sector_lost_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_on_sector_lost_state",
+      "source_slice": "N2787",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        sector.planet.reloadMeshAsync();",
+          "rule": "One reload_mesh_async descriptor op; body line already owned by N2757, not re-extracted.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_on_sector_lost_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "    public void onSectorLost(Sector sector){",
+          "rule": "Sector identity returned unchanged.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_on_sector_lost_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorOnSectorLostProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.onSectorLost(Sector) state."
+    },
+    "source_serpulo_planet_generator_post_generate_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_post_generate_state",
+      "source_slice": "N2787",
+      "keys": {
+        "tiles": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "    public void postGenerate(Tiles tiles){",
+          "rule": "Tiles identity passthrough; the Java body never reads the parameter.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_post_generate_state"
+          ]
+        },
+        "has_enemy_base": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        if(sector.hasEnemyBase()){",
+          "rule": "sector.hasEnemyBase() precomputed; gate line already owned by N2704, not re-extracted.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_post_generate_state"
+          ]
+        },
+        "ground_spawns": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "            if(spawner.countGroundSpawns() == 0){",
+          "rule": "spawner.countGroundSpawns() precomputed, read only inside the enemy-base branch.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_post_generate_state"
+          ]
+        },
+        "threat": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "                state.rules.spawns = Waves.generate(sector.threat, new Rand(sector.id), state.rules.attackMode, true, false);",
+          "rule": "sector.threat for Waves.generate.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_post_generate_state"
+          ]
+        },
+        "sector_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "                state.rules.spawns = Waves.generate(sector.threat, new Rand(sector.id), state.rules.attackMode, true, false);",
+          "rule": "sector.id, the Rand seed.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_post_generate_state"
+          ]
+        },
+        "attack_mode": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "                state.rules.spawns = Waves.generate(sector.threat, new Rand(sector.id), state.rules.attackMode, true, false);",
+          "rule": "state.rules.attackMode precomputed.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_post_generate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorPostGenerateProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.postGenerate(Tiles) state."
+    },
+    "source_serpulo_planet_generator_post_generate_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_planet_generator_post_generate_state",
+      "source_slice": "N2787",
+      "keys": {
+        "tiles": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "    public void postGenerate(Tiles tiles){",
+          "rule": "Tiles identity returned unchanged.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_post_generate_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "            basegen.postGenerate();",
+          "rule": "Ordered descriptor ops: basegen_post_generate, then waves_generate when ground spawns are zero.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_post_generate_state"
+          ]
+        },
+        "spawns_set": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "                state.rules.spawns = Waves.generate(sector.threat, new Rand(sector.id), state.rules.attackMode, true, false);",
+          "rule": "True only when enemy base present and ground spawns zero.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_planet_generator_post_generate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorPostGenerateProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.postGenerate(Tiles) state."
     }
   },
   "version": 1

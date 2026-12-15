@@ -316,6 +316,24 @@ static func source_planet_generator_get_sector_size_state(sector_rect_radius: fl
 static func source_asteroid_generator_get_sector_size_state() -> Dictionary:
 	return {"sector_size": 500}
 
+# ErekirPlanetGenerator.getHeight (N2787,
+# ErekirPlanetGenerator.java:37-39): pow/mult
+# arithmetic in GD from the precomputed raw
+# height. Before getColor (Java 42).
+static func source_erekir_planet_generator_get_height_state(raw_height: float, height_pow: float, height_mult: float) -> Dictionary:
+	return {"height": pow(raw_height, height_pow) * height_mult}
+
+# ErekirPlanetGenerator.getColor (N2787,
+# ErekirPlanetGenerator.java:42-49): the
+# crystalline swap runs before the map color
+# and albedo read; alpha is 1 - albedo.
+static func source_erekir_planet_generator_get_color_state(block: String, map_color: Color, albedo: float, crystal_map_color: Color, crystal_albedo: float) -> Dictionary:
+	var swapped: bool = block == "crystalline-stone"
+	var effective_block: String = "crystal-floor" if swapped else block
+	var effective_color: Color = crystal_map_color if swapped else map_color
+	var effective_albedo: float = crystal_albedo if swapped else albedo
+	return {"block": effective_block, "color": Color(effective_color.r, effective_color.g, effective_color.b, 1.0 - effective_albedo), "swapped": swapped}
+
 # ErekirPlanetGenerator.getSizeScl() (N2594, ErekirPlanetGenerator.java:52-54):
 #     public float getSizeScl(){
 #         return 2000 * 1.07f * 6f / 5f;
@@ -331,6 +349,28 @@ static func source_asteroid_generator_get_sector_size_state() -> Dictionary:
 # AsteroidGenerator in alphabetical class order.
 static func source_erekir_planet_generator_get_size_scl_state() -> Dictionary:
 	return {"size_scl": 2568.0}
+
+# ErekirPlanetGenerator.rawHeight (N2787,
+# ErekirPlanetGenerator.java:56-58): noise
+# descriptor; GD computes the inverse scale
+# and per-component offsets.
+static func source_erekir_planet_generator_raw_height_state(seed: int, octaves: float, persistence: float, height_scl: float, position: Vector3, noise_result: float) -> Dictionary:
+	return {"height": noise_result, "ops": [["simplex_noise3d", seed, octaves, persistence, 1.0 / height_scl, 10.0 + position.x, 10.0 + position.y, 10.0 + position.z]]}
+
+# ErekirPlanetGenerator.rawTemp (N2787,
+# ErekirPlanetGenerator.java:60-62): distance
+# to the pole times 2.2 minus precomputed
+# noise times 2.9, literal noise params.
+static func source_erekir_planet_generator_raw_temp_state(seed: int, position: Vector3, noise_result: float) -> Dictionary:
+	var temp: float = position.distance_to(Vector3(0, 0, 1)) * 2.2 - noise_result * 2.9
+	return {"temp": temp, "ops": [["simplex_noise3d", seed, 8, 0.54, 1.4, 10.0 + position.x, 10.0 + position.y, 10.0 + position.z]]}
+
+# SerpuloPlanetGenerator.onSectorLost (N2787,
+# SerpuloPlanetGenerator.java:77-79): sector
+# identity plus one mesh reload descriptor
+# op. Before beforeSaveWrite (Java 82).
+static func source_serpulo_planet_generator_on_sector_lost_state(sector: Variant) -> Dictionary:
+	return {"ops": [{"op": "reload_mesh_async"}], "sector": sector}
 
 # SerpuloPlanetGenerator.beforeSaveWrite(Sector) (N2757, SerpuloPlanetGenerator.java:82-84):
 # Frame: sector identity passthrough plus one
@@ -1063,3 +1103,18 @@ static func source_base_generator_overlaps_state(tiles: Dictionary, width: int, 
 # or quoted. Appended after the BaseGenerator family.
 static func source_blank_planet_generator_generate_state(tiles: Variant, sector: Variant, params: Variant, sector_id: int, seed_offset: int, base_seed: int) -> Dictionary:
 	return {"tiles": tiles, "sector": sector, "seed": sector_id + seed_offset + base_seed, "ops": [["tiles_fill", tiles], ["generate", tiles, params]]}
+
+# SerpuloPlanetGenerator.postGenerate (N2787,
+# SerpuloPlanetGenerator.java:745-754): enemy
+# base gate, base generator op first, waves
+# descriptor only at exactly zero ground
+# spawns. Appended at end of file.
+static func source_serpulo_planet_generator_post_generate_state(tiles: Variant, has_enemy_base: bool, ground_spawns: int, threat: float, sector_id: int, attack_mode: bool) -> Dictionary:
+	var ops: Array = []
+	var spawns_set: bool = false
+	if has_enemy_base:
+		ops.append(["basegen_post_generate"])
+		if ground_spawns == 0:
+			ops.append(["waves_generate", threat, sector_id, attack_mode, true, false])
+			spawns_set = true
+	return {"tiles": tiles, "ops": ops, "spawns_set": spawns_set}
