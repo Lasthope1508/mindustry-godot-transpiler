@@ -174,6 +174,47 @@ static func source_maps_load_internal_map_state(map_name: String, map_extension:
 		return {"file": file, "map": null, "ops": ops, "thrown": true, "wrapped": "RuntimeException", "cause": error, "added_to_list": false}
 	return {"file": file, "map": created_map, "ops": ops, "thrown": false, "wrapped": "", "cause": "", "added_to_list": false}
 
+# Maps.load() (N2803, Maps.java:132-179): file
+# descriptor; default maps load first (IOException
+# wrapped, later phases skipped), custom walk keeps
+# only the map extension case-insensitively and logs
+# per-file failures, workshop maps get the achievement
+# op before load plus workshop/steamid marks, mod
+# maps get the mod assigned; per-file throws in the
+# custom/workshop/mod phases are logged and skipped.
+# Between loadInternalMap (121) and reload (181).
+static func source_maps_load_all_state(default_names: Array, use_default_folder: bool, map_extension: String, default_throws_at: int, default_error: String, custom_files: Array, workshop_files: Array, mod_files: Array) -> Dictionary:
+	var ops: Array = []
+	var loaded: Array = []
+	for i in range(default_names.size()):
+		var file: String = ("maps/default/" if use_default_folder else "maps/") + str(default_names[i]) + "." + map_extension
+		ops.append(["load_map", file, false])
+		if i == default_throws_at:
+			return {"ops": ops, "loaded": loaded, "thrown": true, "wrapped": "RuntimeException", "cause": default_error}
+		loaded.append({"file": file, "custom": false, "workshop": false, "mod": null, "steamid": ""})
+	for entry in custom_files:
+		if str(entry.get("extension")).to_lower() == map_extension.to_lower():
+			ops.append(["load_map", entry.get("path"), true])
+			if entry.get("load_throws"):
+				ops.append(["log_err", "Failed to load custom map file '@'!", entry.get("path")])
+				ops.append(["log_err", entry.get("error")])
+			else:
+				loaded.append({"file": entry.get("path"), "custom": true, "workshop": false, "mod": null, "steamid": ""})
+	for entry in workshop_files:
+		ops.append(["achievement_complete", "downloadMapWorkshop"])
+		ops.append(["load_map", entry.get("path"), false])
+		if entry.get("load_throws"):
+			ops.append(["log_err", entry.get("error")])
+		else:
+			loaded.append({"file": entry.get("path"), "custom": false, "workshop": true, "mod": null, "steamid": entry.get("parent_name")})
+	for entry in mod_files:
+		ops.append(["load_map", entry.get("path"), false])
+		if entry.get("load_throws"):
+			ops.append(["log_err", entry.get("error")])
+		else:
+			loaded.append({"file": entry.get("path"), "custom": false, "workshop": false, "mod": entry.get("mod"), "steamid": ""})
+	return {"ops": ops, "loaded": loaded, "thrown": false, "wrapped": "", "cause": ""}
+
 # Maps.reload() (N2763, Maps.java:181-190): dispose
 # non-null textures in visited order (same descriptor
 # twice disposes once), clear the list, then load.
@@ -201,6 +242,88 @@ static func source_maps_reload_state(maps: Array) -> Dictionary:
 # embedAssets=true verbatim; heavy body not slotted.
 static func source_maps_save_map_state(base_tags: Dictionary, saved_map: Variant) -> Dictionary:
 	return {"map": saved_map, "embed_assets": true, "ops": [{"op": "save_map", "base_tags": base_tags, "embed_assets": true}]}
+
+# Maps.saveMap(ObjectMap, boolean) (N2803,
+# Maps.java:200-268): file descriptor; tags copied,
+# missing name throws unwrapped before any op, the
+# same-name map is disposed and removed and its file
+# reused (otherwise findFile), fog reset and writeMap
+# run before the headless-gated preview refresh
+# (teams IntSet dedupe, spawn count, preview unload,
+# generate, cache write, texture, async png write);
+# IOException wraps and the map is not added, while
+# the removed other stays removed. Between the
+# saveMap delegate (192) and importMap (271).
+static func source_maps_save_map_embed_state(base_tags: Dictionary, maps: Array, world_width: int, world_height: int, embed_assets: bool, headless: bool, tiles: Array, preview_file: String, preview_loaded: bool, map_extension: String, find_file_result: String, throws_at: String, error: String) -> Dictionary:
+	var tags: Dictionary = base_tags.duplicate()
+	var map_names: Array = []
+	for entry in maps:
+		map_names.append(entry.get("name"))
+	if not tags.has("name") or tags.get("name") == null:
+		return {"ops": [], "map": null, "map_names": map_names, "thrown": true, "wrapped": "IllegalArgumentException", "cause": "Can't save a map with no name. How did this happen?"}
+	var name: String = str(tags.get("name"))
+	var ops: Array = []
+	var file: String = ""
+	var other: Variant = null
+	for entry in maps:
+		if entry.get("name") == name:
+			other = entry
+			break
+	if other != null:
+		if other.get("texture") != null:
+			ops.append(["texture_dispose", name])
+		ops.append(["maps_remove", name])
+		map_names.erase(name)
+		file = str(other.get("file"))
+	else:
+		ops.append(["find_file", name])
+		file = find_file_result
+	var map: Dictionary = {"name": name, "file": file, "width": world_width, "height": world_height, "tags": tags, "custom": true, "teams": [], "spawns": 0, "texture": null}
+	ops.append(["fog_reset"])
+	ops.append(["write_map", file, embed_assets])
+	if throws_at == "write_map":
+		return {"ops": ops, "map": map, "map_names": map_names, "thrown": true, "wrapped": "RuntimeException", "cause": error}
+	if not headless:
+		var teams: Array = []
+		var spawns: int = 0
+		for tile in tiles:
+			if tile.get("is_core") and not (tile.get("team_id") in teams):
+				teams.append(tile.get("team_id"))
+			if tile.get("is_spawn"):
+				spawns += 1
+		map["teams"] = teams
+		map["spawns"] = spawns
+		if preview_loaded:
+			ops.append(["assets_unload", preview_file + "." + map_extension])
+		ops.append(["generate_preview"])
+		ops.append(["write_cache", name])
+		if throws_at == "write_cache":
+			return {"ops": ops, "map": map, "map_names": map_names, "thrown": true, "wrapped": "RuntimeException", "cause": error}
+		map["texture"] = "texture"
+		ops.append(["texture_new", name])
+		ops.append(["submit_write_png", preview_file])
+	ops.append(["maps_add", name])
+	map_names.append(name)
+	ops.append(["maps_sort"])
+	return {"ops": ops, "map": map, "map_names": map_names, "thrown": false, "wrapped": "", "cause": ""}
+
+# Maps.importMap(Fi) (N2803, Maps.java:271-291):
+# file descriptor; findFile dest, copy, loadMap
+# custom (IOException propagates unwrapped), then
+# createNewPreview with the failure callback removing
+# the map and deleting its file (delete throws are
+# ignored) before the error wraps in IOException.
+# Between saveMap (200) and tryCatchMapError (295).
+static func source_maps_import_map_state(file_name: String, file_path: String, find_file_result: String, load_throws: bool, load_error: String, preview_error: Variant, delete_throws: bool) -> Dictionary:
+	var ops: Array = [["find_file", file_name], ["copy_to", file_path, find_file_result], ["load_map", find_file_result, true]]
+	if load_throws:
+		return {"ops": ops, "dest": find_file_result, "thrown": true, "wrapped": "IOException", "cause": load_error}
+	ops.append(["create_new_preview", find_file_result])
+	if preview_error != null:
+		ops.append(["maps_remove", find_file_result])
+		ops.append(["file_delete", find_file_result])
+		return {"ops": ops, "dest": find_file_result, "thrown": true, "wrapped": "IOException", "cause": preview_error}
+	return {"ops": ops, "dest": find_file_result, "thrown": false, "wrapped": "", "cause": ""}
 
 # Maps.tryCatchMapError (N2762, Maps.java:295-309):
 # throws flag + message descriptor; classify verbatim
@@ -286,6 +409,31 @@ static func source_maps_add_default_ores_state(blocks: Array, filters: Array) ->
 # N2651 bundled methods (Maps.java:513), after byName
 # (Maps.java:105) and before ShuffleMode.next
 # (Maps.java:521) in Java order. B5's Map.compareTo
+# Maps.loadPreviews() (N2803, Maps.java:383-401):
+# file descriptor; existing previews queue an assets
+# load whose loaded callback assigns the texture,
+# then readCache runs and its failure prints the
+# stack trace and queues a new preview; missing
+# previews only queue. Between addDefaultOres (352)
+# and createAllPreviews (403).
+static func source_maps_load_previews_state(maps: Array, map_extension: String) -> Dictionary:
+	var ops: Array = []
+	var queued: Array = []
+	var loaded_callbacks: Array = []
+	for entry in maps:
+		if entry.get("preview_exists"):
+			ops.append(["assets_load", str(entry.get("preview_path")) + "." + map_extension, "Texture", "MapPreviewParameter", entry.get("name")])
+			loaded_callbacks.append(entry.get("name"))
+			ops.append(["read_cache", entry.get("name")])
+			if entry.get("read_cache_throws"):
+				ops.append(["print_stack_trace", entry.get("name")])
+				ops.append(["queue_new_preview", entry.get("name")])
+				queued.append(entry.get("name"))
+		else:
+			ops.append(["queue_new_preview", entry.get("name")])
+			queued.append(entry.get("name"))
+	return {"ops": ops, "queued": queued, "loaded_callbacks": loaded_callbacks}
+
 # Maps.createAllPreviews() (N2763, Maps.java:403-410):
 # app-post descriptor; list unchanged now, queued maps
 # in order, clear runs inside the post after the loop,
@@ -300,6 +448,32 @@ static func source_maps_create_all_previews_state(preview_list: Array) -> Dictio
 # Between addDefaultOres (352) and findFile (462) in Java order.
 static func source_maps_queue_new_preview_state(preview_list: Array, map: Dictionary) -> Dictionary:
 	return {"preview_list": preview_list.duplicate(), "queued": map, "ops": [["app_post", "preview_list_add"]]}
+
+# Maps.createNewPreview(Map, Cons) (N2803,
+# Maps.java:416-436): file descriptor; synchronous
+# generatePreview and texture assignment, then the
+# async submit writes the png and cache with dispose
+# in finally (a png failure skips the cache write,
+# both print the stack trace); a generate failure
+# calls the failed callback and logs verbatim.
+# Between queueNewPreview (412) and writeCache (438).
+static func source_maps_create_new_preview_state(map_name: String, preview_path: String, generate_throws: bool, error: String, write_png_throws: bool, write_cache_throws: bool) -> Dictionary:
+	var ops: Array = [["generate_preview", map_name]]
+	if generate_throws:
+		ops.append(["failed_get", error])
+		ops.append(["log_err", "Failed to generate preview!", error])
+		return {"ops": ops, "async_ops": [], "texture_set": false, "failed_called": true, "disposed": false}
+	ops.append(["texture_new", map_name])
+	ops.append(["submit_preview_write", map_name])
+	var async_ops: Array = [["write_png", preview_path]]
+	if write_png_throws:
+		async_ops.append(["print_stack_trace"])
+	else:
+		async_ops.append(["write_cache", map_name])
+		if write_cache_throws:
+			async_ops.append(["print_stack_trace"])
+	async_ops.append(["pix_dispose"])
+	return {"ops": ops, "async_ops": async_ops, "texture_set": true, "failed_called": false, "disposed": true}
 
 # Maps.writeCache(Map) (N2784, Maps.java:438-448):
 # stream descriptor; version byte, spawns int,

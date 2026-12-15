@@ -48,6 +48,29 @@ static func source_map_apply_rules_state(mode: String, rules_result: Dictionary)
 static func source_map_rules_state(rules_result: Dictionary) -> Dictionary:
 	return {"rules": rules_result, "ops": [["new_rules"], ["rules"]], "base_fresh": true}
 
+# Map.rules(Rules) (N2803, Map.java:101-118): JsonIO
+# callee-result descriptor (F2 body not ported, main
+# thread confirmed 2026-12-16); the tags hack string
+# replacement runs in GD verbatim, serpulo+scorching
+# becomes erekir, null planet becomes serpulo, empty
+# spawns take the waves callee result, and any read
+# failure logs and returns a fresh Rules. Between
+# rules() (97) and filters (121).
+static func source_map_rules_with_rules_state(tags: Dictionary, base: Dictionary, parsed: Variant, read_throws: bool, error: String, waves_result: Array) -> Dictionary:
+	var replaced: String = str(tags.get("rules", "{}")).replace("teams:{2:{infiniteAmmo:true}},", "")
+	var ops: Array = [["jsonio_read", "Rules", base, replaced]]
+	if read_throws:
+		ops.append(["log_err", error])
+		return {"rules": {"fresh": true, "planet": "serpulo", "spawns": []}, "replaced_string": replaced, "ops": ops, "caught": true}
+	var result: Dictionary = parsed.duplicate()
+	if result.get("planet") == "serpulo" and result.get("has_scorching"):
+		result["planet"] = "erekir"
+	if result.get("planet") == null:
+		result["planet"] = "serpulo"
+	if result.get("spawns_empty"):
+		result["spawns"] = waves_result
+	return {"rules": result, "replaced_string": replaced, "ops": ops, "caught": false}
+
 # Map.filters() (N2744, Map.java:121-126): the build-version /
 # genfilters condition verbatim; legacy maps get the empty list,
 # otherwise the precomputed readFilters result descriptor.

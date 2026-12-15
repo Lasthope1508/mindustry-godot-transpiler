@@ -365572,6 +365572,814 @@
       },
       "runtime_proof": "/root/C08ErekirTechTreeRebalanceProof",
       "rule": "Source-backed ErekirTechTree.rebalance() state."
+    },
+    "source_maps_load_all_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_load_all_state",
+      "source_slice": "N2803",
+      "keys": {
+        "default_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public void load(){",
+          "rule": "The defaultMapNames list descriptor, loaded in order.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_all_state"
+          ]
+        },
+        "use_default_folder": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                Fi file = Core.files.internal((useDefaultFolder ? \"maps/default/\" : \"maps/\") + name + \".\" + mapExtension);",
+          "rule": "Whether default paths get the maps/default/ prefix.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_all_state"
+          ]
+        },
+        "map_extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                Fi file = Core.files.internal((useDefaultFolder ? \"maps/default/\" : \"maps/\") + name + \".\" + mapExtension);",
+          "rule": "The mapExtension suffix.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_all_state"
+          ]
+        },
+        "default_throws_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public void load(){",
+          "rule": "Index of the default map whose loadMap throws IOException, or -1.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_all_state"
+          ]
+        },
+        "default_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public void load(){",
+          "rule": "The default-phase IOException descriptor.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_all_state"
+          ]
+        },
+        "custom_files": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                if(file.extension().equalsIgnoreCase(mapExtension)){",
+          "rule": "Custom directory walk descriptors (path, extension, load_throws, error).",
+          "used_by": [
+            "SourceMapsState.source_maps_load_all_state"
+          ]
+        },
+        "workshop_files": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                Achievement.downloadMapWorkshop.complete();",
+          "rule": "Workshop file descriptors (path, parent_name, load_throws, error).",
+          "used_by": [
+            "SourceMapsState.source_maps_load_all_state"
+          ]
+        },
+        "mod_files": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        mods.listFiles(\"maps\", (mod, file) -> {",
+          "rule": "Mod map file descriptors (mod, path, load_throws, error).",
+          "used_by": [
+            "SourceMapsState.source_maps_load_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsLoadAllProof",
+      "rule": "Source-backed Maps.load() state."
+    },
+    "source_maps_load_all_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_load_all_state",
+      "source_slice": "N2803",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public void load(){",
+          "rule": "File descriptor ops in Java order.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_all_state"
+          ]
+        },
+        "loaded": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                Achievement.downloadMapWorkshop.complete();",
+          "rule": "Loaded map descriptors with custom/workshop/mod/steamid marks.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_all_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public void load(){",
+          "rule": "Whether the default phase threw.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_all_state"
+          ]
+        },
+        "wrapped": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public void load(){",
+          "rule": "RuntimeException when the default IOException wraps.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_all_state"
+          ]
+        },
+        "cause": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public void load(){",
+          "rule": "The wrapped cause descriptor.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsLoadAllProof",
+      "rule": "Source-backed Maps.load() state."
+    },
+    "source_maps_save_map_embed_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_save_map_embed_state",
+      "source_slice": "N2803",
+      "keys": {
+        "base_tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public Map saveMap(ObjectMap<String, String> baseTags, boolean embedAssets){",
+          "rule": "The base tags copied into a StringMap; name is required.",
+          "used_by": [
+            "SourceMapsState.source_maps_save_map_embed_state"
+          ]
+        },
+        "maps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            Map other = maps.find(m -> m.name().equals(name));",
+          "rule": "Current map descriptors (name, file, texture).",
+          "used_by": [
+            "SourceMapsState.source_maps_save_map_embed_state"
+          ]
+        },
+        "world_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public Map saveMap(ObjectMap<String, String> baseTags, boolean embedAssets){",
+          "rule": "world.width() for the new Map.",
+          "used_by": [
+            "SourceMapsState.source_maps_save_map_embed_state"
+          ]
+        },
+        "world_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public Map saveMap(ObjectMap<String, String> baseTags, boolean embedAssets){",
+          "rule": "world.height() for the new Map.",
+          "used_by": [
+            "SourceMapsState.source_maps_save_map_embed_state"
+          ]
+        },
+        "embed_assets": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            MapIO.writeMap(file, map, embedAssets);",
+          "rule": "The embedAssets flag passed to writeMap.",
+          "used_by": [
+            "SourceMapsState.source_maps_save_map_embed_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            fogControl.resetFog();",
+          "rule": "Whether headless skips the preview refresh block.",
+          "used_by": [
+            "SourceMapsState.source_maps_save_map_embed_state"
+          ]
+        },
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                            map.teams.add(tile.getTeamID());",
+          "rule": "World tile descriptors in scan order (is_core, team_id, is_spawn).",
+          "used_by": [
+            "SourceMapsState.source_maps_save_map_embed_state"
+          ]
+        },
+        "preview_file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            MapIO.writeMap(file, map, embedAssets);",
+          "rule": "The map.previewFile() path descriptor.",
+          "used_by": [
+            "SourceMapsState.source_maps_save_map_embed_state"
+          ]
+        },
+        "preview_loaded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            MapIO.writeMap(file, map, embedAssets);",
+          "rule": "Whether the preview asset is loaded and must unload.",
+          "used_by": [
+            "SourceMapsState.source_maps_save_map_embed_state"
+          ]
+        },
+        "map_extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            MapIO.writeMap(file, map, embedAssets);",
+          "rule": "The mapExtension suffix for the preview asset path.",
+          "used_by": [
+            "SourceMapsState.source_maps_save_map_embed_state"
+          ]
+        },
+        "find_file_result": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            Map other = maps.find(m -> m.name().equals(name));",
+          "rule": "The findFile(name) callee result when no same-name map exists.",
+          "used_by": [
+            "SourceMapsState.source_maps_save_map_embed_state"
+          ]
+        },
+        "throws_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            MapIO.writeMap(file, map, embedAssets);",
+          "rule": "Which step throws IOException: write_map, write_cache or empty.",
+          "used_by": [
+            "SourceMapsState.source_maps_save_map_embed_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            MapIO.writeMap(file, map, embedAssets);",
+          "rule": "The IOException descriptor.",
+          "used_by": [
+            "SourceMapsState.source_maps_save_map_embed_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsSaveMapEmbedProof",
+      "rule": "Source-backed Maps.saveMap(ObjectMap<String, String>, boolean) state."
+    },
+    "source_maps_save_map_embed_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_save_map_embed_state",
+      "source_slice": "N2803",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            fogControl.resetFog();",
+          "rule": "File descriptor ops in Java order.",
+          "used_by": [
+            "SourceMapsState.source_maps_save_map_embed_state"
+          ]
+        },
+        "map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            maps.add(map);",
+          "rule": "The new map descriptor, or null on the no-name throw.",
+          "used_by": [
+            "SourceMapsState.source_maps_save_map_embed_state"
+          ]
+        },
+        "map_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            maps.sort();",
+          "rule": "Map names after removal/addition (sort op pinned, order descriptor).",
+          "used_by": [
+            "SourceMapsState.source_maps_save_map_embed_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            if(name == null) throw new IllegalArgumentException(\"Can't save a map with no name. How did this happen?\");",
+          "rule": "Whether the call threw.",
+          "used_by": [
+            "SourceMapsState.source_maps_save_map_embed_state"
+          ]
+        },
+        "wrapped": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            MapIO.writeMap(file, map, embedAssets);",
+          "rule": "IllegalArgumentException unwrapped or RuntimeException wrap.",
+          "used_by": [
+            "SourceMapsState.source_maps_save_map_embed_state"
+          ]
+        },
+        "cause": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            if(name == null) throw new IllegalArgumentException(\"Can't save a map with no name. How did this happen?\");",
+          "rule": "The throw message/cause descriptor.",
+          "used_by": [
+            "SourceMapsState.source_maps_save_map_embed_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsSaveMapEmbedProof",
+      "rule": "Source-backed Maps.saveMap(ObjectMap<String, String>, boolean) state."
+    },
+    "source_maps_import_map_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_import_map_state",
+      "source_slice": "N2803",
+      "keys": {
+        "file_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        Fi dest = findFile(file.name());",
+          "rule": "file.name() fed to findFile.",
+          "used_by": [
+            "SourceMapsState.source_maps_import_map_state"
+          ]
+        },
+        "file_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        file.copyTo(dest);",
+          "rule": "The source file path descriptor.",
+          "used_by": [
+            "SourceMapsState.source_maps_import_map_state"
+          ]
+        },
+        "find_file_result": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        Fi dest = findFile(file.name());",
+          "rule": "The findFile callee result dest.",
+          "used_by": [
+            "SourceMapsState.source_maps_import_map_state"
+          ]
+        },
+        "load_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        Map map = loadMap(dest, true);",
+          "rule": "Whether loadMap throws IOException.",
+          "used_by": [
+            "SourceMapsState.source_maps_import_map_state"
+          ]
+        },
+        "load_error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        Map map = loadMap(dest, true);",
+          "rule": "The loadMap IOException descriptor.",
+          "used_by": [
+            "SourceMapsState.source_maps_import_map_state"
+          ]
+        },
+        "preview_error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            maps.remove(map);",
+          "rule": "The createNewPreview failure error, or null on success.",
+          "used_by": [
+            "SourceMapsState.source_maps_import_map_state"
+          ]
+        },
+        "delete_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            maps.remove(map);",
+          "rule": "Whether map.file.delete() throws (ignored either way).",
+          "used_by": [
+            "SourceMapsState.source_maps_import_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsImportMapProof",
+      "rule": "Source-backed Maps.importMap(Fi) state."
+    },
+    "source_maps_import_map_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_import_map_state",
+      "source_slice": "N2803",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        file.copyTo(dest);",
+          "rule": "File descriptor ops in Java order.",
+          "used_by": [
+            "SourceMapsState.source_maps_import_map_state"
+          ]
+        },
+        "dest": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        Fi dest = findFile(file.name());",
+          "rule": "The dest file descriptor.",
+          "used_by": [
+            "SourceMapsState.source_maps_import_map_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            throw new IOException(error[0]);",
+          "rule": "Whether importMap threw.",
+          "used_by": [
+            "SourceMapsState.source_maps_import_map_state"
+          ]
+        },
+        "wrapped": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            throw new IOException(error[0]);",
+          "rule": "IOException in both throw paths.",
+          "used_by": [
+            "SourceMapsState.source_maps_import_map_state"
+          ]
+        },
+        "cause": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            throw new IOException(error[0]);",
+          "rule": "The cause descriptor.",
+          "used_by": [
+            "SourceMapsState.source_maps_import_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsImportMapProof",
+      "rule": "Source-backed Maps.importMap(Fi) state."
+    },
+    "source_maps_load_previews_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_load_previews_state",
+      "source_slice": "N2803",
+      "keys": {
+        "maps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            if(map.previewFile().exists()){",
+          "rule": "Map descriptors (name, preview_exists, preview_path, read_cache_throws).",
+          "used_by": [
+            "SourceMapsState.source_maps_load_previews_state"
+          ]
+        },
+        "map_extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public void loadPreviews(){",
+          "rule": "The mapExtension suffix on the preview asset path.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_previews_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsLoadPreviewsProof",
+      "rule": "Source-backed Maps.loadPreviews() state."
+    },
+    "source_maps_load_previews_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_load_previews_state",
+      "source_slice": "N2803",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                    readCache(map);",
+          "rule": "File descriptor ops in Java order.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_previews_state"
+          ]
+        },
+        "queued": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                    queueNewPreview(map);",
+          "rule": "Map names queued for a new preview.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_previews_state"
+          ]
+        },
+        "loaded_callbacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            if(map.previewFile().exists()){",
+          "rule": "Map names whose loaded callback assigns the texture.",
+          "used_by": [
+            "SourceMapsState.source_maps_load_previews_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsLoadPreviewsProof",
+      "rule": "Source-backed Maps.loadPreviews() state."
+    },
+    "source_maps_create_new_preview_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_create_new_preview_state",
+      "source_slice": "N2803",
+      "keys": {
+        "map_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            Pixmap pix = MapIO.generatePreview(map);",
+          "rule": "The map descriptor name.",
+          "used_by": [
+            "SourceMapsState.source_maps_create_new_preview_state"
+          ]
+        },
+        "preview_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                    map.previewFile().writePng(pix);",
+          "rule": "The map.previewFile() path descriptor.",
+          "used_by": [
+            "SourceMapsState.source_maps_create_new_preview_state"
+          ]
+        },
+        "generate_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            failed.get(e);",
+          "rule": "Whether generatePreview throws.",
+          "used_by": [
+            "SourceMapsState.source_maps_create_new_preview_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            Log.err(\"Failed to generate preview!\", e);",
+          "rule": "The generate failure descriptor.",
+          "used_by": [
+            "SourceMapsState.source_maps_create_new_preview_state"
+          ]
+        },
+        "write_png_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                    map.previewFile().writePng(pix);",
+          "rule": "Whether the async writePng throws.",
+          "used_by": [
+            "SourceMapsState.source_maps_create_new_preview_state"
+          ]
+        },
+        "write_cache_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                    writeCache(map);",
+          "rule": "Whether the async writeCache throws.",
+          "used_by": [
+            "SourceMapsState.source_maps_create_new_preview_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsCreateNewPreviewProof",
+      "rule": "Source-backed Maps.createNewPreview(Map, Cons<Exception>) state."
+    },
+    "source_maps_create_new_preview_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_create_new_preview_state",
+      "source_slice": "N2803",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            map.texture = new Texture(pix);",
+          "rule": "Synchronous descriptor ops.",
+          "used_by": [
+            "SourceMapsState.source_maps_create_new_preview_state"
+          ]
+        },
+        "async_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                    pix.dispose();",
+          "rule": "Async submit ops with finally dispose.",
+          "used_by": [
+            "SourceMapsState.source_maps_create_new_preview_state"
+          ]
+        },
+        "texture_set": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            map.texture = new Texture(pix);",
+          "rule": "Whether map.texture was assigned.",
+          "used_by": [
+            "SourceMapsState.source_maps_create_new_preview_state"
+          ]
+        },
+        "failed_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            failed.get(e);",
+          "rule": "Whether the failed callback ran.",
+          "used_by": [
+            "SourceMapsState.source_maps_create_new_preview_state"
+          ]
+        },
+        "disposed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                    pix.dispose();",
+          "rule": "Whether the pixmap dispose finally ran.",
+          "used_by": [
+            "SourceMapsState.source_maps_create_new_preview_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsCreateNewPreviewProof",
+      "rule": "Source-backed Maps.createNewPreview(Map, Cons<Exception>) state."
+    },
+    "source_map_rules_with_rules_state_input": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_rules_with_rules_state",
+      "source_slice": "N2803",
+      "keys": {
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "            Rules result = JsonIO.read(Rules.class, base, tags.get(\"rules\", \"{}\").replace(\"teams:{2:{infiniteAmmo:true}},\", \"\"));",
+          "rule": "The map tags; rules defaults to the empty object string.",
+          "used_by": [
+            "SourceMapState.source_map_rules_with_rules_state"
+          ]
+        },
+        "base": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "    public Rules rules(Rules base){",
+          "rule": "The base Rules descriptor passed to JsonIO.read.",
+          "used_by": [
+            "SourceMapState.source_map_rules_with_rules_state"
+          ]
+        },
+        "parsed": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "            Rules result = JsonIO.read(Rules.class, base, tags.get(\"rules\", \"{}\").replace(\"teams:{2:{infiniteAmmo:true}},\", \"\"));",
+          "rule": "The JsonIO.read callee-result Rules descriptor (F2 body NOT ported).",
+          "used_by": [
+            "SourceMapState.source_map_rules_with_rules_state"
+          ]
+        },
+        "read_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "            return new Rules();",
+          "rule": "Whether JsonIO.read throws.",
+          "used_by": [
+            "SourceMapState.source_map_rules_with_rules_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "            return new Rules();",
+          "rule": "The caught exception descriptor.",
+          "used_by": [
+            "SourceMapState.source_map_rules_with_rules_state"
+          ]
+        },
+        "waves_result": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "            if(result.spawns.isEmpty()) result.spawns = Vars.waves.get();",
+          "rule": "The Vars.waves.get() callee result for empty spawns.",
+          "used_by": [
+            "SourceMapState.source_map_rules_with_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapRulesWithRulesProof",
+      "rule": "Source-backed Map.rules(Rules) state."
+    },
+    "source_map_rules_with_rules_state_result": {
+      "status": "active",
+      "owner": "SourceMapState.source_map_rules_with_rules_state",
+      "source_slice": "N2803",
+      "keys": {
+        "rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "            return new Rules();",
+          "rule": "The resulting Rules descriptor, fresh on catch.",
+          "used_by": [
+            "SourceMapState.source_map_rules_with_rules_state"
+          ]
+        },
+        "replaced_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "            Rules result = JsonIO.read(Rules.class, base, tags.get(\"rules\", \"{}\").replace(\"teams:{2:{infiniteAmmo:true}},\", \"\"));",
+          "rule": "The tags string after the hack replacement.",
+          "used_by": [
+            "SourceMapState.source_map_rules_with_rules_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "            Rules result = JsonIO.read(Rules.class, base, tags.get(\"rules\", \"{}\").replace(\"teams:{2:{infiniteAmmo:true}},\", \"\"));",
+          "rule": "Descriptor ops: jsonio_read then log_err on catch.",
+          "used_by": [
+            "SourceMapState.source_map_rules_with_rules_state"
+          ]
+        },
+        "caught": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Map.java",
+          "java_expr": "            return new Rules();",
+          "rule": "Whether the read failure was caught.",
+          "used_by": [
+            "SourceMapState.source_map_rules_with_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapRulesWithRulesProof",
+      "rule": "Source-backed Map.rules(Rules) state."
     }
   },
   "version": 1

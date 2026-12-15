@@ -143692,6 +143692,358 @@
       ],
       "runtime_proof": "/root/C08StatusEffectUpdateProof; /root/C08CellLiquidUpdateProof; /root/C08UnitTypeCheckEntityMappingProof; /root/C08TechNodeIconProof; /root/C08LoadoutsLoadProof; /root/C08ErekirTechTreeRebalanceProof",
       "rule": "Source-backed N2802 bundled entity/chance-value descriptor state."
+    },
+    "SourceMapsState.source_maps_load_all_state": {
+      "status": "active",
+      "source_slice": "N2803",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.load()",
+      "params": [
+        {
+          "name": "default_names",
+          "type": "Array",
+          "schema": "source_maps_load_all_state_input.default_names"
+        },
+        {
+          "name": "use_default_folder",
+          "type": "bool",
+          "schema": "source_maps_load_all_state_input.use_default_folder"
+        },
+        {
+          "name": "map_extension",
+          "type": "String",
+          "schema": "source_maps_load_all_state_input.map_extension"
+        },
+        {
+          "name": "default_throws_at",
+          "type": "int",
+          "schema": "source_maps_load_all_state_input.default_throws_at"
+        },
+        {
+          "name": "default_error",
+          "type": "String",
+          "schema": "source_maps_load_all_state_input.default_error"
+        },
+        {
+          "name": "custom_files",
+          "type": "Array",
+          "schema": "source_maps_load_all_state_input.custom_files"
+        },
+        {
+          "name": "workshop_files",
+          "type": "Array",
+          "schema": "source_maps_load_all_state_input.workshop_files"
+        },
+        {
+          "name": "mod_files",
+          "type": "Array",
+          "schema": "source_maps_load_all_state_input.mod_files"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "loaded",
+        "thrown",
+        "wrapped",
+        "cause"
+      ],
+      "tests": [
+        "test_c08_maps_load_all_registration",
+        "test_all_c08_maps_load_all_input_evidence_is_exact",
+        "test_maps_load_all_state",
+        "test_reference_graph_and_actual_c08_maps_load_all"
+      ],
+      "runtime_proof": "/root/C08MapsLoadAllProof",
+      "rule": "Source-backed Maps.load() state."
+    },
+    "SourceMapsState.source_maps_save_map_embed_state": {
+      "status": "active",
+      "source_slice": "N2803",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.saveMap(ObjectMap<String, String>, boolean)",
+      "params": [
+        {
+          "name": "base_tags",
+          "type": "Dictionary",
+          "schema": "source_maps_save_map_embed_state_input.base_tags"
+        },
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_save_map_embed_state_input.maps"
+        },
+        {
+          "name": "world_width",
+          "type": "int",
+          "schema": "source_maps_save_map_embed_state_input.world_width"
+        },
+        {
+          "name": "world_height",
+          "type": "int",
+          "schema": "source_maps_save_map_embed_state_input.world_height"
+        },
+        {
+          "name": "embed_assets",
+          "type": "bool",
+          "schema": "source_maps_save_map_embed_state_input.embed_assets"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_maps_save_map_embed_state_input.headless"
+        },
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_maps_save_map_embed_state_input.tiles"
+        },
+        {
+          "name": "preview_file",
+          "type": "String",
+          "schema": "source_maps_save_map_embed_state_input.preview_file"
+        },
+        {
+          "name": "preview_loaded",
+          "type": "bool",
+          "schema": "source_maps_save_map_embed_state_input.preview_loaded"
+        },
+        {
+          "name": "map_extension",
+          "type": "String",
+          "schema": "source_maps_save_map_embed_state_input.map_extension"
+        },
+        {
+          "name": "find_file_result",
+          "type": "String",
+          "schema": "source_maps_save_map_embed_state_input.find_file_result"
+        },
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_maps_save_map_embed_state_input.throws_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_maps_save_map_embed_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "map",
+        "map_names",
+        "thrown",
+        "wrapped",
+        "cause"
+      ],
+      "tests": [
+        "test_c08_maps_save_map_embed_registration",
+        "test_all_c08_maps_save_map_embed_input_evidence_is_exact",
+        "test_maps_save_map_embed_state",
+        "test_reference_graph_and_actual_c08_maps_save_map_embed"
+      ],
+      "runtime_proof": "/root/C08MapsSaveMapEmbedProof",
+      "rule": "Source-backed Maps.saveMap(ObjectMap<String, String>, boolean) state."
+    },
+    "SourceMapsState.source_maps_import_map_state": {
+      "status": "active",
+      "source_slice": "N2803",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.importMap(Fi)",
+      "params": [
+        {
+          "name": "file_name",
+          "type": "String",
+          "schema": "source_maps_import_map_state_input.file_name"
+        },
+        {
+          "name": "file_path",
+          "type": "String",
+          "schema": "source_maps_import_map_state_input.file_path"
+        },
+        {
+          "name": "find_file_result",
+          "type": "String",
+          "schema": "source_maps_import_map_state_input.find_file_result"
+        },
+        {
+          "name": "load_throws",
+          "type": "bool",
+          "schema": "source_maps_import_map_state_input.load_throws"
+        },
+        {
+          "name": "load_error",
+          "type": "String",
+          "schema": "source_maps_import_map_state_input.load_error"
+        },
+        {
+          "name": "preview_error",
+          "type": "Variant",
+          "schema": "source_maps_import_map_state_input.preview_error"
+        },
+        {
+          "name": "delete_throws",
+          "type": "bool",
+          "schema": "source_maps_import_map_state_input.delete_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "dest",
+        "thrown",
+        "wrapped",
+        "cause"
+      ],
+      "tests": [
+        "test_c08_maps_import_map_registration",
+        "test_all_c08_maps_import_map_input_evidence_is_exact",
+        "test_maps_import_map_state",
+        "test_reference_graph_and_actual_c08_maps_import_map"
+      ],
+      "runtime_proof": "/root/C08MapsImportMapProof",
+      "rule": "Source-backed Maps.importMap(Fi) state."
+    },
+    "SourceMapsState.source_maps_load_previews_state": {
+      "status": "active",
+      "source_slice": "N2803",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.loadPreviews()",
+      "params": [
+        {
+          "name": "maps",
+          "type": "Array",
+          "schema": "source_maps_load_previews_state_input.maps"
+        },
+        {
+          "name": "map_extension",
+          "type": "String",
+          "schema": "source_maps_load_previews_state_input.map_extension"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "queued",
+        "loaded_callbacks"
+      ],
+      "tests": [
+        "test_c08_maps_load_previews_registration",
+        "test_all_c08_maps_load_previews_input_evidence_is_exact",
+        "test_maps_load_previews_state",
+        "test_reference_graph_and_actual_c08_maps_load_previews"
+      ],
+      "runtime_proof": "/root/C08MapsLoadPreviewsProof",
+      "rule": "Source-backed Maps.loadPreviews() state."
+    },
+    "SourceMapsState.source_maps_create_new_preview_state": {
+      "status": "active",
+      "source_slice": "N2803",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.createNewPreview(Map, Cons<Exception>)",
+      "params": [
+        {
+          "name": "map_name",
+          "type": "String",
+          "schema": "source_maps_create_new_preview_state_input.map_name"
+        },
+        {
+          "name": "preview_path",
+          "type": "String",
+          "schema": "source_maps_create_new_preview_state_input.preview_path"
+        },
+        {
+          "name": "generate_throws",
+          "type": "bool",
+          "schema": "source_maps_create_new_preview_state_input.generate_throws"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_maps_create_new_preview_state_input.error"
+        },
+        {
+          "name": "write_png_throws",
+          "type": "bool",
+          "schema": "source_maps_create_new_preview_state_input.write_png_throws"
+        },
+        {
+          "name": "write_cache_throws",
+          "type": "bool",
+          "schema": "source_maps_create_new_preview_state_input.write_cache_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "async_ops",
+        "texture_set",
+        "failed_called",
+        "disposed"
+      ],
+      "tests": [
+        "test_c08_maps_create_new_preview_registration",
+        "test_all_c08_maps_create_new_preview_input_evidence_is_exact",
+        "test_maps_create_new_preview_state",
+        "test_reference_graph_and_actual_c08_maps_create_new_preview"
+      ],
+      "runtime_proof": "/root/C08MapsCreateNewPreviewProof",
+      "rule": "Source-backed Maps.createNewPreview(Map, Cons<Exception>) state."
+    },
+    "SourceMapState.source_map_rules_with_rules_state": {
+      "status": "active",
+      "source_slice": "N2803",
+      "java_source": "core/src/mindustry/maps/Map.java",
+      "source_method": "Map.rules(Rules)",
+      "params": [
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_map_rules_with_rules_state_input.tags"
+        },
+        {
+          "name": "base",
+          "type": "Dictionary",
+          "schema": "source_map_rules_with_rules_state_input.base"
+        },
+        {
+          "name": "parsed",
+          "type": "Variant",
+          "schema": "source_map_rules_with_rules_state_input.parsed"
+        },
+        {
+          "name": "read_throws",
+          "type": "bool",
+          "schema": "source_map_rules_with_rules_state_input.read_throws"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_map_rules_with_rules_state_input.error"
+        },
+        {
+          "name": "waves_result",
+          "type": "Array",
+          "schema": "source_map_rules_with_rules_state_input.waves_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "rules",
+        "replaced_string",
+        "ops",
+        "caught"
+      ],
+      "tests": [
+        "test_c08_map_rules_with_rules_registration",
+        "test_all_c08_map_rules_with_rules_input_evidence_is_exact",
+        "test_map_rules_with_rules_state",
+        "test_reference_graph_and_actual_c08_map_rules_with_rules"
+      ],
+      "runtime_proof": "/root/C08MapRulesWithRulesProof",
+      "rule": "Source-backed Map.rules(Rules) state."
     }
   },
   "policy": {
