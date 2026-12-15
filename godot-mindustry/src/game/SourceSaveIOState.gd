@@ -787,6 +787,67 @@ static func source_save_version_read_entity_mapping_state(base_mapping: Array, e
 static func source_save_version_read_entities_state(mapping: Variant) -> Dictionary:
 	return {"ops": [["read_entity_mapping"], ["read_team_blocks"], ["read_world_entities", mapping]], "mapping": mapping}
 
+# SaveVersion.readDataPatches(DataInput)
+# (SaveVersion.java:519-555, N2791): version
+# read_int ignored, total read_int, negative
+# total throws NegativeArraySize (Seq capacity),
+# per entry read_byte type id validated against
+# DataAssetType.all size 6, read_utf path,
+# read_boolean embedded, create + set_path, then
+# asset_read or read_fully 32-byte hash +
+# set_hash + log_warn when not cached; fire
+# DataPatchLoadEvent then data load.
+static func source_save_version_read_data_patches_state(version: int, total: int, entries: Array) -> Dictionary:
+	var ops: Array = [["read_int", version], ["read_int", total]]
+	var assets: Array = []
+	if total < 0:
+		return {"ops": ops, "assets": assets, "count": 0, "error": "NegativeArraySizeException: " + str(total), "thrown": true, "completed": false}
+	for i in total:
+		var entry: Dictionary = entries[i]
+		var type_id: int = wrapi(int(entry.get("type_id", 0)), -128, 128)
+		ops.append(["read_byte", type_id])
+		if type_id < 0 or type_id >= 6:
+			return {"ops": ops, "assets": assets, "count": assets.size(), "error": "Invalid asset type ID: " + str(type_id), "thrown": true, "completed": false}
+		var path: String = str(entry.get("path", ""))
+		var embedded: bool = bool(entry.get("embedded", false))
+		ops.append(["read_utf", path])
+		ops.append(["read_boolean", embedded])
+		ops.append(["create", type_id])
+		ops.append(["set_path", entry.get("asset"), path])
+		if embedded:
+			ops.append(["asset_read", entry.get("asset")])
+		else:
+			ops.append(["read_fully", entry.get("hash"), entry.get("asset")])
+			ops.append(["set_hash", entry.get("asset"), entry.get("hash")])
+			if not bool(entry.get("is_cached", false)):
+				ops.append(["log_warn", "Asset @: cache file not found.", path])
+		assets.append(entry.get("asset"))
+	ops.append(["fire_data_patch_load", assets])
+	ops.append(["data_load", assets])
+	return {"ops": ops, "assets": assets, "count": assets.size(), "error": "", "thrown": false, "completed": true}
+
+# SaveVersion.writeDataPatches(DataOutput, boolean)
+# (SaveVersion.java:557-578, N2791): write_int
+# patch format version 2, write_int asset count,
+# per asset embed = force_embed or always
+# embedded or byte hash null, write_byte type
+# ordinal, write_utf path, write_boolean embed,
+# then asset_write or write of the hash bytes.
+static func source_save_version_write_data_patches_state(force_embed: bool, assets: Array) -> Dictionary:
+	var ops: Array = [["write_int", 2], ["write_int", assets.size()]]
+	var embed_flags: Array = []
+	for asset in assets:
+		var embed: bool = force_embed or bool(asset.get("always_embedded", false)) or asset.get("byte_hash") == null
+		embed_flags.append(embed)
+		ops.append(["write_byte", wrapi(int(asset.get("type_ordinal", 0)), -128, 128)])
+		ops.append(["write_utf", str(asset.get("path", ""))])
+		ops.append(["write_boolean", embed])
+		if embed:
+			ops.append(["asset_write", asset.get("asset")])
+		else:
+			ops.append(["write", asset.get("byte_hash")])
+	return {"ops": ops, "count": assets.size(), "embed_flags": embed_flags}
+
 # SavePreviewLoader.loadAsync(AssetManager, String,
 # Fi, TextureParameter) (SavePreviewLoader.java:
 # 15-22, N2774): sibling path precomputed; super

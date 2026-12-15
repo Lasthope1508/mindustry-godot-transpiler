@@ -140315,6 +140315,78 @@
       ],
       "runtime_proof": "/root/C08PatchAssetReadOverrideProof",
       "rule": "Source-backed PatchAsset.readOverride(String, Fi) state from PatchAsset.java."
+    },
+    "SourceSaveIOState.source_save_version_read_data_patches_state": {
+      "status": "active",
+      "source_slice": "N2791",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "source_method": "SaveVersion.readDataPatches(DataInput)",
+      "params": [
+        {
+          "name": "version",
+          "type": "int",
+          "schema": "source_save_version_read_data_patches_state_input.version"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_save_version_read_data_patches_state_input.total"
+        },
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_save_version_read_data_patches_state_input.entries"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "assets",
+        "count",
+        "error",
+        "thrown",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_save_version_read_data_patches_registration",
+        "test_all_c08_save_version_read_data_patches_input_evidence_is_exact",
+        "test_save_version_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save_version_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadDataPatchesProof",
+      "rule": "Source-backed SaveVersion.readDataPatches(DataInput) state."
+    },
+    "SourceSaveIOState.source_save_version_write_data_patches_state": {
+      "status": "active",
+      "source_slice": "N2791",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "source_method": "SaveVersion.writeDataPatches(DataOutput, boolean)",
+      "params": [
+        {
+          "name": "force_embed",
+          "type": "bool",
+          "schema": "source_save_version_write_data_patches_state_input.force_embed"
+        },
+        {
+          "name": "assets",
+          "type": "Array",
+          "schema": "source_save_version_write_data_patches_state_input.assets"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "count",
+        "embed_flags"
+      ],
+      "tests": [
+        "test_c08_save_version_write_data_patches_registration",
+        "test_all_c08_save_version_write_data_patches_input_evidence_is_exact",
+        "test_save_version_write_data_patches_state",
+        "test_reference_graph_and_actual_c08_save_version_write_data_patches"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteDataPatchesProof",
+      "rule": "Source-backed SaveVersion.writeDataPatches(DataOutput, boolean) state."
     }
   },
   "policy": {

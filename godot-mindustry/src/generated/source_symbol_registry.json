@@ -306009,6 +306009,230 @@
         "test_reference_graph_and_actual_c08_patch_asset_read_override"
       ],
       "runtime_proof": "/root/C08PatchAssetReadOverrideProof"
+    },
+    "source_save_version_read_data_patches_state_input.version": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_data_patches_state",
+      "godot_symbol": "source_save_version_read_data_patches_state_input.version",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readDataPatches(DataInput)",
+      "java_expr": "        stream.readInt(); //version - ignored for now",
+      "rule": "Patch format version read_int descriptor value; ignored after reading.",
+      "tests": [
+        "test_c08_save_version_read_data_patches_registration",
+        "test_all_c08_save_version_read_data_patches_input_evidence_is_exact",
+        "test_save_version_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save_version_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadDataPatchesProof"
+    },
+    "source_save_version_read_data_patches_state_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_data_patches_state",
+      "godot_symbol": "source_save_version_read_data_patches_state_input.total",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readDataPatches(DataInput)",
+      "java_expr": "        int total = stream.readInt();",
+      "rule": "Asset count read_int descriptor value; negative throws NegativeArraySize from Seq capacity.",
+      "tests": [
+        "test_c08_save_version_read_data_patches_registration",
+        "test_all_c08_save_version_read_data_patches_input_evidence_is_exact",
+        "test_save_version_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save_version_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadDataPatchesProof"
+    },
+    "source_save_version_read_data_patches_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_data_patches_state",
+      "godot_symbol": "source_save_version_read_data_patches_state_input.entries",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readDataPatches(DataInput)",
+      "java_expr": "            byte typeId = stream.readByte();",
+      "rule": "Per-asset stream descriptor entries: type_id/path/embedded/hash/is_cached/asset token in visited order.",
+      "tests": [
+        "test_c08_save_version_read_data_patches_registration",
+        "test_all_c08_save_version_read_data_patches_input_evidence_is_exact",
+        "test_save_version_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save_version_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadDataPatchesProof"
+    },
+    "source_save_version_read_data_patches_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_data_patches_state",
+      "godot_symbol": "source_save_version_read_data_patches_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readDataPatches(DataInput)",
+      "java_expr": "        Events.fire(new DataPatchLoadEvent(assets));",
+      "rule": "Stream descriptor ops in Java order, truncated at a throw.",
+      "tests": [
+        "test_c08_save_version_read_data_patches_registration",
+        "test_all_c08_save_version_read_data_patches_input_evidence_is_exact",
+        "test_save_version_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save_version_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadDataPatchesProof"
+    },
+    "source_save_version_read_data_patches_state_result.assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_data_patches_state",
+      "godot_symbol": "source_save_version_read_data_patches_state_result.assets",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readDataPatches(DataInput)",
+      "java_expr": "            assets.add(asset);",
+      "rule": "Asset tokens added so far, visited order.",
+      "tests": [
+        "test_c08_save_version_read_data_patches_registration",
+        "test_all_c08_save_version_read_data_patches_input_evidence_is_exact",
+        "test_save_version_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save_version_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadDataPatchesProof"
+    },
+    "source_save_version_read_data_patches_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_data_patches_state",
+      "godot_symbol": "source_save_version_read_data_patches_state_result.count",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readDataPatches(DataInput)",
+      "java_expr": "        int total = stream.readInt();",
+      "rule": "Number of assets added.",
+      "tests": [
+        "test_c08_save_version_read_data_patches_registration",
+        "test_all_c08_save_version_read_data_patches_input_evidence_is_exact",
+        "test_save_version_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save_version_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadDataPatchesProof"
+    },
+    "source_save_version_read_data_patches_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_data_patches_state",
+      "godot_symbol": "source_save_version_read_data_patches_state_result.error",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readDataPatches(DataInput)",
+      "java_expr": "            if(typeId < 0 || typeId >= DataAssetType.all.length) throw new IOException(\"Invalid asset type ID: \" + typeId);",
+      "rule": "Exact throw message, empty on success.",
+      "tests": [
+        "test_c08_save_version_read_data_patches_registration",
+        "test_all_c08_save_version_read_data_patches_input_evidence_is_exact",
+        "test_save_version_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save_version_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadDataPatchesProof"
+    },
+    "source_save_version_read_data_patches_state_result.thrown": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_data_patches_state",
+      "godot_symbol": "source_save_version_read_data_patches_state_result.thrown",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readDataPatches(DataInput)",
+      "java_expr": "            if(typeId < 0 || typeId >= DataAssetType.all.length) throw new IOException(\"Invalid asset type ID: \" + typeId);",
+      "rule": "Whether the read threw.",
+      "tests": [
+        "test_c08_save_version_read_data_patches_registration",
+        "test_all_c08_save_version_read_data_patches_input_evidence_is_exact",
+        "test_save_version_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save_version_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadDataPatchesProof"
+    },
+    "source_save_version_read_data_patches_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_data_patches_state",
+      "godot_symbol": "source_save_version_read_data_patches_state_result.completed",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readDataPatches(DataInput)",
+      "java_expr": "        state.data.load(assets);",
+      "rule": "Whether fire + data load ran.",
+      "tests": [
+        "test_c08_save_version_read_data_patches_registration",
+        "test_all_c08_save_version_read_data_patches_input_evidence_is_exact",
+        "test_save_version_read_data_patches_state",
+        "test_reference_graph_and_actual_c08_save_version_read_data_patches"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadDataPatchesProof"
+    },
+    "source_save_version_write_data_patches_state_input.force_embed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_data_patches_state",
+      "godot_symbol": "source_save_version_write_data_patches_state_input.force_embed",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeDataPatches(DataOutput, boolean)",
+      "java_expr": "            boolean embed = forceEmbed || asset.isAlwaysEmbedded() || asset.byteHash == null;",
+      "rule": "forceEmbed flag; short-circuits the embed decision per asset.",
+      "tests": [
+        "test_c08_save_version_write_data_patches_registration",
+        "test_all_c08_save_version_write_data_patches_input_evidence_is_exact",
+        "test_save_version_write_data_patches_state",
+        "test_reference_graph_and_actual_c08_save_version_write_data_patches"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteDataPatchesProof"
+    },
+    "source_save_version_write_data_patches_state_input.assets": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_data_patches_state",
+      "godot_symbol": "source_save_version_write_data_patches_state_input.assets",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeDataPatches(DataOutput, boolean)",
+      "java_expr": "        var assets = state.data.getAllAssets();",
+      "rule": "Asset descriptors from getAllAssets: type_ordinal/path/always_embedded/byte_hash/asset token in visited order.",
+      "tests": [
+        "test_c08_save_version_write_data_patches_registration",
+        "test_all_c08_save_version_write_data_patches_input_evidence_is_exact",
+        "test_save_version_write_data_patches_state",
+        "test_reference_graph_and_actual_c08_save_version_write_data_patches"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteDataPatchesProof"
+    },
+    "source_save_version_write_data_patches_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_data_patches_state",
+      "godot_symbol": "source_save_version_write_data_patches_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeDataPatches(DataOutput, boolean)",
+      "java_expr": "        stream.writeInt(DataPatcher.patchFormatVersion);",
+      "rule": "Stream descriptor ops in Java order.",
+      "tests": [
+        "test_c08_save_version_write_data_patches_registration",
+        "test_all_c08_save_version_write_data_patches_input_evidence_is_exact",
+        "test_save_version_write_data_patches_state",
+        "test_reference_graph_and_actual_c08_save_version_write_data_patches"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteDataPatchesProof"
+    },
+    "source_save_version_write_data_patches_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_data_patches_state",
+      "godot_symbol": "source_save_version_write_data_patches_state_result.count",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeDataPatches(DataOutput, boolean)",
+      "java_expr": "        stream.writeInt(assets.size);",
+      "rule": "Asset count written.",
+      "tests": [
+        "test_c08_save_version_write_data_patches_registration",
+        "test_all_c08_save_version_write_data_patches_input_evidence_is_exact",
+        "test_save_version_write_data_patches_state",
+        "test_reference_graph_and_actual_c08_save_version_write_data_patches"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteDataPatchesProof"
+    },
+    "source_save_version_write_data_patches_state_result.embed_flags": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_data_patches_state",
+      "godot_symbol": "source_save_version_write_data_patches_state_result.embed_flags",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeDataPatches(DataOutput, boolean)",
+      "java_expr": "            boolean embed = forceEmbed || asset.isAlwaysEmbedded() || asset.byteHash == null;",
+      "rule": "Per-asset embed decision in visited order.",
+      "tests": [
+        "test_c08_save_version_write_data_patches_registration",
+        "test_all_c08_save_version_write_data_patches_input_evidence_is_exact",
+        "test_save_version_write_data_patches_state",
+        "test_reference_graph_and_actual_c08_save_version_write_data_patches"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteDataPatchesProof"
     }
   },
   "version": 1

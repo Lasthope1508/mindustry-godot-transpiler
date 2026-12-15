@@ -360086,6 +360086,182 @@
       },
       "runtime_proof": "/root/C08PatchAssetReadOverrideProof",
       "rule": "Source-backed PatchAsset.readOverride(String, Fi) state from PatchAsset.java."
+    },
+    "source_save_version_read_data_patches_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_data_patches_state",
+      "source_slice": "N2791",
+      "keys": {
+        "version": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        stream.readInt(); //version - ignored for now",
+          "rule": "Patch format version read_int descriptor value; ignored after reading.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_data_patches_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        int total = stream.readInt();",
+          "rule": "Asset count read_int descriptor value; negative throws NegativeArraySize from Seq capacity.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_data_patches_state"
+          ]
+        },
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            byte typeId = stream.readByte();",
+          "rule": "Per-asset stream descriptor entries: type_id/path/embedded/hash/is_cached/asset token in visited order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_data_patches_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadDataPatchesProof",
+      "rule": "Source-backed SaveVersion.readDataPatches(DataInput) state."
+    },
+    "source_save_version_read_data_patches_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_data_patches_state",
+      "source_slice": "N2791",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        Events.fire(new DataPatchLoadEvent(assets));",
+          "rule": "Stream descriptor ops in Java order, truncated at a throw.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_data_patches_state"
+          ]
+        },
+        "assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            assets.add(asset);",
+          "rule": "Asset tokens added so far, visited order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_data_patches_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        int total = stream.readInt();",
+          "rule": "Number of assets added.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_data_patches_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            if(typeId < 0 || typeId >= DataAssetType.all.length) throw new IOException(\"Invalid asset type ID: \" + typeId);",
+          "rule": "Exact throw message, empty on success.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_data_patches_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            if(typeId < 0 || typeId >= DataAssetType.all.length) throw new IOException(\"Invalid asset type ID: \" + typeId);",
+          "rule": "Whether the read threw.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_data_patches_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        state.data.load(assets);",
+          "rule": "Whether fire + data load ran.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_data_patches_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadDataPatchesProof",
+      "rule": "Source-backed SaveVersion.readDataPatches(DataInput) state."
+    },
+    "source_save_version_write_data_patches_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_write_data_patches_state",
+      "source_slice": "N2791",
+      "keys": {
+        "force_embed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            boolean embed = forceEmbed || asset.isAlwaysEmbedded() || asset.byteHash == null;",
+          "rule": "forceEmbed flag; short-circuits the embed decision per asset.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_data_patches_state"
+          ]
+        },
+        "assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        var assets = state.data.getAllAssets();",
+          "rule": "Asset descriptors from getAllAssets: type_ordinal/path/always_embedded/byte_hash/asset token in visited order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_data_patches_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionWriteDataPatchesProof",
+      "rule": "Source-backed SaveVersion.writeDataPatches(DataOutput, boolean) state."
+    },
+    "source_save_version_write_data_patches_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_write_data_patches_state",
+      "source_slice": "N2791",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        stream.writeInt(DataPatcher.patchFormatVersion);",
+          "rule": "Stream descriptor ops in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_data_patches_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        stream.writeInt(assets.size);",
+          "rule": "Asset count written.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_data_patches_state"
+          ]
+        },
+        "embed_flags": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            boolean embed = forceEmbed || asset.isAlwaysEmbedded() || asset.byteHash == null;",
+          "rule": "Per-asset embed decision in visited order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_data_patches_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionWriteDataPatchesProof",
+      "rule": "Source-backed SaveVersion.writeDataPatches(DataOutput, boolean) state."
     }
   },
   "version": 1
