@@ -1035,6 +1035,8 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2793 `C08DataAudioLoaderLoadProof` + `C08DataBundleLoaderLoadProof` — Linux GREEN 2026-12-15 (8 key each). First commit: 44e08816.
 - [ ] N2794 `C08UiLoadAndTextProof` + `C08MapObjectiveValidateProof` + `C08UiLoadAndDelegateProof` + `C08SchematicsLoadFileProof` + `C08BasicGeneratorGenerateEmptyProof` + `C08PlanetGeneratorGetLockedIconProof` + `C08BaseGeneratorIsTakenProof` + `C08SerpuloOnSectorCapturedProof` + `C08TimerObjectiveUpdateProof` + `C08PlanetGeneratorNoiseProof` — Linux GREEN 2026-12-15 (8 key each). First commit: a8049ada.
 - [ ] N2795 `C08TypeIOWritePlansQueueNetProof` + `C08TypeIOReadPlansQueueNetProof` + `C08TypeIOReadPlansQueueProof` + `C08TypeIOWritePlanProof` + `C08TypeIOReadPlanProof` + `C08TypeIOWritePlansProof` — Linux GREEN 2026-12-15 (8 key each). First commit: 0fe29119.
+- [ ] N2796 `C08TypeIOWriteRulesProof` + `C08TypeIOReadRulesProof` + `C08TypeIOWriteObjectivesProof` + `C08TypeIOReadObjectivesProof` + `C08TypeIOWriteObjectiveMarkerProof` + `C08TypeIOReadObjectiveMarkerProof` — Linux GREEN 2026-12-16 (8 key each). First commit: b6b637c0.
+- [ ] N2797 `C08SaveVersionReadMetaProof` + `C08SaveVersionWriteMapProof` + `C08SaveFileReaderReadStringMapProof` + `C08SaveFileReaderCustomChunkReadProof` — Linux GREEN 2026-12-16 (8 key each). First commit: 056d59f4.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

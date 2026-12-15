@@ -362232,6 +362232,638 @@
       },
       "runtime_proof": "/root/C08TypeIOReadObjectiveMarkerProof",
       "rule": "Source-backed TypeIO.readObjectiveMarker(Reads) state."
+    },
+    "source_save_version_read_meta_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "source_slice": "N2797",
+      "keys": {
+        "map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        state.wave = map.getInt(\"wave\");",
+          "rule": "readStringMap descriptor result tags.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "wave_spacing": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        state.wavetime = map.getFloat(\"wavetime\", state.rules.waveSpacing);",
+          "rule": "OLD rules waveSpacing default.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "stats": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        state.stats = JsonIO.read(GameStats.class, map.get(\"stats\", \"{}\"));",
+          "rule": "JsonIO callee result.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "rules": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        state.rules = JsonIO.read(Rules.class, map.get(\"rules\", \"{}\"));",
+          "rule": "JsonIO callee result descriptor.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "locales": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        state.mapLocales = JsonIO.read(MapLocales.class, map.get(\"locales\", \"{}\"));",
+          "rule": "JsonIO callee result.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "rules_spawns_empty": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        if(state.rules.spawns.isEmpty()) state.rules.spawns = waves.get();",
+          "rule": "Parsed rules spawns emptiness.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "waves_spawns": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        if(state.rules.spawns.isEmpty()) state.rules.spawns = waves.get();",
+          "rule": "waves.get() callee result.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        if(context.getSector() != null){",
+          "rule": "context.getSector() result or null.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "rules_planet": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        if(state.rules.planet == Planets.serpulo && state.rules.hasEnv(Env.scorching)){",
+          "rule": "Rules planet name at the check.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "rules_has_scorching": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        if(state.rules.planet == Planets.serpulo && state.rules.hasEnv(Env.scorching)){",
+          "rule": "rules.hasEnv(Env.scorching) result.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            Tmp.v1.tryFromString(map.get(\"viewpos\"));",
+          "rule": "Vars.headless flag.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "controlled_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            control.input.controlledType = content.getByName(ContentType.unit, map.get(\"controlledType\", \"<none>\"));",
+          "rule": "content.getByName callee result.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "default_team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            Team team = Team.get(map.getInt(\"playerteam\", state.rules.defaultTeam.id));",
+          "rule": "rules.defaultTeam.id.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "net_client": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            if(!net.client() && team != Team.derelict){",
+          "rule": "net.client() result.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "control_groups": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            var groups = JsonIO.read(IntSeq[].class, map.get(\"controlGroups\", \"null\"));",
+          "rule": "JsonIO callee result or null.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "control_groups_length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            if(groups != null && groups.length == control.input.controlGroups.length){",
+          "rule": "Current controlGroups length.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "matched_map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            \"name\", map.get(\"mapname\", \"Unknown\"),",
+          "rule": "maps.byName callee result or null.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof",
+      "rule": "Source-backed SaveVersion.readMeta(DataInput, WorldContext) state."
+    },
+    "source_save_version_read_meta_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "source_slice": "N2797",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "    public void readMeta(DataInput stream, WorldContext context) throws IOException{",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        state.wave = map.getInt(\"wave\");",
+          "rule": "Parsed wave, default 0.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "wavetime": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        state.wavetime = map.getFloat(\"wavetime\", state.rules.waveSpacing);",
+          "rule": "Parsed wavetime or waveSpacing.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "tick": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        state.tick = map.getFloat(\"tick\");",
+          "rule": "Parsed tick, default 0.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "stats": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        state.stats = JsonIO.read(GameStats.class, map.get(\"stats\", \"{}\"));",
+          "rule": "Assigned stats.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        state.rules = JsonIO.read(Rules.class, map.get(\"rules\", \"{}\"));",
+          "rule": "Rules descriptor with spawns/sector/planet mutations.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "locales": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        state.mapLocales = JsonIO.read(MapLocales.class, map.get(\"locales\", \"{}\"));",
+          "rule": "Assigned locales.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "spawns_replaced": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        if(state.rules.spawns.isEmpty()) state.rules.spawns = waves.get();",
+          "rule": "Whether spawns came from waves.get().",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            state.rules.sector = context.getSector();",
+          "rule": "Assigned sector or null.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "planet": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            state.rules.planet = Planets.erekir;",
+          "rule": "Final rules planet name.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "view": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            Core.camera.position.set(Tmp.v1);",
+          "rule": "Parsed viewpos or null when headless.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "controlled_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            control.input.controlledType = content.getByName(ContentType.unit, map.get(\"controlledType\", \"<none>\"));",
+          "rule": "Assigned controlled type or null when headless.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "player_team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "                player.team(team);",
+          "rule": "Assigned team id or -1.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "control_groups": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "                control.input.controlGroups = groups;",
+          "rule": "Assigned groups or null.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            \"name\", map.get(\"mapname\", \"Unknown\"),",
+          "rule": "Matched map or Unknown 1x1 fallback.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "map_name_lookup": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            \"name\", map.get(\"mapname\", \"Unknown\"),",
+          "rule": "byName lookup key (triple-backslash default).",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "    public void readMeta(DataInput stream, WorldContext context) throws IOException{",
+          "rule": "Always true in descriptor frame.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_read_meta_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof",
+      "rule": "Source-backed SaveVersion.readMeta(DataInput, WorldContext) state."
+    },
+    "source_save_version_write_map_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_write_map_state",
+      "source_slice": "N2797",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        stream.writeShort(world.width());",
+          "rule": "World width.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_map_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        stream.writeShort(world.height());",
+          "rule": "World height.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_map_state"
+          ]
+        },
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "            stream.writeShort(tile.floorID());",
+          "rule": "Tile descriptors in index order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionWriteMapProof",
+      "rule": "Source-backed SaveVersion.writeMap(DataOutput) state."
+    },
+    "source_save_version_write_map_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_version_write_map_state",
+      "source_slice": "N2797",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "    public void writeMap(DataOutput stream) throws IOException{",
+          "rule": "Stream ops in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_map_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "    public void writeMap(DataOutput stream) throws IOException{",
+          "rule": "Op count.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_map_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        stream.writeShort(world.width());",
+          "rule": "Echoed width.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_map_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveVersion.java",
+          "java_expr": "        stream.writeShort(world.height());",
+          "rule": "Echoed height.",
+          "used_by": [
+            "SourceSaveIOState.source_save_version_write_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveVersionWriteMapProof",
+      "rule": "Source-backed SaveVersion.writeMap(DataOutput) state."
+    },
+    "source_save_file_reader_read_string_map_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_read_string_map_state",
+      "source_slice": "N2797",
+      "keys": {
+        "size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        short size = stream.readShort();",
+          "rule": "Stream short size descriptor.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_string_map_state"
+          ]
+        },
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            map.put(stream.readUTF(), stream.readUTF());",
+          "rule": "Key/value stream descriptors.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_string_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderReadStringMapProof",
+      "rule": "Source-backed SaveFileReader.readStringMap(DataInput) state."
+    },
+    "source_save_file_reader_read_string_map_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_read_string_map_state",
+      "source_slice": "N2797",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "    public StringMap readStringMap(DataInput stream) throws IOException{",
+          "rule": "Read ops in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_string_map_state"
+          ]
+        },
+        "result": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        StringMap map = new StringMap();",
+          "rule": "Built string map.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_string_map_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        for(int i = 0; i < size; i++){",
+          "rule": "Pairs consumed.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_string_map_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            map.put(stream.readUTF(), stream.readUTF());",
+          "rule": "EOFException on early end.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_string_map_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            map.put(stream.readUTF(), stream.readUTF());",
+          "rule": "Whether EOF threw.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_string_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderReadStringMapProof",
+      "rule": "Source-backed SaveFileReader.readStringMap(DataInput) state."
+    },
+    "source_save_file_reader_custom_chunk_read_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_custom_chunk_read_state",
+      "source_slice": "N2797",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        default void read(DataInput stream, int length) throws IOException{",
+          "rule": "Ignored length argument.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_custom_chunk_read_state"
+          ]
+        },
+        "read_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            read(stream);",
+          "rule": "Whether read(stream) throws.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_custom_chunk_read_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            read(stream);",
+          "rule": "Throw error text.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_custom_chunk_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderCustomChunkReadProof",
+      "rule": "Source-backed SaveFileReader.CustomChunk.read(DataInput, int) state."
+    },
+    "source_save_file_reader_custom_chunk_read_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_custom_chunk_read_state",
+      "source_slice": "N2797",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            read(stream);",
+          "rule": "Single read_stream delegate op.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_custom_chunk_read_state"
+          ]
+        },
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        default void read(DataInput stream, int length) throws IOException{",
+          "rule": "Echoed ignored length.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_custom_chunk_read_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            read(stream);",
+          "rule": "Propagated error or empty.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_custom_chunk_read_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            read(stream);",
+          "rule": "Whether the delegate threw.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_custom_chunk_read_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            read(stream);",
+          "rule": "Inverse of thrown.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_custom_chunk_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderCustomChunkReadProof",
+      "rule": "Source-backed SaveFileReader.CustomChunk.read(DataInput, int) state."
     }
   },
   "version": 1

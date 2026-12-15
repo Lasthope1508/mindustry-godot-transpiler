@@ -308665,6 +308665,902 @@
         "test_reference_graph_and_actual_c08_type_io_read_objective_marker"
       ],
       "runtime_proof": "/root/C08TypeIOReadObjectiveMarkerProof"
+    },
+    "source_save_version_read_meta_state_input.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_input.map",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "        state.wave = map.getInt(\"wave\");",
+      "rule": "readStringMap descriptor result tags.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_input.wave_spacing": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_input.wave_spacing",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "        state.wavetime = map.getFloat(\"wavetime\", state.rules.waveSpacing);",
+      "rule": "OLD rules waveSpacing default.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_input.stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_input.stats",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "        state.stats = JsonIO.read(GameStats.class, map.get(\"stats\", \"{}\"));",
+      "rule": "JsonIO callee result.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_input.rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_input.rules",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "        state.rules = JsonIO.read(Rules.class, map.get(\"rules\", \"{}\"));",
+      "rule": "JsonIO callee result descriptor.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_input.locales": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_input.locales",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "        state.mapLocales = JsonIO.read(MapLocales.class, map.get(\"locales\", \"{}\"));",
+      "rule": "JsonIO callee result.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_input.rules_spawns_empty": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_input.rules_spawns_empty",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "        if(state.rules.spawns.isEmpty()) state.rules.spawns = waves.get();",
+      "rule": "Parsed rules spawns emptiness.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_input.waves_spawns": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_input.waves_spawns",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "        if(state.rules.spawns.isEmpty()) state.rules.spawns = waves.get();",
+      "rule": "waves.get() callee result.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_input.sector",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "        if(context.getSector() != null){",
+      "rule": "context.getSector() result or null.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_input.rules_planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_input.rules_planet",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "        if(state.rules.planet == Planets.serpulo && state.rules.hasEnv(Env.scorching)){",
+      "rule": "Rules planet name at the check.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_input.rules_has_scorching": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_input.rules_has_scorching",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "        if(state.rules.planet == Planets.serpulo && state.rules.hasEnv(Env.scorching)){",
+      "rule": "rules.hasEnv(Env.scorching) result.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_input.headless",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "            Tmp.v1.tryFromString(map.get(\"viewpos\"));",
+      "rule": "Vars.headless flag.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_input.controlled_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_input.controlled_type",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "            control.input.controlledType = content.getByName(ContentType.unit, map.get(\"controlledType\", \"<none>\"));",
+      "rule": "content.getByName callee result.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_input.default_team_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_input.default_team_id",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "            Team team = Team.get(map.getInt(\"playerteam\", state.rules.defaultTeam.id));",
+      "rule": "rules.defaultTeam.id.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_input.net_client": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_input.net_client",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "            if(!net.client() && team != Team.derelict){",
+      "rule": "net.client() result.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_input.control_groups": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_input.control_groups",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "            var groups = JsonIO.read(IntSeq[].class, map.get(\"controlGroups\", \"null\"));",
+      "rule": "JsonIO callee result or null.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_input.control_groups_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_input.control_groups_length",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "            if(groups != null && groups.length == control.input.controlGroups.length){",
+      "rule": "Current controlGroups length.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_input.matched_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_input.matched_map",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "            \"name\", map.get(\"mapname\", \"Unknown\"),",
+      "rule": "maps.byName callee result or null.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "    public void readMeta(DataInput stream, WorldContext context) throws IOException{",
+      "rule": "Descriptor ops in Java order.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_result.wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_result.wave",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "        state.wave = map.getInt(\"wave\");",
+      "rule": "Parsed wave, default 0.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_result.wavetime": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_result.wavetime",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "        state.wavetime = map.getFloat(\"wavetime\", state.rules.waveSpacing);",
+      "rule": "Parsed wavetime or waveSpacing.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_result.tick": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_result.tick",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "        state.tick = map.getFloat(\"tick\");",
+      "rule": "Parsed tick, default 0.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_result.stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_result.stats",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "        state.stats = JsonIO.read(GameStats.class, map.get(\"stats\", \"{}\"));",
+      "rule": "Assigned stats.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_result.rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_result.rules",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "        state.rules = JsonIO.read(Rules.class, map.get(\"rules\", \"{}\"));",
+      "rule": "Rules descriptor with spawns/sector/planet mutations.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_result.locales": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_result.locales",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "        state.mapLocales = JsonIO.read(MapLocales.class, map.get(\"locales\", \"{}\"));",
+      "rule": "Assigned locales.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_result.spawns_replaced": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_result.spawns_replaced",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "        if(state.rules.spawns.isEmpty()) state.rules.spawns = waves.get();",
+      "rule": "Whether spawns came from waves.get().",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_result.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_result.sector",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "            state.rules.sector = context.getSector();",
+      "rule": "Assigned sector or null.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_result.planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_result.planet",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "            state.rules.planet = Planets.erekir;",
+      "rule": "Final rules planet name.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_result.view": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_result.view",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "            Core.camera.position.set(Tmp.v1);",
+      "rule": "Parsed viewpos or null when headless.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_result.controlled_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_result.controlled_type",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "            control.input.controlledType = content.getByName(ContentType.unit, map.get(\"controlledType\", \"<none>\"));",
+      "rule": "Assigned controlled type or null when headless.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_result.player_team_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_result.player_team_id",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "                player.team(team);",
+      "rule": "Assigned team id or -1.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_result.control_groups": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_result.control_groups",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "                control.input.controlGroups = groups;",
+      "rule": "Assigned groups or null.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_result.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_result.map",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "            \"name\", map.get(\"mapname\", \"Unknown\"),",
+      "rule": "Matched map or Unknown 1x1 fallback.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_result.map_name_lookup": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_result.map_name_lookup",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "            \"name\", map.get(\"mapname\", \"Unknown\"),",
+      "rule": "byName lookup key (triple-backslash default).",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_read_meta_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_read_meta_state",
+      "godot_symbol": "source_save_version_read_meta_state_result.completed",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "java_expr": "    public void readMeta(DataInput stream, WorldContext context) throws IOException{",
+      "rule": "Always true in descriptor frame.",
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof"
+    },
+    "source_save_version_write_map_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_map_state",
+      "godot_symbol": "source_save_version_write_map_state_input.width",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMap(DataOutput)",
+      "java_expr": "        stream.writeShort(world.width());",
+      "rule": "World width.",
+      "tests": [
+        "test_c08_save_version_write_map_registration",
+        "test_all_c08_save_version_write_map_input_evidence_is_exact",
+        "test_save_version_write_map_state",
+        "test_reference_graph_and_actual_c08_save_version_write_map"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMapProof"
+    },
+    "source_save_version_write_map_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_map_state",
+      "godot_symbol": "source_save_version_write_map_state_input.height",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMap(DataOutput)",
+      "java_expr": "        stream.writeShort(world.height());",
+      "rule": "World height.",
+      "tests": [
+        "test_c08_save_version_write_map_registration",
+        "test_all_c08_save_version_write_map_input_evidence_is_exact",
+        "test_save_version_write_map_state",
+        "test_reference_graph_and_actual_c08_save_version_write_map"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMapProof"
+    },
+    "source_save_version_write_map_state_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_map_state",
+      "godot_symbol": "source_save_version_write_map_state_input.tiles",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMap(DataOutput)",
+      "java_expr": "            stream.writeShort(tile.floorID());",
+      "rule": "Tile descriptors in index order.",
+      "tests": [
+        "test_c08_save_version_write_map_registration",
+        "test_all_c08_save_version_write_map_input_evidence_is_exact",
+        "test_save_version_write_map_state",
+        "test_reference_graph_and_actual_c08_save_version_write_map"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMapProof"
+    },
+    "source_save_version_write_map_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_map_state",
+      "godot_symbol": "source_save_version_write_map_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMap(DataOutput)",
+      "java_expr": "    public void writeMap(DataOutput stream) throws IOException{",
+      "rule": "Stream ops in Java order.",
+      "tests": [
+        "test_c08_save_version_write_map_registration",
+        "test_all_c08_save_version_write_map_input_evidence_is_exact",
+        "test_save_version_write_map_state",
+        "test_reference_graph_and_actual_c08_save_version_write_map"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMapProof"
+    },
+    "source_save_version_write_map_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_map_state",
+      "godot_symbol": "source_save_version_write_map_state_result.count",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMap(DataOutput)",
+      "java_expr": "    public void writeMap(DataOutput stream) throws IOException{",
+      "rule": "Op count.",
+      "tests": [
+        "test_c08_save_version_write_map_registration",
+        "test_all_c08_save_version_write_map_input_evidence_is_exact",
+        "test_save_version_write_map_state",
+        "test_reference_graph_and_actual_c08_save_version_write_map"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMapProof"
+    },
+    "source_save_version_write_map_state_result.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_map_state",
+      "godot_symbol": "source_save_version_write_map_state_result.width",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMap(DataOutput)",
+      "java_expr": "        stream.writeShort(world.width());",
+      "rule": "Echoed width.",
+      "tests": [
+        "test_c08_save_version_write_map_registration",
+        "test_all_c08_save_version_write_map_input_evidence_is_exact",
+        "test_save_version_write_map_state",
+        "test_reference_graph_and_actual_c08_save_version_write_map"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMapProof"
+    },
+    "source_save_version_write_map_state_result.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_version_write_map_state",
+      "godot_symbol": "source_save_version_write_map_state_result.height",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "java_method": "SaveVersion.writeMap(DataOutput)",
+      "java_expr": "        stream.writeShort(world.height());",
+      "rule": "Echoed height.",
+      "tests": [
+        "test_c08_save_version_write_map_registration",
+        "test_all_c08_save_version_write_map_input_evidence_is_exact",
+        "test_save_version_write_map_state",
+        "test_reference_graph_and_actual_c08_save_version_write_map"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMapProof"
+    },
+    "source_save_file_reader_read_string_map_state_input.size": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_string_map_state",
+      "godot_symbol": "source_save_file_reader_read_string_map_state_input.size",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readStringMap(DataInput)",
+      "java_expr": "        short size = stream.readShort();",
+      "rule": "Stream short size descriptor.",
+      "tests": [
+        "test_c08_save_file_reader_read_string_map_registration",
+        "test_all_c08_save_file_reader_read_string_map_input_evidence_is_exact",
+        "test_save_file_reader_read_string_map_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_string_map"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadStringMapProof"
+    },
+    "source_save_file_reader_read_string_map_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_string_map_state",
+      "godot_symbol": "source_save_file_reader_read_string_map_state_input.entries",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readStringMap(DataInput)",
+      "java_expr": "            map.put(stream.readUTF(), stream.readUTF());",
+      "rule": "Key/value stream descriptors.",
+      "tests": [
+        "test_c08_save_file_reader_read_string_map_registration",
+        "test_all_c08_save_file_reader_read_string_map_input_evidence_is_exact",
+        "test_save_file_reader_read_string_map_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_string_map"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadStringMapProof"
+    },
+    "source_save_file_reader_read_string_map_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_string_map_state",
+      "godot_symbol": "source_save_file_reader_read_string_map_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readStringMap(DataInput)",
+      "java_expr": "    public StringMap readStringMap(DataInput stream) throws IOException{",
+      "rule": "Read ops in Java order.",
+      "tests": [
+        "test_c08_save_file_reader_read_string_map_registration",
+        "test_all_c08_save_file_reader_read_string_map_input_evidence_is_exact",
+        "test_save_file_reader_read_string_map_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_string_map"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadStringMapProof"
+    },
+    "source_save_file_reader_read_string_map_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_string_map_state",
+      "godot_symbol": "source_save_file_reader_read_string_map_state_result.result",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readStringMap(DataInput)",
+      "java_expr": "        StringMap map = new StringMap();",
+      "rule": "Built string map.",
+      "tests": [
+        "test_c08_save_file_reader_read_string_map_registration",
+        "test_all_c08_save_file_reader_read_string_map_input_evidence_is_exact",
+        "test_save_file_reader_read_string_map_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_string_map"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadStringMapProof"
+    },
+    "source_save_file_reader_read_string_map_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_string_map_state",
+      "godot_symbol": "source_save_file_reader_read_string_map_state_result.count",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readStringMap(DataInput)",
+      "java_expr": "        for(int i = 0; i < size; i++){",
+      "rule": "Pairs consumed.",
+      "tests": [
+        "test_c08_save_file_reader_read_string_map_registration",
+        "test_all_c08_save_file_reader_read_string_map_input_evidence_is_exact",
+        "test_save_file_reader_read_string_map_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_string_map"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadStringMapProof"
+    },
+    "source_save_file_reader_read_string_map_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_string_map_state",
+      "godot_symbol": "source_save_file_reader_read_string_map_state_result.error",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readStringMap(DataInput)",
+      "java_expr": "            map.put(stream.readUTF(), stream.readUTF());",
+      "rule": "EOFException on early end.",
+      "tests": [
+        "test_c08_save_file_reader_read_string_map_registration",
+        "test_all_c08_save_file_reader_read_string_map_input_evidence_is_exact",
+        "test_save_file_reader_read_string_map_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_string_map"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadStringMapProof"
+    },
+    "source_save_file_reader_read_string_map_state_result.thrown": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_read_string_map_state",
+      "godot_symbol": "source_save_file_reader_read_string_map_state_result.thrown",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.readStringMap(DataInput)",
+      "java_expr": "            map.put(stream.readUTF(), stream.readUTF());",
+      "rule": "Whether EOF threw.",
+      "tests": [
+        "test_c08_save_file_reader_read_string_map_registration",
+        "test_all_c08_save_file_reader_read_string_map_input_evidence_is_exact",
+        "test_save_file_reader_read_string_map_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_string_map"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadStringMapProof"
+    },
+    "source_save_file_reader_custom_chunk_read_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_custom_chunk_read_state",
+      "godot_symbol": "source_save_file_reader_custom_chunk_read_state_input.length",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.CustomChunk.read(DataInput, int)",
+      "java_expr": "        default void read(DataInput stream, int length) throws IOException{",
+      "rule": "Ignored length argument.",
+      "tests": [
+        "test_c08_save_file_reader_custom_chunk_read_registration",
+        "test_all_c08_save_file_reader_custom_chunk_read_input_evidence_is_exact",
+        "test_save_file_reader_custom_chunk_read_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_custom_chunk_read"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderCustomChunkReadProof"
+    },
+    "source_save_file_reader_custom_chunk_read_state_input.read_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_custom_chunk_read_state",
+      "godot_symbol": "source_save_file_reader_custom_chunk_read_state_input.read_throws",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.CustomChunk.read(DataInput, int)",
+      "java_expr": "            read(stream);",
+      "rule": "Whether read(stream) throws.",
+      "tests": [
+        "test_c08_save_file_reader_custom_chunk_read_registration",
+        "test_all_c08_save_file_reader_custom_chunk_read_input_evidence_is_exact",
+        "test_save_file_reader_custom_chunk_read_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_custom_chunk_read"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderCustomChunkReadProof"
+    },
+    "source_save_file_reader_custom_chunk_read_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_custom_chunk_read_state",
+      "godot_symbol": "source_save_file_reader_custom_chunk_read_state_input.error",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.CustomChunk.read(DataInput, int)",
+      "java_expr": "            read(stream);",
+      "rule": "Throw error text.",
+      "tests": [
+        "test_c08_save_file_reader_custom_chunk_read_registration",
+        "test_all_c08_save_file_reader_custom_chunk_read_input_evidence_is_exact",
+        "test_save_file_reader_custom_chunk_read_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_custom_chunk_read"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderCustomChunkReadProof"
+    },
+    "source_save_file_reader_custom_chunk_read_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_custom_chunk_read_state",
+      "godot_symbol": "source_save_file_reader_custom_chunk_read_state_result.ops",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.CustomChunk.read(DataInput, int)",
+      "java_expr": "            read(stream);",
+      "rule": "Single read_stream delegate op.",
+      "tests": [
+        "test_c08_save_file_reader_custom_chunk_read_registration",
+        "test_all_c08_save_file_reader_custom_chunk_read_input_evidence_is_exact",
+        "test_save_file_reader_custom_chunk_read_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_custom_chunk_read"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderCustomChunkReadProof"
+    },
+    "source_save_file_reader_custom_chunk_read_state_result.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_custom_chunk_read_state",
+      "godot_symbol": "source_save_file_reader_custom_chunk_read_state_result.length",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.CustomChunk.read(DataInput, int)",
+      "java_expr": "        default void read(DataInput stream, int length) throws IOException{",
+      "rule": "Echoed ignored length.",
+      "tests": [
+        "test_c08_save_file_reader_custom_chunk_read_registration",
+        "test_all_c08_save_file_reader_custom_chunk_read_input_evidence_is_exact",
+        "test_save_file_reader_custom_chunk_read_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_custom_chunk_read"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderCustomChunkReadProof"
+    },
+    "source_save_file_reader_custom_chunk_read_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_custom_chunk_read_state",
+      "godot_symbol": "source_save_file_reader_custom_chunk_read_state_result.error",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.CustomChunk.read(DataInput, int)",
+      "java_expr": "            read(stream);",
+      "rule": "Propagated error or empty.",
+      "tests": [
+        "test_c08_save_file_reader_custom_chunk_read_registration",
+        "test_all_c08_save_file_reader_custom_chunk_read_input_evidence_is_exact",
+        "test_save_file_reader_custom_chunk_read_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_custom_chunk_read"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderCustomChunkReadProof"
+    },
+    "source_save_file_reader_custom_chunk_read_state_result.thrown": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_custom_chunk_read_state",
+      "godot_symbol": "source_save_file_reader_custom_chunk_read_state_result.thrown",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.CustomChunk.read(DataInput, int)",
+      "java_expr": "            read(stream);",
+      "rule": "Whether the delegate threw.",
+      "tests": [
+        "test_c08_save_file_reader_custom_chunk_read_registration",
+        "test_all_c08_save_file_reader_custom_chunk_read_input_evidence_is_exact",
+        "test_save_file_reader_custom_chunk_read_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_custom_chunk_read"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderCustomChunkReadProof"
+    },
+    "source_save_file_reader_custom_chunk_read_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_save_file_reader_custom_chunk_read_state",
+      "godot_symbol": "source_save_file_reader_custom_chunk_read_state_result.completed",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "java_method": "SaveFileReader.CustomChunk.read(DataInput, int)",
+      "java_expr": "            read(stream);",
+      "rule": "Inverse of thrown.",
+      "tests": [
+        "test_c08_save_file_reader_custom_chunk_read_registration",
+        "test_all_c08_save_file_reader_custom_chunk_read_input_evidence_is_exact",
+        "test_save_file_reader_custom_chunk_read_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_custom_chunk_read"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderCustomChunkReadProof"
     }
   },
   "version": 1

@@ -474,6 +474,36 @@ static func source_save_file_reader_write_string_map_state(entries: Array) -> Di
 		ops.append(["write_utf", str(entry.get("value", ""))])
 	return {"ops": ops, "count": entries.size()}
 
+# SaveFileReader.readStringMap(DataInput)
+# (SaveFileReader.java:184-191, N2797): read_short
+# size, then size read_utf key/value pairs put into
+# the map (duplicate key overwrites). Negative size
+# runs zero iterations; a stream that ends early
+# throws EOF. Stream-descriptor frame confirmed
+# 2026-12-16.
+static func source_save_file_reader_read_string_map_state(size: int, entries: Array) -> Dictionary:
+	var ops: Array = [["read_short", size]]
+	var result: Dictionary = {}
+	var i: int = 0
+	while i < size:
+		if i >= entries.size():
+			return {"ops": ops, "result": result, "count": i, "error": "EOFException", "thrown": true}
+		var entry: Dictionary = entries[i]
+		ops.append(["read_utf", str(entry.get("key", ""))])
+		ops.append(["read_utf", str(entry.get("value", ""))])
+		result[str(entry.get("key", ""))] = str(entry.get("value", ""))
+		i += 1
+	return {"ops": ops, "result": result, "count": i, "error": "", "thrown": false}
+
+# SaveFileReader.CustomChunk.read(DataInput, int)
+# (SaveFileReader.java:209-211, N2797): interface
+# default delegates to read(stream); the length
+# argument is ignored entirely. A read throw
+# propagates. Stream-descriptor frame confirmed
+# 2026-12-16.
+static func source_save_file_reader_custom_chunk_read_state(length: int, read_throws: bool, error: String) -> Dictionary:
+	return {"ops": [["read_stream"]], "length": length, "error": error if read_throws else "", "thrown": read_throws, "completed": not read_throws}
+
 # SaveFileReader.CustomChunk.shouldWrite() (N2628, SaveFileReader.java:214-215):
 #     public interface CustomChunk{
 #         default boolean shouldWrite(){
@@ -688,6 +718,142 @@ static func source_save_version_write_meta_state(tags: Variant, is_campaign: boo
 	result["hasExternalAssets"] = "true" if external_assets_size > 0 else "false"
 	ops.append(["write_string_map"])
 	return {"ops": ops, "result": result, "count": result.size(), "error": "", "thrown": false, "completed": true}
+
+# SaveVersion.readMeta(DataInput, WorldContext)
+# (SaveVersion.java:151-197, N2797): read_string_map
+# descriptor, wave/wavetime/tick parsed in GD
+# (invalid or absent -> default; wavetime default is
+# the OLD rules waveSpacing), stats/rules/locales are
+# JsonIO callee results (F2 body not quoted), empty
+# spawns replaced from waves, sector assigned then
+# apply_rules, serpulo+scorching planet replaced with
+# erekir, non-headless viewpos/camera/player/team/
+# control-groups legs, map by_name with the triple-
+# backslash lookup default and Unknown 1x1 fallback.
+# Stream-descriptor + JsonIO-callee frame confirmed
+# 2026-12-16.
+static func source_save_version_read_meta_state(map: Dictionary, wave_spacing: float, stats: Variant, rules: Variant, locales: Variant, rules_spawns_empty: bool, waves_spawns: Variant, sector: Variant, rules_planet: String, rules_has_scorching: bool, headless: bool, controlled_type: Variant, default_team_id: int, net_client: bool, control_groups: Variant, control_groups_length: int, matched_map: Variant) -> Dictionary:
+	var ops: Array = [["read_string_map"]]
+	var wave: int = int(str(map["wave"])) if map.has("wave") and str(map["wave"]).is_valid_int() else 0
+	var wavetime: float = float(str(map["wavetime"])) if map.has("wavetime") and str(map["wavetime"]).is_valid_float() else wave_spacing
+	var tick: float = float(str(map["tick"])) if map.has("tick") and str(map["tick"]).is_valid_float() else 0.0
+	ops.append(["json_read_stats", str(map.get("stats", "{}"))])
+	ops.append(["json_read_rules", str(map.get("rules", "{}"))])
+	ops.append(["json_read_locales", str(map.get("locales", "{}"))])
+	var out_rules: Dictionary = rules.duplicate() if rules is Dictionary else {}
+	if rules_spawns_empty:
+		ops.append(["waves_get"])
+		out_rules["spawns"] = waves_spawns
+	if sector != null:
+		ops.append(["sector_assign", sector])
+		out_rules["sector"] = sector
+		ops.append(["apply_rules", sector])
+	var planet: String = rules_planet
+	if planet == "serpulo" and rules_has_scorching:
+		planet = "erekir"
+		ops.append(["planet_replace_erekir"])
+	out_rules["planet"] = planet
+	var view: Variant = null
+	var out_controlled_type: Variant = null
+	var player_team_id: int = -1
+	var out_control_groups: Variant = null
+	if not headless:
+		var viewpos_text: Variant = map.get("viewpos")
+		ops.append(["try_from_string", viewpos_text])
+		view = {"x": 0.0, "y": 0.0}
+		if viewpos_text is String:
+			var text: String = viewpos_text
+			var comma: int = text.find(",", 1)
+			if comma != -1 and text.begins_with("(") and text.ends_with(")"):
+				var x_text: String = text.substr(1, comma - 1)
+				var y_text: String = text.substr(comma + 1, text.length() - comma - 2)
+				if x_text.is_valid_float() and y_text.is_valid_float():
+					view = {"x": float(x_text), "y": float(y_text)}
+		ops.append(["camera_position_set", view])
+		ops.append(["player_set", view])
+		ops.append(["controlled_type_assign", str(map.get("controlledType", "<none>")), controlled_type])
+		out_controlled_type = controlled_type
+		var raw_team_id: int = int(str(map["playerteam"])) if map.has("playerteam") and str(map["playerteam"]).is_valid_int() else default_team_id
+		var team_id: int = wrapi(raw_team_id, -128, 128) & 0xff
+		ops.append(["team_get", raw_team_id, team_id])
+		if not net_client and team_id != 0:
+			player_team_id = team_id
+			ops.append(["player_team_set", team_id])
+		ops.append(["json_read_control_groups", str(map.get("controlGroups", "null"))])
+		if control_groups is Array and control_groups.size() == control_groups_length:
+			out_control_groups = control_groups
+			ops.append(["control_groups_assign", control_groups])
+	var lookup: String = str(map["mapname"]) if map.has("mapname") else "\\\\\\"
+	ops.append(["by_name", lookup])
+	var out_map: Variant = matched_map
+	if matched_map == null:
+		var fallback_name: String = str(map["mapname"]) if map.has("mapname") else "Unknown"
+		out_map = {"name": fallback_name, "width": 1, "height": 1}
+		ops.append(["construct_map", fallback_name])
+	return {"ops": ops, "wave": wave, "wavetime": wavetime, "tick": tick, "stats": stats, "rules": out_rules, "locales": locales, "spawns_replaced": rules_spawns_empty, "sector": sector, "planet": planet, "view": view, "controlled_type": out_controlled_type, "player_team_id": player_team_id, "control_groups": out_control_groups, "map": out_map, "map_name_lookup": lookup, "completed": true}
+
+# SaveVersion.writeMap(DataOutput)
+# (SaveVersion.java:199-276, N2797): write_short
+# width/height, floor+overlay pass and block pass
+# with run-length consecutives capped at 255
+# (write_byte signed wrap), packed byte build bit 1 /
+# savedata bit 4, savedata 3 write_byte + write_int
+# extra, center build write_boolean true + chunk,
+# non-center write_boolean false, consecutive blocks
+# only for non-entity non-savedata tiles.
+# Stream-descriptor frame confirmed 2026-12-16.
+static func source_save_version_write_map_state(width: int, height: int, tiles: Array) -> Dictionary:
+	var ops: Array = [["write_short", wrapi(width, -32768, 32768)], ["write_short", wrapi(height, -32768, 32768)]]
+	var total: int = width * height
+	var i: int = 0
+	while i < total:
+		var tile: Dictionary = tiles[i]
+		ops.append(["write_short", wrapi(int(tile.get("floor_id", 0)), -32768, 32768)])
+		ops.append(["write_short", wrapi(int(tile.get("overlay_id", 0)), -32768, 32768)])
+		var consecutives: int = 0
+		var j: int = i + 1
+		while j < total and consecutives < 255:
+			var next_tile: Dictionary = tiles[j]
+			if int(next_tile.get("floor_id", 0)) != int(tile.get("floor_id", 0)) or int(next_tile.get("overlay_id", 0)) != int(tile.get("overlay_id", 0)):
+				break
+			consecutives += 1
+			j += 1
+		ops.append(["write_byte", wrapi(consecutives, -128, 128)])
+		i += consecutives + 1
+	i = 0
+	while i < total:
+		var tile: Dictionary = tiles[i]
+		ops.append(["write_short", wrapi(int(tile.get("block_id", 0)), -32768, 32768)])
+		var savedata: bool = bool(tile.get("should_save_data", false))
+		var build: Variant = tile.get("build")
+		var packed: int = (1 if build != null else 0) | (4 if savedata else 0)
+		ops.append(["write_byte", wrapi(packed, -128, 128)])
+		if savedata:
+			ops.append(["write_byte", wrapi(int(tile.get("data", 0)), -128, 128)])
+			ops.append(["write_byte", wrapi(int(tile.get("floor_data", 0)), -128, 128)])
+			ops.append(["write_byte", wrapi(int(tile.get("overlay_data", 0)), -128, 128)])
+			ops.append(["write_int", int(tile.get("extra_data", 0))])
+		if build != null:
+			if bool(build.get("is_center", false)):
+				ops.append(["write_boolean", true])
+				ops.append(["write_chunk", int(build.get("version", 0))])
+			else:
+				ops.append(["write_boolean", false])
+			i += 1
+		elif not savedata:
+			var consecutives: int = 0
+			var j: int = i + 1
+			while j < total and consecutives < 255:
+				var next_tile: Dictionary = tiles[j]
+				if int(next_tile.get("block_id", 0)) != int(tile.get("block_id", 0)) or savedata != bool(next_tile.get("should_save_data", false)):
+					break
+				consecutives += 1
+				j += 1
+			ops.append(["write_byte", wrapi(consecutives, -128, 128)])
+			i += consecutives + 1
+		else:
+			i += 1
+	return {"ops": ops, "count": ops.size(), "width": width, "height": height}
 
 # SaveVersion.writeTeamBlocks(DataOutput)
 # (SaveVersion.java:380-399, N2779): active team

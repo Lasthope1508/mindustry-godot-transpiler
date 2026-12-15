@@ -141331,6 +141331,238 @@
       ],
       "runtime_proof": "/root/C08TypeIOReadObjectiveMarkerProof",
       "rule": "Source-backed TypeIO.readObjectiveMarker(Reads) state."
+    },
+    "SourceSaveIOState.source_save_version_read_meta_state": {
+      "status": "active",
+      "source_slice": "N2797",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "source_method": "SaveVersion.readMeta(DataInput, WorldContext)",
+      "params": [
+        {
+          "name": "map",
+          "type": "Dictionary",
+          "schema": "source_save_version_read_meta_state_input.map"
+        },
+        {
+          "name": "wave_spacing",
+          "type": "float",
+          "schema": "source_save_version_read_meta_state_input.wave_spacing"
+        },
+        {
+          "name": "stats",
+          "type": "Variant",
+          "schema": "source_save_version_read_meta_state_input.stats"
+        },
+        {
+          "name": "rules",
+          "type": "Variant",
+          "schema": "source_save_version_read_meta_state_input.rules"
+        },
+        {
+          "name": "locales",
+          "type": "Variant",
+          "schema": "source_save_version_read_meta_state_input.locales"
+        },
+        {
+          "name": "rules_spawns_empty",
+          "type": "bool",
+          "schema": "source_save_version_read_meta_state_input.rules_spawns_empty"
+        },
+        {
+          "name": "waves_spawns",
+          "type": "Variant",
+          "schema": "source_save_version_read_meta_state_input.waves_spawns"
+        },
+        {
+          "name": "sector",
+          "type": "Variant",
+          "schema": "source_save_version_read_meta_state_input.sector"
+        },
+        {
+          "name": "rules_planet",
+          "type": "String",
+          "schema": "source_save_version_read_meta_state_input.rules_planet"
+        },
+        {
+          "name": "rules_has_scorching",
+          "type": "bool",
+          "schema": "source_save_version_read_meta_state_input.rules_has_scorching"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_save_version_read_meta_state_input.headless"
+        },
+        {
+          "name": "controlled_type",
+          "type": "Variant",
+          "schema": "source_save_version_read_meta_state_input.controlled_type"
+        },
+        {
+          "name": "default_team_id",
+          "type": "int",
+          "schema": "source_save_version_read_meta_state_input.default_team_id"
+        },
+        {
+          "name": "net_client",
+          "type": "bool",
+          "schema": "source_save_version_read_meta_state_input.net_client"
+        },
+        {
+          "name": "control_groups",
+          "type": "Variant",
+          "schema": "source_save_version_read_meta_state_input.control_groups"
+        },
+        {
+          "name": "control_groups_length",
+          "type": "int",
+          "schema": "source_save_version_read_meta_state_input.control_groups_length"
+        },
+        {
+          "name": "matched_map",
+          "type": "Variant",
+          "schema": "source_save_version_read_meta_state_input.matched_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "wave",
+        "wavetime",
+        "tick",
+        "stats",
+        "rules",
+        "locales",
+        "spawns_replaced",
+        "sector",
+        "planet",
+        "view",
+        "controlled_type",
+        "player_team_id",
+        "control_groups",
+        "map",
+        "map_name_lookup",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_save_version_read_meta_registration",
+        "test_all_c08_save_version_read_meta_input_evidence_is_exact",
+        "test_save_version_read_meta_state",
+        "test_reference_graph_and_actual_c08_save_version_read_meta"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMetaProof",
+      "rule": "Source-backed SaveVersion.readMeta(DataInput, WorldContext) state."
+    },
+    "SourceSaveIOState.source_save_version_write_map_state": {
+      "status": "active",
+      "source_slice": "N2797",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "source_method": "SaveVersion.writeMap(DataOutput)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_save_version_write_map_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_save_version_write_map_state_input.height"
+        },
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_save_version_write_map_state_input.tiles"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "count",
+        "width",
+        "height"
+      ],
+      "tests": [
+        "test_c08_save_version_write_map_registration",
+        "test_all_c08_save_version_write_map_input_evidence_is_exact",
+        "test_save_version_write_map_state",
+        "test_reference_graph_and_actual_c08_save_version_write_map"
+      ],
+      "runtime_proof": "/root/C08SaveVersionWriteMapProof",
+      "rule": "Source-backed SaveVersion.writeMap(DataOutput) state."
+    },
+    "SourceSaveIOState.source_save_file_reader_read_string_map_state": {
+      "status": "active",
+      "source_slice": "N2797",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "source_method": "SaveFileReader.readStringMap(DataInput)",
+      "params": [
+        {
+          "name": "size",
+          "type": "int",
+          "schema": "source_save_file_reader_read_string_map_state_input.size"
+        },
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_save_file_reader_read_string_map_state_input.entries"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "count",
+        "error",
+        "thrown"
+      ],
+      "tests": [
+        "test_c08_save_file_reader_read_string_map_registration",
+        "test_all_c08_save_file_reader_read_string_map_input_evidence_is_exact",
+        "test_save_file_reader_read_string_map_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_string_map"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadStringMapProof",
+      "rule": "Source-backed SaveFileReader.readStringMap(DataInput) state."
+    },
+    "SourceSaveIOState.source_save_file_reader_custom_chunk_read_state": {
+      "status": "active",
+      "source_slice": "N2797",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "source_method": "SaveFileReader.CustomChunk.read(DataInput, int)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_save_file_reader_custom_chunk_read_state_input.length"
+        },
+        {
+          "name": "read_throws",
+          "type": "bool",
+          "schema": "source_save_file_reader_custom_chunk_read_state_input.read_throws"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_save_file_reader_custom_chunk_read_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "length",
+        "error",
+        "thrown",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_save_file_reader_custom_chunk_read_registration",
+        "test_all_c08_save_file_reader_custom_chunk_read_input_evidence_is_exact",
+        "test_save_file_reader_custom_chunk_read_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_custom_chunk_read"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderCustomChunkReadProof",
+      "rule": "Source-backed SaveFileReader.CustomChunk.read(DataInput, int) state."
     }
   },
   "policy": {
