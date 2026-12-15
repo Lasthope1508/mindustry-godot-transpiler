@@ -7855,6 +7855,316 @@
       "rule": "Source-backed Sector state flags + items (unlocked, isShielded, hasEnemyBase, locked, items) state from type/Sector.java (N2673 bundled).",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_status_effect_update_state; SourceContentRegistryRuntimeState.source_cell_liquid_update_state; SourceUnitTypeState.source_unit_type_check_entity_mapping_state; SourceTechTreeState.source_tech_node_icon_state; SourceTechTreeState.source_loadouts_load_state; SourceTechTreeState.source_erekir_tech_tree_rebalance_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_status_effect_update_state; SourceContentRegistryRuntimeState.source_cell_liquid_update_state; SourceUnitTypeState.source_unit_type_check_entity_mapping_state; SourceTechTreeState.source_tech_node_icon_state; SourceTechTreeState.source_loadouts_load_state; SourceTechTreeState.source_erekir_tech_tree_rebalance_state",
+      "status": "active",
+      "source_slice": "N2802",
+      "java_source": "core/src/mindustry/type/StatusEffect.java; core/src/mindustry/type/CellLiquid.java; core/src/mindustry/type/UnitType.java; core/src/mindustry/content/TechTree.java; core/src/mindustry/content/Loadouts.java; core/src/mindustry/content/ErekirTechTree.java",
+      "source_method": "StatusEffect.update(Unit,StatusEntry); CellLiquid.update(Puddle); UnitType.checkEntityMapping(Unit); TechTree.TechNode.icon(); Loadouts.load(); ErekirTechTree.rebalance()",
+      "params": [
+        {
+          "name": "damage",
+          "type": "float",
+          "schema": "source_status_effect_update_state_input.damage"
+        },
+        {
+          "name": "interval_damage_time",
+          "type": "float",
+          "schema": "source_status_effect_update_state_input.interval_damage_time"
+        },
+        {
+          "name": "interval_damage",
+          "type": "float",
+          "schema": "source_status_effect_update_state_input.interval_damage"
+        },
+        {
+          "name": "interval_damage_pierce",
+          "type": "bool",
+          "schema": "source_status_effect_update_state_input.interval_damage_pierce"
+        },
+        {
+          "name": "entry_damage_time",
+          "type": "float",
+          "schema": "source_status_effect_update_state_input.entry_damage_time"
+        },
+        {
+          "name": "delta",
+          "type": "float",
+          "schema": "source_status_effect_update_state_input.delta"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_status_effect_update_state_input.headless"
+        },
+        {
+          "name": "effect_none",
+          "type": "bool",
+          "schema": "source_status_effect_update_state_input.effect_none"
+        },
+        {
+          "name": "chance_delta",
+          "type": "bool",
+          "schema": "source_status_effect_update_state_input.chance_delta"
+        },
+        {
+          "name": "in_fog",
+          "type": "bool",
+          "schema": "source_status_effect_update_state_input.in_fog"
+        },
+        {
+          "name": "hit_size",
+          "type": "float",
+          "schema": "source_status_effect_update_state_input.hit_size"
+        },
+        {
+          "name": "range_value",
+          "type": "float",
+          "schema": "source_status_effect_update_state_input.range_value"
+        },
+        {
+          "name": "rnd_x",
+          "type": "float",
+          "schema": "source_status_effect_update_state_input.rnd_x"
+        },
+        {
+          "name": "rnd_y",
+          "type": "float",
+          "schema": "source_status_effect_update_state_input.rnd_y"
+        },
+        {
+          "name": "unit_x",
+          "type": "float",
+          "schema": "source_status_effect_update_state_input.unit_x"
+        },
+        {
+          "name": "unit_y",
+          "type": "float",
+          "schema": "source_status_effect_update_state_input.unit_y"
+        },
+        {
+          "name": "color",
+          "type": "Variant",
+          "schema": "source_status_effect_update_state_input.color"
+        },
+        {
+          "name": "parentize_effect",
+          "type": "bool",
+          "schema": "source_status_effect_update_state_input.parentize_effect"
+        },
+        {
+          "name": "unit",
+          "type": "Variant",
+          "schema": "source_status_effect_update_state_input.unit"
+        },
+        {
+          "name": "fire",
+          "type": "bool",
+          "schema": "source_cell_liquid_update_state_input.fire"
+        },
+        {
+          "name": "spread_target_present",
+          "type": "bool",
+          "schema": "source_cell_liquid_update_state_input.spread_target_present"
+        },
+        {
+          "name": "max_spread",
+          "type": "float",
+          "schema": "source_cell_liquid_update_state_input.max_spread"
+        },
+        {
+          "name": "spread_conversion",
+          "type": "float",
+          "schema": "source_cell_liquid_update_state_input.spread_conversion"
+        },
+        {
+          "name": "spread_damage",
+          "type": "float",
+          "schema": "source_cell_liquid_update_state_input.spread_damage"
+        },
+        {
+          "name": "remove_scaling",
+          "type": "float",
+          "schema": "source_cell_liquid_update_state_input.remove_scaling"
+        },
+        {
+          "name": "max_liquid",
+          "type": "float",
+          "schema": "source_cell_liquid_update_state_input.max_liquid"
+        },
+        {
+          "name": "delta",
+          "type": "float",
+          "schema": "source_cell_liquid_update_state_input.delta"
+        },
+        {
+          "name": "puddle_amount",
+          "type": "float",
+          "schema": "source_cell_liquid_update_state_input.puddle_amount"
+        },
+        {
+          "name": "is_neoplasm",
+          "type": "bool",
+          "schema": "source_cell_liquid_update_state_input.is_neoplasm"
+        },
+        {
+          "name": "corner_neighbors",
+          "type": "Array",
+          "schema": "source_cell_liquid_update_state_input.corner_neighbors"
+        },
+        {
+          "name": "center_build",
+          "type": "Dictionary",
+          "schema": "source_cell_liquid_update_state_input.center_build"
+        },
+        {
+          "name": "cardinal_neighbors",
+          "type": "Array",
+          "schema": "source_cell_liquid_update_state_input.cardinal_neighbors"
+        },
+        {
+          "name": "nearby_puddles",
+          "type": "Array",
+          "schema": "source_cell_liquid_update_state_input.nearby_puddles"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unit_type_check_entity_mapping_state_input.name"
+        },
+        {
+          "name": "constructor_present",
+          "type": "bool",
+          "schema": "source_unit_type_check_entity_mapping_state_input.constructor_present"
+        },
+        {
+          "name": "name_mapped",
+          "type": "bool",
+          "schema": "source_unit_type_check_entity_mapping_state_input.name_mapped"
+        },
+        {
+          "name": "class_id",
+          "type": "int",
+          "schema": "source_unit_type_check_entity_mapping_state_input.class_id"
+        },
+        {
+          "name": "class_mapped",
+          "type": "bool",
+          "schema": "source_unit_type_check_entity_mapping_state_input.class_mapped"
+        },
+        {
+          "name": "mapped_class_id",
+          "type": "int",
+          "schema": "source_unit_type_check_entity_mapping_state_input.mapped_class_id"
+        },
+        {
+          "name": "example_class_name",
+          "type": "String",
+          "schema": "source_unit_type_check_entity_mapping_state_input.example_class_name"
+        },
+        {
+          "name": "icon",
+          "type": "Variant",
+          "schema": "source_tech_node_icon_state_input.icon"
+        },
+        {
+          "name": "content_ui_icon",
+          "type": "Variant",
+          "schema": "source_tech_node_icon_state_input.content_ui_icon"
+        },
+        {
+          "name": "basic_shard",
+          "type": "Variant",
+          "schema": "source_loadouts_load_state_input.basic_shard"
+        },
+        {
+          "name": "basic_foundation",
+          "type": "Variant",
+          "schema": "source_loadouts_load_state_input.basic_foundation"
+        },
+        {
+          "name": "basic_nucleus",
+          "type": "Variant",
+          "schema": "source_loadouts_load_state_input.basic_nucleus"
+        },
+        {
+          "name": "basic_bastion",
+          "type": "Variant",
+          "schema": "source_loadouts_load_state_input.basic_bastion"
+        },
+        {
+          "name": "fail_at",
+          "type": "int",
+          "schema": "source_loadouts_load_state_input.fail_at"
+        },
+        {
+          "name": "units",
+          "type": "Array",
+          "schema": "source_erekir_tech_tree_rebalance_state_input.units"
+        },
+        {
+          "name": "blocks",
+          "type": "Array",
+          "schema": "source_erekir_tech_tree_rebalance_state_input.blocks"
+        },
+        {
+          "name": "balanced",
+          "type": "Array",
+          "schema": "source_erekir_tech_tree_rebalance_state_input.balanced"
+        }
+      ],
+      "return_keys": [
+        "ops",
+        "damage_time",
+        "chance_checked",
+        "fog_checked",
+        "ops",
+        "puddle_amount",
+        "reacted",
+        "scaling",
+        "ops",
+        "name_map_put",
+        "mapped_id_checked",
+        "throws",
+        "icon",
+        "created",
+        "ops",
+        "assignments",
+        "throws",
+        "ops",
+        "balanced",
+        "bullet_damages"
+      ],
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update",
+        "test_c08_cell_liquid_update_registration",
+        "test_all_c08_cell_liquid_update_input_evidence_is_exact",
+        "test_cell_liquid_update_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_update",
+        "test_c08_unit_type_check_entity_mapping_registration",
+        "test_all_c08_unit_type_check_entity_mapping_input_evidence_is_exact",
+        "test_unit_type_check_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_unit_type_check_entity_mapping",
+        "test_c08_tech_node_icon_registration",
+        "test_all_c08_tech_node_icon_input_evidence_is_exact",
+        "test_tech_node_icon_state",
+        "test_reference_graph_and_actual_c08_tech_node_icon",
+        "test_c08_loadouts_load_registration",
+        "test_all_c08_loadouts_load_input_evidence_is_exact",
+        "test_loadouts_load_state",
+        "test_reference_graph_and_actual_c08_loadouts_load",
+        "test_c08_erekir_tech_tree_rebalance_registration",
+        "test_all_c08_erekir_tech_tree_rebalance_input_evidence_is_exact",
+        "test_erekir_tech_tree_rebalance_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_rebalance"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof; /root/C08CellLiquidUpdateProof; /root/C08UnitTypeCheckEntityMappingProof; /root/C08TechNodeIconProof; /root/C08LoadoutsLoadProof; /root/C08ErekirTechTreeRebalanceProof",
+      "rule": "Source-backed N2802 bundled entity/chance-value descriptor state.",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_team_entry_get_content_type_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_team_entry_get_content_type_state",
       "status": "active",

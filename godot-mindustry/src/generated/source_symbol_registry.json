@@ -312025,6 +312025,1126 @@
         "test_reference_graph_and_actual_c08_unlockable_content_make_outline_delegate"
       ],
       "runtime_proof": "/root/C08UnlockableContentMakeOutlineDelegateProof"
+    },
+    "source_status_effect_update_state_input.damage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_input.damage",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "            unit.damageContinuousPierce(damage);",
+      "rule": "Status damage field; positive pierces continuously unscaled, negative heals scaled by delta.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_input.interval_damage_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_input.interval_damage_time",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "            entry.damageTime %= intervalDamageTime;",
+      "rule": "Interval period field; zero or negative disables the interval leg.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_input.interval_damage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_input.interval_damage",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "            entry.damageTime %= intervalDamageTime;",
+      "rule": "Interval damage amount dealt when the accumulator reaches the period.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_input.interval_damage_pierce": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_input.interval_damage_pierce",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "            entry.damageTime %= intervalDamageTime;",
+      "rule": "Selects damagePierce over damage for the interval leg.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_input.entry_damage_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_input.entry_damage_time",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "            entry.damageTime %= intervalDamageTime;",
+      "rule": "StatusEntry damageTime accumulator before this tick.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_input.delta": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_input.delta",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "            unit.heal(-1f * damage * Time.delta);",
+      "rule": "Time.delta for this tick.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_input.headless",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "        if(!Vars.headless && effect != Fx.none && Mathf.chanceDelta(effectChance) && !unit.inFogTo(Vars.player.team())){",
+      "rule": "Vars.headless gate leg, evaluated first.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_input.effect_none": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_input.effect_none",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "        if(!Vars.headless && effect != Fx.none && Mathf.chanceDelta(effectChance) && !unit.inFogTo(Vars.player.team())){",
+      "rule": "Whether effect == Fx.none, second gate leg.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_input.chance_delta": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_input.chance_delta",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "        if(!Vars.headless && effect != Fx.none && Mathf.chanceDelta(effectChance) && !unit.inFogTo(Vars.player.team())){",
+      "rule": "Mathf.chanceDelta(effectChance) precomputed chance-value result.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_input.in_fog": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_input.in_fog",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "        if(!Vars.headless && effect != Fx.none && Mathf.chanceDelta(effectChance) && !unit.inFogTo(Vars.player.team())){",
+      "rule": "unit.inFogTo(Vars.player.team()) precomputed result, last gate leg.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_input.hit_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_input.hit_size",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "        if(!Vars.headless && effect != Fx.none && Mathf.chanceDelta(effectChance) && !unit.inFogTo(Vars.player.team())){",
+      "rule": "unit.type.hitSize; the range bound is hitSize/2.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_input.range_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_input.range_value",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "        if(!Vars.headless && effect != Fx.none && Mathf.chanceDelta(effectChance) && !unit.inFogTo(Vars.player.team())){",
+      "rule": "Mathf.range(unit.type.hitSize/2f) precomputed result.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_input.rnd_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_input.rnd_x",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "            effect.at(unit.x + Tmp.v1.x, unit.y + Tmp.v1.y, 0, color, parentizeEffect ? unit : null);",
+      "rule": "Tmp.v1.x after Tmp.v1.rnd(range) precomputed.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_input.rnd_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_input.rnd_y",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "            effect.at(unit.x + Tmp.v1.x, unit.y + Tmp.v1.y, 0, color, parentizeEffect ? unit : null);",
+      "rule": "Tmp.v1.y after Tmp.v1.rnd(range) precomputed.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_input.unit_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_input.unit_x",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "            effect.at(unit.x + Tmp.v1.x, unit.y + Tmp.v1.y, 0, color, parentizeEffect ? unit : null);",
+      "rule": "unit.x effect origin.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_input.unit_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_input.unit_y",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "            effect.at(unit.x + Tmp.v1.x, unit.y + Tmp.v1.y, 0, color, parentizeEffect ? unit : null);",
+      "rule": "unit.y effect origin.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_input.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_input.color",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "            effect.at(unit.x + Tmp.v1.x, unit.y + Tmp.v1.y, 0, color, parentizeEffect ? unit : null);",
+      "rule": "Status color descriptor forwarded to effect.at by identity.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_input.parentize_effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_input.parentize_effect",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "            effect.at(unit.x + Tmp.v1.x, unit.y + Tmp.v1.y, 0, color, parentizeEffect ? unit : null);",
+      "rule": "Selects the unit as effect parent instead of null.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_input.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_input.unit",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "    public void update(Unit unit, StatusEntry entry){",
+      "rule": "Affected unit descriptor, forwarded as effect parent by identity.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_result.ops",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "    public void update(Unit unit, StatusEntry entry){",
+      "rule": "Descriptor ops in Java order: damage/heal, interval damage, rnd, effect_at.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_result.damage_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_result.damage_time",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "            entry.damageTime %= intervalDamageTime;",
+      "rule": "Entry damageTime after accumulation and float32 modulo carry.",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_result.chance_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_result.chance_checked",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "        if(!Vars.headless && effect != Fx.none && Mathf.chanceDelta(effectChance) && !unit.inFogTo(Vars.player.team())){",
+      "rule": "True only when the chanceDelta leg was consulted (not headless, effect set).",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_status_effect_update_state_result.fog_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "godot_symbol": "source_status_effect_update_state_result.fog_checked",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.update(Unit,StatusEntry)",
+      "java_expr": "        if(!Vars.headless && effect != Fx.none && Mathf.chanceDelta(effectChance) && !unit.inFogTo(Vars.player.team())){",
+      "rule": "True only when the inFogTo leg was consulted (chance leg passed).",
+      "tests": [
+        "test_c08_status_effect_update_registration",
+        "test_all_c08_status_effect_update_input_evidence_is_exact",
+        "test_status_effect_update_state",
+        "test_reference_graph_and_actual_c08_status_effect_update"
+      ],
+      "runtime_proof": "/root/C08StatusEffectUpdateProof"
+    },
+    "source_cell_liquid_update_state_input.fire": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "godot_symbol": "source_cell_liquid_update_state_input.fire",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.update(Puddle)",
+      "java_expr": "        if(!Vars.state.rules.fire) return;",
+      "rule": "Vars.state.rules.fire gate; false returns before anything.",
+      "tests": [
+        "test_c08_cell_liquid_update_registration",
+        "test_all_c08_cell_liquid_update_input_evidence_is_exact",
+        "test_cell_liquid_update_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_update"
+      ],
+      "runtime_proof": "/root/C08CellLiquidUpdateProof"
+    },
+    "source_cell_liquid_update_state_input.spread_target_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "godot_symbol": "source_cell_liquid_update_state_input.spread_target_present",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.update(Puddle)",
+      "java_expr": "        if(!Vars.state.rules.fire) return;",
+      "rule": "Whether spreadTarget is non-null; null skips the whole body.",
+      "tests": [
+        "test_c08_cell_liquid_update_registration",
+        "test_all_c08_cell_liquid_update_input_evidence_is_exact",
+        "test_cell_liquid_update_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_update"
+      ],
+      "runtime_proof": "/root/C08CellLiquidUpdateProof"
+    },
+    "source_cell_liquid_update_state_input.max_spread": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "godot_symbol": "source_cell_liquid_update_state_input.max_spread",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.update(Puddle)",
+      "java_expr": "                float amountSpread = Math.min(puddle.tile.build.liquids.get(spreadTarget) * spreadConversion, maxSpread * Time.delta) / 2f;",
+      "rule": "maxSpread field capping spread amounts.",
+      "tests": [
+        "test_c08_cell_liquid_update_registration",
+        "test_all_c08_cell_liquid_update_input_evidence_is_exact",
+        "test_cell_liquid_update_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_update"
+      ],
+      "runtime_proof": "/root/C08CellLiquidUpdateProof"
+    },
+    "source_cell_liquid_update_state_input.spread_conversion": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "godot_symbol": "source_cell_liquid_update_state_input.spread_conversion",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.update(Puddle)",
+      "java_expr": "                float amountSpread = Math.min(puddle.tile.build.liquids.get(spreadTarget) * spreadConversion, maxSpread * Time.delta) / 2f;",
+      "rule": "spreadConversion multiplier on deposited amounts.",
+      "tests": [
+        "test_c08_cell_liquid_update_registration",
+        "test_all_c08_cell_liquid_update_input_evidence_is_exact",
+        "test_cell_liquid_update_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_update"
+      ],
+      "runtime_proof": "/root/C08CellLiquidUpdateProof"
+    },
+    "source_cell_liquid_update_state_input.spread_damage": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "godot_symbol": "source_cell_liquid_update_state_input.spread_damage",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.update(Puddle)",
+      "java_expr": "                float amountSpread = Math.min(puddle.tile.build.liquids.get(spreadTarget) * spreadConversion, maxSpread * Time.delta) / 2f;",
+      "rule": "spreadDamage field; zero or negative skips the center leg.",
+      "tests": [
+        "test_c08_cell_liquid_update_registration",
+        "test_all_c08_cell_liquid_update_input_evidence_is_exact",
+        "test_cell_liquid_update_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_update"
+      ],
+      "runtime_proof": "/root/C08CellLiquidUpdateProof"
+    },
+    "source_cell_liquid_update_state_input.remove_scaling": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "godot_symbol": "source_cell_liquid_update_state_input.remove_scaling",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.update(Puddle)",
+      "java_expr": "                    tile.build.liquids.remove(spreadTarget, amount * removeScaling);",
+      "rule": "removeScaling multiplier on corner removes.",
+      "tests": [
+        "test_c08_cell_liquid_update_registration",
+        "test_all_c08_cell_liquid_update_input_evidence_is_exact",
+        "test_cell_liquid_update_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_update"
+      ],
+      "runtime_proof": "/root/C08CellLiquidUpdateProof"
+    },
+    "source_cell_liquid_update_state_input.max_liquid": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "godot_symbol": "source_cell_liquid_update_state_input.max_liquid",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.update(Puddle)",
+      "java_expr": "            float scaling = Mathf.pow(Mathf.clamp(puddle.amount / maxLiquid), 2f);",
+      "rule": "maxLiquid field scaling the puddle amount.",
+      "tests": [
+        "test_c08_cell_liquid_update_registration",
+        "test_all_c08_cell_liquid_update_input_evidence_is_exact",
+        "test_cell_liquid_update_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_update"
+      ],
+      "runtime_proof": "/root/C08CellLiquidUpdateProof"
+    },
+    "source_cell_liquid_update_state_input.delta": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "godot_symbol": "source_cell_liquid_update_state_input.delta",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.update(Puddle)",
+      "java_expr": "                float amountSpread = Math.min(puddle.tile.build.liquids.get(spreadTarget) * spreadConversion, maxSpread * Time.delta) / 2f;",
+      "rule": "Time.delta for this tick.",
+      "tests": [
+        "test_c08_cell_liquid_update_registration",
+        "test_all_c08_cell_liquid_update_input_evidence_is_exact",
+        "test_cell_liquid_update_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_update"
+      ],
+      "runtime_proof": "/root/C08CellLiquidUpdateProof"
+    },
+    "source_cell_liquid_update_state_input.puddle_amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "godot_symbol": "source_cell_liquid_update_state_input.puddle_amount",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.update(Puddle)",
+      "java_expr": "            float scaling = Mathf.pow(Mathf.clamp(puddle.amount / maxLiquid), 2f);",
+      "rule": "Puddle amount before the update.",
+      "tests": [
+        "test_c08_cell_liquid_update_registration",
+        "test_all_c08_cell_liquid_update_input_evidence_is_exact",
+        "test_cell_liquid_update_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_update"
+      ],
+      "runtime_proof": "/root/C08CellLiquidUpdateProof"
+    },
+    "source_cell_liquid_update_state_input.is_neoplasm": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "godot_symbol": "source_cell_liquid_update_state_input.is_neoplasm",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.update(Puddle)",
+      "java_expr": "            if(reacted && this == Liquids.neoplasm){",
+      "rule": "Whether this == Liquids.neoplasm for the react event.",
+      "tests": [
+        "test_c08_cell_liquid_update_registration",
+        "test_all_c08_cell_liquid_update_input_evidence_is_exact",
+        "test_cell_liquid_update_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_update"
+      ],
+      "runtime_proof": "/root/C08CellLiquidUpdateProof"
+    },
+    "source_cell_liquid_update_state_input.corner_neighbors": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "godot_symbol": "source_cell_liquid_update_state_input.corner_neighbors",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.update(Puddle)",
+      "java_expr": "                    tile.build.liquids.remove(spreadTarget, amount * removeScaling);",
+      "rule": "Geometry.d4c neighbor descriptors in Java order: tile/build/liquids presence and spreadTarget amount.",
+      "tests": [
+        "test_c08_cell_liquid_update_registration",
+        "test_all_c08_cell_liquid_update_input_evidence_is_exact",
+        "test_cell_liquid_update_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_update"
+      ],
+      "runtime_proof": "/root/C08CellLiquidUpdateProof"
+    },
+    "source_cell_liquid_update_state_input.center_build": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "godot_symbol": "source_cell_liquid_update_state_input.center_build",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.update(Puddle)",
+      "java_expr": "                float amountSpread = Math.min(puddle.tile.build.liquids.get(spreadTarget) * spreadConversion, maxSpread * Time.delta) / 2f;",
+      "rule": "Center tile build descriptor: build/liquids presence and spreadTarget amount.",
+      "tests": [
+        "test_c08_cell_liquid_update_registration",
+        "test_all_c08_cell_liquid_update_input_evidence_is_exact",
+        "test_cell_liquid_update_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_update"
+      ],
+      "runtime_proof": "/root/C08CellLiquidUpdateProof"
+    },
+    "source_cell_liquid_update_state_input.cardinal_neighbors": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "godot_symbol": "source_cell_liquid_update_state_input.cardinal_neighbors",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.update(Puddle)",
+      "java_expr": "                float amountSpread = Math.min(puddle.tile.build.liquids.get(spreadTarget) * spreadConversion, maxSpread * Time.delta) / 2f;",
+      "rule": "Geometry.d4 neighbor tile presence in Java order.",
+      "tests": [
+        "test_c08_cell_liquid_update_registration",
+        "test_all_c08_cell_liquid_update_input_evidence_is_exact",
+        "test_cell_liquid_update_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_update"
+      ],
+      "runtime_proof": "/root/C08CellLiquidUpdateProof"
+    },
+    "source_cell_liquid_update_state_input.nearby_puddles": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "godot_symbol": "source_cell_liquid_update_state_input.nearby_puddles",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.update(Puddle)",
+      "java_expr": "            if(reacted && this == Liquids.neoplasm){",
+      "rule": "Geometry.d4 nearby puddle descriptors: tile/other presence, spreadTarget identity, other amount.",
+      "tests": [
+        "test_c08_cell_liquid_update_registration",
+        "test_all_c08_cell_liquid_update_input_evidence_is_exact",
+        "test_cell_liquid_update_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_update"
+      ],
+      "runtime_proof": "/root/C08CellLiquidUpdateProof"
+    },
+    "source_cell_liquid_update_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "godot_symbol": "source_cell_liquid_update_state_result.ops",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.update(Puddle)",
+      "java_expr": "    public void update(Puddle puddle){",
+      "rule": "Descriptor ops in Java order: liquids_remove/deposit corners, center deposits, build_damage, other_remove/deposit nearby, event.",
+      "tests": [
+        "test_c08_cell_liquid_update_registration",
+        "test_all_c08_cell_liquid_update_input_evidence_is_exact",
+        "test_cell_liquid_update_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_update"
+      ],
+      "runtime_proof": "/root/C08CellLiquidUpdateProof"
+    },
+    "source_cell_liquid_update_state_result.puddle_amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "godot_symbol": "source_cell_liquid_update_state_result.puddle_amount",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.update(Puddle)",
+      "java_expr": "            float scaling = Mathf.pow(Mathf.clamp(puddle.amount / maxLiquid), 2f);",
+      "rule": "Puddle amount after nearby-puddle transfers.",
+      "tests": [
+        "test_c08_cell_liquid_update_registration",
+        "test_all_c08_cell_liquid_update_input_evidence_is_exact",
+        "test_cell_liquid_update_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_update"
+      ],
+      "runtime_proof": "/root/C08CellLiquidUpdateProof"
+    },
+    "source_cell_liquid_update_state_result.reacted": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "godot_symbol": "source_cell_liquid_update_state_result.reacted",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.update(Puddle)",
+      "java_expr": "            if(reacted && this == Liquids.neoplasm){",
+      "rule": "Whether any spread leg reacted this tick.",
+      "tests": [
+        "test_c08_cell_liquid_update_registration",
+        "test_all_c08_cell_liquid_update_input_evidence_is_exact",
+        "test_cell_liquid_update_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_update"
+      ],
+      "runtime_proof": "/root/C08CellLiquidUpdateProof"
+    },
+    "source_cell_liquid_update_state_result.scaling": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "godot_symbol": "source_cell_liquid_update_state_result.scaling",
+      "java_source": "core/src/mindustry/type/CellLiquid.java",
+      "java_method": "CellLiquid.update(Puddle)",
+      "java_expr": "            float scaling = Mathf.pow(Mathf.clamp(puddle.amount / maxLiquid), 2f);",
+      "rule": "Mathf.pow(Mathf.clamp(amount / maxLiquid), 2f) in float32; zero when gated out.",
+      "tests": [
+        "test_c08_cell_liquid_update_registration",
+        "test_all_c08_cell_liquid_update_input_evidence_is_exact",
+        "test_cell_liquid_update_state",
+        "test_reference_graph_and_actual_c08_cell_liquid_update"
+      ],
+      "runtime_proof": "/root/C08CellLiquidUpdateProof"
+    },
+    "source_unit_type_check_entity_mapping_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_check_entity_mapping_state",
+      "godot_symbol": "source_unit_type_check_entity_mapping_state_input.name",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.checkEntityMapping(Unit)",
+      "java_expr": "        if(EntityMapping.map(name) == null) EntityMapping.nameMap.put(name, constructor);",
+      "rule": "Unit type name used in the message and name-map backfill.",
+      "tests": [
+        "test_c08_unit_type_check_entity_mapping_registration",
+        "test_all_c08_unit_type_check_entity_mapping_input_evidence_is_exact",
+        "test_unit_type_check_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_unit_type_check_entity_mapping"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCheckEntityMappingProof"
+    },
+    "source_unit_type_check_entity_mapping_state_input.constructor_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_check_entity_mapping_state",
+      "godot_symbol": "source_unit_type_check_entity_mapping_state_input.constructor_present",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.checkEntityMapping(Unit)",
+      "java_expr": "    protected void checkEntityMapping(Unit example){",
+      "rule": "Whether constructor is non-null; null throws before any map write.",
+      "tests": [
+        "test_c08_unit_type_check_entity_mapping_registration",
+        "test_all_c08_unit_type_check_entity_mapping_input_evidence_is_exact",
+        "test_unit_type_check_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_unit_type_check_entity_mapping"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCheckEntityMappingProof"
+    },
+    "source_unit_type_check_entity_mapping_state_input.name_mapped": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_check_entity_mapping_state",
+      "godot_symbol": "source_unit_type_check_entity_mapping_state_input.name_mapped",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.checkEntityMapping(Unit)",
+      "java_expr": "        if(EntityMapping.map(name) == null) EntityMapping.nameMap.put(name, constructor);",
+      "rule": "EntityMapping.map(name) != null precomputed result.",
+      "tests": [
+        "test_c08_unit_type_check_entity_mapping_registration",
+        "test_all_c08_unit_type_check_entity_mapping_input_evidence_is_exact",
+        "test_unit_type_check_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_unit_type_check_entity_mapping"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCheckEntityMappingProof"
+    },
+    "source_unit_type_check_entity_mapping_state_input.class_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_check_entity_mapping_state",
+      "godot_symbol": "source_unit_type_check_entity_mapping_state_input.class_id",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.checkEntityMapping(Unit)",
+      "java_expr": "        int classId = example.classId();",
+      "rule": "example.classId() result.",
+      "tests": [
+        "test_c08_unit_type_check_entity_mapping_registration",
+        "test_all_c08_unit_type_check_entity_mapping_input_evidence_is_exact",
+        "test_unit_type_check_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_unit_type_check_entity_mapping"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCheckEntityMappingProof"
+    },
+    "source_unit_type_check_entity_mapping_state_input.class_mapped": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_check_entity_mapping_state",
+      "godot_symbol": "source_unit_type_check_entity_mapping_state_input.class_mapped",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.checkEntityMapping(Unit)",
+      "java_expr": "        EntityMapping.map(classId) == null ||",
+      "rule": "EntityMapping.map(classId) != null precomputed result.",
+      "tests": [
+        "test_c08_unit_type_check_entity_mapping_registration",
+        "test_all_c08_unit_type_check_entity_mapping_input_evidence_is_exact",
+        "test_unit_type_check_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_unit_type_check_entity_mapping"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCheckEntityMappingProof"
+    },
+    "source_unit_type_check_entity_mapping_state_input.mapped_class_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_check_entity_mapping_state",
+      "godot_symbol": "source_unit_type_check_entity_mapping_state_input.mapped_class_id",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.checkEntityMapping(Unit)",
+      "java_expr": "        EntityMapping.map(classId) == null ||",
+      "rule": "Mapped constructor instance classId, consulted only when class_mapped.",
+      "tests": [
+        "test_c08_unit_type_check_entity_mapping_registration",
+        "test_all_c08_unit_type_check_entity_mapping_input_evidence_is_exact",
+        "test_unit_type_check_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_unit_type_check_entity_mapping"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCheckEntityMappingProof"
+    },
+    "source_unit_type_check_entity_mapping_state_input.example_class_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_check_entity_mapping_state",
+      "godot_symbol": "source_unit_type_check_entity_mapping_state_input.example_class_name",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.checkEntityMapping(Unit)",
+      "java_expr": "            String type = example.getClass().getSimpleName();",
+      "rule": "example.getClass().getSimpleName() for the invalid-id message.",
+      "tests": [
+        "test_c08_unit_type_check_entity_mapping_registration",
+        "test_all_c08_unit_type_check_entity_mapping_input_evidence_is_exact",
+        "test_unit_type_check_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_unit_type_check_entity_mapping"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCheckEntityMappingProof"
+    },
+    "source_unit_type_check_entity_mapping_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_check_entity_mapping_state",
+      "godot_symbol": "source_unit_type_check_entity_mapping_state_result.ops",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.checkEntityMapping(Unit)",
+      "java_expr": "        if(EntityMapping.map(name) == null) EntityMapping.nameMap.put(name, constructor);",
+      "rule": "Descriptor ops: name_map_put when the backfill runs, even if the sanity check then throws.",
+      "tests": [
+        "test_c08_unit_type_check_entity_mapping_registration",
+        "test_all_c08_unit_type_check_entity_mapping_input_evidence_is_exact",
+        "test_unit_type_check_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_unit_type_check_entity_mapping"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCheckEntityMappingProof"
+    },
+    "source_unit_type_check_entity_mapping_state_result.name_map_put": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_check_entity_mapping_state",
+      "godot_symbol": "source_unit_type_check_entity_mapping_state_result.name_map_put",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.checkEntityMapping(Unit)",
+      "java_expr": "        if(EntityMapping.map(name) == null) EntityMapping.nameMap.put(name, constructor);",
+      "rule": "Whether EntityMapping.nameMap.put ran.",
+      "tests": [
+        "test_c08_unit_type_check_entity_mapping_registration",
+        "test_all_c08_unit_type_check_entity_mapping_input_evidence_is_exact",
+        "test_unit_type_check_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_unit_type_check_entity_mapping"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCheckEntityMappingProof"
+    },
+    "source_unit_type_check_entity_mapping_state_result.mapped_id_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_check_entity_mapping_state",
+      "godot_symbol": "source_unit_type_check_entity_mapping_state_result.mapped_id_checked",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.checkEntityMapping(Unit)",
+      "java_expr": "        EntityMapping.map(classId) == null ||",
+      "rule": "True only when the mapped class id leg was consulted (short-circuit pin).",
+      "tests": [
+        "test_c08_unit_type_check_entity_mapping_registration",
+        "test_all_c08_unit_type_check_entity_mapping_input_evidence_is_exact",
+        "test_unit_type_check_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_unit_type_check_entity_mapping"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCheckEntityMappingProof"
+    },
+    "source_unit_type_check_entity_mapping_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_check_entity_mapping_state",
+      "godot_symbol": "source_unit_type_check_entity_mapping_state_result.throws",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.checkEntityMapping(Unit)",
+      "java_expr": "    protected void checkEntityMapping(Unit example){",
+      "rule": "Exact IllegalArgumentException message, or null when the mapping is valid.",
+      "tests": [
+        "test_c08_unit_type_check_entity_mapping_registration",
+        "test_all_c08_unit_type_check_entity_mapping_input_evidence_is_exact",
+        "test_unit_type_check_entity_mapping_state",
+        "test_reference_graph_and_actual_c08_unit_type_check_entity_mapping"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCheckEntityMappingProof"
+    },
+    "source_tech_node_icon_state_input.icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_icon_state",
+      "godot_symbol": "source_tech_node_icon_state_input.icon",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.icon()",
+      "java_expr": "            return icon == null ? new TextureRegionDrawable(content.uiIcon) : icon;",
+      "rule": "Explicit node icon descriptor, null when unset.",
+      "tests": [
+        "test_c08_tech_node_icon_registration",
+        "test_all_c08_tech_node_icon_input_evidence_is_exact",
+        "test_tech_node_icon_state",
+        "test_reference_graph_and_actual_c08_tech_node_icon"
+      ],
+      "runtime_proof": "/root/C08TechNodeIconProof"
+    },
+    "source_tech_node_icon_state_input.content_ui_icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_icon_state",
+      "godot_symbol": "source_tech_node_icon_state_input.content_ui_icon",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.icon()",
+      "java_expr": "            return icon == null ? new TextureRegionDrawable(content.uiIcon) : icon;",
+      "rule": "content.uiIcon descriptor wrapped when icon is null.",
+      "tests": [
+        "test_c08_tech_node_icon_registration",
+        "test_all_c08_tech_node_icon_input_evidence_is_exact",
+        "test_tech_node_icon_state",
+        "test_reference_graph_and_actual_c08_tech_node_icon"
+      ],
+      "runtime_proof": "/root/C08TechNodeIconProof"
+    },
+    "source_tech_node_icon_state_result.icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_icon_state",
+      "godot_symbol": "source_tech_node_icon_state_result.icon",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.icon()",
+      "java_expr": "            return icon == null ? new TextureRegionDrawable(content.uiIcon) : icon;",
+      "rule": "The explicit icon by identity, or a fresh texture_region_drawable wrapper dict.",
+      "tests": [
+        "test_c08_tech_node_icon_registration",
+        "test_all_c08_tech_node_icon_input_evidence_is_exact",
+        "test_tech_node_icon_state",
+        "test_reference_graph_and_actual_c08_tech_node_icon"
+      ],
+      "runtime_proof": "/root/C08TechNodeIconProof"
+    },
+    "source_tech_node_icon_state_result.created": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_tech_node_icon_state",
+      "godot_symbol": "source_tech_node_icon_state_result.created",
+      "java_source": "core/src/mindustry/content/TechTree.java",
+      "java_method": "TechTree.TechNode.icon()",
+      "java_expr": "            return icon == null ? new TextureRegionDrawable(content.uiIcon) : icon;",
+      "rule": "True when a new TextureRegionDrawable wrapper was created this call.",
+      "tests": [
+        "test_c08_tech_node_icon_registration",
+        "test_all_c08_tech_node_icon_input_evidence_is_exact",
+        "test_tech_node_icon_state",
+        "test_reference_graph_and_actual_c08_tech_node_icon"
+      ],
+      "runtime_proof": "/root/C08TechNodeIconProof"
+    },
+    "source_loadouts_load_state_input.basic_shard": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_loadouts_load_state",
+      "godot_symbol": "source_loadouts_load_state_input.basic_shard",
+      "java_source": "core/src/mindustry/content/Loadouts.java",
+      "java_method": "Loadouts.load()",
+      "java_expr": "        basicShard = Schematics.readBase64(\"bXNjaAF4nGNgZmBmZmDJS8xNZZDJKCkpKLbS16/MLy0p1UtK1XcNi/Q3cKwwyqkyYOBOSS1OLsosKMnMz2NgYGDLSUxKzSlmYIqOZWTgSs4vStUtzkgsSgFKMYIQkAAAhSEXTA==\");",
+      "rule": "Schematics.readBase64 callee-result for basicShard.",
+      "tests": [
+        "test_c08_loadouts_load_registration",
+        "test_all_c08_loadouts_load_input_evidence_is_exact",
+        "test_loadouts_load_state",
+        "test_reference_graph_and_actual_c08_loadouts_load"
+      ],
+      "runtime_proof": "/root/C08LoadoutsLoadProof"
+    },
+    "source_loadouts_load_state_input.basic_foundation": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_loadouts_load_state",
+      "godot_symbol": "source_loadouts_load_state_input.basic_foundation",
+      "java_source": "core/src/mindustry/content/Loadouts.java",
+      "java_method": "Loadouts.load()",
+      "java_expr": "        basicFoundation = Schematics.readBase64(\"bXNjaAF4nGNgYWBhZmDJS8xNZWBNSk3MK2bgTkktTi7KLCjJzM9jYGBgy0lMSs0pZmCKjmVk4E/OL0rVTcsvzUtJhMozghCQAACx6RHB\");",
+      "rule": "Schematics.readBase64 callee-result for basicFoundation.",
+      "tests": [
+        "test_c08_loadouts_load_registration",
+        "test_all_c08_loadouts_load_input_evidence_is_exact",
+        "test_loadouts_load_state",
+        "test_reference_graph_and_actual_c08_loadouts_load"
+      ],
+      "runtime_proof": "/root/C08LoadoutsLoadProof"
+    },
+    "source_loadouts_load_state_input.basic_nucleus": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_loadouts_load_state",
+      "godot_symbol": "source_loadouts_load_state_input.basic_nucleus",
+      "java_source": "core/src/mindustry/content/Loadouts.java",
+      "java_method": "Loadouts.load()",
+      "java_expr": "        basicNucleus = Schematics.readBase64(\"bXNjaAF4nA3CwQ2AIBAEwAXFjxRBA1ZkfCDcgwh3BiTG7iUzMDATZvaFYGOK7pPuLpYXa6QWarqfJAxVsGR/Um7Q+6Fgg1TauIdMvQFQgB7wAza8E4M=\");",
+      "rule": "Schematics.readBase64 callee-result for basicNucleus.",
+      "tests": [
+        "test_c08_loadouts_load_registration",
+        "test_all_c08_loadouts_load_input_evidence_is_exact",
+        "test_loadouts_load_state",
+        "test_reference_graph_and_actual_c08_loadouts_load"
+      ],
+      "runtime_proof": "/root/C08LoadoutsLoadProof"
+    },
+    "source_loadouts_load_state_input.basic_bastion": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_loadouts_load_state",
+      "godot_symbol": "source_loadouts_load_state_input.basic_bastion",
+      "java_source": "core/src/mindustry/content/Loadouts.java",
+      "java_method": "Loadouts.load()",
+      "java_expr": "        basicBastion = Schematics.readBase64(\"bXNjaAF4nGNgYWBhZmDJS8xNZWBNzMsEUtwpqcXJRZkFJZn5eQyClfmlCin5Cnn5JQqpFZnFJVwMbDmJSak5xQxM0bGMDDzJ+UWpukmJxWDVDAyMIAQkACMdFqE=\");",
+      "rule": "Schematics.readBase64 callee-result for basicBastion.",
+      "tests": [
+        "test_c08_loadouts_load_registration",
+        "test_all_c08_loadouts_load_input_evidence_is_exact",
+        "test_loadouts_load_state",
+        "test_reference_graph_and_actual_c08_loadouts_load"
+      ],
+      "runtime_proof": "/root/C08LoadoutsLoadProof"
+    },
+    "source_loadouts_load_state_input.fail_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_loadouts_load_state",
+      "godot_symbol": "source_loadouts_load_state_input.fail_at",
+      "java_source": "core/src/mindustry/content/Loadouts.java",
+      "java_method": "Loadouts.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Index whose readBase64 throws, -1 for none; earlier assignments stay.",
+      "tests": [
+        "test_c08_loadouts_load_registration",
+        "test_all_c08_loadouts_load_input_evidence_is_exact",
+        "test_loadouts_load_state",
+        "test_reference_graph_and_actual_c08_loadouts_load"
+      ],
+      "runtime_proof": "/root/C08LoadoutsLoadProof"
+    },
+    "source_loadouts_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_loadouts_load_state",
+      "godot_symbol": "source_loadouts_load_state_result.ops",
+      "java_source": "core/src/mindustry/content/Loadouts.java",
+      "java_method": "Loadouts.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "read_base64 descriptor ops in field order with exact embedded base64.",
+      "tests": [
+        "test_c08_loadouts_load_registration",
+        "test_all_c08_loadouts_load_input_evidence_is_exact",
+        "test_loadouts_load_state",
+        "test_reference_graph_and_actual_c08_loadouts_load"
+      ],
+      "runtime_proof": "/root/C08LoadoutsLoadProof"
+    },
+    "source_loadouts_load_state_result.assignments": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_loadouts_load_state",
+      "godot_symbol": "source_loadouts_load_state_result.assignments",
+      "java_source": "core/src/mindustry/content/Loadouts.java",
+      "java_method": "Loadouts.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Field assignments completed before any throw, values by identity.",
+      "tests": [
+        "test_c08_loadouts_load_registration",
+        "test_all_c08_loadouts_load_input_evidence_is_exact",
+        "test_loadouts_load_state",
+        "test_reference_graph_and_actual_c08_loadouts_load"
+      ],
+      "runtime_proof": "/root/C08LoadoutsLoadProof"
+    },
+    "source_loadouts_load_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_loadouts_load_state",
+      "godot_symbol": "source_loadouts_load_state_result.throws",
+      "java_source": "core/src/mindustry/content/Loadouts.java",
+      "java_method": "Loadouts.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "True when a readBase64 leg threw.",
+      "tests": [
+        "test_c08_loadouts_load_registration",
+        "test_all_c08_loadouts_load_input_evidence_is_exact",
+        "test_loadouts_load_state",
+        "test_reference_graph_and_actual_c08_loadouts_load"
+      ],
+      "runtime_proof": "/root/C08LoadoutsLoadProof"
+    },
+    "source_erekir_tech_tree_rebalance_state_input.units": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_rebalance_state",
+      "godot_symbol": "source_erekir_tech_tree_rebalance_state_input.units",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.rebalance()",
+      "java_expr": "        for(var unit : content.units().select(u -> u instanceof ErekirUnitType)){",
+      "rule": "Content unit descriptors in order: is_erekir instanceof leg and weapon bullet id/damage pairs.",
+      "tests": [
+        "test_c08_erekir_tech_tree_rebalance_registration",
+        "test_all_c08_erekir_tech_tree_rebalance_input_evidence_is_exact",
+        "test_erekir_tech_tree_rebalance_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_rebalance"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeRebalanceProof"
+    },
+    "source_erekir_tech_tree_rebalance_state_input.blocks": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_rebalance_state",
+      "godot_symbol": "source_erekir_tech_tree_rebalance_state_input.blocks",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.rebalance()",
+      "java_expr": "            if(block instanceof Turret turret && Structs.contains(block.requirements, i -> !Items.serpuloItems.contains(i.item))){",
+      "rule": "Content block descriptors in order: turret kind, non-serpulo requirement leg, ammo/shoot bullets.",
+      "tests": [
+        "test_c08_erekir_tech_tree_rebalance_registration",
+        "test_all_c08_erekir_tech_tree_rebalance_input_evidence_is_exact",
+        "test_erekir_tech_tree_rebalance_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_rebalance"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeRebalanceProof"
+    },
+    "source_erekir_tech_tree_rebalance_state_input.balanced": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_rebalance_state",
+      "godot_symbol": "source_erekir_tech_tree_rebalance_state_input.balanced",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.rebalance()",
+      "java_expr": "    public static void rebalance(){",
+      "rule": "Balanced bullet id set before the call, threaded through units then blocks.",
+      "tests": [
+        "test_c08_erekir_tech_tree_rebalance_registration",
+        "test_all_c08_erekir_tech_tree_rebalance_input_evidence_is_exact",
+        "test_erekir_tech_tree_rebalance_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_rebalance"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeRebalanceProof"
+    },
+    "source_erekir_tech_tree_rebalance_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_rebalance_state",
+      "godot_symbol": "source_erekir_tech_tree_rebalance_state_result.ops",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.rebalance()",
+      "java_expr": "    public static void rebalance(){",
+      "rule": "rebalance_bullet descriptor ops in Java order with once-per-id added flag and damage out.",
+      "tests": [
+        "test_c08_erekir_tech_tree_rebalance_registration",
+        "test_all_c08_erekir_tech_tree_rebalance_input_evidence_is_exact",
+        "test_erekir_tech_tree_rebalance_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_rebalance"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeRebalanceProof"
+    },
+    "source_erekir_tech_tree_rebalance_state_result.balanced": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_rebalance_state",
+      "godot_symbol": "source_erekir_tech_tree_rebalance_state_result.balanced",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.rebalance()",
+      "java_expr": "    public static void rebalance(){",
+      "rule": "Balanced bullet id set after the call.",
+      "tests": [
+        "test_c08_erekir_tech_tree_rebalance_registration",
+        "test_all_c08_erekir_tech_tree_rebalance_input_evidence_is_exact",
+        "test_erekir_tech_tree_rebalance_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_rebalance"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeRebalanceProof"
+    },
+    "source_erekir_tech_tree_rebalance_state_result.bullet_damages": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_rebalance_state",
+      "godot_symbol": "source_erekir_tech_tree_rebalance_state_result.bullet_damages",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.rebalance()",
+      "java_expr": "    public static void rebalance(){",
+      "rule": "Final damage per bullet id sighted this call, 0.75-scaled only on first sighting.",
+      "tests": [
+        "test_c08_erekir_tech_tree_rebalance_registration",
+        "test_all_c08_erekir_tech_tree_rebalance_input_evidence_is_exact",
+        "test_erekir_tech_tree_rebalance_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_rebalance"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeRebalanceProof"
     }
   },
   "version": 1

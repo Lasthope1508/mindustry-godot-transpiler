@@ -774,6 +774,41 @@ static func source_unit_type_get_first_requirements_state(first_requirements: Va
 		return {"requirements": first_requirements, "first_requirements": first_requirements}
 	return {"requirements": requirements, "first_requirements": requirements}
 
+# UnitType.checkEntityMapping(Unit) (N2802,
+# UnitType.java:853-887): constructor presence,
+# name-map backfill and the class-id sanity check.
+# Frame: entity descriptor; EntityMapping.map
+# results arrive precomputed (name_mapped,
+# class_mapped, mapped_class_id) and the throw
+# legs return the exact IllegalArgumentException
+# message instead of raising. TRAP (put before
+# throw): the name-map backfill happens BEFORE
+# the sanity check, so a throwing call can still
+# have registered the name. TRAP (short-circuit):
+# an unmapped class id throws without consulting
+# the mapped constructor class id
+# (mapped_id_checked stays false).
+static func source_unit_type_check_entity_mapping_state(name: String, constructor_present: bool, name_mapped: bool, class_id: int, class_mapped: bool, mapped_class_id: int, example_class_name: String) -> Dictionary:
+	var ops: Array = []
+	if not constructor_present:
+		var msg: String = "No constructor set up for unit '" + name + "': Assign `constructor = [your unit constructor]`. Vanilla defaults are:\n  \"flying\": UnitEntity::create\n  \"mech\": MechUnit::create\n  \"legs\": LegsUnit::create\n  \"naval\": UnitWaterMove::create\n  \"payload\": PayloadUnit::create\n  \"missile\": TimedKillUnit::create\n  \"tank\": TankUnit::create\n  \"hover\": ElevationMoveUnit::create\n  \"tether\": BuildingTetherPayloadUnit::create\n  \"crawl\": CrawlUnit::create\n"
+		return {"ops": ops, "name_map_put": false, "mapped_id_checked": false, "throws": msg}
+	var name_map_put: bool = false
+	if not name_mapped:
+		ops.append({"op": "name_map_put", "name": name})
+		name_map_put = true
+	var mapped_id_checked: bool = false
+	var invalid: bool = false
+	if not class_mapped:
+		invalid = true
+	else:
+		mapped_id_checked = true
+		invalid = class_id != mapped_class_id
+	if invalid:
+		var msg2: String = "Invalid class ID for `" + example_class_name + "` detected (found: " + str(class_id) + "). Potential fixes:\n- Register with `EntityMapping.register(\"some-unique-name\", " + example_class_name + "::new)` to get an ID, and store it somewhere.\n- Override `" + example_class_name + "#classId()` to return that ID.\n"
+		return {"ops": ops, "name_map_put": name_map_put, "mapped_id_checked": mapped_id_checked, "throws": msg2}
+	return {"ops": ops, "name_map_put": name_map_put, "mapped_id_checked": mapped_id_checked, "throws": null}
+
 # UnitType.researchRequirements() (N2661, UnitType.java:1408-1430):
 #     @Override
 #     public ItemStack[] researchRequirements(){

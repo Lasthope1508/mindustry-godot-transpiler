@@ -364764,6 +364764,814 @@
       },
       "runtime_proof": "/root/C08UnlockableContentMakeOutlineDelegateProof",
       "rule": "Source-backed UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color) state."
+    },
+    "source_status_effect_update_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "source_slice": "N2802",
+      "keys": {
+        "damage": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            unit.damageContinuousPierce(damage);",
+          "rule": "Status damage field; positive pierces continuously unscaled, negative heals scaled by delta.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "interval_damage_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            entry.damageTime %= intervalDamageTime;",
+          "rule": "Interval period field; zero or negative disables the interval leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "interval_damage": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            entry.damageTime %= intervalDamageTime;",
+          "rule": "Interval damage amount dealt when the accumulator reaches the period.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "interval_damage_pierce": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            entry.damageTime %= intervalDamageTime;",
+          "rule": "Selects damagePierce over damage for the interval leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "entry_damage_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            entry.damageTime %= intervalDamageTime;",
+          "rule": "StatusEntry damageTime accumulator before this tick.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "delta": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            unit.heal(-1f * damage * Time.delta);",
+          "rule": "Time.delta for this tick.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(!Vars.headless && effect != Fx.none && Mathf.chanceDelta(effectChance) && !unit.inFogTo(Vars.player.team())){",
+          "rule": "Vars.headless gate leg, evaluated first.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "effect_none": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(!Vars.headless && effect != Fx.none && Mathf.chanceDelta(effectChance) && !unit.inFogTo(Vars.player.team())){",
+          "rule": "Whether effect == Fx.none, second gate leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "chance_delta": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(!Vars.headless && effect != Fx.none && Mathf.chanceDelta(effectChance) && !unit.inFogTo(Vars.player.team())){",
+          "rule": "Mathf.chanceDelta(effectChance) precomputed chance-value result.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "in_fog": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(!Vars.headless && effect != Fx.none && Mathf.chanceDelta(effectChance) && !unit.inFogTo(Vars.player.team())){",
+          "rule": "unit.inFogTo(Vars.player.team()) precomputed result, last gate leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "hit_size": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(!Vars.headless && effect != Fx.none && Mathf.chanceDelta(effectChance) && !unit.inFogTo(Vars.player.team())){",
+          "rule": "unit.type.hitSize; the range bound is hitSize/2.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "range_value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(!Vars.headless && effect != Fx.none && Mathf.chanceDelta(effectChance) && !unit.inFogTo(Vars.player.team())){",
+          "rule": "Mathf.range(unit.type.hitSize/2f) precomputed result.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "rnd_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            effect.at(unit.x + Tmp.v1.x, unit.y + Tmp.v1.y, 0, color, parentizeEffect ? unit : null);",
+          "rule": "Tmp.v1.x after Tmp.v1.rnd(range) precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "rnd_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            effect.at(unit.x + Tmp.v1.x, unit.y + Tmp.v1.y, 0, color, parentizeEffect ? unit : null);",
+          "rule": "Tmp.v1.y after Tmp.v1.rnd(range) precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "unit_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            effect.at(unit.x + Tmp.v1.x, unit.y + Tmp.v1.y, 0, color, parentizeEffect ? unit : null);",
+          "rule": "unit.x effect origin.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "unit_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            effect.at(unit.x + Tmp.v1.x, unit.y + Tmp.v1.y, 0, color, parentizeEffect ? unit : null);",
+          "rule": "unit.y effect origin.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            effect.at(unit.x + Tmp.v1.x, unit.y + Tmp.v1.y, 0, color, parentizeEffect ? unit : null);",
+          "rule": "Status color descriptor forwarded to effect.at by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "parentize_effect": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            effect.at(unit.x + Tmp.v1.x, unit.y + Tmp.v1.y, 0, color, parentizeEffect ? unit : null);",
+          "rule": "Selects the unit as effect parent instead of null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "    public void update(Unit unit, StatusEntry entry){",
+          "rule": "Affected unit descriptor, forwarded as effect parent by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectUpdateProof",
+      "rule": "Source-backed StatusEffect.update(Unit,StatusEntry) state."
+    },
+    "source_status_effect_update_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_update_state",
+      "source_slice": "N2802",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "    public void update(Unit unit, StatusEntry entry){",
+          "rule": "Descriptor ops in Java order: damage/heal, interval damage, rnd, effect_at.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "damage_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            entry.damageTime %= intervalDamageTime;",
+          "rule": "Entry damageTime after accumulation and float32 modulo carry.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "chance_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(!Vars.headless && effect != Fx.none && Mathf.chanceDelta(effectChance) && !unit.inFogTo(Vars.player.team())){",
+          "rule": "True only when the chanceDelta leg was consulted (not headless, effect set).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        },
+        "fog_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(!Vars.headless && effect != Fx.none && Mathf.chanceDelta(effectChance) && !unit.inFogTo(Vars.player.team())){",
+          "rule": "True only when the inFogTo leg was consulted (chance leg passed).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectUpdateProof",
+      "rule": "Source-backed StatusEffect.update(Unit,StatusEntry) state."
+    },
+    "source_cell_liquid_update_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "source_slice": "N2802",
+      "keys": {
+        "fire": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        if(!Vars.state.rules.fire) return;",
+          "rule": "Vars.state.rules.fire gate; false returns before anything.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_update_state"
+          ]
+        },
+        "spread_target_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "        if(!Vars.state.rules.fire) return;",
+          "rule": "Whether spreadTarget is non-null; null skips the whole body.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_update_state"
+          ]
+        },
+        "max_spread": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "                float amountSpread = Math.min(puddle.tile.build.liquids.get(spreadTarget) * spreadConversion, maxSpread * Time.delta) / 2f;",
+          "rule": "maxSpread field capping spread amounts.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_update_state"
+          ]
+        },
+        "spread_conversion": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "                float amountSpread = Math.min(puddle.tile.build.liquids.get(spreadTarget) * spreadConversion, maxSpread * Time.delta) / 2f;",
+          "rule": "spreadConversion multiplier on deposited amounts.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_update_state"
+          ]
+        },
+        "spread_damage": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "                float amountSpread = Math.min(puddle.tile.build.liquids.get(spreadTarget) * spreadConversion, maxSpread * Time.delta) / 2f;",
+          "rule": "spreadDamage field; zero or negative skips the center leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_update_state"
+          ]
+        },
+        "remove_scaling": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "                    tile.build.liquids.remove(spreadTarget, amount * removeScaling);",
+          "rule": "removeScaling multiplier on corner removes.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_update_state"
+          ]
+        },
+        "max_liquid": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "            float scaling = Mathf.pow(Mathf.clamp(puddle.amount / maxLiquid), 2f);",
+          "rule": "maxLiquid field scaling the puddle amount.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_update_state"
+          ]
+        },
+        "delta": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "                float amountSpread = Math.min(puddle.tile.build.liquids.get(spreadTarget) * spreadConversion, maxSpread * Time.delta) / 2f;",
+          "rule": "Time.delta for this tick.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_update_state"
+          ]
+        },
+        "puddle_amount": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "            float scaling = Mathf.pow(Mathf.clamp(puddle.amount / maxLiquid), 2f);",
+          "rule": "Puddle amount before the update.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_update_state"
+          ]
+        },
+        "is_neoplasm": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "            if(reacted && this == Liquids.neoplasm){",
+          "rule": "Whether this == Liquids.neoplasm for the react event.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_update_state"
+          ]
+        },
+        "corner_neighbors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "                    tile.build.liquids.remove(spreadTarget, amount * removeScaling);",
+          "rule": "Geometry.d4c neighbor descriptors in Java order: tile/build/liquids presence and spreadTarget amount.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_update_state"
+          ]
+        },
+        "center_build": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "                float amountSpread = Math.min(puddle.tile.build.liquids.get(spreadTarget) * spreadConversion, maxSpread * Time.delta) / 2f;",
+          "rule": "Center tile build descriptor: build/liquids presence and spreadTarget amount.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_update_state"
+          ]
+        },
+        "cardinal_neighbors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "                float amountSpread = Math.min(puddle.tile.build.liquids.get(spreadTarget) * spreadConversion, maxSpread * Time.delta) / 2f;",
+          "rule": "Geometry.d4 neighbor tile presence in Java order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_update_state"
+          ]
+        },
+        "nearby_puddles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "            if(reacted && this == Liquids.neoplasm){",
+          "rule": "Geometry.d4 nearby puddle descriptors: tile/other presence, spreadTarget identity, other amount.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CellLiquidUpdateProof",
+      "rule": "Source-backed CellLiquid.update(Puddle) state."
+    },
+    "source_cell_liquid_update_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_cell_liquid_update_state",
+      "source_slice": "N2802",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "    public void update(Puddle puddle){",
+          "rule": "Descriptor ops in Java order: liquids_remove/deposit corners, center deposits, build_damage, other_remove/deposit nearby, event.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_update_state"
+          ]
+        },
+        "puddle_amount": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "            float scaling = Mathf.pow(Mathf.clamp(puddle.amount / maxLiquid), 2f);",
+          "rule": "Puddle amount after nearby-puddle transfers.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_update_state"
+          ]
+        },
+        "reacted": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "            if(reacted && this == Liquids.neoplasm){",
+          "rule": "Whether any spread leg reacted this tick.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_update_state"
+          ]
+        },
+        "scaling": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/CellLiquid.java",
+          "java_expr": "            float scaling = Mathf.pow(Mathf.clamp(puddle.amount / maxLiquid), 2f);",
+          "rule": "Mathf.pow(Mathf.clamp(amount / maxLiquid), 2f) in float32; zero when gated out.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_cell_liquid_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CellLiquidUpdateProof",
+      "rule": "Source-backed CellLiquid.update(Puddle) state."
+    },
+    "source_unit_type_check_entity_mapping_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_check_entity_mapping_state",
+      "source_slice": "N2802",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(EntityMapping.map(name) == null) EntityMapping.nameMap.put(name, constructor);",
+          "rule": "Unit type name used in the message and name-map backfill.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_check_entity_mapping_state"
+          ]
+        },
+        "constructor_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    protected void checkEntityMapping(Unit example){",
+          "rule": "Whether constructor is non-null; null throws before any map write.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_check_entity_mapping_state"
+          ]
+        },
+        "name_mapped": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(EntityMapping.map(name) == null) EntityMapping.nameMap.put(name, constructor);",
+          "rule": "EntityMapping.map(name) != null precomputed result.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_check_entity_mapping_state"
+          ]
+        },
+        "class_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        int classId = example.classId();",
+          "rule": "example.classId() result.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_check_entity_mapping_state"
+          ]
+        },
+        "class_mapped": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        EntityMapping.map(classId) == null ||",
+          "rule": "EntityMapping.map(classId) != null precomputed result.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_check_entity_mapping_state"
+          ]
+        },
+        "mapped_class_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        EntityMapping.map(classId) == null ||",
+          "rule": "Mapped constructor instance classId, consulted only when class_mapped.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_check_entity_mapping_state"
+          ]
+        },
+        "example_class_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            String type = example.getClass().getSimpleName();",
+          "rule": "example.getClass().getSimpleName() for the invalid-id message.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_check_entity_mapping_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeCheckEntityMappingProof",
+      "rule": "Source-backed UnitType.checkEntityMapping(Unit) state."
+    },
+    "source_unit_type_check_entity_mapping_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_check_entity_mapping_state",
+      "source_slice": "N2802",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(EntityMapping.map(name) == null) EntityMapping.nameMap.put(name, constructor);",
+          "rule": "Descriptor ops: name_map_put when the backfill runs, even if the sanity check then throws.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_check_entity_mapping_state"
+          ]
+        },
+        "name_map_put": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(EntityMapping.map(name) == null) EntityMapping.nameMap.put(name, constructor);",
+          "rule": "Whether EntityMapping.nameMap.put ran.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_check_entity_mapping_state"
+          ]
+        },
+        "mapped_id_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        EntityMapping.map(classId) == null ||",
+          "rule": "True only when the mapped class id leg was consulted (short-circuit pin).",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_check_entity_mapping_state"
+          ]
+        },
+        "throws": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    protected void checkEntityMapping(Unit example){",
+          "rule": "Exact IllegalArgumentException message, or null when the mapping is valid.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_check_entity_mapping_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeCheckEntityMappingProof",
+      "rule": "Source-backed UnitType.checkEntityMapping(Unit) state."
+    },
+    "source_tech_node_icon_state_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_node_icon_state",
+      "source_slice": "N2802",
+      "keys": {
+        "icon": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            return icon == null ? new TextureRegionDrawable(content.uiIcon) : icon;",
+          "rule": "Explicit node icon descriptor, null when unset.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_icon_state"
+          ]
+        },
+        "content_ui_icon": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            return icon == null ? new TextureRegionDrawable(content.uiIcon) : icon;",
+          "rule": "content.uiIcon descriptor wrapped when icon is null.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechNodeIconProof",
+      "rule": "Source-backed TechTree.TechNode.icon() state."
+    },
+    "source_tech_node_icon_state_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_tech_node_icon_state",
+      "source_slice": "N2802",
+      "keys": {
+        "icon": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            return icon == null ? new TextureRegionDrawable(content.uiIcon) : icon;",
+          "rule": "The explicit icon by identity, or a fresh texture_region_drawable wrapper dict.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_icon_state"
+          ]
+        },
+        "created": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/TechTree.java",
+          "java_expr": "            return icon == null ? new TextureRegionDrawable(content.uiIcon) : icon;",
+          "rule": "True when a new TextureRegionDrawable wrapper was created this call.",
+          "used_by": [
+            "SourceTechTreeState.source_tech_node_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TechNodeIconProof",
+      "rule": "Source-backed TechTree.TechNode.icon() state."
+    },
+    "source_loadouts_load_state_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_loadouts_load_state",
+      "source_slice": "N2802",
+      "keys": {
+        "basic_shard": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Loadouts.java",
+          "java_expr": "        basicShard = Schematics.readBase64(\"bXNjaAF4nGNgZmBmZmDJS8xNZZDJKCkpKLbS16/MLy0p1UtK1XcNi/Q3cKwwyqkyYOBOSS1OLsosKMnMz2NgYGDLSUxKzSlmYIqOZWTgSs4vStUtzkgsSgFKMYIQkAAAhSEXTA==\");",
+          "rule": "Schematics.readBase64 callee-result for basicShard.",
+          "used_by": [
+            "SourceTechTreeState.source_loadouts_load_state"
+          ]
+        },
+        "basic_foundation": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Loadouts.java",
+          "java_expr": "        basicFoundation = Schematics.readBase64(\"bXNjaAF4nGNgYWBhZmDJS8xNZWBNSk3MK2bgTkktTi7KLCjJzM9jYGBgy0lMSs0pZmCKjmVk4E/OL0rVTcsvzUtJhMozghCQAACx6RHB\");",
+          "rule": "Schematics.readBase64 callee-result for basicFoundation.",
+          "used_by": [
+            "SourceTechTreeState.source_loadouts_load_state"
+          ]
+        },
+        "basic_nucleus": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Loadouts.java",
+          "java_expr": "        basicNucleus = Schematics.readBase64(\"bXNjaAF4nA3CwQ2AIBAEwAXFjxRBA1ZkfCDcgwh3BiTG7iUzMDATZvaFYGOK7pPuLpYXa6QWarqfJAxVsGR/Um7Q+6Fgg1TauIdMvQFQgB7wAza8E4M=\");",
+          "rule": "Schematics.readBase64 callee-result for basicNucleus.",
+          "used_by": [
+            "SourceTechTreeState.source_loadouts_load_state"
+          ]
+        },
+        "basic_bastion": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Loadouts.java",
+          "java_expr": "        basicBastion = Schematics.readBase64(\"bXNjaAF4nGNgYWBhZmDJS8xNZWBNzMsEUtwpqcXJRZkFJZn5eQyClfmlCin5Cnn5JQqpFZnFJVwMbDmJSak5xQxM0bGMDDzJ+UWpukmJxWDVDAyMIAQkACMdFqE=\");",
+          "rule": "Schematics.readBase64 callee-result for basicBastion.",
+          "used_by": [
+            "SourceTechTreeState.source_loadouts_load_state"
+          ]
+        },
+        "fail_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Loadouts.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Index whose readBase64 throws, -1 for none; earlier assignments stay.",
+          "used_by": [
+            "SourceTechTreeState.source_loadouts_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadoutsLoadProof",
+      "rule": "Source-backed Loadouts.load() state."
+    },
+    "source_loadouts_load_state_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_loadouts_load_state",
+      "source_slice": "N2802",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Loadouts.java",
+          "java_expr": "    public static void load(){",
+          "rule": "read_base64 descriptor ops in field order with exact embedded base64.",
+          "used_by": [
+            "SourceTechTreeState.source_loadouts_load_state"
+          ]
+        },
+        "assignments": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Loadouts.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Field assignments completed before any throw, values by identity.",
+          "used_by": [
+            "SourceTechTreeState.source_loadouts_load_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Loadouts.java",
+          "java_expr": "    public static void load(){",
+          "rule": "True when a readBase64 leg threw.",
+          "used_by": [
+            "SourceTechTreeState.source_loadouts_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LoadoutsLoadProof",
+      "rule": "Source-backed Loadouts.load() state."
+    },
+    "source_erekir_tech_tree_rebalance_state_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_erekir_tech_tree_rebalance_state",
+      "source_slice": "N2802",
+      "keys": {
+        "units": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "        for(var unit : content.units().select(u -> u instanceof ErekirUnitType)){",
+          "rule": "Content unit descriptors in order: is_erekir instanceof leg and weapon bullet id/damage pairs.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_rebalance_state"
+          ]
+        },
+        "blocks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "            if(block instanceof Turret turret && Structs.contains(block.requirements, i -> !Items.serpuloItems.contains(i.item))){",
+          "rule": "Content block descriptors in order: turret kind, non-serpulo requirement leg, ammo/shoot bullets.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_rebalance_state"
+          ]
+        },
+        "balanced": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "    public static void rebalance(){",
+          "rule": "Balanced bullet id set before the call, threaded through units then blocks.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_rebalance_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirTechTreeRebalanceProof",
+      "rule": "Source-backed ErekirTechTree.rebalance() state."
+    },
+    "source_erekir_tech_tree_rebalance_state_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_erekir_tech_tree_rebalance_state",
+      "source_slice": "N2802",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "    public static void rebalance(){",
+          "rule": "rebalance_bullet descriptor ops in Java order with once-per-id added flag and damage out.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_rebalance_state"
+          ]
+        },
+        "balanced": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "    public static void rebalance(){",
+          "rule": "Balanced bullet id set after the call.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_rebalance_state"
+          ]
+        },
+        "bullet_damages": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "    public static void rebalance(){",
+          "rule": "Final damage per bullet id sighted this call, 0.75-scaled only on first sighting.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_rebalance_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirTechTreeRebalanceProof",
+      "rule": "Source-backed ErekirTechTree.rebalance() state."
     }
   },
   "version": 1

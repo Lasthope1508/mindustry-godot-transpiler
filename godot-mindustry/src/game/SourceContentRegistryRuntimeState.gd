@@ -299,6 +299,54 @@ static func source_category_next_state(ordinal: int) -> Dictionary:
 static func source_status_effect_show_unlock_state() -> Dictionary:
 	return {"show_unlock": false}
 
+# StatusEffect.update(Unit, StatusEntry) (N2802,
+# StatusEffect.java:145-168): per-tick damage/heal,
+# interval damage with modulo carry, and the
+# client-side effect spawn gate. Frame: entity/
+# chance-value descriptor confirmed by the main
+# thread at numbering 2026-12-16 (research C8-39
+# SLOT-B7, precedent noise/Rand-value
+# N2785-N2787): Mathf.chanceDelta(effectChance),
+# Mathf.range(hitSize/2), Tmp.v1.rnd and
+# unit.inFogTo(player.team()) arrive precomputed;
+# GD keeps the Java gate order and pins which
+# legs were consulted (chance_checked only when
+# not headless and effect is not Fx.none;
+# fog_checked only when the chance leg passed).
+# TRAP (continuous pierce unscaled): damage > 0
+# calls damageContinuousPierce(damage) with NO
+# delta factor, while the heal leg scales by
+# Time.delta. TRAP (modulo carry): interval
+# overflow keeps damageTime % intervalDamageTime
+# in float32, it does not reset to zero.
+static func source_status_effect_update_state(damage: float, interval_damage_time: float, interval_damage: float, interval_damage_pierce: bool, entry_damage_time: float, delta: float, headless: bool, effect_none: bool, chance_delta: bool, in_fog: bool, hit_size: float, range_value: float, rnd_x: float, rnd_y: float, unit_x: float, unit_y: float, color: Variant, parentize_effect: bool, unit: Variant) -> Dictionary:
+	var ops: Array = []
+	var packed := PackedFloat32Array([damage, entry_damage_time, delta])
+	if packed[0] > 0.0:
+		ops.append({"op": "damage_continuous_pierce", "amount": packed[0]})
+	elif packed[0] < 0.0:
+		var heal := PackedFloat32Array([-1.0 * packed[0] * packed[2]])
+		ops.append({"op": "heal", "amount": heal[0]})
+	var damage_time: float = packed[1]
+	if interval_damage_time > 0.0:
+		var acc := PackedFloat32Array([damage_time + packed[2]])
+		damage_time = acc[0]
+		if damage_time >= interval_damage_time:
+			var rem := PackedFloat32Array([fmod(damage_time, interval_damage_time)])
+			damage_time = rem[0]
+			ops.append({"op": "damage_pierce" if interval_damage_pierce else "damage", "amount": interval_damage})
+	var chance_checked: bool = false
+	var fog_checked: bool = false
+	if not headless and not effect_none:
+		chance_checked = true
+		if chance_delta:
+			fog_checked = true
+			if not in_fog:
+				ops.append({"op": "rnd", "range": range_value, "x": rnd_x, "y": rnd_y})
+				var pos := PackedFloat32Array([unit_x + rnd_x, unit_y + rnd_y])
+				ops.append({"op": "effect_at", "x": pos[0], "y": pos[1], "rotation": 0, "color": color, "parent": unit if parentize_effect else null})
+	return {"ops": ops, "damage_time": damage_time, "chance_checked": chance_checked, "fog_checked": fog_checked}
+
 # UnlockableContent.showUnlock() (N2599, UnlockableContent.java:234-236):
 #     public boolean showUnlock(){
 #         return true;
@@ -3972,6 +4020,85 @@ static func source_liquid_bar_color_state(bar_color_present: bool, bar_color: Co
 # zero even for a negative-zero amount input.
 static func source_liquid_react_state(other_name: String, amount: float, tile_present: bool, x: float, y: float) -> Dictionary:
 	return {"react": 0.0}
+
+# CellLiquid.update(Puddle) (N2802,
+# CellLiquid.java:36-92): neoplasm-style spread
+# against the spreadTarget liquid. Frame: entity
+# descriptor; tile/build/liquids presence and the
+# spreadTarget amounts arrive per neighbor in
+# Java iteration order (d4c corners, center build,
+# d4 cardinals, nearby puddles); deposits, removes
+# and build damage are descriptor ops. The fire
+# rule gate returns before anything, and a null
+# spreadTarget skips the whole body.
+# TRAP (asymmetric conversion): corner removes
+# amount * removeScaling but deposits
+# amount * spreadConversion. TRAP (center spread
+# unscaled): amountSpread divides by 2 and never
+# multiplies by scaling, unlike the corner and
+# nearby legs. TRAP (strict threshold): the
+# spreadTarget amount must exceed 0.0001f, an
+# exact 0.0001 does not react.
+static func source_cell_liquid_update_state(fire: bool, spread_target_present: bool, max_spread: float, spread_conversion: float, spread_damage: float, remove_scaling: float, max_liquid: float, delta: float, puddle_amount: float, is_neoplasm: bool, corner_neighbors: Array, center_build: Dictionary, cardinal_neighbors: Array, nearby_puddles: Array) -> Dictionary:
+	var ops: Array = []
+	var amount_out: float = puddle_amount
+	var reacted: bool = false
+	var scaling: float = 0.0
+	if not fire:
+		return {"ops": ops, "puddle_amount": amount_out, "reacted": reacted, "scaling": scaling}
+	if spread_target_present:
+		var ratio := PackedFloat32Array([puddle_amount / max_liquid])
+		var clamped: float = ratio[0]
+		if not is_nan(clamped):
+			clamped = clampf(clamped, 0.0, 1.0)
+		var sq := PackedFloat32Array([clamped * clamped])
+		scaling = sq[0]
+		for i in corner_neighbors.size():
+			var n: Dictionary = corner_neighbors[i] if corner_neighbors[i] is Dictionary else {}
+			if n.get("tile_present", false) and n.get("build_present", false) and n.get("liquids_present", false) and float(n.get("spread_amount", 0.0)) > 0.0001:
+				var cap := PackedFloat32Array([max_spread * delta * scaling])
+				var amt: float = _cell_liquid_min(float(n.get("spread_amount", 0.0)), cap[0])
+				var rem := PackedFloat32Array([amt * remove_scaling])
+				ops.append({"op": "liquids_remove", "index": i, "amount": rem[0]})
+				var dep := PackedFloat32Array([amt * spread_conversion])
+				ops.append({"op": "deposit", "kind": "corner", "index": i, "amount": dep[0]})
+				reacted = true
+		if spread_damage > 0.0 and center_build.get("build_present", false) and center_build.get("liquids_present", false) and float(center_build.get("spread_amount", 0.0)) > 0.0001:
+			reacted = true
+			var conv := PackedFloat32Array([float(center_build.get("spread_amount", 0.0)) * spread_conversion, max_spread * delta])
+			var spread_amt := PackedFloat32Array([_cell_liquid_min(conv[0], conv[1]) / 2.0])
+			for i in cardinal_neighbors.size():
+				var n2: Dictionary = cardinal_neighbors[i] if cardinal_neighbors[i] is Dictionary else {}
+				if n2.get("tile_present", false):
+					ops.append({"op": "deposit", "kind": "center", "index": i, "amount": spread_amt[0]})
+			var dmg := PackedFloat32Array([spread_damage * delta * scaling])
+			ops.append({"op": "build_damage", "amount": dmg[0]})
+		for i in nearby_puddles.size():
+			var p: Dictionary = nearby_puddles[i] if nearby_puddles[i] is Dictionary else {}
+			if p.get("tile_present", false) and p.get("other_present", false) and p.get("other_is_spread_target", false):
+				var other_amount: float = float(p.get("other_amount", 0.0))
+				var a1 := PackedFloat32Array([max_spread * delta * scaling, other_amount * 0.25 * scaling])
+				var amt2: float = _cell_liquid_min(other_amount, _cell_liquid_max(a1[0], a1[1]))
+				var other_out := PackedFloat32Array([other_amount - amt2, amount_out + amt2])
+				amount_out = other_out[1]
+				reacted = true
+				var third := PackedFloat32Array([max_liquid / 3.0])
+				if other_out[0] <= third[0]:
+					ops.append({"op": "other_remove", "index": i})
+					ops.append({"op": "deposit", "kind": "nearby", "index": i, "amount": _cell_liquid_max(amt2, third[0])})
+		if reacted and is_neoplasm:
+			ops.append({"op": "event", "trigger": "neoplasmReact"})
+	return {"ops": ops, "puddle_amount": amount_out, "reacted": reacted, "scaling": scaling}
+
+static func _cell_liquid_min(a: float, b: float) -> float:
+	if is_nan(a) or is_nan(b):
+		return NAN
+	return minf(a, b)
+
+static func _cell_liquid_max(a: float, b: float) -> float:
+	if is_nan(a) or is_nan(b):
+		return NAN
+	return maxf(a, b)
 
 # CellLiquid.react(Liquid, float, Tile, float, float)
 # (N2685, CellLiquid.java:95-100):

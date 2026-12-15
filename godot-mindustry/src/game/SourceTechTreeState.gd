@@ -178,6 +178,19 @@ static func source_tech_node_add_planet_state(nodes: Array, root_index: int, pla
 		out[index]["shown_planets"] = planets
 	return {"nodes": out, "visited": visited}
 
+# TechTree.TechNode.icon() (N2802,
+# TechTree.java:159-161): the explicit icon when
+# set, otherwise a fresh TextureRegionDrawable
+# wrapping content.uiIcon. Frame: entity
+# descriptor; the created wrapper is a descriptor
+# dict carrying the ui icon by identity, and
+# every null-icon call creates a NEW wrapper
+# (never cached on the node).
+static func source_tech_node_icon_state(icon: Variant, content_ui_icon: Variant) -> Dictionary:
+	if icon == null:
+		return {"icon": {"texture_region_drawable": content_ui_icon}, "created": true}
+	return {"icon": icon, "created": false}
+
 # TechTree.TechNode.setupRequirements (TechTree.java:167-174):
 # finished amounts arrive precomputed (settings read not
 # ported); settings absent zeroes every finished amount.
@@ -261,3 +274,75 @@ static func source_erekir_tech_tree_rebalance_bullet_state(balanced: Array, bull
 		packed[0] = packed[0] * 0.75
 		new_damage = packed[0]
 	return {"balanced": out, "damage": new_damage, "added": added}
+
+# Loadouts.load() (N2802, Loadouts.java:12-17):
+# the four stock core schematics decoded from
+# embedded base64 in field order. Frame: base64
+# callee-result descriptor confirmed by the main
+# thread at numbering 2026-12-16 (research C8-39
+# SLOT-B7, precedent N2762): Schematics.
+# readBase64 results arrive precomputed and GD
+# only sequences the read ops and assignments;
+# fail_at models a readBase64 throw at that
+# index, leaving earlier assignments in place
+# and later fields untouched.
+static func source_loadouts_load_state(basic_shard: Variant, basic_foundation: Variant, basic_nucleus: Variant, basic_bastion: Variant, fail_at: int) -> Dictionary:
+	var fields: Array = ["basicShard", "basicFoundation", "basicNucleus", "basicBastion"]
+	var encoded: Array = ["bXNjaAF4nGNgZmBmZmDJS8xNZZDJKCkpKLbS16/MLy0p1UtK1XcNi/Q3cKwwyqkyYOBOSS1OLsosKMnMz2NgYGDLSUxKzSlmYIqOZWTgSs4vStUtzkgsSgFKMYIQkAAAhSEXTA==", "bXNjaAF4nGNgYWBhZmDJS8xNZWBNSk3MK2bgTkktTi7KLCjJzM9jYGBgy0lMSs0pZmCKjmVk4E/OL0rVTcsvzUtJhMozghCQAACx6RHB", "bXNjaAF4nA3CwQ2AIBAEwAXFjxRBA1ZkfCDcgwh3BiTG7iUzMDATZvaFYGOK7pPuLpYXa6QWarqfJAxVsGR/Um7Q+6Fgg1TauIdMvQFQgB7wAza8E4M=", "bXNjaAF4nGNgYWBhZmDJS8xNZWBNzMsEUtwpqcXJRZkFJZn5eQyClfmlCin5Cnn5JQqpFZnFJVwMbDmJSak5xQxM0bGMDDzJ+UWpukmJxWDVDAyMIAQkACMdFqE="]
+	var results: Array = [basic_shard, basic_foundation, basic_nucleus, basic_bastion]
+	var ops: Array = []
+	var assignments: Dictionary = {}
+	for i in fields.size():
+		ops.append({"op": "read_base64", "field": fields[i], "base64": encoded[i]})
+		if i == fail_at:
+			return {"ops": ops, "assignments": assignments, "throws": true}
+		assignments[fields[i]] = results[i]
+	return {"ops": ops, "assignments": assignments, "throws": false}
+
+
+# ErekirTechTree.rebalance() (N2802,
+# ErekirTechTree.java:26-48): one 0.75 damage
+# scaling per bullet id across Erekir unit
+# weapons and non-serpulo-requirement turrets.
+# Frame: entity descriptor; instanceof legs and
+# the serpulo-requirement scan arrive precomputed
+# per unit/block, and each rebalanceBullet call
+# is an op carrying the once-per-id result (the
+# balanced set threads through units first, then
+# blocks, in Java order). TRAP (requirement
+# gate): a turret whose requirements are all
+# serpulo items is skipped entirely, whatever
+# its kind. TRAP (kind chain): ItemTurret and
+# ContinuousLiquidTurret iterate ammoTypes
+# values; only the plain ContinuousTurret leg
+# reads shootType.
+static func source_erekir_tech_tree_rebalance_state(units: Array, blocks: Array, balanced: Array) -> Dictionary:
+	var ops: Array = []
+	var balanced_out: Array = balanced.duplicate()
+	var bullet_damages: Dictionary = {}
+	for unit in units:
+		var u: Dictionary = unit if unit is Dictionary else {}
+		if u.get("is_erekir", false):
+			for weapon in u.get("weapons", []):
+				var w: Dictionary = weapon if weapon is Dictionary else {}
+				var res: Dictionary = source_erekir_tech_tree_rebalance_bullet_state(balanced_out, int(w.get("bullet_id", 0)), float(w.get("damage", 0.0)))
+				balanced_out = res.get("balanced")
+				bullet_damages[int(w.get("bullet_id", 0))] = res.get("damage")
+				ops.append({"op": "rebalance_bullet", "bullet_id": int(w.get("bullet_id", 0)), "added": res.get("added"), "damage": res.get("damage")})
+	for block in blocks:
+		var b: Dictionary = block if block is Dictionary else {}
+		var kind: String = str(b.get("kind", ""))
+		if (kind == "item_turret" or kind == "continuous_liquid_turret" or kind == "continuous_turret") and b.get("has_non_serpulo_requirement", false):
+			var bullets: Array = []
+			if kind == "continuous_turret":
+				if b.get("shoot_bullet") != null:
+					bullets = [b.get("shoot_bullet")]
+			else:
+				bullets = b.get("ammo_bullets", [])
+			for bullet in bullets:
+				var bt: Dictionary = bullet if bullet is Dictionary else {}
+				var res2: Dictionary = source_erekir_tech_tree_rebalance_bullet_state(balanced_out, int(bt.get("bullet_id", 0)), float(bt.get("damage", 0.0)))
+				balanced_out = res2.get("balanced")
+				bullet_damages[int(bt.get("bullet_id", 0))] = res2.get("damage")
+				ops.append({"op": "rebalance_bullet", "bullet_id": int(bt.get("bullet_id", 0)), "added": res2.get("added"), "damage": res2.get("damage")})
+	return {"ops": ops, "balanced": balanced_out, "bullet_damages": bullet_damages}
