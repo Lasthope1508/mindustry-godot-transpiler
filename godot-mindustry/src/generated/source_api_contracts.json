@@ -138669,6 +138669,212 @@
       ],
       "runtime_proof": "/root/C08MapRulesProof",
       "rule": "Source-backed Map.rules() state."
+    },
+    "SourceGenerateFilterState.source_core_spawn_filter_apply_state": {
+      "status": "active",
+      "source_slice": "N2785",
+      "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+      "source_method": "CoreSpawnFilter.apply(Tiles, GenerateInput)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_core_spawn_filter_apply_input.tiles"
+        },
+        {
+          "name": "shuffled",
+          "type": "Array",
+          "schema": "source_core_spawn_filter_apply_input.shuffled"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_core_spawn_filter_apply_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "spawns",
+        "used",
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_core_spawn_filter_apply_registration",
+        "test_all_c08_core_spawn_filter_apply_input_evidence_is_exact",
+        "test_core_spawn_filter_apply_state",
+        "test_reference_graph_and_actual_c08_core_spawn_filter_apply"
+      ],
+      "runtime_proof": "/root/C08CoreSpawnFilterApplyProof",
+      "rule": "Source-backed CoreSpawnFilter.apply(Tiles, GenerateInput) state."
+    },
+    "SourceGenerateFilterState.source_enemy_spawn_filter_apply_state": {
+      "status": "active",
+      "source_slice": "N2785",
+      "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+      "source_method": "EnemySpawnFilter.apply(Tiles, GenerateInput)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_enemy_spawn_filter_apply_input.tiles"
+        },
+        {
+          "name": "shuffled",
+          "type": "Array",
+          "schema": "source_enemy_spawn_filter_apply_input.shuffled"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_enemy_spawn_filter_apply_input.amount"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "spawns",
+        "used",
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_enemy_spawn_filter_apply_registration",
+        "test_all_c08_enemy_spawn_filter_apply_input_evidence_is_exact",
+        "test_enemy_spawn_filter_apply_state",
+        "test_reference_graph_and_actual_c08_enemy_spawn_filter_apply"
+      ],
+      "runtime_proof": "/root/C08EnemySpawnFilterApplyProof",
+      "rule": "Source-backed EnemySpawnFilter.apply(Tiles, GenerateInput) state."
+    },
+    "SourceGenerateFilterState.source_river_noise_filter_apply_state": {
+      "status": "active",
+      "source_slice": "N2785",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "source_method": "RiverNoiseFilter.apply(GenerateInput)",
+      "params": [
+        {
+          "name": "in_block",
+          "type": "String",
+          "schema": "source_river_noise_filter_apply_input.in_block"
+        },
+        {
+          "name": "in_floor",
+          "type": "String",
+          "schema": "source_river_noise_filter_apply_input.in_floor"
+        },
+        {
+          "name": "in_overlay",
+          "type": "String",
+          "schema": "source_river_noise_filter_apply_input.in_overlay"
+        },
+        {
+          "name": "in_block_solid",
+          "type": "bool",
+          "schema": "source_river_noise_filter_apply_input.in_block_solid"
+        },
+        {
+          "name": "noise",
+          "type": "float",
+          "schema": "source_river_noise_filter_apply_input.noise"
+        },
+        {
+          "name": "threshold",
+          "type": "float",
+          "schema": "source_river_noise_filter_apply_input.threshold"
+        },
+        {
+          "name": "threshold2",
+          "type": "float",
+          "schema": "source_river_noise_filter_apply_input.threshold2"
+        },
+        {
+          "name": "target",
+          "type": "String",
+          "schema": "source_river_noise_filter_apply_input.target"
+        },
+        {
+          "name": "floor",
+          "type": "String",
+          "schema": "source_river_noise_filter_apply_input.floor"
+        },
+        {
+          "name": "floor2",
+          "type": "String",
+          "schema": "source_river_noise_filter_apply_input.floor2"
+        },
+        {
+          "name": "block",
+          "type": "String",
+          "schema": "source_river_noise_filter_apply_input.block"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "floor",
+        "overlay"
+      ],
+      "tests": [
+        "test_c08_river_noise_filter_apply_registration",
+        "test_all_c08_river_noise_filter_apply_input_evidence_is_exact",
+        "test_river_noise_filter_apply_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_apply"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterApplyProof",
+      "rule": "Source-backed RiverNoiseFilter.apply(GenerateInput) state."
+    },
+    "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state": {
+      "status": "active",
+      "source_slice": "N2785",
+      "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+      "source_method": "BlankPlanetGenerator.generate(Tiles, Sector, WorldParams)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Variant",
+          "schema": "source_blank_planet_generator_generate_input.tiles"
+        },
+        {
+          "name": "sector",
+          "type": "Variant",
+          "schema": "source_blank_planet_generator_generate_input.sector"
+        },
+        {
+          "name": "params",
+          "type": "Variant",
+          "schema": "source_blank_planet_generator_generate_input.params"
+        },
+        {
+          "name": "sector_id",
+          "type": "int",
+          "schema": "source_blank_planet_generator_generate_input.sector_id"
+        },
+        {
+          "name": "seed_offset",
+          "type": "int",
+          "schema": "source_blank_planet_generator_generate_input.seed_offset"
+        },
+        {
+          "name": "base_seed",
+          "type": "int",
+          "schema": "source_blank_planet_generator_generate_input.base_seed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tiles",
+        "sector",
+        "seed",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_blank_planet_generator_generate_registration",
+        "test_all_c08_blank_planet_generator_generate_input_evidence_is_exact",
+        "test_blank_planet_generator_generate_state",
+        "test_reference_graph_and_actual_c08_blank_planet_generator_generate"
+      ],
+      "runtime_proof": "/root/C08BlankPlanetGeneratorGenerateProof",
+      "rule": "Source-backed BlankPlanetGenerator.generate(Tiles, Sector, WorldParams) state."
     }
   },
   "policy": {

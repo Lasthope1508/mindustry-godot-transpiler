@@ -356594,6 +356594,458 @@
       },
       "runtime_proof": "/root/C08MapRulesProof",
       "rule": "Source-backed Map.rules() state."
+    },
+    "source_core_spawn_filter_apply_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_core_spawn_filter_apply_state",
+      "source_slice": "N2785",
+      "keys": {
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+          "java_expr": "            if(tile.team() == state.rules.defaultTeam && tile.block() instanceof CoreBlock && tile.isCenter()){",
+          "rule": "Tile descriptors in iteration order; GD collects default-team core centers itself.",
+          "used_by": [
+            "SourceGenerateFilterState.source_core_spawn_filter_apply_state"
+          ]
+        },
+        "shuffled": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+          "java_expr": "        spawns.shuffle();",
+          "rule": "Precomputed shuffle result of the collected positions; the shuffle callee is not ported or quoted (confirmed frame).",
+          "used_by": [
+            "SourceGenerateFilterState.source_core_spawn_filter_apply_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+          "java_expr": "        int used = Math.min(spawns.size, amount);",
+          "rule": "Filter amount field; used = min(spawns.size, amount).",
+          "used_by": [
+            "SourceGenerateFilterState.source_core_spawn_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CoreSpawnFilterApplyProof",
+      "rule": "Source-backed CoreSpawnFilter.apply(Tiles, GenerateInput) state."
+    },
+    "source_core_spawn_filter_apply_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_core_spawn_filter_apply_state",
+      "source_slice": "N2785",
+      "keys": {
+        "spawns": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+          "java_expr": "                spawns.add(tile.pos());",
+          "rule": "Collected eligible positions in tile iteration order.",
+          "used_by": [
+            "SourceGenerateFilterState.source_core_spawn_filter_apply_state"
+          ]
+        },
+        "used": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+          "java_expr": "        int used = Math.min(spawns.size, amount);",
+          "rule": "Kept count, min(spawns.size, amount), may be negative.",
+          "used_by": [
+            "SourceGenerateFilterState.source_core_spawn_filter_apply_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+          "java_expr": "            tiles.getp(spawns.get(i)).remove();",
+          "rule": "Remove ops for shuffled positions from used onward, in shuffled order.",
+          "used_by": [
+            "SourceGenerateFilterState.source_core_spawn_filter_apply_state"
+          ]
+        },
+        "throws": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+          "java_expr": "            tiles.getp(spawns.get(i)).remove();",
+          "rule": "IndexOutOfBoundsException when used is negative (Java get(used) throws before any remove), else empty.",
+          "used_by": [
+            "SourceGenerateFilterState.source_core_spawn_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08CoreSpawnFilterApplyProof",
+      "rule": "Source-backed CoreSpawnFilter.apply(Tiles, GenerateInput) state."
+    },
+    "source_enemy_spawn_filter_apply_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_enemy_spawn_filter_apply_state",
+      "source_slice": "N2785",
+      "keys": {
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+          "java_expr": "            if(tile.overlay() == Blocks.spawn){",
+          "rule": "Tile descriptors in iteration order; GD collects spawn-overlay tiles itself.",
+          "used_by": [
+            "SourceGenerateFilterState.source_enemy_spawn_filter_apply_state"
+          ]
+        },
+        "shuffled": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+          "java_expr": "        spawns.shuffle();",
+          "rule": "Precomputed shuffle result of the collected positions; the shuffle callee is not ported or quoted (confirmed frame).",
+          "used_by": [
+            "SourceGenerateFilterState.source_enemy_spawn_filter_apply_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+          "java_expr": "        int used = Math.min(spawns.size, amount);",
+          "rule": "Filter amount field; used = min(spawns.size, amount).",
+          "used_by": [
+            "SourceGenerateFilterState.source_enemy_spawn_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EnemySpawnFilterApplyProof",
+      "rule": "Source-backed EnemySpawnFilter.apply(Tiles, GenerateInput) state."
+    },
+    "source_enemy_spawn_filter_apply_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_enemy_spawn_filter_apply_state",
+      "source_slice": "N2785",
+      "keys": {
+        "spawns": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+          "java_expr": "                spawns.add(tile.pos());",
+          "rule": "Collected spawn-overlay positions in tile iteration order.",
+          "used_by": [
+            "SourceGenerateFilterState.source_enemy_spawn_filter_apply_state"
+          ]
+        },
+        "used": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+          "java_expr": "        int used = Math.min(spawns.size, amount);",
+          "rule": "Kept count, min(spawns.size, amount), may be negative.",
+          "used_by": [
+            "SourceGenerateFilterState.source_enemy_spawn_filter_apply_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+          "java_expr": "            tile.clearOverlay();",
+          "rule": "Clear-overlay ops for shuffled positions from used onward, in shuffled order.",
+          "used_by": [
+            "SourceGenerateFilterState.source_enemy_spawn_filter_apply_state"
+          ]
+        },
+        "throws": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+          "java_expr": "            Tile tile = tiles.getp(spawns.get(i));",
+          "rule": "IndexOutOfBoundsException when used is negative (Java get(used) throws before any clear), else empty.",
+          "used_by": [
+            "SourceGenerateFilterState.source_enemy_spawn_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08EnemySpawnFilterApplyProof",
+      "rule": "Source-backed EnemySpawnFilter.apply(Tiles, GenerateInput) state."
+    },
+    "source_river_noise_filter_apply_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_river_noise_filter_apply_state",
+      "source_slice": "N2785",
+      "keys": {
+        "in_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "        if(noise >= threshold && (target == Blocks.air || in.floor == target || in.block == target)){",
+          "rule": "GenerateInput block name; matched against target and guarded for the wall write.",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_apply_state"
+          ]
+        },
+        "in_floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "        if(noise >= threshold && (target == Blocks.air || in.floor == target || in.block == target)){",
+          "rule": "GenerateInput floor name; matched against target.",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_apply_state"
+          ]
+        },
+        "in_overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){",
+          "rule": "GenerateInput overlay name; carried through untouched.",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_apply_state"
+          ]
+        },
+        "in_block_solid": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "            if(in.block.solid && block != Blocks.air && in.block != Blocks.air){",
+          "rule": "Precomputed in.block.solid live type test.",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_apply_state"
+          ]
+        },
+        "noise": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "        float noise = rnoise(in.x, in.y, (int)octaves, scl, falloff, 1f);",
+          "rule": "Precomputed rnoise value; the bit-exact noise callee is not ported or quoted (confirmed frame).",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_apply_state"
+          ]
+        },
+        "threshold": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "        if(noise >= threshold && (target == Blocks.air || in.floor == target || in.block == target)){",
+          "rule": "Filter threshold field; compared >=.",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_apply_state"
+          ]
+        },
+        "threshold2": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "            if(noise >= threshold2 && floor2 != Blocks.air){",
+          "rule": "Filter threshold2 field; compared >= for the floor2 overwrite.",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_apply_state"
+          ]
+        },
+        "target": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "        if(noise >= threshold && (target == Blocks.air || in.floor == target || in.block == target)){",
+          "rule": "Filter target block name; air matches everything.",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "            if(floor != Blocks.air) in.floor = floor;",
+          "rule": "Filter floor block name; air means keep the input floor.",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_apply_state"
+          ]
+        },
+        "floor2": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "                in.floor = floor2;",
+          "rule": "Filter floor2 block name; overwrites floor on the second threshold.",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_apply_state"
+          ]
+        },
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "                in.block = block;",
+          "rule": "Filter wall block name; air means keep the input block.",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RiverNoiseFilterApplyProof",
+      "rule": "Source-backed RiverNoiseFilter.apply(GenerateInput) state."
+    },
+    "source_river_noise_filter_apply_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_river_noise_filter_apply_state",
+      "source_slice": "N2785",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "                in.block = block;",
+          "rule": "Result block name after the guarded wall write.",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_apply_state"
+          ]
+        },
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "                in.floor = floor2;",
+          "rule": "Result floor name after floor/floor2 writes in Java order.",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_apply_state"
+          ]
+        },
+        "overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){",
+          "rule": "Result overlay name, always the input overlay.",
+          "used_by": [
+            "SourceGenerateFilterState.source_river_noise_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RiverNoiseFilterApplyProof",
+      "rule": "Source-backed RiverNoiseFilter.apply(GenerateInput) state."
+    },
+    "source_blank_planet_generator_generate_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state",
+      "source_slice": "N2785",
+      "keys": {
+        "tiles": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+          "java_expr": "        this.tiles = tiles;",
+          "rule": "Tiles descriptor stored by identity and filled via op.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+          "java_expr": "        this.sector = sec;",
+          "rule": "Sector stored by identity.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state"
+          ]
+        },
+        "params": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+          "java_expr": "        generate(tiles, params);",
+          "rule": "WorldParams carried by identity into the generate delegate op.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state"
+          ]
+        },
+        "sector_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+          "java_expr": "        this.rand.setSeed(sec.id + params.seedOffset + baseSeed);",
+          "rule": "sec.id term of the rand seed sum.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state"
+          ]
+        },
+        "seed_offset": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+          "java_expr": "        this.rand.setSeed(sec.id + params.seedOffset + baseSeed);",
+          "rule": "params.seedOffset term of the rand seed sum.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state"
+          ]
+        },
+        "base_seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+          "java_expr": "        this.rand.setSeed(sec.id + params.seedOffset + baseSeed);",
+          "rule": "baseSeed field term of the rand seed sum (default 0, mutable).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BlankPlanetGeneratorGenerateProof",
+      "rule": "Source-backed BlankPlanetGenerator.generate(Tiles, Sector, WorldParams) state."
+    },
+    "source_blank_planet_generator_generate_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state",
+      "source_slice": "N2785",
+      "keys": {
+        "tiles": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+          "java_expr": "        this.tiles = tiles;",
+          "rule": "Stored tiles, same identity as input.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+          "java_expr": "        this.sector = sec;",
+          "rule": "Stored sector, same identity as input.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state"
+          ]
+        },
+        "seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+          "java_expr": "        this.rand.setSeed(sec.id + params.seedOffset + baseSeed);",
+          "rule": "sec.id + params.seedOffset + baseSeed computed in GD.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+          "java_expr": "        generate(tiles, params);",
+          "rule": "tiles_fill op then generate delegate op, exact Java order.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BlankPlanetGeneratorGenerateProof",
+      "rule": "Source-backed BlankPlanetGenerator.generate(Tiles, Sector, WorldParams) state."
     }
   },
   "version": 1

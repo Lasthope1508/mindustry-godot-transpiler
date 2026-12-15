@@ -1288,3 +1288,70 @@ static func source_random_item_filter_apply_state(tiles: Array, drops: Array, ch
 					random_index += 1
 					ops.append([ti, stack.get("item"), amount])
 	return {"ops": ops, "chance_evaluated": chance_index}
+
+# CoreSpawnFilter.apply(Tiles, GenerateInput) (N2785,
+# CoreSpawnFilter.java:27-41): collects default-team core
+# centers in tile iteration order, shuffles, keeps the
+# first min(size, amount) and removes the rest in shuffled
+# order. Main thread CONFIRMED the noise/Rand-value
+# precomputed frame at N2785 numbering (2026-12-15,
+# precedent N2748): the shuffle result arrives precomputed
+# as the shuffled position list; GD decides eligibility,
+# the used count and the remove ops itself. A negative
+# amount makes used negative and Java throws on the first
+# get(used) before any remove. First of the three N2785
+# filter apply() methods, after the N2748 family.
+static func source_core_spawn_filter_apply_state(tiles: Array, shuffled: Array, amount: int) -> Dictionary:
+	var spawns: Array = []
+	for tile in tiles:
+		if tile.get("team_is_default") and tile.get("is_core") and tile.get("is_center"):
+			spawns.append(int(tile.get("pos")))
+	var used: int = mini(spawns.size(), amount)
+	if used < 0:
+		return {"spawns": spawns, "used": used, "ops": [], "throws": "IndexOutOfBoundsException"}
+	var ops: Array = []
+	for i in range(used, spawns.size()):
+		ops.append(["remove", int(shuffled[i])])
+	return {"spawns": spawns, "used": used, "ops": ops, "throws": ""}
+
+# EnemySpawnFilter.apply(Tiles, GenerateInput) (N2785,
+# EnemySpawnFilter.java:26-41): same shape as CoreSpawn
+# above but collects spawn-overlay tiles and clears the
+# overlay of the rest in shuffled order instead of
+# removing. Same confirmed precomputed frame; negative
+# amount throws before any clear. Second of the three
+# N2785 filter apply() methods, after CoreSpawn.
+static func source_enemy_spawn_filter_apply_state(tiles: Array, shuffled: Array, amount: int) -> Dictionary:
+	var spawns: Array = []
+	for tile in tiles:
+		if tile.get("overlay") == "spawn":
+			spawns.append(int(tile.get("pos")))
+	var used: int = mini(spawns.size(), amount)
+	if used < 0:
+		return {"spawns": spawns, "used": used, "ops": [], "throws": "IndexOutOfBoundsException"}
+	var ops: Array = []
+	for i in range(used, spawns.size()):
+		ops.append(["clear_overlay", int(shuffled[i])])
+	return {"spawns": spawns, "used": used, "ops": ops, "throws": ""}
+
+# RiverNoiseFilter.apply(GenerateInput) (N2785,
+# RiverNoiseFilter.java:34-48): on noise >= threshold with
+# a matching target, writes floor (unless air), then the
+# wall block only when the input block is solid and both
+# block names are non-air, then floor2 overwrites the
+# floor on noise >= threshold2. Same confirmed noise-value
+# precomputed frame: the rnoise value arrives precomputed,
+# GD decides both >= branches in exact Java order; solid
+# is a live type test carried precomputed. Third and last
+# of the N2785 filter apply() methods, after EnemySpawn.
+static func source_river_noise_filter_apply_state(in_block: String, in_floor: String, in_overlay: String, in_block_solid: bool, noise: float, threshold: float, threshold2: float, target: String, floor: String, floor2: String, block: String) -> Dictionary:
+	var out_block: String = in_block
+	var out_floor: String = in_floor
+	if noise >= threshold and (target == "air" or in_floor == target or in_block == target):
+		if floor != "air":
+			out_floor = floor
+		if in_block_solid and block != "air" and in_block != "air":
+			out_block = block
+		if noise >= threshold2 and floor2 != "air":
+			out_floor = floor2
+	return {"block": out_block, "floor": out_floor, "overlay": in_overlay}

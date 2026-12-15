@@ -301401,6 +301401,614 @@
         "test_reference_graph_and_actual_c08_map_rules"
       ],
       "runtime_proof": "/root/C08MapRulesProof"
+    },
+    "source_core_spawn_filter_apply_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_core_spawn_filter_apply_state",
+      "godot_symbol": "source_core_spawn_filter_apply_input.tiles",
+      "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+      "java_method": "CoreSpawnFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "            if(tile.team() == state.rules.defaultTeam && tile.block() instanceof CoreBlock && tile.isCenter()){",
+      "rule": "Tile descriptors in iteration order; GD collects default-team core centers itself.",
+      "tests": [
+        "test_c08_core_spawn_filter_apply_registration",
+        "test_all_c08_core_spawn_filter_apply_input_evidence_is_exact",
+        "test_core_spawn_filter_apply_state",
+        "test_reference_graph_and_actual_c08_core_spawn_filter_apply"
+      ],
+      "runtime_proof": "/root/C08CoreSpawnFilterApplyProof"
+    },
+    "source_core_spawn_filter_apply_input.shuffled": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_core_spawn_filter_apply_state",
+      "godot_symbol": "source_core_spawn_filter_apply_input.shuffled",
+      "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+      "java_method": "CoreSpawnFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "        spawns.shuffle();",
+      "rule": "Precomputed shuffle result of the collected positions; the shuffle callee is not ported or quoted (confirmed frame).",
+      "tests": [
+        "test_c08_core_spawn_filter_apply_registration",
+        "test_all_c08_core_spawn_filter_apply_input_evidence_is_exact",
+        "test_core_spawn_filter_apply_state",
+        "test_reference_graph_and_actual_c08_core_spawn_filter_apply"
+      ],
+      "runtime_proof": "/root/C08CoreSpawnFilterApplyProof"
+    },
+    "source_core_spawn_filter_apply_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_core_spawn_filter_apply_state",
+      "godot_symbol": "source_core_spawn_filter_apply_input.amount",
+      "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+      "java_method": "CoreSpawnFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "        int used = Math.min(spawns.size, amount);",
+      "rule": "Filter amount field; used = min(spawns.size, amount).",
+      "tests": [
+        "test_c08_core_spawn_filter_apply_registration",
+        "test_all_c08_core_spawn_filter_apply_input_evidence_is_exact",
+        "test_core_spawn_filter_apply_state",
+        "test_reference_graph_and_actual_c08_core_spawn_filter_apply"
+      ],
+      "runtime_proof": "/root/C08CoreSpawnFilterApplyProof"
+    },
+    "source_core_spawn_filter_apply_result.spawns": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_core_spawn_filter_apply_state",
+      "godot_symbol": "source_core_spawn_filter_apply_result.spawns",
+      "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+      "java_method": "CoreSpawnFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "                spawns.add(tile.pos());",
+      "rule": "Collected eligible positions in tile iteration order.",
+      "tests": [
+        "test_c08_core_spawn_filter_apply_registration",
+        "test_all_c08_core_spawn_filter_apply_input_evidence_is_exact",
+        "test_core_spawn_filter_apply_state",
+        "test_reference_graph_and_actual_c08_core_spawn_filter_apply"
+      ],
+      "runtime_proof": "/root/C08CoreSpawnFilterApplyProof"
+    },
+    "source_core_spawn_filter_apply_result.used": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_core_spawn_filter_apply_state",
+      "godot_symbol": "source_core_spawn_filter_apply_result.used",
+      "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+      "java_method": "CoreSpawnFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "        int used = Math.min(spawns.size, amount);",
+      "rule": "Kept count, min(spawns.size, amount), may be negative.",
+      "tests": [
+        "test_c08_core_spawn_filter_apply_registration",
+        "test_all_c08_core_spawn_filter_apply_input_evidence_is_exact",
+        "test_core_spawn_filter_apply_state",
+        "test_reference_graph_and_actual_c08_core_spawn_filter_apply"
+      ],
+      "runtime_proof": "/root/C08CoreSpawnFilterApplyProof"
+    },
+    "source_core_spawn_filter_apply_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_core_spawn_filter_apply_state",
+      "godot_symbol": "source_core_spawn_filter_apply_result.ops",
+      "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+      "java_method": "CoreSpawnFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "            tiles.getp(spawns.get(i)).remove();",
+      "rule": "Remove ops for shuffled positions from used onward, in shuffled order.",
+      "tests": [
+        "test_c08_core_spawn_filter_apply_registration",
+        "test_all_c08_core_spawn_filter_apply_input_evidence_is_exact",
+        "test_core_spawn_filter_apply_state",
+        "test_reference_graph_and_actual_c08_core_spawn_filter_apply"
+      ],
+      "runtime_proof": "/root/C08CoreSpawnFilterApplyProof"
+    },
+    "source_core_spawn_filter_apply_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_core_spawn_filter_apply_state",
+      "godot_symbol": "source_core_spawn_filter_apply_result.throws",
+      "java_source": "core/src/mindustry/maps/filters/CoreSpawnFilter.java",
+      "java_method": "CoreSpawnFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "            tiles.getp(spawns.get(i)).remove();",
+      "rule": "IndexOutOfBoundsException when used is negative (Java get(used) throws before any remove), else empty.",
+      "tests": [
+        "test_c08_core_spawn_filter_apply_registration",
+        "test_all_c08_core_spawn_filter_apply_input_evidence_is_exact",
+        "test_core_spawn_filter_apply_state",
+        "test_reference_graph_and_actual_c08_core_spawn_filter_apply"
+      ],
+      "runtime_proof": "/root/C08CoreSpawnFilterApplyProof"
+    },
+    "source_enemy_spawn_filter_apply_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_enemy_spawn_filter_apply_state",
+      "godot_symbol": "source_enemy_spawn_filter_apply_input.tiles",
+      "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+      "java_method": "EnemySpawnFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "            if(tile.overlay() == Blocks.spawn){",
+      "rule": "Tile descriptors in iteration order; GD collects spawn-overlay tiles itself.",
+      "tests": [
+        "test_c08_enemy_spawn_filter_apply_registration",
+        "test_all_c08_enemy_spawn_filter_apply_input_evidence_is_exact",
+        "test_enemy_spawn_filter_apply_state",
+        "test_reference_graph_and_actual_c08_enemy_spawn_filter_apply"
+      ],
+      "runtime_proof": "/root/C08EnemySpawnFilterApplyProof"
+    },
+    "source_enemy_spawn_filter_apply_input.shuffled": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_enemy_spawn_filter_apply_state",
+      "godot_symbol": "source_enemy_spawn_filter_apply_input.shuffled",
+      "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+      "java_method": "EnemySpawnFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "        spawns.shuffle();",
+      "rule": "Precomputed shuffle result of the collected positions; the shuffle callee is not ported or quoted (confirmed frame).",
+      "tests": [
+        "test_c08_enemy_spawn_filter_apply_registration",
+        "test_all_c08_enemy_spawn_filter_apply_input_evidence_is_exact",
+        "test_enemy_spawn_filter_apply_state",
+        "test_reference_graph_and_actual_c08_enemy_spawn_filter_apply"
+      ],
+      "runtime_proof": "/root/C08EnemySpawnFilterApplyProof"
+    },
+    "source_enemy_spawn_filter_apply_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_enemy_spawn_filter_apply_state",
+      "godot_symbol": "source_enemy_spawn_filter_apply_input.amount",
+      "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+      "java_method": "EnemySpawnFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "        int used = Math.min(spawns.size, amount);",
+      "rule": "Filter amount field; used = min(spawns.size, amount).",
+      "tests": [
+        "test_c08_enemy_spawn_filter_apply_registration",
+        "test_all_c08_enemy_spawn_filter_apply_input_evidence_is_exact",
+        "test_enemy_spawn_filter_apply_state",
+        "test_reference_graph_and_actual_c08_enemy_spawn_filter_apply"
+      ],
+      "runtime_proof": "/root/C08EnemySpawnFilterApplyProof"
+    },
+    "source_enemy_spawn_filter_apply_result.spawns": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_enemy_spawn_filter_apply_state",
+      "godot_symbol": "source_enemy_spawn_filter_apply_result.spawns",
+      "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+      "java_method": "EnemySpawnFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "                spawns.add(tile.pos());",
+      "rule": "Collected spawn-overlay positions in tile iteration order.",
+      "tests": [
+        "test_c08_enemy_spawn_filter_apply_registration",
+        "test_all_c08_enemy_spawn_filter_apply_input_evidence_is_exact",
+        "test_enemy_spawn_filter_apply_state",
+        "test_reference_graph_and_actual_c08_enemy_spawn_filter_apply"
+      ],
+      "runtime_proof": "/root/C08EnemySpawnFilterApplyProof"
+    },
+    "source_enemy_spawn_filter_apply_result.used": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_enemy_spawn_filter_apply_state",
+      "godot_symbol": "source_enemy_spawn_filter_apply_result.used",
+      "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+      "java_method": "EnemySpawnFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "        int used = Math.min(spawns.size, amount);",
+      "rule": "Kept count, min(spawns.size, amount), may be negative.",
+      "tests": [
+        "test_c08_enemy_spawn_filter_apply_registration",
+        "test_all_c08_enemy_spawn_filter_apply_input_evidence_is_exact",
+        "test_enemy_spawn_filter_apply_state",
+        "test_reference_graph_and_actual_c08_enemy_spawn_filter_apply"
+      ],
+      "runtime_proof": "/root/C08EnemySpawnFilterApplyProof"
+    },
+    "source_enemy_spawn_filter_apply_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_enemy_spawn_filter_apply_state",
+      "godot_symbol": "source_enemy_spawn_filter_apply_result.ops",
+      "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+      "java_method": "EnemySpawnFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "            tile.clearOverlay();",
+      "rule": "Clear-overlay ops for shuffled positions from used onward, in shuffled order.",
+      "tests": [
+        "test_c08_enemy_spawn_filter_apply_registration",
+        "test_all_c08_enemy_spawn_filter_apply_input_evidence_is_exact",
+        "test_enemy_spawn_filter_apply_state",
+        "test_reference_graph_and_actual_c08_enemy_spawn_filter_apply"
+      ],
+      "runtime_proof": "/root/C08EnemySpawnFilterApplyProof"
+    },
+    "source_enemy_spawn_filter_apply_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_enemy_spawn_filter_apply_state",
+      "godot_symbol": "source_enemy_spawn_filter_apply_result.throws",
+      "java_source": "core/src/mindustry/maps/filters/EnemySpawnFilter.java",
+      "java_method": "EnemySpawnFilter.apply(Tiles, GenerateInput)",
+      "java_expr": "            Tile tile = tiles.getp(spawns.get(i));",
+      "rule": "IndexOutOfBoundsException when used is negative (Java get(used) throws before any clear), else empty.",
+      "tests": [
+        "test_c08_enemy_spawn_filter_apply_registration",
+        "test_all_c08_enemy_spawn_filter_apply_input_evidence_is_exact",
+        "test_enemy_spawn_filter_apply_state",
+        "test_reference_graph_and_actual_c08_enemy_spawn_filter_apply"
+      ],
+      "runtime_proof": "/root/C08EnemySpawnFilterApplyProof"
+    },
+    "source_river_noise_filter_apply_input.in_block": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_apply_state",
+      "godot_symbol": "source_river_noise_filter_apply_input.in_block",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.apply(GenerateInput)",
+      "java_expr": "        if(noise >= threshold && (target == Blocks.air || in.floor == target || in.block == target)){",
+      "rule": "GenerateInput block name; matched against target and guarded for the wall write.",
+      "tests": [
+        "test_c08_river_noise_filter_apply_registration",
+        "test_all_c08_river_noise_filter_apply_input_evidence_is_exact",
+        "test_river_noise_filter_apply_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_apply"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterApplyProof"
+    },
+    "source_river_noise_filter_apply_input.in_floor": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_apply_state",
+      "godot_symbol": "source_river_noise_filter_apply_input.in_floor",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.apply(GenerateInput)",
+      "java_expr": "        if(noise >= threshold && (target == Blocks.air || in.floor == target || in.block == target)){",
+      "rule": "GenerateInput floor name; matched against target.",
+      "tests": [
+        "test_c08_river_noise_filter_apply_registration",
+        "test_all_c08_river_noise_filter_apply_input_evidence_is_exact",
+        "test_river_noise_filter_apply_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_apply"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterApplyProof"
+    },
+    "source_river_noise_filter_apply_input.in_overlay": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_apply_state",
+      "godot_symbol": "source_river_noise_filter_apply_input.in_overlay",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.apply(GenerateInput)",
+      "java_expr": "    public void apply(GenerateInput in){",
+      "rule": "GenerateInput overlay name; carried through untouched.",
+      "tests": [
+        "test_c08_river_noise_filter_apply_registration",
+        "test_all_c08_river_noise_filter_apply_input_evidence_is_exact",
+        "test_river_noise_filter_apply_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_apply"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterApplyProof"
+    },
+    "source_river_noise_filter_apply_input.in_block_solid": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_apply_state",
+      "godot_symbol": "source_river_noise_filter_apply_input.in_block_solid",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.apply(GenerateInput)",
+      "java_expr": "            if(in.block.solid && block != Blocks.air && in.block != Blocks.air){",
+      "rule": "Precomputed in.block.solid live type test.",
+      "tests": [
+        "test_c08_river_noise_filter_apply_registration",
+        "test_all_c08_river_noise_filter_apply_input_evidence_is_exact",
+        "test_river_noise_filter_apply_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_apply"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterApplyProof"
+    },
+    "source_river_noise_filter_apply_input.noise": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_apply_state",
+      "godot_symbol": "source_river_noise_filter_apply_input.noise",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.apply(GenerateInput)",
+      "java_expr": "        float noise = rnoise(in.x, in.y, (int)octaves, scl, falloff, 1f);",
+      "rule": "Precomputed rnoise value; the bit-exact noise callee is not ported or quoted (confirmed frame).",
+      "tests": [
+        "test_c08_river_noise_filter_apply_registration",
+        "test_all_c08_river_noise_filter_apply_input_evidence_is_exact",
+        "test_river_noise_filter_apply_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_apply"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterApplyProof"
+    },
+    "source_river_noise_filter_apply_input.threshold": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_apply_state",
+      "godot_symbol": "source_river_noise_filter_apply_input.threshold",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.apply(GenerateInput)",
+      "java_expr": "        if(noise >= threshold && (target == Blocks.air || in.floor == target || in.block == target)){",
+      "rule": "Filter threshold field; compared >=.",
+      "tests": [
+        "test_c08_river_noise_filter_apply_registration",
+        "test_all_c08_river_noise_filter_apply_input_evidence_is_exact",
+        "test_river_noise_filter_apply_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_apply"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterApplyProof"
+    },
+    "source_river_noise_filter_apply_input.threshold2": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_apply_state",
+      "godot_symbol": "source_river_noise_filter_apply_input.threshold2",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.apply(GenerateInput)",
+      "java_expr": "            if(noise >= threshold2 && floor2 != Blocks.air){",
+      "rule": "Filter threshold2 field; compared >= for the floor2 overwrite.",
+      "tests": [
+        "test_c08_river_noise_filter_apply_registration",
+        "test_all_c08_river_noise_filter_apply_input_evidence_is_exact",
+        "test_river_noise_filter_apply_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_apply"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterApplyProof"
+    },
+    "source_river_noise_filter_apply_input.target": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_apply_state",
+      "godot_symbol": "source_river_noise_filter_apply_input.target",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.apply(GenerateInput)",
+      "java_expr": "        if(noise >= threshold && (target == Blocks.air || in.floor == target || in.block == target)){",
+      "rule": "Filter target block name; air matches everything.",
+      "tests": [
+        "test_c08_river_noise_filter_apply_registration",
+        "test_all_c08_river_noise_filter_apply_input_evidence_is_exact",
+        "test_river_noise_filter_apply_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_apply"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterApplyProof"
+    },
+    "source_river_noise_filter_apply_input.floor": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_apply_state",
+      "godot_symbol": "source_river_noise_filter_apply_input.floor",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.apply(GenerateInput)",
+      "java_expr": "            if(floor != Blocks.air) in.floor = floor;",
+      "rule": "Filter floor block name; air means keep the input floor.",
+      "tests": [
+        "test_c08_river_noise_filter_apply_registration",
+        "test_all_c08_river_noise_filter_apply_input_evidence_is_exact",
+        "test_river_noise_filter_apply_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_apply"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterApplyProof"
+    },
+    "source_river_noise_filter_apply_input.floor2": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_apply_state",
+      "godot_symbol": "source_river_noise_filter_apply_input.floor2",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.apply(GenerateInput)",
+      "java_expr": "                in.floor = floor2;",
+      "rule": "Filter floor2 block name; overwrites floor on the second threshold.",
+      "tests": [
+        "test_c08_river_noise_filter_apply_registration",
+        "test_all_c08_river_noise_filter_apply_input_evidence_is_exact",
+        "test_river_noise_filter_apply_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_apply"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterApplyProof"
+    },
+    "source_river_noise_filter_apply_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_apply_state",
+      "godot_symbol": "source_river_noise_filter_apply_input.block",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.apply(GenerateInput)",
+      "java_expr": "                in.block = block;",
+      "rule": "Filter wall block name; air means keep the input block.",
+      "tests": [
+        "test_c08_river_noise_filter_apply_registration",
+        "test_all_c08_river_noise_filter_apply_input_evidence_is_exact",
+        "test_river_noise_filter_apply_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_apply"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterApplyProof"
+    },
+    "source_river_noise_filter_apply_result.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_apply_state",
+      "godot_symbol": "source_river_noise_filter_apply_result.block",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.apply(GenerateInput)",
+      "java_expr": "                in.block = block;",
+      "rule": "Result block name after the guarded wall write.",
+      "tests": [
+        "test_c08_river_noise_filter_apply_registration",
+        "test_all_c08_river_noise_filter_apply_input_evidence_is_exact",
+        "test_river_noise_filter_apply_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_apply"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterApplyProof"
+    },
+    "source_river_noise_filter_apply_result.floor": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_apply_state",
+      "godot_symbol": "source_river_noise_filter_apply_result.floor",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.apply(GenerateInput)",
+      "java_expr": "                in.floor = floor2;",
+      "rule": "Result floor name after floor/floor2 writes in Java order.",
+      "tests": [
+        "test_c08_river_noise_filter_apply_registration",
+        "test_all_c08_river_noise_filter_apply_input_evidence_is_exact",
+        "test_river_noise_filter_apply_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_apply"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterApplyProof"
+    },
+    "source_river_noise_filter_apply_result.overlay": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_river_noise_filter_apply_state",
+      "godot_symbol": "source_river_noise_filter_apply_result.overlay",
+      "java_source": "core/src/mindustry/maps/filters/RiverNoiseFilter.java",
+      "java_method": "RiverNoiseFilter.apply(GenerateInput)",
+      "java_expr": "    public void apply(GenerateInput in){",
+      "rule": "Result overlay name, always the input overlay.",
+      "tests": [
+        "test_c08_river_noise_filter_apply_registration",
+        "test_all_c08_river_noise_filter_apply_input_evidence_is_exact",
+        "test_river_noise_filter_apply_state",
+        "test_reference_graph_and_actual_c08_river_noise_filter_apply"
+      ],
+      "runtime_proof": "/root/C08RiverNoiseFilterApplyProof"
+    },
+    "source_blank_planet_generator_generate_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state",
+      "godot_symbol": "source_blank_planet_generator_generate_input.tiles",
+      "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+      "java_method": "BlankPlanetGenerator.generate(Tiles, Sector, WorldParams)",
+      "java_expr": "        this.tiles = tiles;",
+      "rule": "Tiles descriptor stored by identity and filled via op.",
+      "tests": [
+        "test_c08_blank_planet_generator_generate_registration",
+        "test_all_c08_blank_planet_generator_generate_input_evidence_is_exact",
+        "test_blank_planet_generator_generate_state",
+        "test_reference_graph_and_actual_c08_blank_planet_generator_generate"
+      ],
+      "runtime_proof": "/root/C08BlankPlanetGeneratorGenerateProof"
+    },
+    "source_blank_planet_generator_generate_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state",
+      "godot_symbol": "source_blank_planet_generator_generate_input.sector",
+      "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+      "java_method": "BlankPlanetGenerator.generate(Tiles, Sector, WorldParams)",
+      "java_expr": "        this.sector = sec;",
+      "rule": "Sector stored by identity.",
+      "tests": [
+        "test_c08_blank_planet_generator_generate_registration",
+        "test_all_c08_blank_planet_generator_generate_input_evidence_is_exact",
+        "test_blank_planet_generator_generate_state",
+        "test_reference_graph_and_actual_c08_blank_planet_generator_generate"
+      ],
+      "runtime_proof": "/root/C08BlankPlanetGeneratorGenerateProof"
+    },
+    "source_blank_planet_generator_generate_input.params": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state",
+      "godot_symbol": "source_blank_planet_generator_generate_input.params",
+      "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+      "java_method": "BlankPlanetGenerator.generate(Tiles, Sector, WorldParams)",
+      "java_expr": "        generate(tiles, params);",
+      "rule": "WorldParams carried by identity into the generate delegate op.",
+      "tests": [
+        "test_c08_blank_planet_generator_generate_registration",
+        "test_all_c08_blank_planet_generator_generate_input_evidence_is_exact",
+        "test_blank_planet_generator_generate_state",
+        "test_reference_graph_and_actual_c08_blank_planet_generator_generate"
+      ],
+      "runtime_proof": "/root/C08BlankPlanetGeneratorGenerateProof"
+    },
+    "source_blank_planet_generator_generate_input.sector_id": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state",
+      "godot_symbol": "source_blank_planet_generator_generate_input.sector_id",
+      "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+      "java_method": "BlankPlanetGenerator.generate(Tiles, Sector, WorldParams)",
+      "java_expr": "        this.rand.setSeed(sec.id + params.seedOffset + baseSeed);",
+      "rule": "sec.id term of the rand seed sum.",
+      "tests": [
+        "test_c08_blank_planet_generator_generate_registration",
+        "test_all_c08_blank_planet_generator_generate_input_evidence_is_exact",
+        "test_blank_planet_generator_generate_state",
+        "test_reference_graph_and_actual_c08_blank_planet_generator_generate"
+      ],
+      "runtime_proof": "/root/C08BlankPlanetGeneratorGenerateProof"
+    },
+    "source_blank_planet_generator_generate_input.seed_offset": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state",
+      "godot_symbol": "source_blank_planet_generator_generate_input.seed_offset",
+      "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+      "java_method": "BlankPlanetGenerator.generate(Tiles, Sector, WorldParams)",
+      "java_expr": "        this.rand.setSeed(sec.id + params.seedOffset + baseSeed);",
+      "rule": "params.seedOffset term of the rand seed sum.",
+      "tests": [
+        "test_c08_blank_planet_generator_generate_registration",
+        "test_all_c08_blank_planet_generator_generate_input_evidence_is_exact",
+        "test_blank_planet_generator_generate_state",
+        "test_reference_graph_and_actual_c08_blank_planet_generator_generate"
+      ],
+      "runtime_proof": "/root/C08BlankPlanetGeneratorGenerateProof"
+    },
+    "source_blank_planet_generator_generate_input.base_seed": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state",
+      "godot_symbol": "source_blank_planet_generator_generate_input.base_seed",
+      "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+      "java_method": "BlankPlanetGenerator.generate(Tiles, Sector, WorldParams)",
+      "java_expr": "        this.rand.setSeed(sec.id + params.seedOffset + baseSeed);",
+      "rule": "baseSeed field term of the rand seed sum (default 0, mutable).",
+      "tests": [
+        "test_c08_blank_planet_generator_generate_registration",
+        "test_all_c08_blank_planet_generator_generate_input_evidence_is_exact",
+        "test_blank_planet_generator_generate_state",
+        "test_reference_graph_and_actual_c08_blank_planet_generator_generate"
+      ],
+      "runtime_proof": "/root/C08BlankPlanetGeneratorGenerateProof"
+    },
+    "source_blank_planet_generator_generate_result.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state",
+      "godot_symbol": "source_blank_planet_generator_generate_result.tiles",
+      "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+      "java_method": "BlankPlanetGenerator.generate(Tiles, Sector, WorldParams)",
+      "java_expr": "        this.tiles = tiles;",
+      "rule": "Stored tiles, same identity as input.",
+      "tests": [
+        "test_c08_blank_planet_generator_generate_registration",
+        "test_all_c08_blank_planet_generator_generate_input_evidence_is_exact",
+        "test_blank_planet_generator_generate_state",
+        "test_reference_graph_and_actual_c08_blank_planet_generator_generate"
+      ],
+      "runtime_proof": "/root/C08BlankPlanetGeneratorGenerateProof"
+    },
+    "source_blank_planet_generator_generate_result.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state",
+      "godot_symbol": "source_blank_planet_generator_generate_result.sector",
+      "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+      "java_method": "BlankPlanetGenerator.generate(Tiles, Sector, WorldParams)",
+      "java_expr": "        this.sector = sec;",
+      "rule": "Stored sector, same identity as input.",
+      "tests": [
+        "test_c08_blank_planet_generator_generate_registration",
+        "test_all_c08_blank_planet_generator_generate_input_evidence_is_exact",
+        "test_blank_planet_generator_generate_state",
+        "test_reference_graph_and_actual_c08_blank_planet_generator_generate"
+      ],
+      "runtime_proof": "/root/C08BlankPlanetGeneratorGenerateProof"
+    },
+    "source_blank_planet_generator_generate_result.seed": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state",
+      "godot_symbol": "source_blank_planet_generator_generate_result.seed",
+      "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+      "java_method": "BlankPlanetGenerator.generate(Tiles, Sector, WorldParams)",
+      "java_expr": "        this.rand.setSeed(sec.id + params.seedOffset + baseSeed);",
+      "rule": "sec.id + params.seedOffset + baseSeed computed in GD.",
+      "tests": [
+        "test_c08_blank_planet_generator_generate_registration",
+        "test_all_c08_blank_planet_generator_generate_input_evidence_is_exact",
+        "test_blank_planet_generator_generate_state",
+        "test_reference_graph_and_actual_c08_blank_planet_generator_generate"
+      ],
+      "runtime_proof": "/root/C08BlankPlanetGeneratorGenerateProof"
+    },
+    "source_blank_planet_generator_generate_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_blank_planet_generator_generate_state",
+      "godot_symbol": "source_blank_planet_generator_generate_result.ops",
+      "java_source": "core/src/mindustry/maps/generators/BlankPlanetGenerator.java",
+      "java_method": "BlankPlanetGenerator.generate(Tiles, Sector, WorldParams)",
+      "java_expr": "        generate(tiles, params);",
+      "rule": "tiles_fill op then generate delegate op, exact Java order.",
+      "tests": [
+        "test_c08_blank_planet_generator_generate_registration",
+        "test_all_c08_blank_planet_generator_generate_input_evidence_is_exact",
+        "test_blank_planet_generator_generate_state",
+        "test_reference_graph_and_actual_c08_blank_planet_generator_generate"
+      ],
+      "runtime_proof": "/root/C08BlankPlanetGeneratorGenerateProof"
     }
   },
   "version": 1

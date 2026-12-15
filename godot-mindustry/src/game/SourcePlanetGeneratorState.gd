@@ -920,3 +920,15 @@ static func source_base_generator_overlaps_state(tiles: Dictionary, width: int, 
 	if tile == null or not bool(tile.get("always_replace", false)):
 		return {"overlaps": true, "darkness_evaluated": false}
 	return {"overlaps": darkness > 0.0, "darkness_evaluated": true}
+
+# BlankPlanetGenerator.generate(Tiles, Sector, WorldParams)
+# (N2785, BlankPlanetGenerator.java:16-24): stores tiles
+# and sector by identity, seeds rand with
+# sec.id + params.seedOffset + baseSeed computed here,
+# fills the tiles, then delegates to generate(tiles,
+# params) as an op carrying params by identity. Tiles
+# descriptor frame confirmed by main thread at N2785
+# numbering (2026-12-15); neither callee body is ported
+# or quoted. Appended after the BaseGenerator family.
+static func source_blank_planet_generator_generate_state(tiles: Variant, sector: Variant, params: Variant, sector_id: int, seed_offset: int, base_seed: int) -> Dictionary:
+	return {"tiles": tiles, "sector": sector, "seed": sector_id + seed_offset + base_seed, "ops": [["tiles_fill", tiles], ["generate", tiles, params]]}
