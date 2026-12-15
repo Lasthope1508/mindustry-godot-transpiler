@@ -10,6 +10,22 @@ class_name SourceContentParserState
 # game object is read.
 
 
+# ContentParser.unitType(JsonValue) (N2788,
+# ContentParser.java:887-902): null value and
+# the flying case both give the UnitEntity
+# provider; ten string cases map to provider
+# class names; anything else throws the exact
+# Java message (which omits tank/hover) built
+# in GD. Frame: value.asString() precomputed,
+# provider descriptor by class name.
+static func source_content_parser_unit_type_state(value: Variant) -> Dictionary:
+	if value == null:
+		return {"provider": "UnitEntity", "throws": false, "error_message": null}
+	var provider: Variant = {"flying": "UnitEntity", "mech": "MechUnit", "legs": "LegsUnit", "naval": "UnitWaterMove", "payload": "PayloadUnit", "missile": "TimedKillUnit", "tank": "TankUnit", "hover": "ElevationMoveUnit", "tether": "BuildingTetherPayloadUnit", "crawl": "CrawlUnit"}.get(value)
+	if provider == null:
+		return {"provider": null, "throws": true, "error_message": "Invalid unit type: '" + value + "'. Must be 'flying/mech/legs/naval/payload/missile/tether/crawl'."}
+	return {"provider": provider, "throws": false, "error_message": null}
+
 # ContentParser.getString(JsonValue, String) (N2708,
 # ContentParser.java:904-910):
 #     private String getString(JsonValue value, String key){
@@ -80,6 +96,66 @@ static func source_content_parser_find_state(type_name: String, name: String, cu
 # name (e.g. "Item"); GD never calls it.
 static func source_content_parser_parser_state(type_name: String, constructor_name: String) -> Dictionary:
 	return {"parser": {"content_type": type_name, "constructor": constructor_name}}
+
+# ContentParser.readBundle(ContentType, String,
+# JsonValue) (N2788, ContentParser.java:939-961):
+# entry name from the located unlockable content
+# only when patching, else mod-name; name and
+# description put into the root bundle properties
+# only when the bundle lacks the key (localized
+# fields set only on that put), value keys always
+# removed. Frame: locate/bundle-has results and
+# bundle parent depth precomputed; input value
+# never mutated.
+static func source_content_parser_read_bundle_state(type_name: String, name: String, value: Dictionary, allow_patching: bool, located: Variant, current_mod_name: String, bundle_has: Dictionary, bundle_depth: int) -> Dictionary:
+	var cont: Variant = located if allow_patching and located != null and located.get("is_unlockable", false) else null
+	var entry_name: String = type_name + "." + current_mod_name + "-" + name + "." if cont == null else type_name + "." + cont.get("name") + "."
+	var properties: Dictionary = {}
+	var localized_name: Variant = null
+	var description: Variant = null
+	var remaining: Dictionary = value.duplicate()
+	if remaining.has("name"):
+		if not bundle_has.get("name", false):
+			properties[entry_name + "name"] = remaining.get("name")
+			if cont != null:
+				localized_name = remaining.get("name")
+		remaining.erase("name")
+	if remaining.has("description"):
+		if not bundle_has.get("description", false):
+			properties[entry_name + "description"] = remaining.get("description")
+			if cont != null:
+				description = remaining.get("description")
+		remaining.erase("description")
+	return {"entry_name": entry_name, "properties": properties, "localized_name": localized_name, "description": description, "value": remaining, "bundle_hops": bundle_depth}
+
+# ContentParser.read(Runnable) (N2788,
+# ContentParser.java:964-980): capture the
+# current content/mod/file context into the
+# queued lambda descriptor; after the run, a
+# non-null content is removed from toBeParsed
+# and null-checked. Frame: context tokens by
+# identity, run by name.
+static func source_content_parser_read_state(current_content: Variant, current_mod: Variant, current_file: Variant, run_name: String) -> Dictionary:
+	var post_ops: Array = [["to_be_parsed_remove"], ["check_null_fields"]] if current_content != null else []
+	return {"capture": {"current_content": current_content, "current_mod": current_mod, "current_file": current_file, "run": run_name}, "post_ops": post_ops, "ops": [["reads_add"]]}
+
+# ContentParser.init() (N2788,
+# ContentParser.java:982-995): walk every
+# ContentType in order, skip empty ones, put
+# the precomputed base class to type mapping;
+# a later put overwrites the same base class.
+# Frame: per-type empty flag and walked base
+# class precomputed.
+static func source_content_parser_init_state(types: Array) -> Dictionary:
+	var content_types: Dictionary = {}
+	var put_order: Array = []
+	var visited: Array = []
+	for entry in types:
+		visited.append(entry.get("type_name"))
+		if not entry.get("empty", false):
+			content_types[entry.get("base_class")] = entry.get("type_name")
+			put_order.append(entry.get("type_name"))
+	return {"content_types": content_types, "put_order": put_order, "visited": visited}
 
 # ContentParser.attempt(Runnable) (N2745,
 # ContentParser.java:997-1004): on throw, delegate
@@ -221,6 +297,20 @@ static func source_content_parser_locate_any_state(name: String, current_mod_nam
 			return {"content": out, "found_type": type_name, "queried_types": queried}
 	return {"content": null, "found_type": null, "queried_types": queried}
 
+# ContentParser.parseMeshes(Planet, JsonValue)
+# (N2788, ContentParser.java:1115-1122): one
+# parseMesh per array element in index order.
+# Frame: per-element parseMesh results
+# precomputed, identity passthrough, planet
+# token in each op.
+static func source_content_parser_parse_meshes_state(planet: Variant, meshes: Array) -> Dictionary:
+	var visited: Array = []
+	var ops: Array = []
+	for i in meshes.size():
+		visited.append(i)
+		ops.append(["parse_mesh", planet, i])
+	return {"meshes": meshes.duplicate(), "visited": visited, "ops": ops}
+
 # ContentParser reflect small (N2759, batch C8-56,
 # research C8-37 SLOT-B2 -- Tier B). The six
 # functions below sit in Java order after locateAny
@@ -232,6 +322,23 @@ static func source_content_parser_locate_any_state(name: String, current_mod_nam
 # truncated at the throw point, identity passthrough.
 # The anonymous Json resolveClass/newInstance and
 # make(Class) at 1185 are NOT in this slot.
+
+# ContentParser.make(Class<T>) (N2788,
+# ContentParser.java:1184-1192): no-arg
+# constructor lookup, setAccessible,
+# newInstance(); every failure wraps in
+# RuntimeException. Own body, not a delegate
+# to the String overload below. Frame:
+# constructor-found/instance precomputed.
+static func source_content_parser_make_class_state(type_name: String, constructor_found: bool, instance: Variant, instance_throws: bool) -> Dictionary:
+	var ops: Array = [["get_declared_constructor", type_name]]
+	if not constructor_found:
+		return {"instance": null, "throws": true, "ops": ops}
+	ops.append(["set_accessible", true])
+	ops.append(["new_instance"])
+	if instance_throws:
+		return {"instance": null, "throws": true, "ops": ops}
+	return {"instance": instance, "throws": false, "ops": ops}
 
 # ContentParser.make(Class<T>, String) (N2759,
 # ContentParser.java:1194-1202): String-constructor

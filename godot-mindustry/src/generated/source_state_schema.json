@@ -358372,6 +358372,524 @@
       },
       "runtime_proof": "/root/C08SerpuloPlanetGeneratorPostGenerateProof",
       "rule": "Source-backed SerpuloPlanetGenerator.postGenerate(Tiles) state."
+    },
+    "source_content_parser_unit_type_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_unit_type_state",
+      "source_slice": "N2788",
+      "keys": {
+        "value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if(value == null) return UnitEntity::create;",
+          "rule": "JsonValue.asString() precomputed, null allowed (null gives the UnitEntity provider).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_unit_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserUnitTypeProof",
+      "rule": "Source-backed ContentParser.unitType(JsonValue) state from ContentParser.java."
+    },
+    "source_content_parser_unit_type_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_unit_type_state",
+      "source_slice": "N2788",
+      "keys": {
+        "provider": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return switch(value.asString()){",
+          "rule": "Provider class name from the switch, null on throw.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_unit_type_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            default -> throw new IllegalArgumentException(\"Invalid unit type: '\" + value.asString() + \"'. Must be 'flying/mech/legs/naval/payload/missile/tether/crawl'.\");",
+          "rule": "True when the unit type string is invalid.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_unit_type_state"
+          ]
+        },
+        "error_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            default -> throw new IllegalArgumentException(\"Invalid unit type: '\" + value.asString() + \"'. Must be 'flying/mech/legs/naval/payload/missile/tether/crawl'.\");",
+          "rule": "Exact Java IllegalArgumentException message built in GD, null otherwise.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_unit_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserUnitTypeProof",
+      "rule": "Source-backed ContentParser.unitType(JsonValue) state from ContentParser.java."
+    },
+    "source_content_parser_read_bundle_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_read_bundle_state",
+      "source_slice": "N2788",
+      "keys": {
+        "type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    private void readBundle(ContentType type, String name, JsonValue value){",
+          "rule": "ContentType name prefixing the bundle entry name.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_bundle_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    private void readBundle(ContentType type, String name, JsonValue value){",
+          "rule": "Content name in the entry name.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_bundle_state"
+          ]
+        },
+        "value": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    private void readBundle(ContentType type, String name, JsonValue value){",
+          "rule": "JsonValue child dict frame, never mutated.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_bundle_state"
+          ]
+        },
+        "allow_patching": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        UnlockableContent cont = allowPatching && locate(type, name) instanceof UnlockableContent ? locate(type, name) : null;",
+          "rule": "Whether patching is allowed (gates the located content).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_bundle_state"
+          ]
+        },
+        "located": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        UnlockableContent cont = allowPatching && locate(type, name) instanceof UnlockableContent ? locate(type, name) : null;",
+          "rule": "Precomputed locate(type, name) descriptor with is_unlockable flag, null allowed.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_bundle_state"
+          ]
+        },
+        "current_mod_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        String entryName = cont == null ? type + \".\" + currentMod.name + \"-\" + name + \".\" : type + \".\" + cont.name + \".\";",
+          "rule": "currentMod.name for the non-patching entry name.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_bundle_state"
+          ]
+        },
+        "bundle_has": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            if(!Core.bundle.has(entryName + \"name\")){",
+          "rule": "Precomputed Core.bundle.has(entryName + key) flags for name/description.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_bundle_state"
+          ]
+        },
+        "bundle_depth": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        while(bundle.getParent() != null) bundle = bundle.getParent();",
+          "rule": "Precomputed bundle parent-chain depth walked to the root bundle.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_bundle_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserReadBundleProof",
+      "rule": "Source-backed ContentParser.readBundle(ContentType, String, JsonValue) state from ContentParser.java."
+    },
+    "source_content_parser_read_bundle_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_read_bundle_state",
+      "source_slice": "N2788",
+      "keys": {
+        "entry_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        String entryName = cont == null ? type + \".\" + currentMod.name + \"-\" + name + \".\" : type + \".\" + cont.name + \".\";",
+          "rule": "Bundle entry name built in GD.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_bundle_state"
+          ]
+        },
+        "properties": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                bundle.getProperties().put(entryName + \"name\", value.getString(\"name\"));",
+          "rule": "Root bundle properties put by this call.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_bundle_state"
+          ]
+        },
+        "localized_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                if(cont != null) cont.localizedName = value.getString(\"name\");",
+          "rule": "cont.localizedName set only on put, else null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_bundle_state"
+          ]
+        },
+        "description": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                bundle.getProperties().put(entryName + \"description\", value.getString(\"description\"));",
+          "rule": "cont.description set only on put, else null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_bundle_state"
+          ]
+        },
+        "value": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            value.remove(\"name\");",
+          "rule": "Value dict with name/description removed.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_bundle_state"
+          ]
+        },
+        "bundle_hops": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        while(bundle.getParent() != null) bundle = bundle.getParent();",
+          "rule": "Parent hops to the root bundle.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_bundle_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserReadBundleProof",
+      "rule": "Source-backed ContentParser.readBundle(ContentType, String, JsonValue) state from ContentParser.java."
+    },
+    "source_content_parser_read_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_read_state",
+      "source_slice": "N2788",
+      "keys": {
+        "current_content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        Content cont = currentContent;",
+          "rule": "Captured currentContent token, null allowed.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_state"
+          ]
+        },
+        "current_mod": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        LoadedMod mod = currentMod;",
+          "rule": "Captured currentMod token, null allowed.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_state"
+          ]
+        },
+        "current_file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        Fi file = currentFile;",
+          "rule": "Captured currentFile token, null allowed.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_state"
+          ]
+        },
+        "run_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            run.run();",
+          "rule": "Queued Runnable by name.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserReadProof",
+      "rule": "Source-backed ContentParser.read(Runnable) state from ContentParser.java."
+    },
+    "source_content_parser_read_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_read_state",
+      "source_slice": "N2788",
+      "keys": {
+        "capture": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        reads.add(() -> {",
+          "rule": "Lambda capture descriptor: context tokens by identity plus run name.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_state"
+          ]
+        },
+        "post_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                toBeParsed.remove(cont);",
+          "rule": "toBeParsed.remove + checkNullFields ops only when content non-null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        reads.add(() -> {",
+          "rule": "reads.add descriptor op.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserReadProof",
+      "rule": "Source-backed ContentParser.read(Runnable) state from ContentParser.java."
+    },
+    "source_content_parser_init_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_init_state",
+      "source_slice": "N2788",
+      "keys": {
+        "types": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        for(ContentType type : ContentType.all){",
+          "rule": "Per-ContentType descriptors in enum order: type_name, empty flag, walked base_class precomputed.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserInitProof",
+      "rule": "Source-backed ContentParser.init() state from ContentParser.java."
+    },
+    "source_content_parser_init_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_init_state",
+      "source_slice": "N2788",
+      "keys": {
+        "content_types": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                contentTypes.put(c, type);",
+          "rule": "Base class to ContentType mapping, later put overwrites.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_init_state"
+          ]
+        },
+        "put_order": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                contentTypes.put(c, type);",
+          "rule": "Type names put, in visit order.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_init_state"
+          ]
+        },
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        for(ContentType type : ContentType.all){",
+          "rule": "Every type name visited in order.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserInitProof",
+      "rule": "Source-backed ContentParser.init() state from ContentParser.java."
+    },
+    "source_content_parser_parse_meshes_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_parse_meshes_state",
+      "source_slice": "N2788",
+      "keys": {
+        "planet": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    private GenericMesh[] parseMeshes(Planet planet, JsonValue array){",
+          "rule": "Planet token passed to each parseMesh, identity.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parse_meshes_state"
+          ]
+        },
+        "meshes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            res[i] = parseMesh(planet, array.get(i));",
+          "rule": "Precomputed parseMesh result per array element, identity passthrough.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parse_meshes_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserParseMeshesProof",
+      "rule": "Source-backed ContentParser.parseMeshes(Planet, JsonValue) state from ContentParser.java."
+    },
+    "source_content_parser_parse_meshes_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_parse_meshes_state",
+      "source_slice": "N2788",
+      "keys": {
+        "meshes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return res;",
+          "rule": "Result mesh array in index order.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parse_meshes_state"
+          ]
+        },
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        for(int i = 0; i < array.size; i++){",
+          "rule": "Element indices visited in order.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parse_meshes_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            res[i] = parseMesh(planet, array.get(i));",
+          "rule": "parse_mesh descriptor ops with planet token and index.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parse_meshes_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserParseMeshesProof",
+      "rule": "Source-backed ContentParser.parseMeshes(Planet, JsonValue) state from ContentParser.java."
+    },
+    "source_content_parser_make_class_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_make_class_state",
+      "source_slice": "N2788",
+      "keys": {
+        "type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    <T> T make(Class<T> type){",
+          "rule": "Class<T> type name whose no-arg constructor is looked up.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_make_class_state"
+          ]
+        },
+        "constructor_found": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            Constructor<T> cons = type.getDeclaredConstructor();",
+          "rule": "Whether getDeclaredConstructor() found a constructor (false throws, wrapped).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_make_class_state"
+          ]
+        },
+        "instance": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            return cons.newInstance();",
+          "rule": "Precomputed newInstance() result, identity passthrough.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_make_class_state"
+          ]
+        },
+        "instance_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        }catch(Exception e){",
+          "rule": "Whether newInstance() throws (wrapped in RuntimeException).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_make_class_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserMakeClassProof",
+      "rule": "Source-backed ContentParser.make(Class<T>) state from ContentParser.java."
+    },
+    "source_content_parser_make_class_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_make_class_state",
+      "source_slice": "N2788",
+      "keys": {
+        "instance": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            return cons.newInstance();",
+          "rule": "The constructed instance, null on throw.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_make_class_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            throw new RuntimeException(e);",
+          "rule": "True when constructor lookup or newInstance throws.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_make_class_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            cons.setAccessible(true);",
+          "rule": "Constructor lookup, setAccessible and newInstance descriptor ops in Java order, truncated at throw.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_make_class_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserMakeClassProof",
+      "rule": "Source-backed ContentParser.make(Class<T>) state from ContentParser.java."
     }
   },
   "version": 1
