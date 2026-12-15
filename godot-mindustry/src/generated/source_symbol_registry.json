@@ -311129,6 +311129,902 @@
         "test_reference_graph_and_actual_c08_unit_type_create_icons"
       ],
       "runtime_proof": "/root/C08UnitTypeCreateIconsProof"
+    },
+    "source_item_load_icon_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_load_icon_state",
+      "godot_symbol": "source_item_load_icon_state_input.name",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.loadIcon()",
+      "java_expr": "    public void loadIcon(){",
+      "rule": "Content name; region names are name+i and name-tIndex.",
+      "tests": [
+        "test_c08_item_load_icon_registration",
+        "test_all_c08_item_load_icon_input_evidence_is_exact",
+        "test_item_load_icon_state",
+        "test_reference_graph_and_actual_c08_item_load_icon"
+      ],
+      "runtime_proof": "/root/C08ItemLoadIconProof"
+    },
+    "source_item_load_icon_state_input.frames": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_load_icon_state",
+      "godot_symbol": "source_item_load_icon_state_input.frames",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.loadIcon()",
+      "java_expr": "        if(frames > 0){",
+      "rule": "Animation frame count; the whole leg is skipped when not positive.",
+      "tests": [
+        "test_c08_item_load_icon_registration",
+        "test_all_c08_item_load_icon_input_evidence_is_exact",
+        "test_item_load_icon_state",
+        "test_reference_graph_and_actual_c08_item_load_icon"
+      ],
+      "runtime_proof": "/root/C08ItemLoadIconProof"
+    },
+    "source_item_load_icon_state_input.transition_frames": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_load_icon_state",
+      "godot_symbol": "source_item_load_icon_state_input.transition_frames",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.loadIcon()",
+      "java_expr": "            if(transitionFrames <= 0){",
+      "rule": "Transition frames between animation frames; non-positive takes the plain branch.",
+      "tests": [
+        "test_c08_item_load_icon_registration",
+        "test_all_c08_item_load_icon_input_evidence_is_exact",
+        "test_item_load_icon_state",
+        "test_reference_graph_and_actual_c08_item_load_icon"
+      ],
+      "runtime_proof": "/root/C08ItemLoadIconProof"
+    },
+    "source_item_load_icon_state_input.frame_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_load_icon_state",
+      "godot_symbol": "source_item_load_icon_state_input.frame_time",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.loadIcon()",
+      "java_expr": "                int frame = (int)(Time.globalTime / frameTime) % regions.length;",
+      "rule": "Seconds per frame in the update callback divisor.",
+      "tests": [
+        "test_c08_item_load_icon_registration",
+        "test_all_c08_item_load_icon_input_evidence_is_exact",
+        "test_item_load_icon_state",
+        "test_reference_graph_and_actual_c08_item_load_icon"
+      ],
+      "runtime_proof": "/root/C08ItemLoadIconProof"
+    },
+    "source_item_load_icon_state_input.global_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_load_icon_state",
+      "godot_symbol": "source_item_load_icon_state_input.global_time",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.loadIcon()",
+      "java_expr": "                int frame = (int)(Time.globalTime / frameTime) % regions.length;",
+      "rule": "Time.globalTime precomputed; GD never reads a live clock.",
+      "tests": [
+        "test_c08_item_load_icon_registration",
+        "test_all_c08_item_load_icon_input_evidence_is_exact",
+        "test_item_load_icon_state",
+        "test_reference_graph_and_actual_c08_item_load_icon"
+      ],
+      "runtime_proof": "/root/C08ItemLoadIconProof"
+    },
+    "source_item_load_icon_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_load_icon_state",
+      "godot_symbol": "source_item_load_icon_state_result.ops",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.loadIcon()",
+      "java_expr": "        super.loadIcon();",
+      "rule": "Descriptor ops in Java order: super leg, atlas finds, icon copies, update registration.",
+      "tests": [
+        "test_c08_item_load_icon_registration",
+        "test_all_c08_item_load_icon_input_evidence_is_exact",
+        "test_item_load_icon_state",
+        "test_reference_graph_and_actual_c08_item_load_icon"
+      ],
+      "runtime_proof": "/root/C08ItemLoadIconProof"
+    },
+    "source_item_load_icon_state_result.regions": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_load_icon_state",
+      "godot_symbol": "source_item_load_icon_state_result.regions",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.loadIcon()",
+      "java_expr": "            TextureRegion[] regions = new TextureRegion[frames * (transitionFrames + 1)];",
+      "rule": "Region names in array order; empty when frames is not positive.",
+      "tests": [
+        "test_c08_item_load_icon_registration",
+        "test_all_c08_item_load_icon_input_evidence_is_exact",
+        "test_item_load_icon_state",
+        "test_reference_graph_and_actual_c08_item_load_icon"
+      ],
+      "runtime_proof": "/root/C08ItemLoadIconProof"
+    },
+    "source_item_load_icon_state_result.regions_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_load_icon_state",
+      "godot_symbol": "source_item_load_icon_state_result.regions_length",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.loadIcon()",
+      "java_expr": "            TextureRegion[] regions = new TextureRegion[frames * (transitionFrames + 1)];",
+      "rule": "frames * (transitionFrames + 1), negative on the throw leg.",
+      "tests": [
+        "test_c08_item_load_icon_registration",
+        "test_all_c08_item_load_icon_input_evidence_is_exact",
+        "test_item_load_icon_state",
+        "test_reference_graph_and_actual_c08_item_load_icon"
+      ],
+      "runtime_proof": "/root/C08ItemLoadIconProof"
+    },
+    "source_item_load_icon_state_result.frame": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_load_icon_state",
+      "godot_symbol": "source_item_load_icon_state_result.frame",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.loadIcon()",
+      "java_expr": "                int frame = (int)(Time.globalTime / frameTime) % regions.length;",
+      "rule": "Callback frame pick, null when no regions exist.",
+      "tests": [
+        "test_c08_item_load_icon_registration",
+        "test_all_c08_item_load_icon_input_evidence_is_exact",
+        "test_item_load_icon_state",
+        "test_reference_graph_and_actual_c08_item_load_icon"
+      ],
+      "runtime_proof": "/root/C08ItemLoadIconProof"
+    },
+    "source_item_load_icon_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_load_icon_state",
+      "godot_symbol": "source_item_load_icon_state_result.throws",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.loadIcon()",
+      "java_expr": "            TextureRegion[] regions = new TextureRegion[frames * (transitionFrames + 1)];",
+      "rule": "NegativeArraySizeException when the computed length is negative, else null.",
+      "tests": [
+        "test_c08_item_load_icon_registration",
+        "test_all_c08_item_load_icon_input_evidence_is_exact",
+        "test_item_load_icon_state",
+        "test_reference_graph_and_actual_c08_item_load_icon"
+      ],
+      "runtime_proof": "/root/C08ItemLoadIconProof"
+    },
+    "source_item_create_icons_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_create_icons_state",
+      "godot_symbol": "source_item_create_icons_state_input.name",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.createIcons(MultiPacker)",
+      "java_expr": "    public void createIcons(MultiPacker packer){",
+      "rule": "Content name; frame pixmaps are name+i, transitions name-tIndex.",
+      "tests": [
+        "test_c08_item_create_icons_registration",
+        "test_all_c08_item_create_icons_input_evidence_is_exact",
+        "test_item_create_icons_state",
+        "test_reference_graph_and_actual_c08_item_create_icons"
+      ],
+      "runtime_proof": "/root/C08ItemCreateIconsProof"
+    },
+    "source_item_create_icons_state_input.frames": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_create_icons_state",
+      "godot_symbol": "source_item_create_icons_state_input.frames",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.createIcons(MultiPacker)",
+      "java_expr": "        if(frames > 0 && transitionFrames > 0){",
+      "rule": "Animation frame count; both counts must be positive.",
+      "tests": [
+        "test_c08_item_create_icons_registration",
+        "test_all_c08_item_create_icons_input_evidence_is_exact",
+        "test_item_create_icons_state",
+        "test_reference_graph_and_actual_c08_item_create_icons"
+      ],
+      "runtime_proof": "/root/C08ItemCreateIconsProof"
+    },
+    "source_item_create_icons_state_input.transition_frames": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_create_icons_state",
+      "godot_symbol": "source_item_create_icons_state_input.transition_frames",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.createIcons(MultiPacker)",
+      "java_expr": "        if(frames > 0 && transitionFrames > 0){",
+      "rule": "Transition frames blended between consecutive frames.",
+      "tests": [
+        "test_c08_item_create_icons_registration",
+        "test_all_c08_item_create_icons_input_evidence_is_exact",
+        "test_item_create_icons_state",
+        "test_reference_graph_and_actual_c08_item_create_icons"
+      ],
+      "runtime_proof": "/root/C08ItemCreateIconsProof"
+    },
+    "source_item_create_icons_state_input.pixmaps": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_create_icons_state",
+      "godot_symbol": "source_item_create_icons_state_input.pixmaps",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.createIcons(MultiPacker)",
+      "java_expr": "                pixmaps[i] = packer.get(name + (i + 1));",
+      "rule": "Precomputed packer.get results per frame, identity preserved into blend ops.",
+      "tests": [
+        "test_c08_item_create_icons_registration",
+        "test_all_c08_item_create_icons_input_evidence_is_exact",
+        "test_item_create_icons_state",
+        "test_reference_graph_and_actual_c08_item_create_icons"
+      ],
+      "runtime_proof": "/root/C08ItemCreateIconsProof"
+    },
+    "source_item_create_icons_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_create_icons_state",
+      "godot_symbol": "source_item_create_icons_state_result.ops",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.createIcons(MultiPacker)",
+      "java_expr": "        super.createIcons(packer);",
+      "rule": "Descriptor ops: super leg, all packer gets, then blend/add/dispose per transition.",
+      "tests": [
+        "test_c08_item_create_icons_registration",
+        "test_all_c08_item_create_icons_input_evidence_is_exact",
+        "test_item_create_icons_state",
+        "test_reference_graph_and_actual_c08_item_create_icons"
+      ],
+      "runtime_proof": "/root/C08ItemCreateIconsProof"
+    },
+    "source_item_create_icons_state_result.transitions": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_create_icons_state",
+      "godot_symbol": "source_item_create_icons_state_result.transitions",
+      "java_source": "core/src/mindustry/type/Item.java",
+      "java_method": "Item.createIcons(MultiPacker)",
+      "java_expr": "                    Pixmap res = Pixmaps.blend(pixmaps[i], pixmaps[(i + 1) % frames], f);",
+      "rule": "One entry per transition with index, fraction, from/to pixmaps and region name.",
+      "tests": [
+        "test_c08_item_create_icons_registration",
+        "test_all_c08_item_create_icons_input_evidence_is_exact",
+        "test_item_create_icons_state",
+        "test_reference_graph_and_actual_c08_item_create_icons"
+      ],
+      "runtime_proof": "/root/C08ItemCreateIconsProof"
+    },
+    "source_unlockable_content_load_icon_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_load_icon_state",
+      "godot_symbol": "source_unlockable_content_load_icon_state_input.name",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.loadIcon()",
+      "java_expr": "    public void loadIcon(){",
+      "rule": "Content name used in every fallback candidate.",
+      "tests": [
+        "test_c08_unlockable_content_load_icon_registration",
+        "test_all_c08_unlockable_content_load_icon_input_evidence_is_exact",
+        "test_unlockable_content_load_icon_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_load_icon"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentLoadIconProof"
+    },
+    "source_unlockable_content_load_icon_state_input.content_type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_load_icon_state",
+      "godot_symbol": "source_unlockable_content_load_icon_state_input.content_type_name",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.loadIcon()",
+      "java_expr": "            Core.atlas.find(getContentType().name() + \"-\" + name + \"-full\",",
+      "rule": "getContentType().name() precomputed.",
+      "tests": [
+        "test_c08_unlockable_content_load_icon_registration",
+        "test_all_c08_unlockable_content_load_icon_input_evidence_is_exact",
+        "test_unlockable_content_load_icon_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_load_icon"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentLoadIconProof"
+    },
+    "source_unlockable_content_load_icon_state_input.full_override": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_load_icon_state",
+      "godot_symbol": "source_unlockable_content_load_icon_state_input.full_override",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.loadIcon()",
+      "java_expr": "            Core.atlas.find(fullOverride == null ? \"\" : fullOverride,",
+      "rule": "fullOverride field, null becomes the empty-string candidate.",
+      "tests": [
+        "test_c08_unlockable_content_load_icon_registration",
+        "test_all_c08_unlockable_content_load_icon_input_evidence_is_exact",
+        "test_unlockable_content_load_icon_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_load_icon"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentLoadIconProof"
+    },
+    "source_unlockable_content_load_icon_state_input.atlas": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_load_icon_state",
+      "godot_symbol": "source_unlockable_content_load_icon_state_input.atlas",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.loadIcon()",
+      "java_expr": "            Core.atlas.find(name,",
+      "rule": "Atlas presence map: region name to region descriptor.",
+      "tests": [
+        "test_c08_unlockable_content_load_icon_registration",
+        "test_all_c08_unlockable_content_load_icon_input_evidence_is_exact",
+        "test_unlockable_content_load_icon_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_load_icon"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentLoadIconProof"
+    },
+    "source_unlockable_content_load_icon_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_load_icon_state",
+      "godot_symbol": "source_unlockable_content_load_icon_state_result.ops",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.loadIcon()",
+      "java_expr": "            Core.atlas.find(name + \"1\"))))));",
+      "rule": "Atlas find ops in Java evaluation order, innermost candidate first, ui find last.",
+      "tests": [
+        "test_c08_unlockable_content_load_icon_registration",
+        "test_all_c08_unlockable_content_load_icon_input_evidence_is_exact",
+        "test_unlockable_content_load_icon_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_load_icon"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentLoadIconProof"
+    },
+    "source_unlockable_content_load_icon_state_result.full_icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_load_icon_state",
+      "godot_symbol": "source_unlockable_content_load_icon_state_result.full_icon",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.loadIcon()",
+      "java_expr": "        fullIcon =",
+      "rule": "First present candidate from the outermost fallback inward, null when none present.",
+      "tests": [
+        "test_c08_unlockable_content_load_icon_registration",
+        "test_all_c08_unlockable_content_load_icon_input_evidence_is_exact",
+        "test_unlockable_content_load_icon_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_load_icon"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentLoadIconProof"
+    },
+    "source_unlockable_content_load_icon_state_result.ui_icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_load_icon_state",
+      "godot_symbol": "source_unlockable_content_load_icon_state_result.ui_icon",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.loadIcon()",
+      "java_expr": "        uiIcon = Core.atlas.find(getContentType().name() + \"-\" + name + \"-ui\", fullIcon);",
+      "rule": "The -ui region when present, else the full icon itself.",
+      "tests": [
+        "test_c08_unlockable_content_load_icon_registration",
+        "test_all_c08_unlockable_content_load_icon_input_evidence_is_exact",
+        "test_unlockable_content_load_icon_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_load_icon"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentLoadIconProof"
+    },
+    "source_unlockable_content_make_outline_page_state_input.page": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state",
+      "godot_symbol": "source_unlockable_content_make_outline_page_state_input.page",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(PageType,MultiPacker,TextureRegion,boolean,Color,int)",
+      "java_expr": "    protected void makeOutline(PageType page, MultiPacker packer, TextureRegion region, boolean makeNew, Color outlineColor, int outlineRadius){",
+      "rule": "PageType name the outlined pixmap is added to.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_page_registration",
+        "test_all_c08_unlockable_content_make_outline_page_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_page_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_page"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlinePageProof"
+    },
+    "source_unlockable_content_make_outline_page_state_input.region": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state",
+      "godot_symbol": "source_unlockable_content_make_outline_page_state_input.region",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(PageType,MultiPacker,TextureRegion,boolean,Color,int)",
+      "java_expr": "        if(region instanceof AtlasRegion at && region.found()){",
+      "rule": "Region descriptor: is_atlas_region, found, name.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_page_registration",
+        "test_all_c08_unlockable_content_make_outline_page_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_page_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_page"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlinePageProof"
+    },
+    "source_unlockable_content_make_outline_page_state_input.make_new": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state",
+      "godot_symbol": "source_unlockable_content_make_outline_page_state_input.make_new",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(PageType,MultiPacker,TextureRegion,boolean,Color,int)",
+      "java_expr": "            if(!makeNew || !packer.has(name + \"-outline\")){",
+      "rule": "Whether a separate -outline region is created.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_page_registration",
+        "test_all_c08_unlockable_content_make_outline_page_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_page_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_page"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlinePageProof"
+    },
+    "source_unlockable_content_make_outline_page_state_input.outline_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state",
+      "godot_symbol": "source_unlockable_content_make_outline_page_state_input.outline_color",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(PageType,MultiPacker,TextureRegion,boolean,Color,int)",
+      "java_expr": "                    var result = Pixmaps.outline(base, outlineColor, outlineRadius);",
+      "rule": "Outline color descriptor, identity into the outline op.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_page_registration",
+        "test_all_c08_unlockable_content_make_outline_page_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_page_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_page"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlinePageProof"
+    },
+    "source_unlockable_content_make_outline_page_state_input.outline_radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state",
+      "godot_symbol": "source_unlockable_content_make_outline_page_state_input.outline_radius",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(PageType,MultiPacker,TextureRegion,boolean,Color,int)",
+      "java_expr": "                    var result = Pixmaps.outline(base, outlineColor, outlineRadius);",
+      "rule": "Outline radius passed to Pixmaps.outline.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_page_registration",
+        "test_all_c08_unlockable_content_make_outline_page_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_page_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_page"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlinePageProof"
+    },
+    "source_unlockable_content_make_outline_page_state_input.packer_has_outline": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state",
+      "godot_symbol": "source_unlockable_content_make_outline_page_state_input.packer_has_outline",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(PageType,MultiPacker,TextureRegion,boolean,Color,int)",
+      "java_expr": "            if(!makeNew || !packer.has(name + \"-outline\")){",
+      "rule": "packer.has(name + \"-outline\") precomputed; only consulted when make_new.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_page_registration",
+        "test_all_c08_unlockable_content_make_outline_page_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_page_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_page"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlinePageProof"
+    },
+    "source_unlockable_content_make_outline_page_state_input.register_outlined": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state",
+      "godot_symbol": "source_unlockable_content_make_outline_page_state_input.register_outlined",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(PageType,MultiPacker,TextureRegion,boolean,Color,int)",
+      "java_expr": "                if(packer.registerOutlined(regName)){",
+      "rule": "packer.registerOutlined(regName) precomputed result.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_page_registration",
+        "test_all_c08_unlockable_content_make_outline_page_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_page_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_page"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlinePageProof"
+    },
+    "source_unlockable_content_make_outline_page_state_input.base": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state",
+      "godot_symbol": "source_unlockable_content_make_outline_page_state_input.base",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(PageType,MultiPacker,TextureRegion,boolean,Color,int)",
+      "java_expr": "                    PixmapRegion base = packer.get(region);",
+      "rule": "packer.get(region) precomputed pixmap descriptor.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_page_registration",
+        "test_all_c08_unlockable_content_make_outline_page_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_page_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_page"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlinePageProof"
+    },
+    "source_unlockable_content_make_outline_page_state_input.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state",
+      "godot_symbol": "source_unlockable_content_make_outline_page_state_input.result",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(PageType,MultiPacker,TextureRegion,boolean,Color,int)",
+      "java_expr": "                    var result = Pixmaps.outline(base, outlineColor, outlineRadius);",
+      "rule": "Pixmaps.outline precomputed result descriptor.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_page_registration",
+        "test_all_c08_unlockable_content_make_outline_page_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_page_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_page"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlinePageProof"
+    },
+    "source_unlockable_content_make_outline_page_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state",
+      "godot_symbol": "source_unlockable_content_make_outline_page_state_result.ops",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(PageType,MultiPacker,TextureRegion,boolean,Color,int)",
+      "java_expr": "                if(packer.registerOutlined(regName)){",
+      "rule": "Descriptor ops in Java order; empty when any guard fails.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_page_registration",
+        "test_all_c08_unlockable_content_make_outline_page_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_page_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_page"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlinePageProof"
+    },
+    "source_unlockable_content_make_outline_page_state_result.reg_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state",
+      "godot_symbol": "source_unlockable_content_make_outline_page_state_result.reg_name",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(PageType,MultiPacker,TextureRegion,boolean,Color,int)",
+      "java_expr": "                String regName = name + (makeNew ? \"-outline\" : \"\");",
+      "rule": "Region name registered, null when the outer guards fail.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_page_registration",
+        "test_all_c08_unlockable_content_make_outline_page_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_page_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_page"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlinePageProof"
+    },
+    "source_unlockable_content_make_outline_page_state_result.outlined": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state",
+      "godot_symbol": "source_unlockable_content_make_outline_page_state_result.outlined",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(PageType,MultiPacker,TextureRegion,boolean,Color,int)",
+      "java_expr": "                    packer.add(page, regName, result);",
+      "rule": "True only when the outline was generated and added.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_page_registration",
+        "test_all_c08_unlockable_content_make_outline_page_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_page_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_page"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlinePageProof"
+    },
+    "source_unlockable_content_make_outline_page_state_result.has_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state",
+      "godot_symbol": "source_unlockable_content_make_outline_page_state_result.has_checked",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(PageType,MultiPacker,TextureRegion,boolean,Color,int)",
+      "java_expr": "            if(!makeNew || !packer.has(name + \"-outline\")){",
+      "rule": "True only when packer.has was actually consulted (short-circuit pin).",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_page_registration",
+        "test_all_c08_unlockable_content_make_outline_page_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_page_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_page"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlinePageProof"
+    },
+    "source_unlockable_content_make_outline_named_state_input.region": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state",
+      "godot_symbol": "source_unlockable_content_make_outline_named_state_input.region",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color,int)",
+      "java_expr": "        if(region.found() && packer.registerOutlined(name)){",
+      "rule": "Region descriptor: found flag (no AtlasRegion test in this overload).",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_named_registration",
+        "test_all_c08_unlockable_content_make_outline_named_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_named_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_named"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineNamedProof"
+    },
+    "source_unlockable_content_make_outline_named_state_input.outline_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state",
+      "godot_symbol": "source_unlockable_content_make_outline_named_state_input.outline_name",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color,int)",
+      "java_expr": "    protected void makeOutline(MultiPacker packer, TextureRegion region, String name, Color outlineColor, int outlineRadius){",
+      "rule": "Explicit outlined region name.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_named_registration",
+        "test_all_c08_unlockable_content_make_outline_named_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_named_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_named"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineNamedProof"
+    },
+    "source_unlockable_content_make_outline_named_state_input.outline_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state",
+      "godot_symbol": "source_unlockable_content_make_outline_named_state_input.outline_color",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color,int)",
+      "java_expr": "            var result = Pixmaps.outline(base, outlineColor, outlineRadius);",
+      "rule": "Outline color descriptor, identity into the outline op.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_named_registration",
+        "test_all_c08_unlockable_content_make_outline_named_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_named_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_named"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineNamedProof"
+    },
+    "source_unlockable_content_make_outline_named_state_input.outline_radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state",
+      "godot_symbol": "source_unlockable_content_make_outline_named_state_input.outline_radius",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color,int)",
+      "java_expr": "            var result = Pixmaps.outline(base, outlineColor, outlineRadius);",
+      "rule": "Outline radius passed to Pixmaps.outline.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_named_registration",
+        "test_all_c08_unlockable_content_make_outline_named_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_named_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_named"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineNamedProof"
+    },
+    "source_unlockable_content_make_outline_named_state_input.register_outlined": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state",
+      "godot_symbol": "source_unlockable_content_make_outline_named_state_input.register_outlined",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color,int)",
+      "java_expr": "        if(region.found() && packer.registerOutlined(name)){",
+      "rule": "packer.registerOutlined(name) precomputed; not consulted when not found.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_named_registration",
+        "test_all_c08_unlockable_content_make_outline_named_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_named_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_named"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineNamedProof"
+    },
+    "source_unlockable_content_make_outline_named_state_input.base": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state",
+      "godot_symbol": "source_unlockable_content_make_outline_named_state_input.base",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color,int)",
+      "java_expr": "            PixmapRegion base = packer.get(region);",
+      "rule": "packer.get(region) precomputed pixmap descriptor.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_named_registration",
+        "test_all_c08_unlockable_content_make_outline_named_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_named_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_named"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineNamedProof"
+    },
+    "source_unlockable_content_make_outline_named_state_input.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state",
+      "godot_symbol": "source_unlockable_content_make_outline_named_state_input.result",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color,int)",
+      "java_expr": "            var result = Pixmaps.outline(base, outlineColor, outlineRadius);",
+      "rule": "Pixmaps.outline precomputed result descriptor.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_named_registration",
+        "test_all_c08_unlockable_content_make_outline_named_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_named_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_named"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineNamedProof"
+    },
+    "source_unlockable_content_make_outline_named_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state",
+      "godot_symbol": "source_unlockable_content_make_outline_named_state_result.ops",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color,int)",
+      "java_expr": "        if(region.found() && packer.registerOutlined(name)){",
+      "rule": "Descriptor ops in Java order; empty when either guard fails.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_named_registration",
+        "test_all_c08_unlockable_content_make_outline_named_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_named_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_named"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineNamedProof"
+    },
+    "source_unlockable_content_make_outline_named_state_result.outlined": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state",
+      "godot_symbol": "source_unlockable_content_make_outline_named_state_result.outlined",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color,int)",
+      "java_expr": "            packer.add(PageType.main, name, result);",
+      "rule": "True only when the outline was generated and added.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_named_registration",
+        "test_all_c08_unlockable_content_make_outline_named_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_named_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_named"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineNamedProof"
+    },
+    "source_unlockable_content_make_outline_named_state_result.register_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state",
+      "godot_symbol": "source_unlockable_content_make_outline_named_state_result.register_called",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color,int)",
+      "java_expr": "        if(region.found() && packer.registerOutlined(name)){",
+      "rule": "True only when registerOutlined was actually consulted (short-circuit pin).",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_named_registration",
+        "test_all_c08_unlockable_content_make_outline_named_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_named_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_named"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineNamedProof"
+    },
+    "source_unlockable_content_make_outline_delegate_state_input.region": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state",
+      "godot_symbol": "source_unlockable_content_make_outline_delegate_state_input.region",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color)",
+      "java_expr": "        makeOutline(packer, region, name, outlineColor, 4);",
+      "rule": "Region descriptor forwarded to the named overload.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_delegate_registration",
+        "test_all_c08_unlockable_content_make_outline_delegate_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_delegate_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_delegate"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineDelegateProof"
+    },
+    "source_unlockable_content_make_outline_delegate_state_input.outline_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state",
+      "godot_symbol": "source_unlockable_content_make_outline_delegate_state_input.outline_name",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color)",
+      "java_expr": "    protected void makeOutline(MultiPacker packer, TextureRegion region, String name, Color outlineColor){",
+      "rule": "Explicit outlined region name, forwarded unchanged.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_delegate_registration",
+        "test_all_c08_unlockable_content_make_outline_delegate_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_delegate_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_delegate"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineDelegateProof"
+    },
+    "source_unlockable_content_make_outline_delegate_state_input.outline_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state",
+      "godot_symbol": "source_unlockable_content_make_outline_delegate_state_input.outline_color",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color)",
+      "java_expr": "        makeOutline(packer, region, name, outlineColor, 4);",
+      "rule": "Outline color descriptor, forwarded by identity.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_delegate_registration",
+        "test_all_c08_unlockable_content_make_outline_delegate_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_delegate_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_delegate"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineDelegateProof"
+    },
+    "source_unlockable_content_make_outline_delegate_state_input.register_outlined": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state",
+      "godot_symbol": "source_unlockable_content_make_outline_delegate_state_input.register_outlined",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color)",
+      "java_expr": "        makeOutline(packer, region, name, outlineColor, 4);",
+      "rule": "Named-overload registerOutlined precomputed result.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_delegate_registration",
+        "test_all_c08_unlockable_content_make_outline_delegate_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_delegate_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_delegate"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineDelegateProof"
+    },
+    "source_unlockable_content_make_outline_delegate_state_input.base": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state",
+      "godot_symbol": "source_unlockable_content_make_outline_delegate_state_input.base",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color)",
+      "java_expr": "        makeOutline(packer, region, name, outlineColor, 4);",
+      "rule": "Named-overload packer.get precomputed pixmap descriptor.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_delegate_registration",
+        "test_all_c08_unlockable_content_make_outline_delegate_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_delegate_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_delegate"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineDelegateProof"
+    },
+    "source_unlockable_content_make_outline_delegate_state_input.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state",
+      "godot_symbol": "source_unlockable_content_make_outline_delegate_state_input.result",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color)",
+      "java_expr": "        makeOutline(packer, region, name, outlineColor, 4);",
+      "rule": "Named-overload Pixmaps.outline precomputed result descriptor.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_delegate_registration",
+        "test_all_c08_unlockable_content_make_outline_delegate_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_delegate_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_delegate"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineDelegateProof"
+    },
+    "source_unlockable_content_make_outline_delegate_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state",
+      "godot_symbol": "source_unlockable_content_make_outline_delegate_state_result.ops",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color)",
+      "java_expr": "        makeOutline(packer, region, name, outlineColor, 4);",
+      "rule": "Delegate op first, then the named overload descriptor ops.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_delegate_registration",
+        "test_all_c08_unlockable_content_make_outline_delegate_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_delegate_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_delegate"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineDelegateProof"
+    },
+    "source_unlockable_content_make_outline_delegate_state_result.outlined": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state",
+      "godot_symbol": "source_unlockable_content_make_outline_delegate_state_result.outlined",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color)",
+      "java_expr": "        makeOutline(packer, region, name, outlineColor, 4);",
+      "rule": "Named overload outlined result.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_delegate_registration",
+        "test_all_c08_unlockable_content_make_outline_delegate_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_delegate_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_delegate"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineDelegateProof"
+    },
+    "source_unlockable_content_make_outline_delegate_state_result.register_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state",
+      "godot_symbol": "source_unlockable_content_make_outline_delegate_state_result.register_called",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color)",
+      "java_expr": "        makeOutline(packer, region, name, outlineColor, 4);",
+      "rule": "Named overload register_called result.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_delegate_registration",
+        "test_all_c08_unlockable_content_make_outline_delegate_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_delegate_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_delegate"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineDelegateProof"
+    },
+    "source_unlockable_content_make_outline_delegate_state_result.outline_radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state",
+      "godot_symbol": "source_unlockable_content_make_outline_delegate_state_result.outline_radius",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color)",
+      "java_expr": "        makeOutline(packer, region, name, outlineColor, 4);",
+      "rule": "Always 4, the hard-coded delegate radius.",
+      "tests": [
+        "test_c08_unlockable_content_make_outline_delegate_registration",
+        "test_all_c08_unlockable_content_make_outline_delegate_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_delegate_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_delegate"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineDelegateProof"
     }
   },
   "version": 1

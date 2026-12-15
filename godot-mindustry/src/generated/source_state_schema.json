@@ -364096,6 +364096,674 @@
       },
       "runtime_proof": "/root/C08UnitTypeCreateIconsProof",
       "rule": "Source-backed UnitType.createIcons(MultiPacker) state."
+    },
+    "source_item_load_icon_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_load_icon_state",
+      "source_slice": "N2801",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "    public void loadIcon(){",
+          "rule": "Content name; region names are name+i and name-tIndex.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_load_icon_state"
+          ]
+        },
+        "frames": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        if(frames > 0){",
+          "rule": "Animation frame count; the whole leg is skipped when not positive.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_load_icon_state"
+          ]
+        },
+        "transition_frames": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "            if(transitionFrames <= 0){",
+          "rule": "Transition frames between animation frames; non-positive takes the plain branch.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_load_icon_state"
+          ]
+        },
+        "frame_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "                int frame = (int)(Time.globalTime / frameTime) % regions.length;",
+          "rule": "Seconds per frame in the update callback divisor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_load_icon_state"
+          ]
+        },
+        "global_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "                int frame = (int)(Time.globalTime / frameTime) % regions.length;",
+          "rule": "Time.globalTime precomputed; GD never reads a live clock.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_load_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemLoadIconProof",
+      "rule": "Source-backed Item.loadIcon() state."
+    },
+    "source_item_load_icon_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_load_icon_state",
+      "source_slice": "N2801",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        super.loadIcon();",
+          "rule": "Descriptor ops in Java order: super leg, atlas finds, icon copies, update registration.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_load_icon_state"
+          ]
+        },
+        "regions": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "            TextureRegion[] regions = new TextureRegion[frames * (transitionFrames + 1)];",
+          "rule": "Region names in array order; empty when frames is not positive.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_load_icon_state"
+          ]
+        },
+        "regions_length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "            TextureRegion[] regions = new TextureRegion[frames * (transitionFrames + 1)];",
+          "rule": "frames * (transitionFrames + 1), negative on the throw leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_load_icon_state"
+          ]
+        },
+        "frame": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "                int frame = (int)(Time.globalTime / frameTime) % regions.length;",
+          "rule": "Callback frame pick, null when no regions exist.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_load_icon_state"
+          ]
+        },
+        "throws": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "            TextureRegion[] regions = new TextureRegion[frames * (transitionFrames + 1)];",
+          "rule": "NegativeArraySizeException when the computed length is negative, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_load_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemLoadIconProof",
+      "rule": "Source-backed Item.loadIcon() state."
+    },
+    "source_item_create_icons_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_create_icons_state",
+      "source_slice": "N2801",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "    public void createIcons(MultiPacker packer){",
+          "rule": "Content name; frame pixmaps are name+i, transitions name-tIndex.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_create_icons_state"
+          ]
+        },
+        "frames": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        if(frames > 0 && transitionFrames > 0){",
+          "rule": "Animation frame count; both counts must be positive.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_create_icons_state"
+          ]
+        },
+        "transition_frames": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        if(frames > 0 && transitionFrames > 0){",
+          "rule": "Transition frames blended between consecutive frames.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_create_icons_state"
+          ]
+        },
+        "pixmaps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "                pixmaps[i] = packer.get(name + (i + 1));",
+          "rule": "Precomputed packer.get results per frame, identity preserved into blend ops.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_create_icons_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemCreateIconsProof",
+      "rule": "Source-backed Item.createIcons(MultiPacker) state."
+    },
+    "source_item_create_icons_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_item_create_icons_state",
+      "source_slice": "N2801",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "        super.createIcons(packer);",
+          "rule": "Descriptor ops: super leg, all packer gets, then blend/add/dispose per transition.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_create_icons_state"
+          ]
+        },
+        "transitions": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Item.java",
+          "java_expr": "                    Pixmap res = Pixmaps.blend(pixmaps[i], pixmaps[(i + 1) % frames], f);",
+          "rule": "One entry per transition with index, fraction, from/to pixmaps and region name.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_item_create_icons_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemCreateIconsProof",
+      "rule": "Source-backed Item.createIcons(MultiPacker) state."
+    },
+    "source_unlockable_content_load_icon_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_load_icon_state",
+      "source_slice": "N2801",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    public void loadIcon(){",
+          "rule": "Content name used in every fallback candidate.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_load_icon_state"
+          ]
+        },
+        "content_type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            Core.atlas.find(getContentType().name() + \"-\" + name + \"-full\",",
+          "rule": "getContentType().name() precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_load_icon_state"
+          ]
+        },
+        "full_override": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            Core.atlas.find(fullOverride == null ? \"\" : fullOverride,",
+          "rule": "fullOverride field, null becomes the empty-string candidate.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_load_icon_state"
+          ]
+        },
+        "atlas": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            Core.atlas.find(name,",
+          "rule": "Atlas presence map: region name to region descriptor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_load_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentLoadIconProof",
+      "rule": "Source-backed UnlockableContent.loadIcon() state."
+    },
+    "source_unlockable_content_load_icon_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_load_icon_state",
+      "source_slice": "N2801",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            Core.atlas.find(name + \"1\"))))));",
+          "rule": "Atlas find ops in Java evaluation order, innermost candidate first, ui find last.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_load_icon_state"
+          ]
+        },
+        "full_icon": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        fullIcon =",
+          "rule": "First present candidate from the outermost fallback inward, null when none present.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_load_icon_state"
+          ]
+        },
+        "ui_icon": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        uiIcon = Core.atlas.find(getContentType().name() + \"-\" + name + \"-ui\", fullIcon);",
+          "rule": "The -ui region when present, else the full icon itself.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_load_icon_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentLoadIconProof",
+      "rule": "Source-backed UnlockableContent.loadIcon() state."
+    },
+    "source_unlockable_content_make_outline_page_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state",
+      "source_slice": "N2801",
+      "keys": {
+        "page": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    protected void makeOutline(PageType page, MultiPacker packer, TextureRegion region, boolean makeNew, Color outlineColor, int outlineRadius){",
+          "rule": "PageType name the outlined pixmap is added to.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state"
+          ]
+        },
+        "region": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        if(region instanceof AtlasRegion at && region.found()){",
+          "rule": "Region descriptor: is_atlas_region, found, name.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state"
+          ]
+        },
+        "make_new": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            if(!makeNew || !packer.has(name + \"-outline\")){",
+          "rule": "Whether a separate -outline region is created.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state"
+          ]
+        },
+        "outline_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "                    var result = Pixmaps.outline(base, outlineColor, outlineRadius);",
+          "rule": "Outline color descriptor, identity into the outline op.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state"
+          ]
+        },
+        "outline_radius": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "                    var result = Pixmaps.outline(base, outlineColor, outlineRadius);",
+          "rule": "Outline radius passed to Pixmaps.outline.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state"
+          ]
+        },
+        "packer_has_outline": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            if(!makeNew || !packer.has(name + \"-outline\")){",
+          "rule": "packer.has(name + \"-outline\") precomputed; only consulted when make_new.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state"
+          ]
+        },
+        "register_outlined": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "                if(packer.registerOutlined(regName)){",
+          "rule": "packer.registerOutlined(regName) precomputed result.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state"
+          ]
+        },
+        "base": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "                    PixmapRegion base = packer.get(region);",
+          "rule": "packer.get(region) precomputed pixmap descriptor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "                    var result = Pixmaps.outline(base, outlineColor, outlineRadius);",
+          "rule": "Pixmaps.outline precomputed result descriptor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlinePageProof",
+      "rule": "Source-backed UnlockableContent.makeOutline(PageType,MultiPacker,TextureRegion,boolean,Color,int) state."
+    },
+    "source_unlockable_content_make_outline_page_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state",
+      "source_slice": "N2801",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "                if(packer.registerOutlined(regName)){",
+          "rule": "Descriptor ops in Java order; empty when any guard fails.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state"
+          ]
+        },
+        "reg_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "                String regName = name + (makeNew ? \"-outline\" : \"\");",
+          "rule": "Region name registered, null when the outer guards fail.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state"
+          ]
+        },
+        "outlined": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "                    packer.add(page, regName, result);",
+          "rule": "True only when the outline was generated and added.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state"
+          ]
+        },
+        "has_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            if(!makeNew || !packer.has(name + \"-outline\")){",
+          "rule": "True only when packer.has was actually consulted (short-circuit pin).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlinePageProof",
+      "rule": "Source-backed UnlockableContent.makeOutline(PageType,MultiPacker,TextureRegion,boolean,Color,int) state."
+    },
+    "source_unlockable_content_make_outline_named_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state",
+      "source_slice": "N2801",
+      "keys": {
+        "region": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        if(region.found() && packer.registerOutlined(name)){",
+          "rule": "Region descriptor: found flag (no AtlasRegion test in this overload).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state"
+          ]
+        },
+        "outline_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    protected void makeOutline(MultiPacker packer, TextureRegion region, String name, Color outlineColor, int outlineRadius){",
+          "rule": "Explicit outlined region name.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state"
+          ]
+        },
+        "outline_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            var result = Pixmaps.outline(base, outlineColor, outlineRadius);",
+          "rule": "Outline color descriptor, identity into the outline op.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state"
+          ]
+        },
+        "outline_radius": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            var result = Pixmaps.outline(base, outlineColor, outlineRadius);",
+          "rule": "Outline radius passed to Pixmaps.outline.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state"
+          ]
+        },
+        "register_outlined": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        if(region.found() && packer.registerOutlined(name)){",
+          "rule": "packer.registerOutlined(name) precomputed; not consulted when not found.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state"
+          ]
+        },
+        "base": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            PixmapRegion base = packer.get(region);",
+          "rule": "packer.get(region) precomputed pixmap descriptor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            var result = Pixmaps.outline(base, outlineColor, outlineRadius);",
+          "rule": "Pixmaps.outline precomputed result descriptor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineNamedProof",
+      "rule": "Source-backed UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color,int) state."
+    },
+    "source_unlockable_content_make_outline_named_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state",
+      "source_slice": "N2801",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        if(region.found() && packer.registerOutlined(name)){",
+          "rule": "Descriptor ops in Java order; empty when either guard fails.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state"
+          ]
+        },
+        "outlined": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "            packer.add(PageType.main, name, result);",
+          "rule": "True only when the outline was generated and added.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state"
+          ]
+        },
+        "register_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        if(region.found() && packer.registerOutlined(name)){",
+          "rule": "True only when registerOutlined was actually consulted (short-circuit pin).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineNamedProof",
+      "rule": "Source-backed UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color,int) state."
+    },
+    "source_unlockable_content_make_outline_delegate_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state",
+      "source_slice": "N2801",
+      "keys": {
+        "region": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        makeOutline(packer, region, name, outlineColor, 4);",
+          "rule": "Region descriptor forwarded to the named overload.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state"
+          ]
+        },
+        "outline_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    protected void makeOutline(MultiPacker packer, TextureRegion region, String name, Color outlineColor){",
+          "rule": "Explicit outlined region name, forwarded unchanged.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state"
+          ]
+        },
+        "outline_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        makeOutline(packer, region, name, outlineColor, 4);",
+          "rule": "Outline color descriptor, forwarded by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state"
+          ]
+        },
+        "register_outlined": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        makeOutline(packer, region, name, outlineColor, 4);",
+          "rule": "Named-overload registerOutlined precomputed result.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state"
+          ]
+        },
+        "base": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        makeOutline(packer, region, name, outlineColor, 4);",
+          "rule": "Named-overload packer.get precomputed pixmap descriptor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        makeOutline(packer, region, name, outlineColor, 4);",
+          "rule": "Named-overload Pixmaps.outline precomputed result descriptor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineDelegateProof",
+      "rule": "Source-backed UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color) state."
+    },
+    "source_unlockable_content_make_outline_delegate_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state",
+      "source_slice": "N2801",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        makeOutline(packer, region, name, outlineColor, 4);",
+          "rule": "Delegate op first, then the named overload descriptor ops.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state"
+          ]
+        },
+        "outlined": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        makeOutline(packer, region, name, outlineColor, 4);",
+          "rule": "Named overload outlined result.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state"
+          ]
+        },
+        "register_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        makeOutline(packer, region, name, outlineColor, 4);",
+          "rule": "Named overload register_called result.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state"
+          ]
+        },
+        "outline_radius": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        makeOutline(packer, region, name, outlineColor, 4);",
+          "rule": "Always 4, the hard-coded delegate radius.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentMakeOutlineDelegateProof",
+      "rule": "Source-backed UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color) state."
     }
   },
   "version": 1

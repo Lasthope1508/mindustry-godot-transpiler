@@ -3112,6 +3112,242 @@
       "rule": "Merged C8-30 SLOT-A2 mirror contract for N2651 (13 misc accessors); canonical owners joined with \"; \", per the N2645 precedent. Mirrors into type_api_contracts.json because the bundle java_source contains /type/.",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_item_load_icon_state; SourceContentRegistryRuntimeState.source_item_create_icons_state; SourceContentRegistryRuntimeState.source_unlockable_content_load_icon_state; SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state; SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state; SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_load_icon_state; SourceContentRegistryRuntimeState.source_item_create_icons_state; SourceContentRegistryRuntimeState.source_unlockable_content_load_icon_state; SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_page_state; SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_named_state; SourceContentRegistryRuntimeState.source_unlockable_content_make_outline_delegate_state",
+      "status": "active",
+      "source_slice": "N2801",
+      "java_source": "core/src/mindustry/type/Item.java; core/src/mindustry/type/Item.java; core/src/mindustry/ctype/UnlockableContent.java; core/src/mindustry/ctype/UnlockableContent.java; core/src/mindustry/ctype/UnlockableContent.java; core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "Item.loadIcon(); Item.createIcons(MultiPacker); UnlockableContent.loadIcon(); UnlockableContent.makeOutline(PageType,MultiPacker,TextureRegion,boolean,Color,int); UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color,int); UnlockableContent.makeOutline(MultiPacker,TextureRegion,String,Color)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_item_load_icon_state_input.name"
+        },
+        {
+          "name": "frames",
+          "type": "int",
+          "schema": "source_item_load_icon_state_input.frames"
+        },
+        {
+          "name": "transition_frames",
+          "type": "int",
+          "schema": "source_item_load_icon_state_input.transition_frames"
+        },
+        {
+          "name": "frame_time",
+          "type": "float",
+          "schema": "source_item_load_icon_state_input.frame_time"
+        },
+        {
+          "name": "global_time",
+          "type": "float",
+          "schema": "source_item_load_icon_state_input.global_time"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_item_create_icons_state_input.name"
+        },
+        {
+          "name": "frames",
+          "type": "int",
+          "schema": "source_item_create_icons_state_input.frames"
+        },
+        {
+          "name": "transition_frames",
+          "type": "int",
+          "schema": "source_item_create_icons_state_input.transition_frames"
+        },
+        {
+          "name": "pixmaps",
+          "type": "Array",
+          "schema": "source_item_create_icons_state_input.pixmaps"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unlockable_content_load_icon_state_input.name"
+        },
+        {
+          "name": "content_type_name",
+          "type": "String",
+          "schema": "source_unlockable_content_load_icon_state_input.content_type_name"
+        },
+        {
+          "name": "full_override",
+          "type": "Variant",
+          "schema": "source_unlockable_content_load_icon_state_input.full_override"
+        },
+        {
+          "name": "atlas",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_load_icon_state_input.atlas"
+        },
+        {
+          "name": "page",
+          "type": "String",
+          "schema": "source_unlockable_content_make_outline_page_state_input.page"
+        },
+        {
+          "name": "region",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_make_outline_page_state_input.region"
+        },
+        {
+          "name": "make_new",
+          "type": "bool",
+          "schema": "source_unlockable_content_make_outline_page_state_input.make_new"
+        },
+        {
+          "name": "outline_color",
+          "type": "Variant",
+          "schema": "source_unlockable_content_make_outline_page_state_input.outline_color"
+        },
+        {
+          "name": "outline_radius",
+          "type": "int",
+          "schema": "source_unlockable_content_make_outline_page_state_input.outline_radius"
+        },
+        {
+          "name": "packer_has_outline",
+          "type": "bool",
+          "schema": "source_unlockable_content_make_outline_page_state_input.packer_has_outline"
+        },
+        {
+          "name": "register_outlined",
+          "type": "bool",
+          "schema": "source_unlockable_content_make_outline_page_state_input.register_outlined"
+        },
+        {
+          "name": "base",
+          "type": "Variant",
+          "schema": "source_unlockable_content_make_outline_page_state_input.base"
+        },
+        {
+          "name": "result",
+          "type": "Variant",
+          "schema": "source_unlockable_content_make_outline_page_state_input.result"
+        },
+        {
+          "name": "region",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_make_outline_named_state_input.region"
+        },
+        {
+          "name": "outline_name",
+          "type": "String",
+          "schema": "source_unlockable_content_make_outline_named_state_input.outline_name"
+        },
+        {
+          "name": "outline_color",
+          "type": "Variant",
+          "schema": "source_unlockable_content_make_outline_named_state_input.outline_color"
+        },
+        {
+          "name": "outline_radius",
+          "type": "int",
+          "schema": "source_unlockable_content_make_outline_named_state_input.outline_radius"
+        },
+        {
+          "name": "register_outlined",
+          "type": "bool",
+          "schema": "source_unlockable_content_make_outline_named_state_input.register_outlined"
+        },
+        {
+          "name": "base",
+          "type": "Variant",
+          "schema": "source_unlockable_content_make_outline_named_state_input.base"
+        },
+        {
+          "name": "result",
+          "type": "Variant",
+          "schema": "source_unlockable_content_make_outline_named_state_input.result"
+        },
+        {
+          "name": "region",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_make_outline_delegate_state_input.region"
+        },
+        {
+          "name": "outline_name",
+          "type": "String",
+          "schema": "source_unlockable_content_make_outline_delegate_state_input.outline_name"
+        },
+        {
+          "name": "outline_color",
+          "type": "Variant",
+          "schema": "source_unlockable_content_make_outline_delegate_state_input.outline_color"
+        },
+        {
+          "name": "register_outlined",
+          "type": "bool",
+          "schema": "source_unlockable_content_make_outline_delegate_state_input.register_outlined"
+        },
+        {
+          "name": "base",
+          "type": "Variant",
+          "schema": "source_unlockable_content_make_outline_delegate_state_input.base"
+        },
+        {
+          "name": "result",
+          "type": "Variant",
+          "schema": "source_unlockable_content_make_outline_delegate_state_input.result"
+        }
+      ],
+      "return_keys": [
+        "ops",
+        "regions",
+        "regions_length",
+        "frame",
+        "throws",
+        "ops",
+        "transitions",
+        "ops",
+        "full_icon",
+        "ui_icon",
+        "ops",
+        "reg_name",
+        "outlined",
+        "has_checked",
+        "ops",
+        "outlined",
+        "register_called",
+        "ops",
+        "outlined",
+        "register_called",
+        "outline_radius"
+      ],
+      "tests": [
+        "test_c08_item_load_icon_registration",
+        "test_all_c08_item_load_icon_input_evidence_is_exact",
+        "test_item_load_icon_state",
+        "test_reference_graph_and_actual_c08_item_load_icon",
+        "test_c08_item_create_icons_registration",
+        "test_all_c08_item_create_icons_input_evidence_is_exact",
+        "test_item_create_icons_state",
+        "test_reference_graph_and_actual_c08_item_create_icons",
+        "test_c08_unlockable_content_load_icon_registration",
+        "test_all_c08_unlockable_content_load_icon_input_evidence_is_exact",
+        "test_unlockable_content_load_icon_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_load_icon",
+        "test_c08_unlockable_content_make_outline_page_registration",
+        "test_all_c08_unlockable_content_make_outline_page_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_page_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_page",
+        "test_c08_unlockable_content_make_outline_named_registration",
+        "test_all_c08_unlockable_content_make_outline_named_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_named_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_named",
+        "test_c08_unlockable_content_make_outline_delegate_registration",
+        "test_all_c08_unlockable_content_make_outline_delegate_input_evidence_is_exact",
+        "test_unlockable_content_make_outline_delegate_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_make_outline_delegate"
+      ],
+      "runtime_proof": "/root/C08ItemLoadIconProof; /root/C08ItemCreateIconsProof; /root/C08UnlockableContentLoadIconProof; /root/C08UnlockableContentMakeOutlinePageProof; /root/C08UnlockableContentMakeOutlineNamedProof; /root/C08UnlockableContentMakeOutlineDelegateProof",
+      "rule": "Source-backed N2801 bundled icon descriptor state.",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_item_sense_state; SourceContentRegistryRuntimeState.source_liquid_sense_state; SourceUnitTypeState.source_unit_type_sense_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_sense_state; SourceContentRegistryRuntimeState.source_liquid_sense_state; SourceUnitTypeState.source_unit_type_sense_state",
       "status": "active",

@@ -351,6 +351,90 @@ static func source_item_is_on_planet_state(super_is_on_planet: bool, hidden: boo
 static func source_item_is_hidden_state(hidden: bool) -> Dictionary:
 	return {"is_hidden": hidden}
 
+# Item.loadIcon() (N2801, Item.java:72-103): super
+# leg first, then the animated-icon leg only when
+# frames > 0. Frame: Pixmap/atlas descriptor -- atlas
+# finds are ops carrying the region name, the update
+# callback frame pick is computed from the given
+# global time. First of the six N2801 bundled
+# methods, after isHidden (Java 67) in Java order.
+# TRAP (transition names): transition slots are
+# name-tIndex with the flat array index, so the
+# second frame starts at t4 when transitionFrames
+# is 2, never t3. TRAP (negative length): frames > 0
+# with transitionFrames < -1 throws
+# NegativeArraySizeException before any find.
+# TRAP (zero frameTime): the Java cast saturates to
+# Integer.MAX_VALUE before the modulo.
+static func source_item_load_icon_state(name: String, frames: int, transition_frames: int, frame_time: float, global_time: float) -> Dictionary:
+	var ops: Array = [{"op": "super_load_icon"}]
+	var regions: Array = []
+	var regions_length: int = 0
+	var frame: Variant = null
+	var throws: Variant = null
+	if frames > 0:
+		regions_length = frames * (transition_frames + 1)
+		if regions_length < 0:
+			throws = "NegativeArraySizeException"
+			return {"ops": ops, "regions": regions, "regions_length": regions_length, "frame": frame, "throws": throws}
+		regions.resize(regions_length)
+		if transition_frames <= 0:
+			for i in range(1, frames + 1):
+				regions[i - 1] = name + str(i)
+				ops.append({"op": "atlas_find", "name": name + str(i)})
+		else:
+			for i in range(frames):
+				regions[i * (transition_frames + 1)] = name + str(i + 1)
+				ops.append({"op": "atlas_find", "name": name + str(i + 1)})
+				for j in range(1, transition_frames + 1):
+					var index: int = i * (transition_frames + 1) + j
+					regions[index] = name + "-t" + str(index)
+					ops.append({"op": "atlas_find", "name": name + "-t" + str(index)})
+		ops.append({"op": "copy_full_icon"})
+		ops.append({"op": "copy_ui_icon"})
+		ops.append({"op": "events_run_update", "frame_time": frame_time})
+		if regions_length > 0:
+			var picked: int
+			if frame_time == 0.0:
+				picked = 2147483647 if global_time > 0.0 else (-2147483648 if global_time < 0.0 else 0)
+			else:
+				picked = int(global_time / frame_time)
+			frame = picked % regions_length
+	return {"ops": ops, "regions": regions, "regions_length": regions_length, "frame": frame, "throws": throws}
+
+# Item.createIcons(MultiPacker) (N2801,
+# Item.java:124-146): super leg first, transition
+# pixmaps only when both frame counts are positive.
+# Frame: Pixmap/atlas descriptor -- all packer gets
+# happen in the first loop before any blend; each
+# transition blends frame i toward frame i+1
+# (wrapping to frame 0) at fraction j/(t+1), adds
+# name-tIndex on the main page, then disposes the
+# result. Second of the six N2801 bundled methods,
+# after loadIcon (Java 72) in Java order.
+# TRAP (guard): frames > 0 alone is not enough --
+# transitionFrames must also be positive, else only
+# the super leg runs.
+static func source_item_create_icons_state(name: String, frames: int, transition_frames: int, pixmaps: Array) -> Dictionary:
+	var ops: Array = [{"op": "super_create_icons"}]
+	var transitions: Array = []
+	if frames > 0 and transition_frames > 0:
+		for i in range(frames):
+			ops.append({"op": "packer_get", "name": name + str(i + 1)})
+		for i in range(frames):
+			for j in range(1, transition_frames + 1):
+				var f: float = float(j) / float(transition_frames + 1)
+				var index: int = i * (transition_frames + 1) + j
+				var from_pixmap: Variant = pixmaps[i] if i < pixmaps.size() else null
+				var next_i: int = (i + 1) % frames
+				var to_pixmap: Variant = pixmaps[next_i] if next_i < pixmaps.size() else null
+				var region_name: String = name + "-t" + str(index)
+				ops.append({"op": "blend", "from": from_pixmap, "to": to_pixmap, "f": f})
+				ops.append({"op": "packer_add", "page": "main", "name": region_name})
+				ops.append({"op": "dispose"})
+				transitions.append({"index": index, "f": f, "from": from_pixmap, "to": to_pixmap, "name": region_name})
+	return {"ops": ops, "transitions": transitions}
+
 # Liquid.isHidden() (N2583, Liquid.java:102-104):
 #     @Override
 #     public boolean isHidden(){
@@ -602,6 +686,33 @@ static func source_sector_preset_is_hidden_state(description_present: bool) -> D
 # BACKUP-D).
 static func source_planet_is_hidden_state() -> Dictionary:
 	return {"is_hidden": true}
+
+# UnlockableContent.loadIcon() (N2801,
+# UnlockableContent.java:108-118): the nested atlas
+# fallback chain. Frame: Pixmap/atlas descriptor --
+# the atlas is a presence map, find ops are emitted
+# in Java evaluation order (innermost candidate
+# name+1 first, ui find last) while the winner is
+# the first present candidate from the outermost
+# (fullOverride, empty string when null) inward.
+# Third of the six N2801 bundled methods, before
+# isBanned (Java 125) in Java order.
+# TRAP (ui fallback): a missing -ui region yields
+# the full icon itself, never null when full found.
+static func source_unlockable_content_load_icon_state(name: String, content_type_name: String, full_override: Variant, atlas: Dictionary) -> Dictionary:
+	var chain: Array = [name + "1", content_type_name + "-" + name, name, name + "-full", content_type_name + "-" + name + "-full", full_override if full_override != null else ""]
+	var ops: Array = []
+	for candidate in chain:
+		ops.append({"op": "atlas_find", "name": candidate, "found": atlas.has(candidate)})
+	var full_icon: Variant = null
+	for i in range(chain.size() - 1, -1, -1):
+		if atlas.has(chain[i]):
+			full_icon = atlas[chain[i]]
+			break
+	var ui_name: String = content_type_name + "-" + name + "-ui"
+	ops.append({"op": "atlas_find", "name": ui_name, "found": atlas.has(ui_name)})
+	var ui_icon: Variant = atlas[ui_name] if atlas.has(ui_name) else full_icon
+	return {"ops": ops, "full_icon": full_icon, "ui_icon": ui_icon}
 
 # UnlockableContent.isBanned() (N2605, UnlockableContent.java:128-130):
 #     public boolean isBanned(){
@@ -4001,6 +4112,80 @@ static func source_unlockable_content_set_stats_state(stats: Dictionary) -> Dict
 # packer is never touched.
 static func source_unlockable_content_create_icons_state(packer: Variant) -> Dictionary:
 	return {"packer": packer, "ops": []}
+
+# UnlockableContent.makeOutline(PageType,...)
+# (N2801, UnlockableContent.java:170-184): outline
+# generation for an atlas region. Frame: Pixmap/atlas
+# descriptor -- register/get/outline/checkBleed/add/
+# dispose are ops in Java order. Fourth of the six
+# N2801 bundled methods, after createIcons (Java
+# 166) in Java order.
+# TRAP (short-circuit): packer.has is consulted only
+# when makeNew; with makeNew false the outline is
+# always regenerated under the plain region name.
+# TRAP (guards): a non-atlas or not-found region is
+# a silent no-op, reg_name stays null.
+static func source_unlockable_content_make_outline_page_state(page: String, region: Dictionary, make_new: bool, outline_color: Variant, outline_radius: int, packer_has_outline: bool, register_outlined: bool, base: Variant, result: Variant) -> Dictionary:
+	var ops: Array = []
+	var reg_name: Variant = null
+	var outlined: bool = false
+	var has_checked: bool = false
+	if region.get("is_atlas_region", false) and region.get("found", false):
+		var region_name: String = region.get("name", "")
+		var proceed: bool = not make_new
+		if make_new:
+			has_checked = true
+			proceed = not packer_has_outline
+		if proceed:
+			reg_name = region_name + ("-outline" if make_new else "")
+			ops.append({"op": "register_outlined", "name": reg_name, "result": register_outlined})
+			if register_outlined:
+				ops.append({"op": "packer_get", "region": region, "base": base})
+				ops.append({"op": "outline", "base": base, "outline_color": outline_color, "outline_radius": outline_radius, "result": result})
+				ops.append({"op": "check_bleed", "result": result})
+				ops.append({"op": "packer_add", "page": page, "name": reg_name, "result": result})
+				ops.append({"op": "dispose", "result": result})
+				outlined = true
+	return {"ops": ops, "reg_name": reg_name, "outlined": outlined, "has_checked": has_checked}
+
+# UnlockableContent.makeOutline(MultiPacker,
+# TextureRegion,String,Color,int) (N2801,
+# UnlockableContent.java:186-194): the named-outline
+# overload, always added on the main page. Frame:
+# Pixmap/atlas descriptor, ops in Java order. Fifth
+# of the six N2801 bundled methods, after the page
+# overload (Java 170) in Java order.
+# TRAP (no atlas test): unlike the page overload
+# this one never checks AtlasRegion, only found().
+# TRAP (short-circuit): registerOutlined is not
+# consulted when the region is not found.
+static func source_unlockable_content_make_outline_named_state(region: Dictionary, outline_name: String, outline_color: Variant, outline_radius: int, register_outlined: bool, base: Variant, result: Variant) -> Dictionary:
+	var ops: Array = []
+	var outlined: bool = false
+	var register_called: bool = false
+	if region.get("found", false):
+		register_called = true
+		ops.append({"op": "register_outlined", "name": outline_name, "result": register_outlined})
+		if register_outlined:
+			ops.append({"op": "packer_get", "region": region, "base": base})
+			ops.append({"op": "outline", "base": base, "outline_color": outline_color, "outline_radius": outline_radius, "result": result})
+			ops.append({"op": "check_bleed", "result": result})
+			ops.append({"op": "packer_add", "page": "main", "name": outline_name, "result": result})
+			ops.append({"op": "dispose", "result": result})
+			outlined = true
+	return {"ops": ops, "outlined": outlined, "register_called": register_called}
+
+# UnlockableContent.makeOutline(MultiPacker,
+# TextureRegion,String,Color) (N2801,
+# UnlockableContent.java:196-198): pure delegate to
+# the named overload with the hard-coded radius 4.
+# Sixth of the six N2801 bundled methods, after the
+# named overload (Java 186) in Java order.
+static func source_unlockable_content_make_outline_delegate_state(region: Dictionary, outline_name: String, outline_color: Variant, register_outlined: bool, base: Variant, result: Variant) -> Dictionary:
+	var named: Dictionary = source_unlockable_content_make_outline_named_state(region, outline_name, outline_color, 4, register_outlined, base, result)
+	var ops: Array = [{"op": "make_outline_delegate", "outline_radius": 4}]
+	ops.append_array(named.get("ops", []))
+	return {"ops": ops, "outlined": named.get("outlined", false), "register_called": named.get("register_called", false), "outline_radius": 4}
 
 # UnlockableContent.postInit() (N2687,
 # UnlockableContent.java:98-105): defaults an unset
