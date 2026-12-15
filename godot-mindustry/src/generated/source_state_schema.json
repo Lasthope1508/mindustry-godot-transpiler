@@ -363020,6 +363020,344 @@
       },
       "runtime_proof": "/root/C08SaveVersionReadWorldEntitiesProof",
       "rule": "Source-backed SaveVersion.readWorldEntities(DataInput, Prov[]) state."
+    },
+    "source_payload_seq_write_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_write_state",
+      "source_slice": "N2799",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    public void write(Writes write){",
+          "rule": "Payload entries precomputed in ObjectIntMap iteration order, each {content_type_ordinal, id, value}.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqWriteProof",
+      "rule": "Source-backed PayloadSeq.write(Writes) state."
+    },
+    "source_payload_seq_write_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_write_state",
+      "source_slice": "N2799",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        write.s(-payloads.size);",
+          "rule": "Stream ops in Java order: negated size short, then per entry ordinal byte, id short, value int, all narrowing with wraparound.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_write_state"
+          ]
+        },
+        "size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        write.s(-payloads.size);",
+          "rule": "Entry count before negation.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqWriteProof",
+      "rule": "Source-backed PayloadSeq.write(Writes) state."
+    },
+    "source_payload_seq_read_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_read_state",
+      "source_slice": "N2799",
+      "keys": {
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        short amount = read.s();",
+          "rule": "The already-read short: non-negative old format count, negative negated new format count.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_read_state"
+          ]
+        },
+        "records": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "                add(Vars.content.block(read.s()), read.i());",
+          "rule": "Stream records precomputed: old {id, content (null when missing), value}, new {type_ordinal, id, content, value}.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqReadProof",
+      "rule": "Source-backed PayloadSeq.read(Reads) state."
+    },
+    "source_payload_seq_read_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_read_state",
+      "source_slice": "N2799",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        short amount = read.s();",
+          "rule": "Stream ops in Java order: amount short, then per record id short + value int (old) or type ubyte + id short + value int (new).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_read_state"
+          ]
+        },
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        payloads.clear();",
+          "rule": "Merged payload entries {content, amount} in first-insert order; null contents skipped by the add-op.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_read_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        total = 0;",
+          "rule": "Sum of added values with int wraparound, reset before reading.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_read_state"
+          ]
+        },
+        "format": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        if(amount >= 0){",
+          "rule": "old when amount >= 0 (zero included), else new.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_read_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "            for(int i = 0; i < amount; i++){",
+          "rule": "True when fewer records than expected: the stream runs short with partial state kept.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_read_state"
+          ]
+        },
+        "expected": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "            for(int i = 0; i < -amount; i++){",
+          "rule": "Record count the format demands: amount old, -amount new (32768 for amount -32768).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqReadProof",
+      "rule": "Source-backed PayloadSeq.read(Reads) state."
+    },
+    "source_map_locales_write_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_write_state",
+      "source_slice": "N2799",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "    public void write(Json json){",
+          "rule": "Locale entries precomputed in map iteration order, each {key, value}.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesWriteProof",
+      "rule": "Source-backed MapLocales.write(Json) state."
+    },
+    "source_map_locales_write_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_write_state",
+      "source_slice": "N2799",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            json.writeValue(entry.key, entry.value, StringMap.class, String.class);",
+          "rule": "One write_value op per entry: key, value by identity, type StringMap, element_type String.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_write_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        for(var entry : entries()){",
+          "rule": "Entry count written.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesWriteProof",
+      "rule": "Source-backed MapLocales.write(Json) state."
+    },
+    "source_map_locales_read_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_read_state",
+      "source_slice": "N2799",
+      "keys": {
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "        for(JsonValue value : jsonData){",
+          "rule": "JsonValue children precomputed: each {name, children [{name, value}]} with value the readValue result, null kept.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesReadProof",
+      "rule": "Source-backed MapLocales.read(Json,JsonValue) state."
+    },
+    "source_map_locales_read_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_map_locales_read_state",
+      "source_slice": "N2799",
+      "keys": {
+        "locales": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            put(value.name, map);",
+          "rule": "Locale name to fresh StringMap dictionary; repeated child and locale names overwrite.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_read_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/MapLocales.java",
+          "java_expr": "            put(value.name, map);",
+          "rule": "Locale count after overwrites.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_map_locales_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapLocalesReadProof",
+      "rule": "Source-backed MapLocales.read(Json,JsonValue) state."
+    },
+    "source_unlockable_content_set_stats_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_set_stats_state",
+      "source_slice": "N2799",
+      "keys": {
+        "stats": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    public void setStats(){",
+          "rule": "Stats descriptor of this content; the empty base body never touches it.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_set_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentSetStatsProof",
+      "rule": "Source-backed UnlockableContent.setStats() state."
+    },
+    "source_unlockable_content_set_stats_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_set_stats_state",
+      "source_slice": "N2799",
+      "keys": {
+        "stats": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    public void setStats(){",
+          "rule": "The same stats descriptor by identity, unchanged.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_set_stats_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    public void setStats(){",
+          "rule": "Always empty: the base body has no statements.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_set_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentSetStatsProof",
+      "rule": "Source-backed UnlockableContent.setStats() state."
+    },
+    "source_unlockable_content_create_icons_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_create_icons_state",
+      "source_slice": "N2799",
+      "keys": {
+        "packer": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    public void createIcons(MultiPacker packer){",
+          "rule": "MultiPacker descriptor, null allowed; the empty base body never touches it.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_create_icons_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentCreateIconsProof",
+      "rule": "Source-backed UnlockableContent.createIcons(MultiPacker) state."
+    },
+    "source_unlockable_content_create_icons_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_create_icons_state",
+      "source_slice": "N2799",
+      "keys": {
+        "packer": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    public void createIcons(MultiPacker packer){",
+          "rule": "The same packer by identity, unchanged.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_create_icons_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    public void createIcons(MultiPacker packer){",
+          "rule": "Always empty: the base body has no statements.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_create_icons_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentCreateIconsProof",
+      "rule": "Source-backed UnlockableContent.createIcons(MultiPacker) state."
     }
   },
   "version": 1

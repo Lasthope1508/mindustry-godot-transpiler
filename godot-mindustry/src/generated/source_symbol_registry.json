@@ -309753,6 +309753,374 @@
         "test_reference_graph_and_actual_c08_save_version_read_world_entities"
       ],
       "runtime_proof": "/root/C08SaveVersionReadWorldEntitiesProof"
+    },
+    "source_payload_seq_write_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_write_state",
+      "godot_symbol": "source_payload_seq_write_state_input.entries",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.write(Writes)",
+      "java_expr": "    public void write(Writes write){",
+      "rule": "Payload entries precomputed in ObjectIntMap iteration order, each {content_type_ordinal, id, value}.",
+      "tests": [
+        "test_c08_payload_seq_write_registration",
+        "test_all_c08_payload_seq_write_input_evidence_is_exact",
+        "test_payload_seq_write_state",
+        "test_reference_graph_and_actual_c08_payload_seq_write"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqWriteProof"
+    },
+    "source_payload_seq_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_write_state",
+      "godot_symbol": "source_payload_seq_write_state_result.ops",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.write(Writes)",
+      "java_expr": "        write.s(-payloads.size);",
+      "rule": "Stream ops in Java order: negated size short, then per entry ordinal byte, id short, value int, all narrowing with wraparound.",
+      "tests": [
+        "test_c08_payload_seq_write_registration",
+        "test_all_c08_payload_seq_write_input_evidence_is_exact",
+        "test_payload_seq_write_state",
+        "test_reference_graph_and_actual_c08_payload_seq_write"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqWriteProof"
+    },
+    "source_payload_seq_write_state_result.size": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_write_state",
+      "godot_symbol": "source_payload_seq_write_state_result.size",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.write(Writes)",
+      "java_expr": "        write.s(-payloads.size);",
+      "rule": "Entry count before negation.",
+      "tests": [
+        "test_c08_payload_seq_write_registration",
+        "test_all_c08_payload_seq_write_input_evidence_is_exact",
+        "test_payload_seq_write_state",
+        "test_reference_graph_and_actual_c08_payload_seq_write"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqWriteProof"
+    },
+    "source_payload_seq_read_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_read_state",
+      "godot_symbol": "source_payload_seq_read_state_input.amount",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.read(Reads)",
+      "java_expr": "        short amount = read.s();",
+      "rule": "The already-read short: non-negative old format count, negative negated new format count.",
+      "tests": [
+        "test_c08_payload_seq_read_registration",
+        "test_all_c08_payload_seq_read_input_evidence_is_exact",
+        "test_payload_seq_read_state",
+        "test_reference_graph_and_actual_c08_payload_seq_read"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqReadProof"
+    },
+    "source_payload_seq_read_state_input.records": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_read_state",
+      "godot_symbol": "source_payload_seq_read_state_input.records",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.read(Reads)",
+      "java_expr": "                add(Vars.content.block(read.s()), read.i());",
+      "rule": "Stream records precomputed: old {id, content (null when missing), value}, new {type_ordinal, id, content, value}.",
+      "tests": [
+        "test_c08_payload_seq_read_registration",
+        "test_all_c08_payload_seq_read_input_evidence_is_exact",
+        "test_payload_seq_read_state",
+        "test_reference_graph_and_actual_c08_payload_seq_read"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqReadProof"
+    },
+    "source_payload_seq_read_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_read_state",
+      "godot_symbol": "source_payload_seq_read_state_result.ops",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.read(Reads)",
+      "java_expr": "        short amount = read.s();",
+      "rule": "Stream ops in Java order: amount short, then per record id short + value int (old) or type ubyte + id short + value int (new).",
+      "tests": [
+        "test_c08_payload_seq_read_registration",
+        "test_all_c08_payload_seq_read_input_evidence_is_exact",
+        "test_payload_seq_read_state",
+        "test_reference_graph_and_actual_c08_payload_seq_read"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqReadProof"
+    },
+    "source_payload_seq_read_state_result.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_read_state",
+      "godot_symbol": "source_payload_seq_read_state_result.entries",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.read(Reads)",
+      "java_expr": "        payloads.clear();",
+      "rule": "Merged payload entries {content, amount} in first-insert order; null contents skipped by the add-op.",
+      "tests": [
+        "test_c08_payload_seq_read_registration",
+        "test_all_c08_payload_seq_read_input_evidence_is_exact",
+        "test_payload_seq_read_state",
+        "test_reference_graph_and_actual_c08_payload_seq_read"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqReadProof"
+    },
+    "source_payload_seq_read_state_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_read_state",
+      "godot_symbol": "source_payload_seq_read_state_result.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.read(Reads)",
+      "java_expr": "        total = 0;",
+      "rule": "Sum of added values with int wraparound, reset before reading.",
+      "tests": [
+        "test_c08_payload_seq_read_registration",
+        "test_all_c08_payload_seq_read_input_evidence_is_exact",
+        "test_payload_seq_read_state",
+        "test_reference_graph_and_actual_c08_payload_seq_read"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqReadProof"
+    },
+    "source_payload_seq_read_state_result.format": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_read_state",
+      "godot_symbol": "source_payload_seq_read_state_result.format",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.read(Reads)",
+      "java_expr": "        if(amount >= 0){",
+      "rule": "old when amount >= 0 (zero included), else new.",
+      "tests": [
+        "test_c08_payload_seq_read_registration",
+        "test_all_c08_payload_seq_read_input_evidence_is_exact",
+        "test_payload_seq_read_state",
+        "test_reference_graph_and_actual_c08_payload_seq_read"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqReadProof"
+    },
+    "source_payload_seq_read_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_read_state",
+      "godot_symbol": "source_payload_seq_read_state_result.throws",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.read(Reads)",
+      "java_expr": "            for(int i = 0; i < amount; i++){",
+      "rule": "True when fewer records than expected: the stream runs short with partial state kept.",
+      "tests": [
+        "test_c08_payload_seq_read_registration",
+        "test_all_c08_payload_seq_read_input_evidence_is_exact",
+        "test_payload_seq_read_state",
+        "test_reference_graph_and_actual_c08_payload_seq_read"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqReadProof"
+    },
+    "source_payload_seq_read_state_result.expected": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_read_state",
+      "godot_symbol": "source_payload_seq_read_state_result.expected",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.read(Reads)",
+      "java_expr": "            for(int i = 0; i < -amount; i++){",
+      "rule": "Record count the format demands: amount old, -amount new (32768 for amount -32768).",
+      "tests": [
+        "test_c08_payload_seq_read_registration",
+        "test_all_c08_payload_seq_read_input_evidence_is_exact",
+        "test_payload_seq_read_state",
+        "test_reference_graph_and_actual_c08_payload_seq_read"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqReadProof"
+    },
+    "source_map_locales_write_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_write_state",
+      "godot_symbol": "source_map_locales_write_state_input.entries",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.write(Json)",
+      "java_expr": "    public void write(Json json){",
+      "rule": "Locale entries precomputed in map iteration order, each {key, value}.",
+      "tests": [
+        "test_c08_map_locales_write_registration",
+        "test_all_c08_map_locales_write_input_evidence_is_exact",
+        "test_map_locales_write_state",
+        "test_reference_graph_and_actual_c08_map_locales_write"
+      ],
+      "runtime_proof": "/root/C08MapLocalesWriteProof"
+    },
+    "source_map_locales_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_write_state",
+      "godot_symbol": "source_map_locales_write_state_result.ops",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.write(Json)",
+      "java_expr": "            json.writeValue(entry.key, entry.value, StringMap.class, String.class);",
+      "rule": "One write_value op per entry: key, value by identity, type StringMap, element_type String.",
+      "tests": [
+        "test_c08_map_locales_write_registration",
+        "test_all_c08_map_locales_write_input_evidence_is_exact",
+        "test_map_locales_write_state",
+        "test_reference_graph_and_actual_c08_map_locales_write"
+      ],
+      "runtime_proof": "/root/C08MapLocalesWriteProof"
+    },
+    "source_map_locales_write_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_write_state",
+      "godot_symbol": "source_map_locales_write_state_result.count",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.write(Json)",
+      "java_expr": "        for(var entry : entries()){",
+      "rule": "Entry count written.",
+      "tests": [
+        "test_c08_map_locales_write_registration",
+        "test_all_c08_map_locales_write_input_evidence_is_exact",
+        "test_map_locales_write_state",
+        "test_reference_graph_and_actual_c08_map_locales_write"
+      ],
+      "runtime_proof": "/root/C08MapLocalesWriteProof"
+    },
+    "source_map_locales_read_state_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_read_state",
+      "godot_symbol": "source_map_locales_read_state_input.values",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.read(Json,JsonValue)",
+      "java_expr": "        for(JsonValue value : jsonData){",
+      "rule": "JsonValue children precomputed: each {name, children [{name, value}]} with value the readValue result, null kept.",
+      "tests": [
+        "test_c08_map_locales_read_registration",
+        "test_all_c08_map_locales_read_input_evidence_is_exact",
+        "test_map_locales_read_state",
+        "test_reference_graph_and_actual_c08_map_locales_read"
+      ],
+      "runtime_proof": "/root/C08MapLocalesReadProof"
+    },
+    "source_map_locales_read_state_result.locales": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_read_state",
+      "godot_symbol": "source_map_locales_read_state_result.locales",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.read(Json,JsonValue)",
+      "java_expr": "            put(value.name, map);",
+      "rule": "Locale name to fresh StringMap dictionary; repeated child and locale names overwrite.",
+      "tests": [
+        "test_c08_map_locales_read_registration",
+        "test_all_c08_map_locales_read_input_evidence_is_exact",
+        "test_map_locales_read_state",
+        "test_reference_graph_and_actual_c08_map_locales_read"
+      ],
+      "runtime_proof": "/root/C08MapLocalesReadProof"
+    },
+    "source_map_locales_read_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_map_locales_read_state",
+      "godot_symbol": "source_map_locales_read_state_result.count",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "java_method": "MapLocales.read(Json,JsonValue)",
+      "java_expr": "            put(value.name, map);",
+      "rule": "Locale count after overwrites.",
+      "tests": [
+        "test_c08_map_locales_read_registration",
+        "test_all_c08_map_locales_read_input_evidence_is_exact",
+        "test_map_locales_read_state",
+        "test_reference_graph_and_actual_c08_map_locales_read"
+      ],
+      "runtime_proof": "/root/C08MapLocalesReadProof"
+    },
+    "source_unlockable_content_set_stats_state_input.stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_set_stats_state",
+      "godot_symbol": "source_unlockable_content_set_stats_state_input.stats",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.setStats()",
+      "java_expr": "    public void setStats(){",
+      "rule": "Stats descriptor of this content; the empty base body never touches it.",
+      "tests": [
+        "test_c08_unlockable_content_set_stats_registration",
+        "test_all_c08_unlockable_content_set_stats_input_evidence_is_exact",
+        "test_unlockable_content_set_stats_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_set_stats"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentSetStatsProof"
+    },
+    "source_unlockable_content_set_stats_state_result.stats": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_set_stats_state",
+      "godot_symbol": "source_unlockable_content_set_stats_state_result.stats",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.setStats()",
+      "java_expr": "    public void setStats(){",
+      "rule": "The same stats descriptor by identity, unchanged.",
+      "tests": [
+        "test_c08_unlockable_content_set_stats_registration",
+        "test_all_c08_unlockable_content_set_stats_input_evidence_is_exact",
+        "test_unlockable_content_set_stats_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_set_stats"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentSetStatsProof"
+    },
+    "source_unlockable_content_set_stats_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_set_stats_state",
+      "godot_symbol": "source_unlockable_content_set_stats_state_result.ops",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.setStats()",
+      "java_expr": "    public void setStats(){",
+      "rule": "Always empty: the base body has no statements.",
+      "tests": [
+        "test_c08_unlockable_content_set_stats_registration",
+        "test_all_c08_unlockable_content_set_stats_input_evidence_is_exact",
+        "test_unlockable_content_set_stats_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_set_stats"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentSetStatsProof"
+    },
+    "source_unlockable_content_create_icons_state_input.packer": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_create_icons_state",
+      "godot_symbol": "source_unlockable_content_create_icons_state_input.packer",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.createIcons(MultiPacker)",
+      "java_expr": "    public void createIcons(MultiPacker packer){",
+      "rule": "MultiPacker descriptor, null allowed; the empty base body never touches it.",
+      "tests": [
+        "test_c08_unlockable_content_create_icons_registration",
+        "test_all_c08_unlockable_content_create_icons_input_evidence_is_exact",
+        "test_unlockable_content_create_icons_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_create_icons"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentCreateIconsProof"
+    },
+    "source_unlockable_content_create_icons_state_result.packer": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_create_icons_state",
+      "godot_symbol": "source_unlockable_content_create_icons_state_result.packer",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.createIcons(MultiPacker)",
+      "java_expr": "    public void createIcons(MultiPacker packer){",
+      "rule": "The same packer by identity, unchanged.",
+      "tests": [
+        "test_c08_unlockable_content_create_icons_registration",
+        "test_all_c08_unlockable_content_create_icons_input_evidence_is_exact",
+        "test_unlockable_content_create_icons_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_create_icons"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentCreateIconsProof"
+    },
+    "source_unlockable_content_create_icons_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_create_icons_state",
+      "godot_symbol": "source_unlockable_content_create_icons_state_result.ops",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.createIcons(MultiPacker)",
+      "java_expr": "    public void createIcons(MultiPacker packer){",
+      "rule": "Always empty: the base body has no statements.",
+      "tests": [
+        "test_c08_unlockable_content_create_icons_registration",
+        "test_all_c08_unlockable_content_create_icons_input_evidence_is_exact",
+        "test_unlockable_content_create_icons_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_create_icons"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentCreateIconsProof"
     }
   },
   "version": 1

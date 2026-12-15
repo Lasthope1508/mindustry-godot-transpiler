@@ -1809,6 +1809,71 @@ static func source_payload_seq_contains_block_state(payloads: Dictionary, block_
 static func source_payload_seq_contains_stack_state(payloads: Dictionary, stack: Dictionary) -> Dictionary:
 	return {"contains": source_payload_seq_get_state(payloads, str(stack.get("item", "")))["amount"] >= int(stack.get("amount", 0))}
 
+# PayloadSeq.write(Writes) (N2799, PayloadSeq.java:86-95):
+# stream descriptor -- the negated entry count as a
+# short (new format marker), then per entry in map
+# iteration order the content type ordinal as a byte,
+# the content id as a short and the amount as an int.
+# The frame carries the entries precomputed in
+# iteration order. First of the six N2799 bundled
+# methods, after contains (Java 82) in Java order.
+# TRAP (negated size): the count is written negated,
+# so an empty sequence writes 0 and reads back as the
+# old format. TRAP (narrowing): ordinal/id/amount
+# narrow to byte/short/int with wraparound.
+static func source_payload_seq_write_state(entries: Array) -> Dictionary:
+	var ops: Array = [["s", wrapi(-entries.size(), -32768, 32768)]]
+	for entry in entries:
+		ops.append(["b", wrapi(int(entry.get("content_type_ordinal", 0)), -128, 128)])
+		ops.append(["s", wrapi(int(entry.get("id", 0)), -32768, 32768)])
+		ops.append(["i", wrapi(int(entry.get("value", 0)), -2147483648, 2147483648)])
+	return {"ops": ops, "size": entries.size()}
+
+# PayloadSeq.read(Reads) (N2799, PayloadSeq.java:97-113):
+# stream descriptor -- total resets and the map clears
+# first, then the short amount picks the format:
+# non-negative is the old block-only format, negative
+# the new typed format with -amount records. The frame
+# carries the amount and the records precomputed; the
+# sibling add leg is modeled as an add-op inside this
+# descriptor only (the add family itself is not
+# slotted here): a null content is skipped, a repeat
+# content merges into its first entry, total grows by
+# every added value. Second of the six N2799 bundled
+# methods, after write (Java 86) in Java order.
+# TRAP (zero is old): amount 0 takes the old branch
+# and reads nothing. TRAP (min short): amount -32768
+# expects 32768 new-format records. TRAP (short
+# stream): fewer records than expected throws with
+# the partial entries and total kept.
+static func source_payload_seq_read_state(amount: int, records: Array) -> Dictionary:
+	var ops: Array = [["s", wrapi(amount, -32768, 32768)]]
+	var entries: Array = []
+	var total: int = 0
+	var expected: int = amount if amount >= 0 else -amount
+	var format_name: String = "old" if amount >= 0 else "new"
+	var count: int = mini(expected, records.size())
+	for i in range(count):
+		var record: Dictionary = records[i]
+		if amount < 0:
+			ops.append(["ub", wrapi(int(record.get("type_ordinal", 0)), 0, 256)])
+		ops.append(["s", wrapi(int(record.get("id", 0)), -32768, 32768)])
+		ops.append(["i", wrapi(int(record.get("value", 0)), -2147483648, 2147483648)])
+		var content: Variant = record.get("content")
+		if content == null:
+			continue
+		var value: int = int(record.get("value", 0))
+		var merged: bool = false
+		for entry in entries:
+			if is_same(entry.get("content"), content):
+				entry["amount"] = wrapi(int(entry.get("amount", 0)) + value, -2147483648, 2147483648)
+				merged = true
+				break
+		if not merged:
+			entries.append({"content": content, "amount": value})
+		total = wrapi(total + value, -2147483648, 2147483648)
+	return {"ops": ops, "entries": entries, "total": total, "format": format_name, "throws": records.size() < expected, "expected": expected}
+
 # ItemSeq.checkNegative() (N2677, ItemSeq.java:24-28):
 #     public void checkNegative(){
 #         for(int i = 0; i < values.length; i++){
@@ -3849,6 +3914,29 @@ static func source_status_effect_set_stats_state(damage_multiplier: float, healt
 static func source_unlockable_content_check_stats_state(stats_intialized: bool) -> Dictionary:
 	return {"set_stats_called": not stats_intialized, "stats_intialized": true}
 
+# UnlockableContent.setStats() (N2799,
+# UnlockableContent.java:153-154): the empty base
+# body -- no ops, the stats descriptor passes through
+# by identity. Subclass overrides are other methods.
+# Fifth of the six N2799 bundled methods, after
+# checkStats (Java 145) in Java order.
+# TRAP (empty base): calling it changes nothing, not
+# even the intialized flag (checkStats owns that).
+static func source_unlockable_content_set_stats_state(stats: Dictionary) -> Dictionary:
+	return {"stats": stats, "ops": []}
+
+# UnlockableContent.createIcons(MultiPacker) (N2799,
+# UnlockableContent.java:166-168): the empty base
+# body under CallSuper -- no ops, the packer passes
+# through by identity, null included. Subclass
+# overrides are other methods. Sixth of the six N2799
+# bundled methods, after setStats (Java 153) in Java
+# order.
+# TRAP (empty base): no region is generated and the
+# packer is never touched.
+static func source_unlockable_content_create_icons_state(packer: Variant) -> Dictionary:
+	return {"packer": packer, "ops": []}
+
 # UnlockableContent.postInit() (N2687,
 # UnlockableContent.java:98-105): defaults an unset
 # database category to the content type name and an
@@ -4007,6 +4095,43 @@ static func source_status_effect_init_state(initblock_present: bool) -> Dictiona
 # clears initblock.
 static func source_status_effect_init_runnable_state(run: Variant, previous_initblock: Variant) -> Dictionary:
 	return {"initblock": run, "replaced": previous_initblock != null}
+
+# MapLocales.write(Json) (N2799, MapLocales.java:15-19):
+# Json descriptor -- one writeValue op per locale
+# entry in map iteration order, value typed StringMap
+# with String elements. The frame carries the entries
+# precomputed. Third of the six N2799 bundled
+# methods, before read (Java 22) and copy (Java 35)
+# in Java order.
+# TRAP (identity): the value map is handed over by
+# identity, never copied. TRAP (empty): no entries
+# means no ops at all.
+static func source_map_locales_write_state(entries: Array) -> Dictionary:
+	var ops: Array = []
+	for entry in entries:
+		ops.append({"op": "write_value", "key": entry.get("key"), "value": entry.get("value"), "type": "StringMap", "element_type": "String"})
+	return {"ops": ops, "count": entries.size()}
+
+# MapLocales.read(Json,JsonValue) (N2799,
+# MapLocales.java:22-32): Json descriptor -- each
+# top-level value becomes a fresh StringMap of its
+# children (child name to the readValue result),
+# stored under the value name. The frame carries the
+# values and readValue results precomputed. Fourth of
+# the six N2799 bundled methods, after write
+# (Java 15), before copy (Java 35) in Java order.
+# TRAP (overwrite): a repeated child name and a
+# repeated locale name both overwrite, the later one
+# wins whole. TRAP (null value): a null readValue
+# result is still stored under its child name.
+static func source_map_locales_read_state(values: Array) -> Dictionary:
+	var locales: Dictionary = {}
+	for value in values:
+		var map: Dictionary = {}
+		for child in value.get("children", []):
+			map[child.get("name")] = child.get("value")
+		locales[value.get("name")] = map
+	return {"locales": locales, "count": locales.size()}
 
 # MapLocales.copy() (N2656, MapLocales.java:35-44):
 #     public MapLocales copy(){

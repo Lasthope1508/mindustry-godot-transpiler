@@ -141629,6 +141629,262 @@
       ],
       "runtime_proof": "/root/C08SaveVersionReadWorldEntitiesProof",
       "rule": "Source-backed SaveVersion.readWorldEntities(DataInput, Prov[]) state."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_write_state": {
+      "status": "active",
+      "source_slice": "N2799",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.write(Writes)",
+      "params": [
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_payload_seq_write_state_input.entries"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "size"
+      ],
+      "tests": [
+        "test_c08_payload_seq_write_registration",
+        "test_all_c08_payload_seq_write_input_evidence_is_exact",
+        "test_payload_seq_write_state",
+        "test_reference_graph_and_actual_c08_payload_seq_write"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqWriteProof",
+      "rule": "Source-backed PayloadSeq.write(Writes) state."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_read_state": {
+      "status": "active",
+      "source_slice": "N2799",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "source_method": "PayloadSeq.read(Reads)",
+      "params": [
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_payload_seq_read_state_input.amount"
+        },
+        {
+          "name": "records",
+          "type": "Array",
+          "schema": "source_payload_seq_read_state_input.records"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "entries",
+        "total",
+        "format",
+        "throws",
+        "expected"
+      ],
+      "tests": [
+        "test_c08_payload_seq_read_registration",
+        "test_all_c08_payload_seq_read_input_evidence_is_exact",
+        "test_payload_seq_read_state",
+        "test_reference_graph_and_actual_c08_payload_seq_read"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqReadProof",
+      "rule": "Source-backed PayloadSeq.read(Reads) state."
+    },
+    "SourceContentRegistryRuntimeState.source_map_locales_write_state": {
+      "status": "active",
+      "source_slice": "N2799",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "source_method": "MapLocales.write(Json)",
+      "params": [
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_map_locales_write_state_input.entries"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "count"
+      ],
+      "tests": [
+        "test_c08_map_locales_write_registration",
+        "test_all_c08_map_locales_write_input_evidence_is_exact",
+        "test_map_locales_write_state",
+        "test_reference_graph_and_actual_c08_map_locales_write"
+      ],
+      "runtime_proof": "/root/C08MapLocalesWriteProof",
+      "rule": "Source-backed MapLocales.write(Json) state."
+    },
+    "SourceContentRegistryRuntimeState.source_map_locales_read_state": {
+      "status": "active",
+      "source_slice": "N2799",
+      "java_source": "core/src/mindustry/type/MapLocales.java",
+      "source_method": "MapLocales.read(Json,JsonValue)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_map_locales_read_state_input.values"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "locales",
+        "count"
+      ],
+      "tests": [
+        "test_c08_map_locales_read_registration",
+        "test_all_c08_map_locales_read_input_evidence_is_exact",
+        "test_map_locales_read_state",
+        "test_reference_graph_and_actual_c08_map_locales_read"
+      ],
+      "runtime_proof": "/root/C08MapLocalesReadProof",
+      "rule": "Source-backed MapLocales.read(Json,JsonValue) state."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_set_stats_state": {
+      "status": "active",
+      "source_slice": "N2799",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.setStats()",
+      "params": [
+        {
+          "name": "stats",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_set_stats_state_input.stats"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "stats",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_set_stats_registration",
+        "test_all_c08_unlockable_content_set_stats_input_evidence_is_exact",
+        "test_unlockable_content_set_stats_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_set_stats"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentSetStatsProof",
+      "rule": "Source-backed UnlockableContent.setStats() state."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_create_icons_state": {
+      "status": "active",
+      "source_slice": "N2799",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.createIcons(MultiPacker)",
+      "params": [
+        {
+          "name": "packer",
+          "type": "Variant",
+          "schema": "source_unlockable_content_create_icons_state_input.packer"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "packer",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_create_icons_registration",
+        "test_all_c08_unlockable_content_create_icons_input_evidence_is_exact",
+        "test_unlockable_content_create_icons_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_create_icons"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentCreateIconsProof",
+      "rule": "Source-backed UnlockableContent.createIcons(MultiPacker) state."
+    },
+    "SourceContentRegistryRuntimeState.source_payload_seq_write_state; SourceContentRegistryRuntimeState.source_payload_seq_read_state; SourceContentRegistryRuntimeState.source_map_locales_write_state; SourceContentRegistryRuntimeState.source_map_locales_read_state; SourceContentRegistryRuntimeState.source_unlockable_content_set_stats_state; SourceContentRegistryRuntimeState.source_unlockable_content_create_icons_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_payload_seq_write_state; SourceContentRegistryRuntimeState.source_payload_seq_read_state; SourceContentRegistryRuntimeState.source_map_locales_write_state; SourceContentRegistryRuntimeState.source_map_locales_read_state; SourceContentRegistryRuntimeState.source_unlockable_content_set_stats_state; SourceContentRegistryRuntimeState.source_unlockable_content_create_icons_state",
+      "status": "active",
+      "source_slice": "N2799",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java; core/src/mindustry/type/PayloadSeq.java; core/src/mindustry/type/MapLocales.java; core/src/mindustry/type/MapLocales.java; core/src/mindustry/ctype/UnlockableContent.java; core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "PayloadSeq.write(Writes); PayloadSeq.read(Reads); MapLocales.write(Json); MapLocales.read(Json,JsonValue); UnlockableContent.setStats(); UnlockableContent.createIcons(MultiPacker)",
+      "params": [
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_payload_seq_write_state_input.entries"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_payload_seq_read_state_input.amount"
+        },
+        {
+          "name": "records",
+          "type": "Array",
+          "schema": "source_payload_seq_read_state_input.records"
+        },
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_map_locales_write_state_input.entries"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_map_locales_read_state_input.values"
+        },
+        {
+          "name": "stats",
+          "type": "Dictionary",
+          "schema": "source_unlockable_content_set_stats_state_input.stats"
+        },
+        {
+          "name": "packer",
+          "type": "Variant",
+          "schema": "source_unlockable_content_create_icons_state_input.packer"
+        }
+      ],
+      "return_keys": [
+        "ops",
+        "size",
+        "ops",
+        "entries",
+        "total",
+        "format",
+        "throws",
+        "expected",
+        "ops",
+        "count",
+        "locales",
+        "count",
+        "stats",
+        "ops",
+        "packer",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_payload_seq_write_registration",
+        "test_all_c08_payload_seq_write_input_evidence_is_exact",
+        "test_payload_seq_write_state",
+        "test_reference_graph_and_actual_c08_payload_seq_write",
+        "test_c08_payload_seq_read_registration",
+        "test_all_c08_payload_seq_read_input_evidence_is_exact",
+        "test_payload_seq_read_state",
+        "test_reference_graph_and_actual_c08_payload_seq_read",
+        "test_c08_map_locales_write_registration",
+        "test_all_c08_map_locales_write_input_evidence_is_exact",
+        "test_map_locales_write_state",
+        "test_reference_graph_and_actual_c08_map_locales_write",
+        "test_c08_map_locales_read_registration",
+        "test_all_c08_map_locales_read_input_evidence_is_exact",
+        "test_map_locales_read_state",
+        "test_reference_graph_and_actual_c08_map_locales_read",
+        "test_c08_unlockable_content_set_stats_registration",
+        "test_all_c08_unlockable_content_set_stats_input_evidence_is_exact",
+        "test_unlockable_content_set_stats_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_set_stats",
+        "test_c08_unlockable_content_create_icons_registration",
+        "test_all_c08_unlockable_content_create_icons_input_evidence_is_exact",
+        "test_unlockable_content_create_icons_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_create_icons"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqWriteProof; /root/C08PayloadSeqReadProof; /root/C08MapLocalesWriteProof; /root/C08MapLocalesReadProof; /root/C08UnlockableContentSetStatsProof; /root/C08UnlockableContentCreateIconsProof",
+      "rule": "Source-backed PayloadSeq.write(Writes); PayloadSeq.read(Reads); MapLocales.write(Json); MapLocales.read(Json,JsonValue); UnlockableContent.setStats(); UnlockableContent.createIcons(MultiPacker) state.",
+      "return_type": "Dictionary"
     }
   },
   "policy": {
