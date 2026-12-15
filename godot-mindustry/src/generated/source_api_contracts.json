@@ -137664,6 +137664,323 @@
       ],
       "runtime_proof": "/root/C08SaveVersionWriteMetaProof",
       "rule": "Source-backed SaveVersion.writeMeta(DataOutput, StringMap) state."
+    },
+    "SourceContentRegistryRuntimeState.source_weather_update_effect_state": {
+      "status": "active",
+      "source_slice": "N2782",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "source_method": "Weather.updateEffect(WeatherState)",
+      "params": [
+        {
+          "name": "weather",
+          "type": "Dictionary",
+          "schema": "source_weather_update_effect_state_input.weather"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_weather_update_effect_state_input.state"
+        },
+        {
+          "name": "units",
+          "type": "Array",
+          "schema": "source_weather_update_effect_state_input.units"
+        },
+        {
+          "name": "time_delta",
+          "type": "float",
+          "schema": "source_weather_update_effect_state_input.time_delta"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_weather_update_effect_state_input.headless"
+        },
+        {
+          "name": "raw_noise",
+          "type": "float",
+          "schema": "source_weather_update_effect_state_input.raw_noise"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "state",
+        "ops",
+        "visited",
+        "noise",
+        "noise_evaluated"
+      ],
+      "tests": [
+        "test_c08_weather_update_effect_registration",
+        "test_all_c08_weather_update_effect_input_evidence_is_exact",
+        "test_weather_update_effect_state",
+        "test_reference_graph_and_actual_c08_weather_update_effect"
+      ],
+      "runtime_proof": "/root/C08WeatherUpdateEffectProof",
+      "rule": "Source-backed Weather.updateEffect(WeatherState) state."
+    },
+    "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_init_state": {
+      "status": "active",
+      "source_slice": "N2782",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "source_method": "Weather.WeatherStateComp.init(Weather)",
+      "params": [
+        {
+          "name": "entity",
+          "type": "Dictionary",
+          "schema": "source_weather_weather_state_comp_init_state_input.entity"
+        },
+        {
+          "name": "weather",
+          "type": "Dictionary",
+          "schema": "source_weather_weather_state_comp_init_state_input.weather"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "entity"
+      ],
+      "tests": [
+        "test_c08_weather_weather_state_comp_init_registration",
+        "test_all_c08_weather_weather_state_comp_init_input_evidence_is_exact",
+        "test_weather_weather_state_comp_init_state",
+        "test_reference_graph_and_actual_c08_weather_weather_state_comp_init"
+      ],
+      "runtime_proof": "/root/C08WeatherWeatherStateCompInitProof",
+      "rule": "Source-backed Weather.WeatherStateComp.init(Weather) state."
+    },
+    "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_update_state": {
+      "status": "active",
+      "source_slice": "N2782",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "source_method": "Weather.WeatherStateComp.update()",
+      "params": [
+        {
+          "name": "entity",
+          "type": "Dictionary",
+          "schema": "source_weather_weather_state_comp_update_state_input.entity"
+        },
+        {
+          "name": "time_delta",
+          "type": "float",
+          "schema": "source_weather_weather_state_comp_update_state_input.time_delta"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "entity",
+        "ops",
+        "removed",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_weather_weather_state_comp_update_registration",
+        "test_all_c08_weather_weather_state_comp_update_input_evidence_is_exact",
+        "test_weather_weather_state_comp_update_state",
+        "test_reference_graph_and_actual_c08_weather_weather_state_comp_update"
+      ],
+      "runtime_proof": "/root/C08WeatherWeatherStateCompUpdateProof",
+      "rule": "Source-backed Weather.WeatherStateComp.update() state."
+    },
+    "SourceContentRegistryRuntimeState.source_status_effect_applied_state": {
+      "status": "active",
+      "source_slice": "N2782",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "source_method": "StatusEffect.applied(Unit, float, boolean)",
+      "params": [
+        {
+          "name": "effect",
+          "type": "Dictionary",
+          "schema": "source_status_effect_applied_state_input.effect"
+        },
+        {
+          "name": "unit",
+          "type": "Dictionary",
+          "schema": "source_status_effect_applied_state_input.unit"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_status_effect_applied_state_input.time"
+        },
+        {
+          "name": "extend",
+          "type": "bool",
+          "schema": "source_status_effect_applied_state_input.extend"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "applied"
+      ],
+      "tests": [
+        "test_c08_status_effect_applied_registration",
+        "test_all_c08_status_effect_applied_input_evidence_is_exact",
+        "test_status_effect_applied_state",
+        "test_reference_graph_and_actual_c08_status_effect_applied"
+      ],
+      "runtime_proof": "/root/C08StatusEffectAppliedProof",
+      "rule": "Source-backed StatusEffect.applied(Unit, float, boolean) state."
+    },
+    "SourceContentRegistryRuntimeState.source_status_effect_create_icons_state": {
+      "status": "active",
+      "source_slice": "N2782",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "source_method": "StatusEffect.createIcons(MultiPacker)",
+      "params": [
+        {
+          "name": "effect",
+          "type": "Dictionary",
+          "schema": "source_status_effect_create_icons_state_input.effect"
+        },
+        {
+          "name": "packer",
+          "type": "Dictionary",
+          "schema": "source_status_effect_create_icons_state_input.packer"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_status_effect_create_icons_registration",
+        "test_all_c08_status_effect_create_icons_input_evidence_is_exact",
+        "test_status_effect_create_icons_state",
+        "test_reference_graph_and_actual_c08_status_effect_create_icons"
+      ],
+      "runtime_proof": "/root/C08StatusEffectCreateIconsProof",
+      "rule": "Source-backed StatusEffect.createIcons(MultiPacker) state."
+    },
+    "SourceContentRegistryRuntimeState.source_weather_update_effect_state; SourceContentRegistryRuntimeState.source_weather_weather_state_comp_init_state; SourceContentRegistryRuntimeState.source_weather_weather_state_comp_update_state; SourceContentRegistryRuntimeState.source_status_effect_applied_state; SourceContentRegistryRuntimeState.source_status_effect_create_icons_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_weather_update_effect_state; SourceContentRegistryRuntimeState.source_weather_weather_state_comp_init_state; SourceContentRegistryRuntimeState.source_weather_weather_state_comp_update_state; SourceContentRegistryRuntimeState.source_status_effect_applied_state; SourceContentRegistryRuntimeState.source_status_effect_create_icons_state",
+      "status": "active",
+      "source_slice": "N2782",
+      "java_source": "core/src/mindustry/type/Weather.java; core/src/mindustry/type/Weather.java; core/src/mindustry/type/Weather.java; core/src/mindustry/type/StatusEffect.java; core/src/mindustry/type/StatusEffect.java",
+      "source_method": "Weather.updateEffect(WeatherState); Weather.WeatherStateComp.init(Weather); Weather.WeatherStateComp.update(); StatusEffect.applied(Unit, float, boolean); StatusEffect.createIcons(MultiPacker)",
+      "params": [
+        {
+          "name": "weather",
+          "type": "Dictionary",
+          "schema": "source_weather_update_effect_state_input.weather"
+        },
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_weather_update_effect_state_input.state"
+        },
+        {
+          "name": "units",
+          "type": "Array",
+          "schema": "source_weather_update_effect_state_input.units"
+        },
+        {
+          "name": "time_delta",
+          "type": "float",
+          "schema": "source_weather_update_effect_state_input.time_delta"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_weather_update_effect_state_input.headless"
+        },
+        {
+          "name": "raw_noise",
+          "type": "float",
+          "schema": "source_weather_update_effect_state_input.raw_noise"
+        },
+        {
+          "name": "entity",
+          "type": "Dictionary",
+          "schema": "source_weather_weather_state_comp_init_state_input.entity"
+        },
+        {
+          "name": "weather",
+          "type": "Dictionary",
+          "schema": "source_weather_weather_state_comp_init_state_input.weather"
+        },
+        {
+          "name": "entity",
+          "type": "Dictionary",
+          "schema": "source_weather_weather_state_comp_update_state_input.entity"
+        },
+        {
+          "name": "time_delta",
+          "type": "float",
+          "schema": "source_weather_weather_state_comp_update_state_input.time_delta"
+        },
+        {
+          "name": "effect",
+          "type": "Dictionary",
+          "schema": "source_status_effect_applied_state_input.effect"
+        },
+        {
+          "name": "unit",
+          "type": "Dictionary",
+          "schema": "source_status_effect_applied_state_input.unit"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_status_effect_applied_state_input.time"
+        },
+        {
+          "name": "extend",
+          "type": "bool",
+          "schema": "source_status_effect_applied_state_input.extend"
+        },
+        {
+          "name": "effect",
+          "type": "Dictionary",
+          "schema": "source_status_effect_create_icons_state_input.effect"
+        },
+        {
+          "name": "packer",
+          "type": "Dictionary",
+          "schema": "source_status_effect_create_icons_state_input.packer"
+        }
+      ],
+      "return_keys": [
+        "state",
+        "ops",
+        "visited",
+        "noise",
+        "noise_evaluated",
+        "entity",
+        "entity",
+        "ops",
+        "removed",
+        "throws",
+        "ops",
+        "applied",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_weather_update_effect_registration",
+        "test_all_c08_weather_update_effect_input_evidence_is_exact",
+        "test_weather_update_effect_state",
+        "test_reference_graph_and_actual_c08_weather_update_effect",
+        "test_c08_weather_weather_state_comp_init_registration",
+        "test_all_c08_weather_weather_state_comp_init_input_evidence_is_exact",
+        "test_weather_weather_state_comp_init_state",
+        "test_reference_graph_and_actual_c08_weather_weather_state_comp_init",
+        "test_c08_weather_weather_state_comp_update_registration",
+        "test_all_c08_weather_weather_state_comp_update_input_evidence_is_exact",
+        "test_weather_weather_state_comp_update_state",
+        "test_reference_graph_and_actual_c08_weather_weather_state_comp_update",
+        "test_c08_status_effect_applied_registration",
+        "test_all_c08_status_effect_applied_input_evidence_is_exact",
+        "test_status_effect_applied_state",
+        "test_reference_graph_and_actual_c08_status_effect_applied",
+        "test_c08_status_effect_create_icons_registration",
+        "test_all_c08_status_effect_create_icons_input_evidence_is_exact",
+        "test_status_effect_create_icons_state",
+        "test_reference_graph_and_actual_c08_status_effect_create_icons"
+      ],
+      "runtime_proof": "/root/C08WeatherUpdateEffectProof; /root/C08WeatherWeatherStateCompInitProof; /root/C08WeatherWeatherStateCompUpdateProof; /root/C08StatusEffectAppliedProof; /root/C08StatusEffectCreateIconsProof",
+      "rule": "Source-backed Weather.updateEffect(WeatherState); Weather.WeatherStateComp.init(Weather); Weather.WeatherStateComp.update(); StatusEffect.applied(Unit, float, boolean); StatusEffect.createIcons(MultiPacker) state.",
+      "return_type": "Dictionary"
     }
   },
   "policy": {

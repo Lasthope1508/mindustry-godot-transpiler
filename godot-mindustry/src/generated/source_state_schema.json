@@ -354818,6 +354818,386 @@
       },
       "runtime_proof": "/root/C08SaveVersionWriteMetaProof",
       "rule": "Source-backed SaveVersion.writeMeta(DataOutput, StringMap) state."
+    },
+    "source_weather_update_effect_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_update_effect_state",
+      "source_slice": "N2782",
+      "keys": {
+        "weather": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public void updateEffect(WeatherState state){",
+          "rule": "Weather descriptor {status (null = StatusEffects.none), status_duration, status_air, status_ground, sound (null = Sounds.none), sound_vol, sound_vol_min, sound_vol_osc_mag, sound_vol_osc_scl}.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_update_effect_state"
+          ]
+        },
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public void updateEffect(WeatherState state){",
+          "rule": "WeatherState descriptor {effect_timer, opacity}; effect_timer mutated in place.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_update_effect_state"
+          ]
+        },
+        "units": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                Groups.unit.each(u -> {",
+          "rule": "Unit descriptors {grounded, flying} in Groups.unit iteration order; checkTarget computed in GD.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_update_effect_state"
+          ]
+        },
+        "time_delta": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                state.effectTimer -= Time.delta;",
+          "rule": "Time.delta precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_update_effect_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        if(!headless && sound != Sounds.none){",
+          "rule": "Vars.headless precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_update_effect_state"
+          ]
+        },
+        "raw_noise": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            float noise = soundVolOscMag > 0 ? (float)Math.abs(Noise.rawNoise(Time.time / soundVolOscScl)) * soundVolOscMag : 0;",
+          "rule": "Noise.rawNoise(Time.time / soundVolOscScl) precomputed value; abs and osc-mag multiply in GD, only evaluated when sound_vol_osc_mag > 0.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_update_effect_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherUpdateEffectProof",
+      "rule": "Source-backed Weather.updateEffect(WeatherState) state."
+    },
+    "source_weather_update_effect_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_update_effect_state",
+      "source_slice": "N2782",
+      "keys": {
+        "state": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "    public void updateEffect(WeatherState state){",
+          "rule": "The same state descriptor by identity, effect_timer mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_update_effect_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                        u.apply(status, statusDuration);",
+          "rule": "Apply ops in unit order, then the loop-sound op when the sound branch runs.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_update_effect_state"
+          ]
+        },
+        "visited": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "                Groups.unit.each(u -> {",
+          "rule": "Units visited by the each loop; 0 when the timer branch does not run.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_update_effect_state"
+          ]
+        },
+        "noise": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            float noise = soundVolOscMag > 0 ? (float)Math.abs(Noise.rawNoise(Time.time / soundVolOscScl)) * soundVolOscMag : 0;",
+          "rule": "abs(raw_noise) * sound_vol_osc_mag, or 0 when osc mag <= 0 or the sound branch is skipped.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_update_effect_state"
+          ]
+        },
+        "noise_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            float noise = soundVolOscMag > 0 ? (float)Math.abs(Noise.rawNoise(Time.time / soundVolOscScl)) * soundVolOscMag : 0;",
+          "rule": "True only when the ternary evaluates rawNoise (sound branch taken and osc mag > 0).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_update_effect_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherUpdateEffectProof",
+      "rule": "Source-backed Weather.updateEffect(WeatherState) state."
+    },
+    "source_weather_weather_state_comp_init_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_init_state",
+      "source_slice": "N2782",
+      "keys": {
+        "entity": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        void init(Weather weather){",
+          "rule": "WeatherState entity descriptor; weather field set in place.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_init_state"
+          ]
+        },
+        "weather": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            this.weather = weather;",
+          "rule": "Weather descriptor stored by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherWeatherStateCompInitProof",
+      "rule": "Source-backed Weather.WeatherStateComp.init(Weather) state."
+    },
+    "source_weather_weather_state_comp_init_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_init_state",
+      "source_slice": "N2782",
+      "keys": {
+        "entity": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        void init(Weather weather){",
+          "rule": "The same entity descriptor by identity with weather set.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherWeatherStateCompInitProof",
+      "rule": "Source-backed Weather.WeatherStateComp.init(Weather) state."
+    },
+    "source_weather_weather_state_comp_update_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_update_state",
+      "source_slice": "N2782",
+      "keys": {
+        "entity": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        public void update(){",
+          "rule": "WeatherState entity descriptor {weather, life, opacity}; life/opacity mutated in place. fadeTime = 240 (60 * 4) pinned in GD.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_update_state"
+          ]
+        },
+        "time_delta": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            life -= Time.delta;",
+          "rule": "Time.delta precomputed; lerpDelta clamp(0.004 * delta) computed in GD.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherWeatherStateCompUpdateProof",
+      "rule": "Source-backed Weather.WeatherStateComp.update() state."
+    },
+    "source_weather_weather_state_comp_update_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_update_state",
+      "source_slice": "N2782",
+      "keys": {
+        "entity": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "        public void update(){",
+          "rule": "The same entity descriptor by identity, life/opacity mutated.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_update_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            weather.update(self());",
+          "rule": "update then update_effect delegate ops in Java order, remove op last when life < 0.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_update_state"
+          ]
+        },
+        "removed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            if(life < 0){",
+          "rule": "True when life drops below 0 after the delegate calls.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_update_state"
+          ]
+        },
+        "throws": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Weather.java",
+          "java_expr": "            weather.update(self());",
+          "rule": "NullPointerException descriptor when weather is null (opacity/life already mutated, no ops); null otherwise.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeatherWeatherStateCompUpdateProof",
+      "rule": "Source-backed Weather.WeatherStateComp.update() state."
+    },
+    "source_status_effect_applied_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_applied_state",
+      "source_slice": "N2782",
+      "keys": {
+        "effect": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "    public void applied(Unit unit, float time, boolean extend){",
+          "rule": "StatusEffect descriptor {apply_effect, apply_color, apply_extend, parentize_apply_effect}.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_applied_state"
+          ]
+        },
+        "unit": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(!extend || applyExtend) applyEffect.at(unit.x, unit.y, 0, applyColor, parentizeApplyEffect ? unit : null);",
+          "rule": "Unit descriptor {x, y}; parent target when parentize_apply_effect.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_applied_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "    public void applied(Unit unit, float time, boolean extend){",
+          "rule": "Duration argument; the Java body never reads it.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_applied_state"
+          ]
+        },
+        "extend": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(!extend || applyExtend) applyEffect.at(unit.x, unit.y, 0, applyColor, parentizeApplyEffect ? unit : null);",
+          "rule": "Extend flag; effect fires when not extend or apply_extend.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_applied_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectAppliedProof",
+      "rule": "Source-backed StatusEffect.applied(Unit, float, boolean) state."
+    },
+    "source_status_effect_applied_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_applied_state",
+      "source_slice": "N2782",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(!extend || applyExtend) applyEffect.at(unit.x, unit.y, 0, applyColor, parentizeApplyEffect ? unit : null);",
+          "rule": "Single apply-effect-at op (rotation 0) or empty.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_applied_state"
+          ]
+        },
+        "applied": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(!extend || applyExtend) applyEffect.at(unit.x, unit.y, 0, applyColor, parentizeApplyEffect ? unit : null);",
+          "rule": "True when the effect op fired.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_applied_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectAppliedProof",
+      "rule": "Source-backed StatusEffect.applied(Unit, float, boolean) state."
+    },
+    "source_status_effect_create_icons_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_create_icons_state",
+      "source_slice": "N2782",
+      "keys": {
+        "effect": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "    public void createIcons(MultiPacker packer){",
+          "rule": "StatusEffect descriptor {outline, ui_icon}; Pal.gray = 454545 (Pal.java:82) and radius 3 pinned in GD.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_create_icons_state"
+          ]
+        },
+        "packer": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        super.createIcons(packer);",
+          "rule": "MultiPacker descriptor passed to super and makeOutline ops by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_create_icons_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectCreateIconsProof",
+      "rule": "Source-backed StatusEffect.createIcons(MultiPacker) state."
+    },
+    "source_status_effect_create_icons_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_create_icons_state",
+      "source_slice": "N2782",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            makeOutline(PageType.ui, packer, uiIcon, true, Pal.gray, 3);",
+          "rule": "Super op first (UnlockableContent body empty), then make-outline op when outline.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_create_icons_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectCreateIconsProof",
+      "rule": "Source-backed StatusEffect.createIcons(MultiPacker) state."
     }
   },
   "version": 1

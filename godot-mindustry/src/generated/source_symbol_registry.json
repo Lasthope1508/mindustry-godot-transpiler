@@ -299049,6 +299049,470 @@
         "test_reference_graph_and_actual_c08_save_version_write_meta"
       ],
       "runtime_proof": "/root/C08SaveVersionWriteMetaProof"
+    },
+    "source_weather_update_effect_state_input.weather": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_update_effect_state",
+      "godot_symbol": "source_weather_update_effect_state_input.weather",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.updateEffect(WeatherState)",
+      "java_expr": "    public void updateEffect(WeatherState state){",
+      "rule": "Weather descriptor {status (null = StatusEffects.none), status_duration, status_air, status_ground, sound (null = Sounds.none), sound_vol, sound_vol_min, sound_vol_osc_mag, sound_vol_osc_scl}.",
+      "tests": [
+        "test_c08_weather_update_effect_registration",
+        "test_all_c08_weather_update_effect_input_evidence_is_exact",
+        "test_weather_update_effect_state",
+        "test_reference_graph_and_actual_c08_weather_update_effect"
+      ],
+      "runtime_proof": "/root/C08WeatherUpdateEffectProof"
+    },
+    "source_weather_update_effect_state_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_update_effect_state",
+      "godot_symbol": "source_weather_update_effect_state_input.state",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.updateEffect(WeatherState)",
+      "java_expr": "    public void updateEffect(WeatherState state){",
+      "rule": "WeatherState descriptor {effect_timer, opacity}; effect_timer mutated in place.",
+      "tests": [
+        "test_c08_weather_update_effect_registration",
+        "test_all_c08_weather_update_effect_input_evidence_is_exact",
+        "test_weather_update_effect_state",
+        "test_reference_graph_and_actual_c08_weather_update_effect"
+      ],
+      "runtime_proof": "/root/C08WeatherUpdateEffectProof"
+    },
+    "source_weather_update_effect_state_input.units": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_update_effect_state",
+      "godot_symbol": "source_weather_update_effect_state_input.units",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.updateEffect(WeatherState)",
+      "java_expr": "                Groups.unit.each(u -> {",
+      "rule": "Unit descriptors {grounded, flying} in Groups.unit iteration order; checkTarget computed in GD.",
+      "tests": [
+        "test_c08_weather_update_effect_registration",
+        "test_all_c08_weather_update_effect_input_evidence_is_exact",
+        "test_weather_update_effect_state",
+        "test_reference_graph_and_actual_c08_weather_update_effect"
+      ],
+      "runtime_proof": "/root/C08WeatherUpdateEffectProof"
+    },
+    "source_weather_update_effect_state_input.time_delta": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_update_effect_state",
+      "godot_symbol": "source_weather_update_effect_state_input.time_delta",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.updateEffect(WeatherState)",
+      "java_expr": "                state.effectTimer -= Time.delta;",
+      "rule": "Time.delta precomputed.",
+      "tests": [
+        "test_c08_weather_update_effect_registration",
+        "test_all_c08_weather_update_effect_input_evidence_is_exact",
+        "test_weather_update_effect_state",
+        "test_reference_graph_and_actual_c08_weather_update_effect"
+      ],
+      "runtime_proof": "/root/C08WeatherUpdateEffectProof"
+    },
+    "source_weather_update_effect_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_update_effect_state",
+      "godot_symbol": "source_weather_update_effect_state_input.headless",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.updateEffect(WeatherState)",
+      "java_expr": "        if(!headless && sound != Sounds.none){",
+      "rule": "Vars.headless precomputed.",
+      "tests": [
+        "test_c08_weather_update_effect_registration",
+        "test_all_c08_weather_update_effect_input_evidence_is_exact",
+        "test_weather_update_effect_state",
+        "test_reference_graph_and_actual_c08_weather_update_effect"
+      ],
+      "runtime_proof": "/root/C08WeatherUpdateEffectProof"
+    },
+    "source_weather_update_effect_state_input.raw_noise": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_update_effect_state",
+      "godot_symbol": "source_weather_update_effect_state_input.raw_noise",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.updateEffect(WeatherState)",
+      "java_expr": "            float noise = soundVolOscMag > 0 ? (float)Math.abs(Noise.rawNoise(Time.time / soundVolOscScl)) * soundVolOscMag : 0;",
+      "rule": "Noise.rawNoise(Time.time / soundVolOscScl) precomputed value; abs and osc-mag multiply in GD, only evaluated when sound_vol_osc_mag > 0.",
+      "tests": [
+        "test_c08_weather_update_effect_registration",
+        "test_all_c08_weather_update_effect_input_evidence_is_exact",
+        "test_weather_update_effect_state",
+        "test_reference_graph_and_actual_c08_weather_update_effect"
+      ],
+      "runtime_proof": "/root/C08WeatherUpdateEffectProof"
+    },
+    "source_weather_update_effect_state_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_update_effect_state",
+      "godot_symbol": "source_weather_update_effect_state_result.state",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.updateEffect(WeatherState)",
+      "java_expr": "    public void updateEffect(WeatherState state){",
+      "rule": "The same state descriptor by identity, effect_timer mutated.",
+      "tests": [
+        "test_c08_weather_update_effect_registration",
+        "test_all_c08_weather_update_effect_input_evidence_is_exact",
+        "test_weather_update_effect_state",
+        "test_reference_graph_and_actual_c08_weather_update_effect"
+      ],
+      "runtime_proof": "/root/C08WeatherUpdateEffectProof"
+    },
+    "source_weather_update_effect_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_update_effect_state",
+      "godot_symbol": "source_weather_update_effect_state_result.ops",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.updateEffect(WeatherState)",
+      "java_expr": "                        u.apply(status, statusDuration);",
+      "rule": "Apply ops in unit order, then the loop-sound op when the sound branch runs.",
+      "tests": [
+        "test_c08_weather_update_effect_registration",
+        "test_all_c08_weather_update_effect_input_evidence_is_exact",
+        "test_weather_update_effect_state",
+        "test_reference_graph_and_actual_c08_weather_update_effect"
+      ],
+      "runtime_proof": "/root/C08WeatherUpdateEffectProof"
+    },
+    "source_weather_update_effect_state_result.visited": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_update_effect_state",
+      "godot_symbol": "source_weather_update_effect_state_result.visited",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.updateEffect(WeatherState)",
+      "java_expr": "                Groups.unit.each(u -> {",
+      "rule": "Units visited by the each loop; 0 when the timer branch does not run.",
+      "tests": [
+        "test_c08_weather_update_effect_registration",
+        "test_all_c08_weather_update_effect_input_evidence_is_exact",
+        "test_weather_update_effect_state",
+        "test_reference_graph_and_actual_c08_weather_update_effect"
+      ],
+      "runtime_proof": "/root/C08WeatherUpdateEffectProof"
+    },
+    "source_weather_update_effect_state_result.noise": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_update_effect_state",
+      "godot_symbol": "source_weather_update_effect_state_result.noise",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.updateEffect(WeatherState)",
+      "java_expr": "            float noise = soundVolOscMag > 0 ? (float)Math.abs(Noise.rawNoise(Time.time / soundVolOscScl)) * soundVolOscMag : 0;",
+      "rule": "abs(raw_noise) * sound_vol_osc_mag, or 0 when osc mag <= 0 or the sound branch is skipped.",
+      "tests": [
+        "test_c08_weather_update_effect_registration",
+        "test_all_c08_weather_update_effect_input_evidence_is_exact",
+        "test_weather_update_effect_state",
+        "test_reference_graph_and_actual_c08_weather_update_effect"
+      ],
+      "runtime_proof": "/root/C08WeatherUpdateEffectProof"
+    },
+    "source_weather_update_effect_state_result.noise_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_update_effect_state",
+      "godot_symbol": "source_weather_update_effect_state_result.noise_evaluated",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.updateEffect(WeatherState)",
+      "java_expr": "            float noise = soundVolOscMag > 0 ? (float)Math.abs(Noise.rawNoise(Time.time / soundVolOscScl)) * soundVolOscMag : 0;",
+      "rule": "True only when the ternary evaluates rawNoise (sound branch taken and osc mag > 0).",
+      "tests": [
+        "test_c08_weather_update_effect_registration",
+        "test_all_c08_weather_update_effect_input_evidence_is_exact",
+        "test_weather_update_effect_state",
+        "test_reference_graph_and_actual_c08_weather_update_effect"
+      ],
+      "runtime_proof": "/root/C08WeatherUpdateEffectProof"
+    },
+    "source_weather_weather_state_comp_init_state_input.entity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_init_state",
+      "godot_symbol": "source_weather_weather_state_comp_init_state_input.entity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.init(Weather)",
+      "java_expr": "        void init(Weather weather){",
+      "rule": "WeatherState entity descriptor; weather field set in place.",
+      "tests": [
+        "test_c08_weather_weather_state_comp_init_registration",
+        "test_all_c08_weather_weather_state_comp_init_input_evidence_is_exact",
+        "test_weather_weather_state_comp_init_state",
+        "test_reference_graph_and_actual_c08_weather_weather_state_comp_init"
+      ],
+      "runtime_proof": "/root/C08WeatherWeatherStateCompInitProof"
+    },
+    "source_weather_weather_state_comp_init_state_input.weather": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_init_state",
+      "godot_symbol": "source_weather_weather_state_comp_init_state_input.weather",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.init(Weather)",
+      "java_expr": "            this.weather = weather;",
+      "rule": "Weather descriptor stored by identity.",
+      "tests": [
+        "test_c08_weather_weather_state_comp_init_registration",
+        "test_all_c08_weather_weather_state_comp_init_input_evidence_is_exact",
+        "test_weather_weather_state_comp_init_state",
+        "test_reference_graph_and_actual_c08_weather_weather_state_comp_init"
+      ],
+      "runtime_proof": "/root/C08WeatherWeatherStateCompInitProof"
+    },
+    "source_weather_weather_state_comp_init_state_result.entity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_init_state",
+      "godot_symbol": "source_weather_weather_state_comp_init_state_result.entity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.init(Weather)",
+      "java_expr": "        void init(Weather weather){",
+      "rule": "The same entity descriptor by identity with weather set.",
+      "tests": [
+        "test_c08_weather_weather_state_comp_init_registration",
+        "test_all_c08_weather_weather_state_comp_init_input_evidence_is_exact",
+        "test_weather_weather_state_comp_init_state",
+        "test_reference_graph_and_actual_c08_weather_weather_state_comp_init"
+      ],
+      "runtime_proof": "/root/C08WeatherWeatherStateCompInitProof"
+    },
+    "source_weather_weather_state_comp_update_state_input.entity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_update_state",
+      "godot_symbol": "source_weather_weather_state_comp_update_state_input.entity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.update()",
+      "java_expr": "        public void update(){",
+      "rule": "WeatherState entity descriptor {weather, life, opacity}; life/opacity mutated in place. fadeTime = 240 (60 * 4) pinned in GD.",
+      "tests": [
+        "test_c08_weather_weather_state_comp_update_registration",
+        "test_all_c08_weather_weather_state_comp_update_input_evidence_is_exact",
+        "test_weather_weather_state_comp_update_state",
+        "test_reference_graph_and_actual_c08_weather_weather_state_comp_update"
+      ],
+      "runtime_proof": "/root/C08WeatherWeatherStateCompUpdateProof"
+    },
+    "source_weather_weather_state_comp_update_state_input.time_delta": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_update_state",
+      "godot_symbol": "source_weather_weather_state_comp_update_state_input.time_delta",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.update()",
+      "java_expr": "            life -= Time.delta;",
+      "rule": "Time.delta precomputed; lerpDelta clamp(0.004 * delta) computed in GD.",
+      "tests": [
+        "test_c08_weather_weather_state_comp_update_registration",
+        "test_all_c08_weather_weather_state_comp_update_input_evidence_is_exact",
+        "test_weather_weather_state_comp_update_state",
+        "test_reference_graph_and_actual_c08_weather_weather_state_comp_update"
+      ],
+      "runtime_proof": "/root/C08WeatherWeatherStateCompUpdateProof"
+    },
+    "source_weather_weather_state_comp_update_state_result.entity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_update_state",
+      "godot_symbol": "source_weather_weather_state_comp_update_state_result.entity",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.update()",
+      "java_expr": "        public void update(){",
+      "rule": "The same entity descriptor by identity, life/opacity mutated.",
+      "tests": [
+        "test_c08_weather_weather_state_comp_update_registration",
+        "test_all_c08_weather_weather_state_comp_update_input_evidence_is_exact",
+        "test_weather_weather_state_comp_update_state",
+        "test_reference_graph_and_actual_c08_weather_weather_state_comp_update"
+      ],
+      "runtime_proof": "/root/C08WeatherWeatherStateCompUpdateProof"
+    },
+    "source_weather_weather_state_comp_update_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_update_state",
+      "godot_symbol": "source_weather_weather_state_comp_update_state_result.ops",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.update()",
+      "java_expr": "            weather.update(self());",
+      "rule": "update then update_effect delegate ops in Java order, remove op last when life < 0.",
+      "tests": [
+        "test_c08_weather_weather_state_comp_update_registration",
+        "test_all_c08_weather_weather_state_comp_update_input_evidence_is_exact",
+        "test_weather_weather_state_comp_update_state",
+        "test_reference_graph_and_actual_c08_weather_weather_state_comp_update"
+      ],
+      "runtime_proof": "/root/C08WeatherWeatherStateCompUpdateProof"
+    },
+    "source_weather_weather_state_comp_update_state_result.removed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_update_state",
+      "godot_symbol": "source_weather_weather_state_comp_update_state_result.removed",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.update()",
+      "java_expr": "            if(life < 0){",
+      "rule": "True when life drops below 0 after the delegate calls.",
+      "tests": [
+        "test_c08_weather_weather_state_comp_update_registration",
+        "test_all_c08_weather_weather_state_comp_update_input_evidence_is_exact",
+        "test_weather_weather_state_comp_update_state",
+        "test_reference_graph_and_actual_c08_weather_weather_state_comp_update"
+      ],
+      "runtime_proof": "/root/C08WeatherWeatherStateCompUpdateProof"
+    },
+    "source_weather_weather_state_comp_update_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weather_weather_state_comp_update_state",
+      "godot_symbol": "source_weather_weather_state_comp_update_state_result.throws",
+      "java_source": "core/src/mindustry/type/Weather.java",
+      "java_method": "Weather.WeatherStateComp.update()",
+      "java_expr": "            weather.update(self());",
+      "rule": "NullPointerException descriptor when weather is null (opacity/life already mutated, no ops); null otherwise.",
+      "tests": [
+        "test_c08_weather_weather_state_comp_update_registration",
+        "test_all_c08_weather_weather_state_comp_update_input_evidence_is_exact",
+        "test_weather_weather_state_comp_update_state",
+        "test_reference_graph_and_actual_c08_weather_weather_state_comp_update"
+      ],
+      "runtime_proof": "/root/C08WeatherWeatherStateCompUpdateProof"
+    },
+    "source_status_effect_applied_state_input.effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_applied_state",
+      "godot_symbol": "source_status_effect_applied_state_input.effect",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.applied(Unit, float, boolean)",
+      "java_expr": "    public void applied(Unit unit, float time, boolean extend){",
+      "rule": "StatusEffect descriptor {apply_effect, apply_color, apply_extend, parentize_apply_effect}.",
+      "tests": [
+        "test_c08_status_effect_applied_registration",
+        "test_all_c08_status_effect_applied_input_evidence_is_exact",
+        "test_status_effect_applied_state",
+        "test_reference_graph_and_actual_c08_status_effect_applied"
+      ],
+      "runtime_proof": "/root/C08StatusEffectAppliedProof"
+    },
+    "source_status_effect_applied_state_input.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_applied_state",
+      "godot_symbol": "source_status_effect_applied_state_input.unit",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.applied(Unit, float, boolean)",
+      "java_expr": "        if(!extend || applyExtend) applyEffect.at(unit.x, unit.y, 0, applyColor, parentizeApplyEffect ? unit : null);",
+      "rule": "Unit descriptor {x, y}; parent target when parentize_apply_effect.",
+      "tests": [
+        "test_c08_status_effect_applied_registration",
+        "test_all_c08_status_effect_applied_input_evidence_is_exact",
+        "test_status_effect_applied_state",
+        "test_reference_graph_and_actual_c08_status_effect_applied"
+      ],
+      "runtime_proof": "/root/C08StatusEffectAppliedProof"
+    },
+    "source_status_effect_applied_state_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_applied_state",
+      "godot_symbol": "source_status_effect_applied_state_input.time",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.applied(Unit, float, boolean)",
+      "java_expr": "    public void applied(Unit unit, float time, boolean extend){",
+      "rule": "Duration argument; the Java body never reads it.",
+      "tests": [
+        "test_c08_status_effect_applied_registration",
+        "test_all_c08_status_effect_applied_input_evidence_is_exact",
+        "test_status_effect_applied_state",
+        "test_reference_graph_and_actual_c08_status_effect_applied"
+      ],
+      "runtime_proof": "/root/C08StatusEffectAppliedProof"
+    },
+    "source_status_effect_applied_state_input.extend": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_applied_state",
+      "godot_symbol": "source_status_effect_applied_state_input.extend",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.applied(Unit, float, boolean)",
+      "java_expr": "        if(!extend || applyExtend) applyEffect.at(unit.x, unit.y, 0, applyColor, parentizeApplyEffect ? unit : null);",
+      "rule": "Extend flag; effect fires when not extend or apply_extend.",
+      "tests": [
+        "test_c08_status_effect_applied_registration",
+        "test_all_c08_status_effect_applied_input_evidence_is_exact",
+        "test_status_effect_applied_state",
+        "test_reference_graph_and_actual_c08_status_effect_applied"
+      ],
+      "runtime_proof": "/root/C08StatusEffectAppliedProof"
+    },
+    "source_status_effect_applied_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_applied_state",
+      "godot_symbol": "source_status_effect_applied_state_result.ops",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.applied(Unit, float, boolean)",
+      "java_expr": "        if(!extend || applyExtend) applyEffect.at(unit.x, unit.y, 0, applyColor, parentizeApplyEffect ? unit : null);",
+      "rule": "Single apply-effect-at op (rotation 0) or empty.",
+      "tests": [
+        "test_c08_status_effect_applied_registration",
+        "test_all_c08_status_effect_applied_input_evidence_is_exact",
+        "test_status_effect_applied_state",
+        "test_reference_graph_and_actual_c08_status_effect_applied"
+      ],
+      "runtime_proof": "/root/C08StatusEffectAppliedProof"
+    },
+    "source_status_effect_applied_state_result.applied": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_applied_state",
+      "godot_symbol": "source_status_effect_applied_state_result.applied",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.applied(Unit, float, boolean)",
+      "java_expr": "        if(!extend || applyExtend) applyEffect.at(unit.x, unit.y, 0, applyColor, parentizeApplyEffect ? unit : null);",
+      "rule": "True when the effect op fired.",
+      "tests": [
+        "test_c08_status_effect_applied_registration",
+        "test_all_c08_status_effect_applied_input_evidence_is_exact",
+        "test_status_effect_applied_state",
+        "test_reference_graph_and_actual_c08_status_effect_applied"
+      ],
+      "runtime_proof": "/root/C08StatusEffectAppliedProof"
+    },
+    "source_status_effect_create_icons_state_input.effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_create_icons_state",
+      "godot_symbol": "source_status_effect_create_icons_state_input.effect",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.createIcons(MultiPacker)",
+      "java_expr": "    public void createIcons(MultiPacker packer){",
+      "rule": "StatusEffect descriptor {outline, ui_icon}; Pal.gray = 454545 (Pal.java:82) and radius 3 pinned in GD.",
+      "tests": [
+        "test_c08_status_effect_create_icons_registration",
+        "test_all_c08_status_effect_create_icons_input_evidence_is_exact",
+        "test_status_effect_create_icons_state",
+        "test_reference_graph_and_actual_c08_status_effect_create_icons"
+      ],
+      "runtime_proof": "/root/C08StatusEffectCreateIconsProof"
+    },
+    "source_status_effect_create_icons_state_input.packer": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_create_icons_state",
+      "godot_symbol": "source_status_effect_create_icons_state_input.packer",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.createIcons(MultiPacker)",
+      "java_expr": "        super.createIcons(packer);",
+      "rule": "MultiPacker descriptor passed to super and makeOutline ops by identity.",
+      "tests": [
+        "test_c08_status_effect_create_icons_registration",
+        "test_all_c08_status_effect_create_icons_input_evidence_is_exact",
+        "test_status_effect_create_icons_state",
+        "test_reference_graph_and_actual_c08_status_effect_create_icons"
+      ],
+      "runtime_proof": "/root/C08StatusEffectCreateIconsProof"
+    },
+    "source_status_effect_create_icons_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_create_icons_state",
+      "godot_symbol": "source_status_effect_create_icons_state_result.ops",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.createIcons(MultiPacker)",
+      "java_expr": "            makeOutline(PageType.ui, packer, uiIcon, true, Pal.gray, 3);",
+      "rule": "Super op first (UnlockableContent body empty), then make-outline op when outline.",
+      "tests": [
+        "test_c08_status_effect_create_icons_registration",
+        "test_all_c08_status_effect_create_icons_input_evidence_is_exact",
+        "test_status_effect_create_icons_state",
+        "test_reference_graph_and_actual_c08_status_effect_create_icons"
+      ],
+      "runtime_proof": "/root/C08StatusEffectCreateIconsProof"
     }
   },
   "version": 1

@@ -475,6 +475,36 @@ static func source_weather_remove_state(weather: Dictionary, entities: Array) ->
 static func source_weather_update_state_state(state: Dictionary) -> Dictionary:
 	return {"state": state, "ops": []}
 
+# Weather.updateEffect(WeatherState) (N2782,
+# Weather.java:86-105): entity-frame confirmed at
+# numbering 2026-12-15. Status timer arithmetic and
+# the checkTarget gate computed in GD; apply and
+# loop-sound are descriptor ops. Null status/sound
+# model the none singletons; raw noise precomputed,
+# evaluated only when the osc mag is positive.
+static func source_weather_update_effect_state(weather: Dictionary, state: Dictionary, units: Array, time_delta: float, headless: bool, raw_noise: float) -> Dictionary:
+	var ops: Array = []
+	var visited: int = 0
+	if weather.get("status") != null:
+		if state.get("effect_timer") <= 0.0:
+			state["effect_timer"] = weather.get("status_duration") - 5.0
+			for unit in units:
+				visited += 1
+				if (unit.get("grounded") and weather.get("status_ground")) or (unit.get("flying") and weather.get("status_air")):
+					ops.append({"op": "apply", "unit": unit, "status": weather.get("status"), "duration": weather.get("status_duration")})
+		else:
+			state["effect_timer"] = state.get("effect_timer") - time_delta
+	var noise: float = 0.0
+	var noise_evaluated: bool = false
+	if not headless and weather.get("sound") != null:
+		if weather.get("sound_vol_osc_mag") > 0.0:
+			noise = absf(raw_noise) * weather.get("sound_vol_osc_mag")
+			noise_evaluated = true
+		var scaled: float = (weather.get("sound_vol") + noise) * state.get("opacity")
+		var volume: float = NAN if is_nan(scaled) or is_nan(weather.get("sound_vol_min")) else maxf(scaled, weather.get("sound_vol_min"))
+		ops.append({"op": "loop_sound", "sound": weather.get("sound"), "volume": volume})
+	return {"state": state, "ops": ops, "visited": visited, "noise": noise, "noise_evaluated": noise_evaluated}
+
 # Weather.isHidden() (N2583, Weather.java:268-270):
 #     @Override
 #     public boolean isHidden(){
@@ -498,6 +528,42 @@ static func source_weather_create_weather_state(weather: Dictionary, intensity: 
 	var result: Dictionary = source_weather_create_duration_state(weather, intensity, duration, entity)
 	entity["wind"] = Vector2(wind_x, wind_y)
 	return result
+
+# Weather.WeatherStateComp.init(Weather) (N2782,
+# Weather.java:324-326): entity-frame confirmed at
+# numbering 2026-12-15; weather stored by identity
+# on the entity descriptor, returned by identity.
+static func source_weather_weather_state_comp_init_state(entity: Dictionary, weather: Variant) -> Dictionary:
+	entity["weather"] = weather
+	return {"entity": entity}
+
+# Weather.WeatherStateComp.update() (N2782,
+# Weather.java:329-344): fadeTime 240 pinned;
+# opacity/life arithmetic in GD (arc clamp and
+# Math.min NaN propagation kept), delegate ops in
+# Java order, remove last. Null weather throws
+# after the mutation, before any op.
+static func source_weather_weather_state_comp_update_state(entity: Dictionary, time_delta: float) -> Dictionary:
+	var life: float = entity.get("life")
+	var opacity: float = entity.get("opacity")
+	if life < 240.0:
+		var faded: float = life / 240.0
+		opacity = NAN if is_nan(faded) or is_nan(opacity) else minf(faded, opacity)
+	else:
+		var progress: float = 0.004 * time_delta
+		var clamped: float = progress if is_nan(progress) else maxf(minf(progress, 1.0), 0.0)
+		opacity = opacity + (1.0 - opacity) * clamped
+	life -= time_delta
+	entity["opacity"] = opacity
+	entity["life"] = life
+	var weather: Variant = entity.get("weather")
+	if weather == null:
+		return {"entity": entity, "ops": [], "removed": false, "throws": "NullPointerException"}
+	var ops: Array = [{"op": "update", "weather": weather}, {"op": "update_effect", "weather": weather}]
+	var removed: bool = life < 0.0
+	if removed:
+		ops.append({"op": "remove"})
+	return {"entity": entity, "ops": ops, "removed": removed, "throws": null}
 
 # SectorPreset.isHidden() (N2583, SectorPreset.java:123-125):
 #     @Override
@@ -906,6 +972,26 @@ static func source_liquid_to_string_state(localized_name: String) -> Dictionary:
 # before toString (Java order 211 < 244).
 static func source_status_effect_reacts_with_state(has_transition: bool) -> Dictionary:
 	return {"reacts_with": has_transition}
+
+# StatusEffect.applied(Unit, float, boolean)
+# (N2782, StatusEffect.java:230-232): entity-frame
+# confirmed at numbering 2026-12-15. The time
+# argument is never read by the Java body; the
+# effect op fires when not extend or apply_extend.
+static func source_status_effect_applied_state(effect: Dictionary, unit: Dictionary, time: float, extend: bool) -> Dictionary:
+	if not extend or effect.get("apply_extend"):
+		return {"ops": [{"op": "apply_effect_at", "effect": effect.get("apply_effect"), "x": unit.get("x"), "y": unit.get("y"), "rotation": 0.0, "color": effect.get("apply_color"), "parent": unit if effect.get("parentize_apply_effect") else null}], "applied": true}
+	return {"ops": [], "applied": false}
+
+# StatusEffect.createIcons(MultiPacker) (N2782,
+# StatusEffect.java:235-241): packer descriptor
+# ops; super body is empty, outline op carries
+# page ui, make-new true, gray hex and radius 3.
+static func source_status_effect_create_icons_state(effect: Dictionary, packer: Dictionary) -> Dictionary:
+	var ops: Array = [{"op": "super_create_icons", "packer": packer}]
+	if effect.get("outline"):
+		ops.append({"op": "make_outline", "page": "ui", "packer": packer, "region": effect.get("ui_icon"), "make_new": true, "outline_color": "454545", "outline_radius": 3})
+	return {"ops": ops}
 
 # StatusEffect.toString() (N2584, StatusEffect.java:244-246):
 #     public String toString(){
