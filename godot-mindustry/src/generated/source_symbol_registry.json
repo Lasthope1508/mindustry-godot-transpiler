@@ -299513,6 +299513,934 @@
         "test_reference_graph_and_actual_c08_status_effect_create_icons"
       ],
       "runtime_proof": "/root/C08StatusEffectCreateIconsProof"
+    },
+    "source_unit_type_create_state_input.type_desc": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_state",
+      "godot_symbol": "source_unit_type_create_state_input.type_desc",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.create(Team)",
+      "java_expr": "    public Unit create(Team team){",
+      "rule": "UnitType descriptor {flying, lifetime, default_command (null when unset)}; this.",
+      "tests": [
+        "test_c08_unit_type_create_registration",
+        "test_all_c08_unit_type_create_input_evidence_is_exact",
+        "test_unit_type_create_state",
+        "test_reference_graph_and_actual_c08_unit_type_create"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateProof"
+    },
+    "source_unit_type_create_state_input.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_state",
+      "godot_symbol": "source_unit_type_create_state_input.team",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.create(Team)",
+      "java_expr": "    public Unit create(Team team){",
+      "rule": "Team descriptor assigned to unit.team; identity preserved.",
+      "tests": [
+        "test_c08_unit_type_create_registration",
+        "test_all_c08_unit_type_create_input_evidence_is_exact",
+        "test_unit_type_create_state",
+        "test_reference_graph_and_actual_c08_unit_type_create"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateProof"
+    },
+    "source_unit_type_create_state_input.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_state",
+      "godot_symbol": "source_unit_type_create_state_input.unit",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.create(Team)",
+      "java_expr": "        Unit unit = constructor.get();",
+      "rule": "Constructor-result unit descriptor {abilities, controller_is_command_ai, is_timed_kill}; mutated in place.",
+      "tests": [
+        "test_c08_unit_type_create_registration",
+        "test_all_c08_unit_type_create_input_evidence_is_exact",
+        "test_unit_type_create_state",
+        "test_reference_graph_and_actual_c08_unit_type_create"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateProof"
+    },
+    "source_unit_type_create_state_result.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_state",
+      "godot_symbol": "source_unit_type_create_state_result.unit",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.create(Team)",
+      "java_expr": "        return unit;",
+      "rule": "The same unit descriptor by identity, team/elevation/command mutated.",
+      "tests": [
+        "test_c08_unit_type_create_registration",
+        "test_all_c08_unit_type_create_input_evidence_is_exact",
+        "test_unit_type_create_state",
+        "test_reference_graph_and_actual_c08_unit_type_create"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateProof"
+    },
+    "source_unit_type_create_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_state",
+      "godot_symbol": "source_unit_type_create_state_result.ops",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.create(Team)",
+      "java_expr": "        unit.setType(this);",
+      "rule": "Descriptor ops in Java order: set_team, set_type, optional set_command, ability_created per ability, heal, optional set_lifetime.",
+      "tests": [
+        "test_c08_unit_type_create_registration",
+        "test_all_c08_unit_type_create_input_evidence_is_exact",
+        "test_unit_type_create_state",
+        "test_reference_graph_and_actual_c08_unit_type_create"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateProof"
+    },
+    "source_unit_type_create_state_result.elevation": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_state",
+      "godot_symbol": "source_unit_type_create_state_result.elevation",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.create(Team)",
+      "java_expr": "        unit.elevation = flying ? 1f : 0;",
+      "rule": "1.0 when flying, else 0.0.",
+      "tests": [
+        "test_c08_unit_type_create_registration",
+        "test_all_c08_unit_type_create_input_evidence_is_exact",
+        "test_unit_type_create_state",
+        "test_reference_graph_and_actual_c08_unit_type_create"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateProof"
+    },
+    "source_unit_type_create_state_result.command_assigned": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_create_state",
+      "godot_symbol": "source_unit_type_create_state_result.command_assigned",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.create(Team)",
+      "java_expr": "            command.command = defaultCommand;",
+      "rule": "True only when controller is CommandAI and default_command is not null.",
+      "tests": [
+        "test_c08_unit_type_create_registration",
+        "test_all_c08_unit_type_create_input_evidence_is_exact",
+        "test_unit_type_create_state",
+        "test_reference_graph_and_actual_c08_unit_type_create"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateProof"
+    },
+    "source_unit_type_spawn_rotation_state_input.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_rotation_state",
+      "godot_symbol": "source_unit_type_spawn_rotation_state_input.team",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float)",
+      "java_expr": "    public Unit spawn(Team team, float x, float y, float rotation){",
+      "rule": "Team descriptor passed through.",
+      "tests": [
+        "test_c08_unit_type_spawn_rotation_registration",
+        "test_all_c08_unit_type_spawn_rotation_input_evidence_is_exact",
+        "test_unit_type_spawn_rotation_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_rotation"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnRotationProof"
+    },
+    "source_unit_type_spawn_rotation_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_rotation_state",
+      "godot_symbol": "source_unit_type_spawn_rotation_state_input.x",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float)",
+      "java_expr": "    public Unit spawn(Team team, float x, float y, float rotation){",
+      "rule": "Spawn x passed through.",
+      "tests": [
+        "test_c08_unit_type_spawn_rotation_registration",
+        "test_all_c08_unit_type_spawn_rotation_input_evidence_is_exact",
+        "test_unit_type_spawn_rotation_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_rotation"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnRotationProof"
+    },
+    "source_unit_type_spawn_rotation_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_rotation_state",
+      "godot_symbol": "source_unit_type_spawn_rotation_state_input.y",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float)",
+      "java_expr": "    public Unit spawn(Team team, float x, float y, float rotation){",
+      "rule": "Spawn y passed through.",
+      "tests": [
+        "test_c08_unit_type_spawn_rotation_registration",
+        "test_all_c08_unit_type_spawn_rotation_input_evidence_is_exact",
+        "test_unit_type_spawn_rotation_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_rotation"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnRotationProof"
+    },
+    "source_unit_type_spawn_rotation_state_input.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_rotation_state",
+      "godot_symbol": "source_unit_type_spawn_rotation_state_input.rotation",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float)",
+      "java_expr": "    public Unit spawn(Team team, float x, float y, float rotation){",
+      "rule": "Spawn rotation passed through.",
+      "tests": [
+        "test_c08_unit_type_spawn_rotation_registration",
+        "test_all_c08_unit_type_spawn_rotation_input_evidence_is_exact",
+        "test_unit_type_spawn_rotation_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_rotation"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnRotationProof"
+    },
+    "source_unit_type_spawn_rotation_state_result.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_rotation_state",
+      "godot_symbol": "source_unit_type_spawn_rotation_state_result.team",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float)",
+      "java_expr": "        return spawn(team, x, y, rotation, null);",
+      "rule": "Team forwarded to the Cons overload.",
+      "tests": [
+        "test_c08_unit_type_spawn_rotation_registration",
+        "test_all_c08_unit_type_spawn_rotation_input_evidence_is_exact",
+        "test_unit_type_spawn_rotation_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_rotation"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnRotationProof"
+    },
+    "source_unit_type_spawn_rotation_state_result.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_rotation_state",
+      "godot_symbol": "source_unit_type_spawn_rotation_state_result.x",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float)",
+      "java_expr": "        return spawn(team, x, y, rotation, null);",
+      "rule": "x forwarded.",
+      "tests": [
+        "test_c08_unit_type_spawn_rotation_registration",
+        "test_all_c08_unit_type_spawn_rotation_input_evidence_is_exact",
+        "test_unit_type_spawn_rotation_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_rotation"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnRotationProof"
+    },
+    "source_unit_type_spawn_rotation_state_result.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_rotation_state",
+      "godot_symbol": "source_unit_type_spawn_rotation_state_result.y",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float)",
+      "java_expr": "        return spawn(team, x, y, rotation, null);",
+      "rule": "y forwarded.",
+      "tests": [
+        "test_c08_unit_type_spawn_rotation_registration",
+        "test_all_c08_unit_type_spawn_rotation_input_evidence_is_exact",
+        "test_unit_type_spawn_rotation_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_rotation"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnRotationProof"
+    },
+    "source_unit_type_spawn_rotation_state_result.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_rotation_state",
+      "godot_symbol": "source_unit_type_spawn_rotation_state_result.rotation",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float)",
+      "java_expr": "        return spawn(team, x, y, rotation, null);",
+      "rule": "Rotation forwarded.",
+      "tests": [
+        "test_c08_unit_type_spawn_rotation_registration",
+        "test_all_c08_unit_type_spawn_rotation_input_evidence_is_exact",
+        "test_unit_type_spawn_rotation_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_rotation"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnRotationProof"
+    },
+    "source_unit_type_spawn_rotation_state_result.cons": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_rotation_state",
+      "godot_symbol": "source_unit_type_spawn_rotation_state_result.cons",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float)",
+      "java_expr": "        return spawn(team, x, y, rotation, null);",
+      "rule": "Always null: this overload passes a null Cons.",
+      "tests": [
+        "test_c08_unit_type_spawn_rotation_registration",
+        "test_all_c08_unit_type_spawn_rotation_input_evidence_is_exact",
+        "test_unit_type_spawn_rotation_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_rotation"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnRotationProof"
+    },
+    "source_unit_type_spawn_rotation_state_result.chain": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_rotation_state",
+      "godot_symbol": "source_unit_type_spawn_rotation_state_result.chain",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float)",
+      "java_expr": "        return spawn(team, x, y, rotation, null);",
+      "rule": "Delegate chain of overload names, outermost first.",
+      "tests": [
+        "test_c08_unit_type_spawn_rotation_registration",
+        "test_all_c08_unit_type_spawn_rotation_input_evidence_is_exact",
+        "test_unit_type_spawn_rotation_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_rotation"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnRotationProof"
+    },
+    "source_unit_type_spawn_rotation_state_result.delegate_op": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_rotation_state",
+      "godot_symbol": "source_unit_type_spawn_rotation_state_result.delegate_op",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float, float)",
+      "java_expr": "        return spawn(team, x, y, rotation, null);",
+      "rule": "Descriptor op for the unslotted spawn(Team, float, float, float, Cons) callee.",
+      "tests": [
+        "test_c08_unit_type_spawn_rotation_registration",
+        "test_all_c08_unit_type_spawn_rotation_input_evidence_is_exact",
+        "test_unit_type_spawn_rotation_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_rotation"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnRotationProof"
+    },
+    "source_unit_type_spawn_xy_state_input.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_state",
+      "godot_symbol": "source_unit_type_spawn_xy_state_input.team",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float)",
+      "java_expr": "    public Unit spawn(Team team, float x, float y){",
+      "rule": "Team descriptor passed through.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_registration",
+        "test_all_c08_unit_type_spawn_xy_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyProof"
+    },
+    "source_unit_type_spawn_xy_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_state",
+      "godot_symbol": "source_unit_type_spawn_xy_state_input.x",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float)",
+      "java_expr": "    public Unit spawn(Team team, float x, float y){",
+      "rule": "Spawn x passed through.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_registration",
+        "test_all_c08_unit_type_spawn_xy_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyProof"
+    },
+    "source_unit_type_spawn_xy_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_state",
+      "godot_symbol": "source_unit_type_spawn_xy_state_input.y",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float)",
+      "java_expr": "    public Unit spawn(Team team, float x, float y){",
+      "rule": "Spawn y passed through.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_registration",
+        "test_all_c08_unit_type_spawn_xy_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyProof"
+    },
+    "source_unit_type_spawn_xy_state_result.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_state",
+      "godot_symbol": "source_unit_type_spawn_xy_state_result.team",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float)",
+      "java_expr": "        return spawn(team, x, y, 0f);",
+      "rule": "Team forwarded to the rotation overload.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_registration",
+        "test_all_c08_unit_type_spawn_xy_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyProof"
+    },
+    "source_unit_type_spawn_xy_state_result.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_state",
+      "godot_symbol": "source_unit_type_spawn_xy_state_result.x",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float)",
+      "java_expr": "        return spawn(team, x, y, 0f);",
+      "rule": "x forwarded.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_registration",
+        "test_all_c08_unit_type_spawn_xy_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyProof"
+    },
+    "source_unit_type_spawn_xy_state_result.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_state",
+      "godot_symbol": "source_unit_type_spawn_xy_state_result.y",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float)",
+      "java_expr": "        return spawn(team, x, y, 0f);",
+      "rule": "y forwarded.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_registration",
+        "test_all_c08_unit_type_spawn_xy_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyProof"
+    },
+    "source_unit_type_spawn_xy_state_result.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_state",
+      "godot_symbol": "source_unit_type_spawn_xy_state_result.rotation",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float)",
+      "java_expr": "        return spawn(team, x, y, 0f);",
+      "rule": "Always 0.0: the pinned default rotation.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_registration",
+        "test_all_c08_unit_type_spawn_xy_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyProof"
+    },
+    "source_unit_type_spawn_xy_state_result.cons": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_state",
+      "godot_symbol": "source_unit_type_spawn_xy_state_result.cons",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float)",
+      "java_expr": "        return spawn(team, x, y, 0f);",
+      "rule": "Always null via the rotation overload.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_registration",
+        "test_all_c08_unit_type_spawn_xy_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyProof"
+    },
+    "source_unit_type_spawn_xy_state_result.chain": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_state",
+      "godot_symbol": "source_unit_type_spawn_xy_state_result.chain",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float)",
+      "java_expr": "        return spawn(team, x, y, 0f);",
+      "rule": "Delegate chain, outermost first.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_registration",
+        "test_all_c08_unit_type_spawn_xy_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyProof"
+    },
+    "source_unit_type_spawn_xy_state_result.delegate_op": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_state",
+      "godot_symbol": "source_unit_type_spawn_xy_state_result.delegate_op",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, float, float)",
+      "java_expr": "        return spawn(team, x, y, 0f);",
+      "rule": "Descriptor op for the Cons callee at the chain end.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_registration",
+        "test_all_c08_unit_type_spawn_xy_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyProof"
+    },
+    "source_unit_type_spawn_xy_default_state_input.default_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_default_state",
+      "godot_symbol": "source_unit_type_spawn_xy_default_state_input.default_team",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(float, float)",
+      "java_expr": "        return spawn(state.rules.defaultTeam, x, y);",
+      "rule": "state.rules.defaultTeam precomputed.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_default_registration",
+        "test_all_c08_unit_type_spawn_xy_default_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_default_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy_default"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyDefaultProof"
+    },
+    "source_unit_type_spawn_xy_default_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_default_state",
+      "godot_symbol": "source_unit_type_spawn_xy_default_state_input.x",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(float, float)",
+      "java_expr": "    public Unit spawn(float x, float y){",
+      "rule": "Spawn x passed through.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_default_registration",
+        "test_all_c08_unit_type_spawn_xy_default_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_default_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy_default"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyDefaultProof"
+    },
+    "source_unit_type_spawn_xy_default_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_default_state",
+      "godot_symbol": "source_unit_type_spawn_xy_default_state_input.y",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(float, float)",
+      "java_expr": "    public Unit spawn(float x, float y){",
+      "rule": "Spawn y passed through.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_default_registration",
+        "test_all_c08_unit_type_spawn_xy_default_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_default_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy_default"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyDefaultProof"
+    },
+    "source_unit_type_spawn_xy_default_state_result.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_default_state",
+      "godot_symbol": "source_unit_type_spawn_xy_default_state_result.team",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(float, float)",
+      "java_expr": "        return spawn(state.rules.defaultTeam, x, y);",
+      "rule": "The default team, forwarded as team.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_default_registration",
+        "test_all_c08_unit_type_spawn_xy_default_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_default_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy_default"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyDefaultProof"
+    },
+    "source_unit_type_spawn_xy_default_state_result.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_default_state",
+      "godot_symbol": "source_unit_type_spawn_xy_default_state_result.x",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(float, float)",
+      "java_expr": "        return spawn(state.rules.defaultTeam, x, y);",
+      "rule": "x forwarded.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_default_registration",
+        "test_all_c08_unit_type_spawn_xy_default_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_default_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy_default"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyDefaultProof"
+    },
+    "source_unit_type_spawn_xy_default_state_result.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_default_state",
+      "godot_symbol": "source_unit_type_spawn_xy_default_state_result.y",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(float, float)",
+      "java_expr": "        return spawn(state.rules.defaultTeam, x, y);",
+      "rule": "y forwarded.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_default_registration",
+        "test_all_c08_unit_type_spawn_xy_default_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_default_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy_default"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyDefaultProof"
+    },
+    "source_unit_type_spawn_xy_default_state_result.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_default_state",
+      "godot_symbol": "source_unit_type_spawn_xy_default_state_result.rotation",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(float, float)",
+      "java_expr": "        return spawn(state.rules.defaultTeam, x, y);",
+      "rule": "Always 0.0 via the xy overload.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_default_registration",
+        "test_all_c08_unit_type_spawn_xy_default_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_default_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy_default"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyDefaultProof"
+    },
+    "source_unit_type_spawn_xy_default_state_result.cons": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_default_state",
+      "godot_symbol": "source_unit_type_spawn_xy_default_state_result.cons",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(float, float)",
+      "java_expr": "        return spawn(state.rules.defaultTeam, x, y);",
+      "rule": "Always null via the chain.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_default_registration",
+        "test_all_c08_unit_type_spawn_xy_default_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_default_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy_default"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyDefaultProof"
+    },
+    "source_unit_type_spawn_xy_default_state_result.chain": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_default_state",
+      "godot_symbol": "source_unit_type_spawn_xy_default_state_result.chain",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(float, float)",
+      "java_expr": "        return spawn(state.rules.defaultTeam, x, y);",
+      "rule": "Delegate chain, outermost first.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_default_registration",
+        "test_all_c08_unit_type_spawn_xy_default_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_default_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy_default"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyDefaultProof"
+    },
+    "source_unit_type_spawn_xy_default_state_result.delegate_op": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_xy_default_state",
+      "godot_symbol": "source_unit_type_spawn_xy_default_state_result.delegate_op",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(float, float)",
+      "java_expr": "        return spawn(state.rules.defaultTeam, x, y);",
+      "rule": "Descriptor op for the Cons callee at the chain end.",
+      "tests": [
+        "test_c08_unit_type_spawn_xy_default_registration",
+        "test_all_c08_unit_type_spawn_xy_default_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_default_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy_default"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnXyDefaultProof"
+    },
+    "source_unit_type_spawn_team_position_state_input.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_team_position_state",
+      "godot_symbol": "source_unit_type_spawn_team_position_state_input.team",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, Position)",
+      "java_expr": "    public Unit spawn(Team team, Position pos){",
+      "rule": "Team descriptor passed through.",
+      "tests": [
+        "test_c08_unit_type_spawn_team_position_registration",
+        "test_all_c08_unit_type_spawn_team_position_input_evidence_is_exact",
+        "test_unit_type_spawn_team_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_team_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnTeamPositionProof"
+    },
+    "source_unit_type_spawn_team_position_state_input.pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_team_position_state",
+      "godot_symbol": "source_unit_type_spawn_team_position_state_input.pos",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, Position)",
+      "java_expr": "        return spawn(team, pos.getX(), pos.getY());",
+      "rule": "Position descriptor {x, y}; getX/getY read in GD.",
+      "tests": [
+        "test_c08_unit_type_spawn_team_position_registration",
+        "test_all_c08_unit_type_spawn_team_position_input_evidence_is_exact",
+        "test_unit_type_spawn_team_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_team_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnTeamPositionProof"
+    },
+    "source_unit_type_spawn_team_position_state_result.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_team_position_state",
+      "godot_symbol": "source_unit_type_spawn_team_position_state_result.team",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, Position)",
+      "java_expr": "        return spawn(team, pos.getX(), pos.getY());",
+      "rule": "Team forwarded to the xy overload.",
+      "tests": [
+        "test_c08_unit_type_spawn_team_position_registration",
+        "test_all_c08_unit_type_spawn_team_position_input_evidence_is_exact",
+        "test_unit_type_spawn_team_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_team_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnTeamPositionProof"
+    },
+    "source_unit_type_spawn_team_position_state_result.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_team_position_state",
+      "godot_symbol": "source_unit_type_spawn_team_position_state_result.x",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, Position)",
+      "java_expr": "        return spawn(team, pos.getX(), pos.getY());",
+      "rule": "pos.getX() extracted in GD.",
+      "tests": [
+        "test_c08_unit_type_spawn_team_position_registration",
+        "test_all_c08_unit_type_spawn_team_position_input_evidence_is_exact",
+        "test_unit_type_spawn_team_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_team_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnTeamPositionProof"
+    },
+    "source_unit_type_spawn_team_position_state_result.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_team_position_state",
+      "godot_symbol": "source_unit_type_spawn_team_position_state_result.y",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, Position)",
+      "java_expr": "        return spawn(team, pos.getX(), pos.getY());",
+      "rule": "pos.getY() extracted in GD.",
+      "tests": [
+        "test_c08_unit_type_spawn_team_position_registration",
+        "test_all_c08_unit_type_spawn_team_position_input_evidence_is_exact",
+        "test_unit_type_spawn_team_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_team_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnTeamPositionProof"
+    },
+    "source_unit_type_spawn_team_position_state_result.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_team_position_state",
+      "godot_symbol": "source_unit_type_spawn_team_position_state_result.rotation",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, Position)",
+      "java_expr": "        return spawn(team, pos.getX(), pos.getY());",
+      "rule": "Always 0.0 via the xy overload.",
+      "tests": [
+        "test_c08_unit_type_spawn_team_position_registration",
+        "test_all_c08_unit_type_spawn_team_position_input_evidence_is_exact",
+        "test_unit_type_spawn_team_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_team_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnTeamPositionProof"
+    },
+    "source_unit_type_spawn_team_position_state_result.cons": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_team_position_state",
+      "godot_symbol": "source_unit_type_spawn_team_position_state_result.cons",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, Position)",
+      "java_expr": "        return spawn(team, pos.getX(), pos.getY());",
+      "rule": "Always null via the chain.",
+      "tests": [
+        "test_c08_unit_type_spawn_team_position_registration",
+        "test_all_c08_unit_type_spawn_team_position_input_evidence_is_exact",
+        "test_unit_type_spawn_team_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_team_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnTeamPositionProof"
+    },
+    "source_unit_type_spawn_team_position_state_result.chain": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_team_position_state",
+      "godot_symbol": "source_unit_type_spawn_team_position_state_result.chain",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, Position)",
+      "java_expr": "        return spawn(team, pos.getX(), pos.getY());",
+      "rule": "Delegate chain, outermost first.",
+      "tests": [
+        "test_c08_unit_type_spawn_team_position_registration",
+        "test_all_c08_unit_type_spawn_team_position_input_evidence_is_exact",
+        "test_unit_type_spawn_team_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_team_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnTeamPositionProof"
+    },
+    "source_unit_type_spawn_team_position_state_result.delegate_op": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_team_position_state",
+      "godot_symbol": "source_unit_type_spawn_team_position_state_result.delegate_op",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, Position)",
+      "java_expr": "        return spawn(team, pos.getX(), pos.getY());",
+      "rule": "Descriptor op for the Cons callee at the chain end.",
+      "tests": [
+        "test_c08_unit_type_spawn_team_position_registration",
+        "test_all_c08_unit_type_spawn_team_position_input_evidence_is_exact",
+        "test_unit_type_spawn_team_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_team_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnTeamPositionProof"
+    },
+    "source_unit_type_spawn_team_position_state_result.pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_team_position_state",
+      "godot_symbol": "source_unit_type_spawn_team_position_state_result.pos",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Team, Position)",
+      "java_expr": "    public Unit spawn(Team team, Position pos){",
+      "rule": "The same pos descriptor by identity.",
+      "tests": [
+        "test_c08_unit_type_spawn_team_position_registration",
+        "test_all_c08_unit_type_spawn_team_position_input_evidence_is_exact",
+        "test_unit_type_spawn_team_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_team_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnTeamPositionProof"
+    },
+    "source_unit_type_spawn_position_state_input.default_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_state",
+      "godot_symbol": "source_unit_type_spawn_position_state_input.default_team",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position)",
+      "java_expr": "        return spawn(state.rules.defaultTeam, pos);",
+      "rule": "state.rules.defaultTeam precomputed.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_registration",
+        "test_all_c08_unit_type_spawn_position_input_evidence_is_exact",
+        "test_unit_type_spawn_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionProof"
+    },
+    "source_unit_type_spawn_position_state_input.pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_state",
+      "godot_symbol": "source_unit_type_spawn_position_state_input.pos",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position)",
+      "java_expr": "    public Unit spawn(Position pos){",
+      "rule": "Position descriptor {x, y} forwarded whole.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_registration",
+        "test_all_c08_unit_type_spawn_position_input_evidence_is_exact",
+        "test_unit_type_spawn_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionProof"
+    },
+    "source_unit_type_spawn_position_state_result.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_state",
+      "godot_symbol": "source_unit_type_spawn_position_state_result.team",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position)",
+      "java_expr": "        return spawn(state.rules.defaultTeam, pos);",
+      "rule": "The default team, forwarded as team.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_registration",
+        "test_all_c08_unit_type_spawn_position_input_evidence_is_exact",
+        "test_unit_type_spawn_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionProof"
+    },
+    "source_unit_type_spawn_position_state_result.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_state",
+      "godot_symbol": "source_unit_type_spawn_position_state_result.x",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position)",
+      "java_expr": "        return spawn(state.rules.defaultTeam, pos);",
+      "rule": "pos x extracted by the team-position overload.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_registration",
+        "test_all_c08_unit_type_spawn_position_input_evidence_is_exact",
+        "test_unit_type_spawn_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionProof"
+    },
+    "source_unit_type_spawn_position_state_result.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_state",
+      "godot_symbol": "source_unit_type_spawn_position_state_result.y",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position)",
+      "java_expr": "        return spawn(state.rules.defaultTeam, pos);",
+      "rule": "pos y extracted by the team-position overload.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_registration",
+        "test_all_c08_unit_type_spawn_position_input_evidence_is_exact",
+        "test_unit_type_spawn_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionProof"
+    },
+    "source_unit_type_spawn_position_state_result.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_state",
+      "godot_symbol": "source_unit_type_spawn_position_state_result.rotation",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position)",
+      "java_expr": "        return spawn(state.rules.defaultTeam, pos);",
+      "rule": "Always 0.0 via the chain.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_registration",
+        "test_all_c08_unit_type_spawn_position_input_evidence_is_exact",
+        "test_unit_type_spawn_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionProof"
+    },
+    "source_unit_type_spawn_position_state_result.cons": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_state",
+      "godot_symbol": "source_unit_type_spawn_position_state_result.cons",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position)",
+      "java_expr": "        return spawn(state.rules.defaultTeam, pos);",
+      "rule": "Always null via the chain.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_registration",
+        "test_all_c08_unit_type_spawn_position_input_evidence_is_exact",
+        "test_unit_type_spawn_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionProof"
+    },
+    "source_unit_type_spawn_position_state_result.chain": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_state",
+      "godot_symbol": "source_unit_type_spawn_position_state_result.chain",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position)",
+      "java_expr": "        return spawn(state.rules.defaultTeam, pos);",
+      "rule": "Delegate chain, outermost first.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_registration",
+        "test_all_c08_unit_type_spawn_position_input_evidence_is_exact",
+        "test_unit_type_spawn_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionProof"
+    },
+    "source_unit_type_spawn_position_state_result.delegate_op": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_state",
+      "godot_symbol": "source_unit_type_spawn_position_state_result.delegate_op",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position)",
+      "java_expr": "        return spawn(state.rules.defaultTeam, pos);",
+      "rule": "Descriptor op for the Cons callee at the chain end.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_registration",
+        "test_all_c08_unit_type_spawn_position_input_evidence_is_exact",
+        "test_unit_type_spawn_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionProof"
+    },
+    "source_unit_type_spawn_position_state_result.pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_spawn_position_state",
+      "godot_symbol": "source_unit_type_spawn_position_state_result.pos",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.spawn(Position)",
+      "java_expr": "    public Unit spawn(Position pos){",
+      "rule": "The same pos descriptor by identity.",
+      "tests": [
+        "test_c08_unit_type_spawn_position_registration",
+        "test_all_c08_unit_type_spawn_position_input_evidence_is_exact",
+        "test_unit_type_spawn_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionProof"
     }
   },
   "version": 1

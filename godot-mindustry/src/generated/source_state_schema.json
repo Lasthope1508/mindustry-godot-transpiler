@@ -355198,6 +355198,694 @@
       },
       "runtime_proof": "/root/C08StatusEffectCreateIconsProof",
       "rule": "Source-backed StatusEffect.createIcons(MultiPacker) state."
+    },
+    "source_unit_type_create_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_create_state",
+      "source_slice": "N2783",
+      "keys": {
+        "type_desc": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public Unit create(Team team){",
+          "rule": "UnitType descriptor {flying, lifetime, default_command (null when unset)}; this.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_state"
+          ]
+        },
+        "team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public Unit create(Team team){",
+          "rule": "Team descriptor assigned to unit.team; identity preserved.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_state"
+          ]
+        },
+        "unit": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Unit unit = constructor.get();",
+          "rule": "Constructor-result unit descriptor {abilities, controller_is_command_ai, is_timed_kill}; mutated in place.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeCreateProof",
+      "rule": "Source-backed UnitType.create(Team) state."
+    },
+    "source_unit_type_create_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_create_state",
+      "source_slice": "N2783",
+      "keys": {
+        "unit": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return unit;",
+          "rule": "The same unit descriptor by identity, team/elevation/command mutated.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        unit.setType(this);",
+          "rule": "Descriptor ops in Java order: set_team, set_type, optional set_command, ability_created per ability, heal, optional set_lifetime.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_state"
+          ]
+        },
+        "elevation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        unit.elevation = flying ? 1f : 0;",
+          "rule": "1.0 when flying, else 0.0.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_state"
+          ]
+        },
+        "command_assigned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            command.command = defaultCommand;",
+          "rule": "True only when controller is CommandAI and default_command is not null.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_create_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeCreateProof",
+      "rule": "Source-backed UnitType.create(Team) state."
+    },
+    "source_unit_type_spawn_rotation_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_spawn_rotation_state",
+      "source_slice": "N2783",
+      "keys": {
+        "team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public Unit spawn(Team team, float x, float y, float rotation){",
+          "rule": "Team descriptor passed through.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_rotation_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public Unit spawn(Team team, float x, float y, float rotation){",
+          "rule": "Spawn x passed through.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_rotation_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public Unit spawn(Team team, float x, float y, float rotation){",
+          "rule": "Spawn y passed through.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_rotation_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public Unit spawn(Team team, float x, float y, float rotation){",
+          "rule": "Spawn rotation passed through.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_rotation_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSpawnRotationProof",
+      "rule": "Source-backed UnitType.spawn(Team, float, float, float) state."
+    },
+    "source_unit_type_spawn_rotation_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_spawn_rotation_state",
+      "source_slice": "N2783",
+      "keys": {
+        "team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, x, y, rotation, null);",
+          "rule": "Team forwarded to the Cons overload.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_rotation_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, x, y, rotation, null);",
+          "rule": "x forwarded.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_rotation_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, x, y, rotation, null);",
+          "rule": "y forwarded.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_rotation_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, x, y, rotation, null);",
+          "rule": "Rotation forwarded.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_rotation_state"
+          ]
+        },
+        "cons": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, x, y, rotation, null);",
+          "rule": "Always null: this overload passes a null Cons.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_rotation_state"
+          ]
+        },
+        "chain": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, x, y, rotation, null);",
+          "rule": "Delegate chain of overload names, outermost first.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_rotation_state"
+          ]
+        },
+        "delegate_op": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, x, y, rotation, null);",
+          "rule": "Descriptor op for the unslotted spawn(Team, float, float, float, Cons) callee.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_rotation_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSpawnRotationProof",
+      "rule": "Source-backed UnitType.spawn(Team, float, float, float) state."
+    },
+    "source_unit_type_spawn_xy_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_spawn_xy_state",
+      "source_slice": "N2783",
+      "keys": {
+        "team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public Unit spawn(Team team, float x, float y){",
+          "rule": "Team descriptor passed through.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public Unit spawn(Team team, float x, float y){",
+          "rule": "Spawn x passed through.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public Unit spawn(Team team, float x, float y){",
+          "rule": "Spawn y passed through.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSpawnXyProof",
+      "rule": "Source-backed UnitType.spawn(Team, float, float) state."
+    },
+    "source_unit_type_spawn_xy_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_spawn_xy_state",
+      "source_slice": "N2783",
+      "keys": {
+        "team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, x, y, 0f);",
+          "rule": "Team forwarded to the rotation overload.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, x, y, 0f);",
+          "rule": "x forwarded.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, x, y, 0f);",
+          "rule": "y forwarded.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, x, y, 0f);",
+          "rule": "Always 0.0: the pinned default rotation.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_state"
+          ]
+        },
+        "cons": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, x, y, 0f);",
+          "rule": "Always null via the rotation overload.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_state"
+          ]
+        },
+        "chain": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, x, y, 0f);",
+          "rule": "Delegate chain, outermost first.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_state"
+          ]
+        },
+        "delegate_op": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, x, y, 0f);",
+          "rule": "Descriptor op for the Cons callee at the chain end.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSpawnXyProof",
+      "rule": "Source-backed UnitType.spawn(Team, float, float) state."
+    },
+    "source_unit_type_spawn_xy_default_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_spawn_xy_default_state",
+      "source_slice": "N2783",
+      "keys": {
+        "default_team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(state.rules.defaultTeam, x, y);",
+          "rule": "state.rules.defaultTeam precomputed.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_default_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public Unit spawn(float x, float y){",
+          "rule": "Spawn x passed through.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_default_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public Unit spawn(float x, float y){",
+          "rule": "Spawn y passed through.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_default_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSpawnXyDefaultProof",
+      "rule": "Source-backed UnitType.spawn(float, float) state."
+    },
+    "source_unit_type_spawn_xy_default_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_spawn_xy_default_state",
+      "source_slice": "N2783",
+      "keys": {
+        "team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(state.rules.defaultTeam, x, y);",
+          "rule": "The default team, forwarded as team.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_default_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(state.rules.defaultTeam, x, y);",
+          "rule": "x forwarded.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_default_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(state.rules.defaultTeam, x, y);",
+          "rule": "y forwarded.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_default_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(state.rules.defaultTeam, x, y);",
+          "rule": "Always 0.0 via the xy overload.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_default_state"
+          ]
+        },
+        "cons": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(state.rules.defaultTeam, x, y);",
+          "rule": "Always null via the chain.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_default_state"
+          ]
+        },
+        "chain": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(state.rules.defaultTeam, x, y);",
+          "rule": "Delegate chain, outermost first.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_default_state"
+          ]
+        },
+        "delegate_op": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(state.rules.defaultTeam, x, y);",
+          "rule": "Descriptor op for the Cons callee at the chain end.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_xy_default_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSpawnXyDefaultProof",
+      "rule": "Source-backed UnitType.spawn(float, float) state."
+    },
+    "source_unit_type_spawn_team_position_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_spawn_team_position_state",
+      "source_slice": "N2783",
+      "keys": {
+        "team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public Unit spawn(Team team, Position pos){",
+          "rule": "Team descriptor passed through.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_team_position_state"
+          ]
+        },
+        "pos": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, pos.getX(), pos.getY());",
+          "rule": "Position descriptor {x, y}; getX/getY read in GD.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_team_position_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSpawnTeamPositionProof",
+      "rule": "Source-backed UnitType.spawn(Team, Position) state."
+    },
+    "source_unit_type_spawn_team_position_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_spawn_team_position_state",
+      "source_slice": "N2783",
+      "keys": {
+        "team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, pos.getX(), pos.getY());",
+          "rule": "Team forwarded to the xy overload.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_team_position_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, pos.getX(), pos.getY());",
+          "rule": "pos.getX() extracted in GD.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_team_position_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, pos.getX(), pos.getY());",
+          "rule": "pos.getY() extracted in GD.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_team_position_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, pos.getX(), pos.getY());",
+          "rule": "Always 0.0 via the xy overload.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_team_position_state"
+          ]
+        },
+        "cons": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, pos.getX(), pos.getY());",
+          "rule": "Always null via the chain.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_team_position_state"
+          ]
+        },
+        "chain": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, pos.getX(), pos.getY());",
+          "rule": "Delegate chain, outermost first.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_team_position_state"
+          ]
+        },
+        "delegate_op": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(team, pos.getX(), pos.getY());",
+          "rule": "Descriptor op for the Cons callee at the chain end.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_team_position_state"
+          ]
+        },
+        "pos": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public Unit spawn(Team team, Position pos){",
+          "rule": "The same pos descriptor by identity.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_team_position_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSpawnTeamPositionProof",
+      "rule": "Source-backed UnitType.spawn(Team, Position) state."
+    },
+    "source_unit_type_spawn_position_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_spawn_position_state",
+      "source_slice": "N2783",
+      "keys": {
+        "default_team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(state.rules.defaultTeam, pos);",
+          "rule": "state.rules.defaultTeam precomputed.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_state"
+          ]
+        },
+        "pos": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public Unit spawn(Position pos){",
+          "rule": "Position descriptor {x, y} forwarded whole.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionProof",
+      "rule": "Source-backed UnitType.spawn(Position) state."
+    },
+    "source_unit_type_spawn_position_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_spawn_position_state",
+      "source_slice": "N2783",
+      "keys": {
+        "team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(state.rules.defaultTeam, pos);",
+          "rule": "The default team, forwarded as team.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(state.rules.defaultTeam, pos);",
+          "rule": "pos x extracted by the team-position overload.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(state.rules.defaultTeam, pos);",
+          "rule": "pos y extracted by the team-position overload.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(state.rules.defaultTeam, pos);",
+          "rule": "Always 0.0 via the chain.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_state"
+          ]
+        },
+        "cons": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(state.rules.defaultTeam, pos);",
+          "rule": "Always null via the chain.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_state"
+          ]
+        },
+        "chain": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(state.rules.defaultTeam, pos);",
+          "rule": "Delegate chain, outermost first.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_state"
+          ]
+        },
+        "delegate_op": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return spawn(state.rules.defaultTeam, pos);",
+          "rule": "Descriptor op for the Cons callee at the chain end.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_state"
+          ]
+        },
+        "pos": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public Unit spawn(Position pos){",
+          "rule": "The same pos descriptor by identity.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_spawn_position_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSpawnPositionProof",
+      "rule": "Source-backed UnitType.spawn(Position) state."
     }
   },
   "version": 1

@@ -34,6 +34,68 @@ static func create_controller_state(controller_get: Callable, unit: Variant) -> 
 		source_text.SOURCE_UNIT_TYPE_MISSING_DEPENDENCIES_KEY: [],
 	}
 
+# UnitType.create(Team) (N2783, UnitType.java:554-570):
+# entity-descriptor frame confirmed 2026-12-15; ops in
+# Java order, command only for CommandAI + non-null
+# default, elevation flying ? 1 : 0, heal always,
+# lifetime only for TimedKillc.
+static func source_unit_type_create_state(type_desc: Dictionary, team: Variant, unit: Dictionary) -> Dictionary:
+	var ops: Array = []
+	unit["team"] = team
+	ops.append({"op": "set_team", "team": team})
+	ops.append({"op": "set_type", "type": type_desc})
+	var command_assigned: bool = false
+	if unit.get("controller_is_command_ai") and type_desc.get("default_command") != null:
+		unit["command"] = type_desc.get("default_command")
+		ops.append({"op": "set_command", "command": type_desc.get("default_command")})
+		command_assigned = true
+	for ability in unit.get("abilities", []):
+		ops.append({"op": "ability_created", "ability": ability})
+	var elevation: float = 1.0 if type_desc.get("flying") else 0.0
+	unit["elevation"] = elevation
+	ops.append({"op": "heal"})
+	if unit.get("is_timed_kill"):
+		ops.append({"op": "set_lifetime", "lifetime": type_desc.get("lifetime")})
+	return {"unit": unit, "ops": ops, "elevation": elevation, "command_assigned": command_assigned}
+
+# UnitType.spawn(Team, float, float, float) (N2783,
+# UnitType.java:607-609): delegates to the Cons
+# overload with a null cons (descriptor op; that
+# callee is not slotted here).
+static func source_unit_type_spawn_rotation_state(team: Variant, x: float, y: float, rotation: float) -> Dictionary:
+	return {"team": team, "x": x, "y": y, "rotation": rotation, "cons": null, "chain": ["spawn_rotation"], "delegate_op": {"op": "spawn_cons", "team": team, "x": x, "y": y, "rotation": rotation, "cons": null}}
+
+# UnitType.spawn(Team, float, float) (N2783,
+# UnitType.java:611-613): rotation defaults to 0.
+static func source_unit_type_spawn_xy_state(team: Variant, x: float, y: float) -> Dictionary:
+	var result: Dictionary = source_unit_type_spawn_rotation_state(team, x, y, 0.0)
+	result["chain"] = ["spawn_xy"] + result.get("chain", [])
+	return result
+
+# UnitType.spawn(float, float) (N2783,
+# UnitType.java:615-617): team defaults to
+# state.rules.defaultTeam (precomputed input).
+static func source_unit_type_spawn_xy_default_state(default_team: Variant, x: float, y: float) -> Dictionary:
+	var result: Dictionary = source_unit_type_spawn_xy_state(default_team, x, y)
+	result["chain"] = ["spawn_xy_default"] + result.get("chain", [])
+	return result
+
+# UnitType.spawn(Team, Position) (N2783,
+# UnitType.java:619-621): pos x/y read in GD.
+static func source_unit_type_spawn_team_position_state(team: Variant, pos: Dictionary) -> Dictionary:
+	var result: Dictionary = source_unit_type_spawn_xy_state(team, pos.get("x"), pos.get("y"))
+	result["chain"] = ["spawn_team_position"] + result.get("chain", [])
+	result["pos"] = pos
+	return result
+
+# UnitType.spawn(Position) (N2783,
+# UnitType.java:623-625): team defaults to
+# state.rules.defaultTeam (precomputed input).
+static func source_unit_type_spawn_position_state(default_team: Variant, pos: Dictionary) -> Dictionary:
+	var result: Dictionary = source_unit_type_spawn_team_position_state(default_team, pos)
+	result["chain"] = ["spawn_position"] + result.get("chain", [])
+	return result
+
 static func has_weapons_state(weapons: Array) -> Dictionary:
 	return {
 		source_text.SOURCE_UNIT_TYPE_SOURCE_OWNER_KEY: source_runtime_owner_registry.PORT_GAME_SOURCE_UNIT_TYPE_HAS_WEAPONS_STATE,

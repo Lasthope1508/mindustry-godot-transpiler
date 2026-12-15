@@ -8848,6 +8848,172 @@
       "rule": "Source-backed PlanetGenerator.beforeSaveWrite(Sector); SerpuloPlanetGenerator.beforeSaveWrite(Sector); Schematic.createSteamFolder(String); Schematic.createSteamPreview(String); Map.createSteamFolder(String); Map.createSteamPreview(String); Map.prePublish(); LoadedMod.prePublish(); Sector.saveInfo(); Sector.loadInfo(); TantrosPlanetGenerator.addWeather(Sector, Rules) state.",
       "return_type": "Dictionary"
     },
+    "SourceUnitTypeState.source_unit_type_create_state; SourceUnitTypeState.source_unit_type_spawn_rotation_state; SourceUnitTypeState.source_unit_type_spawn_xy_state; SourceUnitTypeState.source_unit_type_spawn_xy_default_state; SourceUnitTypeState.source_unit_type_spawn_team_position_state; SourceUnitTypeState.source_unit_type_spawn_position_state": {
+      "canonical_contract": "source_api_contracts.SourceUnitTypeState.source_unit_type_create_state; SourceUnitTypeState.source_unit_type_spawn_rotation_state; SourceUnitTypeState.source_unit_type_spawn_xy_state; SourceUnitTypeState.source_unit_type_spawn_xy_default_state; SourceUnitTypeState.source_unit_type_spawn_team_position_state; SourceUnitTypeState.source_unit_type_spawn_position_state",
+      "status": "active",
+      "source_slice": "N2783",
+      "java_source": "core/src/mindustry/type/UnitType.java; core/src/mindustry/type/UnitType.java; core/src/mindustry/type/UnitType.java; core/src/mindustry/type/UnitType.java; core/src/mindustry/type/UnitType.java; core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.create(Team); UnitType.spawn(Team, float, float, float); UnitType.spawn(Team, float, float); UnitType.spawn(float, float); UnitType.spawn(Team, Position); UnitType.spawn(Position)",
+      "params": [
+        {
+          "name": "type_desc",
+          "type": "Dictionary",
+          "schema": "source_unit_type_create_state_input.type_desc"
+        },
+        {
+          "name": "team",
+          "type": "Variant",
+          "schema": "source_unit_type_create_state_input.team"
+        },
+        {
+          "name": "unit",
+          "type": "Dictionary",
+          "schema": "source_unit_type_create_state_input.unit"
+        },
+        {
+          "name": "team",
+          "type": "Variant",
+          "schema": "source_unit_type_spawn_rotation_state_input.team"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_unit_type_spawn_rotation_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_unit_type_spawn_rotation_state_input.y"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_unit_type_spawn_rotation_state_input.rotation"
+        },
+        {
+          "name": "team",
+          "type": "Variant",
+          "schema": "source_unit_type_spawn_xy_state_input.team"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_unit_type_spawn_xy_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_unit_type_spawn_xy_state_input.y"
+        },
+        {
+          "name": "default_team",
+          "type": "Variant",
+          "schema": "source_unit_type_spawn_xy_default_state_input.default_team"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_unit_type_spawn_xy_default_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_unit_type_spawn_xy_default_state_input.y"
+        },
+        {
+          "name": "team",
+          "type": "Variant",
+          "schema": "source_unit_type_spawn_team_position_state_input.team"
+        },
+        {
+          "name": "pos",
+          "type": "Dictionary",
+          "schema": "source_unit_type_spawn_team_position_state_input.pos"
+        },
+        {
+          "name": "default_team",
+          "type": "Variant",
+          "schema": "source_unit_type_spawn_position_state_input.default_team"
+        },
+        {
+          "name": "pos",
+          "type": "Dictionary",
+          "schema": "source_unit_type_spawn_position_state_input.pos"
+        }
+      ],
+      "return_keys": [
+        "unit",
+        "ops",
+        "elevation",
+        "command_assigned",
+        "team",
+        "x",
+        "y",
+        "rotation",
+        "cons",
+        "chain",
+        "delegate_op",
+        "team",
+        "x",
+        "y",
+        "rotation",
+        "cons",
+        "chain",
+        "delegate_op",
+        "team",
+        "x",
+        "y",
+        "rotation",
+        "cons",
+        "chain",
+        "delegate_op",
+        "team",
+        "x",
+        "y",
+        "rotation",
+        "cons",
+        "chain",
+        "delegate_op",
+        "pos",
+        "team",
+        "x",
+        "y",
+        "rotation",
+        "cons",
+        "chain",
+        "delegate_op",
+        "pos"
+      ],
+      "tests": [
+        "test_c08_unit_type_create_registration",
+        "test_all_c08_unit_type_create_input_evidence_is_exact",
+        "test_unit_type_create_state",
+        "test_reference_graph_and_actual_c08_unit_type_create",
+        "test_c08_unit_type_spawn_rotation_registration",
+        "test_all_c08_unit_type_spawn_rotation_input_evidence_is_exact",
+        "test_unit_type_spawn_rotation_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_rotation",
+        "test_c08_unit_type_spawn_xy_registration",
+        "test_all_c08_unit_type_spawn_xy_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy",
+        "test_c08_unit_type_spawn_xy_default_registration",
+        "test_all_c08_unit_type_spawn_xy_default_input_evidence_is_exact",
+        "test_unit_type_spawn_xy_default_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_xy_default",
+        "test_c08_unit_type_spawn_team_position_registration",
+        "test_all_c08_unit_type_spawn_team_position_input_evidence_is_exact",
+        "test_unit_type_spawn_team_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_team_position",
+        "test_c08_unit_type_spawn_position_registration",
+        "test_all_c08_unit_type_spawn_position_input_evidence_is_exact",
+        "test_unit_type_spawn_position_state",
+        "test_reference_graph_and_actual_c08_unit_type_spawn_position"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCreateProof; /root/C08UnitTypeSpawnRotationProof; /root/C08UnitTypeSpawnXyProof; /root/C08UnitTypeSpawnXyDefaultProof; /root/C08UnitTypeSpawnTeamPositionProof; /root/C08UnitTypeSpawnPositionProof",
+      "rule": "Source-backed UnitType.create(Team); UnitType.spawn(Team, float, float, float); UnitType.spawn(Team, float, float); UnitType.spawn(float, float); UnitType.spawn(Team, Position); UnitType.spawn(Position) state.",
+      "return_type": "Dictionary"
+    },
     "SourceUnitTypeState.source_unit_type_estimate_dps_state": {
       "canonical_contract": "source_api_contracts.SourceUnitTypeState.source_unit_type_estimate_dps_state",
       "status": "active",
