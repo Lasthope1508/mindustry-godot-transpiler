@@ -332489,6 +332489,566 @@
         "test_reference_graph_and_actual_c08_scripts_load_source_mod"
       ],
       "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
+    },
+    "source_mods_pack_sprites_state_input.mod_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_pack_sprites_state",
+      "godot_symbol": "source_mods_pack_sprites_state_input.mod_name",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.packSprites(MultiPacker, Seq<Fi>, LoadedMod, boolean, Seq<Future<Runnable>>, ObjectFloatMap<String>)",
+      "java_expr": "    private void packSprites(MultiPacker packer, Seq<Fi> sprites, LoadedMod mod, boolean prefix, Seq<Future<Runnable>> tasks, ObjectFloatMap<String> textureResize){",
+      "rule": "LoadedMod name (mod.name).",
+      "tests": [
+        "test_c08_mods_pack_sprites_registration",
+        "test_all_c08_mods_pack_sprites_input_evidence_is_exact",
+        "test_mods_pack_sprites_state",
+        "test_reference_graph_and_actual_c08_mods_pack_sprites"
+      ],
+      "runtime_proof": "/root/C08ModsPackSpritesProof"
+    },
+    "source_mods_pack_sprites_state_input.prefix": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_pack_sprites_state",
+      "godot_symbol": "source_mods_pack_sprites_state_input.prefix",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.packSprites(MultiPacker, Seq<Fi>, LoadedMod, boolean, Seq<Future<Runnable>>, ObjectFloatMap<String>)",
+      "java_expr": "    private void packSprites(MultiPacker packer, Seq<Fi> sprites, LoadedMod mod, boolean prefix, Seq<Future<Runnable>> tasks, ObjectFloatMap<String> textureResize){",
+      "rule": "Prefix flag.",
+      "tests": [
+        "test_c08_mods_pack_sprites_registration",
+        "test_all_c08_mods_pack_sprites_input_evidence_is_exact",
+        "test_mods_pack_sprites_state",
+        "test_reference_graph_and_actual_c08_mods_pack_sprites"
+      ],
+      "runtime_proof": "/root/C08ModsPackSpritesProof"
+    },
+    "source_mods_pack_sprites_state_input.linear_setting": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_pack_sprites_state",
+      "godot_symbol": "source_mods_pack_sprites_state_input.linear_setting",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.packSprites(MultiPacker, Seq<Fi>, LoadedMod, boolean, Seq<Future<Runnable>>, ObjectFloatMap<String>)",
+      "java_expr": "        boolean bleed = Core.settings.getBool(\"linear\", true) && !mod.meta.pregenerated;",
+      "rule": "Core.settings linear bool result.",
+      "tests": [
+        "test_c08_mods_pack_sprites_registration",
+        "test_all_c08_mods_pack_sprites_input_evidence_is_exact",
+        "test_mods_pack_sprites_state",
+        "test_reference_graph_and_actual_c08_mods_pack_sprites"
+      ],
+      "runtime_proof": "/root/C08ModsPackSpritesProof"
+    },
+    "source_mods_pack_sprites_state_input.pregenerated": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_pack_sprites_state",
+      "godot_symbol": "source_mods_pack_sprites_state_input.pregenerated",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.packSprites(MultiPacker, Seq<Fi>, LoadedMod, boolean, Seq<Future<Runnable>>, ObjectFloatMap<String>)",
+      "java_expr": "        boolean bleed = Core.settings.getBool(\"linear\", true) && !mod.meta.pregenerated;",
+      "rule": "mod.meta.pregenerated.",
+      "tests": [
+        "test_c08_mods_pack_sprites_registration",
+        "test_all_c08_mods_pack_sprites_input_evidence_is_exact",
+        "test_mods_pack_sprites_state",
+        "test_reference_graph_and_actual_c08_mods_pack_sprites"
+      ],
+      "runtime_proof": "/root/C08ModsPackSpritesProof"
+    },
+    "source_mods_pack_sprites_state_input.texture_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_pack_sprites_state",
+      "godot_symbol": "source_mods_pack_sprites_state_input.texture_scale",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.packSprites(MultiPacker, Seq<Fi>, LoadedMod, boolean, Seq<Future<Runnable>>, ObjectFloatMap<String>)",
+      "java_expr": "        float textureScale = mod.meta.texturescale;",
+      "rule": "mod.meta.texturescale.",
+      "tests": [
+        "test_c08_mods_pack_sprites_registration",
+        "test_all_c08_mods_pack_sprites_input_evidence_is_exact",
+        "test_mods_pack_sprites_state",
+        "test_reference_graph_and_actual_c08_mods_pack_sprites"
+      ],
+      "runtime_proof": "/root/C08ModsPackSpritesProof"
+    },
+    "source_mods_pack_sprites_state_input.sprites": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_pack_sprites_state",
+      "godot_symbol": "source_mods_pack_sprites_state_input.sprites",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.packSprites(MultiPacker, Seq<Fi>, LoadedMod, boolean, Seq<Future<Runnable>>, ObjectFloatMap<String>)",
+      "java_expr": "        for(Fi file : sprites){",
+      "rule": "Sprite descriptors {file, base_name, atlas_has, page, read_throws, cause}.",
+      "tests": [
+        "test_c08_mods_pack_sprites_registration",
+        "test_all_c08_mods_pack_sprites_input_evidence_is_exact",
+        "test_mods_pack_sprites_state",
+        "test_reference_graph_and_actual_c08_mods_pack_sprites"
+      ],
+      "runtime_proof": "/root/C08ModsPackSpritesProof"
+    },
+    "source_mods_pack_sprites_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_pack_sprites_state",
+      "godot_symbol": "source_mods_pack_sprites_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.packSprites(MultiPacker, Seq<Fi>, LoadedMod, boolean, Seq<Future<Runnable>>, ObjectFloatMap<String>)",
+      "java_expr": "            tasks.add(mainExecutor.submit(() -> {",
+      "rule": "Warn/submit/pixmap/bleed/pack/resize/dispose ops in Java order.",
+      "tests": [
+        "test_c08_mods_pack_sprites_registration",
+        "test_all_c08_mods_pack_sprites_input_evidence_is_exact",
+        "test_mods_pack_sprites_state",
+        "test_reference_graph_and_actual_c08_mods_pack_sprites"
+      ],
+      "runtime_proof": "/root/C08ModsPackSpritesProof"
+    },
+    "source_mods_pack_sprites_state_result.tasks": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_pack_sprites_state",
+      "godot_symbol": "source_mods_pack_sprites_state_result.tasks",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.packSprites(MultiPacker, Seq<Fi>, LoadedMod, boolean, Seq<Future<Runnable>>, ObjectFloatMap<String>)",
+      "java_expr": "            tasks.add(mainExecutor.submit(() -> {",
+      "rule": "Submitted task files in order, empty base names skipped.",
+      "tests": [
+        "test_c08_mods_pack_sprites_registration",
+        "test_all_c08_mods_pack_sprites_input_evidence_is_exact",
+        "test_mods_pack_sprites_state",
+        "test_reference_graph_and_actual_c08_mods_pack_sprites"
+      ],
+      "runtime_proof": "/root/C08ModsPackSpritesProof"
+    },
+    "source_mods_pack_sprites_state_result.texture_resize": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_pack_sprites_state",
+      "godot_symbol": "source_mods_pack_sprites_state_result.texture_resize",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.packSprites(MultiPacker, Seq<Fi>, LoadedMod, boolean, Seq<Future<Runnable>>, ObjectFloatMap<String>)",
+      "java_expr": "                            textureResize.put(fullName, textureScale);",
+      "rule": "textureResize puts, only when scale != 1.",
+      "tests": [
+        "test_c08_mods_pack_sprites_registration",
+        "test_all_c08_mods_pack_sprites_input_evidence_is_exact",
+        "test_mods_pack_sprites_state",
+        "test_reference_graph_and_actual_c08_mods_pack_sprites"
+      ],
+      "runtime_proof": "/root/C08ModsPackSpritesProof"
+    },
+    "source_mods_pack_sprites_state_result.warnings": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_pack_sprites_state",
+      "godot_symbol": "source_mods_pack_sprites_state_result.warnings",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.packSprites(MultiPacker, Seq<Fi>, LoadedMod, boolean, Seq<Future<Runnable>>, ObjectFloatMap<String>)",
+      "java_expr": "                Log.warn(\"Sprite '@' in mod '@' attempts to override a non-existent sprite.\", regionName, mod.name);",
+      "rule": "Override warnings as [region, mod] pairs.",
+      "tests": [
+        "test_c08_mods_pack_sprites_registration",
+        "test_all_c08_mods_pack_sprites_input_evidence_is_exact",
+        "test_mods_pack_sprites_state",
+        "test_reference_graph_and_actual_c08_mods_pack_sprites"
+      ],
+      "runtime_proof": "/root/C08ModsPackSpritesProof"
+    },
+    "source_mods_pack_sprites_state_result.atlas_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_pack_sprites_state",
+      "godot_symbol": "source_mods_pack_sprites_state_result.atlas_checked",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.packSprites(MultiPacker, Seq<Fi>, LoadedMod, boolean, Seq<Future<Runnable>>, ObjectFloatMap<String>)",
+      "java_expr": "            if(!prefix && !Core.atlas.has(regionName)){",
+      "rule": "Regions whose atlas.has was evaluated (short-circuit pin).",
+      "tests": [
+        "test_c08_mods_pack_sprites_registration",
+        "test_all_c08_mods_pack_sprites_input_evidence_is_exact",
+        "test_mods_pack_sprites_state",
+        "test_reference_graph_and_actual_c08_mods_pack_sprites"
+      ],
+      "runtime_proof": "/root/C08ModsPackSpritesProof"
+    },
+    "source_mods_pack_sprites_state_result.bleed": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_pack_sprites_state",
+      "godot_symbol": "source_mods_pack_sprites_state_result.bleed",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.packSprites(MultiPacker, Seq<Fi>, LoadedMod, boolean, Seq<Future<Runnable>>, ObjectFloatMap<String>)",
+      "java_expr": "        boolean bleed = Core.settings.getBool(\"linear\", true) && !mod.meta.pregenerated;",
+      "rule": "linear && !pregenerated.",
+      "tests": [
+        "test_c08_mods_pack_sprites_registration",
+        "test_all_c08_mods_pack_sprites_input_evidence_is_exact",
+        "test_mods_pack_sprites_state",
+        "test_reference_graph_and_actual_c08_mods_pack_sprites"
+      ],
+      "runtime_proof": "/root/C08ModsPackSpritesProof"
+    },
+    "source_mods_check_warnings_state_input.scripts_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_check_warnings_state",
+      "godot_symbol": "source_mods_check_warnings_state_input.scripts_present",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.checkWarnings()",
+      "java_expr": "        if(scripts != null && scripts.hasErrored()){",
+      "rule": "scripts != null.",
+      "tests": [
+        "test_c08_mods_check_warnings_registration",
+        "test_all_c08_mods_check_warnings_input_evidence_is_exact",
+        "test_mods_check_warnings_state",
+        "test_reference_graph_and_actual_c08_mods_check_warnings"
+      ],
+      "runtime_proof": "/root/C08ModsCheckWarningsProof"
+    },
+    "source_mods_check_warnings_state_input.scripts_errored": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_check_warnings_state",
+      "godot_symbol": "source_mods_check_warnings_state_input.scripts_errored",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.checkWarnings()",
+      "java_expr": "        if(scripts != null && scripts.hasErrored()){",
+      "rule": "scripts.hasErrored() result.",
+      "tests": [
+        "test_c08_mods_check_warnings_registration",
+        "test_all_c08_mods_check_warnings_input_evidence_is_exact",
+        "test_mods_check_warnings_state",
+        "test_reference_graph_and_actual_c08_mods_check_warnings"
+      ],
+      "runtime_proof": "/root/C08ModsCheckWarningsProof"
+    },
+    "source_mods_check_warnings_state_input.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_check_warnings_state",
+      "godot_symbol": "source_mods_check_warnings_state_input.mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.checkWarnings()",
+      "java_expr": "        if(mods.contains(LoadedMod::hasContentErrors)){",
+      "rule": "Mod descriptors {name, enabled, has_content_errors, errored_content, should_be_enabled, has_unmet_dependencies}.",
+      "tests": [
+        "test_c08_mods_check_warnings_registration",
+        "test_all_c08_mods_check_warnings_input_evidence_is_exact",
+        "test_mods_check_warnings_state",
+        "test_reference_graph_and_actual_c08_mods_check_warnings"
+      ],
+      "runtime_proof": "/root/C08ModsCheckWarningsProof"
+    },
+    "source_mods_check_warnings_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_check_warnings_state",
+      "godot_symbol": "source_mods_check_warnings_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.checkWarnings()",
+      "java_expr": "           ui.showErrorMessage(\"@mod.scripts.disable\");",
+      "rule": "Dialog descriptor ops in Java order.",
+      "tests": [
+        "test_c08_mods_check_warnings_registration",
+        "test_all_c08_mods_check_warnings_input_evidence_is_exact",
+        "test_mods_check_warnings_state",
+        "test_reference_graph_and_actual_c08_mods_check_warnings"
+      ],
+      "runtime_proof": "/root/C08ModsCheckWarningsProof"
+    },
+    "source_mods_check_warnings_state_result.to_check": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_check_warnings_state",
+      "godot_symbol": "source_mods_check_warnings_state_result.to_check",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.checkWarnings()",
+      "java_expr": "        Seq<LoadedMod> toCheck = mods.select(mod -> mod.shouldBeEnabled() && mod.hasUnmetDependencies());",
+      "rule": "shouldBeEnabled && hasUnmetDependencies mod names.",
+      "tests": [
+        "test_c08_mods_check_warnings_registration",
+        "test_all_c08_mods_check_warnings_input_evidence_is_exact",
+        "test_mods_check_warnings_state",
+        "test_reference_graph_and_actual_c08_mods_check_warnings"
+      ],
+      "runtime_proof": "/root/C08ModsCheckWarningsProof"
+    },
+    "source_mods_check_warnings_state_result.scripts_errored_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_check_warnings_state",
+      "godot_symbol": "source_mods_check_warnings_state_result.scripts_errored_checked",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.checkWarnings()",
+      "java_expr": "        if(scripts != null && scripts.hasErrored()){",
+      "rule": "hasErrored evaluated only when scripts present.",
+      "tests": [
+        "test_c08_mods_check_warnings_registration",
+        "test_all_c08_mods_check_warnings_input_evidence_is_exact",
+        "test_mods_check_warnings_state",
+        "test_reference_graph_and_actual_c08_mods_check_warnings"
+      ],
+      "runtime_proof": "/root/C08ModsCheckWarningsProof"
+    },
+    "source_mods_check_warnings_state_result.error_dialog_shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_check_warnings_state",
+      "godot_symbol": "source_mods_check_warnings_state_result.error_dialog_shown",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.checkWarnings()",
+      "java_expr": "            }}.show();",
+      "rule": "Errored-content dialog shown.",
+      "tests": [
+        "test_c08_mods_check_warnings_registration",
+        "test_all_c08_mods_check_warnings_input_evidence_is_exact",
+        "test_mods_check_warnings_state",
+        "test_reference_graph_and_actual_c08_mods_check_warnings"
+      ],
+      "runtime_proof": "/root/C08ModsCheckWarningsProof"
+    },
+    "source_mods_check_dependencies_state_input.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_check_dependencies_state",
+      "godot_symbol": "source_mods_check_dependencies_state_input.mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.checkDependencies(Seq<LoadedMod>, boolean)",
+      "java_expr": "                toCheck.each(mod -> {",
+      "rule": "toCheck descriptors {display_name, missing_dependencies, missing_soft_dependencies}.",
+      "tests": [
+        "test_c08_mods_check_dependencies_registration",
+        "test_all_c08_mods_check_dependencies_input_evidence_is_exact",
+        "test_mods_check_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_check_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsCheckDependenciesProof"
+    },
+    "source_mods_check_dependencies_state_input.soft": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_check_dependencies_state",
+      "godot_symbol": "source_mods_check_dependencies_state_input.soft",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.checkDependencies(Seq<LoadedMod>, boolean)",
+      "java_expr": "    private void checkDependencies(Seq<LoadedMod> toCheck, boolean soft){",
+      "rule": "Soft flag.",
+      "tests": [
+        "test_c08_mods_check_dependencies_registration",
+        "test_all_c08_mods_check_dependencies_input_evidence_is_exact",
+        "test_mods_check_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_check_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsCheckDependenciesProof"
+    },
+    "source_mods_check_dependencies_state_input.portrait": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_check_dependencies_state",
+      "godot_symbol": "source_mods_check_dependencies_state_input.portrait",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.checkDependencies(Seq<LoadedMod>, boolean)",
+      "java_expr": "                if(Core.graphics.isPortrait()){",
+      "rule": "Core.graphics.isPortrait() result.",
+      "tests": [
+        "test_c08_mods_check_dependencies_registration",
+        "test_all_c08_mods_check_dependencies_input_evidence_is_exact",
+        "test_mods_check_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_check_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsCheckDependenciesProof"
+    },
+    "source_mods_check_dependencies_state_input.mods_name_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_check_dependencies_state",
+      "godot_symbol": "source_mods_check_dependencies_state_input.mods_name_text",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.checkDependencies(Seq<LoadedMod>, boolean)",
+      "java_expr": "                    p.add(Core.bundle.get(\"mods.name\") + \" [accent]\" + mod.meta.displayName).wrap().growX().left().labelAlign(Align.left);",
+      "rule": "Core.bundle.get mods.name result.",
+      "tests": [
+        "test_c08_mods_check_dependencies_registration",
+        "test_all_c08_mods_check_dependencies_input_evidence_is_exact",
+        "test_mods_check_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_check_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsCheckDependenciesProof"
+    },
+    "source_mods_check_dependencies_state_input.soft_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_check_dependencies_state",
+      "godot_symbol": "source_mods_check_dependencies_state_input.soft_text",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.checkDependencies(Seq<LoadedMod>, boolean)",
+      "java_expr": "                                d.add(\"[lightgray] > []\" + dep + \" [lightgray]\" + Core.bundle.get(\"mod.dependencies.soft\")).wrap().growX().left().labelAlign(Align.left);",
+      "rule": "Core.bundle.get mod.dependencies.soft result.",
+      "tests": [
+        "test_c08_mods_check_dependencies_registration",
+        "test_all_c08_mods_check_dependencies_input_evidence_is_exact",
+        "test_mods_check_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_check_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsCheckDependenciesProof"
+    },
+    "source_mods_check_dependencies_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_check_dependencies_state",
+      "godot_symbol": "source_mods_check_dependencies_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.checkDependencies(Seq<LoadedMod>, boolean)",
+      "java_expr": "            cont.add(\"@mod.dependencies.error\").colspan(span);",
+      "rule": "Dialog descriptor ops in Java order.",
+      "tests": [
+        "test_c08_mods_check_dependencies_registration",
+        "test_all_c08_mods_check_dependencies_input_evidence_is_exact",
+        "test_mods_check_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_check_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsCheckDependenciesProof"
+    },
+    "source_mods_check_dependencies_state_result.span": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_check_dependencies_state",
+      "godot_symbol": "source_mods_check_dependencies_state_result.span",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.checkDependencies(Seq<LoadedMod>, boolean)",
+      "java_expr": "            int span = soft ? 3 : 2;",
+      "rule": "soft ? 3 : 2.",
+      "tests": [
+        "test_c08_mods_check_dependencies_registration",
+        "test_all_c08_mods_check_dependencies_input_evidence_is_exact",
+        "test_mods_check_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_check_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsCheckDependenciesProof"
+    },
+    "source_mods_check_dependencies_state_result.download": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_check_dependencies_state",
+      "godot_symbol": "source_mods_check_dependencies_state_result.download",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.checkDependencies(Seq<LoadedMod>, boolean)",
+      "java_expr": "                toCheck.each(mod -> mod.missingDependencies.each(toImport::addUnique));",
+      "rule": "addUnique missing dependencies in order.",
+      "tests": [
+        "test_c08_mods_check_dependencies_registration",
+        "test_all_c08_mods_check_dependencies_input_evidence_is_exact",
+        "test_mods_check_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_check_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsCheckDependenciesProof"
+    },
+    "source_mods_check_dependencies_state_result.download_all": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_check_dependencies_state",
+      "godot_symbol": "source_mods_check_dependencies_state_result.download_all",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.checkDependencies(Seq<LoadedMod>, boolean)",
+      "java_expr": "                    toCheck.each(mod -> mod.missingDependencies.each(toImport::addUnique));",
+      "rule": "addUnique missing then soft, null when not soft.",
+      "tests": [
+        "test_c08_mods_check_dependencies_registration",
+        "test_all_c08_mods_check_dependencies_input_evidence_is_exact",
+        "test_mods_check_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_check_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsCheckDependenciesProof"
+    },
+    "source_mods_check_dependencies_state_result.portrait_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_check_dependencies_state",
+      "godot_symbol": "source_mods_check_dependencies_state_result.portrait_checked",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.checkDependencies(Seq<LoadedMod>, boolean)",
+      "java_expr": "                if(Core.graphics.isPortrait()){",
+      "rule": "isPortrait evaluated only when soft.",
+      "tests": [
+        "test_c08_mods_check_dependencies_registration",
+        "test_all_c08_mods_check_dependencies_input_evidence_is_exact",
+        "test_mods_check_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_check_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsCheckDependenciesProof"
+    },
+    "source_mods_check_dependencies_state_result.soft_text_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_check_dependencies_state",
+      "godot_symbol": "source_mods_check_dependencies_state_result.soft_text_evaluated",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.checkDependencies(Seq<LoadedMod>, boolean)",
+      "java_expr": "                                d.add(\"[lightgray] > []\" + dep + \" [lightgray]\" + Core.bundle.get(\"mod.dependencies.soft\")).wrap().growX().left().labelAlign(Align.left);",
+      "rule": "Soft bundle text evaluations, one per soft dep.",
+      "tests": [
+        "test_c08_mods_check_dependencies_registration",
+        "test_all_c08_mods_check_dependencies_input_evidence_is_exact",
+        "test_mods_check_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_check_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsCheckDependenciesProof"
+    },
+    "source_mods_display_dependency_import_status_state_input.failed": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_display_dependency_import_status_state",
+      "godot_symbol": "source_mods_display_dependency_import_status_state_input.failed",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.displayDependencyImportStatus(Seq<String>, Seq<String>)",
+      "java_expr": "    private void displayDependencyImportStatus(Seq<String> failed, Seq<String> success){",
+      "rule": "Failed dependency names.",
+      "tests": [
+        "test_c08_mods_display_dependency_import_status_registration",
+        "test_all_c08_mods_display_dependency_import_status_input_evidence_is_exact",
+        "test_mods_display_dependency_import_status_state",
+        "test_reference_graph_and_actual_c08_mods_display_dependency_import_status"
+      ],
+      "runtime_proof": "/root/C08ModsDisplayDependencyImportStatusProof"
+    },
+    "source_mods_display_dependency_import_status_state_input.success": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_display_dependency_import_status_state",
+      "godot_symbol": "source_mods_display_dependency_import_status_state_input.success",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.displayDependencyImportStatus(Seq<String>, Seq<String>)",
+      "java_expr": "    private void displayDependencyImportStatus(Seq<String> failed, Seq<String> success){",
+      "rule": "Successful dependency names.",
+      "tests": [
+        "test_c08_mods_display_dependency_import_status_registration",
+        "test_all_c08_mods_display_dependency_import_status_input_evidence_is_exact",
+        "test_mods_display_dependency_import_status_state",
+        "test_reference_graph_and_actual_c08_mods_display_dependency_import_status"
+      ],
+      "runtime_proof": "/root/C08ModsDisplayDependencyImportStatusProof"
+    },
+    "source_mods_display_dependency_import_status_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_display_dependency_import_status_state",
+      "godot_symbol": "source_mods_display_dependency_import_status_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.displayDependencyImportStatus(Seq<String>, Seq<String>)",
+      "java_expr": "            cont.add(\"@mod.dependencies.status\").color(Pal.accent).center();",
+      "rule": "Dialog descriptor ops in Java order.",
+      "tests": [
+        "test_c08_mods_display_dependency_import_status_registration",
+        "test_all_c08_mods_display_dependency_import_status_input_evidence_is_exact",
+        "test_mods_display_dependency_import_status_state",
+        "test_reference_graph_and_actual_c08_mods_display_dependency_import_status"
+      ],
+      "runtime_proof": "/root/C08ModsDisplayDependencyImportStatusProof"
+    },
+    "source_mods_display_dependency_import_status_state_result.hidden_handler_registered": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_display_dependency_import_status_state",
+      "godot_symbol": "source_mods_display_dependency_import_status_state_result.hidden_handler_registered",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.displayDependencyImportStatus(Seq<String>, Seq<String>)",
+      "java_expr": "                hidden(() -> {",
+      "rule": "hidden exit handler registered only when success non-empty.",
+      "tests": [
+        "test_c08_mods_display_dependency_import_status_registration",
+        "test_all_c08_mods_display_dependency_import_status_input_evidence_is_exact",
+        "test_mods_display_dependency_import_status_state",
+        "test_reference_graph_and_actual_c08_mods_display_dependency_import_status"
+      ],
+      "runtime_proof": "/root/C08ModsDisplayDependencyImportStatusProof"
+    },
+    "source_mods_display_dependency_import_status_state_result.close_on_back": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_display_dependency_import_status_state",
+      "godot_symbol": "source_mods_display_dependency_import_status_state_result.close_on_back",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.displayDependencyImportStatus(Seq<String>, Seq<String>)",
+      "java_expr": "            closeOnBack();",
+      "rule": "closeOnBack always called.",
+      "tests": [
+        "test_c08_mods_display_dependency_import_status_registration",
+        "test_all_c08_mods_display_dependency_import_status_input_evidence_is_exact",
+        "test_mods_display_dependency_import_status_state",
+        "test_reference_graph_and_actual_c08_mods_display_dependency_import_status"
+      ],
+      "runtime_proof": "/root/C08ModsDisplayDependencyImportStatusProof"
     }
   },
   "version": 1

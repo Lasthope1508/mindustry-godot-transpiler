@@ -379921,6 +379921,428 @@
       },
       "runtime_proof": "/root/C08ScriptsLoadSourceModProof",
       "rule": "Source-backed Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object) state from Scripts.java."
+    },
+    "source_mods_pack_sprites_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_pack_sprites_state",
+      "source_slice": "N2824",
+      "keys": {
+        "mod_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    private void packSprites(MultiPacker packer, Seq<Fi> sprites, LoadedMod mod, boolean prefix, Seq<Future<Runnable>> tasks, ObjectFloatMap<String> textureResize){",
+          "rule": "LoadedMod name (mod.name).",
+          "used_by": [
+            "SourceModsState.source_mods_pack_sprites_state"
+          ]
+        },
+        "prefix": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    private void packSprites(MultiPacker packer, Seq<Fi> sprites, LoadedMod mod, boolean prefix, Seq<Future<Runnable>> tasks, ObjectFloatMap<String> textureResize){",
+          "rule": "Prefix flag.",
+          "used_by": [
+            "SourceModsState.source_mods_pack_sprites_state"
+          ]
+        },
+        "linear_setting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        boolean bleed = Core.settings.getBool(\"linear\", true) && !mod.meta.pregenerated;",
+          "rule": "Core.settings linear bool result.",
+          "used_by": [
+            "SourceModsState.source_mods_pack_sprites_state"
+          ]
+        },
+        "pregenerated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        boolean bleed = Core.settings.getBool(\"linear\", true) && !mod.meta.pregenerated;",
+          "rule": "mod.meta.pregenerated.",
+          "used_by": [
+            "SourceModsState.source_mods_pack_sprites_state"
+          ]
+        },
+        "texture_scale": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        float textureScale = mod.meta.texturescale;",
+          "rule": "mod.meta.texturescale.",
+          "used_by": [
+            "SourceModsState.source_mods_pack_sprites_state"
+          ]
+        },
+        "sprites": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        for(Fi file : sprites){",
+          "rule": "Sprite descriptors {file, base_name, atlas_has, page, read_throws, cause}.",
+          "used_by": [
+            "SourceModsState.source_mods_pack_sprites_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsPackSpritesProof",
+      "rule": "Source-backed Mods.packSprites state from Mods.java."
+    },
+    "source_mods_pack_sprites_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_pack_sprites_state",
+      "source_slice": "N2824",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            tasks.add(mainExecutor.submit(() -> {",
+          "rule": "Warn/submit/pixmap/bleed/pack/resize/dispose ops in Java order.",
+          "used_by": [
+            "SourceModsState.source_mods_pack_sprites_state"
+          ]
+        },
+        "tasks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            tasks.add(mainExecutor.submit(() -> {",
+          "rule": "Submitted task files in order, empty base names skipped.",
+          "used_by": [
+            "SourceModsState.source_mods_pack_sprites_state"
+          ]
+        },
+        "texture_resize": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                            textureResize.put(fullName, textureScale);",
+          "rule": "textureResize puts, only when scale != 1.",
+          "used_by": [
+            "SourceModsState.source_mods_pack_sprites_state"
+          ]
+        },
+        "warnings": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                Log.warn(\"Sprite '@' in mod '@' attempts to override a non-existent sprite.\", regionName, mod.name);",
+          "rule": "Override warnings as [region, mod] pairs.",
+          "used_by": [
+            "SourceModsState.source_mods_pack_sprites_state"
+          ]
+        },
+        "atlas_checked": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(!prefix && !Core.atlas.has(regionName)){",
+          "rule": "Regions whose atlas.has was evaluated (short-circuit pin).",
+          "used_by": [
+            "SourceModsState.source_mods_pack_sprites_state"
+          ]
+        },
+        "bleed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        boolean bleed = Core.settings.getBool(\"linear\", true) && !mod.meta.pregenerated;",
+          "rule": "linear && !pregenerated.",
+          "used_by": [
+            "SourceModsState.source_mods_pack_sprites_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsPackSpritesProof",
+      "rule": "Source-backed Mods.packSprites state from Mods.java."
+    },
+    "source_mods_check_warnings_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_check_warnings_state",
+      "source_slice": "N2824",
+      "keys": {
+        "scripts_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(scripts != null && scripts.hasErrored()){",
+          "rule": "scripts != null.",
+          "used_by": [
+            "SourceModsState.source_mods_check_warnings_state"
+          ]
+        },
+        "scripts_errored": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(scripts != null && scripts.hasErrored()){",
+          "rule": "scripts.hasErrored() result.",
+          "used_by": [
+            "SourceModsState.source_mods_check_warnings_state"
+          ]
+        },
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(mods.contains(LoadedMod::hasContentErrors)){",
+          "rule": "Mod descriptors {name, enabled, has_content_errors, errored_content, should_be_enabled, has_unmet_dependencies}.",
+          "used_by": [
+            "SourceModsState.source_mods_check_warnings_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsCheckWarningsProof",
+      "rule": "Source-backed Mods.checkWarnings state from Mods.java."
+    },
+    "source_mods_check_warnings_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_check_warnings_state",
+      "source_slice": "N2824",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "           ui.showErrorMessage(\"@mod.scripts.disable\");",
+          "rule": "Dialog descriptor ops in Java order.",
+          "used_by": [
+            "SourceModsState.source_mods_check_warnings_state"
+          ]
+        },
+        "to_check": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        Seq<LoadedMod> toCheck = mods.select(mod -> mod.shouldBeEnabled() && mod.hasUnmetDependencies());",
+          "rule": "shouldBeEnabled && hasUnmetDependencies mod names.",
+          "used_by": [
+            "SourceModsState.source_mods_check_warnings_state"
+          ]
+        },
+        "scripts_errored_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(scripts != null && scripts.hasErrored()){",
+          "rule": "hasErrored evaluated only when scripts present.",
+          "used_by": [
+            "SourceModsState.source_mods_check_warnings_state"
+          ]
+        },
+        "error_dialog_shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            }}.show();",
+          "rule": "Errored-content dialog shown.",
+          "used_by": [
+            "SourceModsState.source_mods_check_warnings_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsCheckWarningsProof",
+      "rule": "Source-backed Mods.checkWarnings state from Mods.java."
+    },
+    "source_mods_check_dependencies_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_check_dependencies_state",
+      "source_slice": "N2824",
+      "keys": {
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                toCheck.each(mod -> {",
+          "rule": "toCheck descriptors {display_name, missing_dependencies, missing_soft_dependencies}.",
+          "used_by": [
+            "SourceModsState.source_mods_check_dependencies_state"
+          ]
+        },
+        "soft": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    private void checkDependencies(Seq<LoadedMod> toCheck, boolean soft){",
+          "rule": "Soft flag.",
+          "used_by": [
+            "SourceModsState.source_mods_check_dependencies_state"
+          ]
+        },
+        "portrait": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                if(Core.graphics.isPortrait()){",
+          "rule": "Core.graphics.isPortrait() result.",
+          "used_by": [
+            "SourceModsState.source_mods_check_dependencies_state"
+          ]
+        },
+        "mods_name_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                    p.add(Core.bundle.get(\"mods.name\") + \" [accent]\" + mod.meta.displayName).wrap().growX().left().labelAlign(Align.left);",
+          "rule": "Core.bundle.get mods.name result.",
+          "used_by": [
+            "SourceModsState.source_mods_check_dependencies_state"
+          ]
+        },
+        "soft_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                                d.add(\"[lightgray] > []\" + dep + \" [lightgray]\" + Core.bundle.get(\"mod.dependencies.soft\")).wrap().growX().left().labelAlign(Align.left);",
+          "rule": "Core.bundle.get mod.dependencies.soft result.",
+          "used_by": [
+            "SourceModsState.source_mods_check_dependencies_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsCheckDependenciesProof",
+      "rule": "Source-backed Mods.checkDependencies state from Mods.java."
+    },
+    "source_mods_check_dependencies_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_check_dependencies_state",
+      "source_slice": "N2824",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            cont.add(\"@mod.dependencies.error\").colspan(span);",
+          "rule": "Dialog descriptor ops in Java order.",
+          "used_by": [
+            "SourceModsState.source_mods_check_dependencies_state"
+          ]
+        },
+        "span": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            int span = soft ? 3 : 2;",
+          "rule": "soft ? 3 : 2.",
+          "used_by": [
+            "SourceModsState.source_mods_check_dependencies_state"
+          ]
+        },
+        "download": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                toCheck.each(mod -> mod.missingDependencies.each(toImport::addUnique));",
+          "rule": "addUnique missing dependencies in order.",
+          "used_by": [
+            "SourceModsState.source_mods_check_dependencies_state"
+          ]
+        },
+        "download_all": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                    toCheck.each(mod -> mod.missingDependencies.each(toImport::addUnique));",
+          "rule": "addUnique missing then soft, null when not soft.",
+          "used_by": [
+            "SourceModsState.source_mods_check_dependencies_state"
+          ]
+        },
+        "portrait_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                if(Core.graphics.isPortrait()){",
+          "rule": "isPortrait evaluated only when soft.",
+          "used_by": [
+            "SourceModsState.source_mods_check_dependencies_state"
+          ]
+        },
+        "soft_text_evaluated": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                                d.add(\"[lightgray] > []\" + dep + \" [lightgray]\" + Core.bundle.get(\"mod.dependencies.soft\")).wrap().growX().left().labelAlign(Align.left);",
+          "rule": "Soft bundle text evaluations, one per soft dep.",
+          "used_by": [
+            "SourceModsState.source_mods_check_dependencies_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsCheckDependenciesProof",
+      "rule": "Source-backed Mods.checkDependencies state from Mods.java."
+    },
+    "source_mods_display_dependency_import_status_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_display_dependency_import_status_state",
+      "source_slice": "N2824",
+      "keys": {
+        "failed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    private void displayDependencyImportStatus(Seq<String> failed, Seq<String> success){",
+          "rule": "Failed dependency names.",
+          "used_by": [
+            "SourceModsState.source_mods_display_dependency_import_status_state"
+          ]
+        },
+        "success": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    private void displayDependencyImportStatus(Seq<String> failed, Seq<String> success){",
+          "rule": "Successful dependency names.",
+          "used_by": [
+            "SourceModsState.source_mods_display_dependency_import_status_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsDisplayDependencyImportStatusProof",
+      "rule": "Source-backed Mods.displayDependencyImportStatus state from Mods.java."
+    },
+    "source_mods_display_dependency_import_status_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_display_dependency_import_status_state",
+      "source_slice": "N2824",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            cont.add(\"@mod.dependencies.status\").color(Pal.accent).center();",
+          "rule": "Dialog descriptor ops in Java order.",
+          "used_by": [
+            "SourceModsState.source_mods_display_dependency_import_status_state"
+          ]
+        },
+        "hidden_handler_registered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                hidden(() -> {",
+          "rule": "hidden exit handler registered only when success non-empty.",
+          "used_by": [
+            "SourceModsState.source_mods_display_dependency_import_status_state"
+          ]
+        },
+        "close_on_back": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            closeOnBack();",
+          "rule": "closeOnBack always called.",
+          "used_by": [
+            "SourceModsState.source_mods_display_dependency_import_status_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsDisplayDependencyImportStatusProof",
+      "rule": "Source-backed Mods.displayDependencyImportStatus state from Mods.java."
     }
   },
   "version": 1

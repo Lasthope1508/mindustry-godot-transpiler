@@ -211,6 +211,51 @@ static func source_mods_load_icon_state(mod_name: String, headless: bool, icon_e
 	return {"ops": ops, "icon_texture": icon, "error": null}
 
 
+# Mods.packSprites(...) (Mods.java:372-414,
+# N2824): bleed = linear && !pregenerated; empty
+# base name skipped before warn/task; override warn
+# only when !prefix and atlas miss (atlas check
+# short-circuited by prefix); task futures and the
+# returned pack runnable are descriptors executed
+# in submission order; category-prefixed names are
+# not doubled; resize put only when scale != 1;
+# read throw wrapped with the exact message.
+# After loadIcon (356), before loadSync (430).
+static func source_mods_pack_sprites_state(mod_name: String, prefix: bool, linear_setting: bool, pregenerated: bool, texture_scale: float, sprites: Array) -> Dictionary:
+	var bleed: bool = linear_setting and not pregenerated
+	var ops: Array = []
+	var tasks: Array = []
+	var warnings: Array = []
+	var atlas_checked: Array = []
+	var texture_resize: Dictionary = {}
+	for sprite in sprites:
+		var base_name: String = sprite.get("base_name", "")
+		var region_name: String = base_name.substr(0, base_name.find(".")) if base_name.contains(".") else base_name
+		if base_name.is_empty():
+			continue
+		if not prefix:
+			atlas_checked.append(region_name)
+			if not sprite.get("atlas_has", false):
+				warnings.append([region_name, mod_name])
+				ops.append(["log_warn_override", region_name, mod_name])
+		tasks.append(sprite.get("file"))
+		ops.append(["submit_task", sprite.get("file")])
+		if sprite.get("read_throws", false):
+			ops.append(["task_error", "Failed to load image " + String(sprite.get("file")) + " for mod " + mod_name, sprite.get("cause")])
+			continue
+		ops.append(["new_pixmap", sprite.get("file")])
+		if bleed:
+			ops.append(["bleed", sprite.get("file"), 2])
+		var hyphen: int = base_name.find("-")
+		var full_name: String = ((mod_name + "-") if (prefix and not (hyphen != -1 and base_name.substr(hyphen + 1).begins_with(mod_name + "-"))) else "") + base_name
+		ops.append(["packer_add", sprite.get("page"), full_name, sprite.get("file")])
+		if texture_scale != 1.0:
+			texture_resize[full_name] = texture_scale
+			ops.append(["texture_resize_put", full_name, texture_scale])
+		ops.append(["pix_dispose", sprite.get("file")])
+	return {"ops": ops, "tasks": tasks, "texture_resize": texture_resize, "warnings": warnings, "atlas_checked": atlas_checked, "bleed": bleed}
+
+
 # Mods.loadSync() (Mods.java:430-432, N2774): single
 # loadIcons() delegate descriptor.
 static func source_mods_load_sync_state() -> Dictionary:
@@ -482,6 +527,106 @@ static func source_mods_build_files_state(mods: Array, special_folders: Array, b
 	return {"ops": ops, "bundles": bundles, "error": null}
 
 
+# Mods.checkWarnings() (Mods.java:657-711, N2824):
+# scripts error message only when scripts present
+# and errored (hasErrored short-circuited by null);
+# errored-content dialog when ANY mod has content
+# errors, pane lists only enabled errored mods with
+# a details-button descriptor per content; missing
+# dependency check only for shouldBeEnabled mods
+# with unmet dependencies. Dialog descriptor ops.
+# After buildFiles (610), before downloadDependencies
+# (768), Java order.
+static func source_mods_check_warnings_state(scripts_present: bool, scripts_errored: bool, mods: Array) -> Dictionary:
+	var ops: Array = []
+	var scripts_errored_checked: bool = scripts_present
+	if scripts_present and scripts_errored:
+		ops.append(["show_error_message", "@mod.scripts.disable"])
+	var any_errors: bool = false
+	for mod in mods:
+		if mod.get("has_content_errors", false):
+			any_errors = true
+	if any_errors:
+		ops.append(["loadfrag_hide"])
+		ops.append(["dialog_new"])
+		ops.append(["set_fill_parent", true])
+		ops.append(["cont_margin", 15])
+		ops.append(["add", "@error.title"])
+		ops.append(["row"])
+		ops.append(["image", 300, 2, 2, 4, "scarlet"])
+		ops.append(["row"])
+		ops.append(["add", "@mod.errors"])
+		ops.append(["row"])
+		for mod in mods:
+			if mod.get("enabled", false) and mod.get("has_content_errors", false):
+				ops.append(["pane_mod", mod.get("name")])
+				ops.append(["row"])
+				ops.append(["pane_image", "accent"])
+				ops.append(["row"])
+				for content in mod.get("errored_content", []):
+					ops.append(["add", content.get("source_file")])
+					ops.append(["details_button", content.get("source_file"), content.get("error")])
+					ops.append(["row"])
+				ops.append(["row"])
+		ops.append(["row"])
+		ops.append(["button", "@ok", 300, 50])
+		ops.append(["dialog_show"])
+	var to_check: Array = []
+	for mod in mods:
+		if mod.get("should_be_enabled", false) and mod.get("has_unmet_dependencies", false):
+			to_check.append(mod.get("name"))
+	if not to_check.is_empty():
+		ops.append(["loadfrag_hide"])
+		ops.append(["check_dependencies", to_check.duplicate(), false])
+	return {"ops": ops, "to_check": to_check, "scripts_errored_checked": scripts_errored_checked, "error_dialog_shown": any_errors}
+
+
+# Mods.checkDependencies(Seq, boolean)
+# (Mods.java:715-766, N2824): span soft ? 3 : 2;
+# soft dep lines carry the bundle soft suffix
+# (evaluated once per soft dep); download list is
+# addUnique missing in order, download-all adds
+# soft after missing; portrait row only when soft.
+# Dialog descriptor ops, button actions computed.
+static func source_mods_check_dependencies_state(mods: Array, soft: bool, portrait: bool, mods_name_text: String, soft_text: String) -> Dictionary:
+	var span: int = 3 if soft else 2
+	var ops: Array = [["dialog_new"], ["set_fill_parent", true], ["cont_margin", 15], ["add_colspan", "@mod.dependencies.error", span], ["row"], ["image_colspan", 300, span, 2, 4, "scarlet"], ["row"]]
+	var soft_text_evaluated: int = 0
+	for mod in mods:
+		ops.append(["add", mods_name_text + " [accent]" + String(mod.get("display_name", ""))])
+		ops.append(["row"])
+		for dep in mod.get("missing_dependencies", []):
+			ops.append(["add", "[lightgray] > []" + String(dep)])
+			ops.append(["row"])
+		if soft:
+			for dep in mod.get("missing_soft_dependencies", []):
+				soft_text_evaluated += 1
+				ops.append(["add", "[lightgray] > []" + String(dep) + " [lightgray]" + soft_text])
+				ops.append(["row"])
+		ops.append(["row"])
+	ops.append(["pane_fill_colspan", span])
+	ops.append(["row"])
+	ops.append(["button", "@cancel", 160, 50])
+	ops.append(["button", "@mod.dependencies.downloadreq" if soft else "@mod.dependencies.download", 160, 50])
+	var download: Array = []
+	for mod in mods:
+		for dep in mod.get("missing_dependencies", []):
+			if not download.has(dep):
+				download.append(dep)
+	var download_all: Variant = null
+	if soft:
+		if portrait:
+			ops.append(["portrait_row"])
+		ops.append(["button", "@mod.dependencies.downloadall", 160, 50])
+		download_all = download.duplicate()
+		for mod in mods:
+			for dep in mod.get("missing_soft_dependencies", []):
+				if not download_all.has(dep):
+					download_all.append(dep)
+	ops.append(["dialog_show"])
+	return {"ops": ops, "span": span, "download": download, "download_all": download_all, "portrait_checked": soft, "soft_text_evaluated": soft_text_evaluated}
+
+
 # Mods.downloadDependencies(Seq) (N2754,
 # Mods.java:768-775): Frame:
 # remaining_after_import is what
@@ -499,6 +644,44 @@ static func source_mods_download_dependencies_state(to_import: Array, remaining_
 		success.erase(entry)
 	var ops: Array = [["import_dependencies", to_import.duplicate()], ["display_status", remaining.duplicate(), success.duplicate()]]
 	return {"remaining": remaining, "success": success, "requires_reload": not success.is_empty(), "ops": ops}
+
+
+# Mods.displayDependencyImportStatus(Seq, Seq)
+# (Mods.java:778-829, N2824): success section
+# before failure section, each only when non-empty;
+# reload-exit text and hidden exit handler only
+# when success non-empty (handler registered, not
+# run); ok button and closeOnBack always. Dialog
+# descriptor ops. After downloadDependencies (768),
+# before reload (831), Java order.
+static func source_mods_display_dependency_import_status_state(failed: Array, success: Array) -> Dictionary:
+	var ops: Array = [["dialog_new"], ["set_fill_parent", true], ["cont_margin", 15], ["add", "@mod.dependencies.status", "accent"], ["row"], ["image", 300, 2, 4, "accent"], ["row"]]
+	if not success.is_empty():
+		ops.append(["add", "@mod.dependencies.success", "accent"])
+		ops.append(["row"])
+		for dep in success:
+			ops.append(["add", "[accent] > []" + String(dep)])
+			ops.append(["row"])
+		ops.append(["row"])
+	if not failed.is_empty():
+		ops.append(["add", "@mod.dependencies.failure", "scarlet"])
+		ops.append(["row"])
+		for dep in failed:
+			ops.append(["add", "[scarlet] > []" + String(dep)])
+			ops.append(["row"])
+	ops.append(["pane_fill"])
+	ops.append(["row"])
+	var hidden_handler_registered: bool = not success.is_empty()
+	if hidden_handler_registered:
+		ops.append(["image", 300, 2, 4, "accent"])
+		ops.append(["row"])
+		ops.append(["add", "@mods.reloadexit"])
+		ops.append(["row"])
+		ops.append(["hidden_handler", "Exiting to reload mods after dependency auto-import."])
+	ops.append(["button", "@ok", 300, 50])
+	ops.append(["close_on_back"])
+	ops.append(["dialog_show"])
+	return {"ops": ops, "hidden_handler_registered": hidden_handler_registered, "close_on_back": true}
 
 
 # Mods.reload() (N2754, Mods.java:831-843): Frame:

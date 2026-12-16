@@ -150340,6 +150340,181 @@
       ],
       "runtime_proof": "/root/C08ScriptsLoadSourceModProof",
       "rule": "Source-backed Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object) state from Scripts.java."
+    },
+    "SourceModsState.source_mods_pack_sprites_state": {
+      "status": "active",
+      "source_slice": "N2824",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.packSprites(MultiPacker, Seq<Fi>, LoadedMod, boolean, Seq<Future<Runnable>>, ObjectFloatMap<String>)",
+      "params": [
+        {
+          "name": "mod_name",
+          "type": "String",
+          "schema": "source_mods_pack_sprites_state_input.mod_name"
+        },
+        {
+          "name": "prefix",
+          "type": "bool",
+          "schema": "source_mods_pack_sprites_state_input.prefix"
+        },
+        {
+          "name": "linear_setting",
+          "type": "bool",
+          "schema": "source_mods_pack_sprites_state_input.linear_setting"
+        },
+        {
+          "name": "pregenerated",
+          "type": "bool",
+          "schema": "source_mods_pack_sprites_state_input.pregenerated"
+        },
+        {
+          "name": "texture_scale",
+          "type": "float",
+          "schema": "source_mods_pack_sprites_state_input.texture_scale"
+        },
+        {
+          "name": "sprites",
+          "type": "Array",
+          "schema": "source_mods_pack_sprites_state_input.sprites"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "tasks",
+        "texture_resize",
+        "warnings",
+        "atlas_checked",
+        "bleed"
+      ],
+      "tests": [
+        "test_c08_mods_pack_sprites_registration",
+        "test_all_c08_mods_pack_sprites_input_evidence_is_exact",
+        "test_mods_pack_sprites_state",
+        "test_reference_graph_and_actual_c08_mods_pack_sprites"
+      ],
+      "runtime_proof": "/root/C08ModsPackSpritesProof",
+      "rule": "Source-backed Mods.packSprites state from Mods.java."
+    },
+    "SourceModsState.source_mods_check_warnings_state": {
+      "status": "active",
+      "source_slice": "N2824",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.checkWarnings()",
+      "params": [
+        {
+          "name": "scripts_present",
+          "type": "bool",
+          "schema": "source_mods_check_warnings_state_input.scripts_present"
+        },
+        {
+          "name": "scripts_errored",
+          "type": "bool",
+          "schema": "source_mods_check_warnings_state_input.scripts_errored"
+        },
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_mods_check_warnings_state_input.mods"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "to_check",
+        "scripts_errored_checked",
+        "error_dialog_shown"
+      ],
+      "tests": [
+        "test_c08_mods_check_warnings_registration",
+        "test_all_c08_mods_check_warnings_input_evidence_is_exact",
+        "test_mods_check_warnings_state",
+        "test_reference_graph_and_actual_c08_mods_check_warnings"
+      ],
+      "runtime_proof": "/root/C08ModsCheckWarningsProof",
+      "rule": "Source-backed Mods.checkWarnings state from Mods.java."
+    },
+    "SourceModsState.source_mods_check_dependencies_state": {
+      "status": "active",
+      "source_slice": "N2824",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.checkDependencies(Seq<LoadedMod>, boolean)",
+      "params": [
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_mods_check_dependencies_state_input.mods"
+        },
+        {
+          "name": "soft",
+          "type": "bool",
+          "schema": "source_mods_check_dependencies_state_input.soft"
+        },
+        {
+          "name": "portrait",
+          "type": "bool",
+          "schema": "source_mods_check_dependencies_state_input.portrait"
+        },
+        {
+          "name": "mods_name_text",
+          "type": "String",
+          "schema": "source_mods_check_dependencies_state_input.mods_name_text"
+        },
+        {
+          "name": "soft_text",
+          "type": "String",
+          "schema": "source_mods_check_dependencies_state_input.soft_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "span",
+        "download",
+        "download_all",
+        "portrait_checked",
+        "soft_text_evaluated"
+      ],
+      "tests": [
+        "test_c08_mods_check_dependencies_registration",
+        "test_all_c08_mods_check_dependencies_input_evidence_is_exact",
+        "test_mods_check_dependencies_state",
+        "test_reference_graph_and_actual_c08_mods_check_dependencies"
+      ],
+      "runtime_proof": "/root/C08ModsCheckDependenciesProof",
+      "rule": "Source-backed Mods.checkDependencies state from Mods.java."
+    },
+    "SourceModsState.source_mods_display_dependency_import_status_state": {
+      "status": "active",
+      "source_slice": "N2824",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.displayDependencyImportStatus(Seq<String>, Seq<String>)",
+      "params": [
+        {
+          "name": "failed",
+          "type": "Array",
+          "schema": "source_mods_display_dependency_import_status_state_input.failed"
+        },
+        {
+          "name": "success",
+          "type": "Array",
+          "schema": "source_mods_display_dependency_import_status_state_input.success"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "hidden_handler_registered",
+        "close_on_back"
+      ],
+      "tests": [
+        "test_c08_mods_display_dependency_import_status_registration",
+        "test_all_c08_mods_display_dependency_import_status_input_evidence_is_exact",
+        "test_mods_display_dependency_import_status_state",
+        "test_reference_graph_and_actual_c08_mods_display_dependency_import_status"
+      ],
+      "runtime_proof": "/root/C08ModsDisplayDependencyImportStatusProof",
+      "rule": "Source-backed Mods.displayDependencyImportStatus state from Mods.java."
     }
   },
   "policy": {
