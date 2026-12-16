@@ -450,6 +450,16 @@ static func source_type_io_write_tile_state(is_null: bool, pos: int) -> Dictiona
 	var null_pos: int = ((-1 & 0xFFFF) << 16) | ((-1) & 0xFFFF)
 	return {"ops": [["i", wrapi(null_pos if is_null else pos, -2147483648, 2147483648)]]}
 
+# TypeIO.readTile (N2819, TypeIO.java:460-462):
+# public static Tile readTile(Reads read){
+# return world.tile(read.i());
+# }
+# Frame: stream-descriptor -- read int packed pos,
+# return world.tile token; -1 (writeTile null
+# sentinel) looked up like any pos.
+static func source_type_io_read_tile_state(pos: int, tile: Variant) -> Dictionary:
+	return {"ops": [["read_i", pos], ["world_tile", pos]], "result": tile}
+
 # TypeIO.writeBlock (N2711, TypeIO.java:464-466):
 # public static void writeBlock(Writes write, Block block){
 # write.s(block == null ? -1 : block.id);
@@ -641,6 +651,33 @@ static func source_type_io_write_plans_state(is_null: bool, plans: Array) -> Dic
 	for plan in plans:
 		ops.append(["write_plan", plan])
 	return {"ops": ops, "count": plans.size()}
+
+# TypeIO.readPlans (N2819, TypeIO.java:585-600):
+# short reqamount = read.s(); if(reqamount == -1)
+# return null; BuildPlan[] reqs = new
+# BuildPlan[reqamount]; for each: plan =
+# readPlan(read); if(plan != null) reqs[i] = plan;
+# return reqs;
+# Frame: stream-descriptor -- -1 returns null
+# before any readPlan; other negatives throw
+# NegativeArraySizeException at allocation; null
+# plans leave null slots. readPlan config leg is
+# readObjectSafe callee-result, F1 readObject body
+# NOT extracted here.
+static func source_type_io_read_plans_state(reqamount: int, plans: Array) -> Dictionary:
+	var ops: Array = [["read_s", reqamount]]
+	if reqamount == -1:
+		return {"ops": ops, "result": null, "is_null": true, "throws": false, "error": ""}
+	if reqamount < 0:
+		return {"ops": ops, "result": null, "is_null": false, "throws": true, "error": str(reqamount)}
+	var reqs: Array = []
+	reqs.resize(reqamount)
+	for i in range(reqamount):
+		ops.append(["read_plan", i])
+		var plan: Variant = plans[i] if i < plans.size() else null
+		if plan != null:
+			reqs[i] = plan
+	return {"ops": ops, "result": reqs, "is_null": false, "throws": false, "error": ""}
 
 # TypeIO.writeClientPlans (N2714, TypeIO.java:602-618):
 # public static void writeClientPlans(Writes write, ClientBuildPlans plans){
@@ -2170,6 +2207,13 @@ static func source_type_io_write_string_data_state(is_null: bool, text: String) 
 static func source_type_io_read_string_data_state(slength: int, bytes: PackedByteArray) -> Dictionary:
 	return {"string": null if slength == -1 else bytes.get_string_from_utf8()}
 
+# TypeIO.BuildingBox.unbox() (N2819,
+# TypeIO.java:1323-1325): return world.build(pos);
+# Frame: descriptor -- every pos looked up, no
+# sentinel check.
+static func source_type_io_building_box_unbox_state(pos: int, building: Variant) -> Dictionary:
+	return {"ops": [["world_build", pos]], "result": building}
+
 # TypeIO.BuildingBox.toString() (N2644, TypeIO.java:1328-1331):
 #     public String toString(){
 #         return "BuildingBox{" +
@@ -2183,6 +2227,14 @@ static func source_type_io_read_string_data_state(slength: int, bytes: PackedByt
 # the wrong field (draft B11 trap).
 static func source_building_box_to_string_state(pos: int) -> Dictionary:
 	return {"to_string": "BuildingBox{pos=" + str(pos) + "}"}
+
+# TypeIO.UnitBox.unbox() (N2819,
+# TypeIO.java:1344-1346):
+# return Groups.unit.getByID(id);
+# Frame: descriptor -- every id looked up, no
+# sentinel check.
+static func source_type_io_unit_box_unbox_state(id: int, unit: Variant) -> Dictionary:
+	return {"ops": [["groups_unit_get_by_id", id]], "result": unit}
 
 # TypeIO.UnitBox.toString() (N2644, TypeIO.java:1349-1352):
 #     public String toString(){

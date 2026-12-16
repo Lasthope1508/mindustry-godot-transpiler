@@ -1181,3 +1181,70 @@ static func source_save_preview_loader_load_async_state(manager: Variant, file_n
 		ops.append(["delete", sibling_file])
 		deleted = true
 	return {"ops": ops, "deleted": deleted}
+
+# LegacyIO.readServers() (N2819,
+# LegacyIO.java:26-49): Seq<Server> arr; try{
+# bytes = Core.settings.getBytes("server-list");
+# length = stream.readInt(); if(length > 0){
+# stream.readUTF(); for each: server.ip =
+# stream.readUTF(); server.port = stream.readInt();
+# arr.add(server); } }catch(Exception e){
+# e.printStackTrace(); } return arr;
+# Frame: stream-descriptor -- length <= 0 skips
+# type-name UTF and loop; any exception caught,
+# printed, partially filled arr still returned.
+static func source_legacy_io_read_servers_state(length: int, entries: Array, throws_at: String, error: String) -> Dictionary:
+	var ops: Array = [["get_bytes", "server-list"]]
+	var result: Array = []
+	if throws_at == "get_bytes":
+		ops.append(["print_stack_trace", error])
+		return {"ops": ops, "result": result, "printed": true}
+	if throws_at == "read_int":
+		ops.append(["print_stack_trace", error])
+		return {"ops": ops, "result": result, "printed": true}
+	ops.append(["read_int", length])
+	if length > 0:
+		if throws_at == "read_utf_type":
+			ops.append(["print_stack_trace", error])
+			return {"ops": ops, "result": result, "printed": true}
+		ops.append(["read_utf_type"])
+		for i in range(length):
+			var entry: Array = entries[i] if i < entries.size() else ["", 0]
+			if throws_at == "read_utf_ip_" + str(i):
+				ops.append(["print_stack_trace", error])
+				return {"ops": ops, "result": result, "printed": true}
+			ops.append(["read_utf_ip", entry[0]])
+			if throws_at == "read_int_port_" + str(i):
+				ops.append(["print_stack_trace", error])
+				return {"ops": ops, "result": result, "printed": true}
+			ops.append(["read_int_port", entry[1]])
+			ops.append(["add_server", entry[0], entry[1]])
+			result.append([entry[0], entry[1]])
+	return {"ops": ops, "result": result, "printed": false}
+
+# LegacyRegionSaveVersion.read (N2819,
+# LegacyRegionSaveVersion.java:18-29):
+# readRegion meta; readRegion content; try{
+# readRegion map; readRegion entities; }finally{
+# content.setTemporaryMapper(null); }
+# Frame: stream-descriptor -- no patches/markers/
+# custom regions (<=6 legacy shape); content is
+# OUTSIDE the try, so meta/content throws do NOT
+# clear the temporary mapper, map/entities throws
+# clear it in finally.
+static func source_legacy_region_save_version_read_state(context: Variant, throws_at: String, error: String) -> Dictionary:
+	var ops: Array = [["read_region", "meta", context]]
+	if throws_at == "meta":
+		return {"ops": ops, "mapper_cleared": false, "error": error, "completed": false}
+	ops.append(["read_region", "content"])
+	if throws_at == "content":
+		return {"ops": ops, "mapper_cleared": false, "error": error, "completed": false}
+	ops.append(["read_region", "map", context])
+	if throws_at == "map":
+		ops.append(["set_temporary_mapper", null])
+		return {"ops": ops, "mapper_cleared": true, "error": error, "completed": false}
+	ops.append(["read_region", "entities"])
+	ops.append(["set_temporary_mapper", null])
+	if throws_at == "entities":
+		return {"ops": ops, "mapper_cleared": true, "error": error, "completed": false}
+	return {"ops": ops, "mapper_cleared": true, "error": "", "completed": true}

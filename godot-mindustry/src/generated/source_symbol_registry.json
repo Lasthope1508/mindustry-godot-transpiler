@@ -328985,6 +328985,534 @@
         "test_reference_graph_and_actual_c08_type_io_read_building"
       ],
       "runtime_proof": "/root/C08TypeIOReadBuildingProof"
+    },
+    "source_type_io_read_tile_state_input.pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_tile_state",
+      "godot_symbol": "source_type_io_read_tile_state_input.pos",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTile(Reads)",
+      "java_expr": "        return world.tile(read.i());",
+      "rule": "Already-read packed tile pos.",
+      "tests": [
+        "test_c08_type_io_read_tile_registration",
+        "test_all_c08_type_io_read_tile_input_evidence_is_exact",
+        "test_type_io_read_tile_state",
+        "test_reference_graph_and_actual_c08_type_io_read_tile"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTileProof"
+    },
+    "source_type_io_read_tile_state_input.tile": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_tile_state",
+      "godot_symbol": "source_type_io_read_tile_state_input.tile",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTile(Reads)",
+      "java_expr": "        return world.tile(read.i());",
+      "rule": "world.tile callee result token.",
+      "tests": [
+        "test_c08_type_io_read_tile_registration",
+        "test_all_c08_type_io_read_tile_input_evidence_is_exact",
+        "test_type_io_read_tile_state",
+        "test_reference_graph_and_actual_c08_type_io_read_tile"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTileProof"
+    },
+    "source_type_io_read_tile_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_tile_state",
+      "godot_symbol": "source_type_io_read_tile_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTile(Reads)",
+      "java_expr": "        return world.tile(read.i());",
+      "rule": "Stream descriptor ops in Java order.",
+      "tests": [
+        "test_c08_type_io_read_tile_registration",
+        "test_all_c08_type_io_read_tile_input_evidence_is_exact",
+        "test_type_io_read_tile_state",
+        "test_reference_graph_and_actual_c08_type_io_read_tile"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTileProof"
+    },
+    "source_type_io_read_tile_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_tile_state",
+      "godot_symbol": "source_type_io_read_tile_state_result.result",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readTile(Reads)",
+      "java_expr": "        return world.tile(read.i());",
+      "rule": "Tile token, null when missing.",
+      "tests": [
+        "test_c08_type_io_read_tile_registration",
+        "test_all_c08_type_io_read_tile_input_evidence_is_exact",
+        "test_type_io_read_tile_state",
+        "test_reference_graph_and_actual_c08_type_io_read_tile"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTileProof"
+    },
+    "source_type_io_read_plans_state_input.reqamount": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plans_state",
+      "godot_symbol": "source_type_io_read_plans_state_input.reqamount",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlans(Reads)",
+      "java_expr": "        short reqamount = read.s();",
+      "rule": "Already-read short plan count; -1 is the null sentinel.",
+      "tests": [
+        "test_c08_type_io_read_plans_registration",
+        "test_all_c08_type_io_read_plans_input_evidence_is_exact",
+        "test_type_io_read_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansProof"
+    },
+    "source_type_io_read_plans_state_input.plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plans_state",
+      "godot_symbol": "source_type_io_read_plans_state_input.plans",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlans(Reads)",
+      "java_expr": "            BuildPlan plan = readPlan(read);",
+      "rule": "readPlan callee results in stream order, null entries allowed.",
+      "tests": [
+        "test_c08_type_io_read_plans_registration",
+        "test_all_c08_type_io_read_plans_input_evidence_is_exact",
+        "test_type_io_read_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansProof"
+    },
+    "source_type_io_read_plans_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plans_state",
+      "godot_symbol": "source_type_io_read_plans_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlans(Reads)",
+      "java_expr": "        short reqamount = read.s();",
+      "rule": "Stream descriptor ops in Java order.",
+      "tests": [
+        "test_c08_type_io_read_plans_registration",
+        "test_all_c08_type_io_read_plans_input_evidence_is_exact",
+        "test_type_io_read_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansProof"
+    },
+    "source_type_io_read_plans_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plans_state",
+      "godot_symbol": "source_type_io_read_plans_state_result.result",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlans(Reads)",
+      "java_expr": "        return reqs;",
+      "rule": "BuildPlan array token list, null on the -1 sentinel.",
+      "tests": [
+        "test_c08_type_io_read_plans_registration",
+        "test_all_c08_type_io_read_plans_input_evidence_is_exact",
+        "test_type_io_read_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansProof"
+    },
+    "source_type_io_read_plans_state_result.is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plans_state",
+      "godot_symbol": "source_type_io_read_plans_state_result.is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlans(Reads)",
+      "java_expr": "        BuildPlan[] reqs = new BuildPlan[reqamount];",
+      "rule": "True only on the -1 sentinel.",
+      "tests": [
+        "test_c08_type_io_read_plans_registration",
+        "test_all_c08_type_io_read_plans_input_evidence_is_exact",
+        "test_type_io_read_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansProof"
+    },
+    "source_type_io_read_plans_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plans_state",
+      "godot_symbol": "source_type_io_read_plans_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlans(Reads)",
+      "java_expr": "        BuildPlan[] reqs = new BuildPlan[reqamount];",
+      "rule": "NegativeArraySizeException on reqamount < -1.",
+      "tests": [
+        "test_c08_type_io_read_plans_registration",
+        "test_all_c08_type_io_read_plans_input_evidence_is_exact",
+        "test_type_io_read_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansProof"
+    },
+    "source_type_io_read_plans_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_plans_state",
+      "godot_symbol": "source_type_io_read_plans_state_result.error",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readPlans(Reads)",
+      "java_expr": "        BuildPlan[] reqs = new BuildPlan[reqamount];",
+      "rule": "Throw message, empty when no throw.",
+      "tests": [
+        "test_c08_type_io_read_plans_registration",
+        "test_all_c08_type_io_read_plans_input_evidence_is_exact",
+        "test_type_io_read_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansProof"
+    },
+    "source_type_io_building_box_unbox_state_input.pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_building_box_unbox_state",
+      "godot_symbol": "source_type_io_building_box_unbox_state_input.pos",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.BuildingBox.unbox()",
+      "java_expr": "            return world.build(pos);",
+      "rule": "Boxed packed tile pos field.",
+      "tests": [
+        "test_c08_type_io_building_box_unbox_registration",
+        "test_all_c08_type_io_building_box_unbox_input_evidence_is_exact",
+        "test_type_io_building_box_unbox_state",
+        "test_reference_graph_and_actual_c08_type_io_building_box_unbox"
+      ],
+      "runtime_proof": "/root/C08TypeIOBuildingBoxUnboxProof"
+    },
+    "source_type_io_building_box_unbox_state_input.building": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_building_box_unbox_state",
+      "godot_symbol": "source_type_io_building_box_unbox_state_input.building",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.BuildingBox.unbox()",
+      "java_expr": "            return world.build(pos);",
+      "rule": "world.build callee result token.",
+      "tests": [
+        "test_c08_type_io_building_box_unbox_registration",
+        "test_all_c08_type_io_building_box_unbox_input_evidence_is_exact",
+        "test_type_io_building_box_unbox_state",
+        "test_reference_graph_and_actual_c08_type_io_building_box_unbox"
+      ],
+      "runtime_proof": "/root/C08TypeIOBuildingBoxUnboxProof"
+    },
+    "source_type_io_building_box_unbox_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_building_box_unbox_state",
+      "godot_symbol": "source_type_io_building_box_unbox_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.BuildingBox.unbox()",
+      "java_expr": "            return world.build(pos);",
+      "rule": "Descriptor ops in Java order.",
+      "tests": [
+        "test_c08_type_io_building_box_unbox_registration",
+        "test_all_c08_type_io_building_box_unbox_input_evidence_is_exact",
+        "test_type_io_building_box_unbox_state",
+        "test_reference_graph_and_actual_c08_type_io_building_box_unbox"
+      ],
+      "runtime_proof": "/root/C08TypeIOBuildingBoxUnboxProof"
+    },
+    "source_type_io_building_box_unbox_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_building_box_unbox_state",
+      "godot_symbol": "source_type_io_building_box_unbox_state_result.result",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.BuildingBox.unbox()",
+      "java_expr": "            return world.build(pos);",
+      "rule": "Building token, null when missing.",
+      "tests": [
+        "test_c08_type_io_building_box_unbox_registration",
+        "test_all_c08_type_io_building_box_unbox_input_evidence_is_exact",
+        "test_type_io_building_box_unbox_state",
+        "test_reference_graph_and_actual_c08_type_io_building_box_unbox"
+      ],
+      "runtime_proof": "/root/C08TypeIOBuildingBoxUnboxProof"
+    },
+    "source_type_io_unit_box_unbox_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_unit_box_unbox_state",
+      "godot_symbol": "source_type_io_unit_box_unbox_state_input.id",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.UnitBox.unbox()",
+      "java_expr": "            return Groups.unit.getByID(id);",
+      "rule": "Boxed unit id field.",
+      "tests": [
+        "test_c08_type_io_unit_box_unbox_registration",
+        "test_all_c08_type_io_unit_box_unbox_input_evidence_is_exact",
+        "test_type_io_unit_box_unbox_state",
+        "test_reference_graph_and_actual_c08_type_io_unit_box_unbox"
+      ],
+      "runtime_proof": "/root/C08TypeIOUnitBoxUnboxProof"
+    },
+    "source_type_io_unit_box_unbox_state_input.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_unit_box_unbox_state",
+      "godot_symbol": "source_type_io_unit_box_unbox_state_input.unit",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.UnitBox.unbox()",
+      "java_expr": "            return Groups.unit.getByID(id);",
+      "rule": "Groups.unit.getByID callee result token.",
+      "tests": [
+        "test_c08_type_io_unit_box_unbox_registration",
+        "test_all_c08_type_io_unit_box_unbox_input_evidence_is_exact",
+        "test_type_io_unit_box_unbox_state",
+        "test_reference_graph_and_actual_c08_type_io_unit_box_unbox"
+      ],
+      "runtime_proof": "/root/C08TypeIOUnitBoxUnboxProof"
+    },
+    "source_type_io_unit_box_unbox_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_unit_box_unbox_state",
+      "godot_symbol": "source_type_io_unit_box_unbox_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.UnitBox.unbox()",
+      "java_expr": "            return Groups.unit.getByID(id);",
+      "rule": "Descriptor ops in Java order.",
+      "tests": [
+        "test_c08_type_io_unit_box_unbox_registration",
+        "test_all_c08_type_io_unit_box_unbox_input_evidence_is_exact",
+        "test_type_io_unit_box_unbox_state",
+        "test_reference_graph_and_actual_c08_type_io_unit_box_unbox"
+      ],
+      "runtime_proof": "/root/C08TypeIOUnitBoxUnboxProof"
+    },
+    "source_type_io_unit_box_unbox_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_unit_box_unbox_state",
+      "godot_symbol": "source_type_io_unit_box_unbox_state_result.result",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.UnitBox.unbox()",
+      "java_expr": "            return Groups.unit.getByID(id);",
+      "rule": "Unit token, null when missing.",
+      "tests": [
+        "test_c08_type_io_unit_box_unbox_registration",
+        "test_all_c08_type_io_unit_box_unbox_input_evidence_is_exact",
+        "test_type_io_unit_box_unbox_state",
+        "test_reference_graph_and_actual_c08_type_io_unit_box_unbox"
+      ],
+      "runtime_proof": "/root/C08TypeIOUnitBoxUnboxProof"
+    },
+    "source_legacy_io_read_servers_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_io_read_servers_state",
+      "godot_symbol": "source_legacy_io_read_servers_state_input.length",
+      "java_source": "core/src/mindustry/io/versions/LegacyIO.java",
+      "java_method": "LegacyIO.readServers()",
+      "java_expr": "            int length = stream.readInt();",
+      "rule": "Already-read server count int.",
+      "tests": [
+        "test_c08_legacy_io_read_servers_registration",
+        "test_all_c08_legacy_io_read_servers_input_evidence_is_exact",
+        "test_legacy_io_read_servers_state",
+        "test_reference_graph_and_actual_c08_legacy_io_read_servers"
+      ],
+      "runtime_proof": "/root/C08LegacyIOReadServersProof"
+    },
+    "source_legacy_io_read_servers_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_io_read_servers_state",
+      "godot_symbol": "source_legacy_io_read_servers_state_input.entries",
+      "java_source": "core/src/mindustry/io/versions/LegacyIO.java",
+      "java_method": "LegacyIO.readServers()",
+      "java_expr": "                    server.ip = stream.readUTF();",
+      "rule": "Precomputed [ip, port] pairs in stream order.",
+      "tests": [
+        "test_c08_legacy_io_read_servers_registration",
+        "test_all_c08_legacy_io_read_servers_input_evidence_is_exact",
+        "test_legacy_io_read_servers_state",
+        "test_reference_graph_and_actual_c08_legacy_io_read_servers"
+      ],
+      "runtime_proof": "/root/C08LegacyIOReadServersProof"
+    },
+    "source_legacy_io_read_servers_state_input.throws_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_io_read_servers_state",
+      "godot_symbol": "source_legacy_io_read_servers_state_input.throws_at",
+      "java_source": "core/src/mindustry/io/versions/LegacyIO.java",
+      "java_method": "LegacyIO.readServers()",
+      "java_expr": "            byte[] bytes = Core.settings.getBytes(\"server-list\");",
+      "rule": "Throw site: get_bytes/read_int/read_utf_type/read_utf_ip/read_int_port or empty.",
+      "tests": [
+        "test_c08_legacy_io_read_servers_registration",
+        "test_all_c08_legacy_io_read_servers_input_evidence_is_exact",
+        "test_legacy_io_read_servers_state",
+        "test_reference_graph_and_actual_c08_legacy_io_read_servers"
+      ],
+      "runtime_proof": "/root/C08LegacyIOReadServersProof"
+    },
+    "source_legacy_io_read_servers_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_io_read_servers_state",
+      "godot_symbol": "source_legacy_io_read_servers_state_input.error",
+      "java_source": "core/src/mindustry/io/versions/LegacyIO.java",
+      "java_method": "LegacyIO.readServers()",
+      "java_expr": "            byte[] bytes = Core.settings.getBytes(\"server-list\");",
+      "rule": "Caught exception token for printStackTrace.",
+      "tests": [
+        "test_c08_legacy_io_read_servers_registration",
+        "test_all_c08_legacy_io_read_servers_input_evidence_is_exact",
+        "test_legacy_io_read_servers_state",
+        "test_reference_graph_and_actual_c08_legacy_io_read_servers"
+      ],
+      "runtime_proof": "/root/C08LegacyIOReadServersProof"
+    },
+    "source_legacy_io_read_servers_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_io_read_servers_state",
+      "godot_symbol": "source_legacy_io_read_servers_state_result.ops",
+      "java_source": "core/src/mindustry/io/versions/LegacyIO.java",
+      "java_method": "LegacyIO.readServers()",
+      "java_expr": "            byte[] bytes = Core.settings.getBytes(\"server-list\");",
+      "rule": "Descriptor ops in Java order.",
+      "tests": [
+        "test_c08_legacy_io_read_servers_registration",
+        "test_all_c08_legacy_io_read_servers_input_evidence_is_exact",
+        "test_legacy_io_read_servers_state",
+        "test_reference_graph_and_actual_c08_legacy_io_read_servers"
+      ],
+      "runtime_proof": "/root/C08LegacyIOReadServersProof"
+    },
+    "source_legacy_io_read_servers_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_io_read_servers_state",
+      "godot_symbol": "source_legacy_io_read_servers_state_result.result",
+      "java_source": "core/src/mindustry/io/versions/LegacyIO.java",
+      "java_method": "LegacyIO.readServers()",
+      "java_expr": "        return arr;",
+      "rule": "Server [ip, port] pairs collected before any throw.",
+      "tests": [
+        "test_c08_legacy_io_read_servers_registration",
+        "test_all_c08_legacy_io_read_servers_input_evidence_is_exact",
+        "test_legacy_io_read_servers_state",
+        "test_reference_graph_and_actual_c08_legacy_io_read_servers"
+      ],
+      "runtime_proof": "/root/C08LegacyIOReadServersProof"
+    },
+    "source_legacy_io_read_servers_state_result.printed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_io_read_servers_state",
+      "godot_symbol": "source_legacy_io_read_servers_state_result.printed",
+      "java_source": "core/src/mindustry/io/versions/LegacyIO.java",
+      "java_method": "LegacyIO.readServers()",
+      "java_expr": "        return arr;",
+      "rule": "True when the catch printed the stack trace.",
+      "tests": [
+        "test_c08_legacy_io_read_servers_registration",
+        "test_all_c08_legacy_io_read_servers_input_evidence_is_exact",
+        "test_legacy_io_read_servers_state",
+        "test_reference_graph_and_actual_c08_legacy_io_read_servers"
+      ],
+      "runtime_proof": "/root/C08LegacyIOReadServersProof"
+    },
+    "source_legacy_region_save_version_read_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_region_save_version_read_state",
+      "godot_symbol": "source_legacy_region_save_version_read_state_input.context",
+      "java_source": "core/src/mindustry/io/versions/LegacyRegionSaveVersion.java",
+      "java_method": "LegacyRegionSaveVersion.read(DataInputStream,CounterInputStream,WorldContext)",
+      "java_expr": "        readRegion(\"meta\", stream, counter, in -> readMeta(in, context));",
+      "rule": "WorldContext token passed to meta/map regions.",
+      "tests": [
+        "test_c08_legacy_region_save_version_read_registration",
+        "test_all_c08_legacy_region_save_version_read_input_evidence_is_exact",
+        "test_legacy_region_save_version_read_state",
+        "test_reference_graph_and_actual_c08_legacy_region_save_version_read"
+      ],
+      "runtime_proof": "/root/C08LegacyRegionSaveVersionReadProof"
+    },
+    "source_legacy_region_save_version_read_state_input.throws_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_region_save_version_read_state",
+      "godot_symbol": "source_legacy_region_save_version_read_state_input.throws_at",
+      "java_source": "core/src/mindustry/io/versions/LegacyRegionSaveVersion.java",
+      "java_method": "LegacyRegionSaveVersion.read(DataInputStream,CounterInputStream,WorldContext)",
+      "java_expr": "        readRegion(\"meta\", stream, counter, in -> readMeta(in, context));",
+      "rule": "Throw site region name or empty.",
+      "tests": [
+        "test_c08_legacy_region_save_version_read_registration",
+        "test_all_c08_legacy_region_save_version_read_input_evidence_is_exact",
+        "test_legacy_region_save_version_read_state",
+        "test_reference_graph_and_actual_c08_legacy_region_save_version_read"
+      ],
+      "runtime_proof": "/root/C08LegacyRegionSaveVersionReadProof"
+    },
+    "source_legacy_region_save_version_read_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_region_save_version_read_state",
+      "godot_symbol": "source_legacy_region_save_version_read_state_input.error",
+      "java_source": "core/src/mindustry/io/versions/LegacyRegionSaveVersion.java",
+      "java_method": "LegacyRegionSaveVersion.read(DataInputStream,CounterInputStream,WorldContext)",
+      "java_expr": "        readRegion(\"meta\", stream, counter, in -> readMeta(in, context));",
+      "rule": "Throw message token.",
+      "tests": [
+        "test_c08_legacy_region_save_version_read_registration",
+        "test_all_c08_legacy_region_save_version_read_input_evidence_is_exact",
+        "test_legacy_region_save_version_read_state",
+        "test_reference_graph_and_actual_c08_legacy_region_save_version_read"
+      ],
+      "runtime_proof": "/root/C08LegacyRegionSaveVersionReadProof"
+    },
+    "source_legacy_region_save_version_read_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_region_save_version_read_state",
+      "godot_symbol": "source_legacy_region_save_version_read_state_result.ops",
+      "java_source": "core/src/mindustry/io/versions/LegacyRegionSaveVersion.java",
+      "java_method": "LegacyRegionSaveVersion.read(DataInputStream,CounterInputStream,WorldContext)",
+      "java_expr": "        readRegion(\"meta\", stream, counter, in -> readMeta(in, context));",
+      "rule": "Region descriptor ops in Java order.",
+      "tests": [
+        "test_c08_legacy_region_save_version_read_registration",
+        "test_all_c08_legacy_region_save_version_read_input_evidence_is_exact",
+        "test_legacy_region_save_version_read_state",
+        "test_reference_graph_and_actual_c08_legacy_region_save_version_read"
+      ],
+      "runtime_proof": "/root/C08LegacyRegionSaveVersionReadProof"
+    },
+    "source_legacy_region_save_version_read_state_result.mapper_cleared": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_region_save_version_read_state",
+      "godot_symbol": "source_legacy_region_save_version_read_state_result.mapper_cleared",
+      "java_source": "core/src/mindustry/io/versions/LegacyRegionSaveVersion.java",
+      "java_method": "LegacyRegionSaveVersion.read(DataInputStream,CounterInputStream,WorldContext)",
+      "java_expr": "            content.setTemporaryMapper(null);",
+      "rule": "True only when the finally block ran (map/entities leg).",
+      "tests": [
+        "test_c08_legacy_region_save_version_read_registration",
+        "test_all_c08_legacy_region_save_version_read_input_evidence_is_exact",
+        "test_legacy_region_save_version_read_state",
+        "test_reference_graph_and_actual_c08_legacy_region_save_version_read"
+      ],
+      "runtime_proof": "/root/C08LegacyRegionSaveVersionReadProof"
+    },
+    "source_legacy_region_save_version_read_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_region_save_version_read_state",
+      "godot_symbol": "source_legacy_region_save_version_read_state_result.error",
+      "java_source": "core/src/mindustry/io/versions/LegacyRegionSaveVersion.java",
+      "java_method": "LegacyRegionSaveVersion.read(DataInputStream,CounterInputStream,WorldContext)",
+      "java_expr": "        readRegion(\"meta\", stream, counter, in -> readMeta(in, context));",
+      "rule": "Throw message, empty when completed.",
+      "tests": [
+        "test_c08_legacy_region_save_version_read_registration",
+        "test_all_c08_legacy_region_save_version_read_input_evidence_is_exact",
+        "test_legacy_region_save_version_read_state",
+        "test_reference_graph_and_actual_c08_legacy_region_save_version_read"
+      ],
+      "runtime_proof": "/root/C08LegacyRegionSaveVersionReadProof"
+    },
+    "source_legacy_region_save_version_read_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_region_save_version_read_state",
+      "godot_symbol": "source_legacy_region_save_version_read_state_result.completed",
+      "java_source": "core/src/mindustry/io/versions/LegacyRegionSaveVersion.java",
+      "java_method": "LegacyRegionSaveVersion.read(DataInputStream,CounterInputStream,WorldContext)",
+      "java_expr": "        readRegion(\"meta\", stream, counter, in -> readMeta(in, context));",
+      "rule": "True when all four regions read.",
+      "tests": [
+        "test_c08_legacy_region_save_version_read_registration",
+        "test_all_c08_legacy_region_save_version_read_input_evidence_is_exact",
+        "test_legacy_region_save_version_read_state",
+        "test_reference_graph_and_actual_c08_legacy_region_save_version_read"
+      ],
+      "runtime_proof": "/root/C08LegacyRegionSaveVersionReadProof"
     }
   },
   "version": 1

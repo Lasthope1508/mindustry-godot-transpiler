@@ -149243,6 +149243,213 @@
       ],
       "runtime_proof": "/root/C08TypeIOReadBuildingProof",
       "rule": "Source-backed TypeIO.readBuilding(Reads) state."
+    },
+    "SourceTypeIOState.source_type_io_read_tile_state": {
+      "status": "active",
+      "source_slice": "N2819",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readTile(Reads)",
+      "params": [
+        {
+          "name": "pos",
+          "type": "int",
+          "schema": "source_type_io_read_tile_state_input.pos"
+        },
+        {
+          "name": "tile",
+          "type": "Variant",
+          "schema": "source_type_io_read_tile_state_input.tile"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result"
+      ],
+      "tests": [
+        "test_c08_type_io_read_tile_registration",
+        "test_all_c08_type_io_read_tile_input_evidence_is_exact",
+        "test_type_io_read_tile_state",
+        "test_reference_graph_and_actual_c08_type_io_read_tile"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadTileProof",
+      "rule": "Source-backed TypeIO.readTile(Reads) state."
+    },
+    "SourceTypeIOState.source_type_io_read_plans_state": {
+      "status": "active",
+      "source_slice": "N2819",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readPlans(Reads)",
+      "params": [
+        {
+          "name": "reqamount",
+          "type": "int",
+          "schema": "source_type_io_read_plans_state_input.reqamount"
+        },
+        {
+          "name": "plans",
+          "type": "Array",
+          "schema": "source_type_io_read_plans_state_input.plans"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "is_null",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_type_io_read_plans_registration",
+        "test_all_c08_type_io_read_plans_input_evidence_is_exact",
+        "test_type_io_read_plans_state",
+        "test_reference_graph_and_actual_c08_type_io_read_plans"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPlansProof",
+      "rule": "Source-backed TypeIO.readPlans(Reads) state."
+    },
+    "SourceTypeIOState.source_type_io_building_box_unbox_state": {
+      "status": "active",
+      "source_slice": "N2819",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.BuildingBox.unbox()",
+      "params": [
+        {
+          "name": "pos",
+          "type": "int",
+          "schema": "source_type_io_building_box_unbox_state_input.pos"
+        },
+        {
+          "name": "building",
+          "type": "Variant",
+          "schema": "source_type_io_building_box_unbox_state_input.building"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result"
+      ],
+      "tests": [
+        "test_c08_type_io_building_box_unbox_registration",
+        "test_all_c08_type_io_building_box_unbox_input_evidence_is_exact",
+        "test_type_io_building_box_unbox_state",
+        "test_reference_graph_and_actual_c08_type_io_building_box_unbox"
+      ],
+      "runtime_proof": "/root/C08TypeIOBuildingBoxUnboxProof",
+      "rule": "Source-backed TypeIO.BuildingBox.unbox() state."
+    },
+    "SourceTypeIOState.source_type_io_unit_box_unbox_state": {
+      "status": "active",
+      "source_slice": "N2819",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.UnitBox.unbox()",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_type_io_unit_box_unbox_state_input.id"
+        },
+        {
+          "name": "unit",
+          "type": "Variant",
+          "schema": "source_type_io_unit_box_unbox_state_input.unit"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result"
+      ],
+      "tests": [
+        "test_c08_type_io_unit_box_unbox_registration",
+        "test_all_c08_type_io_unit_box_unbox_input_evidence_is_exact",
+        "test_type_io_unit_box_unbox_state",
+        "test_reference_graph_and_actual_c08_type_io_unit_box_unbox"
+      ],
+      "runtime_proof": "/root/C08TypeIOUnitBoxUnboxProof",
+      "rule": "Source-backed TypeIO.UnitBox.unbox() state."
+    },
+    "SourceSaveIOState.source_legacy_io_read_servers_state": {
+      "status": "active",
+      "source_slice": "N2819",
+      "java_source": "core/src/mindustry/io/versions/LegacyIO.java",
+      "source_method": "LegacyIO.readServers()",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_legacy_io_read_servers_state_input.length"
+        },
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_legacy_io_read_servers_state_input.entries"
+        },
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_legacy_io_read_servers_state_input.throws_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_legacy_io_read_servers_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "printed"
+      ],
+      "tests": [
+        "test_c08_legacy_io_read_servers_registration",
+        "test_all_c08_legacy_io_read_servers_input_evidence_is_exact",
+        "test_legacy_io_read_servers_state",
+        "test_reference_graph_and_actual_c08_legacy_io_read_servers"
+      ],
+      "runtime_proof": "/root/C08LegacyIOReadServersProof",
+      "rule": "Source-backed LegacyIO.readServers() state."
+    },
+    "SourceSaveIOState.source_legacy_region_save_version_read_state": {
+      "status": "active",
+      "source_slice": "N2819",
+      "java_source": "core/src/mindustry/io/versions/LegacyRegionSaveVersion.java",
+      "source_method": "LegacyRegionSaveVersion.read(DataInputStream,CounterInputStream,WorldContext)",
+      "params": [
+        {
+          "name": "context",
+          "type": "Variant",
+          "schema": "source_legacy_region_save_version_read_state_input.context"
+        },
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_legacy_region_save_version_read_state_input.throws_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_legacy_region_save_version_read_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "mapper_cleared",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_legacy_region_save_version_read_registration",
+        "test_all_c08_legacy_region_save_version_read_input_evidence_is_exact",
+        "test_legacy_region_save_version_read_state",
+        "test_reference_graph_and_actual_c08_legacy_region_save_version_read"
+      ],
+      "runtime_proof": "/root/C08LegacyRegionSaveVersionReadProof",
+      "rule": "Source-backed LegacyRegionSaveVersion.read(DataInputStream,CounterInputStream,WorldContext) state."
     }
   },
   "policy": {

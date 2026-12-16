@@ -377290,6 +377290,444 @@
       },
       "runtime_proof": "/root/C08TypeIOReadBuildingProof",
       "rule": "Source-backed TypeIO.readBuilding(Reads) state."
+    },
+    "source_type_io_read_tile_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_tile_state",
+      "source_slice": "N2819",
+      "keys": {
+        "pos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return world.tile(read.i());",
+          "rule": "Already-read packed tile pos.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_tile_state"
+          ]
+        },
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return world.tile(read.i());",
+          "rule": "world.tile callee result token.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadTileProof",
+      "rule": "Source-backed TypeIO.readTile(Reads) state."
+    },
+    "source_type_io_read_tile_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_tile_state",
+      "source_slice": "N2819",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return world.tile(read.i());",
+          "rule": "Stream descriptor ops in Java order.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_tile_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return world.tile(read.i());",
+          "rule": "Tile token, null when missing.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadTileProof",
+      "rule": "Source-backed TypeIO.readTile(Reads) state."
+    },
+    "source_type_io_read_plans_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_plans_state",
+      "source_slice": "N2819",
+      "keys": {
+        "reqamount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        short reqamount = read.s();",
+          "rule": "Already-read short plan count; -1 is the null sentinel.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plans_state"
+          ]
+        },
+        "plans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            BuildPlan plan = readPlan(read);",
+          "rule": "readPlan callee results in stream order, null entries allowed.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadPlansProof",
+      "rule": "Source-backed TypeIO.readPlans(Reads) state."
+    },
+    "source_type_io_read_plans_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_plans_state",
+      "source_slice": "N2819",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        short reqamount = read.s();",
+          "rule": "Stream descriptor ops in Java order.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plans_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return reqs;",
+          "rule": "BuildPlan array token list, null on the -1 sentinel.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plans_state"
+          ]
+        },
+        "is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        BuildPlan[] reqs = new BuildPlan[reqamount];",
+          "rule": "True only on the -1 sentinel.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plans_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        BuildPlan[] reqs = new BuildPlan[reqamount];",
+          "rule": "NegativeArraySizeException on reqamount < -1.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plans_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        BuildPlan[] reqs = new BuildPlan[reqamount];",
+          "rule": "Throw message, empty when no throw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_plans_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadPlansProof",
+      "rule": "Source-backed TypeIO.readPlans(Reads) state."
+    },
+    "source_type_io_building_box_unbox_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_building_box_unbox_state",
+      "source_slice": "N2819",
+      "keys": {
+        "pos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return world.build(pos);",
+          "rule": "Boxed packed tile pos field.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_building_box_unbox_state"
+          ]
+        },
+        "building": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return world.build(pos);",
+          "rule": "world.build callee result token.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_building_box_unbox_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOBuildingBoxUnboxProof",
+      "rule": "Source-backed TypeIO.BuildingBox.unbox() state."
+    },
+    "source_type_io_building_box_unbox_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_building_box_unbox_state",
+      "source_slice": "N2819",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return world.build(pos);",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_building_box_unbox_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return world.build(pos);",
+          "rule": "Building token, null when missing.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_building_box_unbox_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOBuildingBoxUnboxProof",
+      "rule": "Source-backed TypeIO.BuildingBox.unbox() state."
+    },
+    "source_type_io_unit_box_unbox_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_unit_box_unbox_state",
+      "source_slice": "N2819",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return Groups.unit.getByID(id);",
+          "rule": "Boxed unit id field.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_unit_box_unbox_state"
+          ]
+        },
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return Groups.unit.getByID(id);",
+          "rule": "Groups.unit.getByID callee result token.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_unit_box_unbox_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOUnitBoxUnboxProof",
+      "rule": "Source-backed TypeIO.UnitBox.unbox() state."
+    },
+    "source_type_io_unit_box_unbox_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_unit_box_unbox_state",
+      "source_slice": "N2819",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return Groups.unit.getByID(id);",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_unit_box_unbox_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return Groups.unit.getByID(id);",
+          "rule": "Unit token, null when missing.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_unit_box_unbox_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOUnitBoxUnboxProof",
+      "rule": "Source-backed TypeIO.UnitBox.unbox() state."
+    },
+    "source_legacy_io_read_servers_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_legacy_io_read_servers_state",
+      "source_slice": "N2819",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacyIO.java",
+          "java_expr": "            int length = stream.readInt();",
+          "rule": "Already-read server count int.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_io_read_servers_state"
+          ]
+        },
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacyIO.java",
+          "java_expr": "                    server.ip = stream.readUTF();",
+          "rule": "Precomputed [ip, port] pairs in stream order.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_io_read_servers_state"
+          ]
+        },
+        "throws_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacyIO.java",
+          "java_expr": "            byte[] bytes = Core.settings.getBytes(\"server-list\");",
+          "rule": "Throw site: get_bytes/read_int/read_utf_type/read_utf_ip/read_int_port or empty.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_io_read_servers_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacyIO.java",
+          "java_expr": "            byte[] bytes = Core.settings.getBytes(\"server-list\");",
+          "rule": "Caught exception token for printStackTrace.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_io_read_servers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LegacyIOReadServersProof",
+      "rule": "Source-backed LegacyIO.readServers() state."
+    },
+    "source_legacy_io_read_servers_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_legacy_io_read_servers_state",
+      "source_slice": "N2819",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacyIO.java",
+          "java_expr": "            byte[] bytes = Core.settings.getBytes(\"server-list\");",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_io_read_servers_state"
+          ]
+        },
+        "result": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacyIO.java",
+          "java_expr": "        return arr;",
+          "rule": "Server [ip, port] pairs collected before any throw.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_io_read_servers_state"
+          ]
+        },
+        "printed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacyIO.java",
+          "java_expr": "        return arr;",
+          "rule": "True when the catch printed the stack trace.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_io_read_servers_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LegacyIOReadServersProof",
+      "rule": "Source-backed LegacyIO.readServers() state."
+    },
+    "source_legacy_region_save_version_read_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_legacy_region_save_version_read_state",
+      "source_slice": "N2819",
+      "keys": {
+        "context": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacyRegionSaveVersion.java",
+          "java_expr": "        readRegion(\"meta\", stream, counter, in -> readMeta(in, context));",
+          "rule": "WorldContext token passed to meta/map regions.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_region_save_version_read_state"
+          ]
+        },
+        "throws_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacyRegionSaveVersion.java",
+          "java_expr": "        readRegion(\"meta\", stream, counter, in -> readMeta(in, context));",
+          "rule": "Throw site region name or empty.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_region_save_version_read_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacyRegionSaveVersion.java",
+          "java_expr": "        readRegion(\"meta\", stream, counter, in -> readMeta(in, context));",
+          "rule": "Throw message token.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_region_save_version_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LegacyRegionSaveVersionReadProof",
+      "rule": "Source-backed LegacyRegionSaveVersion.read(DataInputStream,CounterInputStream,WorldContext) state."
+    },
+    "source_legacy_region_save_version_read_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_legacy_region_save_version_read_state",
+      "source_slice": "N2819",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacyRegionSaveVersion.java",
+          "java_expr": "        readRegion(\"meta\", stream, counter, in -> readMeta(in, context));",
+          "rule": "Region descriptor ops in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_region_save_version_read_state"
+          ]
+        },
+        "mapper_cleared": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacyRegionSaveVersion.java",
+          "java_expr": "            content.setTemporaryMapper(null);",
+          "rule": "True only when the finally block ran (map/entities leg).",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_region_save_version_read_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacyRegionSaveVersion.java",
+          "java_expr": "        readRegion(\"meta\", stream, counter, in -> readMeta(in, context));",
+          "rule": "Throw message, empty when completed.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_region_save_version_read_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacyRegionSaveVersion.java",
+          "java_expr": "        readRegion(\"meta\", stream, counter, in -> readMeta(in, context));",
+          "rule": "True when all four regions read.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_region_save_version_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LegacyRegionSaveVersionReadProof",
+      "rule": "Source-backed LegacyRegionSaveVersion.read(DataInputStream,CounterInputStream,WorldContext) state."
     }
   },
   "version": 1
