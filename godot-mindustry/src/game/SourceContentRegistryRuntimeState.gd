@@ -4688,6 +4688,20 @@ static func source_content_loader_copy_state(state: Dictionary) -> Dictionary:
 		content_name_map.append(source_name_map[i].duplicate())
 	return {"copy": {"initialization": state.get("initialization", []).duplicate(), "last_added": state.get("last_added"), "current_mod": state.get("current_mod"), "temporary_mapper": state.get("temporary_mapper"), "name_map": state.get("name_map", {}).duplicate(), "content_map": content_map, "content_name_map": content_name_map}}
 
+# ContentLoader.createBaseContent() (ContentLoader.java:58-74,
+# N2812): the fifteen load delegates in exact Java order as
+# a descriptor op list; a throw at one leg skips every
+# later leg, completed counts the legs before it. After
+# copy (43), before createModContent (77), Java order.
+static func source_content_loader_create_base_content_state(throw_at: int, error: Variant) -> Dictionary:
+	var legs: Array = ["unit_command_load_all", "team_entries_load", "items_load", "unit_stance_load_all", "status_effects_load", "liquids_load", "bullets_load", "unit_types_load", "blocks_load", "loadouts_load", "weathers_load", "planets_load", "sector_presets_load", "serpulo_tech_tree_load", "erekir_tech_tree_load"]
+	var ops: Array = []
+	for i in range(legs.size()):
+		ops.append([legs[i]])
+		if i == throw_at:
+			return {"ops": ops, "throws": true, "error": error, "completed": i}
+	return {"ops": ops, "throws": false, "error": null, "completed": legs.size()}
+
 # ContentLoader.createModContent() (ContentLoader.java:77-81,
 # N2776): mods-present flag precomputed; load_content
 # delegate descriptor only when mods != null. After
@@ -4741,6 +4755,58 @@ static func source_content_loader_init_state(logic_vars_present: bool) -> Dictio
 static func source_content_loader_load_state() -> Dictionary:
 	return {"ops": [["initialize", "load_icon"], ["initialize", "load"]]}
 
+
+# ContentLoader.initialize(Cons) (ContentLoader.java:118-137,
+# N2812): an already-registered callable returns before any
+# content is touched; otherwise contents run in type order,
+# a mod content error is logged and handled and iteration
+# continues, a vanilla error rethrows wrapped and the
+# callable is never added; the add happens only after the
+# full pass. After load (112), before loadColors (140),
+# Java order.
+static func source_content_loader_initialize_state(callable: Variant, already_initialized: bool, content_map: Array) -> Dictionary:
+	if already_initialized:
+		return {"ops": [], "throws": false, "error": null, "added": false, "called": 0}
+	var ops: Array = []
+	var called := 0
+	for arr in content_map:
+		for content in arr:
+			var entry: Dictionary = content
+			ops.append(["callable_get", entry.get("name")])
+			called += 1
+			if bool(entry.get("throws", false)):
+				if bool(entry.get("mod_present", false)):
+					ops.append(["log_err", entry.get("error")])
+					ops.append(["handle_content_error", entry.get("name"), entry.get("error")])
+				else:
+					return {"ops": ops, "throws": true, "error": "RuntimeException: " + str(entry.get("error")), "added": false, "called": called}
+	ops.append(["initialization_add", callable])
+	return {"ops": ops, "throws": false, "error": null, "added": true, "called": called}
+
+# ContentLoader.loadColors() (ContentLoader.java:140-158,
+# N2812): Pixmap-frame -- row-zero colors by block index;
+# indices at or past the block count are never read, a
+# short pixel row reads 0, colors 0 and 255 are skipped,
+# squareSprite is the strict alpha > 0.5 test before alpha
+# is forced to 1; dispose then the color-mapper load.
+# After initialize (118), before getLastAdded (161),
+# Java order.
+static func source_content_loader_load_colors_state(pixmap_width: int, pixels: Array, blocks_size: int) -> Dictionary:
+	var ops: Array = [["pixmap_new", "sprites/block_colors.png"]]
+	var colors: Array = []
+	var skipped: Array = []
+	for i in range(pixmap_width):
+		if blocks_size > i:
+			var color := int(pixels[i]) if i < pixels.size() else 0
+			if color == 0 or color == 255:
+				skipped.append(i)
+				continue
+			var alpha := float(color & 255) / 255.0
+			var map_color: Array = [float((color >> 24) & 255) / 255.0, float((color >> 16) & 255) / 255.0, float((color >> 8) & 255) / 255.0, 1.0]
+			colors.append({"index": i, "map_color": map_color, "square_sprite": alpha > 0.5, "has_color": true})
+	ops.append(["pixmap_dispose"])
+	ops.append(["color_mapper_load"])
+	return {"ops": ops, "colors": colors, "skipped": skipped}
 
 # ContentLoader.getLastAdded() (N2607, ContentLoader.java:161-163):
 #     public @Nullable Content getLastAdded(){

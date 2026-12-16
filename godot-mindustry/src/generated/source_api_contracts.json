@@ -146953,6 +146953,309 @@
       ],
       "runtime_proof": "/root/C08SchematicsOverwriteProof",
       "rule": "Source-backed Schematics.overwrite(Schematic,Schematic) state."
+    },
+    "SourceWorldState.source_world_load_generator_state": {
+      "status": "active",
+      "source_slice": "N2812",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.loadGenerator(int,int,Cons<Tiles>)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_world_load_generator_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_world_load_generator_state_input.height"
+        },
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_world_load_generator_state_input.tiles"
+        },
+        {
+          "name": "generator_throws",
+          "type": "bool",
+          "schema": "source_world_load_generator_state_input.generator_throws"
+        },
+        {
+          "name": "error",
+          "type": "Variant",
+          "schema": "source_world_load_generator_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "tiles",
+        "generating",
+        "end_called",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_world_load_generator_registration",
+        "test_all_c08_world_load_generator_input_evidence_is_exact",
+        "test_world_load_generator_state",
+        "test_reference_graph_and_actual_c08_world_load_generator"
+      ],
+      "runtime_proof": "/root/C08WorldLoadGeneratorProof",
+      "rule": "Source-backed World.loadGenerator(int,int,Cons<Tiles>) state."
+    },
+    "SourceWorldState.source_world_load_sector_params_state": {
+      "status": "active",
+      "source_slice": "N2812",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.loadSector(Sector,WorldParams)",
+      "params": [
+        {
+          "name": "sector",
+          "type": "Variant",
+          "schema": "source_world_load_sector_params_state_input.sector"
+        },
+        {
+          "name": "sector_id",
+          "type": "int",
+          "schema": "source_world_load_sector_params_state_input.sector_id"
+        },
+        {
+          "name": "planet_name",
+          "type": "String",
+          "schema": "source_world_load_sector_params_state_input.planet_name"
+        },
+        {
+          "name": "save_info",
+          "type": "bool",
+          "schema": "source_world_load_sector_params_state_input.save_info"
+        },
+        {
+          "name": "size",
+          "type": "int",
+          "schema": "source_world_load_sector_params_state_input.size"
+        },
+        {
+          "name": "preset_present",
+          "type": "bool",
+          "schema": "source_world_load_sector_params_state_input.preset_present"
+        },
+        {
+          "name": "planet_generator_present",
+          "type": "bool",
+          "schema": "source_world_load_sector_params_state_input.planet_generator_present"
+        },
+        {
+          "name": "rules_waves",
+          "type": "bool",
+          "schema": "source_world_load_sector_params_state_input.rules_waves"
+        },
+        {
+          "name": "core_present",
+          "type": "bool",
+          "schema": "source_world_load_sector_params_state_input.core_present"
+        },
+        {
+          "name": "core_pos",
+          "type": "Variant",
+          "schema": "source_world_load_sector_params_state_input.core_pos"
+        },
+        {
+          "name": "generator_throws",
+          "type": "bool",
+          "schema": "source_world_load_sector_params_state_input.generator_throws"
+        },
+        {
+          "name": "error",
+          "type": "Variant",
+          "schema": "source_world_load_sector_params_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws",
+        "error",
+        "info_waves",
+        "spawn_position",
+        "rules_sector_set"
+      ],
+      "tests": [
+        "test_c08_world_load_sector_params_registration",
+        "test_all_c08_world_load_sector_params_input_evidence_is_exact",
+        "test_world_load_sector_params_state",
+        "test_reference_graph_and_actual_c08_world_load_sector_params"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof",
+      "rule": "Source-backed World.loadSector(Sector,WorldParams) state."
+    },
+    "SourceWorldState.source_world_context_create_state": {
+      "status": "active",
+      "source_slice": "N2812",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.Context.create(int,int,int,int,int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_world_context_create_state_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_world_context_create_state_input.width"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_world_context_create_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_world_context_create_state_input.y"
+        },
+        {
+          "name": "floor_id",
+          "type": "int",
+          "schema": "source_world_context_create_state_input.floor_id"
+        },
+        {
+          "name": "overlay_id",
+          "type": "int",
+          "schema": "source_world_context_create_state_input.overlay_id"
+        },
+        {
+          "name": "wall_id",
+          "type": "int",
+          "schema": "source_world_context_create_state_input.wall_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tiles",
+        "tile",
+        "index",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_world_context_create_registration",
+        "test_all_c08_world_context_create_input_evidence_is_exact",
+        "test_world_context_create_state",
+        "test_reference_graph_and_actual_c08_world_context_create"
+      ],
+      "runtime_proof": "/root/C08WorldContextCreateProof",
+      "rule": "Source-backed World.Context.create(int,int,int,int,int) state."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_create_base_content_state": {
+      "status": "active",
+      "source_slice": "N2812",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.createBaseContent()",
+      "params": [
+        {
+          "name": "throw_at",
+          "type": "int",
+          "schema": "source_content_loader_create_base_content_state_input.throw_at"
+        },
+        {
+          "name": "error",
+          "type": "Variant",
+          "schema": "source_content_loader_create_base_content_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_content_loader_create_base_content_registration",
+        "test_all_c08_content_loader_create_base_content_input_evidence_is_exact",
+        "test_content_loader_create_base_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_create_base_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderCreateBaseContentProof",
+      "rule": "Source-backed ContentLoader.createBaseContent() state."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_initialize_state": {
+      "status": "active",
+      "source_slice": "N2812",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.initialize(Cons<Content>)",
+      "params": [
+        {
+          "name": "callable",
+          "type": "Variant",
+          "schema": "source_content_loader_initialize_state_input.callable"
+        },
+        {
+          "name": "already_initialized",
+          "type": "bool",
+          "schema": "source_content_loader_initialize_state_input.already_initialized"
+        },
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_initialize_state_input.content_map"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws",
+        "error",
+        "added",
+        "called"
+      ],
+      "tests": [
+        "test_c08_content_loader_initialize_registration",
+        "test_all_c08_content_loader_initialize_input_evidence_is_exact",
+        "test_content_loader_initialize_state",
+        "test_reference_graph_and_actual_c08_content_loader_initialize"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderInitializeProof",
+      "rule": "Source-backed ContentLoader.initialize(Cons<Content>) state."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_load_colors_state": {
+      "status": "active",
+      "source_slice": "N2812",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.loadColors()",
+      "params": [
+        {
+          "name": "pixmap_width",
+          "type": "int",
+          "schema": "source_content_loader_load_colors_state_input.pixmap_width"
+        },
+        {
+          "name": "pixels",
+          "type": "Array",
+          "schema": "source_content_loader_load_colors_state_input.pixels"
+        },
+        {
+          "name": "blocks_size",
+          "type": "int",
+          "schema": "source_content_loader_load_colors_state_input.blocks_size"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "colors",
+        "skipped"
+      ],
+      "tests": [
+        "test_c08_content_loader_load_colors_registration",
+        "test_all_c08_content_loader_load_colors_input_evidence_is_exact",
+        "test_content_loader_load_colors_state",
+        "test_reference_graph_and_actual_c08_content_loader_load_colors"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderLoadColorsProof",
+      "rule": "Source-backed ContentLoader.loadColors() state."
     }
   },
   "policy": {

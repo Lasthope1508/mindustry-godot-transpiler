@@ -323625,6 +323625,982 @@
         "test_reference_graph_and_actual_c08_schematics_overwrite"
       ],
       "runtime_proof": "/root/C08SchematicsOverwriteProof"
+    },
+    "source_world_load_generator_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_generator_state",
+      "godot_symbol": "source_world_load_generator_state_input.width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadGenerator(int,int,Cons<Tiles>)",
+      "java_expr": "    public void loadGenerator(int width, int height, Cons<Tiles> generator){",
+      "rule": "Precomputed descriptor for width.",
+      "tests": [
+        "test_c08_world_load_generator_registration",
+        "test_all_c08_world_load_generator_input_evidence_is_exact",
+        "test_world_load_generator_state",
+        "test_reference_graph_and_actual_c08_world_load_generator"
+      ],
+      "runtime_proof": "/root/C08WorldLoadGeneratorProof"
+    },
+    "source_world_load_generator_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_generator_state",
+      "godot_symbol": "source_world_load_generator_state_input.height",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadGenerator(int,int,Cons<Tiles>)",
+      "java_expr": "        beginMapLoad();",
+      "rule": "Precomputed descriptor for height.",
+      "tests": [
+        "test_c08_world_load_generator_registration",
+        "test_all_c08_world_load_generator_input_evidence_is_exact",
+        "test_world_load_generator_state",
+        "test_reference_graph_and_actual_c08_world_load_generator"
+      ],
+      "runtime_proof": "/root/C08WorldLoadGeneratorProof"
+    },
+    "source_world_load_generator_state_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_generator_state",
+      "godot_symbol": "source_world_load_generator_state_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadGenerator(int,int,Cons<Tiles>)",
+      "java_expr": "        resize(width, height);",
+      "rule": "Precomputed descriptor for tiles.",
+      "tests": [
+        "test_c08_world_load_generator_registration",
+        "test_all_c08_world_load_generator_input_evidence_is_exact",
+        "test_world_load_generator_state",
+        "test_reference_graph_and_actual_c08_world_load_generator"
+      ],
+      "runtime_proof": "/root/C08WorldLoadGeneratorProof"
+    },
+    "source_world_load_generator_state_input.generator_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_generator_state",
+      "godot_symbol": "source_world_load_generator_state_input.generator_throws",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadGenerator(int,int,Cons<Tiles>)",
+      "java_expr": "        generator.get(tiles);",
+      "rule": "Precomputed descriptor for generator_throws.",
+      "tests": [
+        "test_c08_world_load_generator_registration",
+        "test_all_c08_world_load_generator_input_evidence_is_exact",
+        "test_world_load_generator_state",
+        "test_reference_graph_and_actual_c08_world_load_generator"
+      ],
+      "runtime_proof": "/root/C08WorldLoadGeneratorProof"
+    },
+    "source_world_load_generator_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_generator_state",
+      "godot_symbol": "source_world_load_generator_state_input.error",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadGenerator(int,int,Cons<Tiles>)",
+      "java_expr": "        endMapLoad();",
+      "rule": "Precomputed descriptor for error.",
+      "tests": [
+        "test_c08_world_load_generator_registration",
+        "test_all_c08_world_load_generator_input_evidence_is_exact",
+        "test_world_load_generator_state",
+        "test_reference_graph_and_actual_c08_world_load_generator"
+      ],
+      "runtime_proof": "/root/C08WorldLoadGeneratorProof"
+    },
+    "source_world_load_generator_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_generator_state",
+      "godot_symbol": "source_world_load_generator_state_result.ops",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadGenerator(int,int,Cons<Tiles>)",
+      "java_expr": "    public void loadGenerator(int width, int height, Cons<Tiles> generator){",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_world_load_generator_registration",
+        "test_all_c08_world_load_generator_input_evidence_is_exact",
+        "test_world_load_generator_state",
+        "test_reference_graph_and_actual_c08_world_load_generator"
+      ],
+      "runtime_proof": "/root/C08WorldLoadGeneratorProof"
+    },
+    "source_world_load_generator_state_result.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_generator_state",
+      "godot_symbol": "source_world_load_generator_state_result.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadGenerator(int,int,Cons<Tiles>)",
+      "java_expr": "        beginMapLoad();",
+      "rule": "Precomputed descriptor for tiles.",
+      "tests": [
+        "test_c08_world_load_generator_registration",
+        "test_all_c08_world_load_generator_input_evidence_is_exact",
+        "test_world_load_generator_state",
+        "test_reference_graph_and_actual_c08_world_load_generator"
+      ],
+      "runtime_proof": "/root/C08WorldLoadGeneratorProof"
+    },
+    "source_world_load_generator_state_result.generating": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_generator_state",
+      "godot_symbol": "source_world_load_generator_state_result.generating",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadGenerator(int,int,Cons<Tiles>)",
+      "java_expr": "        resize(width, height);",
+      "rule": "Precomputed descriptor for generating.",
+      "tests": [
+        "test_c08_world_load_generator_registration",
+        "test_all_c08_world_load_generator_input_evidence_is_exact",
+        "test_world_load_generator_state",
+        "test_reference_graph_and_actual_c08_world_load_generator"
+      ],
+      "runtime_proof": "/root/C08WorldLoadGeneratorProof"
+    },
+    "source_world_load_generator_state_result.end_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_generator_state",
+      "godot_symbol": "source_world_load_generator_state_result.end_called",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadGenerator(int,int,Cons<Tiles>)",
+      "java_expr": "        generator.get(tiles);",
+      "rule": "Precomputed descriptor for end_called.",
+      "tests": [
+        "test_c08_world_load_generator_registration",
+        "test_all_c08_world_load_generator_input_evidence_is_exact",
+        "test_world_load_generator_state",
+        "test_reference_graph_and_actual_c08_world_load_generator"
+      ],
+      "runtime_proof": "/root/C08WorldLoadGeneratorProof"
+    },
+    "source_world_load_generator_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_generator_state",
+      "godot_symbol": "source_world_load_generator_state_result.throws",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadGenerator(int,int,Cons<Tiles>)",
+      "java_expr": "        endMapLoad();",
+      "rule": "Precomputed descriptor for throws.",
+      "tests": [
+        "test_c08_world_load_generator_registration",
+        "test_all_c08_world_load_generator_input_evidence_is_exact",
+        "test_world_load_generator_state",
+        "test_reference_graph_and_actual_c08_world_load_generator"
+      ],
+      "runtime_proof": "/root/C08WorldLoadGeneratorProof"
+    },
+    "source_world_load_generator_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_generator_state",
+      "godot_symbol": "source_world_load_generator_state_result.error",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadGenerator(int,int,Cons<Tiles>)",
+      "java_expr": "    public void loadGenerator(int width, int height, Cons<Tiles> generator){",
+      "rule": "Precomputed descriptor for error.",
+      "tests": [
+        "test_c08_world_load_generator_registration",
+        "test_all_c08_world_load_generator_input_evidence_is_exact",
+        "test_world_load_generator_state",
+        "test_reference_graph_and_actual_c08_world_load_generator"
+      ],
+      "runtime_proof": "/root/C08WorldLoadGeneratorProof"
+    },
+    "source_world_load_sector_params_state_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_params_state",
+      "godot_symbol": "source_world_load_sector_params_state_input.sector",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector,WorldParams)",
+      "java_expr": "    public void loadSector(Sector sector, WorldParams params){",
+      "rule": "Precomputed descriptor for sector.",
+      "tests": [
+        "test_c08_world_load_sector_params_registration",
+        "test_all_c08_world_load_sector_params_input_evidence_is_exact",
+        "test_world_load_sector_params_state",
+        "test_reference_graph_and_actual_c08_world_load_sector_params"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof"
+    },
+    "source_world_load_sector_params_state_input.sector_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_params_state",
+      "godot_symbol": "source_world_load_sector_params_state_input.sector_id",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector,WorldParams)",
+      "java_expr": "        setSectorRules(sector, params.saveInfo);",
+      "rule": "Precomputed descriptor for sector_id.",
+      "tests": [
+        "test_c08_world_load_sector_params_registration",
+        "test_all_c08_world_load_sector_params_input_evidence_is_exact",
+        "test_world_load_sector_params_state",
+        "test_reference_graph_and_actual_c08_world_load_sector_params"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof"
+    },
+    "source_world_load_sector_params_state_input.planet_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_params_state",
+      "godot_symbol": "source_world_load_sector_params_state_input.planet_name",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector,WorldParams)",
+      "java_expr": "        int size = sector.getSize();",
+      "rule": "Precomputed descriptor for planet_name.",
+      "tests": [
+        "test_c08_world_load_sector_params_registration",
+        "test_all_c08_world_load_sector_params_input_evidence_is_exact",
+        "test_world_load_sector_params_state",
+        "test_reference_graph_and_actual_c08_world_load_sector_params"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof"
+    },
+    "source_world_load_sector_params_state_input.save_info": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_params_state",
+      "godot_symbol": "source_world_load_sector_params_state_input.save_info",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector,WorldParams)",
+      "java_expr": "        loadGenerator(size, size, tiles -> {",
+      "rule": "Precomputed descriptor for save_info.",
+      "tests": [
+        "test_c08_world_load_sector_params_registration",
+        "test_all_c08_world_load_sector_params_input_evidence_is_exact",
+        "test_world_load_sector_params_state",
+        "test_reference_graph_and_actual_c08_world_load_sector_params"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof"
+    },
+    "source_world_load_sector_params_state_input.size": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_params_state",
+      "godot_symbol": "source_world_load_sector_params_state_input.size",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector,WorldParams)",
+      "java_expr": "            if(sector.preset != null){",
+      "rule": "Precomputed descriptor for size.",
+      "tests": [
+        "test_c08_world_load_sector_params_registration",
+        "test_all_c08_world_load_sector_params_input_evidence_is_exact",
+        "test_world_load_sector_params_state",
+        "test_reference_graph_and_actual_c08_world_load_sector_params"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof"
+    },
+    "source_world_load_sector_params_state_input.preset_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_params_state",
+      "godot_symbol": "source_world_load_sector_params_state_input.preset_present",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector,WorldParams)",
+      "java_expr": "                sector.preset.generator.generate(tiles, params);",
+      "rule": "Precomputed descriptor for preset_present.",
+      "tests": [
+        "test_c08_world_load_sector_params_registration",
+        "test_all_c08_world_load_sector_params_input_evidence_is_exact",
+        "test_world_load_sector_params_state",
+        "test_reference_graph_and_actual_c08_world_load_sector_params"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof"
+    },
+    "source_world_load_sector_params_state_input.planet_generator_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_params_state",
+      "godot_symbol": "source_world_load_sector_params_state_input.planet_generator_present",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector,WorldParams)",
+      "java_expr": "                sector.preset.rules.get(state.rules); //apply extra rules",
+      "rule": "Precomputed descriptor for planet_generator_present.",
+      "tests": [
+        "test_c08_world_load_sector_params_registration",
+        "test_all_c08_world_load_sector_params_input_evidence_is_exact",
+        "test_world_load_sector_params_state",
+        "test_reference_graph_and_actual_c08_world_load_sector_params"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof"
+    },
+    "source_world_load_sector_params_state_input.rules_waves": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_params_state",
+      "godot_symbol": "source_world_load_sector_params_state_input.rules_waves",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector,WorldParams)",
+      "java_expr": "            }else if(sector.planet.generator != null){",
+      "rule": "Precomputed descriptor for rules_waves.",
+      "tests": [
+        "test_c08_world_load_sector_params_registration",
+        "test_all_c08_world_load_sector_params_input_evidence_is_exact",
+        "test_world_load_sector_params_state",
+        "test_reference_graph_and_actual_c08_world_load_sector_params"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof"
+    },
+    "source_world_load_sector_params_state_input.core_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_params_state",
+      "godot_symbol": "source_world_load_sector_params_state_input.core_present",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector,WorldParams)",
+      "java_expr": "                sector.planet.generator.generate(tiles, sector, params);",
+      "rule": "Precomputed descriptor for core_present.",
+      "tests": [
+        "test_c08_world_load_sector_params_registration",
+        "test_all_c08_world_load_sector_params_input_evidence_is_exact",
+        "test_world_load_sector_params_state",
+        "test_reference_graph_and_actual_c08_world_load_sector_params"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof"
+    },
+    "source_world_load_sector_params_state_input.core_pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_params_state",
+      "godot_symbol": "source_world_load_sector_params_state_input.core_pos",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector,WorldParams)",
+      "java_expr": "                throw new RuntimeException(\"Sector \" + sector.id + \" on planet \" + sector.planet.name + \" has no generator or preset defined. Provide a planet generator or preset map.\");",
+      "rule": "Precomputed descriptor for core_pos.",
+      "tests": [
+        "test_c08_world_load_sector_params_registration",
+        "test_all_c08_world_load_sector_params_input_evidence_is_exact",
+        "test_world_load_sector_params_state",
+        "test_reference_graph_and_actual_c08_world_load_sector_params"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof"
+    },
+    "source_world_load_sector_params_state_input.generator_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_params_state",
+      "godot_symbol": "source_world_load_sector_params_state_input.generator_throws",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector,WorldParams)",
+      "java_expr": "            state.rules.sector = sector;",
+      "rule": "Precomputed descriptor for generator_throws.",
+      "tests": [
+        "test_c08_world_load_sector_params_registration",
+        "test_all_c08_world_load_sector_params_input_evidence_is_exact",
+        "test_world_load_sector_params_state",
+        "test_reference_graph_and_actual_c08_world_load_sector_params"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof"
+    },
+    "source_world_load_sector_params_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_params_state",
+      "godot_symbol": "source_world_load_sector_params_state_input.error",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector,WorldParams)",
+      "java_expr": "        if(params.saveInfo && state.rules.waves){",
+      "rule": "Precomputed descriptor for error.",
+      "tests": [
+        "test_c08_world_load_sector_params_registration",
+        "test_all_c08_world_load_sector_params_input_evidence_is_exact",
+        "test_world_load_sector_params_state",
+        "test_reference_graph_and_actual_c08_world_load_sector_params"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof"
+    },
+    "source_world_load_sector_params_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_params_state",
+      "godot_symbol": "source_world_load_sector_params_state_result.ops",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector,WorldParams)",
+      "java_expr": "            sector.info.waves = state.rules.waves;",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_world_load_sector_params_registration",
+        "test_all_c08_world_load_sector_params_input_evidence_is_exact",
+        "test_world_load_sector_params_state",
+        "test_reference_graph_and_actual_c08_world_load_sector_params"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof"
+    },
+    "source_world_load_sector_params_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_params_state",
+      "godot_symbol": "source_world_load_sector_params_state_result.throws",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector,WorldParams)",
+      "java_expr": "            sector.planet.generator.postGenerate(tiles);",
+      "rule": "Precomputed descriptor for throws.",
+      "tests": [
+        "test_c08_world_load_sector_params_registration",
+        "test_all_c08_world_load_sector_params_input_evidence_is_exact",
+        "test_world_load_sector_params_state",
+        "test_reference_graph_and_actual_c08_world_load_sector_params"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof"
+    },
+    "source_world_load_sector_params_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_params_state",
+      "godot_symbol": "source_world_load_sector_params_state_result.error",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector,WorldParams)",
+      "java_expr": "            sector.info.spawnPosition = state.rules.defaultTeam.core().pos();",
+      "rule": "Precomputed descriptor for error.",
+      "tests": [
+        "test_c08_world_load_sector_params_registration",
+        "test_all_c08_world_load_sector_params_input_evidence_is_exact",
+        "test_world_load_sector_params_state",
+        "test_reference_graph_and_actual_c08_world_load_sector_params"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof"
+    },
+    "source_world_load_sector_params_state_result.info_waves": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_params_state",
+      "godot_symbol": "source_world_load_sector_params_state_result.info_waves",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector,WorldParams)",
+      "java_expr": "    public void loadSector(Sector sector, WorldParams params){",
+      "rule": "Precomputed descriptor for info_waves.",
+      "tests": [
+        "test_c08_world_load_sector_params_registration",
+        "test_all_c08_world_load_sector_params_input_evidence_is_exact",
+        "test_world_load_sector_params_state",
+        "test_reference_graph_and_actual_c08_world_load_sector_params"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof"
+    },
+    "source_world_load_sector_params_state_result.spawn_position": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_params_state",
+      "godot_symbol": "source_world_load_sector_params_state_result.spawn_position",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector,WorldParams)",
+      "java_expr": "        setSectorRules(sector, params.saveInfo);",
+      "rule": "Precomputed descriptor for spawn_position.",
+      "tests": [
+        "test_c08_world_load_sector_params_registration",
+        "test_all_c08_world_load_sector_params_input_evidence_is_exact",
+        "test_world_load_sector_params_state",
+        "test_reference_graph_and_actual_c08_world_load_sector_params"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof"
+    },
+    "source_world_load_sector_params_state_result.rules_sector_set": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_sector_params_state",
+      "godot_symbol": "source_world_load_sector_params_state_result.rules_sector_set",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadSector(Sector,WorldParams)",
+      "java_expr": "        int size = sector.getSize();",
+      "rule": "Precomputed descriptor for rules_sector_set.",
+      "tests": [
+        "test_c08_world_load_sector_params_registration",
+        "test_all_c08_world_load_sector_params_input_evidence_is_exact",
+        "test_world_load_sector_params_state",
+        "test_reference_graph_and_actual_c08_world_load_sector_params"
+      ],
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof"
+    },
+    "source_world_context_create_state_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_create_state",
+      "godot_symbol": "source_world_context_create_state_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.create(int,int,int,int,int)",
+      "java_expr": "        public Tile create(int x, int y, int floorID, int overlayID, int wallID){",
+      "rule": "Precomputed descriptor for tiles.",
+      "tests": [
+        "test_c08_world_context_create_registration",
+        "test_all_c08_world_context_create_input_evidence_is_exact",
+        "test_world_context_create_state",
+        "test_reference_graph_and_actual_c08_world_context_create"
+      ],
+      "runtime_proof": "/root/C08WorldContextCreateProof"
+    },
+    "source_world_context_create_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_create_state",
+      "godot_symbol": "source_world_context_create_state_input.width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.create(int,int,int,int,int)",
+      "java_expr": "            Tile tile = new Tile(x, y, floorID, overlayID, wallID);",
+      "rule": "Precomputed descriptor for width.",
+      "tests": [
+        "test_c08_world_context_create_registration",
+        "test_all_c08_world_context_create_input_evidence_is_exact",
+        "test_world_context_create_state",
+        "test_reference_graph_and_actual_c08_world_context_create"
+      ],
+      "runtime_proof": "/root/C08WorldContextCreateProof"
+    },
+    "source_world_context_create_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_create_state",
+      "godot_symbol": "source_world_context_create_state_input.x",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.create(int,int,int,int,int)",
+      "java_expr": "            tiles.set(x, y, tile);",
+      "rule": "Precomputed descriptor for x.",
+      "tests": [
+        "test_c08_world_context_create_registration",
+        "test_all_c08_world_context_create_input_evidence_is_exact",
+        "test_world_context_create_state",
+        "test_reference_graph_and_actual_c08_world_context_create"
+      ],
+      "runtime_proof": "/root/C08WorldContextCreateProof"
+    },
+    "source_world_context_create_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_create_state",
+      "godot_symbol": "source_world_context_create_state_input.y",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.create(int,int,int,int,int)",
+      "java_expr": "            return tile;",
+      "rule": "Precomputed descriptor for y.",
+      "tests": [
+        "test_c08_world_context_create_registration",
+        "test_all_c08_world_context_create_input_evidence_is_exact",
+        "test_world_context_create_state",
+        "test_reference_graph_and_actual_c08_world_context_create"
+      ],
+      "runtime_proof": "/root/C08WorldContextCreateProof"
+    },
+    "source_world_context_create_state_input.floor_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_create_state",
+      "godot_symbol": "source_world_context_create_state_input.floor_id",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.create(int,int,int,int,int)",
+      "java_expr": "        public Tile create(int x, int y, int floorID, int overlayID, int wallID){",
+      "rule": "Precomputed descriptor for floor_id.",
+      "tests": [
+        "test_c08_world_context_create_registration",
+        "test_all_c08_world_context_create_input_evidence_is_exact",
+        "test_world_context_create_state",
+        "test_reference_graph_and_actual_c08_world_context_create"
+      ],
+      "runtime_proof": "/root/C08WorldContextCreateProof"
+    },
+    "source_world_context_create_state_input.overlay_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_create_state",
+      "godot_symbol": "source_world_context_create_state_input.overlay_id",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.create(int,int,int,int,int)",
+      "java_expr": "            Tile tile = new Tile(x, y, floorID, overlayID, wallID);",
+      "rule": "Precomputed descriptor for overlay_id.",
+      "tests": [
+        "test_c08_world_context_create_registration",
+        "test_all_c08_world_context_create_input_evidence_is_exact",
+        "test_world_context_create_state",
+        "test_reference_graph_and_actual_c08_world_context_create"
+      ],
+      "runtime_proof": "/root/C08WorldContextCreateProof"
+    },
+    "source_world_context_create_state_input.wall_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_create_state",
+      "godot_symbol": "source_world_context_create_state_input.wall_id",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.create(int,int,int,int,int)",
+      "java_expr": "            tiles.set(x, y, tile);",
+      "rule": "Precomputed descriptor for wall_id.",
+      "tests": [
+        "test_c08_world_context_create_registration",
+        "test_all_c08_world_context_create_input_evidence_is_exact",
+        "test_world_context_create_state",
+        "test_reference_graph_and_actual_c08_world_context_create"
+      ],
+      "runtime_proof": "/root/C08WorldContextCreateProof"
+    },
+    "source_world_context_create_state_result.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_create_state",
+      "godot_symbol": "source_world_context_create_state_result.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.create(int,int,int,int,int)",
+      "java_expr": "            return tile;",
+      "rule": "Precomputed descriptor for tiles.",
+      "tests": [
+        "test_c08_world_context_create_registration",
+        "test_all_c08_world_context_create_input_evidence_is_exact",
+        "test_world_context_create_state",
+        "test_reference_graph_and_actual_c08_world_context_create"
+      ],
+      "runtime_proof": "/root/C08WorldContextCreateProof"
+    },
+    "source_world_context_create_state_result.tile": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_create_state",
+      "godot_symbol": "source_world_context_create_state_result.tile",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.create(int,int,int,int,int)",
+      "java_expr": "        public Tile create(int x, int y, int floorID, int overlayID, int wallID){",
+      "rule": "Precomputed descriptor for tile.",
+      "tests": [
+        "test_c08_world_context_create_registration",
+        "test_all_c08_world_context_create_input_evidence_is_exact",
+        "test_world_context_create_state",
+        "test_reference_graph_and_actual_c08_world_context_create"
+      ],
+      "runtime_proof": "/root/C08WorldContextCreateProof"
+    },
+    "source_world_context_create_state_result.index": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_create_state",
+      "godot_symbol": "source_world_context_create_state_result.index",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.create(int,int,int,int,int)",
+      "java_expr": "            Tile tile = new Tile(x, y, floorID, overlayID, wallID);",
+      "rule": "Precomputed descriptor for index.",
+      "tests": [
+        "test_c08_world_context_create_registration",
+        "test_all_c08_world_context_create_input_evidence_is_exact",
+        "test_world_context_create_state",
+        "test_reference_graph_and_actual_c08_world_context_create"
+      ],
+      "runtime_proof": "/root/C08WorldContextCreateProof"
+    },
+    "source_world_context_create_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_create_state",
+      "godot_symbol": "source_world_context_create_state_result.throws",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.create(int,int,int,int,int)",
+      "java_expr": "            tiles.set(x, y, tile);",
+      "rule": "Precomputed descriptor for throws.",
+      "tests": [
+        "test_c08_world_context_create_registration",
+        "test_all_c08_world_context_create_input_evidence_is_exact",
+        "test_world_context_create_state",
+        "test_reference_graph_and_actual_c08_world_context_create"
+      ],
+      "runtime_proof": "/root/C08WorldContextCreateProof"
+    },
+    "source_world_context_create_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_context_create_state",
+      "godot_symbol": "source_world_context_create_state_result.error",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.Context.create(int,int,int,int,int)",
+      "java_expr": "            return tile;",
+      "rule": "Precomputed descriptor for error.",
+      "tests": [
+        "test_c08_world_context_create_registration",
+        "test_all_c08_world_context_create_input_evidence_is_exact",
+        "test_world_context_create_state",
+        "test_reference_graph_and_actual_c08_world_context_create"
+      ],
+      "runtime_proof": "/root/C08WorldContextCreateProof"
+    },
+    "source_content_loader_create_base_content_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_create_base_content_state",
+      "godot_symbol": "source_content_loader_create_base_content_state_input.throw_at",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.createBaseContent()",
+      "java_expr": "    public void createBaseContent(){",
+      "rule": "Precomputed descriptor for throw_at.",
+      "tests": [
+        "test_c08_content_loader_create_base_content_registration",
+        "test_all_c08_content_loader_create_base_content_input_evidence_is_exact",
+        "test_content_loader_create_base_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_create_base_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderCreateBaseContentProof"
+    },
+    "source_content_loader_create_base_content_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_create_base_content_state",
+      "godot_symbol": "source_content_loader_create_base_content_state_input.error",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.createBaseContent()",
+      "java_expr": "        UnitCommand.loadAll();",
+      "rule": "Precomputed descriptor for error.",
+      "tests": [
+        "test_c08_content_loader_create_base_content_registration",
+        "test_all_c08_content_loader_create_base_content_input_evidence_is_exact",
+        "test_content_loader_create_base_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_create_base_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderCreateBaseContentProof"
+    },
+    "source_content_loader_create_base_content_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_create_base_content_state",
+      "godot_symbol": "source_content_loader_create_base_content_state_result.ops",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.createBaseContent()",
+      "java_expr": "        TeamEntries.load();",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_content_loader_create_base_content_registration",
+        "test_all_c08_content_loader_create_base_content_input_evidence_is_exact",
+        "test_content_loader_create_base_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_create_base_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderCreateBaseContentProof"
+    },
+    "source_content_loader_create_base_content_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_create_base_content_state",
+      "godot_symbol": "source_content_loader_create_base_content_state_result.throws",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.createBaseContent()",
+      "java_expr": "        Items.load();",
+      "rule": "Precomputed descriptor for throws.",
+      "tests": [
+        "test_c08_content_loader_create_base_content_registration",
+        "test_all_c08_content_loader_create_base_content_input_evidence_is_exact",
+        "test_content_loader_create_base_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_create_base_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderCreateBaseContentProof"
+    },
+    "source_content_loader_create_base_content_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_create_base_content_state",
+      "godot_symbol": "source_content_loader_create_base_content_state_result.error",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.createBaseContent()",
+      "java_expr": "        UnitStance.loadAll(); //needs to access items",
+      "rule": "Precomputed descriptor for error.",
+      "tests": [
+        "test_c08_content_loader_create_base_content_registration",
+        "test_all_c08_content_loader_create_base_content_input_evidence_is_exact",
+        "test_content_loader_create_base_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_create_base_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderCreateBaseContentProof"
+    },
+    "source_content_loader_create_base_content_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_create_base_content_state",
+      "godot_symbol": "source_content_loader_create_base_content_state_result.completed",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.createBaseContent()",
+      "java_expr": "        StatusEffects.load();",
+      "rule": "Precomputed descriptor for completed.",
+      "tests": [
+        "test_c08_content_loader_create_base_content_registration",
+        "test_all_c08_content_loader_create_base_content_input_evidence_is_exact",
+        "test_content_loader_create_base_content_state",
+        "test_reference_graph_and_actual_c08_content_loader_create_base_content"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderCreateBaseContentProof"
+    },
+    "source_content_loader_initialize_state_input.callable": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_initialize_state",
+      "godot_symbol": "source_content_loader_initialize_state_input.callable",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.initialize(Cons<Content>)",
+      "java_expr": "    private void initialize(Cons<Content> callable){",
+      "rule": "Precomputed descriptor for callable.",
+      "tests": [
+        "test_c08_content_loader_initialize_registration",
+        "test_all_c08_content_loader_initialize_input_evidence_is_exact",
+        "test_content_loader_initialize_state",
+        "test_reference_graph_and_actual_c08_content_loader_initialize"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderInitializeProof"
+    },
+    "source_content_loader_initialize_state_input.already_initialized": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_initialize_state",
+      "godot_symbol": "source_content_loader_initialize_state_input.already_initialized",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.initialize(Cons<Content>)",
+      "java_expr": "        if(initialization.contains(callable)) return;",
+      "rule": "Precomputed descriptor for already_initialized.",
+      "tests": [
+        "test_c08_content_loader_initialize_registration",
+        "test_all_c08_content_loader_initialize_input_evidence_is_exact",
+        "test_content_loader_initialize_state",
+        "test_reference_graph_and_actual_c08_content_loader_initialize"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderInitializeProof"
+    },
+    "source_content_loader_initialize_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_initialize_state",
+      "godot_symbol": "source_content_loader_initialize_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.initialize(Cons<Content>)",
+      "java_expr": "        for(ContentType type : ContentType.all){",
+      "rule": "Precomputed descriptor for content_map.",
+      "tests": [
+        "test_c08_content_loader_initialize_registration",
+        "test_all_c08_content_loader_initialize_input_evidence_is_exact",
+        "test_content_loader_initialize_state",
+        "test_reference_graph_and_actual_c08_content_loader_initialize"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderInitializeProof"
+    },
+    "source_content_loader_initialize_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_initialize_state",
+      "godot_symbol": "source_content_loader_initialize_state_result.ops",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.initialize(Cons<Content>)",
+      "java_expr": "            for(Content content : contentMap[type.ordinal()]){",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_content_loader_initialize_registration",
+        "test_all_c08_content_loader_initialize_input_evidence_is_exact",
+        "test_content_loader_initialize_state",
+        "test_reference_graph_and_actual_c08_content_loader_initialize"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderInitializeProof"
+    },
+    "source_content_loader_initialize_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_initialize_state",
+      "godot_symbol": "source_content_loader_initialize_state_result.throws",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.initialize(Cons<Content>)",
+      "java_expr": "                    callable.get(content);",
+      "rule": "Precomputed descriptor for throws.",
+      "tests": [
+        "test_c08_content_loader_initialize_registration",
+        "test_all_c08_content_loader_initialize_input_evidence_is_exact",
+        "test_content_loader_initialize_state",
+        "test_reference_graph_and_actual_c08_content_loader_initialize"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderInitializeProof"
+    },
+    "source_content_loader_initialize_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_initialize_state",
+      "godot_symbol": "source_content_loader_initialize_state_result.error",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.initialize(Cons<Content>)",
+      "java_expr": "                    if(content.minfo.mod != null){",
+      "rule": "Precomputed descriptor for error.",
+      "tests": [
+        "test_c08_content_loader_initialize_registration",
+        "test_all_c08_content_loader_initialize_input_evidence_is_exact",
+        "test_content_loader_initialize_state",
+        "test_reference_graph_and_actual_c08_content_loader_initialize"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderInitializeProof"
+    },
+    "source_content_loader_initialize_state_result.added": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_initialize_state",
+      "godot_symbol": "source_content_loader_initialize_state_result.added",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.initialize(Cons<Content>)",
+      "java_expr": "                        Log.err(e);",
+      "rule": "Precomputed descriptor for added.",
+      "tests": [
+        "test_c08_content_loader_initialize_registration",
+        "test_all_c08_content_loader_initialize_input_evidence_is_exact",
+        "test_content_loader_initialize_state",
+        "test_reference_graph_and_actual_c08_content_loader_initialize"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderInitializeProof"
+    },
+    "source_content_loader_initialize_state_result.called": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_initialize_state",
+      "godot_symbol": "source_content_loader_initialize_state_result.called",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.initialize(Cons<Content>)",
+      "java_expr": "                        mods.handleContentError(content, e);",
+      "rule": "Precomputed descriptor for called.",
+      "tests": [
+        "test_c08_content_loader_initialize_registration",
+        "test_all_c08_content_loader_initialize_input_evidence_is_exact",
+        "test_content_loader_initialize_state",
+        "test_reference_graph_and_actual_c08_content_loader_initialize"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderInitializeProof"
+    },
+    "source_content_loader_load_colors_state_input.pixmap_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_load_colors_state",
+      "godot_symbol": "source_content_loader_load_colors_state_input.pixmap_width",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.loadColors()",
+      "java_expr": "    public void loadColors(){",
+      "rule": "Precomputed descriptor for pixmap_width.",
+      "tests": [
+        "test_c08_content_loader_load_colors_registration",
+        "test_all_c08_content_loader_load_colors_input_evidence_is_exact",
+        "test_content_loader_load_colors_state",
+        "test_reference_graph_and_actual_c08_content_loader_load_colors"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderLoadColorsProof"
+    },
+    "source_content_loader_load_colors_state_input.pixels": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_load_colors_state",
+      "godot_symbol": "source_content_loader_load_colors_state_input.pixels",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.loadColors()",
+      "java_expr": "        Pixmap pixmap = new Pixmap(files.internal(\"sprites/block_colors.png\"));",
+      "rule": "Precomputed descriptor for pixels.",
+      "tests": [
+        "test_c08_content_loader_load_colors_registration",
+        "test_all_c08_content_loader_load_colors_input_evidence_is_exact",
+        "test_content_loader_load_colors_state",
+        "test_reference_graph_and_actual_c08_content_loader_load_colors"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderLoadColorsProof"
+    },
+    "source_content_loader_load_colors_state_input.blocks_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_load_colors_state",
+      "godot_symbol": "source_content_loader_load_colors_state_input.blocks_size",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.loadColors()",
+      "java_expr": "        for(int i = 0; i < pixmap.width; i++){",
+      "rule": "Precomputed descriptor for blocks_size.",
+      "tests": [
+        "test_c08_content_loader_load_colors_registration",
+        "test_all_c08_content_loader_load_colors_input_evidence_is_exact",
+        "test_content_loader_load_colors_state",
+        "test_reference_graph_and_actual_c08_content_loader_load_colors"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderLoadColorsProof"
+    },
+    "source_content_loader_load_colors_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_load_colors_state",
+      "godot_symbol": "source_content_loader_load_colors_state_result.ops",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.loadColors()",
+      "java_expr": "            if(blocks().size > i){",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_content_loader_load_colors_registration",
+        "test_all_c08_content_loader_load_colors_input_evidence_is_exact",
+        "test_content_loader_load_colors_state",
+        "test_reference_graph_and_actual_c08_content_loader_load_colors"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderLoadColorsProof"
+    },
+    "source_content_loader_load_colors_state_result.colors": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_load_colors_state",
+      "godot_symbol": "source_content_loader_load_colors_state_result.colors",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.loadColors()",
+      "java_expr": "                int color = pixmap.get(i, 0);",
+      "rule": "Precomputed descriptor for colors.",
+      "tests": [
+        "test_c08_content_loader_load_colors_registration",
+        "test_all_c08_content_loader_load_colors_input_evidence_is_exact",
+        "test_content_loader_load_colors_state",
+        "test_reference_graph_and_actual_c08_content_loader_load_colors"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderLoadColorsProof"
+    },
+    "source_content_loader_load_colors_state_result.skipped": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_load_colors_state",
+      "godot_symbol": "source_content_loader_load_colors_state_result.skipped",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.loadColors()",
+      "java_expr": "                if(color == 0 || color == 255) continue;",
+      "rule": "Precomputed descriptor for skipped.",
+      "tests": [
+        "test_c08_content_loader_load_colors_registration",
+        "test_all_c08_content_loader_load_colors_input_evidence_is_exact",
+        "test_content_loader_load_colors_state",
+        "test_reference_graph_and_actual_c08_content_loader_load_colors"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderLoadColorsProof"
     }
   },
   "version": 1

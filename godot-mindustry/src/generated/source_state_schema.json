@@ -373094,6 +373094,724 @@
       },
       "runtime_proof": "/root/C08SchematicsOverwriteProof",
       "rule": "Source-backed Schematics.overwrite(Schematic,Schematic) state."
+    },
+    "source_world_load_generator_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_load_generator_state",
+      "source_slice": "N2812",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public void loadGenerator(int width, int height, Cons<Tiles> generator){",
+          "rule": "Precomputed descriptor for width.",
+          "used_by": [
+            "SourceWorldState.source_world_load_generator_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        beginMapLoad();",
+          "rule": "Precomputed descriptor for height.",
+          "used_by": [
+            "SourceWorldState.source_world_load_generator_state"
+          ]
+        },
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        resize(width, height);",
+          "rule": "Precomputed descriptor for tiles.",
+          "used_by": [
+            "SourceWorldState.source_world_load_generator_state"
+          ]
+        },
+        "generator_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        generator.get(tiles);",
+          "rule": "Precomputed descriptor for generator_throws.",
+          "used_by": [
+            "SourceWorldState.source_world_load_generator_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        endMapLoad();",
+          "rule": "Precomputed descriptor for error.",
+          "used_by": [
+            "SourceWorldState.source_world_load_generator_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldLoadGeneratorProof",
+      "rule": "Source-backed World.loadGenerator(int,int,Cons<Tiles>) state."
+    },
+    "source_world_load_generator_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_load_generator_state",
+      "source_slice": "N2812",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public void loadGenerator(int width, int height, Cons<Tiles> generator){",
+          "rule": "Precomputed descriptor for ops.",
+          "used_by": [
+            "SourceWorldState.source_world_load_generator_state"
+          ]
+        },
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        beginMapLoad();",
+          "rule": "Precomputed descriptor for tiles.",
+          "used_by": [
+            "SourceWorldState.source_world_load_generator_state"
+          ]
+        },
+        "generating": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        resize(width, height);",
+          "rule": "Precomputed descriptor for generating.",
+          "used_by": [
+            "SourceWorldState.source_world_load_generator_state"
+          ]
+        },
+        "end_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        generator.get(tiles);",
+          "rule": "Precomputed descriptor for end_called.",
+          "used_by": [
+            "SourceWorldState.source_world_load_generator_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        endMapLoad();",
+          "rule": "Precomputed descriptor for throws.",
+          "used_by": [
+            "SourceWorldState.source_world_load_generator_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public void loadGenerator(int width, int height, Cons<Tiles> generator){",
+          "rule": "Precomputed descriptor for error.",
+          "used_by": [
+            "SourceWorldState.source_world_load_generator_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldLoadGeneratorProof",
+      "rule": "Source-backed World.loadGenerator(int,int,Cons<Tiles>) state."
+    },
+    "source_world_load_sector_params_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_load_sector_params_state",
+      "source_slice": "N2812",
+      "keys": {
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public void loadSector(Sector sector, WorldParams params){",
+          "rule": "Precomputed descriptor for sector.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_params_state"
+          ]
+        },
+        "sector_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        setSectorRules(sector, params.saveInfo);",
+          "rule": "Precomputed descriptor for sector_id.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_params_state"
+          ]
+        },
+        "planet_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        int size = sector.getSize();",
+          "rule": "Precomputed descriptor for planet_name.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_params_state"
+          ]
+        },
+        "save_info": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        loadGenerator(size, size, tiles -> {",
+          "rule": "Precomputed descriptor for save_info.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_params_state"
+          ]
+        },
+        "size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            if(sector.preset != null){",
+          "rule": "Precomputed descriptor for size.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_params_state"
+          ]
+        },
+        "preset_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                sector.preset.generator.generate(tiles, params);",
+          "rule": "Precomputed descriptor for preset_present.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_params_state"
+          ]
+        },
+        "planet_generator_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                sector.preset.rules.get(state.rules); //apply extra rules",
+          "rule": "Precomputed descriptor for planet_generator_present.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_params_state"
+          ]
+        },
+        "rules_waves": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            }else if(sector.planet.generator != null){",
+          "rule": "Precomputed descriptor for rules_waves.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_params_state"
+          ]
+        },
+        "core_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                sector.planet.generator.generate(tiles, sector, params);",
+          "rule": "Precomputed descriptor for core_present.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_params_state"
+          ]
+        },
+        "core_pos": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                throw new RuntimeException(\"Sector \" + sector.id + \" on planet \" + sector.planet.name + \" has no generator or preset defined. Provide a planet generator or preset map.\");",
+          "rule": "Precomputed descriptor for core_pos.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_params_state"
+          ]
+        },
+        "generator_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            state.rules.sector = sector;",
+          "rule": "Precomputed descriptor for generator_throws.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_params_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        if(params.saveInfo && state.rules.waves){",
+          "rule": "Precomputed descriptor for error.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_params_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof",
+      "rule": "Source-backed World.loadSector(Sector,WorldParams) state."
+    },
+    "source_world_load_sector_params_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_load_sector_params_state",
+      "source_slice": "N2812",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            sector.info.waves = state.rules.waves;",
+          "rule": "Precomputed descriptor for ops.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_params_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            sector.planet.generator.postGenerate(tiles);",
+          "rule": "Precomputed descriptor for throws.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_params_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            sector.info.spawnPosition = state.rules.defaultTeam.core().pos();",
+          "rule": "Precomputed descriptor for error.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_params_state"
+          ]
+        },
+        "info_waves": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public void loadSector(Sector sector, WorldParams params){",
+          "rule": "Precomputed descriptor for info_waves.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_params_state"
+          ]
+        },
+        "spawn_position": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        setSectorRules(sector, params.saveInfo);",
+          "rule": "Precomputed descriptor for spawn_position.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_params_state"
+          ]
+        },
+        "rules_sector_set": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        int size = sector.getSize();",
+          "rule": "Precomputed descriptor for rules_sector_set.",
+          "used_by": [
+            "SourceWorldState.source_world_load_sector_params_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldLoadSectorParamsProof",
+      "rule": "Source-backed World.loadSector(Sector,WorldParams) state."
+    },
+    "source_world_context_create_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_context_create_state",
+      "source_slice": "N2812",
+      "keys": {
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        public Tile create(int x, int y, int floorID, int overlayID, int wallID){",
+          "rule": "Precomputed descriptor for tiles.",
+          "used_by": [
+            "SourceWorldState.source_world_context_create_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            Tile tile = new Tile(x, y, floorID, overlayID, wallID);",
+          "rule": "Precomputed descriptor for width.",
+          "used_by": [
+            "SourceWorldState.source_world_context_create_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            tiles.set(x, y, tile);",
+          "rule": "Precomputed descriptor for x.",
+          "used_by": [
+            "SourceWorldState.source_world_context_create_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            return tile;",
+          "rule": "Precomputed descriptor for y.",
+          "used_by": [
+            "SourceWorldState.source_world_context_create_state"
+          ]
+        },
+        "floor_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        public Tile create(int x, int y, int floorID, int overlayID, int wallID){",
+          "rule": "Precomputed descriptor for floor_id.",
+          "used_by": [
+            "SourceWorldState.source_world_context_create_state"
+          ]
+        },
+        "overlay_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            Tile tile = new Tile(x, y, floorID, overlayID, wallID);",
+          "rule": "Precomputed descriptor for overlay_id.",
+          "used_by": [
+            "SourceWorldState.source_world_context_create_state"
+          ]
+        },
+        "wall_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            tiles.set(x, y, tile);",
+          "rule": "Precomputed descriptor for wall_id.",
+          "used_by": [
+            "SourceWorldState.source_world_context_create_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldContextCreateProof",
+      "rule": "Source-backed World.Context.create(int,int,int,int,int) state."
+    },
+    "source_world_context_create_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_context_create_state",
+      "source_slice": "N2812",
+      "keys": {
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            return tile;",
+          "rule": "Precomputed descriptor for tiles.",
+          "used_by": [
+            "SourceWorldState.source_world_context_create_state"
+          ]
+        },
+        "tile": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        public Tile create(int x, int y, int floorID, int overlayID, int wallID){",
+          "rule": "Precomputed descriptor for tile.",
+          "used_by": [
+            "SourceWorldState.source_world_context_create_state"
+          ]
+        },
+        "index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            Tile tile = new Tile(x, y, floorID, overlayID, wallID);",
+          "rule": "Precomputed descriptor for index.",
+          "used_by": [
+            "SourceWorldState.source_world_context_create_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            tiles.set(x, y, tile);",
+          "rule": "Precomputed descriptor for throws.",
+          "used_by": [
+            "SourceWorldState.source_world_context_create_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            return tile;",
+          "rule": "Precomputed descriptor for error.",
+          "used_by": [
+            "SourceWorldState.source_world_context_create_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldContextCreateProof",
+      "rule": "Source-backed World.Context.create(int,int,int,int,int) state."
+    },
+    "source_content_loader_create_base_content_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_create_base_content_state",
+      "source_slice": "N2812",
+      "keys": {
+        "throw_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    public void createBaseContent(){",
+          "rule": "Precomputed descriptor for throw_at.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_create_base_content_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        UnitCommand.loadAll();",
+          "rule": "Precomputed descriptor for error.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_create_base_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderCreateBaseContentProof",
+      "rule": "Source-backed ContentLoader.createBaseContent() state."
+    },
+    "source_content_loader_create_base_content_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_create_base_content_state",
+      "source_slice": "N2812",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        TeamEntries.load();",
+          "rule": "Precomputed descriptor for ops.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_create_base_content_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        Items.load();",
+          "rule": "Precomputed descriptor for throws.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_create_base_content_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        UnitStance.loadAll(); //needs to access items",
+          "rule": "Precomputed descriptor for error.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_create_base_content_state"
+          ]
+        },
+        "completed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        StatusEffects.load();",
+          "rule": "Precomputed descriptor for completed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_create_base_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderCreateBaseContentProof",
+      "rule": "Source-backed ContentLoader.createBaseContent() state."
+    },
+    "source_content_loader_initialize_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_initialize_state",
+      "source_slice": "N2812",
+      "keys": {
+        "callable": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    private void initialize(Cons<Content> callable){",
+          "rule": "Precomputed descriptor for callable.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_initialize_state"
+          ]
+        },
+        "already_initialized": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        if(initialization.contains(callable)) return;",
+          "rule": "Precomputed descriptor for already_initialized.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_initialize_state"
+          ]
+        },
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        for(ContentType type : ContentType.all){",
+          "rule": "Precomputed descriptor for content_map.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_initialize_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderInitializeProof",
+      "rule": "Source-backed ContentLoader.initialize(Cons<Content>) state."
+    },
+    "source_content_loader_initialize_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_initialize_state",
+      "source_slice": "N2812",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "            for(Content content : contentMap[type.ordinal()]){",
+          "rule": "Precomputed descriptor for ops.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_initialize_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "                    callable.get(content);",
+          "rule": "Precomputed descriptor for throws.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_initialize_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "                    if(content.minfo.mod != null){",
+          "rule": "Precomputed descriptor for error.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_initialize_state"
+          ]
+        },
+        "added": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "                        Log.err(e);",
+          "rule": "Precomputed descriptor for added.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_initialize_state"
+          ]
+        },
+        "called": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "                        mods.handleContentError(content, e);",
+          "rule": "Precomputed descriptor for called.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_initialize_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderInitializeProof",
+      "rule": "Source-backed ContentLoader.initialize(Cons<Content>) state."
+    },
+    "source_content_loader_load_colors_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_load_colors_state",
+      "source_slice": "N2812",
+      "keys": {
+        "pixmap_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    public void loadColors(){",
+          "rule": "Precomputed descriptor for pixmap_width.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_load_colors_state"
+          ]
+        },
+        "pixels": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        Pixmap pixmap = new Pixmap(files.internal(\"sprites/block_colors.png\"));",
+          "rule": "Precomputed descriptor for pixels.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_load_colors_state"
+          ]
+        },
+        "blocks_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        for(int i = 0; i < pixmap.width; i++){",
+          "rule": "Precomputed descriptor for blocks_size.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_load_colors_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderLoadColorsProof",
+      "rule": "Source-backed ContentLoader.loadColors() state."
+    },
+    "source_content_loader_load_colors_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_load_colors_state",
+      "source_slice": "N2812",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "            if(blocks().size > i){",
+          "rule": "Precomputed descriptor for ops.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_load_colors_state"
+          ]
+        },
+        "colors": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "                int color = pixmap.get(i, 0);",
+          "rule": "Precomputed descriptor for colors.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_load_colors_state"
+          ]
+        },
+        "skipped": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "                if(color == 0 || color == 255) continue;",
+          "rule": "Precomputed descriptor for skipped.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_load_colors_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderLoadColorsProof",
+      "rule": "Source-backed ContentLoader.loadColors() state."
     }
   },
   "version": 1

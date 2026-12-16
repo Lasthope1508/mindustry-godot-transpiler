@@ -520,6 +520,25 @@ static func source_world_set_generating_state(gen: bool) -> Dictionary:
 static func source_world_is_generating_state(generating: bool) -> Dictionary:
 	return {"is_generating": generating}
 
+# World.loadGenerator(int, int, Cons) (World.java:252-259,
+# N2812): begin/resize/generator/end in Java order, no
+# try-finally -- a generator throw skips the end leg and
+# generating stays true; a resize throw skips both the
+# generator and the end leg. After isGenerating (248),
+# before loadSector(Sector) (261), Java order.
+static func source_world_load_generator_state(width: int, height: int, tiles: Dictionary, generator_throws: bool, error: Variant) -> Dictionary:
+	var begin: Dictionary = source_world_begin_map_load_state()
+	var ops: Array = [["begin_map_load"], ["resize", width, height]]
+	var resized: Dictionary = source_world_resize_state(width, height, tiles)
+	if bool(resized.get("throws", false)):
+		return {"ops": ops, "tiles": resized.get("tiles"), "generating": begin.get("generating"), "end_called": false, "throws": true, "error": error}
+	var new_tiles: Dictionary = resized.get("tiles")
+	ops.append(["generator_get", int(new_tiles.get("width", 0)), int(new_tiles.get("height", 0))])
+	if generator_throws:
+		return {"ops": ops, "tiles": new_tiles, "generating": begin.get("generating"), "end_called": false, "throws": true, "error": error}
+	ops.append(["end_map_load"])
+	return {"ops": ops, "tiles": new_tiles, "generating": false, "end_called": true, "throws": false, "error": null}
+
 # World.loadSector(Sector) (World.java:261-263,
 # N2776): delegate descriptor to the two-arg
 # overload with a fresh WorldParams marker; sector
@@ -528,6 +547,44 @@ static func source_world_is_generating_state(generating: bool) -> Dictionary:
 static func source_world_load_sector_state(sector: Variant) -> Dictionary:
 	return {"ops": [["load_sector_params", sector, "new_world_params"]], "sector": sector}
 
+
+# World.loadSector(Sector, WorldParams) (World.java:265-297,
+# N2812): sector rules first, then the generator lambda --
+# preset branch (generate then preset rules), else planet
+# generator branch, else the exact RuntimeException and
+# the rules sector is never set; info waves only when
+# saveInfo and rules waves; postGenerate only for a
+# preset-less planet generator; rules reset by a second
+# sector-rules call; spawn position only with a core.
+# After loadSector(Sector) (261), before filterContext
+# (337), Java order.
+static func source_world_load_sector_params_state(sector: Variant, sector_id: int, planet_name: String, save_info: bool, size: int, preset_present: bool, planet_generator_present: bool, rules_waves: bool, core_present: bool, core_pos: Variant, generator_throws: bool, error: Variant) -> Dictionary:
+	var ops: Array = [["set_sector_rules", save_info], ["load_generator", size, size]]
+	if preset_present:
+		ops.append(["preset_generate"])
+		if generator_throws:
+			return {"ops": ops, "throws": true, "error": error, "info_waves": null, "spawn_position": null, "rules_sector_set": false}
+		ops.append(["preset_rules_get"])
+	elif planet_generator_present:
+		ops.append(["planet_generate", sector])
+		if generator_throws:
+			return {"ops": ops, "throws": true, "error": error, "info_waves": null, "spawn_position": null, "rules_sector_set": false}
+	else:
+		var message := "Sector " + str(sector_id) + " on planet " + planet_name + " has no generator or preset defined. Provide a planet generator or preset map."
+		return {"ops": ops, "throws": true, "error": message, "info_waves": null, "spawn_position": null, "rules_sector_set": false}
+	ops.append(["rules_sector_set", sector])
+	var info_waves: Variant = null
+	if save_info and rules_waves:
+		info_waves = true
+		ops.append(["info_waves_set", true])
+	if not preset_present and planet_generator_present:
+		ops.append(["post_generate"])
+	ops.append(["set_sector_rules", save_info])
+	var spawn_position: Variant = null
+	if core_present:
+		spawn_position = core_pos
+		ops.append(["spawn_position_set", core_pos])
+	return {"ops": ops, "throws": false, "error": null, "info_waves": info_waves, "spawn_position": spawn_position, "rules_sector_set": true}
 
 # World.filterContext(Map) (N2613, World.java:337-338):
 #     public Context filterContext(Map map){
@@ -777,6 +834,23 @@ static func source_world_context_tile_state(tiles: Array, index: int) -> Diction
 # Context.isGenerating (612).
 static func source_world_context_resize_state(width: int, height: int, tiles: Dictionary) -> Dictionary:
 	return {"delegate": "world_resize", "result": source_world_resize_state(width, height, tiles)}
+
+# World.Context.create(int, int, int, int, int)
+# (World.java:605-609, N2812): fresh tile descriptor with
+# short-narrowed x/y, stored at the raw y*width+x index
+# with no bounds check -- x past the width wraps into
+# the next row, an out-of-range index throws and the
+# tile is not stored. Input array never mutated. After
+# Context.resize (600), before Context.isGenerating
+# (612), Java order.
+static func source_world_context_create_state(tiles: Array, width: int, x: int, y: int, floor_id: int, overlay_id: int, wall_id: int) -> Dictionary:
+	var tile: Dictionary = {"x": wrapi(x, -32768, 32768), "y": wrapi(y, -32768, 32768), "floor_id": floor_id, "overlay_id": overlay_id, "wall_id": wall_id}
+	var index := y * width + x
+	if index < 0 or index >= tiles.size():
+		return {"tiles": tiles, "tile": tile, "index": index, "throws": true, "error": "ArrayIndexOutOfBoundsException: Index " + str(index) + " out of bounds for length " + str(tiles.size())}
+	var stored: Array = tiles.duplicate()
+	stored[index] = tile
+	return {"tiles": stored, "tile": tile, "index": index, "throws": false, "error": null}
 
 # World.Context.isGenerating() (N2628, World.java:612-613):
 #     private class Context implements WorldContext{
