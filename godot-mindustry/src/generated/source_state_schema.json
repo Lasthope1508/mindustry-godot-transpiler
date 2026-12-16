@@ -380343,6 +380343,252 @@
       },
       "runtime_proof": "/root/C08ModsDisplayDependencyImportStatusProof",
       "rule": "Source-backed Mods.displayDependencyImportStatus state from Mods.java."
+    },
+    "source_schematics_place_loadout_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_place_loadout_state",
+      "source_slice": "N2825",
+      "keys": {
+        "schem": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public static void placeLoadout(Schematic schem, int x, int y){",
+          "rule": "Schematic descriptor, identity kept.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_place_loadout_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public static void placeLoadout(Schematic schem, int x, int y){",
+          "rule": "Loadout x coordinate.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_place_loadout_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public static void placeLoadout(Schematic schem, int x, int y){",
+          "rule": "Loadout y coordinate.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_place_loadout_state"
+          ]
+        },
+        "default_team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        placeLoadout(schem, x, y, state.rules.defaultTeam);",
+          "rule": "Rules default team descriptor.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_place_loadout_state"
+          ]
+        },
+        "delegate_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        placeLoadout(schem, x, y, state.rules.defaultTeam);",
+          "rule": "Whether the team-overload delegate throws.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_place_loadout_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        placeLoadout(schem, x, y, state.rules.defaultTeam);",
+          "rule": "Verbatim delegate exception message.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_place_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsPlaceLoadoutProof",
+      "rule": "Source-backed Schematics.placeLoadout(Schematic, int, int) state."
+    },
+    "source_schematics_place_loadout_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_place_loadout_state",
+      "source_slice": "N2825",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        placeLoadout(schem, x, y, state.rules.defaultTeam);",
+          "rule": "Single place_loadout descriptor op.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_place_loadout_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        placeLoadout(schem, x, y, state.rules.defaultTeam);",
+          "rule": "True when the delegate throws.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_place_loadout_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        placeLoadout(schem, x, y, state.rules.defaultTeam);",
+          "rule": "Verbatim delegate message, or null.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_place_loadout_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsPlaceLoadoutProof",
+      "rule": "Source-backed Schematics.placeLoadout(Schematic, int, int) state."
+    },
+    "source_schematics_read_file_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_read_file_state",
+      "source_slice": "N2825",
+      "keys": {
+        "file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public static Schematic read(Fi file) throws IOException{",
+          "rule": "Schematic file descriptor, identity kept.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_file_state"
+          ]
+        },
+        "read_result": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        Schematic s = read(new DataInputStream(file.read(1024)));",
+          "rule": "Stream-read schematic descriptor with tags.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_file_state"
+          ]
+        },
+        "name_without_extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            s.tags.put(\"name\", file.nameWithoutExtension());",
+          "rule": "File name without extension, evaluated only when name tag absent.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_file_state"
+          ]
+        },
+        "read_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        Schematic s = read(new DataInputStream(file.read(1024)));",
+          "rule": "Whether the stream read throws IOException.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_file_state"
+          ]
+        },
+        "io_message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        Schematic s = read(new DataInputStream(file.read(1024)));",
+          "rule": "Verbatim IOException message.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsReadFileProof",
+      "rule": "Source-backed Schematics.read(Fi) state."
+    },
+    "source_schematics_read_file_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_read_file_state",
+      "source_slice": "N2825",
+      "keys": {
+        "schematic": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return s;",
+          "rule": "Read schematic descriptor, identity kept; empty on throw.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_file_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        Schematic s = read(new DataInputStream(file.read(1024)));",
+          "rule": "file_read(1024) then read_stream descriptor ops.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_file_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public static Schematic read(Fi file) throws IOException{",
+          "rule": "True when the stream read throws.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_file_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public static Schematic read(Fi file) throws IOException{",
+          "rule": "Verbatim IOException message, or empty.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_file_state"
+          ]
+        },
+        "name_set": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            s.tags.put(\"name\", file.nameWithoutExtension());",
+          "rule": "True when the name tag was filled from the file name.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_file_state"
+          ]
+        },
+        "name_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(!s.tags.containsKey(\"name\")){",
+          "rule": "True only when nameWithoutExtension was evaluated.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_file_state"
+          ]
+        },
+        "file_set": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        s.file = file;",
+          "rule": "True when s.file was assigned.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_file_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsReadFileProof",
+      "rule": "Source-backed Schematics.read(Fi) state."
     }
   },
   "version": 1

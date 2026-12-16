@@ -158636,6 +158636,70 @@
         "The other methods of the N2824 bundle are separate GD functions in the same slice, each with its own register script -- this script ports ONLY Mods.displayDependencyImportStatus(Seq<String>, Seq<String>).",
         "Dialog tree is a descriptor op list; the hidden exit handler is registered, not run."
       ]
+    },
+    "N2825": {
+      "status": "done",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_class": "mindustry.game.Schematics",
+      "java_method": "Schematics.placeLoadout(Schematic, int, int); Schematics.read(Fi)",
+      "godot_owner": "SourceSchematicState.source_schematics_place_loadout_state; SourceSchematicState.source_schematics_read_file_state",
+      "exact_exprs": [
+        "    public static void placeLoadout(Schematic schem, int x, int y){",
+        "        placeLoadout(schem, x, y, state.rules.defaultTeam);",
+        "    public static Schematic read(Fi file) throws IOException{",
+        "        Schematic s = read(new DataInputStream(file.read(1024)));",
+        "        if(!s.tags.containsKey(\"name\")){",
+        "            s.tags.put(\"name\", file.nameWithoutExtension());",
+        "        s.file = file;",
+        "        return s;"
+      ],
+      "source_symbols": [
+        "source_schematics_place_loadout_state_input.schem",
+        "source_schematics_place_loadout_state_input.x",
+        "source_schematics_place_loadout_state_input.y",
+        "source_schematics_place_loadout_state_input.default_team",
+        "source_schematics_place_loadout_state_input.delegate_throws",
+        "source_schematics_place_loadout_state_input.error",
+        "source_schematics_place_loadout_state_result.ops",
+        "source_schematics_place_loadout_state_result.throws",
+        "source_schematics_place_loadout_state_result.error",
+        "source_schematics_read_file_state_input.file",
+        "source_schematics_read_file_state_input.read_result",
+        "source_schematics_read_file_state_input.name_without_extension",
+        "source_schematics_read_file_state_input.read_throws",
+        "source_schematics_read_file_state_input.io_message",
+        "source_schematics_read_file_state_result.schematic",
+        "source_schematics_read_file_state_result.ops",
+        "source_schematics_read_file_state_result.throws",
+        "source_schematics_read_file_state_result.message",
+        "source_schematics_read_file_state_result.name_set",
+        "source_schematics_read_file_state_result.name_evaluated",
+        "source_schematics_read_file_state_result.file_set"
+      ],
+      "tests": [
+        "test_c08_schematics_place_loadout_registration",
+        "test_all_c08_schematics_place_loadout_input_evidence_is_exact",
+        "test_schematics_place_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_loadout",
+        "test_c08_schematics_read_file_registration",
+        "test_all_c08_schematics_read_file_input_evidence_is_exact",
+        "test_schematics_read_file_state",
+        "test_reference_graph_and_actual_c08_schematics_read_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLoadoutProof; /root/C08SchematicsReadFileProof",
+      "deferred_exprs": [
+        "Schematics.placeLoadout(Schematic, int, int) Windows Godot proof -- debt in GOAL.md section 5: the N2825 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "DEVIATION SLOT-B8 x4 -> x2: Schematics.placeLoadout(Schematic, int, int, Team, boolean) stopped -- decl+body already exact_exprs of N2039 (shorthand java_method 'placeLoadout', GD source_apply_loadout_place_state exists); Schematics.place(Schematic, int, int, Team, boolean) stopped -- decl+body already exact_exprs of N2036 (shorthand 'place', GD source_apply_schematic_place_state exists). No twin-register attempted; main thread to confirm 2-method slice or approve twin separately.",
+        "Schematics.placeLoadout(Schematic, int, int) FREE-check 6 steps at HEAD 5cbc570f (2026-12-17): java_method full-form + prefix 0-hit (shorthand checked), decl+body 0-hit in ledger exact_exprs, registry 0 source_schematics_place_loadout_state symbols, planned files absent, GD symbol 0-hit, N2825 free. No twin-register needed for this method.",
+        "Frame (research C8-40 SLOT-B8): entity/file descriptor confirmed by main thread at numbering N2825. Pure delegate: the rules default team descriptor is passed to the team overload; a delegate throw propagates verbatim after the single op.",
+        "Bundled-slice note: the two N2825 methods (Schematics.placeLoadout(Schematic, int, int), Schematics.read(Fi)) have their own register scripts merging into the SAME N2825 ledger entry (combined fields joined with '; ', N1800/N2585 precedent); merge idempotent and order preserving.",
+        "GD home: schematics_* in SourceSchematicState.gd, Java order around siblings. Canonical-only: no /type/ source, no mirror.",
+        "Schematics.placeLoadout(Schematic, int, int) live side effects are descriptor ops only; no live schematic/world object is ported.",
+        "Schematics.read(Fi) Windows Godot proof -- debt in GOAL.md section 5: the N2825 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "Schematics.read(Fi) FREE-check 6 steps at HEAD 5cbc570f (2026-12-17): java_method full-form + prefix 0-hit (shorthand checked), decl+body 0-hit in ledger exact_exprs, registry 0 source_schematics_read_file_state symbols, planned files absent, GD symbol 0-hit, N2825 free. No twin-register needed for this method.",
+        "Frame (research C8-40 SLOT-B8): entity/file descriptor confirmed by main thread at numbering N2825. file.read(1024) stream descriptor feeds the stream read (B9 slot, not ported here); existing name tag never overwritten and file name not evaluated then; file assigned last; schematic identity kept; read throw mutates nothing.",
+        "Schematics.read(Fi) live side effects are descriptor ops only; no live schematic/world object is ported."
+      ]
     }
   },
   "version": 1

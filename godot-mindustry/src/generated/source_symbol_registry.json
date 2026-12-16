@@ -333049,6 +333049,342 @@
         "test_reference_graph_and_actual_c08_mods_display_dependency_import_status"
       ],
       "runtime_proof": "/root/C08ModsDisplayDependencyImportStatusProof"
+    },
+    "source_schematics_place_loadout_state_input.schem": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_place_loadout_state",
+      "godot_symbol": "source_schematics_place_loadout_state_input.schem",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.placeLoadout(Schematic, int, int)",
+      "java_expr": "    public static void placeLoadout(Schematic schem, int x, int y){",
+      "rule": "Schematic descriptor, identity kept.",
+      "tests": [
+        "test_c08_schematics_place_loadout_registration",
+        "test_all_c08_schematics_place_loadout_input_evidence_is_exact",
+        "test_schematics_place_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLoadoutProof"
+    },
+    "source_schematics_place_loadout_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_place_loadout_state",
+      "godot_symbol": "source_schematics_place_loadout_state_input.x",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.placeLoadout(Schematic, int, int)",
+      "java_expr": "    public static void placeLoadout(Schematic schem, int x, int y){",
+      "rule": "Loadout x coordinate.",
+      "tests": [
+        "test_c08_schematics_place_loadout_registration",
+        "test_all_c08_schematics_place_loadout_input_evidence_is_exact",
+        "test_schematics_place_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLoadoutProof"
+    },
+    "source_schematics_place_loadout_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_place_loadout_state",
+      "godot_symbol": "source_schematics_place_loadout_state_input.y",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.placeLoadout(Schematic, int, int)",
+      "java_expr": "    public static void placeLoadout(Schematic schem, int x, int y){",
+      "rule": "Loadout y coordinate.",
+      "tests": [
+        "test_c08_schematics_place_loadout_registration",
+        "test_all_c08_schematics_place_loadout_input_evidence_is_exact",
+        "test_schematics_place_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLoadoutProof"
+    },
+    "source_schematics_place_loadout_state_input.default_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_place_loadout_state",
+      "godot_symbol": "source_schematics_place_loadout_state_input.default_team",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.placeLoadout(Schematic, int, int)",
+      "java_expr": "        placeLoadout(schem, x, y, state.rules.defaultTeam);",
+      "rule": "Rules default team descriptor.",
+      "tests": [
+        "test_c08_schematics_place_loadout_registration",
+        "test_all_c08_schematics_place_loadout_input_evidence_is_exact",
+        "test_schematics_place_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLoadoutProof"
+    },
+    "source_schematics_place_loadout_state_input.delegate_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_place_loadout_state",
+      "godot_symbol": "source_schematics_place_loadout_state_input.delegate_throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.placeLoadout(Schematic, int, int)",
+      "java_expr": "        placeLoadout(schem, x, y, state.rules.defaultTeam);",
+      "rule": "Whether the team-overload delegate throws.",
+      "tests": [
+        "test_c08_schematics_place_loadout_registration",
+        "test_all_c08_schematics_place_loadout_input_evidence_is_exact",
+        "test_schematics_place_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLoadoutProof"
+    },
+    "source_schematics_place_loadout_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_place_loadout_state",
+      "godot_symbol": "source_schematics_place_loadout_state_input.error",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.placeLoadout(Schematic, int, int)",
+      "java_expr": "        placeLoadout(schem, x, y, state.rules.defaultTeam);",
+      "rule": "Verbatim delegate exception message.",
+      "tests": [
+        "test_c08_schematics_place_loadout_registration",
+        "test_all_c08_schematics_place_loadout_input_evidence_is_exact",
+        "test_schematics_place_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLoadoutProof"
+    },
+    "source_schematics_place_loadout_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_place_loadout_state",
+      "godot_symbol": "source_schematics_place_loadout_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.placeLoadout(Schematic, int, int)",
+      "java_expr": "        placeLoadout(schem, x, y, state.rules.defaultTeam);",
+      "rule": "Single place_loadout descriptor op.",
+      "tests": [
+        "test_c08_schematics_place_loadout_registration",
+        "test_all_c08_schematics_place_loadout_input_evidence_is_exact",
+        "test_schematics_place_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLoadoutProof"
+    },
+    "source_schematics_place_loadout_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_place_loadout_state",
+      "godot_symbol": "source_schematics_place_loadout_state_result.throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.placeLoadout(Schematic, int, int)",
+      "java_expr": "        placeLoadout(schem, x, y, state.rules.defaultTeam);",
+      "rule": "True when the delegate throws.",
+      "tests": [
+        "test_c08_schematics_place_loadout_registration",
+        "test_all_c08_schematics_place_loadout_input_evidence_is_exact",
+        "test_schematics_place_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLoadoutProof"
+    },
+    "source_schematics_place_loadout_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_place_loadout_state",
+      "godot_symbol": "source_schematics_place_loadout_state_result.error",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.placeLoadout(Schematic, int, int)",
+      "java_expr": "        placeLoadout(schem, x, y, state.rules.defaultTeam);",
+      "rule": "Verbatim delegate message, or null.",
+      "tests": [
+        "test_c08_schematics_place_loadout_registration",
+        "test_all_c08_schematics_place_loadout_input_evidence_is_exact",
+        "test_schematics_place_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLoadoutProof"
+    },
+    "source_schematics_read_file_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_file_state",
+      "godot_symbol": "source_schematics_read_file_state_input.file",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(Fi)",
+      "java_expr": "    public static Schematic read(Fi file) throws IOException{",
+      "rule": "Schematic file descriptor, identity kept.",
+      "tests": [
+        "test_c08_schematics_read_file_registration",
+        "test_all_c08_schematics_read_file_input_evidence_is_exact",
+        "test_schematics_read_file_state",
+        "test_reference_graph_and_actual_c08_schematics_read_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadFileProof"
+    },
+    "source_schematics_read_file_state_input.read_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_file_state",
+      "godot_symbol": "source_schematics_read_file_state_input.read_result",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(Fi)",
+      "java_expr": "        Schematic s = read(new DataInputStream(file.read(1024)));",
+      "rule": "Stream-read schematic descriptor with tags.",
+      "tests": [
+        "test_c08_schematics_read_file_registration",
+        "test_all_c08_schematics_read_file_input_evidence_is_exact",
+        "test_schematics_read_file_state",
+        "test_reference_graph_and_actual_c08_schematics_read_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadFileProof"
+    },
+    "source_schematics_read_file_state_input.name_without_extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_file_state",
+      "godot_symbol": "source_schematics_read_file_state_input.name_without_extension",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(Fi)",
+      "java_expr": "            s.tags.put(\"name\", file.nameWithoutExtension());",
+      "rule": "File name without extension, evaluated only when name tag absent.",
+      "tests": [
+        "test_c08_schematics_read_file_registration",
+        "test_all_c08_schematics_read_file_input_evidence_is_exact",
+        "test_schematics_read_file_state",
+        "test_reference_graph_and_actual_c08_schematics_read_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadFileProof"
+    },
+    "source_schematics_read_file_state_input.read_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_file_state",
+      "godot_symbol": "source_schematics_read_file_state_input.read_throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(Fi)",
+      "java_expr": "        Schematic s = read(new DataInputStream(file.read(1024)));",
+      "rule": "Whether the stream read throws IOException.",
+      "tests": [
+        "test_c08_schematics_read_file_registration",
+        "test_all_c08_schematics_read_file_input_evidence_is_exact",
+        "test_schematics_read_file_state",
+        "test_reference_graph_and_actual_c08_schematics_read_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadFileProof"
+    },
+    "source_schematics_read_file_state_input.io_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_file_state",
+      "godot_symbol": "source_schematics_read_file_state_input.io_message",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(Fi)",
+      "java_expr": "        Schematic s = read(new DataInputStream(file.read(1024)));",
+      "rule": "Verbatim IOException message.",
+      "tests": [
+        "test_c08_schematics_read_file_registration",
+        "test_all_c08_schematics_read_file_input_evidence_is_exact",
+        "test_schematics_read_file_state",
+        "test_reference_graph_and_actual_c08_schematics_read_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadFileProof"
+    },
+    "source_schematics_read_file_state_result.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_file_state",
+      "godot_symbol": "source_schematics_read_file_state_result.schematic",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(Fi)",
+      "java_expr": "        return s;",
+      "rule": "Read schematic descriptor, identity kept; empty on throw.",
+      "tests": [
+        "test_c08_schematics_read_file_registration",
+        "test_all_c08_schematics_read_file_input_evidence_is_exact",
+        "test_schematics_read_file_state",
+        "test_reference_graph_and_actual_c08_schematics_read_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadFileProof"
+    },
+    "source_schematics_read_file_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_file_state",
+      "godot_symbol": "source_schematics_read_file_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(Fi)",
+      "java_expr": "        Schematic s = read(new DataInputStream(file.read(1024)));",
+      "rule": "file_read(1024) then read_stream descriptor ops.",
+      "tests": [
+        "test_c08_schematics_read_file_registration",
+        "test_all_c08_schematics_read_file_input_evidence_is_exact",
+        "test_schematics_read_file_state",
+        "test_reference_graph_and_actual_c08_schematics_read_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadFileProof"
+    },
+    "source_schematics_read_file_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_file_state",
+      "godot_symbol": "source_schematics_read_file_state_result.throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(Fi)",
+      "java_expr": "    public static Schematic read(Fi file) throws IOException{",
+      "rule": "True when the stream read throws.",
+      "tests": [
+        "test_c08_schematics_read_file_registration",
+        "test_all_c08_schematics_read_file_input_evidence_is_exact",
+        "test_schematics_read_file_state",
+        "test_reference_graph_and_actual_c08_schematics_read_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadFileProof"
+    },
+    "source_schematics_read_file_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_file_state",
+      "godot_symbol": "source_schematics_read_file_state_result.message",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(Fi)",
+      "java_expr": "    public static Schematic read(Fi file) throws IOException{",
+      "rule": "Verbatim IOException message, or empty.",
+      "tests": [
+        "test_c08_schematics_read_file_registration",
+        "test_all_c08_schematics_read_file_input_evidence_is_exact",
+        "test_schematics_read_file_state",
+        "test_reference_graph_and_actual_c08_schematics_read_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadFileProof"
+    },
+    "source_schematics_read_file_state_result.name_set": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_file_state",
+      "godot_symbol": "source_schematics_read_file_state_result.name_set",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(Fi)",
+      "java_expr": "            s.tags.put(\"name\", file.nameWithoutExtension());",
+      "rule": "True when the name tag was filled from the file name.",
+      "tests": [
+        "test_c08_schematics_read_file_registration",
+        "test_all_c08_schematics_read_file_input_evidence_is_exact",
+        "test_schematics_read_file_state",
+        "test_reference_graph_and_actual_c08_schematics_read_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadFileProof"
+    },
+    "source_schematics_read_file_state_result.name_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_file_state",
+      "godot_symbol": "source_schematics_read_file_state_result.name_evaluated",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(Fi)",
+      "java_expr": "        if(!s.tags.containsKey(\"name\")){",
+      "rule": "True only when nameWithoutExtension was evaluated.",
+      "tests": [
+        "test_c08_schematics_read_file_registration",
+        "test_all_c08_schematics_read_file_input_evidence_is_exact",
+        "test_schematics_read_file_state",
+        "test_reference_graph_and_actual_c08_schematics_read_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadFileProof"
+    },
+    "source_schematics_read_file_state_result.file_set": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_file_state",
+      "godot_symbol": "source_schematics_read_file_state_result.file_set",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(Fi)",
+      "java_expr": "        s.file = file;",
+      "rule": "True when s.file was assigned.",
+      "tests": [
+        "test_c08_schematics_read_file_registration",
+        "test_all_c08_schematics_read_file_input_evidence_is_exact",
+        "test_schematics_read_file_state",
+        "test_reference_graph_and_actual_c08_schematics_read_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadFileProof"
     }
   },
   "version": 1

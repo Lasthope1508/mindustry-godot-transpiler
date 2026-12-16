@@ -150515,6 +150515,109 @@
       ],
       "runtime_proof": "/root/C08ModsDisplayDependencyImportStatusProof",
       "rule": "Source-backed Mods.displayDependencyImportStatus state from Mods.java."
+    },
+    "SourceSchematicState.source_schematics_place_loadout_state": {
+      "status": "active",
+      "source_slice": "N2825",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.placeLoadout(Schematic, int, int)",
+      "params": [
+        {
+          "name": "schem",
+          "type": "Variant",
+          "schema": "source_schematics_place_loadout_state_input.schem"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_schematics_place_loadout_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_schematics_place_loadout_state_input.y"
+        },
+        {
+          "name": "default_team",
+          "type": "Variant",
+          "schema": "source_schematics_place_loadout_state_input.default_team"
+        },
+        {
+          "name": "delegate_throws",
+          "type": "bool",
+          "schema": "source_schematics_place_loadout_state_input.delegate_throws"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_schematics_place_loadout_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_schematics_place_loadout_registration",
+        "test_all_c08_schematics_place_loadout_input_evidence_is_exact",
+        "test_schematics_place_loadout_state",
+        "test_reference_graph_and_actual_c08_schematics_place_loadout"
+      ],
+      "runtime_proof": "/root/C08SchematicsPlaceLoadoutProof",
+      "rule": "Source-backed Schematics.placeLoadout(Schematic, int, int) state."
+    },
+    "SourceSchematicState.source_schematics_read_file_state": {
+      "status": "active",
+      "source_slice": "N2825",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.read(Fi)",
+      "params": [
+        {
+          "name": "file",
+          "type": "Variant",
+          "schema": "source_schematics_read_file_state_input.file"
+        },
+        {
+          "name": "read_result",
+          "type": "Dictionary",
+          "schema": "source_schematics_read_file_state_input.read_result"
+        },
+        {
+          "name": "name_without_extension",
+          "type": "String",
+          "schema": "source_schematics_read_file_state_input.name_without_extension"
+        },
+        {
+          "name": "read_throws",
+          "type": "bool",
+          "schema": "source_schematics_read_file_state_input.read_throws"
+        },
+        {
+          "name": "io_message",
+          "type": "String",
+          "schema": "source_schematics_read_file_state_input.io_message"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "schematic",
+        "ops",
+        "throws",
+        "message",
+        "name_set",
+        "name_evaluated",
+        "file_set"
+      ],
+      "tests": [
+        "test_c08_schematics_read_file_registration",
+        "test_all_c08_schematics_read_file_input_evidence_is_exact",
+        "test_schematics_read_file_state",
+        "test_reference_graph_and_actual_c08_schematics_read_file"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadFileProof",
+      "rule": "Source-backed Schematics.read(Fi) state."
     }
   },
   "policy": {

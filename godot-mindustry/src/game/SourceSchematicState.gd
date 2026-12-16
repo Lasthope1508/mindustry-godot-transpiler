@@ -613,6 +613,19 @@ static func source_schematics_place_launch_loadout_state(x: int, y: int, last_lo
 	return {"ops": ops, "throws": false, "error": null}
 
 
+# Schematics.placeLoadout(Schematic, int, int)
+# (Schematics.java:459-461, N2825): pure delegate
+# to the team overload with the rules default team
+# descriptor; a delegate throw propagates verbatim
+# after the single op. After placeLaunchLoadout
+# (453), before readBase64 (526), Java order.
+static func source_schematics_place_loadout_state(schem: Variant, x: int, y: int, default_team: Variant, delegate_throws: bool, error: String) -> Dictionary:
+	var ops: Array = [["place_loadout", schem, x, y, default_team]]
+	if delegate_throws:
+		return {"ops": ops, "throws": true, "error": error}
+	return {"ops": ops, "throws": false, "error": null}
+
+
 # Schematics.readBase64 (N2762, Schematics.java:526-532):
 # GD trims then decodes Base64 itself; read result
 # descriptor by identity; IO throw wraps as above.
@@ -624,6 +637,27 @@ static func source_schematics_read_base64_state(schematic: String, read_result: 
 	if read_throws:
 		return {"schematic": {}, "decoded_bytes": decoded_bytes, "throws": true, "message": "java.lang.RuntimeException: " + io_message}
 	return {"schematic": read_result, "decoded_bytes": decoded_bytes, "throws": false, "message": ""}
+
+
+# Schematics.read(Fi) (Schematics.java:534-541,
+# N2825): file.read(1024) stream descriptor feeds
+# the stream read; an existing name tag is never
+# overwritten and the file name is not evaluated
+# then; file assigned last, schematic identity
+# kept. A read throw mutates nothing. After
+# readBase64 (526), before write(Fi) (619).
+static func source_schematics_read_file_state(file: Variant, read_result: Dictionary, name_without_extension: String, read_throws: bool, io_message: String) -> Dictionary:
+	var ops: Array = [["file_read", file, 1024], ["read_stream"]]
+	if read_throws:
+		return {"schematic": {}, "ops": ops, "throws": true, "message": io_message, "name_set": false, "name_evaluated": false, "file_set": false}
+	var tags: Dictionary = read_result.get("tags", {})
+	var name_set: bool = false
+	if not tags.has("name"):
+		tags["name"] = name_without_extension
+		name_set = true
+	read_result["tags"] = tags
+	read_result["file"] = file
+	return {"schematic": read_result, "ops": ops, "throws": false, "message": "", "name_set": name_set, "name_evaluated": name_set, "file_set": true}
 
 
 # Schematics.write(Schematic, Fi)
