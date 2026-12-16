@@ -564,6 +564,14 @@ static func source_tantros_planet_generator_get_size_scl_state() -> Dictionary:
 static func source_tantros_planet_generator_add_weather_state(sector: Variant, rules: Variant) -> Dictionary:
 	return {"ops": [], "sector": sector, "rules": rules}
 
+# BasicGenerator.generate(Tiles, WorldParams)
+# (N2804, BasicGenerator.java:32-38): assigns
+# tiles/width/height, then the protected
+# generate() hook; params unread. Before
+# generate() empty hook (40) in Java order.
+static func source_basic_generator_generate_tiles_state(tiles_width: int, tiles_height: int, _params: Variant) -> Dictionary:
+	return {"width": tiles_width, "height": tiles_height, "ops": [["generate"]]}
+
 # BasicGenerator.generate() (N2794,
 # BasicGenerator.java:40-42): empty
 # protected hook. Zero-param, ops fresh
@@ -665,6 +673,74 @@ static func source_basic_generator_ore_state(width: int, height: int, ore: Array
 					out_ore[idx] = dest
 	return {"ore": out_ore, "visited": visited, "noise_second_evaluated": second_evaluated}
 
+# BasicGenerator.oreAround(Block, Block, int,
+# float, float) (N2804, BasicGenerator.java:
+# 107-129): air+surface gate short-circuits the
+# precomputed noise; wall search within
+# radius + 0.001 strict; setOverlay on found.
+# Radius 0 can never find (centre is air).
+static func source_basic_generator_ore_around_state(width: int, height: int, block: Array, has_surface: Array, overlay: Array, ore: String, _ore_id: int, wall: String, air_block: String, radius: int, _scl: float, thresh: float, noise: Array) -> Dictionary:
+	var out_overlay: Array = overlay.duplicate()
+	var visited: Array = []
+	var noise_evaluated: int = 0
+	var rad: float = float(radius) + 0.001
+	for x in range(width) if width > 0 else []:
+		for y in range(height) if height > 0 else []:
+			visited.append([x, y])
+			var idx: int = y * width + x
+			if block[idx] != air_block or not has_surface[idx]:
+				continue
+			noise_evaluated += 1
+			if float(noise[idx]) <= thresh:
+				continue
+			var found: bool = false
+			if radius >= 0:
+				for dx in range(x - radius, x + radius + 1):
+					for dy in range(y - radius, y + radius + 1):
+						if float((dx - x) * (dx - x) + (dy - y) * (dy - y)) < rad * rad and dx >= 0 and dy >= 0 and dx < width and dy < height and block[dy * width + dx] == wall:
+							found = true
+							break
+					if found:
+						break
+			if found:
+				out_overlay[idx] = ore
+	return {"overlay": out_overlay, "visited": visited, "noise_evaluated": noise_evaluated}
+
+# BasicGenerator.wallOre(Block, Block, float,
+# float) (N2804, BasicGenerator.java:131-153):
+# d8 empty-neighbour scan reads live tiles
+# (earlier writes visible); noise evaluated
+# before the src identity check; dest goes to
+# overlay or block by dest.isOverlay().
+static func source_basic_generator_wall_ore_state(width: int, height: int, block: Array, ore: Array, src: String, dest: String, dest_is_overlay: bool, _scl: float, thresh: float, noise: Array, air_block: String) -> Dictionary:
+	var out_block: Array = block.duplicate()
+	var out_ore: Array = ore.duplicate()
+	var visited: Array = []
+	var noise_evaluated: int = 0
+	var d8: Array = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]]
+	for x in range(width) if width > 0 else []:
+		for y in range(height) if height > 0 else []:
+			visited.append([x, y])
+			var idx: int = y * width + x
+			if out_block[idx] == air_block:
+				continue
+			var empty: bool = false
+			for d in range(8):
+				var nx: int = x + d8[d][0]
+				var ny: int = y + d8[d][1]
+				if nx >= 0 and ny >= 0 and nx < width and ny < height and out_block[ny * width + nx] == air_block:
+					empty = true
+					break
+			if not empty:
+				continue
+			noise_evaluated += 1
+			if float(noise[idx]) > thresh and out_block[idx] == src:
+				if dest_is_overlay:
+					out_ore[idx] = dest
+				else:
+					out_block[idx] = dest
+	return {"block": out_block, "ore": out_ore, "visited": visited, "noise_evaluated": noise_evaluated}
+
 # BasicGenerator.cliffs() (N2717, BasicGenerator.java:155-176):
 # row-major grid frame; pass 1 turns static tiles with a
 # non-static d8 neighbour into cliff and writes the signed
@@ -718,6 +794,25 @@ static func source_basic_generator_terrain_state(width: int, height: int, block:
 				out_block[idx] = dst
 	return {"block": out_block, "rocks": rocks_out, "visited": visited}
 
+# BasicGenerator.noise(Block, Block, int,
+# float, float, float) (N2804,
+# BasicGenerator.java:198-208): strict
+# threshold sets floor always, block only
+# when the live block is solid.
+static func source_basic_generator_noise_block_state(width: int, height: int, floor: Array, block: Array, floor_token: String, block_token: String, _octaves: int, _falloff: float, _scl: float, threshold: float, noise: Array, block_solid: Array) -> Dictionary:
+	var out_floor: Array = floor.duplicate()
+	var out_block: Array = block.duplicate()
+	var visited: Array = []
+	for x in range(width) if width > 0 else []:
+		for y in range(height) if height > 0 else []:
+			visited.append([x, y])
+			var idx: int = y * width + x
+			if float(noise[idx]) > threshold:
+				out_floor[idx] = floor_token
+				if block_solid[idx]:
+					out_block[idx] = block_token
+	return {"floor": out_floor, "block": out_block, "visited": visited}
+
 # BasicGenerator.overlay(Block, Block, float,
 # int, float, float, float) (N2786,
 # BasicGenerator.java:210-216): noise, then
@@ -745,6 +840,59 @@ static func source_basic_generator_overlay_state(width: int, height: int, ore: A
 # each (274) in Java order.
 static func source_basic_generator_tech_state() -> Dictionary:
 	return {"ops": [["tech", "dark-panel-3", "dark-panel-4", "dark-metal"]]}
+
+# BasicGenerator.tech(Block, Block, Block)
+# (N2804, BasicGenerator.java:222-242):
+# 20-tile section borders gated by strict
+# section noise 0.63/0.6; floor chance leg,
+# dst > 12 from section centre picks floor2;
+# wall chance short-circuited by block.solid.
+static func source_basic_generator_tech_blocks_state(width: int, height: int, floor: Array, block: Array, has_surface: Array, floor1: String, floor2: String, wall: String, block_solid: Array, noise_first: Array, noise_second: Array, chance_floor: Array, chance_wall: Array) -> Dictionary:
+	var out_floor: Array = floor.duplicate()
+	var out_block: Array = block.duplicate()
+	var visited: Array = []
+	var chance_floor_evaluated: int = 0
+	var chance_wall_evaluated: int = 0
+	for x in range(width) if width > 0 else []:
+		for y in range(height) if height > 0 else []:
+			visited.append([x, y])
+			var idx: int = y * width + x
+			if not has_surface[idx]:
+				continue
+			var mx: int = x % 20
+			var my: int = y % 20
+			if float(noise_first[idx]) > 0.63 and float(noise_second[idx]) > 0.6 and (mx == 0 or my == 0 or mx == 19 or my == 19):
+				chance_floor_evaluated += 1
+				if chance_floor[idx]:
+					out_floor[idx] = floor1
+					if sqrt(float((mx - 10) * (mx - 10) + (my - 10) * (my - 10))) > 12.0:
+						out_floor[idx] = floor2
+				if block_solid[idx]:
+					chance_wall_evaluated += 1
+					if chance_wall[idx]:
+						out_block[idx] = wall
+	return {"floor": out_floor, "block": out_block, "visited": visited, "chance_floor_evaluated": chance_floor_evaluated, "chance_wall_evaluated": chance_wall_evaluated}
+
+# BasicGenerator.distort(float, float) (N2804,
+# BasicGenerator.java:244-261): snapshot ids,
+# source coords from precomputed noise minus
+# mag/2, (int) cast truncates (NaN to 0),
+# clamp to grid, write-back after full scan.
+static func source_basic_generator_distort_state(width: int, height: int, block_id: Array, floor_id: Array, _scl: float, mag: float, noise_cx: Array, noise_cy: Array) -> Dictionary:
+	var out_block: Array = block_id.duplicate()
+	var out_floor: Array = floor_id.duplicate()
+	var visited: Array = []
+	for x in range(width) if width > 0 else []:
+		for y in range(height) if height > 0 else []:
+			visited.append([x, y])
+			var idx: int = y * width + x
+			var cx: float = float(x) + float(noise_cx[idx]) - mag / 2.0
+			var cy: float = float(y) + float(noise_cy[idx]) - mag / 2.0
+			var sx: int = clampi(0 if is_nan(cx) else int(cx), 0, width - 1)
+			var sy: int = clampi(0 if is_nan(cy) else int(cy), 0, height - 1)
+			out_block[idx] = block_id[sy * width + sx]
+			out_floor[idx] = floor_id[sy * width + sx]
+	return {"block_id": out_block, "floor_id": out_floor, "visited": visited}
 
 # BasicGenerator.scatter(Block, Block, float)
 # (N2786, BasicGenerator.java:263-272): chance

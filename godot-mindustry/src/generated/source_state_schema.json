@@ -366380,6 +366380,924 @@
       },
       "runtime_proof": "/root/C08MapRulesWithRulesProof",
       "rule": "Source-backed Map.rules(Rules) state."
+    },
+    "source_basic_generator_generate_tiles_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_generate_tiles_state",
+      "source_slice": "N2804",
+      "keys": {
+        "tiles_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        this.width = tiles.width;",
+          "rule": "Tiles width copied into the width field.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_generate_tiles_state"
+          ]
+        },
+        "tiles_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        this.height = tiles.height;",
+          "rule": "Tiles height copied into the height field.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_generate_tiles_state"
+          ]
+        },
+        "params": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void generate(Tiles tiles, WorldParams params){",
+          "rule": "WorldParams descriptor; unread by this overload.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_generate_tiles_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorGenerateTilesProof",
+      "rule": "Source-backed BasicGenerator.generate(Tiles, WorldParams) state."
+    },
+    "source_basic_generator_generate_tiles_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_generate_tiles_state",
+      "source_slice": "N2804",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        this.width = tiles.width;",
+          "rule": "The width field after assignment.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_generate_tiles_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        this.height = tiles.height;",
+          "rule": "The height field after assignment.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_generate_tiles_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        generate();",
+          "rule": "Descriptor ops: the protected generate() hook call.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_generate_tiles_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorGenerateTilesProof",
+      "rule": "Source-backed BasicGenerator.generate(Tiles, WorldParams) state."
+    },
+    "source_basic_generator_ore_around_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_ore_around_state",
+      "source_slice": "N2804",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void oreAround(Block ore, Block wall, int radius, float scl, float thresh){",
+          "rule": "Grid width descriptor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_ore_around_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void oreAround(Block ore, Block wall, int radius, float scl, float thresh){",
+          "rule": "Grid height descriptor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_ore_around_state"
+          ]
+        },
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(tile.block() == Blocks.air && tile.floor().hasSurface() && noise(x, y + ore.id*999, scl, 1f) > thresh){",
+          "rule": "Per-tile block tokens, idx = y*width+x.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_ore_around_state"
+          ]
+        },
+        "has_surface": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(tile.block() == Blocks.air && tile.floor().hasSurface() && noise(x, y + ore.id*999, scl, 1f) > thresh){",
+          "rule": "Per-tile floor hasSurface flags.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_ore_around_state"
+          ]
+        },
+        "overlay": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                    tile.setOverlay(ore);",
+          "rule": "Per-tile overlay tokens before the pass.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_ore_around_state"
+          ]
+        },
+        "ore": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                    tile.setOverlay(ore);",
+          "rule": "The ore overlay token.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_ore_around_state"
+          ]
+        },
+        "ore_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(tile.block() == Blocks.air && tile.floor().hasSurface() && noise(x, y + ore.id*999, scl, 1f) > thresh){",
+          "rule": "ore.id feeding the noise y offset (precomputed noise).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_ore_around_state"
+          ]
+        },
+        "wall": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                        if(Mathf.within(dx, dy, x, y, radius + 0.001f) && tiles.in(dx, dy) && tiles.get(dx, dy).block() == wall){",
+          "rule": "The wall block token searched around each tile.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_ore_around_state"
+          ]
+        },
+        "air_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(tile.block() == Blocks.air && tile.floor().hasSurface() && noise(x, y + ore.id*999, scl, 1f) > thresh){",
+          "rule": "Blocks.air token.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_ore_around_state"
+          ]
+        },
+        "radius": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                        if(Mathf.within(dx, dy, x, y, radius + 0.001f) && tiles.in(dx, dy) && tiles.get(dx, dy).block() == wall){",
+          "rule": "Search radius; within uses radius + 0.001 strict.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_ore_around_state"
+          ]
+        },
+        "scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(tile.block() == Blocks.air && tile.floor().hasSurface() && noise(x, y + ore.id*999, scl, 1f) > thresh){",
+          "rule": "Noise scale (noise precomputed).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_ore_around_state"
+          ]
+        },
+        "thresh": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(tile.block() == Blocks.air && tile.floor().hasSurface() && noise(x, y + ore.id*999, scl, 1f) > thresh){",
+          "rule": "Strict noise threshold.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_ore_around_state"
+          ]
+        },
+        "noise": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(tile.block() == Blocks.air && tile.floor().hasSurface() && noise(x, y + ore.id*999, scl, 1f) > thresh){",
+          "rule": "Precomputed noise(x, y + ore.id*999, scl, 1) per tile.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_ore_around_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorOreAroundProof",
+      "rule": "Source-backed BasicGenerator.oreAround(Block, Block, int, float, float) state."
+    },
+    "source_basic_generator_ore_around_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_ore_around_state",
+      "source_slice": "N2804",
+      "keys": {
+        "overlay": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                    tile.setOverlay(ore);",
+          "rule": "Overlay tokens after setOverlay calls.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_ore_around_state"
+          ]
+        },
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void oreAround(Block ore, Block wall, int radius, float scl, float thresh){",
+          "rule": "Tile coordinates in iteration order.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_ore_around_state"
+          ]
+        },
+        "noise_evaluated": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(tile.block() == Blocks.air && tile.floor().hasSurface() && noise(x, y + ore.id*999, scl, 1f) > thresh){",
+          "rule": "How often the noise leg was reached (short-circuit pin).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_ore_around_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorOreAroundProof",
+      "rule": "Source-backed BasicGenerator.oreAround(Block, Block, int, float, float) state."
+    },
+    "source_basic_generator_wall_ore_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_wall_ore_state",
+      "source_slice": "N2804",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void wallOre(Block src, Block dest, float scl, float thresh){",
+          "rule": "Grid width descriptor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_wall_ore_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void wallOre(Block src, Block dest, float scl, float thresh){",
+          "rule": "Grid height descriptor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_wall_ore_state"
+          ]
+        },
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(empty && noise(x + 78, y, 4, 0.7f, scl, 1f) > thresh && block == src){",
+          "rule": "Per-tile block tokens, idx = y*width+x; neighbour reads are live.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_wall_ore_state"
+          ]
+        },
+        "ore": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        boolean overlay = dest.isOverlay();",
+          "rule": "Per-tile overlay tokens before the pass.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_wall_ore_state"
+          ]
+        },
+        "src": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(empty && noise(x + 78, y, 4, 0.7f, scl, 1f) > thresh && block == src){",
+          "rule": "Source block token.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_wall_ore_state"
+          ]
+        },
+        "dest": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        boolean overlay = dest.isOverlay();",
+          "rule": "Destination block/overlay token.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_wall_ore_state"
+          ]
+        },
+        "dest_is_overlay": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        boolean overlay = dest.isOverlay();",
+          "rule": "dest.isOverlay() precomputed.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_wall_ore_state"
+          ]
+        },
+        "scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(empty && noise(x + 78, y, 4, 0.7f, scl, 1f) > thresh && block == src){",
+          "rule": "Noise scale (noise precomputed).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_wall_ore_state"
+          ]
+        },
+        "thresh": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(empty && noise(x + 78, y, 4, 0.7f, scl, 1f) > thresh && block == src){",
+          "rule": "Strict noise threshold.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_wall_ore_state"
+          ]
+        },
+        "noise": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(empty && noise(x + 78, y, 4, 0.7f, scl, 1f) > thresh && block == src){",
+          "rule": "Precomputed noise(x + 78, y, 4, 0.7, scl, 1) per tile.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_wall_ore_state"
+          ]
+        },
+        "air_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                for(Point2 p : Geometry.d8){",
+          "rule": "Blocks.air token for the empty-neighbour scan.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_wall_ore_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorWallOreProof",
+      "rule": "Source-backed BasicGenerator.wallOre(Block, Block, float, float) state."
+    },
+    "source_basic_generator_wall_ore_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_wall_ore_state",
+      "source_slice": "N2804",
+      "keys": {
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(empty && noise(x + 78, y, 4, 0.7f, scl, 1f) > thresh && block == src){",
+          "rule": "Block tokens after the pass.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_wall_ore_state"
+          ]
+        },
+        "ore": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "        boolean overlay = dest.isOverlay();",
+          "rule": "Overlay tokens after the pass.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_wall_ore_state"
+          ]
+        },
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void wallOre(Block src, Block dest, float scl, float thresh){",
+          "rule": "Tile coordinates in pass order.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_wall_ore_state"
+          ]
+        },
+        "noise_evaluated": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(empty && noise(x + 78, y, 4, 0.7f, scl, 1f) > thresh && block == src){",
+          "rule": "How often the noise leg was reached (before the src check).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_wall_ore_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorWallOreProof",
+      "rule": "Source-backed BasicGenerator.wallOre(Block, Block, float, float) state."
+    },
+    "source_basic_generator_noise_block_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_noise_block_state",
+      "source_slice": "N2804",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void noise(Block floor, Block block, int octaves, float falloff, float scl, float threshold){",
+          "rule": "Grid width descriptor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_noise_block_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void noise(Block floor, Block block, int octaves, float falloff, float scl, float threshold){",
+          "rule": "Grid height descriptor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_noise_block_state"
+          ]
+        },
+        "floor": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                this.floor = floor;",
+          "rule": "Per-tile floor tokens, idx = y*width+x.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_noise_block_state"
+          ]
+        },
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(tile.block().solid){",
+          "rule": "Per-tile block tokens.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_noise_block_state"
+          ]
+        },
+        "floor_token": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                this.floor = floor;",
+          "rule": "Floor token assigned above threshold.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_noise_block_state"
+          ]
+        },
+        "block_token": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(tile.block().solid){",
+          "rule": "Block token assigned when the live block is solid.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_noise_block_state"
+          ]
+        },
+        "octaves": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(noise(octaves, falloff, scl, x, y) > threshold){",
+          "rule": "Noise octaves (noise precomputed).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_noise_block_state"
+          ]
+        },
+        "falloff": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(noise(octaves, falloff, scl, x, y) > threshold){",
+          "rule": "Noise falloff (noise precomputed).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_noise_block_state"
+          ]
+        },
+        "scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(noise(octaves, falloff, scl, x, y) > threshold){",
+          "rule": "Noise scale (noise precomputed).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_noise_block_state"
+          ]
+        },
+        "threshold": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(noise(octaves, falloff, scl, x, y) > threshold){",
+          "rule": "Strict noise threshold.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_noise_block_state"
+          ]
+        },
+        "noise": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(noise(octaves, falloff, scl, x, y) > threshold){",
+          "rule": "Precomputed noise(octaves, falloff, scl, x, y) per tile.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_noise_block_state"
+          ]
+        },
+        "block_solid": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(tile.block().solid){",
+          "rule": "Per-tile tile.block().solid flags.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_noise_block_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorNoiseBlockProof",
+      "rule": "Source-backed BasicGenerator.noise(Block, Block, int, float, float, float) state."
+    },
+    "source_basic_generator_noise_block_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_noise_block_state",
+      "source_slice": "N2804",
+      "keys": {
+        "floor": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                this.floor = floor;",
+          "rule": "Floor tokens after the pass.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_noise_block_state"
+          ]
+        },
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(tile.block().solid){",
+          "rule": "Block tokens after the pass.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_noise_block_state"
+          ]
+        },
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void noise(Block floor, Block block, int octaves, float falloff, float scl, float threshold){",
+          "rule": "Tile coordinates in pass order.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_noise_block_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorNoiseBlockProof",
+      "rule": "Source-backed BasicGenerator.noise(Block, Block, int, float, float, float) state."
+    },
+    "source_basic_generator_tech_blocks_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state",
+      "source_slice": "N2804",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void tech(Block floor1, Block floor2, Block wall){",
+          "rule": "Grid width descriptor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void tech(Block floor1, Block floor2, Block wall){",
+          "rule": "Grid height descriptor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state"
+          ]
+        },
+        "floor": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                    if(Mathf.dst(mx, my, secSize/2, secSize/2) > secSize/2f + 2){",
+          "rule": "Per-tile floor tokens, idx = y*width+x.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state"
+          ]
+        },
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(block.solid && rand.chance(0.7)){",
+          "rule": "Per-tile block tokens.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state"
+          ]
+        },
+        "has_surface": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void tech(Block floor1, Block floor2, Block wall){",
+          "rule": "Per-tile floor hasSurface flags (early return).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state"
+          ]
+        },
+        "floor1": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                    if(Mathf.dst(mx, my, secSize/2, secSize/2) > secSize/2f + 2){",
+          "rule": "Inner panel floor token.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state"
+          ]
+        },
+        "floor2": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                    if(Mathf.dst(mx, my, secSize/2, secSize/2) > secSize/2f + 2){",
+          "rule": "Outer panel floor token beyond dst 12.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state"
+          ]
+        },
+        "wall": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(block.solid && rand.chance(0.7)){",
+          "rule": "Wall block token.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state"
+          ]
+        },
+        "block_solid": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(block.solid && rand.chance(0.7)){",
+          "rule": "Per-tile block.solid flags.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state"
+          ]
+        },
+        "noise_first": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(noise(sclx, scly, 0.2f, 1f) > 0.63f && noise(sclx, scly + 999, 200f, 1f) > 0.6f && (mx == 0 || my == 0 || mx == secSize - 1 || my == secSize - 1)){",
+          "rule": "Precomputed section noise(sclx, scly, 0.2, 1) per tile.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state"
+          ]
+        },
+        "noise_second": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            if(noise(sclx, scly, 0.2f, 1f) > 0.63f && noise(sclx, scly + 999, 200f, 1f) > 0.6f && (mx == 0 || my == 0 || mx == secSize - 1 || my == secSize - 1)){",
+          "rule": "Precomputed section noise(sclx, scly + 999, 200, 1) per tile.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state"
+          ]
+        },
+        "chance_floor": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void tech(Block floor1, Block floor2, Block wall){",
+          "rule": "Precomputed rand.chance(noise(x + 0x231523, y, 40, 1)) results.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state"
+          ]
+        },
+        "chance_wall": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(block.solid && rand.chance(0.7)){",
+          "rule": "Precomputed rand.chance(0.7) results.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorTechBlocksProof",
+      "rule": "Source-backed BasicGenerator.tech(Block, Block, Block) state."
+    },
+    "source_basic_generator_tech_blocks_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state",
+      "source_slice": "N2804",
+      "keys": {
+        "floor": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                    if(Mathf.dst(mx, my, secSize/2, secSize/2) > secSize/2f + 2){",
+          "rule": "Floor tokens after the pass.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state"
+          ]
+        },
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(block.solid && rand.chance(0.7)){",
+          "rule": "Block tokens after the pass.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state"
+          ]
+        },
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void tech(Block floor1, Block floor2, Block wall){",
+          "rule": "Tile coordinates in pass order.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state"
+          ]
+        },
+        "chance_floor_evaluated": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void tech(Block floor1, Block floor2, Block wall){",
+          "rule": "Tiles reaching the floor chance leg.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state"
+          ]
+        },
+        "chance_wall_evaluated": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "                if(block.solid && rand.chance(0.7)){",
+          "rule": "Tiles reaching rand.chance(0.7) (solid short-circuit pin).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_tech_blocks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorTechBlocksProof",
+      "rule": "Source-backed BasicGenerator.tech(Block, Block, Block) state."
+    },
+    "source_basic_generator_distort_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_distort_state",
+      "source_slice": "N2804",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void distort(float scl, float mag){",
+          "rule": "Grid width descriptor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_distort_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void distort(float scl, float mag){",
+          "rule": "Grid height descriptor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_distort_state"
+          ]
+        },
+        "block_id": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            Tile other = tiles.getn(Mathf.clamp((int)cx, 0, tiles.width-1), Mathf.clamp((int)cy, 0, tiles.height-1));",
+          "rule": "Per-tile block ids, idx = y*width+x.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_distort_state"
+          ]
+        },
+        "floor_id": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            tile.setFloor(Vars.content.block(floors[i]).asFloor());",
+          "rule": "Per-tile floor ids.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_distort_state"
+          ]
+        },
+        "scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            float cx = x + noise(x - 155f, y - 200f, scl, mag) - mag / 2f, cy = y + noise(x + 155f, y + 155f, scl, mag) - mag / 2f;",
+          "rule": "Noise scale (noise precomputed).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_distort_state"
+          ]
+        },
+        "mag": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            float cx = x + noise(x - 155f, y - 200f, scl, mag) - mag / 2f, cy = y + noise(x + 155f, y + 155f, scl, mag) - mag / 2f;",
+          "rule": "Noise magnitude; half subtracted after the noise leg.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_distort_state"
+          ]
+        },
+        "noise_cx": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            float cx = x + noise(x - 155f, y - 200f, scl, mag) - mag / 2f, cy = y + noise(x + 155f, y + 155f, scl, mag) - mag / 2f;",
+          "rule": "Precomputed noise(x - 155, y - 200, scl, mag) per tile.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_distort_state"
+          ]
+        },
+        "noise_cy": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            float cx = x + noise(x - 155f, y - 200f, scl, mag) - mag / 2f, cy = y + noise(x + 155f, y + 155f, scl, mag) - mag / 2f;",
+          "rule": "Precomputed noise(x + 155, y + 155, scl, mag) per tile.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_distort_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorDistortProof",
+      "rule": "Source-backed BasicGenerator.distort(float, float) state."
+    },
+    "source_basic_generator_distort_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_basic_generator_distort_state",
+      "source_slice": "N2804",
+      "keys": {
+        "block_id": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            Tile other = tiles.getn(Mathf.clamp((int)cx, 0, tiles.width-1), Mathf.clamp((int)cy, 0, tiles.height-1));",
+          "rule": "Block ids after the snapshot write-back.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_distort_state"
+          ]
+        },
+        "floor_id": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "            tile.setFloor(Vars.content.block(floors[i]).asFloor());",
+          "rule": "Floor ids after the snapshot write-back.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_distort_state"
+          ]
+        },
+        "visited": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+          "java_expr": "    public void distort(float scl, float mag){",
+          "rule": "Tile coordinates in each order.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_basic_generator_distort_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BasicGeneratorDistortProof",
+      "rule": "Source-backed BasicGenerator.distort(float, float) state."
     }
   },
   "version": 1
