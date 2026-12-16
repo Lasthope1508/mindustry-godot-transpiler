@@ -147256,6 +147256,263 @@
       ],
       "runtime_proof": "/root/C08ContentLoaderLoadColorsProof",
       "rule": "Source-backed ContentLoader.loadColors() state."
+    },
+    "SourceGameHeadlessState.source_control_load_async_state": {
+      "status": "active",
+      "source_slice": "N2813",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.loadAsync()",
+      "params": [
+        {
+          "name": "scale_marker_width",
+          "type": "float",
+          "schema": "source_control_load_async_state_input.scale_marker_width"
+        },
+        {
+          "name": "player_color_rgba",
+          "type": "int",
+          "schema": "source_control_load_async_state_input.player_color_rgba"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "draw_scl",
+        "defaults"
+      ],
+      "tests": [
+        "test_c08_control_load_async_registration",
+        "test_all_c08_control_load_async_input_evidence_is_exact",
+        "test_control_load_async_state",
+        "test_reference_graph_and_actual_c08_control_load_async"
+      ],
+      "runtime_proof": "/root/C08ControlLoadAsyncProof",
+      "rule": "Source-backed Control.loadAsync() state."
+    },
+    "SourceGameHeadlessState.source_control_create_player_state": {
+      "status": "active",
+      "source_slice": "N2813",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.createPlayer()",
+      "params": [
+        {
+          "name": "player_name",
+          "type": "String",
+          "schema": "source_control_create_player_state_input.player_name"
+        },
+        {
+          "name": "locale_setting",
+          "type": "String",
+          "schema": "source_control_create_player_state_input.locale_setting"
+        },
+        {
+          "name": "default_locale",
+          "type": "String",
+          "schema": "source_control_create_player_state_input.default_locale"
+        },
+        {
+          "name": "color_int",
+          "type": "int",
+          "schema": "source_control_create_player_state_input.color_int"
+        },
+        {
+          "name": "mobile",
+          "type": "bool",
+          "schema": "source_control_create_player_state_input.mobile"
+        },
+        {
+          "name": "is_game",
+          "type": "bool",
+          "schema": "source_control_create_player_state_input.is_game"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "player",
+        "input_kind",
+        "player_added"
+      ],
+      "tests": [
+        "test_c08_control_create_player_registration",
+        "test_all_c08_control_create_player_input_evidence_is_exact",
+        "test_control_create_player_state",
+        "test_reference_graph_and_actual_c08_control_create_player"
+      ],
+      "runtime_proof": "/root/C08ControlCreatePlayerProof",
+      "rule": "Source-backed Control.createPlayer() state."
+    },
+    "SourceGameLoopRuntimeState.source_logic_play_state": {
+      "status": "active",
+      "source_slice": "N2813",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "source_method": "Logic.play()",
+      "params": [
+        {
+          "name": "initial_wave_spacing",
+          "type": "float",
+          "schema": "source_logic_play_state_input.initial_wave_spacing"
+        },
+        {
+          "name": "wave_spacing",
+          "type": "float",
+          "schema": "source_logic_play_state_input.wave_spacing"
+        },
+        {
+          "name": "is_campaign",
+          "type": "bool",
+          "schema": "source_logic_play_state_input.is_campaign"
+        },
+        {
+          "name": "difficulty_wave_time_multiplier",
+          "type": "float",
+          "schema": "source_logic_play_state_input.difficulty_wave_time_multiplier"
+        },
+        {
+          "name": "allow_launch_loadout",
+          "type": "bool",
+          "schema": "source_logic_play_state_input.allow_launch_loadout"
+        },
+        {
+          "name": "preset_present",
+          "type": "bool",
+          "schema": "source_logic_play_state_input.preset_present"
+        },
+        {
+          "name": "preset_add_starting_items",
+          "type": "bool",
+          "schema": "source_logic_play_state_input.preset_add_starting_items"
+        },
+        {
+          "name": "loadout",
+          "type": "Array",
+          "schema": "source_logic_play_state_input.loadout"
+        },
+        {
+          "name": "teams",
+          "type": "Array",
+          "schema": "source_logic_play_state_input.teams"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "wavetime",
+        "starting_items_applied",
+        "allow_launch_checked",
+        "preset_checked",
+        "teams"
+      ],
+      "tests": [
+        "test_c08_logic_play_registration",
+        "test_all_c08_logic_play_input_evidence_is_exact",
+        "test_logic_play_state",
+        "test_reference_graph_and_actual_c08_logic_play"
+      ],
+      "runtime_proof": "/root/C08LogicPlayProof",
+      "rule": "Source-backed Logic.play() state."
+    },
+    "SourceGameLoopRuntimeState.source_logic_update_weather_state": {
+      "status": "active",
+      "source_slice": "N2813",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "source_method": "Logic.updateWeather()",
+      "params": [
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_logic_update_weather_state_input.entries"
+        },
+        {
+          "name": "delta",
+          "type": "float",
+          "schema": "source_logic_update_weather_state_input.delta"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "entries",
+        "removed",
+        "created"
+      ],
+      "tests": [
+        "test_c08_logic_update_weather_registration",
+        "test_all_c08_logic_update_weather_input_evidence_is_exact",
+        "test_logic_update_weather_state",
+        "test_reference_graph_and_actual_c08_logic_update_weather"
+      ],
+      "runtime_proof": "/root/C08LogicUpdateWeatherProof",
+      "rule": "Source-backed Logic.updateWeather() state."
+    },
+    "SourceGameLoopRuntimeState.source_logic_sector_capture_state": {
+      "status": "active",
+      "source_slice": "N2813",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "source_method": "Logic.sectorCapture()",
+      "params": [
+        {
+          "name": "sector",
+          "type": "Variant",
+          "schema": "source_logic_sector_capture_state_input.sector"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_logic_sector_capture_state_input.headless"
+        },
+        {
+          "name": "net_client",
+          "type": "bool",
+          "schema": "source_logic_sector_capture_state_input.net_client"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "waves",
+        "attack_mode",
+        "disable_world_processors",
+        "initial",
+        "was_captured",
+        "net_client_checked",
+        "saved"
+      ],
+      "tests": [
+        "test_c08_logic_sector_capture_registration",
+        "test_all_c08_logic_sector_capture_input_evidence_is_exact",
+        "test_logic_sector_capture_state",
+        "test_reference_graph_and_actual_c08_logic_sector_capture"
+      ],
+      "runtime_proof": "/root/C08LogicSectorCaptureProof",
+      "rule": "Source-backed Logic.sectorCapture() state."
+    },
+    "SourceGameLoopRuntimeState.source_logic_update_entities_state": {
+      "status": "active",
+      "source_slice": "N2813",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "source_method": "Logic.updateEntities()",
+      "params": [
+        {
+          "name": "timestep",
+          "type": "int",
+          "schema": "source_logic_update_entities_state_input.timestep"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "build_mode",
+        "timestep"
+      ],
+      "tests": [
+        "test_c08_logic_update_entities_registration",
+        "test_all_c08_logic_update_entities_input_evidence_is_exact",
+        "test_logic_update_entities_state",
+        "test_reference_graph_and_actual_c08_logic_update_entities"
+      ],
+      "runtime_proof": "/root/C08LogicUpdateEntitiesProof",
+      "rule": "Source-backed Logic.updateEntities() state."
     }
   },
   "policy": {

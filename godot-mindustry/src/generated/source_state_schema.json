@@ -373812,6 +373812,624 @@
       },
       "runtime_proof": "/root/C08ContentLoaderLoadColorsProof",
       "rule": "Source-backed ContentLoader.loadColors() state."
+    },
+    "source_control_load_async_state_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_load_async_state",
+      "source_slice": "N2813",
+      "keys": {
+        "scale_marker_width": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void loadAsync(){",
+          "rule": "Precomputed descriptor for scale_marker_width.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_load_async_state"
+          ]
+        },
+        "player_color_rgba": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        Draw.scl = 1f / Core.atlas.find(\"scale_marker\").width;",
+          "rule": "Precomputed descriptor for player_color_rgba.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_load_async_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlLoadAsyncProof",
+      "rule": "Source-backed Control.loadAsync() state."
+    },
+    "source_control_load_async_state_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_load_async_state",
+      "source_slice": "N2813",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void loadAsync(){",
+          "rule": "Precomputed descriptor for ops.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_load_async_state"
+          ]
+        },
+        "draw_scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        Draw.scl = 1f / Core.atlas.find(\"scale_marker\").width;",
+          "rule": "Precomputed descriptor for draw_scl.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_load_async_state"
+          ]
+        },
+        "defaults": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        Core.input.setCatch(KeyCode.back, true);",
+          "rule": "Precomputed descriptor for defaults.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_load_async_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlLoadAsyncProof",
+      "rule": "Source-backed Control.loadAsync() state."
+    },
+    "source_control_create_player_state_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_create_player_state",
+      "source_slice": "N2813",
+      "keys": {
+        "player_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    void createPlayer(){",
+          "rule": "Precomputed descriptor for player_name.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_create_player_state"
+          ]
+        },
+        "locale_setting": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        player = Player.create();",
+          "rule": "Precomputed descriptor for locale_setting.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_create_player_state"
+          ]
+        },
+        "default_locale": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        player.name = Core.settings.getString(\"name\");",
+          "rule": "Precomputed descriptor for default_locale.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_create_player_state"
+          ]
+        },
+        "color_int": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        String locale = Core.settings.getString(\"locale\");",
+          "rule": "Precomputed descriptor for color_int.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_create_player_state"
+          ]
+        },
+        "mobile": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        player.locale = locale;",
+          "rule": "Precomputed descriptor for mobile.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_create_player_state"
+          ]
+        },
+        "is_game": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        player.color.set(Core.settings.getInt(\"color-0\"));",
+          "rule": "Precomputed descriptor for is_game.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_create_player_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlCreatePlayerProof",
+      "rule": "Source-backed Control.createPlayer() state."
+    },
+    "source_control_create_player_state_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_create_player_state",
+      "source_slice": "N2813",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    void createPlayer(){",
+          "rule": "Precomputed descriptor for ops.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_create_player_state"
+          ]
+        },
+        "player": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        player = Player.create();",
+          "rule": "Precomputed descriptor for player.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_create_player_state"
+          ]
+        },
+        "input_kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        player.name = Core.settings.getString(\"name\");",
+          "rule": "Precomputed descriptor for input_kind.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_create_player_state"
+          ]
+        },
+        "player_added": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        String locale = Core.settings.getString(\"locale\");",
+          "rule": "Precomputed descriptor for player_added.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_create_player_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlCreatePlayerProof",
+      "rule": "Source-backed Control.createPlayer() state."
+    },
+    "source_logic_play_state_input": {
+      "status": "active",
+      "owner": "SourceGameLoopRuntimeState.source_logic_play_state",
+      "source_slice": "N2813",
+      "keys": {
+        "initial_wave_spacing": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "    public void play(){",
+          "rule": "Precomputed descriptor for initial_wave_spacing.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_play_state"
+          ]
+        },
+        "wave_spacing": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        state.wavetime = (state.rules.initialWaveSpacing <= 0 ? state.rules.waveSpacing * 2 : state.rules.initialWaveSpacing) * (state.isCampaign() ? state.getPlanet().campaignRules.difficulty.waveTimeMultiplier : 1f);",
+          "rule": "Precomputed descriptor for wave_spacing.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_play_state"
+          ]
+        },
+        "is_campaign": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        state.stats = new GameStats();",
+          "rule": "Precomputed descriptor for is_campaign.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_play_state"
+          ]
+        },
+        "difficulty_wave_time_multiplier": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        Events.fire(new PlayEvent());",
+          "rule": "Precomputed descriptor for difficulty_wave_time_multiplier.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_play_state"
+          ]
+        },
+        "allow_launch_loadout": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        if(!state.isCampaign() || !state.rules.sector.planet.allowLaunchLoadout || (state.rules.sector.preset != null && state.rules.sector.preset.addStartingItems)){",
+          "rule": "Precomputed descriptor for allow_launch_loadout.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_play_state"
+          ]
+        },
+        "preset_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "            for(TeamData team : state.teams.getActive()){",
+          "rule": "Precomputed descriptor for preset_present.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_play_state"
+          ]
+        },
+        "preset_add_starting_items": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "                if(team.hasCore()){",
+          "rule": "Precomputed descriptor for preset_add_starting_items.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_play_state"
+          ]
+        },
+        "loadout": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "                    CoreBuild entity = team.core();",
+          "rule": "Precomputed descriptor for loadout.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_play_state"
+          ]
+        },
+        "teams": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "                    entity.items.clear();",
+          "rule": "Precomputed descriptor for teams.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_play_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicPlayProof",
+      "rule": "Source-backed Logic.play() state."
+    },
+    "source_logic_play_state_result": {
+      "status": "active",
+      "owner": "SourceGameLoopRuntimeState.source_logic_play_state",
+      "source_slice": "N2813",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "    public void play(){",
+          "rule": "Precomputed descriptor for ops.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_play_state"
+          ]
+        },
+        "wavetime": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        state.wavetime = (state.rules.initialWaveSpacing <= 0 ? state.rules.waveSpacing * 2 : state.rules.initialWaveSpacing) * (state.isCampaign() ? state.getPlanet().campaignRules.difficulty.waveTimeMultiplier : 1f);",
+          "rule": "Precomputed descriptor for wavetime.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_play_state"
+          ]
+        },
+        "starting_items_applied": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        state.stats = new GameStats();",
+          "rule": "Precomputed descriptor for starting_items_applied.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_play_state"
+          ]
+        },
+        "allow_launch_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        Events.fire(new PlayEvent());",
+          "rule": "Precomputed descriptor for allow_launch_checked.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_play_state"
+          ]
+        },
+        "preset_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        if(!state.isCampaign() || !state.rules.sector.planet.allowLaunchLoadout || (state.rules.sector.preset != null && state.rules.sector.preset.addStartingItems)){",
+          "rule": "Precomputed descriptor for preset_checked.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_play_state"
+          ]
+        },
+        "teams": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "            for(TeamData team : state.teams.getActive()){",
+          "rule": "Precomputed descriptor for teams.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_play_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicPlayProof",
+      "rule": "Source-backed Logic.play() state."
+    },
+    "source_logic_update_weather_state_input": {
+      "status": "active",
+      "owner": "SourceGameLoopRuntimeState.source_logic_update_weather_state",
+      "source_slice": "N2813",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "    protected void updateWeather(){",
+          "rule": "Precomputed descriptor for entries.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_update_weather_state"
+          ]
+        },
+        "delta": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        state.rules.weather.removeAll(w -> w.weather == null);",
+          "rule": "Precomputed descriptor for delta.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_update_weather_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicUpdateWeatherProof",
+      "rule": "Source-backed Logic.updateWeather() state."
+    },
+    "source_logic_update_weather_state_result": {
+      "status": "active",
+      "owner": "SourceGameLoopRuntimeState.source_logic_update_weather_state",
+      "source_slice": "N2813",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "    protected void updateWeather(){",
+          "rule": "Precomputed descriptor for ops.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_update_weather_state"
+          ]
+        },
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        state.rules.weather.removeAll(w -> w.weather == null);",
+          "rule": "Precomputed descriptor for entries.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_update_weather_state"
+          ]
+        },
+        "removed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        for(WeatherEntry entry : state.rules.weather){",
+          "rule": "Precomputed descriptor for removed.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_update_weather_state"
+          ]
+        },
+        "created": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "            entry.cooldown -= Time.delta;",
+          "rule": "Precomputed descriptor for created.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_update_weather_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicUpdateWeatherProof",
+      "rule": "Source-backed Logic.updateWeather() state."
+    },
+    "source_logic_sector_capture_state_input": {
+      "status": "active",
+      "owner": "SourceGameLoopRuntimeState.source_logic_sector_capture_state",
+      "source_slice": "N2813",
+      "keys": {
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "    public static void sectorCapture(){",
+          "rule": "Precomputed descriptor for sector.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_sector_capture_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        state.rules.waves = false;",
+          "rule": "Precomputed descriptor for headless.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_sector_capture_state"
+          ]
+        },
+        "net_client": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        if(state.rules.sector == null){",
+          "rule": "Precomputed descriptor for net_client.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_sector_capture_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicSectorCaptureProof",
+      "rule": "Source-backed Logic.sectorCapture() state."
+    },
+    "source_logic_sector_capture_state_result": {
+      "status": "active",
+      "owner": "SourceGameLoopRuntimeState.source_logic_sector_capture_state",
+      "source_slice": "N2813",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "    public static void sectorCapture(){",
+          "rule": "Precomputed descriptor for ops.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_sector_capture_state"
+          ]
+        },
+        "waves": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        state.rules.waves = false;",
+          "rule": "Precomputed descriptor for waves.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_sector_capture_state"
+          ]
+        },
+        "attack_mode": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        if(state.rules.sector == null){",
+          "rule": "Precomputed descriptor for attack_mode.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_sector_capture_state"
+          ]
+        },
+        "disable_world_processors": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "            state.rules.attackMode = false;",
+          "rule": "Precomputed descriptor for disable_world_processors.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_sector_capture_state"
+          ]
+        },
+        "initial": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        boolean initial = !state.rules.sector.info.wasCaptured;",
+          "rule": "Precomputed descriptor for initial.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_sector_capture_state"
+          ]
+        },
+        "was_captured": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        state.rules.sector.info.wasCaptured = true;",
+          "rule": "Precomputed descriptor for was_captured.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_sector_capture_state"
+          ]
+        },
+        "net_client_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        Events.fire(new SectorCaptureEvent(state.rules.sector, initial));",
+          "rule": "Precomputed descriptor for net_client_checked.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_sector_capture_state"
+          ]
+        },
+        "saved": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        state.rules.disableWorldProcessors = true;",
+          "rule": "Precomputed descriptor for saved.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_sector_capture_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicSectorCaptureProof",
+      "rule": "Source-backed Logic.sectorCapture() state."
+    },
+    "source_logic_update_entities_state_input": {
+      "status": "active",
+      "owner": "SourceGameLoopRuntimeState.source_logic_update_entities_state",
+      "source_slice": "N2813",
+      "keys": {
+        "timestep": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "    protected void updateEntities(){",
+          "rule": "Precomputed descriptor for timestep.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_update_entities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicUpdateEntitiesProof",
+      "rule": "Source-backed Logic.updateEntities() state."
+    },
+    "source_logic_update_entities_state_result": {
+      "status": "active",
+      "owner": "SourceGameLoopRuntimeState.source_logic_update_entities_state",
+      "source_slice": "N2813",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "    protected void updateEntities(){",
+          "rule": "Precomputed descriptor for ops.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_update_entities_state"
+          ]
+        },
+        "build_mode": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        int timestep = Core.settings.getInt(\"buildingtimestep\", 65);",
+          "rule": "Precomputed descriptor for build_mode.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_update_entities_state"
+          ]
+        },
+        "timestep": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Logic.java",
+          "java_expr": "        PerfCounter.entityUpdate.begin();",
+          "rule": "Precomputed descriptor for timestep.",
+          "used_by": [
+            "SourceGameLoopRuntimeState.source_logic_update_entities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicUpdateEntitiesProof",
+      "rule": "Source-backed Logic.updateEntities() state."
     }
   },
   "version": 1

@@ -220,6 +220,39 @@ static func source_game_loop_state_accessors_state(state_name: String, astate_na
 	result["state"] = state_name
 	return result
 
+# Logic.play() (Logic.java:269-297, N2813):
+# Frame: entity descriptor; rules scalars and
+# team/core/item descriptors precomputed;
+# wavetime ternary verbatim (initial <= 0 doubles
+# spacing, campaign scales by difficulty);
+# starting-items condition short-circuits in Java
+# order (allow/preset legs pinned); core items
+# cleared before capped loadout adds; every core
+# healed last regardless. Before reset (299).
+static func source_logic_play_state(initial_wave_spacing: float, wave_spacing: float, is_campaign: bool, difficulty_wave_time_multiplier: float, allow_launch_loadout: bool, preset_present: bool, preset_add_starting_items: bool, loadout: Array, teams: Array) -> Dictionary:
+	var wavetime := (wave_spacing * 2.0 if initial_wave_spacing <= 0.0 else initial_wave_spacing) * (difficulty_wave_time_multiplier if is_campaign else 1.0)
+	var ops: Array = [["state_set", "playing"], ["wavetime_set", wavetime], ["stats_new"], ["fire_play_event"]]
+	var allow_launch_checked := is_campaign
+	var preset_checked := is_campaign and allow_launch_loadout
+	var starting_items_applied := (not is_campaign) or (not allow_launch_loadout) or (preset_present and preset_add_starting_items)
+	var result_teams: Array = []
+	for team in teams:
+		var items: Dictionary = (team.get("items") as Dictionary).duplicate()
+		if starting_items_applied and team.get("has_core") == true:
+			items.clear()
+			ops.append(["core_items_clear", team.get("name")])
+			for stack in loadout:
+				var item := str(stack.get("item"))
+				var added: int = mini(int(stack.get("amount")), int(team.get("storage_capacity")) - int(items.get(item, 0)))
+				items[item] = int(items.get(item, 0)) + added
+				ops.append(["core_items_add", team.get("name"), item, added])
+		result_teams.append({"name": team.get("name"), "items": items, "healed_cores": []})
+	for i in teams.size():
+		for core in teams[i].get("cores"):
+			result_teams[i]["healed_cores"].append(core)
+			ops.append(["core_heal", core])
+	return {"ops": ops, "wavetime": wavetime, "starting_items_applied": starting_items_applied, "allow_launch_checked": allow_launch_checked, "preset_checked": preset_checked, "teams": result_teams}
+
 # Logic.reset() (Logic.java:299-313, N2772):
 # groups/time clear, ResetEvent, tiles 0x0, data
 # unload, prev-state capture, fresh GameState (menu),
@@ -229,6 +262,61 @@ static func source_logic_reset_state(prev_state: String) -> Dictionary:
 	var ops: Array = [["groups_clear"], ["time_clear"], ["fire_reset_event"], ["tiles", 0, 0], ["data_unload"], ["state_change", prev_state, "menu"], ["settings_manual_save"]]
 	return {"ops": ops, "prev_state": prev_state, "new_state": "menu", "tiles_width": 0, "tiles_height": 0, "manual_save": true}
 
+
+# Logic.updateWeather() (Logic.java:376-391,
+# N2813): Frame: entity descriptor; null-weather
+# entries removed first; cooldown decrements for
+# every survivor; create only when (cooldown < 0
+# strict or always) and not active; always means
+# infinite duration (cooldown becomes infinite);
+# Mathf.random values and direction precomputed.
+# Before sectorCapture (394).
+static func source_logic_update_weather_state(entries: Array, delta: float) -> Dictionary:
+	var ops: Array = []
+	var result: Array = []
+	var created: Array = []
+	var removed := 0
+	for entry in entries:
+		if entry.get("weather") == null:
+			removed += 1
+			ops.append(["weather_entry_remove_null"])
+			continue
+		var kept: Dictionary = (entry as Dictionary).duplicate()
+		var cooldown := float(entry.get("cooldown")) - delta
+		kept["cooldown"] = cooldown
+		if (cooldown < 0.0 or entry.get("always") == true) and entry.get("is_active") != true:
+			var duration := INF if entry.get("always") == true else float(entry.get("random_duration"))
+			kept["cooldown"] = duration + float(entry.get("random_frequency"))
+			created.append({"weather": entry.get("weather"), "intensity": entry.get("intensity"), "duration": duration, "dir_x": entry.get("random_dir_x"), "dir_y": entry.get("random_dir_y")})
+			ops.append(["create_weather", entry.get("weather"), entry.get("intensity"), duration, entry.get("random_dir_x"), entry.get("random_dir_y")])
+		result.append(kept)
+	return {"ops": ops, "entries": result, "removed": removed, "created": created}
+
+# Logic.sectorCapture() (Logic.java:394-423,
+# N2813): Frame: entity descriptor; waves off
+# unconditionally; null sector only disables
+# attack mode and returns (world processors and
+# objectives untouched); initial from prior
+# wasCaptured; event before attack-mode off;
+# save only when not headless and not client
+# (net leg short-circuits behind headless).
+# Before researched (443).
+static func source_logic_sector_capture_state(sector: Variant, headless: bool, net_client: bool) -> Dictionary:
+	var ops: Array = [["waves", false]]
+	if sector == null:
+		ops.append(["attack_mode", false])
+		return {"ops": ops, "waves": false, "attack_mode": false, "disable_world_processors": false, "initial": false, "was_captured": false, "net_client_checked": false, "saved": false}
+	var initial: bool = sector.get("was_captured") != true
+	ops.append(["was_captured_set", sector.get("name"), true])
+	ops.append(["fire_sector_capture_event", sector.get("name"), initial])
+	ops.append(["attack_mode", false])
+	ops.append(["disable_world_processors", true])
+	ops.append(["clear_objectives"])
+	var net_client_checked := not headless
+	var saved := (not headless) and (not net_client)
+	if saved:
+		ops.append(["save_sector", sector.get("name")])
+	return {"ops": ops, "waves": false, "attack_mode": false, "disable_world_processors": true, "initial": initial, "was_captured": true, "net_client_checked": net_client_checked, "saved": saved}
 
 # Logic.researched(Content) (Logic.java:443-452, N2730):
 # Frame: unlockedNowHost bool precomputed (twin
@@ -254,6 +342,24 @@ static func source_logic_dispose_state(net_server_present: bool) -> Dictionary:
 		ops.append(["admins_force_save"])
 	ops.append(["settings_manual_save"])
 	return {"ops": ops, "admins_saved": net_server_present}
+
+# Logic.updateEntities() (Logic.java:463-485,
+# N2813): Frame: settings timestep precomputed
+# (Java default 65); descriptor ops in exact
+# Java order incl. building perf begin twice
+# with no matching end; timestep > 60 strict
+# selects build update, else fixed update.
+static func source_logic_update_entities_state(timestep: int) -> Dictionary:
+	var ops: Array = [["perf_entity_begin"], ["groups_update_pooling"], ["bullet_update_physics"], ["unit_update_physics"], ["all_update"], ["perf_building_begin"]]
+	var build_mode := "update" if timestep > 60 else "fixed"
+	if timestep > 60:
+		ops.append(["build_update"])
+	else:
+		ops.append(["build_fixed_update", timestep])
+	ops.append(["perf_building_begin"])
+	ops.append(["bullet_collide"])
+	ops.append(["perf_entity_end"])
+	return {"ops": ops, "build_mode": build_mode, "timestep": timestep}
 
 static func ready(game: Object) -> void:
 	# Vars.headless (Vars.java:208-209) via DisplayServer

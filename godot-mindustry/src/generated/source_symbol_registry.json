@@ -324601,6 +324601,822 @@
         "test_reference_graph_and_actual_c08_content_loader_load_colors"
       ],
       "runtime_proof": "/root/C08ContentLoaderLoadColorsProof"
+    },
+    "source_control_load_async_state_input.scale_marker_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_load_async_state",
+      "godot_symbol": "source_control_load_async_state_input.scale_marker_width",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.loadAsync()",
+      "java_expr": "    public void loadAsync(){",
+      "rule": "Precomputed descriptor for scale_marker_width.",
+      "tests": [
+        "test_c08_control_load_async_registration",
+        "test_all_c08_control_load_async_input_evidence_is_exact",
+        "test_control_load_async_state",
+        "test_reference_graph_and_actual_c08_control_load_async"
+      ],
+      "runtime_proof": "/root/C08ControlLoadAsyncProof"
+    },
+    "source_control_load_async_state_input.player_color_rgba": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_load_async_state",
+      "godot_symbol": "source_control_load_async_state_input.player_color_rgba",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.loadAsync()",
+      "java_expr": "        Draw.scl = 1f / Core.atlas.find(\"scale_marker\").width;",
+      "rule": "Precomputed descriptor for player_color_rgba.",
+      "tests": [
+        "test_c08_control_load_async_registration",
+        "test_all_c08_control_load_async_input_evidence_is_exact",
+        "test_control_load_async_state",
+        "test_reference_graph_and_actual_c08_control_load_async"
+      ],
+      "runtime_proof": "/root/C08ControlLoadAsyncProof"
+    },
+    "source_control_load_async_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_load_async_state",
+      "godot_symbol": "source_control_load_async_state_result.ops",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.loadAsync()",
+      "java_expr": "    public void loadAsync(){",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_control_load_async_registration",
+        "test_all_c08_control_load_async_input_evidence_is_exact",
+        "test_control_load_async_state",
+        "test_reference_graph_and_actual_c08_control_load_async"
+      ],
+      "runtime_proof": "/root/C08ControlLoadAsyncProof"
+    },
+    "source_control_load_async_state_result.draw_scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_load_async_state",
+      "godot_symbol": "source_control_load_async_state_result.draw_scl",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.loadAsync()",
+      "java_expr": "        Draw.scl = 1f / Core.atlas.find(\"scale_marker\").width;",
+      "rule": "Precomputed descriptor for draw_scl.",
+      "tests": [
+        "test_c08_control_load_async_registration",
+        "test_all_c08_control_load_async_input_evidence_is_exact",
+        "test_control_load_async_state",
+        "test_reference_graph_and_actual_c08_control_load_async"
+      ],
+      "runtime_proof": "/root/C08ControlLoadAsyncProof"
+    },
+    "source_control_load_async_state_result.defaults": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_load_async_state",
+      "godot_symbol": "source_control_load_async_state_result.defaults",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.loadAsync()",
+      "java_expr": "        Core.input.setCatch(KeyCode.back, true);",
+      "rule": "Precomputed descriptor for defaults.",
+      "tests": [
+        "test_c08_control_load_async_registration",
+        "test_all_c08_control_load_async_input_evidence_is_exact",
+        "test_control_load_async_state",
+        "test_reference_graph_and_actual_c08_control_load_async"
+      ],
+      "runtime_proof": "/root/C08ControlLoadAsyncProof"
+    },
+    "source_control_create_player_state_input.player_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_create_player_state",
+      "godot_symbol": "source_control_create_player_state_input.player_name",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.createPlayer()",
+      "java_expr": "    void createPlayer(){",
+      "rule": "Precomputed descriptor for player_name.",
+      "tests": [
+        "test_c08_control_create_player_registration",
+        "test_all_c08_control_create_player_input_evidence_is_exact",
+        "test_control_create_player_state",
+        "test_reference_graph_and_actual_c08_control_create_player"
+      ],
+      "runtime_proof": "/root/C08ControlCreatePlayerProof"
+    },
+    "source_control_create_player_state_input.locale_setting": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_create_player_state",
+      "godot_symbol": "source_control_create_player_state_input.locale_setting",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.createPlayer()",
+      "java_expr": "        player = Player.create();",
+      "rule": "Precomputed descriptor for locale_setting.",
+      "tests": [
+        "test_c08_control_create_player_registration",
+        "test_all_c08_control_create_player_input_evidence_is_exact",
+        "test_control_create_player_state",
+        "test_reference_graph_and_actual_c08_control_create_player"
+      ],
+      "runtime_proof": "/root/C08ControlCreatePlayerProof"
+    },
+    "source_control_create_player_state_input.default_locale": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_create_player_state",
+      "godot_symbol": "source_control_create_player_state_input.default_locale",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.createPlayer()",
+      "java_expr": "        player.name = Core.settings.getString(\"name\");",
+      "rule": "Precomputed descriptor for default_locale.",
+      "tests": [
+        "test_c08_control_create_player_registration",
+        "test_all_c08_control_create_player_input_evidence_is_exact",
+        "test_control_create_player_state",
+        "test_reference_graph_and_actual_c08_control_create_player"
+      ],
+      "runtime_proof": "/root/C08ControlCreatePlayerProof"
+    },
+    "source_control_create_player_state_input.color_int": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_create_player_state",
+      "godot_symbol": "source_control_create_player_state_input.color_int",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.createPlayer()",
+      "java_expr": "        String locale = Core.settings.getString(\"locale\");",
+      "rule": "Precomputed descriptor for color_int.",
+      "tests": [
+        "test_c08_control_create_player_registration",
+        "test_all_c08_control_create_player_input_evidence_is_exact",
+        "test_control_create_player_state",
+        "test_reference_graph_and_actual_c08_control_create_player"
+      ],
+      "runtime_proof": "/root/C08ControlCreatePlayerProof"
+    },
+    "source_control_create_player_state_input.mobile": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_create_player_state",
+      "godot_symbol": "source_control_create_player_state_input.mobile",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.createPlayer()",
+      "java_expr": "        player.locale = locale;",
+      "rule": "Precomputed descriptor for mobile.",
+      "tests": [
+        "test_c08_control_create_player_registration",
+        "test_all_c08_control_create_player_input_evidence_is_exact",
+        "test_control_create_player_state",
+        "test_reference_graph_and_actual_c08_control_create_player"
+      ],
+      "runtime_proof": "/root/C08ControlCreatePlayerProof"
+    },
+    "source_control_create_player_state_input.is_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_create_player_state",
+      "godot_symbol": "source_control_create_player_state_input.is_game",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.createPlayer()",
+      "java_expr": "        player.color.set(Core.settings.getInt(\"color-0\"));",
+      "rule": "Precomputed descriptor for is_game.",
+      "tests": [
+        "test_c08_control_create_player_registration",
+        "test_all_c08_control_create_player_input_evidence_is_exact",
+        "test_control_create_player_state",
+        "test_reference_graph_and_actual_c08_control_create_player"
+      ],
+      "runtime_proof": "/root/C08ControlCreatePlayerProof"
+    },
+    "source_control_create_player_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_create_player_state",
+      "godot_symbol": "source_control_create_player_state_result.ops",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.createPlayer()",
+      "java_expr": "    void createPlayer(){",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_control_create_player_registration",
+        "test_all_c08_control_create_player_input_evidence_is_exact",
+        "test_control_create_player_state",
+        "test_reference_graph_and_actual_c08_control_create_player"
+      ],
+      "runtime_proof": "/root/C08ControlCreatePlayerProof"
+    },
+    "source_control_create_player_state_result.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_create_player_state",
+      "godot_symbol": "source_control_create_player_state_result.player",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.createPlayer()",
+      "java_expr": "        player = Player.create();",
+      "rule": "Precomputed descriptor for player.",
+      "tests": [
+        "test_c08_control_create_player_registration",
+        "test_all_c08_control_create_player_input_evidence_is_exact",
+        "test_control_create_player_state",
+        "test_reference_graph_and_actual_c08_control_create_player"
+      ],
+      "runtime_proof": "/root/C08ControlCreatePlayerProof"
+    },
+    "source_control_create_player_state_result.input_kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_create_player_state",
+      "godot_symbol": "source_control_create_player_state_result.input_kind",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.createPlayer()",
+      "java_expr": "        player.name = Core.settings.getString(\"name\");",
+      "rule": "Precomputed descriptor for input_kind.",
+      "tests": [
+        "test_c08_control_create_player_registration",
+        "test_all_c08_control_create_player_input_evidence_is_exact",
+        "test_control_create_player_state",
+        "test_reference_graph_and_actual_c08_control_create_player"
+      ],
+      "runtime_proof": "/root/C08ControlCreatePlayerProof"
+    },
+    "source_control_create_player_state_result.player_added": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_create_player_state",
+      "godot_symbol": "source_control_create_player_state_result.player_added",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.createPlayer()",
+      "java_expr": "        String locale = Core.settings.getString(\"locale\");",
+      "rule": "Precomputed descriptor for player_added.",
+      "tests": [
+        "test_c08_control_create_player_registration",
+        "test_all_c08_control_create_player_input_evidence_is_exact",
+        "test_control_create_player_state",
+        "test_reference_graph_and_actual_c08_control_create_player"
+      ],
+      "runtime_proof": "/root/C08ControlCreatePlayerProof"
+    },
+    "source_logic_play_state_input.initial_wave_spacing": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_play_state",
+      "godot_symbol": "source_logic_play_state_input.initial_wave_spacing",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.play()",
+      "java_expr": "    public void play(){",
+      "rule": "Precomputed descriptor for initial_wave_spacing.",
+      "tests": [
+        "test_c08_logic_play_registration",
+        "test_all_c08_logic_play_input_evidence_is_exact",
+        "test_logic_play_state",
+        "test_reference_graph_and_actual_c08_logic_play"
+      ],
+      "runtime_proof": "/root/C08LogicPlayProof"
+    },
+    "source_logic_play_state_input.wave_spacing": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_play_state",
+      "godot_symbol": "source_logic_play_state_input.wave_spacing",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.play()",
+      "java_expr": "        state.wavetime = (state.rules.initialWaveSpacing <= 0 ? state.rules.waveSpacing * 2 : state.rules.initialWaveSpacing) * (state.isCampaign() ? state.getPlanet().campaignRules.difficulty.waveTimeMultiplier : 1f);",
+      "rule": "Precomputed descriptor for wave_spacing.",
+      "tests": [
+        "test_c08_logic_play_registration",
+        "test_all_c08_logic_play_input_evidence_is_exact",
+        "test_logic_play_state",
+        "test_reference_graph_and_actual_c08_logic_play"
+      ],
+      "runtime_proof": "/root/C08LogicPlayProof"
+    },
+    "source_logic_play_state_input.is_campaign": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_play_state",
+      "godot_symbol": "source_logic_play_state_input.is_campaign",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.play()",
+      "java_expr": "        state.stats = new GameStats();",
+      "rule": "Precomputed descriptor for is_campaign.",
+      "tests": [
+        "test_c08_logic_play_registration",
+        "test_all_c08_logic_play_input_evidence_is_exact",
+        "test_logic_play_state",
+        "test_reference_graph_and_actual_c08_logic_play"
+      ],
+      "runtime_proof": "/root/C08LogicPlayProof"
+    },
+    "source_logic_play_state_input.difficulty_wave_time_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_play_state",
+      "godot_symbol": "source_logic_play_state_input.difficulty_wave_time_multiplier",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.play()",
+      "java_expr": "        Events.fire(new PlayEvent());",
+      "rule": "Precomputed descriptor for difficulty_wave_time_multiplier.",
+      "tests": [
+        "test_c08_logic_play_registration",
+        "test_all_c08_logic_play_input_evidence_is_exact",
+        "test_logic_play_state",
+        "test_reference_graph_and_actual_c08_logic_play"
+      ],
+      "runtime_proof": "/root/C08LogicPlayProof"
+    },
+    "source_logic_play_state_input.allow_launch_loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_play_state",
+      "godot_symbol": "source_logic_play_state_input.allow_launch_loadout",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.play()",
+      "java_expr": "        if(!state.isCampaign() || !state.rules.sector.planet.allowLaunchLoadout || (state.rules.sector.preset != null && state.rules.sector.preset.addStartingItems)){",
+      "rule": "Precomputed descriptor for allow_launch_loadout.",
+      "tests": [
+        "test_c08_logic_play_registration",
+        "test_all_c08_logic_play_input_evidence_is_exact",
+        "test_logic_play_state",
+        "test_reference_graph_and_actual_c08_logic_play"
+      ],
+      "runtime_proof": "/root/C08LogicPlayProof"
+    },
+    "source_logic_play_state_input.preset_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_play_state",
+      "godot_symbol": "source_logic_play_state_input.preset_present",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.play()",
+      "java_expr": "            for(TeamData team : state.teams.getActive()){",
+      "rule": "Precomputed descriptor for preset_present.",
+      "tests": [
+        "test_c08_logic_play_registration",
+        "test_all_c08_logic_play_input_evidence_is_exact",
+        "test_logic_play_state",
+        "test_reference_graph_and_actual_c08_logic_play"
+      ],
+      "runtime_proof": "/root/C08LogicPlayProof"
+    },
+    "source_logic_play_state_input.preset_add_starting_items": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_play_state",
+      "godot_symbol": "source_logic_play_state_input.preset_add_starting_items",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.play()",
+      "java_expr": "                if(team.hasCore()){",
+      "rule": "Precomputed descriptor for preset_add_starting_items.",
+      "tests": [
+        "test_c08_logic_play_registration",
+        "test_all_c08_logic_play_input_evidence_is_exact",
+        "test_logic_play_state",
+        "test_reference_graph_and_actual_c08_logic_play"
+      ],
+      "runtime_proof": "/root/C08LogicPlayProof"
+    },
+    "source_logic_play_state_input.loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_play_state",
+      "godot_symbol": "source_logic_play_state_input.loadout",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.play()",
+      "java_expr": "                    CoreBuild entity = team.core();",
+      "rule": "Precomputed descriptor for loadout.",
+      "tests": [
+        "test_c08_logic_play_registration",
+        "test_all_c08_logic_play_input_evidence_is_exact",
+        "test_logic_play_state",
+        "test_reference_graph_and_actual_c08_logic_play"
+      ],
+      "runtime_proof": "/root/C08LogicPlayProof"
+    },
+    "source_logic_play_state_input.teams": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_play_state",
+      "godot_symbol": "source_logic_play_state_input.teams",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.play()",
+      "java_expr": "                    entity.items.clear();",
+      "rule": "Precomputed descriptor for teams.",
+      "tests": [
+        "test_c08_logic_play_registration",
+        "test_all_c08_logic_play_input_evidence_is_exact",
+        "test_logic_play_state",
+        "test_reference_graph_and_actual_c08_logic_play"
+      ],
+      "runtime_proof": "/root/C08LogicPlayProof"
+    },
+    "source_logic_play_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_play_state",
+      "godot_symbol": "source_logic_play_state_result.ops",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.play()",
+      "java_expr": "    public void play(){",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_logic_play_registration",
+        "test_all_c08_logic_play_input_evidence_is_exact",
+        "test_logic_play_state",
+        "test_reference_graph_and_actual_c08_logic_play"
+      ],
+      "runtime_proof": "/root/C08LogicPlayProof"
+    },
+    "source_logic_play_state_result.wavetime": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_play_state",
+      "godot_symbol": "source_logic_play_state_result.wavetime",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.play()",
+      "java_expr": "        state.wavetime = (state.rules.initialWaveSpacing <= 0 ? state.rules.waveSpacing * 2 : state.rules.initialWaveSpacing) * (state.isCampaign() ? state.getPlanet().campaignRules.difficulty.waveTimeMultiplier : 1f);",
+      "rule": "Precomputed descriptor for wavetime.",
+      "tests": [
+        "test_c08_logic_play_registration",
+        "test_all_c08_logic_play_input_evidence_is_exact",
+        "test_logic_play_state",
+        "test_reference_graph_and_actual_c08_logic_play"
+      ],
+      "runtime_proof": "/root/C08LogicPlayProof"
+    },
+    "source_logic_play_state_result.starting_items_applied": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_play_state",
+      "godot_symbol": "source_logic_play_state_result.starting_items_applied",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.play()",
+      "java_expr": "        state.stats = new GameStats();",
+      "rule": "Precomputed descriptor for starting_items_applied.",
+      "tests": [
+        "test_c08_logic_play_registration",
+        "test_all_c08_logic_play_input_evidence_is_exact",
+        "test_logic_play_state",
+        "test_reference_graph_and_actual_c08_logic_play"
+      ],
+      "runtime_proof": "/root/C08LogicPlayProof"
+    },
+    "source_logic_play_state_result.allow_launch_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_play_state",
+      "godot_symbol": "source_logic_play_state_result.allow_launch_checked",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.play()",
+      "java_expr": "        Events.fire(new PlayEvent());",
+      "rule": "Precomputed descriptor for allow_launch_checked.",
+      "tests": [
+        "test_c08_logic_play_registration",
+        "test_all_c08_logic_play_input_evidence_is_exact",
+        "test_logic_play_state",
+        "test_reference_graph_and_actual_c08_logic_play"
+      ],
+      "runtime_proof": "/root/C08LogicPlayProof"
+    },
+    "source_logic_play_state_result.preset_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_play_state",
+      "godot_symbol": "source_logic_play_state_result.preset_checked",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.play()",
+      "java_expr": "        if(!state.isCampaign() || !state.rules.sector.planet.allowLaunchLoadout || (state.rules.sector.preset != null && state.rules.sector.preset.addStartingItems)){",
+      "rule": "Precomputed descriptor for preset_checked.",
+      "tests": [
+        "test_c08_logic_play_registration",
+        "test_all_c08_logic_play_input_evidence_is_exact",
+        "test_logic_play_state",
+        "test_reference_graph_and_actual_c08_logic_play"
+      ],
+      "runtime_proof": "/root/C08LogicPlayProof"
+    },
+    "source_logic_play_state_result.teams": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_play_state",
+      "godot_symbol": "source_logic_play_state_result.teams",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.play()",
+      "java_expr": "            for(TeamData team : state.teams.getActive()){",
+      "rule": "Precomputed descriptor for teams.",
+      "tests": [
+        "test_c08_logic_play_registration",
+        "test_all_c08_logic_play_input_evidence_is_exact",
+        "test_logic_play_state",
+        "test_reference_graph_and_actual_c08_logic_play"
+      ],
+      "runtime_proof": "/root/C08LogicPlayProof"
+    },
+    "source_logic_update_weather_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_update_weather_state",
+      "godot_symbol": "source_logic_update_weather_state_input.entries",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.updateWeather()",
+      "java_expr": "    protected void updateWeather(){",
+      "rule": "Precomputed descriptor for entries.",
+      "tests": [
+        "test_c08_logic_update_weather_registration",
+        "test_all_c08_logic_update_weather_input_evidence_is_exact",
+        "test_logic_update_weather_state",
+        "test_reference_graph_and_actual_c08_logic_update_weather"
+      ],
+      "runtime_proof": "/root/C08LogicUpdateWeatherProof"
+    },
+    "source_logic_update_weather_state_input.delta": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_update_weather_state",
+      "godot_symbol": "source_logic_update_weather_state_input.delta",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.updateWeather()",
+      "java_expr": "        state.rules.weather.removeAll(w -> w.weather == null);",
+      "rule": "Precomputed descriptor for delta.",
+      "tests": [
+        "test_c08_logic_update_weather_registration",
+        "test_all_c08_logic_update_weather_input_evidence_is_exact",
+        "test_logic_update_weather_state",
+        "test_reference_graph_and_actual_c08_logic_update_weather"
+      ],
+      "runtime_proof": "/root/C08LogicUpdateWeatherProof"
+    },
+    "source_logic_update_weather_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_update_weather_state",
+      "godot_symbol": "source_logic_update_weather_state_result.ops",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.updateWeather()",
+      "java_expr": "    protected void updateWeather(){",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_logic_update_weather_registration",
+        "test_all_c08_logic_update_weather_input_evidence_is_exact",
+        "test_logic_update_weather_state",
+        "test_reference_graph_and_actual_c08_logic_update_weather"
+      ],
+      "runtime_proof": "/root/C08LogicUpdateWeatherProof"
+    },
+    "source_logic_update_weather_state_result.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_update_weather_state",
+      "godot_symbol": "source_logic_update_weather_state_result.entries",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.updateWeather()",
+      "java_expr": "        state.rules.weather.removeAll(w -> w.weather == null);",
+      "rule": "Precomputed descriptor for entries.",
+      "tests": [
+        "test_c08_logic_update_weather_registration",
+        "test_all_c08_logic_update_weather_input_evidence_is_exact",
+        "test_logic_update_weather_state",
+        "test_reference_graph_and_actual_c08_logic_update_weather"
+      ],
+      "runtime_proof": "/root/C08LogicUpdateWeatherProof"
+    },
+    "source_logic_update_weather_state_result.removed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_update_weather_state",
+      "godot_symbol": "source_logic_update_weather_state_result.removed",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.updateWeather()",
+      "java_expr": "        for(WeatherEntry entry : state.rules.weather){",
+      "rule": "Precomputed descriptor for removed.",
+      "tests": [
+        "test_c08_logic_update_weather_registration",
+        "test_all_c08_logic_update_weather_input_evidence_is_exact",
+        "test_logic_update_weather_state",
+        "test_reference_graph_and_actual_c08_logic_update_weather"
+      ],
+      "runtime_proof": "/root/C08LogicUpdateWeatherProof"
+    },
+    "source_logic_update_weather_state_result.created": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_update_weather_state",
+      "godot_symbol": "source_logic_update_weather_state_result.created",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.updateWeather()",
+      "java_expr": "            entry.cooldown -= Time.delta;",
+      "rule": "Precomputed descriptor for created.",
+      "tests": [
+        "test_c08_logic_update_weather_registration",
+        "test_all_c08_logic_update_weather_input_evidence_is_exact",
+        "test_logic_update_weather_state",
+        "test_reference_graph_and_actual_c08_logic_update_weather"
+      ],
+      "runtime_proof": "/root/C08LogicUpdateWeatherProof"
+    },
+    "source_logic_sector_capture_state_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_sector_capture_state",
+      "godot_symbol": "source_logic_sector_capture_state_input.sector",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.sectorCapture()",
+      "java_expr": "    public static void sectorCapture(){",
+      "rule": "Precomputed descriptor for sector.",
+      "tests": [
+        "test_c08_logic_sector_capture_registration",
+        "test_all_c08_logic_sector_capture_input_evidence_is_exact",
+        "test_logic_sector_capture_state",
+        "test_reference_graph_and_actual_c08_logic_sector_capture"
+      ],
+      "runtime_proof": "/root/C08LogicSectorCaptureProof"
+    },
+    "source_logic_sector_capture_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_sector_capture_state",
+      "godot_symbol": "source_logic_sector_capture_state_input.headless",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.sectorCapture()",
+      "java_expr": "        state.rules.waves = false;",
+      "rule": "Precomputed descriptor for headless.",
+      "tests": [
+        "test_c08_logic_sector_capture_registration",
+        "test_all_c08_logic_sector_capture_input_evidence_is_exact",
+        "test_logic_sector_capture_state",
+        "test_reference_graph_and_actual_c08_logic_sector_capture"
+      ],
+      "runtime_proof": "/root/C08LogicSectorCaptureProof"
+    },
+    "source_logic_sector_capture_state_input.net_client": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_sector_capture_state",
+      "godot_symbol": "source_logic_sector_capture_state_input.net_client",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.sectorCapture()",
+      "java_expr": "        if(state.rules.sector == null){",
+      "rule": "Precomputed descriptor for net_client.",
+      "tests": [
+        "test_c08_logic_sector_capture_registration",
+        "test_all_c08_logic_sector_capture_input_evidence_is_exact",
+        "test_logic_sector_capture_state",
+        "test_reference_graph_and_actual_c08_logic_sector_capture"
+      ],
+      "runtime_proof": "/root/C08LogicSectorCaptureProof"
+    },
+    "source_logic_sector_capture_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_sector_capture_state",
+      "godot_symbol": "source_logic_sector_capture_state_result.ops",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.sectorCapture()",
+      "java_expr": "    public static void sectorCapture(){",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_logic_sector_capture_registration",
+        "test_all_c08_logic_sector_capture_input_evidence_is_exact",
+        "test_logic_sector_capture_state",
+        "test_reference_graph_and_actual_c08_logic_sector_capture"
+      ],
+      "runtime_proof": "/root/C08LogicSectorCaptureProof"
+    },
+    "source_logic_sector_capture_state_result.waves": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_sector_capture_state",
+      "godot_symbol": "source_logic_sector_capture_state_result.waves",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.sectorCapture()",
+      "java_expr": "        state.rules.waves = false;",
+      "rule": "Precomputed descriptor for waves.",
+      "tests": [
+        "test_c08_logic_sector_capture_registration",
+        "test_all_c08_logic_sector_capture_input_evidence_is_exact",
+        "test_logic_sector_capture_state",
+        "test_reference_graph_and_actual_c08_logic_sector_capture"
+      ],
+      "runtime_proof": "/root/C08LogicSectorCaptureProof"
+    },
+    "source_logic_sector_capture_state_result.attack_mode": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_sector_capture_state",
+      "godot_symbol": "source_logic_sector_capture_state_result.attack_mode",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.sectorCapture()",
+      "java_expr": "        if(state.rules.sector == null){",
+      "rule": "Precomputed descriptor for attack_mode.",
+      "tests": [
+        "test_c08_logic_sector_capture_registration",
+        "test_all_c08_logic_sector_capture_input_evidence_is_exact",
+        "test_logic_sector_capture_state",
+        "test_reference_graph_and_actual_c08_logic_sector_capture"
+      ],
+      "runtime_proof": "/root/C08LogicSectorCaptureProof"
+    },
+    "source_logic_sector_capture_state_result.disable_world_processors": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_sector_capture_state",
+      "godot_symbol": "source_logic_sector_capture_state_result.disable_world_processors",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.sectorCapture()",
+      "java_expr": "            state.rules.attackMode = false;",
+      "rule": "Precomputed descriptor for disable_world_processors.",
+      "tests": [
+        "test_c08_logic_sector_capture_registration",
+        "test_all_c08_logic_sector_capture_input_evidence_is_exact",
+        "test_logic_sector_capture_state",
+        "test_reference_graph_and_actual_c08_logic_sector_capture"
+      ],
+      "runtime_proof": "/root/C08LogicSectorCaptureProof"
+    },
+    "source_logic_sector_capture_state_result.initial": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_sector_capture_state",
+      "godot_symbol": "source_logic_sector_capture_state_result.initial",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.sectorCapture()",
+      "java_expr": "        boolean initial = !state.rules.sector.info.wasCaptured;",
+      "rule": "Precomputed descriptor for initial.",
+      "tests": [
+        "test_c08_logic_sector_capture_registration",
+        "test_all_c08_logic_sector_capture_input_evidence_is_exact",
+        "test_logic_sector_capture_state",
+        "test_reference_graph_and_actual_c08_logic_sector_capture"
+      ],
+      "runtime_proof": "/root/C08LogicSectorCaptureProof"
+    },
+    "source_logic_sector_capture_state_result.was_captured": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_sector_capture_state",
+      "godot_symbol": "source_logic_sector_capture_state_result.was_captured",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.sectorCapture()",
+      "java_expr": "        state.rules.sector.info.wasCaptured = true;",
+      "rule": "Precomputed descriptor for was_captured.",
+      "tests": [
+        "test_c08_logic_sector_capture_registration",
+        "test_all_c08_logic_sector_capture_input_evidence_is_exact",
+        "test_logic_sector_capture_state",
+        "test_reference_graph_and_actual_c08_logic_sector_capture"
+      ],
+      "runtime_proof": "/root/C08LogicSectorCaptureProof"
+    },
+    "source_logic_sector_capture_state_result.net_client_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_sector_capture_state",
+      "godot_symbol": "source_logic_sector_capture_state_result.net_client_checked",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.sectorCapture()",
+      "java_expr": "        Events.fire(new SectorCaptureEvent(state.rules.sector, initial));",
+      "rule": "Precomputed descriptor for net_client_checked.",
+      "tests": [
+        "test_c08_logic_sector_capture_registration",
+        "test_all_c08_logic_sector_capture_input_evidence_is_exact",
+        "test_logic_sector_capture_state",
+        "test_reference_graph_and_actual_c08_logic_sector_capture"
+      ],
+      "runtime_proof": "/root/C08LogicSectorCaptureProof"
+    },
+    "source_logic_sector_capture_state_result.saved": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_sector_capture_state",
+      "godot_symbol": "source_logic_sector_capture_state_result.saved",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.sectorCapture()",
+      "java_expr": "        state.rules.disableWorldProcessors = true;",
+      "rule": "Precomputed descriptor for saved.",
+      "tests": [
+        "test_c08_logic_sector_capture_registration",
+        "test_all_c08_logic_sector_capture_input_evidence_is_exact",
+        "test_logic_sector_capture_state",
+        "test_reference_graph_and_actual_c08_logic_sector_capture"
+      ],
+      "runtime_proof": "/root/C08LogicSectorCaptureProof"
+    },
+    "source_logic_update_entities_state_input.timestep": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_update_entities_state",
+      "godot_symbol": "source_logic_update_entities_state_input.timestep",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.updateEntities()",
+      "java_expr": "    protected void updateEntities(){",
+      "rule": "Precomputed descriptor for timestep.",
+      "tests": [
+        "test_c08_logic_update_entities_registration",
+        "test_all_c08_logic_update_entities_input_evidence_is_exact",
+        "test_logic_update_entities_state",
+        "test_reference_graph_and_actual_c08_logic_update_entities"
+      ],
+      "runtime_proof": "/root/C08LogicUpdateEntitiesProof"
+    },
+    "source_logic_update_entities_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_update_entities_state",
+      "godot_symbol": "source_logic_update_entities_state_result.ops",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.updateEntities()",
+      "java_expr": "    protected void updateEntities(){",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_logic_update_entities_registration",
+        "test_all_c08_logic_update_entities_input_evidence_is_exact",
+        "test_logic_update_entities_state",
+        "test_reference_graph_and_actual_c08_logic_update_entities"
+      ],
+      "runtime_proof": "/root/C08LogicUpdateEntitiesProof"
+    },
+    "source_logic_update_entities_state_result.build_mode": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_update_entities_state",
+      "godot_symbol": "source_logic_update_entities_state_result.build_mode",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.updateEntities()",
+      "java_expr": "        int timestep = Core.settings.getInt(\"buildingtimestep\", 65);",
+      "rule": "Precomputed descriptor for build_mode.",
+      "tests": [
+        "test_c08_logic_update_entities_registration",
+        "test_all_c08_logic_update_entities_input_evidence_is_exact",
+        "test_logic_update_entities_state",
+        "test_reference_graph_and_actual_c08_logic_update_entities"
+      ],
+      "runtime_proof": "/root/C08LogicUpdateEntitiesProof"
+    },
+    "source_logic_update_entities_state_result.timestep": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameLoopRuntimeState.source_logic_update_entities_state",
+      "godot_symbol": "source_logic_update_entities_state_result.timestep",
+      "java_source": "core/src/mindustry/core/Logic.java",
+      "java_method": "Logic.updateEntities()",
+      "java_expr": "        PerfCounter.entityUpdate.begin();",
+      "rule": "Precomputed descriptor for timestep.",
+      "tests": [
+        "test_c08_logic_update_entities_registration",
+        "test_all_c08_logic_update_entities_input_evidence_is_exact",
+        "test_logic_update_entities_state",
+        "test_reference_graph_and_actual_c08_logic_update_entities"
+      ],
+      "runtime_proof": "/root/C08LogicUpdateEntitiesProof"
     }
   },
   "version": 1

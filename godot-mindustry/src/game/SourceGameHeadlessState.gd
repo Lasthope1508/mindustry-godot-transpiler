@@ -78,6 +78,18 @@ static func source_control_place_land_build_state(build: Dictionary) -> Dictiona
 	]}
 
 
+# Control.loadAsync() (Control.java:329-342, N2813):
+# Frame: entity/settings descriptor; scale marker
+# width and playerColors[8] rgba precomputed;
+# defaults pairs verbatim in Java order, saves
+# load last. Before loadSync (345).
+static func source_control_load_async_state(scale_marker_width: float, player_color_rgba: int) -> Dictionary:
+	var draw_scl := 1.0 / scale_marker_width
+	var defaults: Array = [["ip", "localhost"], ["color-0", player_color_rgba], ["name", ""], ["lastBuild", 0]]
+	var ops: Array = [["draw_scl", draw_scl], ["set_catch_back", true], ["settings_defaults", defaults], ["saves_load"]]
+	return {"ops": ops, "draw_scl": draw_scl, "defaults": defaults}
+
+
 # Control.loadSync() (Control.java:345-347, N2774):
 # single createPlayer() delegate descriptor.
 static func source_control_load_sync_state() -> Dictionary:
@@ -115,6 +127,24 @@ static func source_control_check_auto_unlocks_state(net_client: bool, nodes: Arr
 		unlocked_names.append(node.get("name"))
 		unlock_results.append(source_content_registry_runtime_state.source_unlockable_content_unlock_state(node.get("name"), node.get("unlocked") == true, node.get("always_unlocked") == true))
 	return {"unlocked_names": unlocked_names, "unlock_results": unlock_results, "objectives_evaluated": objectives_evaluated, "visited": nodes.size()}
+
+# Control.createPlayer() (Control.java:360-383,
+# N2813): Frame: settings values precomputed;
+# locale "default" (exact, case-sensitive) swaps
+# to the JVM default locale string; input kind by
+# mobile flag; player.add only in game; client
+# load listener registered unconditionally last.
+# Before setInput (385).
+static func source_control_create_player_state(player_name: String, locale_setting: String, default_locale: String, color_int: int, mobile: bool, is_game: bool) -> Dictionary:
+	var locale := locale_setting
+	if locale == "default":
+		locale = default_locale
+	var input_kind := "MobileInput" if mobile else "DesktopInput"
+	var ops: Array = [["player_create"], ["set_name", player_name], ["set_locale", locale], ["color_set", color_int], ["input_new", input_kind]]
+	if is_game:
+		ops.append(["player_add"])
+	ops.append(["events_on_client_load"])
+	return {"ops": ops, "player": {"name": player_name, "locale": locale, "color": color_int}, "input_kind": input_kind, "player_added": is_game}
 
 # Control.setInput(InputHandler) (Control.java:
 # 385-394, N2750): Frame: processor_present is the
