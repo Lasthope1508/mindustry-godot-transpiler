@@ -184,6 +184,53 @@ static func source_error_content_get_content_type_state() -> Dictionary:
 static func source_planet_get_content_type_state() -> Dictionary:
 	return {"content_type": "ContentType.planet"}
 
+# Publishable.extraTags() (N2817, Publishable.java:29-31):
+# interface default returning a brand-new empty
+# Seq with capacity 0 on every call -- not a shared
+# constant, so callers may add to it safely.
+static func source_publishable_extra_tags_state() -> Dictionary:
+	return {"tags": [], "capacity": 0}
+
+
+# Publishable.hasSteamID() (N2817, Publishable.java:33-35):
+# getSteamID() != null && Vars.steam, short-circuit --
+# when the id is null the steam flag is never read
+# (steam_checked pins it). An empty-string id is
+# non-null and counts; a present id on a non-steam
+# build still returns false.
+static func source_publishable_has_steam_id_state(steam_id: Variant, steam: bool) -> Dictionary:
+	var steam_checked: bool = steam_id != null
+	return {"has_steam_id": steam_checked and steam, "steam_checked": steam_checked}
+
+
+# Publishable.prePublish() (N2817, Publishable.java:39-41):
+# interface default returning constant true --
+# publishing may proceed unless an override vetoes.
+static func source_publishable_pre_publish_state() -> Dictionary:
+	return {"pre_publish": true}
+
+
+# Content.removeContent() (N2817, Content.java:33):
+# empty base hook, called when content is removed
+# in a data patch; overrides do the real work.
+static func source_content_remove_content_state() -> Dictionary:
+	return {"ops": []}
+
+
+# Content.init() (N2817, Content.java:36): empty
+# base hook, called after all content and modules
+# are created; overrides do the real work.
+static func source_content_init_state() -> Dictionary:
+	return {"ops": []}
+
+
+# Content.load() (N2817, Content.java:48): empty
+# base hook, called after init on non-headless
+# versions for regions/texture data.
+static func source_content_load_state() -> Dictionary:
+	return {"ops": []}
+
+
 # Content.hasErrored() (N2598, Content.java:54-56):
 #     /** @return whether an error occurred during mod loading. */
 #     public boolean hasErrored(){
@@ -347,6 +394,14 @@ static func source_status_effect_update_state(damage: float, interval_damage_tim
 				ops.append({"op": "effect_at", "x": pos[0], "y": pos[1], "rotation": 0, "color": color, "parent": unit if parentize_effect else null})
 	return {"ops": ops, "damage_time": damage_time, "chance_checked": chance_checked, "fog_checked": fog_checked}
 
+# StatusEffect.onRemoved(Unit) (N2817,
+# StatusEffect.java:171-173): empty base hook,
+# called when the status effect is removed; the
+# unit is never touched and null does not throw.
+static func source_status_effect_on_removed_state(unit: Variant) -> Dictionary:
+	return {"ops": [], "unit": unit}
+
+
 # StatusEffect.opposite(StatusEffect...) (N2816,
 # StatusEffect.java:185-190): registers both directions
 # per vararg in Java order -- handleOpposite(other) then
@@ -385,6 +440,14 @@ static func source_status_effect_handle_opposite_state(self_effect: Variant, oth
 	var reduced := PackedFloat32Array([packed[0] - packed[1] * 0.5])
 	var reset: bool = reduced[0] <= 0.0
 	return {"opposites": opposites, "transitions": transitions, "ops": [["opposites_add", other], ["trans", other]], "transition_time": packed[1] if reset else reduced[0], "transition_effect": other if reset else self_effect, "transition_reset": reset}
+
+# UnlockableContent.onUnlock() (N2817,
+# UnlockableContent.java:225-226): empty base hook,
+# called when the content is unlocked so related
+# content can unlock too; subclasses override.
+static func source_unlockable_content_on_unlock_state() -> Dictionary:
+	return {"ops": []}
+
 
 # UnlockableContent.showUnlock() (N2599, UnlockableContent.java:234-236):
 #     public boolean showUnlock(){
@@ -2458,6 +2521,34 @@ static func source_item_seq_remove_item_state(values: Array, total: int, item_id
 # amount raises both the slot and the total.
 static func source_item_seq_remove_item_amount_state(values: Array, total: int, item_id: int, amount: int) -> Dictionary:
 	return source_item_seq_add_item_amount_state(values, total, item_id, -amount)
+
+# ItemSeq.write(Json) (N2817, ItemSeq.java:144-150):
+# Json callee-result descriptor -- one write_value
+# op per nonzero slot in item order; zero slots are
+# skipped, negative amounts are written as-is.
+static func source_item_seq_write_state(values: Array, item_names: Array) -> Dictionary:
+	var ops: Array = []
+	for i in item_names.size():
+		if values[i] != 0:
+			ops.append(["write_value", item_names[i], values[i]])
+	return {"ops": ops}
+
+
+# ItemSeq.read(Json,JsonValue) (N2817,
+# ItemSeq.java:153-159): Json callee-result
+# descriptor -- total resets to 0, then every slot
+# is overwritten with getInt(name, 0): missing names
+# read 0 (stale amounts never survive), unknown
+# keys are ignored, negatives lower the total.
+static func source_item_seq_read_state(item_names: Array, json_values: Dictionary) -> Dictionary:
+	var values: Array = []
+	var total: int = 0
+	for item_name in item_names:
+		var amount: int = int(json_values.get(item_name, 0))
+		values.append(amount)
+		total += amount
+	return {"values": values, "total": total}
+
 
 # ItemSeq.iterator() (N2701, ItemSeq.java:167-169):
 #     public Iterator<ItemStack> iterator(){

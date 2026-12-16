@@ -308,6 +308,14 @@ static func source_map_objectives_each_state(all: Array) -> Dictionary:
 	return {"visited": visited, "visited_count": visited.size()}
 
 
+# MapObjectives.MapObjective.reset() (N2817,
+# MapObjectives.java:205): empty base reset;
+# subclasses override to clear internal state.
+# The base does not clear the completed flag.
+static func source_map_objective_reset_state() -> Dictionary:
+	return {"ops": []}
+
+
 # MapObjectives.MapObjective.done()
 # (MapObjectives.java:208-214): objectiveFlags set
 # mutation in Java order -- flagsRemoved removed

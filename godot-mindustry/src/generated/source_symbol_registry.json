@@ -327993,6 +327993,358 @@
         "test_reference_graph_and_actual_c08_status_effect_handle_opposite"
       ],
       "runtime_proof": "/root/C08StatusEffectHandleOppositeProof"
+    },
+    "source_publishable_extra_tags_state_result.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_publishable_extra_tags_state",
+      "godot_symbol": "source_publishable_extra_tags_state_result.tags",
+      "java_source": "core/src/mindustry/type/Publishable.java",
+      "java_method": "Publishable.extraTags()",
+      "java_expr": "        return new Seq<>(0);",
+      "rule": "Always a fresh empty Seq: no extra tags by default.",
+      "tests": [
+        "test_c08_publishable_extra_tags_registration",
+        "test_all_c08_publishable_extra_tags_input_evidence_is_exact",
+        "test_publishable_extra_tags_state",
+        "test_reference_graph_and_actual_c08_publishable_extra_tags"
+      ],
+      "runtime_proof": "/root/C08PublishableExtraTagsProof"
+    },
+    "source_publishable_extra_tags_state_result.capacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_publishable_extra_tags_state",
+      "godot_symbol": "source_publishable_extra_tags_state_result.capacity",
+      "java_source": "core/src/mindustry/type/Publishable.java",
+      "java_method": "Publishable.extraTags()",
+      "java_expr": "    default Seq<String> extraTags(){",
+      "rule": "Seq constructed with capacity 0.",
+      "tests": [
+        "test_c08_publishable_extra_tags_registration",
+        "test_all_c08_publishable_extra_tags_input_evidence_is_exact",
+        "test_publishable_extra_tags_state",
+        "test_reference_graph_and_actual_c08_publishable_extra_tags"
+      ],
+      "runtime_proof": "/root/C08PublishableExtraTagsProof"
+    },
+    "source_publishable_has_steam_id_state_input.steam_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_publishable_has_steam_id_state",
+      "godot_symbol": "source_publishable_has_steam_id_state_input.steam_id",
+      "java_source": "core/src/mindustry/type/Publishable.java",
+      "java_method": "Publishable.hasSteamID()",
+      "java_expr": "        return getSteamID() != null && Vars.steam;",
+      "rule": "getSteamID() result descriptor, null when not on the workshop.",
+      "tests": [
+        "test_c08_publishable_has_steam_id_registration",
+        "test_all_c08_publishable_has_steam_id_input_evidence_is_exact",
+        "test_publishable_has_steam_id_state",
+        "test_reference_graph_and_actual_c08_publishable_has_steam_id"
+      ],
+      "runtime_proof": "/root/C08PublishableHasSteamIDProof"
+    },
+    "source_publishable_has_steam_id_state_input.steam": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_publishable_has_steam_id_state",
+      "godot_symbol": "source_publishable_has_steam_id_state_input.steam",
+      "java_source": "core/src/mindustry/type/Publishable.java",
+      "java_method": "Publishable.hasSteamID()",
+      "java_expr": "        return getSteamID() != null && Vars.steam;",
+      "rule": "Vars.steam flag; read only when steam_id is non-null (short-circuit).",
+      "tests": [
+        "test_c08_publishable_has_steam_id_registration",
+        "test_all_c08_publishable_has_steam_id_input_evidence_is_exact",
+        "test_publishable_has_steam_id_state",
+        "test_reference_graph_and_actual_c08_publishable_has_steam_id"
+      ],
+      "runtime_proof": "/root/C08PublishableHasSteamIDProof"
+    },
+    "source_publishable_has_steam_id_state_result.has_steam_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_publishable_has_steam_id_state",
+      "godot_symbol": "source_publishable_has_steam_id_state_result.has_steam_id",
+      "java_source": "core/src/mindustry/type/Publishable.java",
+      "java_method": "Publishable.hasSteamID()",
+      "java_expr": "        return getSteamID() != null && Vars.steam;",
+      "rule": "steam_id non-null AND steam flag.",
+      "tests": [
+        "test_c08_publishable_has_steam_id_registration",
+        "test_all_c08_publishable_has_steam_id_input_evidence_is_exact",
+        "test_publishable_has_steam_id_state",
+        "test_reference_graph_and_actual_c08_publishable_has_steam_id"
+      ],
+      "runtime_proof": "/root/C08PublishableHasSteamIDProof"
+    },
+    "source_publishable_has_steam_id_state_result.steam_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_publishable_has_steam_id_state",
+      "godot_symbol": "source_publishable_has_steam_id_state_result.steam_checked",
+      "java_source": "core/src/mindustry/type/Publishable.java",
+      "java_method": "Publishable.hasSteamID()",
+      "java_expr": "    default boolean hasSteamID(){",
+      "rule": "True when Vars.steam was evaluated (steam_id non-null).",
+      "tests": [
+        "test_c08_publishable_has_steam_id_registration",
+        "test_all_c08_publishable_has_steam_id_input_evidence_is_exact",
+        "test_publishable_has_steam_id_state",
+        "test_reference_graph_and_actual_c08_publishable_has_steam_id"
+      ],
+      "runtime_proof": "/root/C08PublishableHasSteamIDProof"
+    },
+    "source_publishable_pre_publish_state_result.pre_publish": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_publishable_pre_publish_state",
+      "godot_symbol": "source_publishable_pre_publish_state_result.pre_publish",
+      "java_source": "core/src/mindustry/type/Publishable.java",
+      "java_method": "Publishable.prePublish()",
+      "java_expr": "        return true;",
+      "rule": "Always true: publishing may proceed by default.",
+      "tests": [
+        "test_c08_publishable_pre_publish_registration",
+        "test_all_c08_publishable_pre_publish_input_evidence_is_exact",
+        "test_publishable_pre_publish_state",
+        "test_reference_graph_and_actual_c08_publishable_pre_publish"
+      ],
+      "runtime_proof": "/root/C08PublishablePrePublishProof"
+    },
+    "source_content_remove_content_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_remove_content_state",
+      "godot_symbol": "source_content_remove_content_state_result.ops",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "java_method": "Content.removeContent()",
+      "java_expr": "    public void removeContent(){}",
+      "rule": "Always empty: the base hook does nothing.",
+      "tests": [
+        "test_c08_content_remove_content_registration",
+        "test_all_c08_content_remove_content_input_evidence_is_exact",
+        "test_content_remove_content_state",
+        "test_reference_graph_and_actual_c08_content_remove_content"
+      ],
+      "runtime_proof": "/root/C08ContentRemoveContentProof"
+    },
+    "source_content_init_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_init_state",
+      "godot_symbol": "source_content_init_state_result.ops",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "java_method": "Content.init()",
+      "java_expr": "    public void init(){}",
+      "rule": "Always empty: the base hook does nothing.",
+      "tests": [
+        "test_c08_content_init_registration",
+        "test_all_c08_content_init_input_evidence_is_exact",
+        "test_content_init_state",
+        "test_reference_graph_and_actual_c08_content_init"
+      ],
+      "runtime_proof": "/root/C08ContentInitProof"
+    },
+    "source_content_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_load_state",
+      "godot_symbol": "source_content_load_state_result.ops",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "java_method": "Content.load()",
+      "java_expr": "    public void load(){}",
+      "rule": "Always empty: the base hook does nothing.",
+      "tests": [
+        "test_c08_content_load_registration",
+        "test_all_c08_content_load_input_evidence_is_exact",
+        "test_content_load_state",
+        "test_reference_graph_and_actual_c08_content_load"
+      ],
+      "runtime_proof": "/root/C08ContentLoadProof"
+    },
+    "source_unlockable_content_on_unlock_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_on_unlock_state",
+      "godot_symbol": "source_unlockable_content_on_unlock_state_result.ops",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.onUnlock()",
+      "java_expr": "    public void onUnlock(){",
+      "rule": "Always empty: the base hook does nothing.",
+      "tests": [
+        "test_c08_unlockable_content_on_unlock_registration",
+        "test_all_c08_unlockable_content_on_unlock_input_evidence_is_exact",
+        "test_unlockable_content_on_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_on_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentOnUnlockProof"
+    },
+    "source_status_effect_on_removed_state_input.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_on_removed_state",
+      "godot_symbol": "source_status_effect_on_removed_state_input.unit",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.onRemoved(Unit)",
+      "java_expr": "    public void onRemoved(Unit unit){",
+      "rule": "Unit descriptor the effect was removed from; never touched.",
+      "tests": [
+        "test_c08_status_effect_on_removed_registration",
+        "test_all_c08_status_effect_on_removed_input_evidence_is_exact",
+        "test_status_effect_on_removed_state",
+        "test_reference_graph_and_actual_c08_status_effect_on_removed"
+      ],
+      "runtime_proof": "/root/C08StatusEffectOnRemovedProof"
+    },
+    "source_status_effect_on_removed_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_on_removed_state",
+      "godot_symbol": "source_status_effect_on_removed_state_result.ops",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.onRemoved(Unit)",
+      "java_expr": "    public void onRemoved(Unit unit){",
+      "rule": "Always empty: the base hook does nothing.",
+      "tests": [
+        "test_c08_status_effect_on_removed_registration",
+        "test_all_c08_status_effect_on_removed_input_evidence_is_exact",
+        "test_status_effect_on_removed_state",
+        "test_reference_graph_and_actual_c08_status_effect_on_removed"
+      ],
+      "runtime_proof": "/root/C08StatusEffectOnRemovedProof"
+    },
+    "source_status_effect_on_removed_state_result.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_on_removed_state",
+      "godot_symbol": "source_status_effect_on_removed_state_result.unit",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.onRemoved(Unit)",
+      "java_expr": "    public void trans(StatusEffect effect, TransitionHandler handler){",
+      "rule": "The unit descriptor passed through by identity.",
+      "tests": [
+        "test_c08_status_effect_on_removed_registration",
+        "test_all_c08_status_effect_on_removed_input_evidence_is_exact",
+        "test_status_effect_on_removed_state",
+        "test_reference_graph_and_actual_c08_status_effect_on_removed"
+      ],
+      "runtime_proof": "/root/C08StatusEffectOnRemovedProof"
+    },
+    "source_item_seq_write_state_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_write_state",
+      "godot_symbol": "source_item_seq_write_state_input.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.write(Json)",
+      "java_expr": "            if(values[item.id] != 0){",
+      "rule": "Per-item-id amounts (values array).",
+      "tests": [
+        "test_c08_item_seq_write_registration",
+        "test_all_c08_item_seq_write_input_evidence_is_exact",
+        "test_item_seq_write_state",
+        "test_reference_graph_and_actual_c08_item_seq_write"
+      ],
+      "runtime_proof": "/root/C08ItemSeqWriteProof"
+    },
+    "source_item_seq_write_state_input.item_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_write_state",
+      "godot_symbol": "source_item_seq_write_state_input.item_names",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.write(Json)",
+      "java_expr": "        for(Item item : Vars.content.items()){",
+      "rule": "Item names in Vars.content.items() order.",
+      "tests": [
+        "test_c08_item_seq_write_registration",
+        "test_all_c08_item_seq_write_input_evidence_is_exact",
+        "test_item_seq_write_state",
+        "test_reference_graph_and_actual_c08_item_seq_write"
+      ],
+      "runtime_proof": "/root/C08ItemSeqWriteProof"
+    },
+    "source_item_seq_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_write_state",
+      "godot_symbol": "source_item_seq_write_state_result.ops",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.write(Json)",
+      "java_expr": "                json.writeValue(item.name, values[item.id]);",
+      "rule": "write_value op per nonzero slot, in item order.",
+      "tests": [
+        "test_c08_item_seq_write_registration",
+        "test_all_c08_item_seq_write_input_evidence_is_exact",
+        "test_item_seq_write_state",
+        "test_reference_graph_and_actual_c08_item_seq_write"
+      ],
+      "runtime_proof": "/root/C08ItemSeqWriteProof"
+    },
+    "source_item_seq_read_state_input.item_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_read_state",
+      "godot_symbol": "source_item_seq_read_state_input.item_names",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.read(Json,JsonValue)",
+      "java_expr": "            values[item.id] = jsonData.getInt(item.name, 0);",
+      "rule": "Item names in Vars.content.items() order.",
+      "tests": [
+        "test_c08_item_seq_read_registration",
+        "test_all_c08_item_seq_read_input_evidence_is_exact",
+        "test_item_seq_read_state",
+        "test_reference_graph_and_actual_c08_item_seq_read"
+      ],
+      "runtime_proof": "/root/C08ItemSeqReadProof"
+    },
+    "source_item_seq_read_state_input.json_values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_read_state",
+      "godot_symbol": "source_item_seq_read_state_input.json_values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.read(Json,JsonValue)",
+      "java_expr": "            values[item.id] = jsonData.getInt(item.name, 0);",
+      "rule": "JsonValue child ints by item name (getInt result descriptor).",
+      "tests": [
+        "test_c08_item_seq_read_registration",
+        "test_all_c08_item_seq_read_input_evidence_is_exact",
+        "test_item_seq_read_state",
+        "test_reference_graph_and_actual_c08_item_seq_read"
+      ],
+      "runtime_proof": "/root/C08ItemSeqReadProof"
+    },
+    "source_item_seq_read_state_result.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_read_state",
+      "godot_symbol": "source_item_seq_read_state_result.values",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.read(Json,JsonValue)",
+      "java_expr": "            values[item.id] = jsonData.getInt(item.name, 0);",
+      "rule": "Every slot overwritten: getInt(name, 0), missing names read 0.",
+      "tests": [
+        "test_c08_item_seq_read_registration",
+        "test_all_c08_item_seq_read_input_evidence_is_exact",
+        "test_item_seq_read_state",
+        "test_reference_graph_and_actual_c08_item_seq_read"
+      ],
+      "runtime_proof": "/root/C08ItemSeqReadProof"
+    },
+    "source_item_seq_read_state_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_item_seq_read_state",
+      "godot_symbol": "source_item_seq_read_state_result.total",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "java_method": "ItemSeq.read(Json,JsonValue)",
+      "java_expr": "            total += values[item.id];",
+      "rule": "total reset to 0 first, then sum of all slots (negatives count).",
+      "tests": [
+        "test_c08_item_seq_read_registration",
+        "test_all_c08_item_seq_read_input_evidence_is_exact",
+        "test_item_seq_read_state",
+        "test_reference_graph_and_actual_c08_item_seq_read"
+      ],
+      "runtime_proof": "/root/C08ItemSeqReadProof"
+    },
+    "source_map_objective_reset_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objective_reset_state",
+      "godot_symbol": "source_map_objective_reset_state_result.ops",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.MapObjective.reset()",
+      "java_expr": "        public void reset(){}",
+      "rule": "Always empty: the base reset does nothing.",
+      "tests": [
+        "test_c08_map_objective_reset_registration",
+        "test_all_c08_map_objective_reset_input_evidence_is_exact",
+        "test_map_objective_reset_state",
+        "test_reference_graph_and_actual_c08_map_objective_reset"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveResetProof"
     }
   },
   "version": 1

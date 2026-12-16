@@ -148644,6 +148644,367 @@
       ],
       "runtime_proof": "/root/C08ContentLoaderItemsProof; /root/C08TeamRulesLookupProof; /root/C08DataAssetGetDataProof; /root/C08ModInitProof; /root/C08ModLoadContentProof; /root/C08ModPackSpritesProof; /root/C08ModRegisterServerCommandsProof; /root/C08ModRegisterClientCommandsProof; /root/C08GenerateFilterApplyProof; /root/C08StatusEffectOppositeProof; /root/C08StatusEffectHandleOppositeProof",
       "rule": "Source-backed N2816 bundled entity/settings descriptor state."
+    },
+    "SourceContentRegistryRuntimeState.source_publishable_extra_tags_state": {
+      "status": "active",
+      "source_slice": "N2817",
+      "java_source": "core/src/mindustry/type/Publishable.java",
+      "source_method": "Publishable.extraTags()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tags",
+        "capacity"
+      ],
+      "tests": [
+        "test_c08_publishable_extra_tags_registration",
+        "test_all_c08_publishable_extra_tags_input_evidence_is_exact",
+        "test_publishable_extra_tags_state",
+        "test_reference_graph_and_actual_c08_publishable_extra_tags"
+      ],
+      "runtime_proof": "/root/C08PublishableExtraTagsProof",
+      "rule": "Source-backed Publishable.extraTags() state."
+    },
+    "SourceContentRegistryRuntimeState.source_publishable_has_steam_id_state": {
+      "status": "active",
+      "source_slice": "N2817",
+      "java_source": "core/src/mindustry/type/Publishable.java",
+      "source_method": "Publishable.hasSteamID()",
+      "params": [
+        {
+          "name": "steam_id",
+          "type": "Variant",
+          "schema": "source_publishable_has_steam_id_state_input.steam_id"
+        },
+        {
+          "name": "steam",
+          "type": "bool",
+          "schema": "source_publishable_has_steam_id_state_input.steam"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "has_steam_id",
+        "steam_checked"
+      ],
+      "tests": [
+        "test_c08_publishable_has_steam_id_registration",
+        "test_all_c08_publishable_has_steam_id_input_evidence_is_exact",
+        "test_publishable_has_steam_id_state",
+        "test_reference_graph_and_actual_c08_publishable_has_steam_id"
+      ],
+      "runtime_proof": "/root/C08PublishableHasSteamIDProof",
+      "rule": "Source-backed Publishable.hasSteamID() state."
+    },
+    "SourceContentRegistryRuntimeState.source_publishable_pre_publish_state": {
+      "status": "active",
+      "source_slice": "N2817",
+      "java_source": "core/src/mindustry/type/Publishable.java",
+      "source_method": "Publishable.prePublish()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "pre_publish"
+      ],
+      "tests": [
+        "test_c08_publishable_pre_publish_registration",
+        "test_all_c08_publishable_pre_publish_input_evidence_is_exact",
+        "test_publishable_pre_publish_state",
+        "test_reference_graph_and_actual_c08_publishable_pre_publish"
+      ],
+      "runtime_proof": "/root/C08PublishablePrePublishProof",
+      "rule": "Source-backed Publishable.prePublish() state."
+    },
+    "SourceContentRegistryRuntimeState.source_content_remove_content_state": {
+      "status": "active",
+      "source_slice": "N2817",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "source_method": "Content.removeContent()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_content_remove_content_registration",
+        "test_all_c08_content_remove_content_input_evidence_is_exact",
+        "test_content_remove_content_state",
+        "test_reference_graph_and_actual_c08_content_remove_content"
+      ],
+      "runtime_proof": "/root/C08ContentRemoveContentProof",
+      "rule": "Source-backed Content.removeContent() state."
+    },
+    "SourceContentRegistryRuntimeState.source_content_init_state": {
+      "status": "active",
+      "source_slice": "N2817",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "source_method": "Content.init()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_content_init_registration",
+        "test_all_c08_content_init_input_evidence_is_exact",
+        "test_content_init_state",
+        "test_reference_graph_and_actual_c08_content_init"
+      ],
+      "runtime_proof": "/root/C08ContentInitProof",
+      "rule": "Source-backed Content.init() state."
+    },
+    "SourceContentRegistryRuntimeState.source_content_load_state": {
+      "status": "active",
+      "source_slice": "N2817",
+      "java_source": "core/src/mindustry/ctype/Content.java",
+      "source_method": "Content.load()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_content_load_registration",
+        "test_all_c08_content_load_input_evidence_is_exact",
+        "test_content_load_state",
+        "test_reference_graph_and_actual_c08_content_load"
+      ],
+      "runtime_proof": "/root/C08ContentLoadProof",
+      "rule": "Source-backed Content.load() state."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_on_unlock_state": {
+      "status": "active",
+      "source_slice": "N2817",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.onUnlock()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_on_unlock_registration",
+        "test_all_c08_unlockable_content_on_unlock_input_evidence_is_exact",
+        "test_unlockable_content_on_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_on_unlock"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentOnUnlockProof",
+      "rule": "Source-backed UnlockableContent.onUnlock() state."
+    },
+    "SourceContentRegistryRuntimeState.source_status_effect_on_removed_state": {
+      "status": "active",
+      "source_slice": "N2817",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "source_method": "StatusEffect.onRemoved(Unit)",
+      "params": [
+        {
+          "name": "unit",
+          "type": "Variant",
+          "schema": "source_status_effect_on_removed_state_input.unit"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "unit"
+      ],
+      "tests": [
+        "test_c08_status_effect_on_removed_registration",
+        "test_all_c08_status_effect_on_removed_input_evidence_is_exact",
+        "test_status_effect_on_removed_state",
+        "test_reference_graph_and_actual_c08_status_effect_on_removed"
+      ],
+      "runtime_proof": "/root/C08StatusEffectOnRemovedProof",
+      "rule": "Source-backed StatusEffect.onRemoved(Unit) state."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_write_state": {
+      "status": "active",
+      "source_slice": "N2817",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.write(Json)",
+      "params": [
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_write_state_input.values"
+        },
+        {
+          "name": "item_names",
+          "type": "Array",
+          "schema": "source_item_seq_write_state_input.item_names"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_item_seq_write_registration",
+        "test_all_c08_item_seq_write_input_evidence_is_exact",
+        "test_item_seq_write_state",
+        "test_reference_graph_and_actual_c08_item_seq_write"
+      ],
+      "runtime_proof": "/root/C08ItemSeqWriteProof",
+      "rule": "Source-backed ItemSeq.write(Json) state."
+    },
+    "SourceContentRegistryRuntimeState.source_item_seq_read_state": {
+      "status": "active",
+      "source_slice": "N2817",
+      "java_source": "core/src/mindustry/type/ItemSeq.java",
+      "source_method": "ItemSeq.read(Json,JsonValue)",
+      "params": [
+        {
+          "name": "item_names",
+          "type": "Array",
+          "schema": "source_item_seq_read_state_input.item_names"
+        },
+        {
+          "name": "json_values",
+          "type": "Dictionary",
+          "schema": "source_item_seq_read_state_input.json_values"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "values",
+        "total"
+      ],
+      "tests": [
+        "test_c08_item_seq_read_registration",
+        "test_all_c08_item_seq_read_input_evidence_is_exact",
+        "test_item_seq_read_state",
+        "test_reference_graph_and_actual_c08_item_seq_read"
+      ],
+      "runtime_proof": "/root/C08ItemSeqReadProof",
+      "rule": "Source-backed ItemSeq.read(Json,JsonValue) state."
+    },
+    "SourceMapObjectivesState.source_map_objective_reset_state": {
+      "status": "active",
+      "source_slice": "N2817",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.MapObjective.reset()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops"
+      ],
+      "tests": [
+        "test_c08_map_objective_reset_registration",
+        "test_all_c08_map_objective_reset_input_evidence_is_exact",
+        "test_map_objective_reset_state",
+        "test_reference_graph_and_actual_c08_map_objective_reset"
+      ],
+      "runtime_proof": "/root/C08MapObjectiveResetProof",
+      "rule": "Source-backed MapObjectives.MapObjective.reset() state."
+    },
+    "SourceContentRegistryRuntimeState.source_publishable_extra_tags_state; SourceContentRegistryRuntimeState.source_publishable_has_steam_id_state; SourceContentRegistryRuntimeState.source_publishable_pre_publish_state; SourceContentRegistryRuntimeState.source_content_remove_content_state; SourceContentRegistryRuntimeState.source_content_init_state; SourceContentRegistryRuntimeState.source_content_load_state; SourceContentRegistryRuntimeState.source_unlockable_content_on_unlock_state; SourceContentRegistryRuntimeState.source_status_effect_on_removed_state; SourceContentRegistryRuntimeState.source_item_seq_write_state; SourceContentRegistryRuntimeState.source_item_seq_read_state; SourceMapObjectivesState.source_map_objective_reset_state": {
+      "status": "active",
+      "source_slice": "N2817",
+      "java_source": "core/src/mindustry/type/Publishable.java; core/src/mindustry/ctype/Content.java; core/src/mindustry/ctype/UnlockableContent.java; core/src/mindustry/type/StatusEffect.java; core/src/mindustry/type/ItemSeq.java; core/src/mindustry/game/MapObjectives.java",
+      "source_method": "Publishable.extraTags(); Publishable.hasSteamID(); Publishable.prePublish(); Content.removeContent(); Content.init(); Content.load(); UnlockableContent.onUnlock(); StatusEffect.onRemoved(Unit); ItemSeq.write(Json); ItemSeq.read(Json,JsonValue); MapObjectives.MapObjective.reset()",
+      "params": [
+        {
+          "name": "steam_id",
+          "type": "Variant",
+          "schema": "source_publishable_has_steam_id_state_input.steam_id"
+        },
+        {
+          "name": "steam",
+          "type": "bool",
+          "schema": "source_publishable_has_steam_id_state_input.steam"
+        },
+        {
+          "name": "unit",
+          "type": "Variant",
+          "schema": "source_status_effect_on_removed_state_input.unit"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_write_state_input.values"
+        },
+        {
+          "name": "item_names",
+          "type": "Array",
+          "schema": "source_item_seq_write_state_input.item_names"
+        },
+        {
+          "name": "item_names",
+          "type": "Array",
+          "schema": "source_item_seq_read_state_input.item_names"
+        },
+        {
+          "name": "json_values",
+          "type": "Dictionary",
+          "schema": "source_item_seq_read_state_input.json_values"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tags",
+        "capacity",
+        "has_steam_id",
+        "steam_checked",
+        "pre_publish",
+        "ops",
+        "ops",
+        "ops",
+        "ops",
+        "ops",
+        "unit",
+        "ops",
+        "values",
+        "total",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_publishable_extra_tags_registration",
+        "test_all_c08_publishable_extra_tags_input_evidence_is_exact",
+        "test_publishable_extra_tags_state",
+        "test_reference_graph_and_actual_c08_publishable_extra_tags",
+        "test_c08_publishable_has_steam_id_registration",
+        "test_all_c08_publishable_has_steam_id_input_evidence_is_exact",
+        "test_publishable_has_steam_id_state",
+        "test_reference_graph_and_actual_c08_publishable_has_steam_id",
+        "test_c08_publishable_pre_publish_registration",
+        "test_all_c08_publishable_pre_publish_input_evidence_is_exact",
+        "test_publishable_pre_publish_state",
+        "test_reference_graph_and_actual_c08_publishable_pre_publish",
+        "test_c08_content_remove_content_registration",
+        "test_all_c08_content_remove_content_input_evidence_is_exact",
+        "test_content_remove_content_state",
+        "test_reference_graph_and_actual_c08_content_remove_content",
+        "test_c08_content_init_registration",
+        "test_all_c08_content_init_input_evidence_is_exact",
+        "test_content_init_state",
+        "test_reference_graph_and_actual_c08_content_init",
+        "test_c08_content_load_registration",
+        "test_all_c08_content_load_input_evidence_is_exact",
+        "test_content_load_state",
+        "test_reference_graph_and_actual_c08_content_load",
+        "test_c08_unlockable_content_on_unlock_registration",
+        "test_all_c08_unlockable_content_on_unlock_input_evidence_is_exact",
+        "test_unlockable_content_on_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_on_unlock",
+        "test_c08_status_effect_on_removed_registration",
+        "test_all_c08_status_effect_on_removed_input_evidence_is_exact",
+        "test_status_effect_on_removed_state",
+        "test_reference_graph_and_actual_c08_status_effect_on_removed",
+        "test_c08_item_seq_write_registration",
+        "test_all_c08_item_seq_write_input_evidence_is_exact",
+        "test_item_seq_write_state",
+        "test_reference_graph_and_actual_c08_item_seq_write",
+        "test_c08_item_seq_read_registration",
+        "test_all_c08_item_seq_read_input_evidence_is_exact",
+        "test_item_seq_read_state",
+        "test_reference_graph_and_actual_c08_item_seq_read",
+        "test_c08_map_objective_reset_registration",
+        "test_all_c08_map_objective_reset_input_evidence_is_exact",
+        "test_map_objective_reset_state",
+        "test_reference_graph_and_actual_c08_map_objective_reset"
+      ],
+      "runtime_proof": "/root/C08PublishableExtraTagsProof; /root/C08PublishableHasSteamIDProof; /root/C08PublishablePrePublishProof; /root/C08ContentRemoveContentProof; /root/C08ContentInitProof; /root/C08ContentLoadProof; /root/C08UnlockableContentOnUnlockProof; /root/C08StatusEffectOnRemovedProof; /root/C08ItemSeqWriteProof; /root/C08ItemSeqReadProof; /root/C08MapObjectiveResetProof",
+      "rule": "Source-backed N2817 bundled Json/entity descriptor state."
     }
   },
   "policy": {

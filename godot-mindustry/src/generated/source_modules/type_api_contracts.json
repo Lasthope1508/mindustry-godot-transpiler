@@ -6498,6 +6498,116 @@
       "rule": "Source-backed Planet compute (Planet.updateTotalRadius, Planet.getOrbitAngle, Planet.getTransform, Planet.lookAt) state from type (N2675 bundled).",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_publishable_extra_tags_state; SourceContentRegistryRuntimeState.source_publishable_has_steam_id_state; SourceContentRegistryRuntimeState.source_publishable_pre_publish_state; SourceContentRegistryRuntimeState.source_content_remove_content_state; SourceContentRegistryRuntimeState.source_content_init_state; SourceContentRegistryRuntimeState.source_content_load_state; SourceContentRegistryRuntimeState.source_unlockable_content_on_unlock_state; SourceContentRegistryRuntimeState.source_status_effect_on_removed_state; SourceContentRegistryRuntimeState.source_item_seq_write_state; SourceContentRegistryRuntimeState.source_item_seq_read_state; SourceMapObjectivesState.source_map_objective_reset_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_publishable_extra_tags_state; SourceContentRegistryRuntimeState.source_publishable_has_steam_id_state; SourceContentRegistryRuntimeState.source_publishable_pre_publish_state; SourceContentRegistryRuntimeState.source_content_remove_content_state; SourceContentRegistryRuntimeState.source_content_init_state; SourceContentRegistryRuntimeState.source_content_load_state; SourceContentRegistryRuntimeState.source_unlockable_content_on_unlock_state; SourceContentRegistryRuntimeState.source_status_effect_on_removed_state; SourceContentRegistryRuntimeState.source_item_seq_write_state; SourceContentRegistryRuntimeState.source_item_seq_read_state; SourceMapObjectivesState.source_map_objective_reset_state",
+      "status": "active",
+      "source_slice": "N2817",
+      "java_source": "core/src/mindustry/type/Publishable.java; core/src/mindustry/ctype/Content.java; core/src/mindustry/ctype/UnlockableContent.java; core/src/mindustry/type/StatusEffect.java; core/src/mindustry/type/ItemSeq.java; core/src/mindustry/game/MapObjectives.java",
+      "source_method": "Publishable.extraTags(); Publishable.hasSteamID(); Publishable.prePublish(); Content.removeContent(); Content.init(); Content.load(); UnlockableContent.onUnlock(); StatusEffect.onRemoved(Unit); ItemSeq.write(Json); ItemSeq.read(Json,JsonValue); MapObjectives.MapObjective.reset()",
+      "params": [
+        {
+          "name": "steam_id",
+          "type": "Variant",
+          "schema": "source_publishable_has_steam_id_state_input.steam_id"
+        },
+        {
+          "name": "steam",
+          "type": "bool",
+          "schema": "source_publishable_has_steam_id_state_input.steam"
+        },
+        {
+          "name": "unit",
+          "type": "Variant",
+          "schema": "source_status_effect_on_removed_state_input.unit"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_item_seq_write_state_input.values"
+        },
+        {
+          "name": "item_names",
+          "type": "Array",
+          "schema": "source_item_seq_write_state_input.item_names"
+        },
+        {
+          "name": "item_names",
+          "type": "Array",
+          "schema": "source_item_seq_read_state_input.item_names"
+        },
+        {
+          "name": "json_values",
+          "type": "Dictionary",
+          "schema": "source_item_seq_read_state_input.json_values"
+        }
+      ],
+      "return_keys": [
+        "tags",
+        "capacity",
+        "has_steam_id",
+        "steam_checked",
+        "pre_publish",
+        "ops",
+        "ops",
+        "ops",
+        "ops",
+        "ops",
+        "unit",
+        "ops",
+        "values",
+        "total",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_publishable_extra_tags_registration",
+        "test_all_c08_publishable_extra_tags_input_evidence_is_exact",
+        "test_publishable_extra_tags_state",
+        "test_reference_graph_and_actual_c08_publishable_extra_tags",
+        "test_c08_publishable_has_steam_id_registration",
+        "test_all_c08_publishable_has_steam_id_input_evidence_is_exact",
+        "test_publishable_has_steam_id_state",
+        "test_reference_graph_and_actual_c08_publishable_has_steam_id",
+        "test_c08_publishable_pre_publish_registration",
+        "test_all_c08_publishable_pre_publish_input_evidence_is_exact",
+        "test_publishable_pre_publish_state",
+        "test_reference_graph_and_actual_c08_publishable_pre_publish",
+        "test_c08_content_remove_content_registration",
+        "test_all_c08_content_remove_content_input_evidence_is_exact",
+        "test_content_remove_content_state",
+        "test_reference_graph_and_actual_c08_content_remove_content",
+        "test_c08_content_init_registration",
+        "test_all_c08_content_init_input_evidence_is_exact",
+        "test_content_init_state",
+        "test_reference_graph_and_actual_c08_content_init",
+        "test_c08_content_load_registration",
+        "test_all_c08_content_load_input_evidence_is_exact",
+        "test_content_load_state",
+        "test_reference_graph_and_actual_c08_content_load",
+        "test_c08_unlockable_content_on_unlock_registration",
+        "test_all_c08_unlockable_content_on_unlock_input_evidence_is_exact",
+        "test_unlockable_content_on_unlock_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_on_unlock",
+        "test_c08_status_effect_on_removed_registration",
+        "test_all_c08_status_effect_on_removed_input_evidence_is_exact",
+        "test_status_effect_on_removed_state",
+        "test_reference_graph_and_actual_c08_status_effect_on_removed",
+        "test_c08_item_seq_write_registration",
+        "test_all_c08_item_seq_write_input_evidence_is_exact",
+        "test_item_seq_write_state",
+        "test_reference_graph_and_actual_c08_item_seq_write",
+        "test_c08_item_seq_read_registration",
+        "test_all_c08_item_seq_read_input_evidence_is_exact",
+        "test_item_seq_read_state",
+        "test_reference_graph_and_actual_c08_item_seq_read",
+        "test_c08_map_objective_reset_registration",
+        "test_all_c08_map_objective_reset_input_evidence_is_exact",
+        "test_map_objective_reset_state",
+        "test_reference_graph_and_actual_c08_map_objective_reset"
+      ],
+      "runtime_proof": "/root/C08PublishableExtraTagsProof; /root/C08PublishableHasSteamIDProof; /root/C08PublishablePrePublishProof; /root/C08ContentRemoveContentProof; /root/C08ContentInitProof; /root/C08ContentLoadProof; /root/C08UnlockableContentOnUnlockProof; /root/C08StatusEffectOnRemovedProof; /root/C08ItemSeqWriteProof; /root/C08ItemSeqReadProof; /root/C08MapObjectiveResetProof",
+      "rule": "Source-backed N2817 bundled Json/entity descriptor state.",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_sector_allow_launch_schematics_state; SourceContentRegistryRuntimeState.source_sector_allow_launch_loadout_state; SourceContentRegistryRuntimeState.source_sector_has_save_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_sector_allow_launch_schematics_state; SourceContentRegistryRuntimeState.source_sector_allow_launch_loadout_state; SourceContentRegistryRuntimeState.source_sector_has_save_state",
       "status": "active",
