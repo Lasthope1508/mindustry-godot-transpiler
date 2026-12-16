@@ -194,6 +194,60 @@ static func source_type_io_write_abilities_state(is_null: bool, abilities: Array
 static func source_type_io_read_abilities_state(length: int) -> Dictionary:
 	return {"abilities": []}
 
+# TypeIO.writeUnitContainer (N2818, TypeIO.java:346-351):
+# public static void writeUnitContainer(Writes write, UnitSyncContainer cont){
+# write.i(cont.unit.id);
+# write.b(cont.unit.classId() & 0xFF);
+# cont.unit.beforeWrite();
+# cont.unit.writeSync(write); }
+# Frame: stream/entity-descriptor (main thread
+# confirmed 2026-12-16, C8-39 B1/B2 precedent):
+# ops list, no live stream in GD. Inputs are the
+# precomputed unit id and classId() callee result.
+# The class id is masked & 0xFF in Java, then
+# write.b narrows to signed byte (200 -> -56).
+# beforeWrite runs AFTER both writes, writeSync
+# last; their bodies are callee tokens, not
+# ported here. No null check in Java: a null
+# container or null unit throws before any op.
+static func source_type_io_write_unit_container_state(cont_is_null: bool, unit_is_null: bool, unit_id: int, class_id: int) -> Dictionary:
+	if cont_is_null or unit_is_null:
+		return {"ops": [], "throws": true}
+	var ops: Array = [["i", wrapi(unit_id, -2147483648, 2147483648)], ["b", wrapi(class_id & 0xFF, -128, 128)], ["before_write"], ["write_sync"]]
+	return {"ops": ops, "throws": false}
+
+# TypeIO.readUnitContainer (N2818, TypeIO.java:353-384):
+# read int id, unsigned byte typeID; look the unit
+# up in Groups.unit by id. Missing: create via
+# EntityMapping.map(typeID & 0xFF).get(), set its
+# id, and mark add only when netClient does not
+# already use that id. readSync always runs;
+# created entities then snapSync; added entities
+# then add() + addRemovedEntity(id). The return
+# is always null ("no need to actually return
+# anything"). Frame: stream/entity-descriptor --
+# id/type_id are the already-read values, entity
+# tokens are the callee results (Groups lookup,
+# EntityMapping create, isEntityUsed); callee
+# bodies are NOT ported. A null mapped entity
+# throws at entity.id(id) after the two reads.
+static func source_type_io_read_unit_container_state(id: int, type_id: int, existing_entity: Variant, mapped_entity: Variant, is_entity_used: bool) -> Dictionary:
+	var ops: Array = [["read_i", id], ["read_ub", type_id]]
+	if existing_entity != null:
+		ops.append(["read_sync", existing_entity])
+		return {"ops": ops, "result": null, "entity": existing_entity, "created": false, "added": false, "is_entity_used_checked": false, "throws": false}
+	ops.append(["map_get", type_id & 0xFF])
+	if mapped_entity == null:
+		return {"ops": ops, "result": null, "entity": null, "created": false, "added": false, "is_entity_used_checked": false, "throws": true}
+	ops.append(["set_id", id])
+	var added: bool = not is_entity_used
+	ops.append(["read_sync", mapped_entity])
+	ops.append(["snap_sync", mapped_entity])
+	if added:
+		ops.append(["add", mapped_entity])
+		ops.append(["add_removed_entity", id])
+	return {"ops": ops, "result": null, "entity": mapped_entity, "created": true, "added": added, "is_entity_used_checked": true, "throws": false}
+
 # TypeIO.writeUnit (N2713, TypeIO.java:386-396):
 # public static void writeUnit(Writes write, Unit unit){
 # write.b(unit == null ? 0 : unit instanceof BlockUnitc ? 1 : 2);
@@ -219,6 +273,31 @@ static func source_type_io_write_unit_state(is_null: bool, is_block_unit: bool, 
 	if is_block_unit:
 		return {"ops": [["b", 1], ["i", wrapi(tile_pos, -2147483648, 2147483648)]]}
 	return {"ops": [["b", 2], ["i", wrapi(unit_id, -2147483648, 2147483648)]]}
+
+# TypeIO.readUnit (N2818, TypeIO.java:399-411):
+# read byte type, then int id -- the id is read
+# BEFORE any type check, so it is consumed even
+# for type 0. Type 0 returns null with no lookup;
+# type 2 returns Groups.unit.getByID(id) (null
+# when missing); type 1 returns the ControlBlock
+# building's unit, null when the building is
+# missing or not a ControlBlock; any other type
+# byte falls through to null with no lookup.
+# Frame: stream/entity-descriptor -- type_byte/id
+# are the already-read values, unit/building/
+# tile_unit tokens are the callee results.
+static func source_type_io_read_unit_state(type_byte: int, id: int, unit: Variant, building: Variant, is_control_block: bool, tile_unit: Variant) -> Dictionary:
+	var ops: Array = [["read_b", type_byte], ["read_i", id]]
+	if type_byte == 0:
+		return {"ops": ops, "result": null, "unit_lookup_checked": false, "building_checked": false}
+	if type_byte == 2:
+		ops.append(["unit_get_by_id", id])
+		return {"ops": ops, "result": unit, "unit_lookup_checked": true, "building_checked": false}
+	if type_byte == 1:
+		ops.append(["world_build", id])
+		var result: Variant = tile_unit if building != null and is_control_block else null
+		return {"ops": ops, "result": result, "unit_lookup_checked": false, "building_checked": true}
+	return {"ops": ops, "result": null, "unit_lookup_checked": false, "building_checked": false}
 
 # TypeIO.writeCommand (N2711, TypeIO.java:413-415):
 # public static void writeCommand(Writes write, @Nullable UnitCommand command){
@@ -293,6 +372,17 @@ static func source_type_io_read_stance_state(value: int, stance_names: Array) ->
 static func source_type_io_write_pos_entity_state(is_null: bool, entity_id: int) -> Dictionary:
 	return {"ops": [["i", wrapi(-1 if is_null else entity_id, -2147483648, 2147483648)]]}
 
+# TypeIO.readPosEntity (N2818, TypeIO.java:436-438):
+# public static Posc readPosEntity(Reads read){
+# return (Posc)Groups.sync.getByID(read.i()); }
+# Frame: stream/entity-descriptor -- id is the
+# already-read int, entity is the Groups.sync
+# lookup callee result (null when missing; the
+# -1 written for a null entity is looked up like
+# any other id).
+static func source_type_io_read_pos_entity_state(id: int, entity: Variant) -> Dictionary:
+	return {"ops": [["read_i", id], ["sync_get_by_id", id]], "result": entity}
+
 # TypeIO.writeEntity (N2711, TypeIO.java:440-442):
 # public static void writeEntity(Writes write, Entityc entity){
 # write.i(entity == null ? -1 : entity.id());
@@ -308,6 +398,16 @@ static func source_type_io_write_pos_entity_state(is_null: bool, entity_id: int)
 static func source_type_io_write_entity_state(is_null: bool, entity_id: int) -> Dictionary:
 	return {"ops": [["i", wrapi(-1 if is_null else entity_id, -2147483648, 2147483648)]]}
 
+# TypeIO.readEntity (N2818, TypeIO.java:444-446):
+# public static <T extends Entityc> T readEntity(Reads read){
+# return (T)Groups.sync.getByID(read.i()); }
+# Frame: stream/entity-descriptor -- same shape
+# as readPosEntity; the generic cast is unchecked
+# erasure in Java, so the lookup token passes
+# through unchanged whatever its kind.
+static func source_type_io_read_entity_state(id: int, entity: Variant) -> Dictionary:
+	return {"ops": [["read_i", id], ["sync_get_by_id", id]], "result": entity}
+
 # TypeIO.writeBuilding (N2711, TypeIO.java:448-450):
 # public static void writeBuilding(Writes write, Building tile){
 # write.i(tile == null ? -1 : tile.pos());
@@ -322,6 +422,17 @@ static func source_type_io_write_entity_state(is_null: bool, entity_id: int) -> 
 # replicated in GD with wrapi. null writes -1 (not Point2.pack, unlike writeTile); pos is the precomputed tile.pos().
 static func source_type_io_write_building_state(is_null: bool, pos: int) -> Dictionary:
 	return {"ops": [["i", wrapi(-1 if is_null else pos, -2147483648, 2147483648)]]}
+
+# TypeIO.readBuilding (N2818, TypeIO.java:452-454):
+# public static Building readBuilding(Reads read){
+# return world.build(read.i()); }
+# Frame: stream/entity-descriptor -- pos is the
+# already-read packed int, building is the
+# world.build callee result (null when no
+# building sits there; the -1 written for a null
+# tile is looked up like any other pos).
+static func source_type_io_read_building_state(pos: int, building: Variant) -> Dictionary:
+	return {"ops": [["read_i", pos], ["world_build", pos]], "result": building}
 
 # TypeIO.writeTile (N2711, TypeIO.java:456-458):
 # public static void writeTile(Writes write, Tile tile){

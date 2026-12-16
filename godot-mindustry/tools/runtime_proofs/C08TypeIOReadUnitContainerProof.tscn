@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource path="res://tools/runtime_proofs/C08TypeIOReadUnitContainerProof.gd" type="Script" id="1"]
+
+[node name="C08TypeIOReadUnitContainerProof" type="Node"]
+script = ExtResource("1")

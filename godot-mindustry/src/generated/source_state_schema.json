@@ -376782,6 +376782,514 @@
       },
       "runtime_proof": "/root/C08MapObjectiveResetProof",
       "rule": "Source-backed MapObjectives.MapObjective.reset() state."
+    },
+    "source_type_io_write_unit_container_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_unit_container_state",
+      "source_slice": "N2818",
+      "keys": {
+        "cont_is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.i(cont.unit.id);",
+          "rule": "Whether the container is null (NPE before any op).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_unit_container_state"
+          ]
+        },
+        "unit_is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.i(cont.unit.id);",
+          "rule": "Whether cont.unit is null (NPE before any op).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_unit_container_state"
+          ]
+        },
+        "unit_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.i(cont.unit.id);",
+          "rule": "Precomputed cont.unit.id written as int.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_unit_container_state"
+          ]
+        },
+        "class_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.b(cont.unit.classId() & 0xFF);",
+          "rule": "classId() callee result, masked and byte-narrowed in GD.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_unit_container_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteUnitContainerProof",
+      "rule": "Source-backed TypeIO.writeUnitContainer(Writes,UnitSyncContainer) state."
+    },
+    "source_type_io_write_unit_container_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_write_unit_container_state",
+      "source_slice": "N2818",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.i(cont.unit.id);",
+          "rule": "Stream descriptor ops in Java order.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_unit_container_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        write.i(cont.unit.id);",
+          "rule": "Whether the write threw on a null container/unit.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_write_unit_container_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOWriteUnitContainerProof",
+      "rule": "Source-backed TypeIO.writeUnitContainer(Writes,UnitSyncContainer) state."
+    },
+    "source_type_io_read_unit_container_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_unit_container_state",
+      "source_slice": "N2818",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int id = read.i();",
+          "rule": "Already-read unit id.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_container_state"
+          ]
+        },
+        "type_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int typeID = read.ub();",
+          "rule": "Already-read unsigned byte type id.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_container_state"
+          ]
+        },
+        "existing_entity": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        Unit entity = Groups.unit.getByID(id);",
+          "rule": "Groups.unit lookup callee result token, null when missing.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_container_state"
+          ]
+        },
+        "mapped_entity": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            entity = (Unit)EntityMapping.map(typeID & 0xFF).get();",
+          "rule": "EntityMapping create callee result token.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_container_state"
+          ]
+        },
+        "is_entity_used": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                add = true;",
+          "rule": "netClient.isEntityUsed(id) callee result; only evaluated when created.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_container_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadUnitContainerProof",
+      "rule": "Source-backed TypeIO.readUnitContainer(Reads) state."
+    },
+    "source_type_io_read_unit_container_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_unit_container_state",
+      "source_slice": "N2818",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int id = read.i();",
+          "rule": "Stream descriptor ops in Java order.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_container_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return null; //no need to actually return anything",
+          "rule": "Always null, bug-faithful.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_container_state"
+          ]
+        },
+        "entity": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        Unit entity = Groups.unit.getByID(id);",
+          "rule": "Existing or created entity token.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_container_state"
+          ]
+        },
+        "created": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            created = true;",
+          "rule": "Whether a new entity was created.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_container_state"
+          ]
+        },
+        "added": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                add = true;",
+          "rule": "Whether the created entity was added.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_container_state"
+          ]
+        },
+        "is_entity_used_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                add = true;",
+          "rule": "Whether isEntityUsed was evaluated (created branch only).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_container_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            entity.id(id);",
+          "rule": "Whether a null mapped entity threw.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_container_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadUnitContainerProof",
+      "rule": "Source-backed TypeIO.readUnitContainer(Reads) state."
+    },
+    "source_type_io_read_unit_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_unit_state",
+      "source_slice": "N2818",
+      "keys": {
+        "type_byte": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        if(type == 0) return null;",
+          "rule": "Already-read signed type byte.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_state"
+          ]
+        },
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int id = read.i();",
+          "rule": "Already-read int id/pos, consumed before type checks.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_state"
+          ]
+        },
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return Groups.unit.getByID(id);",
+          "rule": "Groups.unit lookup callee result token.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_state"
+          ]
+        },
+        "building": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            Building tile = world.build(id);",
+          "rule": "world.build callee result token, null when missing.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_state"
+          ]
+        },
+        "is_control_block": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return tile instanceof ControlBlock cont ? cont.unit() : null;",
+          "rule": "Whether the building is a ControlBlock.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_state"
+          ]
+        },
+        "tile_unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return tile instanceof ControlBlock cont ? cont.unit() : null;",
+          "rule": "ControlBlock unit() callee result token.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadUnitProof",
+      "rule": "Source-backed TypeIO.readUnit(Reads) state."
+    },
+    "source_type_io_read_unit_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_unit_state",
+      "source_slice": "N2818",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        int id = read.i();",
+          "rule": "Stream descriptor ops in Java order.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        if(type == 0) return null;",
+          "rule": "Resolved unit token or null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_state"
+          ]
+        },
+        "unit_lookup_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            return Groups.unit.getByID(id);",
+          "rule": "Whether the Groups.unit lookup ran (type 2 only).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_state"
+          ]
+        },
+        "building_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            Building tile = world.build(id);",
+          "rule": "Whether world.build ran (type 1 only).",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_unit_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadUnitProof",
+      "rule": "Source-backed TypeIO.readUnit(Reads) state."
+    },
+    "source_type_io_read_pos_entity_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_pos_entity_state",
+      "source_slice": "N2818",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return (Posc)Groups.sync.getByID(read.i());",
+          "rule": "Already-read entity id.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_pos_entity_state"
+          ]
+        },
+        "entity": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return (Posc)Groups.sync.getByID(read.i());",
+          "rule": "Groups.sync lookup callee result token.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_pos_entity_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadPosEntityProof",
+      "rule": "Source-backed TypeIO.readPosEntity(Reads) state."
+    },
+    "source_type_io_read_pos_entity_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_pos_entity_state",
+      "source_slice": "N2818",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return (Posc)Groups.sync.getByID(read.i());",
+          "rule": "Stream descriptor ops in Java order.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_pos_entity_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return (Posc)Groups.sync.getByID(read.i());",
+          "rule": "Lookup token, null when missing.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_pos_entity_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadPosEntityProof",
+      "rule": "Source-backed TypeIO.readPosEntity(Reads) state."
+    },
+    "source_type_io_read_entity_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_entity_state",
+      "source_slice": "N2818",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return (T)Groups.sync.getByID(read.i());",
+          "rule": "Already-read entity id.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_entity_state"
+          ]
+        },
+        "entity": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return (T)Groups.sync.getByID(read.i());",
+          "rule": "Groups.sync lookup callee result token.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_entity_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadEntityProof",
+      "rule": "Source-backed TypeIO.readEntity(Reads) state."
+    },
+    "source_type_io_read_entity_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_entity_state",
+      "source_slice": "N2818",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return (T)Groups.sync.getByID(read.i());",
+          "rule": "Stream descriptor ops in Java order.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_entity_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return (T)Groups.sync.getByID(read.i());",
+          "rule": "Lookup token unchanged, null when missing.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_entity_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadEntityProof",
+      "rule": "Source-backed TypeIO.readEntity(Reads) state."
+    },
+    "source_type_io_read_building_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_building_state",
+      "source_slice": "N2818",
+      "keys": {
+        "pos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return world.build(read.i());",
+          "rule": "Already-read packed tile pos.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_building_state"
+          ]
+        },
+        "building": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return world.build(read.i());",
+          "rule": "world.build callee result token.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_building_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadBuildingProof",
+      "rule": "Source-backed TypeIO.readBuilding(Reads) state."
+    },
+    "source_type_io_read_building_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_building_state",
+      "source_slice": "N2818",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return world.build(read.i());",
+          "rule": "Stream descriptor ops in Java order.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_building_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        return world.build(read.i());",
+          "rule": "Building token, null when missing.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_building_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadBuildingProof",
+      "rule": "Source-backed TypeIO.readBuilding(Reads) state."
     }
   },
   "version": 1

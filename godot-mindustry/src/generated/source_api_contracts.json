@@ -149005,6 +149005,244 @@
       ],
       "runtime_proof": "/root/C08PublishableExtraTagsProof; /root/C08PublishableHasSteamIDProof; /root/C08PublishablePrePublishProof; /root/C08ContentRemoveContentProof; /root/C08ContentInitProof; /root/C08ContentLoadProof; /root/C08UnlockableContentOnUnlockProof; /root/C08StatusEffectOnRemovedProof; /root/C08ItemSeqWriteProof; /root/C08ItemSeqReadProof; /root/C08MapObjectiveResetProof",
       "rule": "Source-backed N2817 bundled Json/entity descriptor state."
+    },
+    "SourceTypeIOState.source_type_io_write_unit_container_state": {
+      "status": "active",
+      "source_slice": "N2818",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.writeUnitContainer(Writes,UnitSyncContainer)",
+      "params": [
+        {
+          "name": "cont_is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_unit_container_state_input.cont_is_null"
+        },
+        {
+          "name": "unit_is_null",
+          "type": "bool",
+          "schema": "source_type_io_write_unit_container_state_input.unit_is_null"
+        },
+        {
+          "name": "unit_id",
+          "type": "int",
+          "schema": "source_type_io_write_unit_container_state_input.unit_id"
+        },
+        {
+          "name": "class_id",
+          "type": "int",
+          "schema": "source_type_io_write_unit_container_state_input.class_id"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_write_unit_container_registration",
+        "test_all_c08_type_io_write_unit_container_input_evidence_is_exact",
+        "test_type_io_write_unit_container_state",
+        "test_reference_graph_and_actual_c08_type_io_write_unit_container"
+      ],
+      "runtime_proof": "/root/C08TypeIOWriteUnitContainerProof",
+      "rule": "Source-backed TypeIO.writeUnitContainer(Writes,UnitSyncContainer) state."
+    },
+    "SourceTypeIOState.source_type_io_read_unit_container_state": {
+      "status": "active",
+      "source_slice": "N2818",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readUnitContainer(Reads)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_type_io_read_unit_container_state_input.id"
+        },
+        {
+          "name": "type_id",
+          "type": "int",
+          "schema": "source_type_io_read_unit_container_state_input.type_id"
+        },
+        {
+          "name": "existing_entity",
+          "type": "Variant",
+          "schema": "source_type_io_read_unit_container_state_input.existing_entity"
+        },
+        {
+          "name": "mapped_entity",
+          "type": "Variant",
+          "schema": "source_type_io_read_unit_container_state_input.mapped_entity"
+        },
+        {
+          "name": "is_entity_used",
+          "type": "bool",
+          "schema": "source_type_io_read_unit_container_state_input.is_entity_used"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "entity",
+        "created",
+        "added",
+        "is_entity_used_checked",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_read_unit_container_registration",
+        "test_all_c08_type_io_read_unit_container_input_evidence_is_exact",
+        "test_type_io_read_unit_container_state",
+        "test_reference_graph_and_actual_c08_type_io_read_unit_container"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadUnitContainerProof",
+      "rule": "Source-backed TypeIO.readUnitContainer(Reads) state."
+    },
+    "SourceTypeIOState.source_type_io_read_unit_state": {
+      "status": "active",
+      "source_slice": "N2818",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readUnit(Reads)",
+      "params": [
+        {
+          "name": "type_byte",
+          "type": "int",
+          "schema": "source_type_io_read_unit_state_input.type_byte"
+        },
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_type_io_read_unit_state_input.id"
+        },
+        {
+          "name": "unit",
+          "type": "Variant",
+          "schema": "source_type_io_read_unit_state_input.unit"
+        },
+        {
+          "name": "building",
+          "type": "Variant",
+          "schema": "source_type_io_read_unit_state_input.building"
+        },
+        {
+          "name": "is_control_block",
+          "type": "bool",
+          "schema": "source_type_io_read_unit_state_input.is_control_block"
+        },
+        {
+          "name": "tile_unit",
+          "type": "Variant",
+          "schema": "source_type_io_read_unit_state_input.tile_unit"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "unit_lookup_checked",
+        "building_checked"
+      ],
+      "tests": [
+        "test_c08_type_io_read_unit_registration",
+        "test_all_c08_type_io_read_unit_input_evidence_is_exact",
+        "test_type_io_read_unit_state",
+        "test_reference_graph_and_actual_c08_type_io_read_unit"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadUnitProof",
+      "rule": "Source-backed TypeIO.readUnit(Reads) state."
+    },
+    "SourceTypeIOState.source_type_io_read_pos_entity_state": {
+      "status": "active",
+      "source_slice": "N2818",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readPosEntity(Reads)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_type_io_read_pos_entity_state_input.id"
+        },
+        {
+          "name": "entity",
+          "type": "Variant",
+          "schema": "source_type_io_read_pos_entity_state_input.entity"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result"
+      ],
+      "tests": [
+        "test_c08_type_io_read_pos_entity_registration",
+        "test_all_c08_type_io_read_pos_entity_input_evidence_is_exact",
+        "test_type_io_read_pos_entity_state",
+        "test_reference_graph_and_actual_c08_type_io_read_pos_entity"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadPosEntityProof",
+      "rule": "Source-backed TypeIO.readPosEntity(Reads) state."
+    },
+    "SourceTypeIOState.source_type_io_read_entity_state": {
+      "status": "active",
+      "source_slice": "N2818",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readEntity(Reads)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_type_io_read_entity_state_input.id"
+        },
+        {
+          "name": "entity",
+          "type": "Variant",
+          "schema": "source_type_io_read_entity_state_input.entity"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result"
+      ],
+      "tests": [
+        "test_c08_type_io_read_entity_registration",
+        "test_all_c08_type_io_read_entity_input_evidence_is_exact",
+        "test_type_io_read_entity_state",
+        "test_reference_graph_and_actual_c08_type_io_read_entity"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadEntityProof",
+      "rule": "Source-backed TypeIO.readEntity(Reads) state."
+    },
+    "SourceTypeIOState.source_type_io_read_building_state": {
+      "status": "active",
+      "source_slice": "N2818",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readBuilding(Reads)",
+      "params": [
+        {
+          "name": "pos",
+          "type": "int",
+          "schema": "source_type_io_read_building_state_input.pos"
+        },
+        {
+          "name": "building",
+          "type": "Variant",
+          "schema": "source_type_io_read_building_state_input.building"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result"
+      ],
+      "tests": [
+        "test_c08_type_io_read_building_registration",
+        "test_all_c08_type_io_read_building_input_evidence_is_exact",
+        "test_type_io_read_building_state",
+        "test_reference_graph_and_actual_c08_type_io_read_building"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadBuildingProof",
+      "rule": "Source-backed TypeIO.readBuilding(Reads) state."
     }
   },
   "policy": {
