@@ -1,6 +1,25 @@
 extends RefCounted
 class_name SourceUIState
 
+
+# UI.loadColors() (N2815, UI.java:98-104):
+# entity descriptor -- the palette colors are
+# precomputed inputs, put ops run in exact Java
+# order and overwrite existing keys while other
+# keys are kept; the highlight is a copy of the
+# accent lerped toward white, so the accent
+# input itself is never mutated. Frame
+# confirmed by main thread at numbering
+# 2026-12-16: entity/atlas descriptor.
+static func source_ui_load_colors_state(colors: Dictionary, accent: Color, stat: Color, negative_stat: Color) -> Dictionary:
+	var result: Dictionary = colors.duplicate()
+	result["accent"] = accent
+	result["unlaunched"] = Color.html("8982ed")
+	result["highlight"] = accent.lerp(Color.WHITE, 0.3)
+	result["stat"] = stat
+	result["negstat"] = negative_stat
+	return {"colors": result, "ops": [["colors_put", "accent"], ["colors_put", "unlaunched"], ["colors_put", "highlight"], ["colors_put", "stat"], ["colors_put", "negstat"]]}
+
 # UI.getDependencies() (N2628, UI.java:152-153):
 #     public Seq<AssetDescriptor> getDependencies(){
 #         return Seq.with(new AssetDescriptor<>(Control.class), new AssetDescriptor<>("outline", Font.class), new AssetDescriptor<>("default", Font.class), new AssetDescriptor<>(Mods.class));

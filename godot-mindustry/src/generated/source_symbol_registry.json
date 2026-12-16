@@ -326617,6 +326617,726 @@
         "test_reference_graph_and_actual_c08_net_client_sync"
       ],
       "runtime_proof": "/root/C08NetClientSyncProof"
+    },
+    "source_net_server_on_disconnect_state_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_on_disconnect_state",
+      "godot_symbol": "source_net_server_on_disconnect_state_input.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.onDisconnect(Player,String)",
+      "java_expr": "    public static void onDisconnect(Player player, String reason){",
+      "rule": "Precomputed descriptor for player.",
+      "tests": [
+        "test_c08_net_server_on_disconnect_registration",
+        "test_all_c08_net_server_on_disconnect_input_evidence_is_exact",
+        "test_net_server_on_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_server_on_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetServerOnDisconnectProof"
+    },
+    "source_net_server_on_disconnect_state_input.reason": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_on_disconnect_state",
+      "godot_symbol": "source_net_server_on_disconnect_state_input.reason",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.onDisconnect(Player,String)",
+      "java_expr": "        if(player.con == null){",
+      "rule": "Precomputed descriptor for reason.",
+      "tests": [
+        "test_c08_net_server_on_disconnect_registration",
+        "test_all_c08_net_server_on_disconnect_input_evidence_is_exact",
+        "test_net_server_on_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_server_on_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetServerOnDisconnectProof"
+    },
+    "source_net_server_on_disconnect_state_input.show_connect_messages": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_on_disconnect_state",
+      "godot_symbol": "source_net_server_on_disconnect_state_input.show_connect_messages",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.onDisconnect(Player,String)",
+      "java_expr": "                Events.fire(new PlayerLeave(player));",
+      "rule": "Precomputed descriptor for show_connect_messages.",
+      "tests": [
+        "test_c08_net_server_on_disconnect_registration",
+        "test_all_c08_net_server_on_disconnect_input_evidence_is_exact",
+        "test_net_server_on_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_server_on_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetServerOnDisconnectProof"
+    },
+    "source_net_server_on_disconnect_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_on_disconnect_state",
+      "godot_symbol": "source_net_server_on_disconnect_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.onDisconnect(Player,String)",
+      "java_expr": "    public static void onDisconnect(Player player, String reason){",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_net_server_on_disconnect_registration",
+        "test_all_c08_net_server_on_disconnect_input_evidence_is_exact",
+        "test_net_server_on_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_server_on_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetServerOnDisconnectProof"
+    },
+    "source_net_server_on_disconnect_state_result.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_on_disconnect_state",
+      "godot_symbol": "source_net_server_on_disconnect_state_result.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.onDisconnect(Player,String)",
+      "java_expr": "        if(player.con == null){",
+      "rule": "Precomputed descriptor for player.",
+      "tests": [
+        "test_c08_net_server_on_disconnect_registration",
+        "test_all_c08_net_server_on_disconnect_input_evidence_is_exact",
+        "test_net_server_on_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_server_on_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetServerOnDisconnectProof"
+    },
+    "source_net_server_on_disconnect_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_on_disconnect_state",
+      "godot_symbol": "source_net_server_on_disconnect_state_result.message",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.onDisconnect(Player,String)",
+      "java_expr": "                Events.fire(new PlayerLeave(player));",
+      "rule": "Precomputed descriptor for message.",
+      "tests": [
+        "test_c08_net_server_on_disconnect_registration",
+        "test_all_c08_net_server_on_disconnect_input_evidence_is_exact",
+        "test_net_server_on_disconnect_state",
+        "test_reference_graph_and_actual_c08_net_server_on_disconnect"
+      ],
+      "runtime_proof": "/root/C08NetServerOnDisconnectProof"
+    },
+    "source_net_server_connect_confirm_state_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_connect_confirm_state",
+      "godot_symbol": "source_net_server_connect_confirm_state_input.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.connectConfirm(Player)",
+      "java_expr": "    public static void connectConfirm(Player player){",
+      "rule": "Precomputed descriptor for player.",
+      "tests": [
+        "test_c08_net_server_connect_confirm_registration",
+        "test_all_c08_net_server_connect_confirm_input_evidence_is_exact",
+        "test_net_server_connect_confirm_state",
+        "test_reference_graph_and_actual_c08_net_server_connect_confirm"
+      ],
+      "runtime_proof": "/root/C08NetServerConnectConfirmProof"
+    },
+    "source_net_server_connect_confirm_state_input.show_connect_messages": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_connect_confirm_state",
+      "godot_symbol": "source_net_server_connect_confirm_state_input.show_connect_messages",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.connectConfirm(Player)",
+      "java_expr": "        if(player.con.kicked) return;",
+      "rule": "Precomputed descriptor for show_connect_messages.",
+      "tests": [
+        "test_c08_net_server_connect_confirm_registration",
+        "test_all_c08_net_server_connect_confirm_input_evidence_is_exact",
+        "test_net_server_connect_confirm_state",
+        "test_reference_graph_and_actual_c08_net_server_connect_confirm"
+      ],
+      "runtime_proof": "/root/C08NetServerConnectConfirmProof"
+    },
+    "source_net_server_connect_confirm_state_input.motd": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_connect_confirm_state",
+      "godot_symbol": "source_net_server_connect_confirm_state_input.motd",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.connectConfirm(Player)",
+      "java_expr": "        Events.fire(new PlayerConnectionConfirmed(player));",
+      "rule": "Precomputed descriptor for motd.",
+      "tests": [
+        "test_c08_net_server_connect_confirm_registration",
+        "test_all_c08_net_server_connect_confirm_input_evidence_is_exact",
+        "test_net_server_connect_confirm_state",
+        "test_reference_graph_and_actual_c08_net_server_connect_confirm"
+      ],
+      "runtime_proof": "/root/C08NetServerConnectConfirmProof"
+    },
+    "source_net_server_connect_confirm_state_input.death_delay": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_connect_confirm_state",
+      "godot_symbol": "source_net_server_connect_confirm_state_input.death_delay",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.connectConfirm(Player)",
+      "java_expr": "        Events.fire(new PlayerJoin(player));",
+      "rule": "Precomputed descriptor for death_delay.",
+      "tests": [
+        "test_c08_net_server_connect_confirm_registration",
+        "test_all_c08_net_server_connect_confirm_input_evidence_is_exact",
+        "test_net_server_connect_confirm_state",
+        "test_reference_graph_and_actual_c08_net_server_connect_confirm"
+      ],
+      "runtime_proof": "/root/C08NetServerConnectConfirmProof"
+    },
+    "source_net_server_connect_confirm_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_connect_confirm_state",
+      "godot_symbol": "source_net_server_connect_confirm_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.connectConfirm(Player)",
+      "java_expr": "    public static void connectConfirm(Player player){",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_net_server_connect_confirm_registration",
+        "test_all_c08_net_server_connect_confirm_input_evidence_is_exact",
+        "test_net_server_connect_confirm_state",
+        "test_reference_graph_and_actual_c08_net_server_connect_confirm"
+      ],
+      "runtime_proof": "/root/C08NetServerConnectConfirmProof"
+    },
+    "source_net_server_connect_confirm_state_result.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_connect_confirm_state",
+      "godot_symbol": "source_net_server_connect_confirm_state_result.player",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.connectConfirm(Player)",
+      "java_expr": "        if(player.con.kicked) return;",
+      "rule": "Precomputed descriptor for player.",
+      "tests": [
+        "test_c08_net_server_connect_confirm_registration",
+        "test_all_c08_net_server_connect_confirm_input_evidence_is_exact",
+        "test_net_server_connect_confirm_state",
+        "test_reference_graph_and_actual_c08_net_server_connect_confirm"
+      ],
+      "runtime_proof": "/root/C08NetServerConnectConfirmProof"
+    },
+    "source_net_server_connect_confirm_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_connect_confirm_state",
+      "godot_symbol": "source_net_server_connect_confirm_state_result.throws",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.connectConfirm(Player)",
+      "java_expr": "        Events.fire(new PlayerConnectionConfirmed(player));",
+      "rule": "Precomputed descriptor for throws.",
+      "tests": [
+        "test_c08_net_server_connect_confirm_registration",
+        "test_all_c08_net_server_connect_confirm_input_evidence_is_exact",
+        "test_net_server_connect_confirm_state",
+        "test_reference_graph_and_actual_c08_net_server_connect_confirm"
+      ],
+      "runtime_proof": "/root/C08NetServerConnectConfirmProof"
+    },
+    "source_net_server_connect_confirm_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_connect_confirm_state",
+      "godot_symbol": "source_net_server_connect_confirm_state_result.error",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.connectConfirm(Player)",
+      "java_expr": "        Events.fire(new PlayerJoin(player));",
+      "rule": "Precomputed descriptor for error.",
+      "tests": [
+        "test_c08_net_server_connect_confirm_registration",
+        "test_all_c08_net_server_connect_confirm_input_evidence_is_exact",
+        "test_net_server_connect_confirm_state",
+        "test_reference_graph_and_actual_c08_net_server_connect_confirm"
+      ],
+      "runtime_proof": "/root/C08NetServerConnectConfirmProof"
+    },
+    "source_net_server_update_state_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_update_state",
+      "godot_symbol": "source_net_server_update_state_input.state",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.update()",
+      "java_expr": "    public void update(){",
+      "rule": "Precomputed descriptor for state.",
+      "tests": [
+        "test_c08_net_server_update_registration",
+        "test_all_c08_net_server_update_input_evidence_is_exact",
+        "test_net_server_update_state",
+        "test_reference_graph_and_actual_c08_net_server_update"
+      ],
+      "runtime_proof": "/root/C08NetServerUpdateProof"
+    },
+    "source_net_server_update_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_update_state",
+      "godot_symbol": "source_net_server_update_state_input.headless",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.update()",
+      "java_expr": "        if(!headless && !closing && net.server() && state.isMenu()){",
+      "rule": "Precomputed descriptor for headless.",
+      "tests": [
+        "test_c08_net_server_update_registration",
+        "test_all_c08_net_server_update_input_evidence_is_exact",
+        "test_net_server_update_state",
+        "test_reference_graph_and_actual_c08_net_server_update"
+      ],
+      "runtime_proof": "/root/C08NetServerUpdateProof"
+    },
+    "source_net_server_update_state_input.net_server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_update_state",
+      "godot_symbol": "source_net_server_update_state_input.net_server",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.update()",
+      "java_expr": "            ui.loadfrag.show(\"@server.closing\");",
+      "rule": "Precomputed descriptor for net_server.",
+      "tests": [
+        "test_c08_net_server_update_registration",
+        "test_all_c08_net_server_update_input_evidence_is_exact",
+        "test_net_server_update_state",
+        "test_reference_graph_and_actual_c08_net_server_update"
+      ],
+      "runtime_proof": "/root/C08NetServerUpdateProof"
+    },
+    "source_net_server_update_state_input.is_menu": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_update_state",
+      "godot_symbol": "source_net_server_update_state_input.is_menu",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.update()",
+      "java_expr": "                boolean waiting = isWaitingForPlayers(), paused = state.isPaused();",
+      "rule": "Precomputed descriptor for is_menu.",
+      "tests": [
+        "test_c08_net_server_update_registration",
+        "test_all_c08_net_server_update_input_evidence_is_exact",
+        "test_net_server_update_state",
+        "test_reference_graph_and_actual_c08_net_server_update"
+      ],
+      "runtime_proof": "/root/C08NetServerUpdateProof"
+    },
+    "source_net_server_update_state_input.is_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_update_state",
+      "godot_symbol": "source_net_server_update_state_input.is_game",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.update()",
+      "java_expr": "            sync();",
+      "rule": "Precomputed descriptor for is_game.",
+      "tests": [
+        "test_c08_net_server_update_registration",
+        "test_all_c08_net_server_update_input_evidence_is_exact",
+        "test_net_server_update_state",
+        "test_reference_graph_and_actual_c08_net_server_update"
+      ],
+      "runtime_proof": "/root/C08NetServerUpdateProof"
+    },
+    "source_net_server_update_state_input.pvp": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_update_state",
+      "godot_symbol": "source_net_server_update_state_input.pvp",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.update()",
+      "java_expr": "    public void update(){",
+      "rule": "Precomputed descriptor for pvp.",
+      "tests": [
+        "test_c08_net_server_update_registration",
+        "test_all_c08_net_server_update_input_evidence_is_exact",
+        "test_net_server_update_state",
+        "test_reference_graph_and_actual_c08_net_server_update"
+      ],
+      "runtime_proof": "/root/C08NetServerUpdateProof"
+    },
+    "source_net_server_update_state_input.pvp_auto_pause": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_update_state",
+      "godot_symbol": "source_net_server_update_state_input.pvp_auto_pause",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.update()",
+      "java_expr": "        if(!headless && !closing && net.server() && state.isMenu()){",
+      "rule": "Precomputed descriptor for pvp_auto_pause.",
+      "tests": [
+        "test_c08_net_server_update_registration",
+        "test_all_c08_net_server_update_input_evidence_is_exact",
+        "test_net_server_update_state",
+        "test_reference_graph_and_actual_c08_net_server_update"
+      ],
+      "runtime_proof": "/root/C08NetServerUpdateProof"
+    },
+    "source_net_server_update_state_input.waiting": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_update_state",
+      "godot_symbol": "source_net_server_update_state_input.waiting",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.update()",
+      "java_expr": "            ui.loadfrag.show(\"@server.closing\");",
+      "rule": "Precomputed descriptor for waiting.",
+      "tests": [
+        "test_c08_net_server_update_registration",
+        "test_all_c08_net_server_update_input_evidence_is_exact",
+        "test_net_server_update_state",
+        "test_reference_graph_and_actual_c08_net_server_update"
+      ],
+      "runtime_proof": "/root/C08NetServerUpdateProof"
+    },
+    "source_net_server_update_state_input.paused": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_update_state",
+      "godot_symbol": "source_net_server_update_state_input.paused",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.update()",
+      "java_expr": "                boolean waiting = isWaitingForPlayers(), paused = state.isPaused();",
+      "rule": "Precomputed descriptor for paused.",
+      "tests": [
+        "test_c08_net_server_update_registration",
+        "test_all_c08_net_server_update_input_evidence_is_exact",
+        "test_net_server_update_state",
+        "test_reference_graph_and_actual_c08_net_server_update"
+      ],
+      "runtime_proof": "/root/C08NetServerUpdateProof"
+    },
+    "source_net_server_update_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_update_state",
+      "godot_symbol": "source_net_server_update_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.update()",
+      "java_expr": "    public void update(){",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_net_server_update_registration",
+        "test_all_c08_net_server_update_input_evidence_is_exact",
+        "test_net_server_update_state",
+        "test_reference_graph_and_actual_c08_net_server_update"
+      ],
+      "runtime_proof": "/root/C08NetServerUpdateProof"
+    },
+    "source_net_server_update_state_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_update_state",
+      "godot_symbol": "source_net_server_update_state_result.state",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.update()",
+      "java_expr": "        if(!headless && !closing && net.server() && state.isMenu()){",
+      "rule": "Precomputed descriptor for state.",
+      "tests": [
+        "test_c08_net_server_update_registration",
+        "test_all_c08_net_server_update_input_evidence_is_exact",
+        "test_net_server_update_state",
+        "test_reference_graph_and_actual_c08_net_server_update"
+      ],
+      "runtime_proof": "/root/C08NetServerUpdateProof"
+    },
+    "source_net_server_update_state_result.waiting_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_server_update_state",
+      "godot_symbol": "source_net_server_update_state_result.waiting_checked",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "java_method": "NetServer.update()",
+      "java_expr": "            ui.loadfrag.show(\"@server.closing\");",
+      "rule": "Precomputed descriptor for waiting_checked.",
+      "tests": [
+        "test_c08_net_server_update_registration",
+        "test_all_c08_net_server_update_input_evidence_is_exact",
+        "test_net_server_update_state",
+        "test_reference_graph_and_actual_c08_net_server_update"
+      ],
+      "runtime_proof": "/root/C08NetServerUpdateProof"
+    },
+    "source_renderer_load_fluid_frames_state_input.atlas_regions": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_load_fluid_frames_state",
+      "godot_symbol": "source_renderer_load_fluid_frames_state_input.atlas_regions",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.loadFluidFrames()",
+      "java_expr": "    public void loadFluidFrames(){",
+      "rule": "Precomputed descriptor for atlas_regions.",
+      "tests": [
+        "test_c08_renderer_load_fluid_frames_registration",
+        "test_all_c08_renderer_load_fluid_frames_input_evidence_is_exact",
+        "test_renderer_load_fluid_frames_state",
+        "test_reference_graph_and_actual_c08_renderer_load_fluid_frames"
+      ],
+      "runtime_proof": "/root/C08RendererLoadFluidFramesProof"
+    },
+    "source_renderer_load_fluid_frames_state_input.error_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_load_fluid_frames_state",
+      "godot_symbol": "source_renderer_load_fluid_frames_state_input.error_region",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.loadFluidFrames()",
+      "java_expr": "        fluidFrames = new TextureRegion[2][Liquid.animationFrames];",
+      "rule": "Precomputed descriptor for error_region.",
+      "tests": [
+        "test_c08_renderer_load_fluid_frames_registration",
+        "test_all_c08_renderer_load_fluid_frames_input_evidence_is_exact",
+        "test_renderer_load_fluid_frames_state",
+        "test_reference_graph_and_actual_c08_renderer_load_fluid_frames"
+      ],
+      "runtime_proof": "/root/C08RendererLoadFluidFramesProof"
+    },
+    "source_renderer_load_fluid_frames_state_input.animation_frames": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_load_fluid_frames_state",
+      "godot_symbol": "source_renderer_load_fluid_frames_state_input.animation_frames",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.loadFluidFrames()",
+      "java_expr": "        String[] fluidTypes = {\"liquid\", \"gas\"};",
+      "rule": "Precomputed descriptor for animation_frames.",
+      "tests": [
+        "test_c08_renderer_load_fluid_frames_registration",
+        "test_all_c08_renderer_load_fluid_frames_input_evidence_is_exact",
+        "test_renderer_load_fluid_frames_state",
+        "test_reference_graph_and_actual_c08_renderer_load_fluid_frames"
+      ],
+      "runtime_proof": "/root/C08RendererLoadFluidFramesProof"
+    },
+    "source_renderer_load_fluid_frames_state_result.fluid_frames": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_load_fluid_frames_state",
+      "godot_symbol": "source_renderer_load_fluid_frames_state_result.fluid_frames",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.loadFluidFrames()",
+      "java_expr": "    public void loadFluidFrames(){",
+      "rule": "Precomputed descriptor for fluid_frames.",
+      "tests": [
+        "test_c08_renderer_load_fluid_frames_registration",
+        "test_all_c08_renderer_load_fluid_frames_input_evidence_is_exact",
+        "test_renderer_load_fluid_frames_state",
+        "test_reference_graph_and_actual_c08_renderer_load_fluid_frames"
+      ],
+      "runtime_proof": "/root/C08RendererLoadFluidFramesProof"
+    },
+    "source_renderer_load_fluid_frames_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_load_fluid_frames_state",
+      "godot_symbol": "source_renderer_load_fluid_frames_state_result.ops",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.loadFluidFrames()",
+      "java_expr": "        fluidFrames = new TextureRegion[2][Liquid.animationFrames];",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_renderer_load_fluid_frames_registration",
+        "test_all_c08_renderer_load_fluid_frames_input_evidence_is_exact",
+        "test_renderer_load_fluid_frames_state",
+        "test_reference_graph_and_actual_c08_renderer_load_fluid_frames"
+      ],
+      "runtime_proof": "/root/C08RendererLoadFluidFramesProof"
+    },
+    "source_renderer_load_fluid_frames_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_load_fluid_frames_state",
+      "godot_symbol": "source_renderer_load_fluid_frames_state_result.throws",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.loadFluidFrames()",
+      "java_expr": "        String[] fluidTypes = {\"liquid\", \"gas\"};",
+      "rule": "Precomputed descriptor for throws.",
+      "tests": [
+        "test_c08_renderer_load_fluid_frames_registration",
+        "test_all_c08_renderer_load_fluid_frames_input_evidence_is_exact",
+        "test_renderer_load_fluid_frames_state",
+        "test_reference_graph_and_actual_c08_renderer_load_fluid_frames"
+      ],
+      "runtime_proof": "/root/C08RendererLoadFluidFramesProof"
+    },
+    "source_renderer_load_fluid_frames_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_load_fluid_frames_state",
+      "godot_symbol": "source_renderer_load_fluid_frames_state_result.error",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.loadFluidFrames()",
+      "java_expr": "                fluidFrames[i][j] = atlas.find(\"fluid-\" + fluidTypes[i] + \"-\" + j);",
+      "rule": "Precomputed descriptor for error.",
+      "tests": [
+        "test_c08_renderer_load_fluid_frames_registration",
+        "test_all_c08_renderer_load_fluid_frames_input_evidence_is_exact",
+        "test_renderer_load_fluid_frames_state",
+        "test_reference_graph_and_actual_c08_renderer_load_fluid_frames"
+      ],
+      "runtime_proof": "/root/C08RendererLoadFluidFramesProof"
+    },
+    "source_renderer_setup_bloom_state_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_setup_bloom_state",
+      "godot_symbol": "source_renderer_setup_bloom_state_input.state",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.setupBloom()",
+      "java_expr": "    void setupBloom(){",
+      "rule": "Precomputed descriptor for state.",
+      "tests": [
+        "test_c08_renderer_setup_bloom_registration",
+        "test_all_c08_renderer_setup_bloom_input_evidence_is_exact",
+        "test_renderer_setup_bloom_state",
+        "test_reference_graph_and_actual_c08_renderer_setup_bloom"
+      ],
+      "runtime_proof": "/root/C08RendererSetupBloomProof"
+    },
+    "source_renderer_setup_bloom_state_input.dispose_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_setup_bloom_state",
+      "godot_symbol": "source_renderer_setup_bloom_state_input.dispose_error",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.setupBloom()",
+      "java_expr": "            bloom = new Bloom(true);",
+      "rule": "Precomputed descriptor for dispose_error.",
+      "tests": [
+        "test_c08_renderer_setup_bloom_registration",
+        "test_all_c08_renderer_setup_bloom_input_evidence_is_exact",
+        "test_renderer_setup_bloom_state",
+        "test_reference_graph_and_actual_c08_renderer_setup_bloom"
+      ],
+      "runtime_proof": "/root/C08RendererSetupBloomProof"
+    },
+    "source_renderer_setup_bloom_state_input.bloom_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_setup_bloom_state",
+      "godot_symbol": "source_renderer_setup_bloom_state_input.bloom_error",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.setupBloom()",
+      "java_expr": "            settings.put(\"bloom\", false);",
+      "rule": "Precomputed descriptor for bloom_error.",
+      "tests": [
+        "test_c08_renderer_setup_bloom_registration",
+        "test_all_c08_renderer_setup_bloom_input_evidence_is_exact",
+        "test_renderer_setup_bloom_state",
+        "test_reference_graph_and_actual_c08_renderer_setup_bloom"
+      ],
+      "runtime_proof": "/root/C08RendererSetupBloomProof"
+    },
+    "source_renderer_setup_bloom_state_input.new_bloom": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_setup_bloom_state",
+      "godot_symbol": "source_renderer_setup_bloom_state_input.new_bloom",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.setupBloom()",
+      "java_expr": "            ui.showErrorMessage(\"@error.bloom\");",
+      "rule": "Precomputed descriptor for new_bloom.",
+      "tests": [
+        "test_c08_renderer_setup_bloom_registration",
+        "test_all_c08_renderer_setup_bloom_input_evidence_is_exact",
+        "test_renderer_setup_bloom_state",
+        "test_reference_graph_and_actual_c08_renderer_setup_bloom"
+      ],
+      "runtime_proof": "/root/C08RendererSetupBloomProof"
+    },
+    "source_renderer_setup_bloom_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_setup_bloom_state",
+      "godot_symbol": "source_renderer_setup_bloom_state_result.ops",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.setupBloom()",
+      "java_expr": "    void setupBloom(){",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_renderer_setup_bloom_registration",
+        "test_all_c08_renderer_setup_bloom_input_evidence_is_exact",
+        "test_renderer_setup_bloom_state",
+        "test_reference_graph_and_actual_c08_renderer_setup_bloom"
+      ],
+      "runtime_proof": "/root/C08RendererSetupBloomProof"
+    },
+    "source_renderer_setup_bloom_state_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceRendererState.source_renderer_setup_bloom_state",
+      "godot_symbol": "source_renderer_setup_bloom_state_result.state",
+      "java_source": "core/src/mindustry/core/Renderer.java",
+      "java_method": "Renderer.setupBloom()",
+      "java_expr": "            bloom = new Bloom(true);",
+      "rule": "Precomputed descriptor for state.",
+      "tests": [
+        "test_c08_renderer_setup_bloom_registration",
+        "test_all_c08_renderer_setup_bloom_input_evidence_is_exact",
+        "test_renderer_setup_bloom_state",
+        "test_reference_graph_and_actual_c08_renderer_setup_bloom"
+      ],
+      "runtime_proof": "/root/C08RendererSetupBloomProof"
+    },
+    "source_ui_load_colors_state_input.colors": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_colors_state",
+      "godot_symbol": "source_ui_load_colors_state_input.colors",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadColors()",
+      "java_expr": "    public static void loadColors(){",
+      "rule": "Precomputed descriptor for colors.",
+      "tests": [
+        "test_c08_ui_load_colors_registration",
+        "test_all_c08_ui_load_colors_input_evidence_is_exact",
+        "test_ui_load_colors_state",
+        "test_reference_graph_and_actual_c08_ui_load_colors"
+      ],
+      "runtime_proof": "/root/C08UILoadColorsProof"
+    },
+    "source_ui_load_colors_state_input.accent": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_colors_state",
+      "godot_symbol": "source_ui_load_colors_state_input.accent",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadColors()",
+      "java_expr": "        Colors.put(\"accent\", Pal.accent);",
+      "rule": "Precomputed descriptor for accent.",
+      "tests": [
+        "test_c08_ui_load_colors_registration",
+        "test_all_c08_ui_load_colors_input_evidence_is_exact",
+        "test_ui_load_colors_state",
+        "test_reference_graph_and_actual_c08_ui_load_colors"
+      ],
+      "runtime_proof": "/root/C08UILoadColorsProof"
+    },
+    "source_ui_load_colors_state_input.stat": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_colors_state",
+      "godot_symbol": "source_ui_load_colors_state_input.stat",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadColors()",
+      "java_expr": "        Colors.put(\"unlaunched\", Color.valueOf(\"8982ed\"));",
+      "rule": "Precomputed descriptor for stat.",
+      "tests": [
+        "test_c08_ui_load_colors_registration",
+        "test_all_c08_ui_load_colors_input_evidence_is_exact",
+        "test_ui_load_colors_state",
+        "test_reference_graph_and_actual_c08_ui_load_colors"
+      ],
+      "runtime_proof": "/root/C08UILoadColorsProof"
+    },
+    "source_ui_load_colors_state_input.negative_stat": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_colors_state",
+      "godot_symbol": "source_ui_load_colors_state_input.negative_stat",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadColors()",
+      "java_expr": "        Colors.put(\"highlight\", Pal.accent.cpy().lerp(Color.white, 0.3f));",
+      "rule": "Precomputed descriptor for negative_stat.",
+      "tests": [
+        "test_c08_ui_load_colors_registration",
+        "test_all_c08_ui_load_colors_input_evidence_is_exact",
+        "test_ui_load_colors_state",
+        "test_reference_graph_and_actual_c08_ui_load_colors"
+      ],
+      "runtime_proof": "/root/C08UILoadColorsProof"
+    },
+    "source_ui_load_colors_state_result.colors": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_colors_state",
+      "godot_symbol": "source_ui_load_colors_state_result.colors",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadColors()",
+      "java_expr": "    public static void loadColors(){",
+      "rule": "Precomputed descriptor for colors.",
+      "tests": [
+        "test_c08_ui_load_colors_registration",
+        "test_all_c08_ui_load_colors_input_evidence_is_exact",
+        "test_ui_load_colors_state",
+        "test_reference_graph_and_actual_c08_ui_load_colors"
+      ],
+      "runtime_proof": "/root/C08UILoadColorsProof"
+    },
+    "source_ui_load_colors_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUIState.source_ui_load_colors_state",
+      "godot_symbol": "source_ui_load_colors_state_result.ops",
+      "java_source": "core/src/mindustry/core/UI.java",
+      "java_method": "UI.loadColors()",
+      "java_expr": "        Colors.put(\"accent\", Pal.accent);",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_ui_load_colors_registration",
+        "test_all_c08_ui_load_colors_input_evidence_is_exact",
+        "test_ui_load_colors_state",
+        "test_reference_graph_and_actual_c08_ui_load_colors"
+      ],
+      "runtime_proof": "/root/C08UILoadColorsProof"
     }
   },
   "version": 1

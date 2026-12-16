@@ -1641,6 +1641,39 @@ static func source_net_server_add_logic_data_handler_state(logic_client_data_han
 	result[type] = handlers
 	return {"logic_client_data_handlers": result}
 
+
+# NetServer.onDisconnect(Player, String) (N2815,
+# NetServer.java:564-590): entity descriptor --
+# player fields precomputed in the Dictionary,
+# descriptor ops in exact Java order. A null
+# connection removes only (the unit check and the
+# disconnected flag set are both skipped); an
+# already-disconnected connection skips the leave
+# event and message but still despawns a live
+# core-spawned unit and removes. Frame confirmed
+# by main thread at numbering 2026-12-16:
+# entity/atlas descriptor.
+static func source_net_server_on_disconnect_state(player: Dictionary, reason: String, show_connect_messages: bool) -> Dictionary:
+	var ops: Array = []
+	if not player.get("con_present", false):
+		ops.append(["player_remove"])
+		return {"ops": ops, "player": player, "message": null}
+	var message: Variant = null
+	if not player.get("has_disconnected", false):
+		if player.get("has_connected", false):
+			ops.append(["fire_event", "PlayerLeave"])
+			if show_connect_messages:
+				ops.append(["send_message", "[accent]" + str(player.get("name", "")) + "[accent] has disconnected."])
+			ops.append(["player_disconnect", player.get("id", 0)])
+		message = "&lb" + str(player.get("plain_name", "")) + "&fi&lk has disconnected. [&lb" + str(player.get("uuid", "")) + "&fi&lk] (" + reason + ")"
+		if show_connect_messages:
+			ops.append(["info", message])
+	if player.get("unit_present", false) and player.get("unit_spawned_by_core", false) and not player.get("unit_dead", false):
+		ops.append(["unit_despawn", player.get("unit")])
+	ops.append(["player_remove"])
+	player["has_disconnected"] = true
+	return {"ops": ops, "player": player, "message": message}
+
 # NetServer packet delegates (N2733, batch
 # C8-51 slice 3/5, research C8-36 SLOT-A2,
 # Tier A, CANONICAL-ONLY), inserted after the
@@ -1829,6 +1862,72 @@ static func source_net_server_request_world_state(player: Variant, has_begun_con
 	if not has_begun_connecting or determining_assets or not receiving_assets or has_connected:
 		return {"requested": false, "receiving_assets": receiving_assets, "ops": []}
 	return {"requested": true, "receiving_assets": false, "ops": [["send_world_data", player]]}
+
+
+# NetServer.connectConfirm(Player) (N2815,
+# NetServer.java:952-981): entity descriptor.
+# The kicked check dereferences the connection
+# first, so a null connection throws before the
+# player is added (the later null check is dead
+# in Java); an already-connected player returns
+# right after the confirmed event; the motd leg
+# compares case-insensitively against the off
+# value; a kick during the join event suppresses
+# the respawn update and the death timer reset.
+# Frame confirmed by main thread at numbering
+# 2026-12-16: entity/atlas descriptor.
+static func source_net_server_connect_confirm_state(player: Dictionary, show_connect_messages: bool, motd: String, death_delay: float) -> Dictionary:
+	var ops: Array = []
+	if not player.get("con_present", false):
+		return {"ops": ops, "player": player, "throws": true, "error": "NullPointerException"}
+	if player.get("kicked", false):
+		return {"ops": ops, "player": player, "throws": false, "error": null}
+	ops.append(["player_add"])
+	ops.append(["fire_event", "PlayerConnectionConfirmed"])
+	if player.get("has_connected", false):
+		return {"ops": ops, "player": player, "throws": false, "error": null}
+	player["has_connected"] = true
+	if show_connect_messages:
+		ops.append(["send_message", "[accent]" + str(player.get("name", "")) + "[accent] has connected."])
+		ops.append(["info", "&lb" + str(player.get("plain_name", "")) + "&fi&lk has connected. &fi&lk[&lb" + str(player.get("uuid", "")) + "&fi&lk]"])
+	if motd.to_lower() != "off":
+		ops.append(["player_send_message", motd])
+	ops.append(["fire_event", "PlayerJoin"])
+	if not player.get("kicked_after_join", false):
+		player["death_timer"] = death_delay
+		ops.append(["player_update"])
+	return {"ops": ops, "player": player, "throws": false, "error": null}
+
+# NetServer.update() (N2815, NetServer.java:
+# 997-1026): entity/settings descriptor. The
+# menu closing leg schedules the 5f task whose
+# body closes the server, hides the fragment
+# and clears the closing flag; the pvp leg only
+# reads the waiting flag when pvp auto-pause is
+# on, pauses only on a waiting transition, and
+# resumes only when this server set the pause;
+# sync runs on every in-game server update.
+# Frame confirmed by main thread at numbering
+# 2026-12-16: entity/atlas descriptor.
+static func source_net_server_update_state(state: Dictionary, headless: bool, net_server: bool, is_menu: bool, is_game: bool, pvp: bool, pvp_auto_pause: bool, waiting: bool, paused: bool) -> Dictionary:
+	var ops: Array = []
+	if not headless and not state.get("closing", false) and net_server and is_menu:
+		state["closing"] = true
+		ops.append(["loadfrag_show", "@server.closing"])
+		ops.append(["run_task", 5.0, [["net_close_server"], ["loadfrag_hide"], ["set_closing", false]]])
+	var waiting_checked: bool = false
+	if is_game and net_server:
+		if pvp and pvp_auto_pause:
+			waiting_checked = true
+			if waiting != paused:
+				if waiting:
+					state["pvp_auto_paused"] = true
+					ops.append(["set_state", "paused"])
+				elif state.get("pvp_auto_paused", false):
+					ops.append(["set_state", "playing"])
+					state["pvp_auto_paused"] = false
+		ops.append(["sync"])
+	return {"ops": ops, "state": state, "waiting_checked": waiting_checked}
 
 # NetServer.buildHealthUpdate(Building) (N2756,
 # NetServer.java:1030-1032): pos precomputed,

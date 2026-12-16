@@ -56,6 +56,41 @@ static func source_renderer_add_custom_background_state(custom_backgrounds: Dict
 	result[name] = render
 	return {"custom_backgrounds": result, "name": name}
 
+
+# Renderer.loadFluidFrames() (N2815, Renderer.
+# java:131-142): atlas descriptor -- the region
+# map and error region token are precomputed,
+# find ops run liquid row then gas row in exact
+# Java order. A missing region resolves to the
+# error region when one is defined and throws
+# the exact arc message otherwise, keeping the
+# partially filled rows; a negative frame count
+# throws before any find. Frame confirmed by
+# main thread at numbering 2026-12-16:
+# entity/atlas descriptor; Renderer runtime
+# state is verifiable, not withdrawn to C11.
+static func source_renderer_load_fluid_frames_state(atlas_regions: Dictionary, error_region: Variant, animation_frames: int) -> Dictionary:
+	if animation_frames < 0:
+		return {"fluid_frames": [], "ops": [], "throws": true, "error": "NegativeArraySizeException"}
+	var fluid_frames: Array = [[], []]
+	var ops: Array = []
+	var fluid_types: Array = ["liquid", "gas"]
+	for i in range(fluid_types.size()):
+		fluid_frames[i].resize(animation_frames)
+		for j in range(animation_frames):
+			var region_name: String = "fluid-" + str(fluid_types[i]) + "-" + str(j)
+			ops.append(["atlas_find", region_name])
+			if atlas_regions.has(region_name):
+				var region: Variant = atlas_regions.get(region_name)
+				if region == null:
+					return {"fluid_frames": fluid_frames, "ops": ops, "throws": true, "error": "IllegalArgumentException: The region \"" + region_name + "\" does not exist!"}
+				fluid_frames[i][j] = region
+			elif error_region != null:
+				fluid_frames[i][j] = error_region
+			else:
+				return {"fluid_frames": fluid_frames, "ops": ops, "throws": true, "error": "IllegalArgumentException: The region \"" + region_name + "\" does not exist!"}
+	return {"fluid_frames": fluid_frames, "ops": ops, "throws": false, "error": null}
+
 # Renderer.getFluidFrames() (Renderer.java:144-149,
 # N2765): frame is a fluid-frames descriptor -- the
 # present flag, the first frame texture disposed flag
@@ -121,6 +156,42 @@ static func source_renderer_resume_state(bloom_setting: bool, bloom_present: boo
 	if not bloom_present:
 		return {"ops": [], "resumed": false, "guard_evaluated": 2}
 	return {"ops": [["bloom_resume"]], "resumed": true, "guard_evaluated": 2}
+
+
+# Renderer.setupBloom() (N2815, Renderer.java:
+# 277-289): entity/settings descriptor -- bloom
+# token and settings precomputed, dispose and
+# create errors travel as descriptor values.
+# Any failure is caught: the bloom setting is
+# disabled, the error message shows and the
+# error logs; a dispose failure keeps the old
+# bloom token and never attempts creation,
+# while a create failure leaves bloom null.
+# Frame confirmed by main thread at numbering
+# 2026-12-16: entity/atlas descriptor.
+static func source_renderer_setup_bloom_state(state: Dictionary, dispose_error: Variant, bloom_error: Variant, new_bloom: Variant) -> Dictionary:
+	var ops: Array = []
+	var settings: Dictionary = state.get("settings", {})
+	if state.get("bloom") != null:
+		ops.append(["bloom_dispose", state.get("bloom")])
+		if dispose_error != null:
+			settings["bloom"] = false
+			state["settings"] = settings
+			ops.append(["settings_put", "bloom", false])
+			ops.append(["show_error_message", "@error.bloom"])
+			ops.append(["log_err", dispose_error])
+			return {"ops": ops, "state": state}
+		state["bloom"] = null
+	ops.append(["bloom_create", true])
+	if bloom_error != null:
+		settings["bloom"] = false
+		state["settings"] = settings
+		ops.append(["settings_put", "bloom", false])
+		ops.append(["show_error_message", "@error.bloom"])
+		ops.append(["log_err", bloom_error])
+		return {"ops": ops, "state": state}
+	state["bloom"] = new_bloom
+	return {"ops": ops, "state": state}
 
 # Renderer.toggleBloom(boolean) (Renderer.java:
 # 291-302, N2765): settings/bloom-present descriptor
