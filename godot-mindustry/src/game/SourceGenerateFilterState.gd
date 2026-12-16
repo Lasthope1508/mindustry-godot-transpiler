@@ -53,6 +53,16 @@ static func source_generate_filter_apply_tiles_state(buffered: bool, width: int,
 			out_tiles.append(tile)
 	return {"tiles": out_tiles, "buffer": buffer}
 
+# GenerateFilter.apply(GenerateInput) (N2816,
+# GenerateFilter.java:71): the empty base default,
+# called per tile by apply(Tiles, GenerateInput)
+# (ported N2728). Base changes no input field and a
+# null input does not throw; subclasses override to
+# apply the actual filter. Distinct overload from the
+# N2728 apply(Tiles, GenerateInput).
+static func source_generate_filter_apply_state(input: Variant) -> Dictionary:
+	return {"ops": [], "input": input}
+
 # GenerateFilter.simpleName() (N2613, GenerateFilter.java:76-79):
 #     public String simpleName(){
 #         Class c = getClass();

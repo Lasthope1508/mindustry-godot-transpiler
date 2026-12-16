@@ -398,6 +398,18 @@ static func source_data_asset_set_path_state(path: String) -> Dictionary:
 static func source_data_asset_get_full_path_state(type_folder: String, path: String) -> Dictionary:
 	return {"full_path": type_folder + "/" + path}
 
+# DataAsset.getData() (N2816, DataAsset.java:49-51):
+#     public byte[] getData(){
+#         throw new UnsupportedOperationException("Not implemented");
+#     }
+# The base implementation always throws; only embedded
+# subclasses override it (ContentAsset/PatchAsset
+# getData, ported N2631). Zero-param: the frame carries
+# no state and the result is always the throw envelope
+# with data null -- never an empty byte array.
+static func source_data_asset_get_data_state() -> Dictionary:
+	return {"data": null, "error": "UnsupportedOperationException: Not implemented"}
+
 # DataAsset.isAlwaysEmbedded() (DataAsset.java:53-55):
 #     public boolean isAlwaysEmbedded(){
 #         return getType().embedded;

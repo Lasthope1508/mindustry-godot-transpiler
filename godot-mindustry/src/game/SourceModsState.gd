@@ -955,6 +955,45 @@ static func source_mod_get_config_state(config_path: String) -> Dictionary:
 	return {"config": config_path}
 
 
+# Mod.init() (N2816, Mod.java:21-23): empty lifecycle
+# hook, called after all plugins have been created and
+# commands have been registered. Base does nothing;
+# subclasses override. Zero-param, ops always empty.
+static func source_mod_init_state() -> Dictionary:
+	return {"ops": []}
+
+
+# Mod.loadContent() (N2816, Mod.java:26-28): empty
+# clientside lifecycle hook; subclasses override to
+# load content here. Zero-param, ops always empty.
+static func source_mod_load_content_state() -> Dictionary:
+	return {"ops": []}
+
+
+# Mod.packSprites(MultiPacker) (N2816, Mod.java:31-33):
+# empty hook called during sprite packing to allow
+# adding custom textures. Base adds nothing and never
+# touches the packer -- a null packer does not throw.
+static func source_mod_pack_sprites_state(packer: Variant) -> Dictionary:
+	return {"ops": [], "packer": packer}
+
+
+# Mod.registerServerCommands(CommandHandler) (N2816,
+# Mod.java:36-38): empty hook; base registers no server
+# commands and never touches the handler -- a null
+# handler does not throw.
+static func source_mod_register_server_commands_state(handler: Variant) -> Dictionary:
+	return {"ops": [], "handler": handler}
+
+
+# Mod.registerClientCommands(CommandHandler) (N2816,
+# Mod.java:41-43): empty hook; base registers no client
+# commands and never touches the handler -- a null
+# handler does not throw.
+static func source_mod_register_client_commands_state(handler: Variant) -> Dictionary:
+	return {"ops": [], "handler": handler}
+
+
 # LoadedMod.isJava() — Mods.java:1293-1295:
 #     public boolean isJava(){
 #     return meta.java || main != null || meta.main != null;

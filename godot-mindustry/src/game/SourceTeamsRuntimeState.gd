@@ -657,6 +657,30 @@ static func source_team_get_state(all_teams: Array, id: int) -> Dictionary:
 	return {"team": all_teams[wrapped_id], "wrapped_id": wrapped_id}
 
 
+static func source_team_rules_lookup_state(team_id: int, values: Array, team: Variant) -> Dictionary:
+	# Team.rules (Team.java:88-90):
+	# `public TeamRule rules(){`
+	# `return state.rules.teams.get(this);`
+	# `}`
+	# TeamRules.get (Rules.java:391-394) indexes the
+	# values array by team.id and lazily creates + stores
+	# new TeamRule(team) on a null slot; an existing slot
+	# is returned by identity and never recreated. TRAP
+	# (derelict): TeamRule(Team) sets protectCores=false
+	# and checkPlacement=false only for Team.derelict
+	# (id 0); every other team keeps both true. An
+	# out-of-range id is a Java
+	# ArrayIndexOutOfBoundsException envelope, not null.
+	if team_id < 0 or team_id >= values.size():
+		return {"team_rule": null, "created": false, "values": values, "error": "ArrayIndexOutOfBoundsException: Index " + str(team_id) + " out of bounds for length " + str(values.size())}
+	var existing: Variant = values[team_id]
+	if existing != null:
+		return {"team_rule": existing, "created": false, "values": values, "error": null}
+	var created_rule: Dictionary = {"team": team, "protect_cores": team_id != 0, "check_placement": team_id != 0}
+	values[team_id] = created_rule
+	return {"team_rule": created_rule, "created": true, "values": values, "error": null}
+
+
 static func source_team_localized_state(name: String, bundle_value: Variant) -> Dictionary:
 	# Team.localized (Team.java:135-137):
 	# `public String localized(){`

@@ -2775,6 +2775,171 @@
       "rule": "Source-backed Content.compareTo(Content)/ItemStack.compareTo(ItemStack)/LiquidStack.compareTo(LiquidStack)/PayloadStack.compareTo(PayloadStack) state from Content.java, ItemStack.java, LiquidStack.java and PayloadStack.java (N2603 bundled).",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_content_loader_items_state; SourceTeamsRuntimeState.source_team_rules_lookup_state; SourceDataAssetState.source_data_asset_get_data_state; SourceModsState.source_mod_init_state; SourceModsState.source_mod_load_content_state; SourceModsState.source_mod_pack_sprites_state; SourceModsState.source_mod_register_server_commands_state; SourceModsState.source_mod_register_client_commands_state; SourceGenerateFilterState.source_generate_filter_apply_state; SourceContentRegistryRuntimeState.source_status_effect_opposite_state; SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_content_loader_items_state; SourceTeamsRuntimeState.source_team_rules_lookup_state; SourceDataAssetState.source_data_asset_get_data_state; SourceModsState.source_mod_init_state; SourceModsState.source_mod_load_content_state; SourceModsState.source_mod_pack_sprites_state; SourceModsState.source_mod_register_server_commands_state; SourceModsState.source_mod_register_client_commands_state; SourceGenerateFilterState.source_generate_filter_apply_state; SourceContentRegistryRuntimeState.source_status_effect_opposite_state; SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state",
+      "status": "active",
+      "source_slice": "N2816",
+      "java_source": "core/src/mindustry/core/ContentLoader.java; core/src/mindustry/game/Team.java; core/src/mindustry/mod/data/DataAsset.java; core/src/mindustry/mod/Mod.java; core/src/mindustry/maps/filters/GenerateFilter.java; core/src/mindustry/type/StatusEffect.java",
+      "source_method": "ContentLoader.items(); Team.rules(); DataAsset.getData(); Mod.init(); Mod.loadContent(); Mod.packSprites(MultiPacker); Mod.registerServerCommands(CommandHandler); Mod.registerClientCommands(CommandHandler); GenerateFilter.apply(GenerateInput); StatusEffect.opposite(StatusEffect...); StatusEffect.handleOpposite(StatusEffect)",
+      "params": [
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_items_state_input.content_map"
+        },
+        {
+          "name": "team_id",
+          "type": "int",
+          "schema": "source_team_rules_lookup_state_input.team_id"
+        },
+        {
+          "name": "values",
+          "type": "Array",
+          "schema": "source_team_rules_lookup_state_input.values"
+        },
+        {
+          "name": "team",
+          "type": "Variant",
+          "schema": "source_team_rules_lookup_state_input.team"
+        },
+        {
+          "name": "packer",
+          "type": "Variant",
+          "schema": "source_mod_pack_sprites_state_input.packer"
+        },
+        {
+          "name": "handler",
+          "type": "Variant",
+          "schema": "source_mod_register_server_commands_state_input.handler"
+        },
+        {
+          "name": "handler",
+          "type": "Variant",
+          "schema": "source_mod_register_client_commands_state_input.handler"
+        },
+        {
+          "name": "input",
+          "type": "Variant",
+          "schema": "source_generate_filter_apply_state_input.input"
+        },
+        {
+          "name": "self_effect",
+          "type": "Variant",
+          "schema": "source_status_effect_opposite_state_input.self_effect"
+        },
+        {
+          "name": "effects",
+          "type": "Array",
+          "schema": "source_status_effect_opposite_state_input.effects"
+        },
+        {
+          "name": "self_effect",
+          "type": "Variant",
+          "schema": "source_status_effect_handle_opposite_state_input.self_effect"
+        },
+        {
+          "name": "other",
+          "type": "Variant",
+          "schema": "source_status_effect_handle_opposite_state_input.other"
+        },
+        {
+          "name": "opposites",
+          "type": "Array",
+          "schema": "source_status_effect_handle_opposite_state_input.opposites"
+        },
+        {
+          "name": "transitions",
+          "type": "Dictionary",
+          "schema": "source_status_effect_handle_opposite_state_input.transitions"
+        },
+        {
+          "name": "result_time",
+          "type": "float",
+          "schema": "source_status_effect_handle_opposite_state_input.result_time"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_status_effect_handle_opposite_state_input.time"
+        }
+      ],
+      "return_keys": [
+        "contents",
+        "team_rule",
+        "created",
+        "values",
+        "error",
+        "data",
+        "error",
+        "ops",
+        "ops",
+        "ops",
+        "packer",
+        "ops",
+        "handler",
+        "ops",
+        "handler",
+        "ops",
+        "input",
+        "ops",
+        "error",
+        "opposites",
+        "transitions",
+        "ops",
+        "transition_time",
+        "transition_effect",
+        "transition_reset"
+      ],
+      "tests": [
+        "test_c08_content_loader_items_registration",
+        "test_all_c08_content_loader_items_input_evidence_is_exact",
+        "test_content_loader_items_state",
+        "test_reference_graph_and_actual_c08_content_loader_items",
+        "test_c08_team_rules_lookup_registration",
+        "test_all_c08_team_rules_lookup_input_evidence_is_exact",
+        "test_team_rules_lookup_state",
+        "test_reference_graph_and_actual_c08_team_rules_lookup",
+        "test_c08_data_asset_get_data_registration",
+        "test_all_c08_data_asset_get_data_input_evidence_is_exact",
+        "test_data_asset_get_data_state",
+        "test_reference_graph_and_actual_c08_data_asset_get_data",
+        "test_c08_mod_init_registration",
+        "test_all_c08_mod_init_input_evidence_is_exact",
+        "test_mod_init_state",
+        "test_reference_graph_and_actual_c08_mod_init",
+        "test_c08_mod_load_content_registration",
+        "test_all_c08_mod_load_content_input_evidence_is_exact",
+        "test_mod_load_content_state",
+        "test_reference_graph_and_actual_c08_mod_load_content",
+        "test_c08_mod_pack_sprites_registration",
+        "test_all_c08_mod_pack_sprites_input_evidence_is_exact",
+        "test_mod_pack_sprites_state",
+        "test_reference_graph_and_actual_c08_mod_pack_sprites",
+        "test_c08_mod_register_server_commands_registration",
+        "test_all_c08_mod_register_server_commands_input_evidence_is_exact",
+        "test_mod_register_server_commands_state",
+        "test_reference_graph_and_actual_c08_mod_register_server_commands",
+        "test_c08_mod_register_client_commands_registration",
+        "test_all_c08_mod_register_client_commands_input_evidence_is_exact",
+        "test_mod_register_client_commands_state",
+        "test_reference_graph_and_actual_c08_mod_register_client_commands",
+        "test_c08_generate_filter_apply_registration",
+        "test_all_c08_generate_filter_apply_input_evidence_is_exact",
+        "test_generate_filter_apply_state",
+        "test_reference_graph_and_actual_c08_generate_filter_apply",
+        "test_c08_status_effect_opposite_registration",
+        "test_all_c08_status_effect_opposite_input_evidence_is_exact",
+        "test_status_effect_opposite_state",
+        "test_reference_graph_and_actual_c08_status_effect_opposite",
+        "test_c08_status_effect_handle_opposite_registration",
+        "test_all_c08_status_effect_handle_opposite_input_evidence_is_exact",
+        "test_status_effect_handle_opposite_state",
+        "test_reference_graph_and_actual_c08_status_effect_handle_opposite"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderItemsProof; /root/C08TeamRulesLookupProof; /root/C08DataAssetGetDataProof; /root/C08ModInitProof; /root/C08ModLoadContentProof; /root/C08ModPackSpritesProof; /root/C08ModRegisterServerCommandsProof; /root/C08ModRegisterClientCommandsProof; /root/C08GenerateFilterApplyProof; /root/C08StatusEffectOppositeProof; /root/C08StatusEffectHandleOppositeProof",
+      "rule": "Source-backed N2816 bundled entity/settings descriptor state.",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_item_get_content_type_state; SourceContentRegistryRuntimeState.source_liquid_get_content_type_state; SourceContentRegistryRuntimeState.source_status_effect_get_content_type_state; SourceContentRegistryRuntimeState.source_unit_type_get_content_type_state; SourceContentRegistryRuntimeState.source_weather_get_content_type_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_item_get_content_type_state; SourceContentRegistryRuntimeState.source_liquid_get_content_type_state; SourceContentRegistryRuntimeState.source_status_effect_get_content_type_state; SourceContentRegistryRuntimeState.source_unit_type_get_content_type_state; SourceContentRegistryRuntimeState.source_weather_get_content_type_state",
       "status": "active",

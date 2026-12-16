@@ -327337,6 +327337,662 @@
         "test_reference_graph_and_actual_c08_ui_load_colors"
       ],
       "runtime_proof": "/root/C08UILoadColorsProof"
+    },
+    "source_content_loader_items_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_items_state",
+      "godot_symbol": "source_content_loader_items_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.items()",
+      "java_expr": "    public Seq<Item> items(){",
+      "rule": "Full contentMap descriptor indexed by ContentType ordinal; item is ordinal 0.",
+      "tests": [
+        "test_c08_content_loader_items_registration",
+        "test_all_c08_content_loader_items_input_evidence_is_exact",
+        "test_content_loader_items_state",
+        "test_reference_graph_and_actual_c08_content_loader_items"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderItemsProof"
+    },
+    "source_content_loader_items_state_result.contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_items_state",
+      "godot_symbol": "source_content_loader_items_state_result.contents",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.items()",
+      "java_expr": "        return getBy(ContentType.item);",
+      "rule": "The item Seq itself (alias of content_map[0]), in id order.",
+      "tests": [
+        "test_c08_content_loader_items_registration",
+        "test_all_c08_content_loader_items_input_evidence_is_exact",
+        "test_content_loader_items_state",
+        "test_reference_graph_and_actual_c08_content_loader_items"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderItemsProof"
+    },
+    "source_team_rules_lookup_state_input.team_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_rules_lookup_state",
+      "godot_symbol": "source_team_rules_lookup_state_input.team_id",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.rules()",
+      "java_expr": "    public TeamRule rules(){",
+      "rule": "Team id indexing TeamRules.values (0..255).",
+      "tests": [
+        "test_c08_team_rules_lookup_registration",
+        "test_all_c08_team_rules_lookup_input_evidence_is_exact",
+        "test_team_rules_lookup_state",
+        "test_reference_graph_and_actual_c08_team_rules_lookup"
+      ],
+      "runtime_proof": "/root/C08TeamRulesLookupProof"
+    },
+    "source_team_rules_lookup_state_input.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_rules_lookup_state",
+      "godot_symbol": "source_team_rules_lookup_state_input.values",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_method": "Team.rules()",
+      "java_expr": "            TeamRule out = values[team.id];",
+      "rule": "TeamRules.values descriptor array; null slots are uncreated.",
+      "tests": [
+        "test_c08_team_rules_lookup_registration",
+        "test_all_c08_team_rules_lookup_input_evidence_is_exact",
+        "test_team_rules_lookup_state",
+        "test_reference_graph_and_actual_c08_team_rules_lookup"
+      ],
+      "runtime_proof": "/root/C08TeamRulesLookupProof"
+    },
+    "source_team_rules_lookup_state_input.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_rules_lookup_state",
+      "godot_symbol": "source_team_rules_lookup_state_input.team",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_method": "Team.rules()",
+      "java_expr": "            return out == null ? (values[team.id] = new TeamRule(team)) : out;",
+      "rule": "Team descriptor forwarded into new TeamRule(team) on lazy create.",
+      "tests": [
+        "test_c08_team_rules_lookup_registration",
+        "test_all_c08_team_rules_lookup_input_evidence_is_exact",
+        "test_team_rules_lookup_state",
+        "test_reference_graph_and_actual_c08_team_rules_lookup"
+      ],
+      "runtime_proof": "/root/C08TeamRulesLookupProof"
+    },
+    "source_team_rules_lookup_state_result.team_rule": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_rules_lookup_state",
+      "godot_symbol": "source_team_rules_lookup_state_result.team_rule",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.rules()",
+      "java_expr": "        return state.rules.teams.get(this);",
+      "rule": "Existing or lazily created TeamRule descriptor; null on error.",
+      "tests": [
+        "test_c08_team_rules_lookup_registration",
+        "test_all_c08_team_rules_lookup_input_evidence_is_exact",
+        "test_team_rules_lookup_state",
+        "test_reference_graph_and_actual_c08_team_rules_lookup"
+      ],
+      "runtime_proof": "/root/C08TeamRulesLookupProof"
+    },
+    "source_team_rules_lookup_state_result.created": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_rules_lookup_state",
+      "godot_symbol": "source_team_rules_lookup_state_result.created",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_method": "Team.rules()",
+      "java_expr": "            return out == null ? (values[team.id] = new TeamRule(team)) : out;",
+      "rule": "True only when the null slot was lazily created and stored.",
+      "tests": [
+        "test_c08_team_rules_lookup_registration",
+        "test_all_c08_team_rules_lookup_input_evidence_is_exact",
+        "test_team_rules_lookup_state",
+        "test_reference_graph_and_actual_c08_team_rules_lookup"
+      ],
+      "runtime_proof": "/root/C08TeamRulesLookupProof"
+    },
+    "source_team_rules_lookup_state_result.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_rules_lookup_state",
+      "godot_symbol": "source_team_rules_lookup_state_result.values",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_method": "Team.rules()",
+      "java_expr": "            TeamRule out = values[team.id];",
+      "rule": "Values array after the lookup (created rule stored in its slot).",
+      "tests": [
+        "test_c08_team_rules_lookup_registration",
+        "test_all_c08_team_rules_lookup_input_evidence_is_exact",
+        "test_team_rules_lookup_state",
+        "test_reference_graph_and_actual_c08_team_rules_lookup"
+      ],
+      "runtime_proof": "/root/C08TeamRulesLookupProof"
+    },
+    "source_team_rules_lookup_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_rules_lookup_state",
+      "godot_symbol": "source_team_rules_lookup_state_result.error",
+      "java_source": "core/src/mindustry/game/Rules.java",
+      "java_method": "Team.rules()",
+      "java_expr": "            TeamRule out = values[team.id];",
+      "rule": "ArrayIndexOutOfBounds envelope for an out-of-range team id, else null.",
+      "tests": [
+        "test_c08_team_rules_lookup_registration",
+        "test_all_c08_team_rules_lookup_input_evidence_is_exact",
+        "test_team_rules_lookup_state",
+        "test_reference_graph_and_actual_c08_team_rules_lookup"
+      ],
+      "runtime_proof": "/root/C08TeamRulesLookupProof"
+    },
+    "source_data_asset_get_data_state_result.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_get_data_state",
+      "godot_symbol": "source_data_asset_get_data_state_result.data",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.getData()",
+      "java_expr": "    public byte[] getData(){",
+      "rule": "Always null: the base implementation never returns data.",
+      "tests": [
+        "test_c08_data_asset_get_data_registration",
+        "test_all_c08_data_asset_get_data_input_evidence_is_exact",
+        "test_data_asset_get_data_state",
+        "test_reference_graph_and_actual_c08_data_asset_get_data"
+      ],
+      "runtime_proof": "/root/C08DataAssetGetDataProof"
+    },
+    "source_data_asset_get_data_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_get_data_state",
+      "godot_symbol": "source_data_asset_get_data_state_result.error",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.getData()",
+      "java_expr": "        throw new UnsupportedOperationException(\"Not implemented\");",
+      "rule": "Exact Java throw envelope.",
+      "tests": [
+        "test_c08_data_asset_get_data_registration",
+        "test_all_c08_data_asset_get_data_input_evidence_is_exact",
+        "test_data_asset_get_data_state",
+        "test_reference_graph_and_actual_c08_data_asset_get_data"
+      ],
+      "runtime_proof": "/root/C08DataAssetGetDataProof"
+    },
+    "source_mod_init_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_init_state",
+      "godot_symbol": "source_mod_init_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Mod.java",
+      "java_method": "Mod.init()",
+      "java_expr": "    public void init(){",
+      "rule": "Always empty: the base hook does nothing.",
+      "tests": [
+        "test_c08_mod_init_registration",
+        "test_all_c08_mod_init_input_evidence_is_exact",
+        "test_mod_init_state",
+        "test_reference_graph_and_actual_c08_mod_init"
+      ],
+      "runtime_proof": "/root/C08ModInitProof"
+    },
+    "source_mod_load_content_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_load_content_state",
+      "godot_symbol": "source_mod_load_content_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Mod.java",
+      "java_method": "Mod.loadContent()",
+      "java_expr": "    public void loadContent(){",
+      "rule": "Always empty: the base hook does nothing.",
+      "tests": [
+        "test_c08_mod_load_content_registration",
+        "test_all_c08_mod_load_content_input_evidence_is_exact",
+        "test_mod_load_content_state",
+        "test_reference_graph_and_actual_c08_mod_load_content"
+      ],
+      "runtime_proof": "/root/C08ModLoadContentProof"
+    },
+    "source_mod_pack_sprites_state_input.packer": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_pack_sprites_state",
+      "godot_symbol": "source_mod_pack_sprites_state_input.packer",
+      "java_source": "core/src/mindustry/mod/Mod.java",
+      "java_method": "Mod.packSprites(MultiPacker)",
+      "java_expr": "    public void packSprites(MultiPacker packer){",
+      "rule": "packer descriptor; base hook never touches it.",
+      "tests": [
+        "test_c08_mod_pack_sprites_registration",
+        "test_all_c08_mod_pack_sprites_input_evidence_is_exact",
+        "test_mod_pack_sprites_state",
+        "test_reference_graph_and_actual_c08_mod_pack_sprites"
+      ],
+      "runtime_proof": "/root/C08ModPackSpritesProof"
+    },
+    "source_mod_pack_sprites_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_pack_sprites_state",
+      "godot_symbol": "source_mod_pack_sprites_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Mod.java",
+      "java_method": "Mod.packSprites(MultiPacker)",
+      "java_expr": "    public void packSprites(MultiPacker packer){",
+      "rule": "Always empty: the base hook does nothing.",
+      "tests": [
+        "test_c08_mod_pack_sprites_registration",
+        "test_all_c08_mod_pack_sprites_input_evidence_is_exact",
+        "test_mod_pack_sprites_state",
+        "test_reference_graph_and_actual_c08_mod_pack_sprites"
+      ],
+      "runtime_proof": "/root/C08ModPackSpritesProof"
+    },
+    "source_mod_pack_sprites_state_result.packer": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_pack_sprites_state",
+      "godot_symbol": "source_mod_pack_sprites_state_result.packer",
+      "java_source": "core/src/mindustry/mod/Mod.java",
+      "java_method": "Mod.packSprites(MultiPacker)",
+      "java_expr": "    public void packSprites(MultiPacker packer){",
+      "rule": "The packer descriptor by identity, untouched.",
+      "tests": [
+        "test_c08_mod_pack_sprites_registration",
+        "test_all_c08_mod_pack_sprites_input_evidence_is_exact",
+        "test_mod_pack_sprites_state",
+        "test_reference_graph_and_actual_c08_mod_pack_sprites"
+      ],
+      "runtime_proof": "/root/C08ModPackSpritesProof"
+    },
+    "source_mod_register_server_commands_state_input.handler": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_register_server_commands_state",
+      "godot_symbol": "source_mod_register_server_commands_state_input.handler",
+      "java_source": "core/src/mindustry/mod/Mod.java",
+      "java_method": "Mod.registerServerCommands(CommandHandler)",
+      "java_expr": "    public void registerServerCommands(CommandHandler handler){",
+      "rule": "handler descriptor; base hook never touches it.",
+      "tests": [
+        "test_c08_mod_register_server_commands_registration",
+        "test_all_c08_mod_register_server_commands_input_evidence_is_exact",
+        "test_mod_register_server_commands_state",
+        "test_reference_graph_and_actual_c08_mod_register_server_commands"
+      ],
+      "runtime_proof": "/root/C08ModRegisterServerCommandsProof"
+    },
+    "source_mod_register_server_commands_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_register_server_commands_state",
+      "godot_symbol": "source_mod_register_server_commands_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Mod.java",
+      "java_method": "Mod.registerServerCommands(CommandHandler)",
+      "java_expr": "    public void registerServerCommands(CommandHandler handler){",
+      "rule": "Always empty: the base hook does nothing.",
+      "tests": [
+        "test_c08_mod_register_server_commands_registration",
+        "test_all_c08_mod_register_server_commands_input_evidence_is_exact",
+        "test_mod_register_server_commands_state",
+        "test_reference_graph_and_actual_c08_mod_register_server_commands"
+      ],
+      "runtime_proof": "/root/C08ModRegisterServerCommandsProof"
+    },
+    "source_mod_register_server_commands_state_result.handler": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_register_server_commands_state",
+      "godot_symbol": "source_mod_register_server_commands_state_result.handler",
+      "java_source": "core/src/mindustry/mod/Mod.java",
+      "java_method": "Mod.registerServerCommands(CommandHandler)",
+      "java_expr": "    public void registerServerCommands(CommandHandler handler){",
+      "rule": "The handler descriptor by identity, untouched.",
+      "tests": [
+        "test_c08_mod_register_server_commands_registration",
+        "test_all_c08_mod_register_server_commands_input_evidence_is_exact",
+        "test_mod_register_server_commands_state",
+        "test_reference_graph_and_actual_c08_mod_register_server_commands"
+      ],
+      "runtime_proof": "/root/C08ModRegisterServerCommandsProof"
+    },
+    "source_mod_register_client_commands_state_input.handler": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_register_client_commands_state",
+      "godot_symbol": "source_mod_register_client_commands_state_input.handler",
+      "java_source": "core/src/mindustry/mod/Mod.java",
+      "java_method": "Mod.registerClientCommands(CommandHandler)",
+      "java_expr": "    public void registerClientCommands(CommandHandler handler){",
+      "rule": "handler descriptor; base hook never touches it.",
+      "tests": [
+        "test_c08_mod_register_client_commands_registration",
+        "test_all_c08_mod_register_client_commands_input_evidence_is_exact",
+        "test_mod_register_client_commands_state",
+        "test_reference_graph_and_actual_c08_mod_register_client_commands"
+      ],
+      "runtime_proof": "/root/C08ModRegisterClientCommandsProof"
+    },
+    "source_mod_register_client_commands_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_register_client_commands_state",
+      "godot_symbol": "source_mod_register_client_commands_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Mod.java",
+      "java_method": "Mod.registerClientCommands(CommandHandler)",
+      "java_expr": "    public void registerClientCommands(CommandHandler handler){",
+      "rule": "Always empty: the base hook does nothing.",
+      "tests": [
+        "test_c08_mod_register_client_commands_registration",
+        "test_all_c08_mod_register_client_commands_input_evidence_is_exact",
+        "test_mod_register_client_commands_state",
+        "test_reference_graph_and_actual_c08_mod_register_client_commands"
+      ],
+      "runtime_proof": "/root/C08ModRegisterClientCommandsProof"
+    },
+    "source_mod_register_client_commands_state_result.handler": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_register_client_commands_state",
+      "godot_symbol": "source_mod_register_client_commands_state_result.handler",
+      "java_source": "core/src/mindustry/mod/Mod.java",
+      "java_method": "Mod.registerClientCommands(CommandHandler)",
+      "java_expr": "    public void registerClientCommands(CommandHandler handler){",
+      "rule": "The handler descriptor by identity, untouched.",
+      "tests": [
+        "test_c08_mod_register_client_commands_registration",
+        "test_all_c08_mod_register_client_commands_input_evidence_is_exact",
+        "test_mod_register_client_commands_state",
+        "test_reference_graph_and_actual_c08_mod_register_client_commands"
+      ],
+      "runtime_proof": "/root/C08ModRegisterClientCommandsProof"
+    },
+    "source_generate_filter_apply_state_input.input": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_apply_state",
+      "godot_symbol": "source_generate_filter_apply_state_input.input",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.apply(GenerateInput)",
+      "java_expr": "    public void apply(GenerateInput in){}",
+      "rule": "GenerateInput descriptor; base apply never touches it.",
+      "tests": [
+        "test_c08_generate_filter_apply_registration",
+        "test_all_c08_generate_filter_apply_input_evidence_is_exact",
+        "test_generate_filter_apply_state",
+        "test_reference_graph_and_actual_c08_generate_filter_apply"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterApplyProof"
+    },
+    "source_generate_filter_apply_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_apply_state",
+      "godot_symbol": "source_generate_filter_apply_state_result.ops",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.apply(GenerateInput)",
+      "java_expr": "    public void apply(GenerateInput in){}",
+      "rule": "Always empty: the base default does nothing per tile.",
+      "tests": [
+        "test_c08_generate_filter_apply_registration",
+        "test_all_c08_generate_filter_apply_input_evidence_is_exact",
+        "test_generate_filter_apply_state",
+        "test_reference_graph_and_actual_c08_generate_filter_apply"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterApplyProof"
+    },
+    "source_generate_filter_apply_state_result.input": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_apply_state",
+      "godot_symbol": "source_generate_filter_apply_state_result.input",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.apply(GenerateInput)",
+      "java_expr": "    public void apply(GenerateInput in){}",
+      "rule": "The input descriptor by identity, fields unchanged.",
+      "tests": [
+        "test_c08_generate_filter_apply_registration",
+        "test_all_c08_generate_filter_apply_input_evidence_is_exact",
+        "test_generate_filter_apply_state",
+        "test_reference_graph_and_actual_c08_generate_filter_apply"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterApplyProof"
+    },
+    "source_status_effect_opposite_state_input.self_effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_opposite_state",
+      "godot_symbol": "source_status_effect_opposite_state_input.self_effect",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.opposite(StatusEffect...)",
+      "java_expr": "    public void opposite(StatusEffect... effect){",
+      "rule": "This status effect descriptor.",
+      "tests": [
+        "test_c08_status_effect_opposite_registration",
+        "test_all_c08_status_effect_opposite_input_evidence_is_exact",
+        "test_status_effect_opposite_state",
+        "test_reference_graph_and_actual_c08_status_effect_opposite"
+      ],
+      "runtime_proof": "/root/C08StatusEffectOppositeProof"
+    },
+    "source_status_effect_opposite_state_input.effects": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_opposite_state",
+      "godot_symbol": "source_status_effect_opposite_state_input.effects",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.opposite(StatusEffect...)",
+      "java_expr": "        for(var other : effect){",
+      "rule": "Varargs effect descriptors in Java order.",
+      "tests": [
+        "test_c08_status_effect_opposite_registration",
+        "test_all_c08_status_effect_opposite_input_evidence_is_exact",
+        "test_status_effect_opposite_state",
+        "test_reference_graph_and_actual_c08_status_effect_opposite"
+      ],
+      "runtime_proof": "/root/C08StatusEffectOppositeProof"
+    },
+    "source_status_effect_opposite_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_opposite_state",
+      "godot_symbol": "source_status_effect_opposite_state_result.ops",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.opposite(StatusEffect...)",
+      "java_expr": "            handleOpposite(other);",
+      "rule": "handle_opposite op pairs per effect: self->other then other->self.",
+      "tests": [
+        "test_c08_status_effect_opposite_registration",
+        "test_all_c08_status_effect_opposite_input_evidence_is_exact",
+        "test_status_effect_opposite_state",
+        "test_reference_graph_and_actual_c08_status_effect_opposite"
+      ],
+      "runtime_proof": "/root/C08StatusEffectOppositeProof"
+    },
+    "source_status_effect_opposite_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_opposite_state",
+      "godot_symbol": "source_status_effect_opposite_state_result.error",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.opposite(StatusEffect...)",
+      "java_expr": "            other.handleOpposite(this);",
+      "rule": "NullPointerException envelope when an effect element is null, else null.",
+      "tests": [
+        "test_c08_status_effect_opposite_registration",
+        "test_all_c08_status_effect_opposite_input_evidence_is_exact",
+        "test_status_effect_opposite_state",
+        "test_reference_graph_and_actual_c08_status_effect_opposite"
+      ],
+      "runtime_proof": "/root/C08StatusEffectOppositeProof"
+    },
+    "source_status_effect_handle_opposite_state_input.self_effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state",
+      "godot_symbol": "source_status_effect_handle_opposite_state_input.self_effect",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.handleOpposite(StatusEffect)",
+      "java_expr": "    protected void handleOpposite(StatusEffect other){",
+      "rule": "This status effect descriptor (result.effect before transition).",
+      "tests": [
+        "test_c08_status_effect_handle_opposite_registration",
+        "test_all_c08_status_effect_handle_opposite_input_evidence_is_exact",
+        "test_status_effect_handle_opposite_state",
+        "test_reference_graph_and_actual_c08_status_effect_handle_opposite"
+      ],
+      "runtime_proof": "/root/C08StatusEffectHandleOppositeProof"
+    },
+    "source_status_effect_handle_opposite_state_input.other": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state",
+      "godot_symbol": "source_status_effect_handle_opposite_state_input.other",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.handleOpposite(StatusEffect)",
+      "java_expr": "        opposites.add(other);",
+      "rule": "Opposite effect descriptor added to the opposites set.",
+      "tests": [
+        "test_c08_status_effect_handle_opposite_registration",
+        "test_all_c08_status_effect_handle_opposite_input_evidence_is_exact",
+        "test_status_effect_handle_opposite_state",
+        "test_reference_graph_and_actual_c08_status_effect_handle_opposite"
+      ],
+      "runtime_proof": "/root/C08StatusEffectHandleOppositeProof"
+    },
+    "source_status_effect_handle_opposite_state_input.opposites": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state",
+      "godot_symbol": "source_status_effect_handle_opposite_state_input.opposites",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.handleOpposite(StatusEffect)",
+      "java_expr": "        opposites.add(other);",
+      "rule": "Opposites ObjectSet descriptor (no duplicates).",
+      "tests": [
+        "test_c08_status_effect_handle_opposite_registration",
+        "test_all_c08_status_effect_handle_opposite_input_evidence_is_exact",
+        "test_status_effect_handle_opposite_state",
+        "test_reference_graph_and_actual_c08_status_effect_handle_opposite"
+      ],
+      "runtime_proof": "/root/C08StatusEffectHandleOppositeProof"
+    },
+    "source_status_effect_handle_opposite_state_input.transitions": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state",
+      "godot_symbol": "source_status_effect_handle_opposite_state_input.transitions",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.handleOpposite(StatusEffect)",
+      "java_expr": "        trans(other, (unit, result, time) -> {",
+      "rule": "Transitions ObjectMap descriptor keyed by effect.",
+      "tests": [
+        "test_c08_status_effect_handle_opposite_registration",
+        "test_all_c08_status_effect_handle_opposite_input_evidence_is_exact",
+        "test_status_effect_handle_opposite_state",
+        "test_reference_graph_and_actual_c08_status_effect_handle_opposite"
+      ],
+      "runtime_proof": "/root/C08StatusEffectHandleOppositeProof"
+    },
+    "source_status_effect_handle_opposite_state_input.result_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state",
+      "godot_symbol": "source_status_effect_handle_opposite_state_input.result_time",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.handleOpposite(StatusEffect)",
+      "java_expr": "            result.time -= time * 0.5f;",
+      "rule": "Transition result time before the handler runs (float32).",
+      "tests": [
+        "test_c08_status_effect_handle_opposite_registration",
+        "test_all_c08_status_effect_handle_opposite_input_evidence_is_exact",
+        "test_status_effect_handle_opposite_state",
+        "test_reference_graph_and_actual_c08_status_effect_handle_opposite"
+      ],
+      "runtime_proof": "/root/C08StatusEffectHandleOppositeProof"
+    },
+    "source_status_effect_handle_opposite_state_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state",
+      "godot_symbol": "source_status_effect_handle_opposite_state_input.time",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.handleOpposite(StatusEffect)",
+      "java_expr": "            result.time -= time * 0.5f;",
+      "rule": "Incoming effect time (float32); half is subtracted.",
+      "tests": [
+        "test_c08_status_effect_handle_opposite_registration",
+        "test_all_c08_status_effect_handle_opposite_input_evidence_is_exact",
+        "test_status_effect_handle_opposite_state",
+        "test_reference_graph_and_actual_c08_status_effect_handle_opposite"
+      ],
+      "runtime_proof": "/root/C08StatusEffectHandleOppositeProof"
+    },
+    "source_status_effect_handle_opposite_state_result.opposites": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state",
+      "godot_symbol": "source_status_effect_handle_opposite_state_result.opposites",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.handleOpposite(StatusEffect)",
+      "java_expr": "        opposites.add(other);",
+      "rule": "Opposites set after add (duplicate add is a no-op).",
+      "tests": [
+        "test_c08_status_effect_handle_opposite_registration",
+        "test_all_c08_status_effect_handle_opposite_input_evidence_is_exact",
+        "test_status_effect_handle_opposite_state",
+        "test_reference_graph_and_actual_c08_status_effect_handle_opposite"
+      ],
+      "runtime_proof": "/root/C08StatusEffectHandleOppositeProof"
+    },
+    "source_status_effect_handle_opposite_state_result.transitions": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state",
+      "godot_symbol": "source_status_effect_handle_opposite_state_result.transitions",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.handleOpposite(StatusEffect)",
+      "java_expr": "        trans(other, (unit, result, time) -> {",
+      "rule": "Transitions map with the opposite handler stored under other (overwrite).",
+      "tests": [
+        "test_c08_status_effect_handle_opposite_registration",
+        "test_all_c08_status_effect_handle_opposite_input_evidence_is_exact",
+        "test_status_effect_handle_opposite_state",
+        "test_reference_graph_and_actual_c08_status_effect_handle_opposite"
+      ],
+      "runtime_proof": "/root/C08StatusEffectHandleOppositeProof"
+    },
+    "source_status_effect_handle_opposite_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state",
+      "godot_symbol": "source_status_effect_handle_opposite_state_result.ops",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.handleOpposite(StatusEffect)",
+      "java_expr": "        opposites.add(other);",
+      "rule": "Descriptor ops: opposites_add then trans, Java order.",
+      "tests": [
+        "test_c08_status_effect_handle_opposite_registration",
+        "test_all_c08_status_effect_handle_opposite_input_evidence_is_exact",
+        "test_status_effect_handle_opposite_state",
+        "test_reference_graph_and_actual_c08_status_effect_handle_opposite"
+      ],
+      "runtime_proof": "/root/C08StatusEffectHandleOppositeProof"
+    },
+    "source_status_effect_handle_opposite_state_result.transition_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state",
+      "godot_symbol": "source_status_effect_handle_opposite_state_result.transition_time",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.handleOpposite(StatusEffect)",
+      "java_expr": "            result.time = time;",
+      "rule": "Result time after handler: reduced, or reset to time when <= 0.",
+      "tests": [
+        "test_c08_status_effect_handle_opposite_registration",
+        "test_all_c08_status_effect_handle_opposite_input_evidence_is_exact",
+        "test_status_effect_handle_opposite_state",
+        "test_reference_graph_and_actual_c08_status_effect_handle_opposite"
+      ],
+      "runtime_proof": "/root/C08StatusEffectHandleOppositeProof"
+    },
+    "source_status_effect_handle_opposite_state_result.transition_effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state",
+      "godot_symbol": "source_status_effect_handle_opposite_state_result.transition_effect",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.handleOpposite(StatusEffect)",
+      "java_expr": "                result.effect = other;",
+      "rule": "Other when reset, else self_effect unchanged.",
+      "tests": [
+        "test_c08_status_effect_handle_opposite_registration",
+        "test_all_c08_status_effect_handle_opposite_input_evidence_is_exact",
+        "test_status_effect_handle_opposite_state",
+        "test_reference_graph_and_actual_c08_status_effect_handle_opposite"
+      ],
+      "runtime_proof": "/root/C08StatusEffectHandleOppositeProof"
+    },
+    "source_status_effect_handle_opposite_state_result.transition_reset": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state",
+      "godot_symbol": "source_status_effect_handle_opposite_state_result.transition_reset",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.handleOpposite(StatusEffect)",
+      "java_expr": "            if(result.time <= 0f){",
+      "rule": "True when reduced time <= 0 (boundary inclusive).",
+      "tests": [
+        "test_c08_status_effect_handle_opposite_registration",
+        "test_all_c08_status_effect_handle_opposite_input_evidence_is_exact",
+        "test_status_effect_handle_opposite_state",
+        "test_reference_graph_and_actual_c08_status_effect_handle_opposite"
+      ],
+      "runtime_proof": "/root/C08StatusEffectHandleOppositeProof"
     }
   },
   "version": 1

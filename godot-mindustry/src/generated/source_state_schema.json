@@ -375846,6 +375846,587 @@
       },
       "runtime_proof": "/root/C08UILoadColorsProof",
       "rule": "Source-backed UI.loadColors() state."
+    },
+    "source_content_loader_items_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_items_state",
+      "source_slice": "N2816",
+      "keys": {
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    public Seq<Item> items(){",
+          "rule": "Full contentMap descriptor indexed by ContentType ordinal; item is ordinal 0.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_items_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderItemsProof",
+      "rule": "Source-backed ContentLoader.items() state."
+    },
+    "source_content_loader_items_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_items_state",
+      "source_slice": "N2816",
+      "keys": {
+        "contents": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getBy(ContentType.item);",
+          "rule": "The item Seq itself (alias of content_map[0]), in id order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_items_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderItemsProof",
+      "rule": "Source-backed ContentLoader.items() state."
+    },
+    "source_team_rules_lookup_state_input": {
+      "status": "active",
+      "owner": "SourceTeamsRuntimeState.source_team_rules_lookup_state",
+      "source_slice": "N2816",
+      "keys": {
+        "team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "    public TeamRule rules(){",
+          "rule": "Team id indexing TeamRules.values (0..255).",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_rules_lookup_state"
+          ]
+        },
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "            TeamRule out = values[team.id];",
+          "rule": "TeamRules.values descriptor array; null slots are uncreated.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_rules_lookup_state"
+          ]
+        },
+        "team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "            return out == null ? (values[team.id] = new TeamRule(team)) : out;",
+          "rule": "Team descriptor forwarded into new TeamRule(team) on lazy create.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_rules_lookup_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TeamRulesLookupProof",
+      "rule": "Source-backed Team.rules() state."
+    },
+    "source_team_rules_lookup_state_result": {
+      "status": "active",
+      "owner": "SourceTeamsRuntimeState.source_team_rules_lookup_state",
+      "source_slice": "N2816",
+      "keys": {
+        "team_rule": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        return state.rules.teams.get(this);",
+          "rule": "Existing or lazily created TeamRule descriptor; null on error.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_rules_lookup_state"
+          ]
+        },
+        "created": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "            return out == null ? (values[team.id] = new TeamRule(team)) : out;",
+          "rule": "True only when the null slot was lazily created and stored.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_rules_lookup_state"
+          ]
+        },
+        "values": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "            TeamRule out = values[team.id];",
+          "rule": "Values array after the lookup (created rule stored in its slot).",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_rules_lookup_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Rules.java",
+          "java_expr": "            TeamRule out = values[team.id];",
+          "rule": "ArrayIndexOutOfBounds envelope for an out-of-range team id, else null.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_rules_lookup_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TeamRulesLookupProof",
+      "rule": "Source-backed Team.rules() state."
+    },
+    "source_data_asset_get_data_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_get_data_state",
+      "source_slice": "N2816",
+      "keys": {
+        "data": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "    public byte[] getData(){",
+          "rule": "Always null: the base implementation never returns data.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_get_data_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        throw new UnsupportedOperationException(\"Not implemented\");",
+          "rule": "Exact Java throw envelope.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_get_data_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetGetDataProof",
+      "rule": "Source-backed DataAsset.getData() state."
+    },
+    "source_mod_init_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_init_state",
+      "source_slice": "N2816",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mod.java",
+          "java_expr": "    public void init(){",
+          "rule": "Always empty: the base hook does nothing.",
+          "used_by": [
+            "SourceModsState.source_mod_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModInitProof",
+      "rule": "Source-backed Mod.init() state."
+    },
+    "source_mod_load_content_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_load_content_state",
+      "source_slice": "N2816",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mod.java",
+          "java_expr": "    public void loadContent(){",
+          "rule": "Always empty: the base hook does nothing.",
+          "used_by": [
+            "SourceModsState.source_mod_load_content_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModLoadContentProof",
+      "rule": "Source-backed Mod.loadContent() state."
+    },
+    "source_mod_pack_sprites_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_pack_sprites_state",
+      "source_slice": "N2816",
+      "keys": {
+        "packer": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mod.java",
+          "java_expr": "    public void packSprites(MultiPacker packer){",
+          "rule": "packer descriptor; base hook never touches it.",
+          "used_by": [
+            "SourceModsState.source_mod_pack_sprites_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModPackSpritesProof",
+      "rule": "Source-backed Mod.packSprites(MultiPacker) state."
+    },
+    "source_mod_pack_sprites_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_pack_sprites_state",
+      "source_slice": "N2816",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mod.java",
+          "java_expr": "    public void packSprites(MultiPacker packer){",
+          "rule": "Always empty: the base hook does nothing.",
+          "used_by": [
+            "SourceModsState.source_mod_pack_sprites_state"
+          ]
+        },
+        "packer": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mod.java",
+          "java_expr": "    public void packSprites(MultiPacker packer){",
+          "rule": "The packer descriptor by identity, untouched.",
+          "used_by": [
+            "SourceModsState.source_mod_pack_sprites_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModPackSpritesProof",
+      "rule": "Source-backed Mod.packSprites(MultiPacker) state."
+    },
+    "source_mod_register_server_commands_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_register_server_commands_state",
+      "source_slice": "N2816",
+      "keys": {
+        "handler": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mod.java",
+          "java_expr": "    public void registerServerCommands(CommandHandler handler){",
+          "rule": "handler descriptor; base hook never touches it.",
+          "used_by": [
+            "SourceModsState.source_mod_register_server_commands_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModRegisterServerCommandsProof",
+      "rule": "Source-backed Mod.registerServerCommands(CommandHandler) state."
+    },
+    "source_mod_register_server_commands_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_register_server_commands_state",
+      "source_slice": "N2816",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mod.java",
+          "java_expr": "    public void registerServerCommands(CommandHandler handler){",
+          "rule": "Always empty: the base hook does nothing.",
+          "used_by": [
+            "SourceModsState.source_mod_register_server_commands_state"
+          ]
+        },
+        "handler": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mod.java",
+          "java_expr": "    public void registerServerCommands(CommandHandler handler){",
+          "rule": "The handler descriptor by identity, untouched.",
+          "used_by": [
+            "SourceModsState.source_mod_register_server_commands_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModRegisterServerCommandsProof",
+      "rule": "Source-backed Mod.registerServerCommands(CommandHandler) state."
+    },
+    "source_mod_register_client_commands_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_register_client_commands_state",
+      "source_slice": "N2816",
+      "keys": {
+        "handler": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mod.java",
+          "java_expr": "    public void registerClientCommands(CommandHandler handler){",
+          "rule": "handler descriptor; base hook never touches it.",
+          "used_by": [
+            "SourceModsState.source_mod_register_client_commands_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModRegisterClientCommandsProof",
+      "rule": "Source-backed Mod.registerClientCommands(CommandHandler) state."
+    },
+    "source_mod_register_client_commands_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_register_client_commands_state",
+      "source_slice": "N2816",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mod.java",
+          "java_expr": "    public void registerClientCommands(CommandHandler handler){",
+          "rule": "Always empty: the base hook does nothing.",
+          "used_by": [
+            "SourceModsState.source_mod_register_client_commands_state"
+          ]
+        },
+        "handler": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mod.java",
+          "java_expr": "    public void registerClientCommands(CommandHandler handler){",
+          "rule": "The handler descriptor by identity, untouched.",
+          "used_by": [
+            "SourceModsState.source_mod_register_client_commands_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModRegisterClientCommandsProof",
+      "rule": "Source-backed Mod.registerClientCommands(CommandHandler) state."
+    },
+    "source_generate_filter_apply_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_apply_state",
+      "source_slice": "N2816",
+      "keys": {
+        "input": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){}",
+          "rule": "GenerateInput descriptor; base apply never touches it.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterApplyProof",
+      "rule": "Source-backed GenerateFilter.apply(GenerateInput) state."
+    },
+    "source_generate_filter_apply_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_apply_state",
+      "source_slice": "N2816",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){}",
+          "rule": "Always empty: the base default does nothing per tile.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_apply_state"
+          ]
+        },
+        "input": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    public void apply(GenerateInput in){}",
+          "rule": "The input descriptor by identity, fields unchanged.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterApplyProof",
+      "rule": "Source-backed GenerateFilter.apply(GenerateInput) state."
+    },
+    "source_status_effect_opposite_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_opposite_state",
+      "source_slice": "N2816",
+      "keys": {
+        "self_effect": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "    public void opposite(StatusEffect... effect){",
+          "rule": "This status effect descriptor.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_opposite_state"
+          ]
+        },
+        "effects": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        for(var other : effect){",
+          "rule": "Varargs effect descriptors in Java order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_opposite_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectOppositeProof",
+      "rule": "Source-backed StatusEffect.opposite(StatusEffect...) state."
+    },
+    "source_status_effect_opposite_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_opposite_state",
+      "source_slice": "N2816",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            handleOpposite(other);",
+          "rule": "handle_opposite op pairs per effect: self->other then other->self.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_opposite_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            other.handleOpposite(this);",
+          "rule": "NullPointerException envelope when an effect element is null, else null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_opposite_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectOppositeProof",
+      "rule": "Source-backed StatusEffect.opposite(StatusEffect...) state."
+    },
+    "source_status_effect_handle_opposite_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state",
+      "source_slice": "N2816",
+      "keys": {
+        "self_effect": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "    protected void handleOpposite(StatusEffect other){",
+          "rule": "This status effect descriptor (result.effect before transition).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state"
+          ]
+        },
+        "other": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        opposites.add(other);",
+          "rule": "Opposite effect descriptor added to the opposites set.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state"
+          ]
+        },
+        "opposites": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        opposites.add(other);",
+          "rule": "Opposites ObjectSet descriptor (no duplicates).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state"
+          ]
+        },
+        "transitions": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        trans(other, (unit, result, time) -> {",
+          "rule": "Transitions ObjectMap descriptor keyed by effect.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state"
+          ]
+        },
+        "result_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            result.time -= time * 0.5f;",
+          "rule": "Transition result time before the handler runs (float32).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            result.time -= time * 0.5f;",
+          "rule": "Incoming effect time (float32); half is subtracted.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectHandleOppositeProof",
+      "rule": "Source-backed StatusEffect.handleOpposite(StatusEffect) state."
+    },
+    "source_status_effect_handle_opposite_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state",
+      "source_slice": "N2816",
+      "keys": {
+        "opposites": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        opposites.add(other);",
+          "rule": "Opposites set after add (duplicate add is a no-op).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state"
+          ]
+        },
+        "transitions": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        trans(other, (unit, result, time) -> {",
+          "rule": "Transitions map with the opposite handler stored under other (overwrite).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        opposites.add(other);",
+          "rule": "Descriptor ops: opposites_add then trans, Java order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state"
+          ]
+        },
+        "transition_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            result.time = time;",
+          "rule": "Result time after handler: reduced, or reset to time when <= 0.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state"
+          ]
+        },
+        "transition_effect": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "                result.effect = other;",
+          "rule": "Other when reset, else self_effect unchanged.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state"
+          ]
+        },
+        "transition_reset": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            if(result.time <= 0f){",
+          "rule": "True when reduced time <= 0 (boundary inclusive).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_handle_opposite_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectHandleOppositeProof",
+      "rule": "Source-backed StatusEffect.handleOpposite(StatusEffect) state."
     }
   },
   "version": 1

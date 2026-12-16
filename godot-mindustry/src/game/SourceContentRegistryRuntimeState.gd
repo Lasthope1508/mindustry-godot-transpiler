@@ -347,6 +347,45 @@ static func source_status_effect_update_state(damage: float, interval_damage_tim
 				ops.append({"op": "effect_at", "x": pos[0], "y": pos[1], "rotation": 0, "color": color, "parent": unit if parentize_effect else null})
 	return {"ops": ops, "damage_time": damage_time, "chance_checked": chance_checked, "fog_checked": fog_checked}
 
+# StatusEffect.opposite(StatusEffect...) (N2816,
+# StatusEffect.java:185-190): registers both directions
+# per vararg in Java order -- handleOpposite(other) then
+# other.handleOpposite(this). Descriptor ops only; the
+# callee body is source_status_effect_handle_opposite_state
+# below. TRAP (null element): handleOpposite(null) runs
+# first, then null.handleOpposite(this) throws
+# NullPointerException and later varargs are never
+# reached -- ops pin the executed prefix and error
+# carries the envelope. Empty varargs is a no-op.
+static func source_status_effect_opposite_state(self_effect: Variant, effects: Array) -> Dictionary:
+	var ops: Array = []
+	for other in effects:
+		ops.append(["handle_opposite", self_effect, other])
+		if other == null:
+			return {"ops": ops, "error": "NullPointerException: Cannot invoke handleOpposite because other is null"}
+		ops.append(["handle_opposite", other, self_effect])
+	return {"ops": ops, "error": null}
+
+# StatusEffect.handleOpposite(StatusEffect) (N2816,
+# StatusEffect.java:192-201): opposites.add(other) on
+# the ObjectSet (duplicate add is a no-op), then
+# trans(other, handler) overwrites transitions[other].
+# The handler lambda runs here in descriptor form:
+# result.time -= time * 0.5f in float32; if the reduced
+# time is <= 0f (boundary inclusive -- exactly 0 and
+# zero incoming time both reset) result.time = time
+# and result.effect = other, else the effect is
+# unchanged. TRAP (half): only half the incoming time
+# is subtracted, not the full time.
+static func source_status_effect_handle_opposite_state(self_effect: Variant, other: Variant, opposites: Array, transitions: Dictionary, result_time: float, time: float) -> Dictionary:
+	if not opposites.has(other):
+		opposites.append(other)
+	transitions[other] = {"kind": "opposite_transition", "other": other}
+	var packed := PackedFloat32Array([result_time, time])
+	var reduced := PackedFloat32Array([packed[0] - packed[1] * 0.5])
+	var reset: bool = reduced[0] <= 0.0
+	return {"opposites": opposites, "transitions": transitions, "ops": [["opposites_add", other], ["trans", other]], "transition_time": packed[1] if reset else reduced[0], "transition_effect": other if reset else self_effect, "transition_reset": reset}
+
 # UnlockableContent.showUnlock() (N2599, UnlockableContent.java:234-236):
 #     public boolean showUnlock(){
 #         return true;
@@ -5255,6 +5294,22 @@ static func source_content_loader_block_int_state(id: int, content_map: Array, t
 # `_string` suffix is mandatory.
 static func source_content_loader_block_string_state(name, name_map, fallback_map: Dictionary) -> Dictionary:
 	return source_content_loader_get_by_name_state(1, name, name_map, fallback_map)
+
+# ContentLoader.items() (N2816, ContentLoader.java:296-298):
+#     public Seq<Item> items(){
+#         return getBy(ContentType.item);
+#     }
+# A pure delegate into source_content_loader_get_by_state
+# (N2558) with the type ordinal fixed to 0 (item -- the
+# first ContentType constant). NO logic is copied: the
+# passthrough of the Seq reference and the id order live
+# in the callee. TRAP (alias): the returned Array IS
+# content_map[0] -- mutating it mutates the frame. TRAP
+# (Seq, not an Item): items() returns the whole
+# Seq<Item>, unlike item(int)/item(String) which return
+# one Item; item(int) stays twin-pending via N1468.
+static func source_content_loader_items_state(content_map: Array) -> Dictionary:
+	return source_content_loader_get_by_state(0, content_map)
 
 # ContentLoader.item(String) (N2564, ContentLoader.java:304-306):
 #     public Item item(String name){
