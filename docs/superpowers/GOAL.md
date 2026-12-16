@@ -1046,6 +1046,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2804 `C08BasicGeneratorGenerateTilesProof` + `C08BasicGeneratorOreAroundProof` + `C08BasicGeneratorWallOreProof` + `C08BasicGeneratorNoiseBlockProof` + `C08BasicGeneratorTechBlocksProof` + `C08BasicGeneratorDistortProof` — Linux GREEN 2026-12-16 (8 key each). First commit: 9de30e6c.
 - [ ] N2805 `C08SerpuloPlanetGeneratorRawHeightProof` + `C08SerpuloPlanetGeneratorGetHeightProof` + `C08ErekirPlanetGeneratorGenTileProof` + `C08SerpuloPlanetGeneratorGenTileProof` + `C08SerpuloPlanetGeneratorGetBlockProof` + `C08SerpuloPlanetGeneratorNoiseProof` — Linux GREEN 2026-12-16 (8 key each). First commit: d241a3ac.
 - [ ] N2806 `C08TantrosPlanetGeneratorGetColorProof` + `C08TantrosPlanetGeneratorGenTileProof` + `C08TantrosPlanetGeneratorGenerateProof` + `C08TantrosPlanetGeneratorRawHeightProof` + `C08TantrosPlanetGeneratorGetBlockProof` + `C08ErekirPlanetGeneratorGetBlockProof` — Linux GREEN 2026-12-16 (8 key each). First commit: 6de3a925.
+- [ ] N2807 `C08ContentParserParseMeshSingleProof` + `C08ContentParserParseProgressOpProof` + `C08ContentParserCheckNullFieldsProof` + `C08ContentParserResolveDefProof` + `C08ContentParserResolveWarnProof` + `C08ContentParserReadFieldsStripProof` — Linux GREEN 2026-12-16 (8 key each). First commit: 4f2f8993.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

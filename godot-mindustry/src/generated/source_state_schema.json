@@ -368984,6 +368984,554 @@
       },
       "runtime_proof": "/root/C08ErekirPlanetGeneratorGetBlockProof",
       "rule": "Source-backed ErekirPlanetGenerator.getBlock(Vec3) state."
+    },
+    "source_content_parser_parse_mesh_single_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_parse_mesh_single_state",
+      "source_slice": "N2807",
+      "keys": {
+        "planet": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    private GenericMesh parseMesh(Planet planet, JsonValue data){",
+          "rule": "Planet token handed to the mesh constructor, identity.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parse_mesh_single_state"
+          ]
+        },
+        "data": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if(data.isArray()){",
+          "rule": "JsonValue descriptor: is_array, precomputed nested results, raw values dictionary.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parse_mesh_single_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserParseMeshSingleProof",
+      "rule": "Source-backed ContentParser.parseMesh(Planet, JsonValue) state from ContentParser.java."
+    },
+    "source_content_parser_parse_mesh_single_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_parse_mesh_single_state",
+      "source_slice": "N2807",
+      "keys": {
+        "mesh": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            return new MultiMesh(parseMeshes(planet, data));",
+          "rule": "Mesh descriptor by kind with Java defaults applied, null on throw.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parse_mesh_single_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            default -> throw new RuntimeException(\"Unknown mesh type: \" + tname);",
+          "rule": "True when Java throws (unknown type, missing colors, bad hex).",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parse_mesh_single_state"
+          ]
+        },
+        "error_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            default -> throw new RuntimeException(\"Unknown mesh type: \" + tname);",
+          "rule": "Exact Java message or exception kind, null on success.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parse_mesh_single_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        String tname = Strings.capitalize(data.getString(\"type\", \"NoiseMesh\"));",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parse_mesh_single_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserParseMeshSingleProof",
+      "rule": "Source-backed ContentParser.parseMesh(Planet, JsonValue) state from ContentParser.java."
+    },
+    "source_content_parser_parse_progress_op_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_parse_progress_op_state",
+      "source_slice": "N2807",
+      "keys": {
+        "base": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    private PartProgress parseProgressOp(PartProgress base, String op, JsonValue data){",
+          "rule": "Base PartProgress token, identity.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parse_progress_op_state"
+          ]
+        },
+        "op": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return switch(op){",
+          "rule": "Operation name switched on verbatim.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parse_progress_op_state"
+          ]
+        },
+        "data": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            case \"delay\" -> base.delay(data.getFloat(\"amount\"));",
+          "rule": "JsonValue descriptor: raw values dictionary plus precomputed readValue results.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parse_progress_op_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserParseProgressOpProof",
+      "rule": "Source-backed ContentParser.parseProgressOp(PartProgress, String, JsonValue) state from ContentParser.java."
+    },
+    "source_content_parser_parse_progress_op_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_parse_progress_op_state",
+      "source_slice": "N2807",
+      "keys": {
+        "progress": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            case \"inv\" -> base.inv();",
+          "rule": "Progress descriptor binding base, op and Java-ordered args, null on throw.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parse_progress_op_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            default -> throw new RuntimeException(\"Unknown operation '\" + op + \"', check PartProgress class for a list of methods.\");",
+          "rule": "True on unknown op or missing required float field.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parse_progress_op_state"
+          ]
+        },
+        "error_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            default -> throw new RuntimeException(\"Unknown operation '\" + op + \"', check PartProgress class for a list of methods.\");",
+          "rule": "Exact Java message, null on success.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parse_progress_op_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return switch(op){",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_parse_progress_op_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserParseProgressOpProof",
+      "rule": "Source-backed ContentParser.parseProgressOp(PartProgress, String, JsonValue) state from ContentParser.java."
+    },
+    "source_content_parser_check_null_fields_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_check_null_fields_state",
+      "source_slice": "N2807",
+      "keys": {
+        "object": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    void checkNullFields(Object object){",
+          "rule": "Object descriptor: guard flags, class names, precomputed field descriptors.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_check_null_fields_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserCheckNullFieldsProof",
+      "rule": "Source-backed ContentParser.checkNullFields(Object) state from ContentParser.java."
+    },
+    "source_content_parser_check_null_fields_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_check_null_fields_state",
+      "source_slice": "N2807",
+      "keys": {
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                    throw new RuntimeException(\"'\" + field.field.getName() + \"' in \" +",
+          "rule": "True on first null-field violation or field read failure.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_check_null_fields_state"
+          ]
+        },
+        "error_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                        \" is missing! \" + object + \".\" + field.field.getName() + \" cannot be null.\");",
+          "rule": "Exact wrapped Java message, null on success.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_check_null_fields_state"
+          ]
+        },
+        "checked": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        parser.getFields(object.getClass()).values().toSeq().each(field -> {",
+          "rule": "Field names visited in order until return or throw.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_check_null_fields_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        parser.getFields(object.getClass()).values().toSeq().each(field -> {",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_check_null_fields_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserCheckNullFieldsProof",
+      "rule": "Source-backed ContentParser.checkNullFields(Object) state from ContentParser.java."
+    },
+    "source_content_parser_resolve_def_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_resolve_def_state",
+      "source_slice": "N2807",
+      "keys": {
+        "base": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    <T> Class<T> resolve(String base, Class<T> def){",
+          "rule": "Base type name verbatim, may be null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_def_state"
+          ]
+        },
+        "def": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return resolve(base, def, true);",
+          "rule": "Default class token, identity.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_def_state"
+          ]
+        },
+        "resolved": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return resolve(base, def, true);",
+          "rule": "Precomputed callee result, identity.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_def_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserResolveDefProof",
+      "rule": "Source-backed ContentParser.resolve(String, Class<T>) state from ContentParser.java."
+    },
+    "source_content_parser_resolve_def_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_resolve_def_state",
+      "source_slice": "N2807",
+      "keys": {
+        "resolved": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return resolve(base, def, true);",
+          "rule": "Callee result by identity.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_def_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        return resolve(base, def, true);",
+          "rule": "Single delegate op with warn pinned true.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_def_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserResolveDefProof",
+      "rule": "Source-backed ContentParser.resolve(String, Class<T>) state from ContentParser.java."
+    },
+    "source_content_parser_resolve_warn_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_resolve_warn_state",
+      "source_slice": "N2807",
+      "keys": {
+        "base": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    <T> Class<T> resolve(String base, Class<T> def, boolean warn){",
+          "rule": "Base type name verbatim, may be null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_warn_state"
+          ]
+        },
+        "def": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if((base == null || base.isEmpty()) && def != null) return def;",
+          "rule": "Default class simple-name descriptor, null when absent.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_warn_state"
+          ]
+        },
+        "warn": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            if(warn) warn(\"[@] No type '\" + base + \"' found, defaulting to type '\" + def.getSimpleName() + \"'\", currentFile != null ? currentFile : currentMod != null ? currentMod.name : \"\");",
+          "rule": "Whether the defaulting warn fires.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_warn_state"
+          ]
+        },
+        "classes": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        var out = ClassMap.classes.get(!base.isEmpty() && Character.isLowerCase(base.charAt(0)) ? Strings.capitalize(base) : base);",
+          "rule": "Precomputed ClassMap.classes lookup by key.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_warn_state"
+          ]
+        },
+        "allow_class_resolution": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if(base.indexOf('.') != -1 && allowClassResolution){",
+          "rule": "Whether dotted names may load raw classes.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_warn_state"
+          ]
+        },
+        "for_name": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                return (Class<T>)Class.forName(base);",
+          "rule": "Precomputed Class.forName successes by name.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_warn_state"
+          ]
+        },
+        "main_loader_for_name": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                    return (Class<T>)Class.forName(base, true, mods.mainLoader());",
+          "rule": "Precomputed mod-loader Class.forName successes by name.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_warn_state"
+          ]
+        },
+        "current_file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            if(warn) warn(\"[@] No type '\" + base + \"' found, defaulting to type '\" + def.getSimpleName() + \"'\", currentFile != null ? currentFile : currentMod != null ? currentMod.name : \"\");",
+          "rule": "Current file token for the warn context, null when unset.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_warn_state"
+          ]
+        },
+        "current_mod_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            if(warn) warn(\"[@] No type '\" + base + \"' found, defaulting to type '\" + def.getSimpleName() + \"'\", currentFile != null ? currentFile : currentMod != null ? currentMod.name : \"\");",
+          "rule": "Current mod name for the warn context, null when unset.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_warn_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserResolveWarnProof",
+      "rule": "Source-backed ContentParser.resolve(String, Class<T>, boolean) state from ContentParser.java."
+    },
+    "source_content_parser_resolve_warn_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_resolve_warn_state",
+      "source_slice": "N2807",
+      "keys": {
+        "resolved": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if(out != null) return (Class<T>)out;",
+          "rule": "Resolved class descriptor or default, null on throw.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_warn_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        throw new IllegalArgumentException(\"Type not found: \" + base);",
+          "rule": "True when Java throws.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_warn_state"
+          ]
+        },
+        "error_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        throw new IllegalArgumentException(\"Type not found: \" + base);",
+          "rule": "Exact Java message, null on success.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_warn_state"
+          ]
+        },
+        "key": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        var out = ClassMap.classes.get(!base.isEmpty() && Character.isLowerCase(base.charAt(0)) ? Strings.capitalize(base) : base);",
+          "rule": "Class-map key after the lowercase capitalize rule, null on the early default return.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_warn_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        var out = ClassMap.classes.get(!base.isEmpty() && Character.isLowerCase(base.charAt(0)) ? Strings.capitalize(base) : base);",
+          "rule": "Descriptor ops in Java order, warn last.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_resolve_warn_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserResolveWarnProof",
+      "rule": "Source-backed ContentParser.resolve(String, Class<T>, boolean) state from ContentParser.java."
+    },
+    "source_content_parser_read_fields_strip_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_read_fields_strip_state",
+      "source_slice": "N2807",
+      "keys": {
+        "object": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    private void readFields(Object object, JsonValue jsonMap, boolean stripType){",
+          "rule": "Object token handed to the sibling, identity.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_strip_state"
+          ]
+        },
+        "json_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if(stripType) jsonMap.remove(\"type\");",
+          "rule": "JsonValue descriptor with precomputed key list.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_strip_state"
+          ]
+        },
+        "strip_type": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if(stripType) jsonMap.remove(\"type\");",
+          "rule": "Whether the type key is removed first.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_strip_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        readFields(object, jsonMap);",
+          "rule": "Precomputed sibling result, identity passthrough.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_strip_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserReadFieldsStripProof",
+      "rule": "Source-backed ContentParser.readFields(Object, JsonValue, boolean) state from ContentParser.java."
+    },
+    "source_content_parser_read_fields_strip_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_read_fields_strip_state",
+      "source_slice": "N2807",
+      "keys": {
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        readFields(object, jsonMap);",
+          "rule": "Sibling result by identity.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_strip_state"
+          ]
+        },
+        "keys": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if(stripType) jsonMap.remove(\"type\");",
+          "rule": "Remaining keys after the optional type removal.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_strip_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        readFields(object, jsonMap);",
+          "rule": "Remove op before the read_fields op, Java order.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_strip_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserReadFieldsStripProof",
+      "rule": "Source-backed ContentParser.readFields(Object, JsonValue, boolean) state from ContentParser.java."
     }
   },
   "version": 1

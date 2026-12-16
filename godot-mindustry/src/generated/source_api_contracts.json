@@ -145214,6 +145214,252 @@
       ],
       "runtime_proof": "/root/C08ErekirPlanetGeneratorGetBlockProof",
       "rule": "Source-backed ErekirPlanetGenerator.getBlock(Vec3) state."
+    },
+    "SourceContentParserState.source_content_parser_parse_mesh_single_state": {
+      "status": "active",
+      "source_slice": "N2807",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.parseMesh(Planet, JsonValue)",
+      "params": [
+        {
+          "name": "planet",
+          "type": "Variant",
+          "schema": "source_content_parser_parse_mesh_single_state_input.planet"
+        },
+        {
+          "name": "data",
+          "type": "Dictionary",
+          "schema": "source_content_parser_parse_mesh_single_state_input.data"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "mesh",
+        "throws",
+        "error_message",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_content_parser_parse_mesh_single_registration",
+        "test_all_c08_content_parser_parse_mesh_single_input_evidence_is_exact",
+        "test_content_parser_parse_mesh_single_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse_mesh_single"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseMeshSingleProof",
+      "rule": "Source-backed ContentParser.parseMesh(Planet, JsonValue) state from ContentParser.java."
+    },
+    "SourceContentParserState.source_content_parser_parse_progress_op_state": {
+      "status": "active",
+      "source_slice": "N2807",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.parseProgressOp(PartProgress, String, JsonValue)",
+      "params": [
+        {
+          "name": "base",
+          "type": "Variant",
+          "schema": "source_content_parser_parse_progress_op_state_input.base"
+        },
+        {
+          "name": "op",
+          "type": "String",
+          "schema": "source_content_parser_parse_progress_op_state_input.op"
+        },
+        {
+          "name": "data",
+          "type": "Dictionary",
+          "schema": "source_content_parser_parse_progress_op_state_input.data"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "progress",
+        "throws",
+        "error_message",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_content_parser_parse_progress_op_registration",
+        "test_all_c08_content_parser_parse_progress_op_input_evidence_is_exact",
+        "test_content_parser_parse_progress_op_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse_progress_op"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProgressOpProof",
+      "rule": "Source-backed ContentParser.parseProgressOp(PartProgress, String, JsonValue) state from ContentParser.java."
+    },
+    "SourceContentParserState.source_content_parser_check_null_fields_state": {
+      "status": "active",
+      "source_slice": "N2807",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.checkNullFields(Object)",
+      "params": [
+        {
+          "name": "object",
+          "type": "Dictionary",
+          "schema": "source_content_parser_check_null_fields_state_input.object"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "throws",
+        "error_message",
+        "checked",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_content_parser_check_null_fields_registration",
+        "test_all_c08_content_parser_check_null_fields_input_evidence_is_exact",
+        "test_content_parser_check_null_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_check_null_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserCheckNullFieldsProof",
+      "rule": "Source-backed ContentParser.checkNullFields(Object) state from ContentParser.java."
+    },
+    "SourceContentParserState.source_content_parser_resolve_def_state": {
+      "status": "active",
+      "source_slice": "N2807",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.resolve(String, Class<T>)",
+      "params": [
+        {
+          "name": "base",
+          "type": "Variant",
+          "schema": "source_content_parser_resolve_def_state_input.base"
+        },
+        {
+          "name": "def",
+          "type": "Variant",
+          "schema": "source_content_parser_resolve_def_state_input.def"
+        },
+        {
+          "name": "resolved",
+          "type": "Variant",
+          "schema": "source_content_parser_resolve_def_state_input.resolved"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "resolved",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_content_parser_resolve_def_registration",
+        "test_all_c08_content_parser_resolve_def_input_evidence_is_exact",
+        "test_content_parser_resolve_def_state",
+        "test_reference_graph_and_actual_c08_content_parser_resolve_def"
+      ],
+      "runtime_proof": "/root/C08ContentParserResolveDefProof",
+      "rule": "Source-backed ContentParser.resolve(String, Class<T>) state from ContentParser.java."
+    },
+    "SourceContentParserState.source_content_parser_resolve_warn_state": {
+      "status": "active",
+      "source_slice": "N2807",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.resolve(String, Class<T>, boolean)",
+      "params": [
+        {
+          "name": "base",
+          "type": "Variant",
+          "schema": "source_content_parser_resolve_warn_state_input.base"
+        },
+        {
+          "name": "def",
+          "type": "Variant",
+          "schema": "source_content_parser_resolve_warn_state_input.def"
+        },
+        {
+          "name": "warn",
+          "type": "bool",
+          "schema": "source_content_parser_resolve_warn_state_input.warn"
+        },
+        {
+          "name": "classes",
+          "type": "Dictionary",
+          "schema": "source_content_parser_resolve_warn_state_input.classes"
+        },
+        {
+          "name": "allow_class_resolution",
+          "type": "bool",
+          "schema": "source_content_parser_resolve_warn_state_input.allow_class_resolution"
+        },
+        {
+          "name": "for_name",
+          "type": "Dictionary",
+          "schema": "source_content_parser_resolve_warn_state_input.for_name"
+        },
+        {
+          "name": "main_loader_for_name",
+          "type": "Dictionary",
+          "schema": "source_content_parser_resolve_warn_state_input.main_loader_for_name"
+        },
+        {
+          "name": "current_file",
+          "type": "Variant",
+          "schema": "source_content_parser_resolve_warn_state_input.current_file"
+        },
+        {
+          "name": "current_mod_name",
+          "type": "Variant",
+          "schema": "source_content_parser_resolve_warn_state_input.current_mod_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "resolved",
+        "throws",
+        "error_message",
+        "key",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_content_parser_resolve_warn_registration",
+        "test_all_c08_content_parser_resolve_warn_input_evidence_is_exact",
+        "test_content_parser_resolve_warn_state",
+        "test_reference_graph_and_actual_c08_content_parser_resolve_warn"
+      ],
+      "runtime_proof": "/root/C08ContentParserResolveWarnProof",
+      "rule": "Source-backed ContentParser.resolve(String, Class<T>, boolean) state from ContentParser.java."
+    },
+    "SourceContentParserState.source_content_parser_read_fields_strip_state": {
+      "status": "active",
+      "source_slice": "N2807",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.readFields(Object, JsonValue, boolean)",
+      "params": [
+        {
+          "name": "object",
+          "type": "Variant",
+          "schema": "source_content_parser_read_fields_strip_state_input.object"
+        },
+        {
+          "name": "json_map",
+          "type": "Dictionary",
+          "schema": "source_content_parser_read_fields_strip_state_input.json_map"
+        },
+        {
+          "name": "strip_type",
+          "type": "bool",
+          "schema": "source_content_parser_read_fields_strip_state_input.strip_type"
+        },
+        {
+          "name": "result",
+          "type": "Variant",
+          "schema": "source_content_parser_read_fields_strip_state_input.result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result",
+        "keys",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_content_parser_read_fields_strip_registration",
+        "test_all_c08_content_parser_read_fields_strip_input_evidence_is_exact",
+        "test_content_parser_read_fields_strip_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields_strip"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsStripProof",
+      "rule": "Source-backed ContentParser.readFields(Object, JsonValue, boolean) state from ContentParser.java."
     }
   },
   "policy": {

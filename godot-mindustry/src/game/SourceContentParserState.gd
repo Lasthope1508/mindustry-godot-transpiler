@@ -311,6 +311,156 @@ static func source_content_parser_parse_meshes_state(planet: Variant, meshes: Ar
 		ops.append(["parse_mesh", planet, i])
 	return {"meshes": meshes.duplicate(), "visited": visited, "ops": ops}
 
+# ContentParser.parseMesh(Planet, JsonValue)
+# (N2807, ContentParser.java:1124-1159): array
+# data wraps the precomputed parseMeshes result
+# in a MultiMesh; otherwise the capitalized type
+# name switches over the five mesh kinds with
+# Java defaults, and anything else throws the
+# exact Java message. Frame: JsonValue fields
+# precomputed as a values dictionary, nested
+# parseMesh/parseMeshes/readValue results
+# precomputed; hex colors parsed in GD exactly
+# like arc Color.valueOf (alpha 255 unless
+# eight hex digits).
+static func source_content_parser_parse_mesh_single_state(planet: Variant, data: Dictionary) -> Dictionary:
+	if data.get("is_array", false):
+		return {"mesh": {"type": "MultiMesh", "planet": planet, "meshes": data.get("array_meshes")}, "throws": false, "error_message": null, "ops": [["parse_meshes", planet]]}
+	var values: Dictionary = data.get("values", {})
+	var raw_type: String = values.get("type", "NoiseMesh")
+	var tname: String = ""
+	for i in raw_type.length():
+		var c: String = raw_type[i]
+		if c == "_" or c == "-":
+			tname += " "
+		elif i == 0 or raw_type[i - 1] == "_" or raw_type[i - 1] == "-":
+			tname += c.to_upper()
+		else:
+			tname += c
+	var ops: Array = [["capitalize", raw_type]]
+	if tname == "NoiseMesh":
+		var color_fallback: String = values.get("color", "ffffff")
+		var color1: Array = _content_parser_hex_color(values.get("color1", color_fallback))
+		var color2: Array = _content_parser_hex_color(values.get("color2", color_fallback))
+		if color1.is_empty() or color2.is_empty():
+			return {"mesh": null, "throws": true, "error_message": "NumberFormatException", "ops": ops}
+		return {"mesh": {"type": "NoiseMesh", "planet": planet, "seed": int(values.get("seed", 0)), "divisions": int(values.get("divisions", 1)), "radius": float(values.get("radius", 1.0)), "octaves": int(values.get("octaves", 1)), "persistence": float(values.get("persistence", 0.5)), "scale": float(values.get("scale", 1.0)), "mag": float(values.get("mag", 0.5)), "color1": color1, "color2": color2, "color_oct": int(values.get("colorOct", 1)), "color_persistence": float(values.get("colorPersistence", 0.5)), "color_scale": float(values.get("colorScale", 1.0)), "color_threshold": float(values.get("colorThreshold", 0.5))}, "throws": false, "error_message": null, "ops": ops}
+	if tname == "SunMesh":
+		var cvals: Variant = data.get("colors")
+		if cvals == null:
+			return {"mesh": null, "throws": true, "error_message": "NullPointerException", "ops": ops}
+		var colors: Array = []
+		for hex in cvals:
+			var parsed: Array = _content_parser_hex_color(hex)
+			if parsed.is_empty():
+				return {"mesh": null, "throws": true, "error_message": "NumberFormatException", "ops": ops}
+			colors.append(parsed)
+		return {"mesh": {"type": "SunMesh", "planet": planet, "divisions": int(values.get("divisions", 1)), "octaves": int(values.get("octaves", 1)), "persistence": float(values.get("persistence", 0.5)), "scl": float(values.get("scl", 1.0)), "pow": float(values.get("pow", 1.0)), "mag": float(values.get("mag", 0.5)), "color_scale": float(values.get("colorScale", 1.0)), "colors": colors}, "throws": false, "error_message": null, "ops": ops}
+	if tname == "HexSkyMesh":
+		var color: Array = _content_parser_hex_color(values.get("color", "ffffff"))
+		if color.is_empty():
+			return {"mesh": null, "throws": true, "error_message": "NumberFormatException", "ops": ops}
+		return {"mesh": {"type": "HexSkyMesh", "planet": planet, "seed": int(values.get("seed", 0)), "speed": float(values.get("speed", 0.0)), "radius": float(values.get("radius", 1.0)), "divisions": int(values.get("divisions", 3)), "color": color, "octaves": int(values.get("octaves", 1)), "persistence": float(values.get("persistence", 0.5)), "scale": float(values.get("scale", 1.0)), "thresh": float(values.get("thresh", 0.5))}, "throws": false, "error_message": null, "ops": ops}
+	if tname == "MultiMesh":
+		ops.append(["parse_meshes", planet])
+		return {"mesh": {"type": "MultiMesh", "planet": planet, "meshes": data.get("meshes")}, "throws": false, "error_message": null, "ops": ops}
+	if tname == "MatMesh":
+		ops.append(["parse_mesh", planet])
+		ops.append(["read_value", "Mat3D"])
+		return {"mesh": {"type": "MatMesh", "planet": planet, "mesh": data.get("mesh"), "mat": data.get("mat")}, "throws": false, "error_message": null, "ops": ops}
+	return {"mesh": null, "throws": true, "error_message": "Unknown mesh type: " + tname, "ops": ops}
+
+
+# arc Color.valueOf hex parse for the mesh
+# colors above: optional leading hash, RRGGBB
+# with alpha 255 unless eight hex digits;
+# empty result marks the Java parse failure.
+static func _content_parser_hex_color(hex: String) -> Array:
+	var offset: int = 1 if hex.begins_with("#") else 0
+	if hex.length() - offset < 6:
+		return []
+	var parts: Array = []
+	for start in [offset, offset + 2, offset + 4]:
+		var chunk: String = hex.substr(start, 2)
+		if not chunk.is_valid_hex_number():
+			return []
+		parts.append(chunk.hex_to_int() / 255.0)
+	if hex.length() - offset == 8:
+		var alpha_chunk: String = hex.substr(offset + 6, 2)
+		if not alpha_chunk.is_valid_hex_number():
+			return []
+		parts.append(alpha_chunk.hex_to_int() / 255.0)
+	else:
+		parts.append(1.0)
+	return parts
+
+
+# ContentParser.parseProgressOp(PartProgress,
+# String, JsonValue) (N2807,
+# ContentParser.java:1161-1182): the op switch
+# with Java argument defaults; add/mul/curve
+# branch on field presence, sin defaults a
+# missing offset to zero, and a required float
+# field that is absent throws like the Java
+# JsonValue read. Frame: JsonValue fields
+# precomputed as a values dictionary, nested
+# readValue results precomputed.
+static func source_content_parser_parse_progress_op_state(base: Variant, op: String, data: Dictionary) -> Dictionary:
+	var values: Dictionary = data.get("values", {})
+	var args: Array = []
+	var required: Array = []
+	match op:
+		"inv", "slope", "clamp":
+			pass
+		"delay", "shorten", "mod":
+			required = ["amount"]
+		"sustain":
+			required = ["sustain"]
+		"compress":
+			required = ["start", "end"]
+		"add", "mul":
+			required = ["amount"] if values.has("amount") else []
+		"blend":
+			required = ["amount"]
+		"min":
+			pass
+		"sin":
+			required = ["scl", "mag"]
+		"absin":
+			required = ["scl", "mag"]
+		"loop":
+			required = ["time"]
+		"curve":
+			required = [] if values.has("interp") else ["offset", "duration"]
+		_:
+			return {"progress": null, "throws": true, "error_message": "Unknown operation '" + op + "', check PartProgress class for a list of methods.", "ops": [["switch", op]]}
+	for field in required:
+		if not values.has(field):
+			return {"progress": null, "throws": true, "error_message": "NullPointerException", "ops": [["get_float", field]]}
+	match op:
+		"delay", "shorten", "mod":
+			args = [float(values.get("amount"))]
+		"sustain":
+			args = [float(values.get("offset", 0.0)), float(values.get("grow", 0.0)), float(values.get("sustain"))]
+		"compress":
+			args = [float(values.get("start")), float(values.get("end"))]
+		"add", "mul":
+			args = [float(values.get("amount"))] if values.has("amount") else [data.get("other")]
+		"blend":
+			args = [data.get("other"), float(values.get("amount"))]
+		"min":
+			args = [data.get("other")]
+		"sin":
+			args = [float(values.get("offset")) if values.has("offset") else 0.0, float(values.get("scl")), float(values.get("mag"))]
+		"absin":
+			args = [float(values.get("scl")), float(values.get("mag"))]
+		"loop":
+			args = [float(values.get("time"))]
+		"curve":
+			args = [data.get("interp")] if values.has("interp") else [float(values.get("offset")), float(values.get("duration"))]
+	return {"progress": {"base": base, "op": op, "args": args}, "throws": false, "error_message": null, "ops": [[op, base]]}
+
+
 # ContentParser reflect small (N2759, batch C8-56,
 # research C8-37 SLOT-B2 -- Tier B). The six
 # functions below sit in Java order after locateAny
@@ -421,6 +571,105 @@ static func source_content_parser_field_opt_state(type_name: String, name: Strin
 		return {"value": null, "throws": false, "ops": ops}
 	ops.append(["get", null])
 	return {"value": field_value, "throws": false, "ops": ops}
+
+# ContentParser.checkNullFields(Object) (N2807,
+# ContentParser.java:1247-1263): null, Number,
+# String, already-queued and arc-package objects
+# return at once; otherwise each non-primitive
+# field must be nullable-annotated, non-null or
+# an implicitly nullable TextureRegion type, and
+# the first violation throws the exact Java
+# message wrapped in a RuntimeException. Frame:
+# object and field descriptors precomputed.
+static func source_content_parser_check_null_fields_state(object: Dictionary) -> Dictionary:
+	if object.get("is_null", false) or object.get("is_number", false) or object.get("is_string", false) or object.get("in_to_be_parsed", false) or String(object.get("class_name", "")).begins_with("arc."):
+		return {"throws": false, "error_message": null, "checked": [], "ops": []}
+	var checked: Array = []
+	for field in object.get("fields", []):
+		checked.append(field.get("name"))
+		if field.get("get_throws", false):
+			return {"throws": true, "error_message": "java.lang.RuntimeException: " + String(field.get("error_message", "")), "checked": checked, "ops": [["get_field", field.get("name")]]}
+		if field.get("primitive", false):
+			continue
+		var implicit: Array = ["TextureRegion", "TextureRegion[]", "TextureRegion[][]", "TextureRegion[][][]"]
+		if not field.get("nullable", false) and field.get("value_null", false) and not implicit.has(field.get("type_name")):
+			var owner: String = object.get("super_simple_name") if object.get("is_anonymous", false) else object.get("simple_name")
+			var message: String = "'" + String(field.get("name")) + "' in " + owner + " is missing! " + String(object.get("object_string", "")) + "." + String(field.get("name")) + " cannot be null."
+			return {"throws": true, "error_message": "java.lang.RuntimeException: " + message, "checked": checked, "ops": [["get_field", field.get("name")]]}
+	return {"throws": false, "error_message": null, "checked": checked, "ops": [["get_fields", object.get("class_name")]]}
+
+
+# ContentParser.readFields(Object, JsonValue,
+# boolean) (N2807, ContentParser.java:1265-1268):
+# stripType removes the type key first, then the
+# two-argument sibling runs; its precomputed
+# result passes through by identity. Frame:
+# JsonValue keys precomputed, input untouched.
+static func source_content_parser_read_fields_strip_state(object: Variant, json_map: Dictionary, strip_type: bool, result: Variant) -> Dictionary:
+	var keys: Array = json_map.get("keys", []).duplicate()
+	var ops: Array = []
+	if strip_type:
+		keys.erase("type")
+		ops.append(["remove", "type"])
+	ops.append(["read_fields", object])
+	return {"result": result, "keys": keys, "ops": ops}
+
+
+# ContentParser.resolve(String, Class<T>) (N2807,
+# ContentParser.java:1430-1432): delegate to the
+# three-argument sibling with warn pinned true;
+# the precomputed callee result by identity.
+static func source_content_parser_resolve_def_state(base: Variant, def: Variant, resolved: Variant) -> Dictionary:
+	return {"resolved": resolved, "ops": [["resolve", base, def, true]]}
+
+
+# ContentParser.resolve(String, Class<T>, boolean)
+# (N2807, ContentParser.java:1435-1460): an empty
+# base with a default returns it at once; the
+# class map is keyed by the capitalized base when
+# it starts lowercase; dotted names try the raw
+# class then the mod loader when resolution is
+# allowed; otherwise the default returns with the
+# exact warn call, or the exact
+# IllegalArgumentException throws. A null base
+# with no default dereferences like Java. Frame:
+# class map and class-loading results
+# precomputed.
+static func source_content_parser_resolve_warn_state(base: Variant, def: Variant, warn: bool, classes: Dictionary, allow_class_resolution: bool, for_name: Dictionary, main_loader_for_name: Dictionary, current_file: Variant, current_mod_name: Variant) -> Dictionary:
+	var ops: Array = []
+	if (base == null or String(base).is_empty()) and def != null:
+		return {"resolved": def, "throws": false, "error_message": null, "key": null, "ops": ops}
+	if base == null:
+		return {"resolved": null, "throws": true, "error_message": "NullPointerException", "key": null, "ops": ops}
+	var base_text: String = String(base)
+	var key: String = base_text
+	if not base_text.is_empty() and base_text[0] == base_text[0].to_lower() and base_text[0] != base_text[0].to_upper():
+		key = ""
+		for i in base_text.length():
+			var c: String = base_text[i]
+			if c == "_" or c == "-":
+				key += " "
+			elif i == 0 or base_text[i - 1] == "_" or base_text[i - 1] == "-":
+				key += c.to_upper()
+			else:
+				key += c
+	ops.append(["classes_get", key])
+	if classes.has(key):
+		return {"resolved": classes.get(key), "throws": false, "error_message": null, "key": key, "ops": ops}
+	if base_text.contains(".") and allow_class_resolution:
+		ops.append(["for_name", base_text])
+		if for_name.has(base_text):
+			return {"resolved": for_name.get(base_text), "throws": false, "error_message": null, "key": key, "ops": ops}
+		ops.append(["for_name_main_loader", base_text])
+		if main_loader_for_name.has(base_text):
+			return {"resolved": main_loader_for_name.get(base_text), "throws": false, "error_message": null, "key": key, "ops": ops}
+	if def != null:
+		if warn:
+			var context: Variant = current_file if current_file != null else (current_mod_name if current_mod_name != null else "")
+			ops.append(["warn", "[@] No type '" + base_text + "' found, defaulting to type '" + String(def) + "'", context])
+		return {"resolved": def, "throws": false, "error_message": null, "key": key, "ops": ops}
+	return {"resolved": null, "throws": true, "error_message": "Type not found: " + base_text, "key": key, "ops": ops}
+
 
 # ContentParser.warn(String, Object...) (N2698,
 # ContentParser.java:1462-1464):
