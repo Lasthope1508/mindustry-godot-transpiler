@@ -389,6 +389,37 @@ static func source_erekir_planet_generator_raw_temp_state(seed: int, position: V
 	var temp: float = position.distance_to(Vector3(0, 0, 1)) * 2.2 - noise_result * 2.9
 	return {"temp": temp, "ops": [["simplex_noise3d", seed, 8, 0.54, 1.4, 10.0 + position.x, 10.0 + position.y, 10.0 + position.z]]}
 
+# ErekirPlanetGenerator.genTile (N2805,
+# ErekirPlanetGenerator.java:104-121): floor
+# from getBlock descriptor, rhyolite crater
+# chance short-circuit, wall of final floor,
+# ridged air strict, carbon floor override
+# after the wall read (wall not recomputed).
+static func source_erekir_planet_generator_gen_tile_state(seed: int, position: Vector3, block: String, floor_wall: String, crater_wall: String, chance_result: bool, air_thresh: float, air_scl: float, ridged_air: float, ridged_carbon: float) -> Dictionary:
+	var floor: String = block
+	var chance_checked: bool = floor == "rhyolite"
+	var ops: Array = [["get_block", position]]
+	if chance_checked:
+		ops.append(["chance", 0.01])
+		if chance_result:
+			floor = "rhyolite-crater"
+	var tile_block: String = crater_wall if floor == "rhyolite-crater" else floor_wall
+	ops.append(["ridged_noise3d", seed + 1, position.x, position.y, position.z, 2, air_scl])
+	if ridged_air > air_thresh:
+		tile_block = "air"
+	ops.append(["ridged_noise3d", seed + 2, position.x, position.y + 4.0, position.z, 3, 6.0])
+	if ridged_carbon > 0.6:
+		floor = "carbon-stone"
+	return {"floor": floor, "block": tile_block, "chance_checked": chance_checked, "ops": ops}
+
+# SerpuloPlanetGenerator.rawHeight (N2805,
+# SerpuloPlanetGenerator.java:67-69): noise
+# descriptor, pow curve 2.3, water offset
+# normalized; negative noise gives NaN.
+static func source_serpulo_planet_generator_raw_height_state(seed: int, scl: float, height_y_offset: float, height_scl: float, water_offset: float, position: Vector3, noise_result: float) -> Dictionary:
+	var height: float = (pow(noise_result * height_scl, 2.3) + water_offset) / (1.0 + water_offset)
+	return {"height": height, "ops": [["simplex_noise3d", seed, 7, 0.5, 1.0 / 3.0, position.x * scl, position.y * scl + height_y_offset, position.z * scl]]}
+
 # SerpuloPlanetGenerator.onSectorCaptured
 # (N2794, SerpuloPlanetGenerator.java:
 # 72-74): sector identity plus one mesh
@@ -519,6 +550,76 @@ static func source_serpulo_planet_generator_get_locked_text_state(preset_unlocke
 			return {"locked_text": "[red]" + defense_icon + "[]" + shielded_text}
 		return {"locked_text": "[red]" + cancel_icon + "[]" + core_foundation_emoji + foundation_required_text}
 	return {"locked_text": base_locked_text}
+
+# SerpuloPlanetGenerator.getHeight (N2805,
+# SerpuloPlanetGenerator.java:127-130): raw
+# height floored at the water level; NaN on
+# either side propagates like Math.max.
+static func source_serpulo_planet_generator_get_height_state(raw_height: float, water: float) -> Dictionary:
+	var height: float = NAN if is_nan(raw_height) or is_nan(water) else maxf(raw_height, water)
+	return {"height": height}
+
+# SerpuloPlanetGenerator.genTile (N2805,
+# SerpuloPlanetGenerator.java:182-190): floor
+# from getBlock visualOnly false, dark panel
+# swap before the wall read, ridged air
+# strict over 0.31.
+static func source_serpulo_planet_generator_gen_tile_state(seed: int, position: Vector3, block: String, floor_wall: String, dark_panel_3_wall: String, ridged: float) -> Dictionary:
+	var swapped: bool = block == "dark-panel-6"
+	var floor: String = "dark-panel-3" if swapped else block
+	var tile_block: String = dark_panel_3_wall if swapped else floor_wall
+	if ridged > 0.31:
+		tile_block = "air"
+	return {"floor": floor, "block": tile_block, "swapped": swapped, "ops": [["get_block", position, false], ["ridged_noise3d", seed + 1, position.x, position.y, position.z, 2, 22]]}
+
+# SerpuloPlanetGenerator.getBlock (N2805,
+# SerpuloPlanetGenerator.java:194-234): temp
+# lerp, height scale clamp, arr index (row
+# clamp bound is the column count, bug kept),
+# tar branch, visual-only metal floor near
+# the base with freq legs; metal noise only
+# evaluated inside the visual leg.
+static func source_serpulo_planet_generator_get_block_state(seed: int, scl: float, position: Vector3, raw_height: float, tnoise: float, tar_noise: float, arr: Array, tars: Dictionary, visual_only: bool, base_pos: Vector3, sectors: Array, metal_noise: float) -> Dictionary:
+	var px: float = position.x * scl
+	var py: float = position.y * scl
+	var pz: float = position.z * scl
+	var temp: float = NAN if is_nan(absf(py * 2.0) / scl) else clampf(absf(py * 2.0) / scl, 0.0, 1.0)
+	temp = temp + (tnoise - temp) * 0.5
+	var height: float = NAN if is_nan(raw_height * 1.2) else clampf(raw_height * 1.2, 0.0, 1.0)
+	var tar: float = tar_noise * 0.3 + position.distance_to(Vector3(0, 0, 1)) * 0.2
+	var ops: Array = [["raw_height", position], ["simplex_noise3d", seed, 7, 0.56, 1.0 / 3.0, px, py + 999.0 - 0.1, pz], ["simplex_noise3d", seed, 4, 0.55, 0.5, px, py + 999.0, pz]]
+	var cols: int = arr[0].size()
+	var row: int = clampi(0 if is_nan(temp * arr.size()) else int(temp * arr.size()), 0, cols - 1)
+	var col: int = clampi(0 if is_nan(height * cols) else int(height * cols), 0, cols - 1)
+	var dst: float = 999.0
+	var metal_checked: bool = false
+	if row >= arr.size():
+		return {"block": "", "temp": temp, "height": height, "tar": tar, "row": row, "col": col, "res": "", "dst": dst, "metal_checked": metal_checked, "throws": "ArrayIndexOutOfBoundsException", "ops": ops}
+	var res: String = arr[row][col]
+	var block: String = res
+	if tar > 0.5:
+		block = tars.get(res, res)
+	else:
+		var base_dst: float = position.distance_to(base_pos)
+		if visual_only and base_dst * base_dst < 0.65 * 0.65:
+			for sector in sectors:
+				if sector.get("has_enemy_base", false):
+					dst = minf(dst, position.distance_to(sector.get("tile_v")))
+			metal_checked = true
+			ops.append(["simplex_noise3d", seed, 3, 0.4, 5.5, position.x, position.y + 200.0, position.z])
+			var freq_leg: float = 0.07 if fmod(base_dst, 0.05) < 0.025 else 0.0
+			if dst * 0.85 + metal_noise * 0.015 + freq_leg < 0.15:
+				block = "metal-floor" if fmod(base_dst + 0.01, 0.07) < 0.07 * 0.65 else "dark-panel-6"
+	return {"block": block, "temp": temp, "height": height, "tar": tar, "row": row, "col": col, "res": res, "dst": dst, "metal_checked": metal_checked, "throws": "", "ops": ops}
+
+# SerpuloPlanetGenerator.noise (N2805,
+# SerpuloPlanetGenerator.java:237-240):
+# projected point scaled by 5, inverse scl,
+# precomputed noise times float mag.
+static func source_serpulo_planet_generator_noise_state(seed: int, x: float, y: float, octaves: float, falloff: float, scl: float, mag: float, projected: Vector3, noise_result: float) -> Dictionary:
+	var value: float = PackedFloat32Array([noise_result * PackedFloat32Array([mag])[0]])[0]
+	return {"value": value, "ops": [["project", x, y], ["simplex_noise3d", seed, octaves, falloff, 1.0 / scl, projected.x * 5.0, projected.y * 5.0, projected.z * 5.0]]}
+
 
 # TantrosPlanetGenerator.getHeight(Vec3) (N2594, TantrosPlanetGenerator.java:28-30):
 #     public float getHeight(Vec3 position){

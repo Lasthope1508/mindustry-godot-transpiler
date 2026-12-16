@@ -144479,6 +144479,374 @@
       ],
       "runtime_proof": "/root/C08BasicGeneratorDistortProof",
       "rule": "Source-backed BasicGenerator.distort(float, float) state."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_planet_generator_raw_height_state": {
+      "status": "active",
+      "source_slice": "N2805",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.rawHeight(Vec3)",
+      "params": [
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_serpulo_planet_generator_raw_height_state_input.seed"
+        },
+        {
+          "name": "scl",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_raw_height_state_input.scl"
+        },
+        {
+          "name": "height_y_offset",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_raw_height_state_input.height_y_offset"
+        },
+        {
+          "name": "height_scl",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_raw_height_state_input.height_scl"
+        },
+        {
+          "name": "water_offset",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_raw_height_state_input.water_offset"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_serpulo_planet_generator_raw_height_state_input.position"
+        },
+        {
+          "name": "noise_result",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_raw_height_state_input.noise_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "height",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_serpulo_planet_generator_raw_height_registration",
+        "test_all_c08_serpulo_planet_generator_raw_height_input_evidence_is_exact",
+        "test_serpulo_planet_generator_raw_height_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_raw_height"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorRawHeightProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.rawHeight(Vec3) state."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_height_state": {
+      "status": "active",
+      "source_slice": "N2805",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.getHeight(Vec3)",
+      "params": [
+        {
+          "name": "raw_height",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_get_height_state_input.raw_height"
+        },
+        {
+          "name": "water",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_get_height_state_input.water"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "height"
+      ],
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_height_registration",
+        "test_all_c08_serpulo_planet_generator_get_height_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_height_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_height"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetHeightProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.getHeight(Vec3) state."
+    },
+    "SourcePlanetGeneratorState.source_erekir_planet_generator_gen_tile_state": {
+      "status": "active",
+      "source_slice": "N2805",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "source_method": "ErekirPlanetGenerator.genTile(Vec3, TileGen)",
+      "params": [
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_erekir_planet_generator_gen_tile_state_input.seed"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_erekir_planet_generator_gen_tile_state_input.position"
+        },
+        {
+          "name": "block",
+          "type": "String",
+          "schema": "source_erekir_planet_generator_gen_tile_state_input.block"
+        },
+        {
+          "name": "floor_wall",
+          "type": "String",
+          "schema": "source_erekir_planet_generator_gen_tile_state_input.floor_wall"
+        },
+        {
+          "name": "crater_wall",
+          "type": "String",
+          "schema": "source_erekir_planet_generator_gen_tile_state_input.crater_wall"
+        },
+        {
+          "name": "chance_result",
+          "type": "bool",
+          "schema": "source_erekir_planet_generator_gen_tile_state_input.chance_result"
+        },
+        {
+          "name": "air_thresh",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_gen_tile_state_input.air_thresh"
+        },
+        {
+          "name": "air_scl",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_gen_tile_state_input.air_scl"
+        },
+        {
+          "name": "ridged_air",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_gen_tile_state_input.ridged_air"
+        },
+        {
+          "name": "ridged_carbon",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_gen_tile_state_input.ridged_carbon"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "floor",
+        "block",
+        "chance_checked",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_erekir_planet_generator_gen_tile_registration",
+        "test_all_c08_erekir_planet_generator_gen_tile_input_evidence_is_exact",
+        "test_erekir_planet_generator_gen_tile_state",
+        "test_reference_graph_and_actual_c08_erekir_planet_generator_gen_tile"
+      ],
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorGenTileProof",
+      "rule": "Source-backed ErekirPlanetGenerator.genTile(Vec3, TileGen) state."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_planet_generator_gen_tile_state": {
+      "status": "active",
+      "source_slice": "N2805",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.genTile(Vec3, TileGen)",
+      "params": [
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_serpulo_planet_generator_gen_tile_state_input.seed"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_serpulo_planet_generator_gen_tile_state_input.position"
+        },
+        {
+          "name": "block",
+          "type": "String",
+          "schema": "source_serpulo_planet_generator_gen_tile_state_input.block"
+        },
+        {
+          "name": "floor_wall",
+          "type": "String",
+          "schema": "source_serpulo_planet_generator_gen_tile_state_input.floor_wall"
+        },
+        {
+          "name": "dark_panel_3_wall",
+          "type": "String",
+          "schema": "source_serpulo_planet_generator_gen_tile_state_input.dark_panel_3_wall"
+        },
+        {
+          "name": "ridged",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_gen_tile_state_input.ridged"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "floor",
+        "block",
+        "swapped",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_serpulo_planet_generator_gen_tile_registration",
+        "test_all_c08_serpulo_planet_generator_gen_tile_input_evidence_is_exact",
+        "test_serpulo_planet_generator_gen_tile_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_gen_tile"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGenTileProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.genTile(Vec3, TileGen) state."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_planet_generator_get_block_state": {
+      "status": "active",
+      "source_slice": "N2805",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.getBlock(Vec3, boolean)",
+      "params": [
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_serpulo_planet_generator_get_block_state_input.seed"
+        },
+        {
+          "name": "scl",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_get_block_state_input.scl"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_serpulo_planet_generator_get_block_state_input.position"
+        },
+        {
+          "name": "raw_height",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_get_block_state_input.raw_height"
+        },
+        {
+          "name": "tnoise",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_get_block_state_input.tnoise"
+        },
+        {
+          "name": "tar_noise",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_get_block_state_input.tar_noise"
+        },
+        {
+          "name": "arr",
+          "type": "Array",
+          "schema": "source_serpulo_planet_generator_get_block_state_input.arr"
+        },
+        {
+          "name": "tars",
+          "type": "Dictionary",
+          "schema": "source_serpulo_planet_generator_get_block_state_input.tars"
+        },
+        {
+          "name": "visual_only",
+          "type": "bool",
+          "schema": "source_serpulo_planet_generator_get_block_state_input.visual_only"
+        },
+        {
+          "name": "base_pos",
+          "type": "Vector3",
+          "schema": "source_serpulo_planet_generator_get_block_state_input.base_pos"
+        },
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_serpulo_planet_generator_get_block_state_input.sectors"
+        },
+        {
+          "name": "metal_noise",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_get_block_state_input.metal_noise"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "temp",
+        "height",
+        "tar",
+        "row",
+        "col",
+        "res",
+        "dst",
+        "metal_checked",
+        "throws",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_serpulo_planet_generator_get_block_registration",
+        "test_all_c08_serpulo_planet_generator_get_block_input_evidence_is_exact",
+        "test_serpulo_planet_generator_get_block_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_block"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetBlockProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.getBlock(Vec3, boolean) state."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_planet_generator_noise_state": {
+      "status": "active",
+      "source_slice": "N2805",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.noise(float, float, double, double, double, double)",
+      "params": [
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_serpulo_planet_generator_noise_state_input.seed"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_noise_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_noise_state_input.y"
+        },
+        {
+          "name": "octaves",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_noise_state_input.octaves"
+        },
+        {
+          "name": "falloff",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_noise_state_input.falloff"
+        },
+        {
+          "name": "scl",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_noise_state_input.scl"
+        },
+        {
+          "name": "mag",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_noise_state_input.mag"
+        },
+        {
+          "name": "projected",
+          "type": "Vector3",
+          "schema": "source_serpulo_planet_generator_noise_state_input.projected"
+        },
+        {
+          "name": "noise_result",
+          "type": "float",
+          "schema": "source_serpulo_planet_generator_noise_state_input.noise_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "value",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_serpulo_planet_generator_noise_registration",
+        "test_all_c08_serpulo_planet_generator_noise_input_evidence_is_exact",
+        "test_serpulo_planet_generator_noise_state",
+        "test_reference_graph_and_actual_c08_serpulo_planet_generator_noise"
+      ],
+      "runtime_proof": "/root/C08SerpuloPlanetGeneratorNoiseProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.noise(float, float, double, double, double, double) state."
     }
   },
   "policy": {
