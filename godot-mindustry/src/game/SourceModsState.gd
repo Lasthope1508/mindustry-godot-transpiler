@@ -124,6 +124,45 @@ static func source_mods_get_mod_by_class_state(mods: Array, mod_type: Variant) -
 			return {"mod": entry.get("name")}
 	return {"mod": null}
 
+# Mods.importMod(Fi) (N2809, Mods.java:103-140):
+# file/settings descriptor frame. GD sanitizes the
+# base name (colon and space to underscore), finds
+# the first free finalName (count suffix starts at
+# 1, appended with no separator), and emits the
+# exact op order. An IOException from copy/load is
+# rethrown after dest.delete(); any other Throwable
+# is wrapped in a new IOException after the delete.
+# requiresReload is set only on the success path.
+# After getMod(Class) (98), before waitForMain
+# (416), Java order.
+static func source_mods_import_mod_state(file_name_without_extension: String, existing_zip_names: Array, copy_throws: Variant, load_throws: Variant, loaded_name: String) -> Dictionary:
+	var base_name: String = file_name_without_extension.replace(":", "_").replace(" ", "_")
+	var final_name: String = base_name
+	var count: int = 1
+	while (final_name + ".zip") in existing_zip_names:
+		final_name = base_name + str(count)
+		count += 1
+	var dest_name: String = final_name + ".zip"
+	var ops: Array = [["copy_to", dest_name]]
+	var failure: Variant = copy_throws
+	if failure == null:
+		ops.append(["load_mod", dest_name, true, true])
+		failure = load_throws
+	if failure != null:
+		ops.append(["delete", dest_name])
+		var error: Dictionary = {"type": "IOException", "message": failure.get("message")} if failure.get("kind") == "io" else {"type": "IOException", "cause_class": failure.get("class_name"), "cause_message": failure.get("message")}
+		return {"ops": ops, "final_name": final_name, "dest_name": dest_name, "loaded": null, "error": error, "requires_reload": false}
+	ops.append(["mods_add", loaded_name])
+	ops.append(["new_imports_add", loaded_name])
+	ops.append(["set_last_ordered_mods", null])
+	ops.append(["set_requires_reload", true])
+	ops.append(["settings_put", "mod-" + loaded_name + "-enabled", true])
+	ops.append(["sort_mods"])
+	ops.append(["post_load_icon", loaded_name])
+	ops.append(["fire", "importMod"])
+	return {"ops": ops, "final_name": final_name, "dest_name": dest_name, "loaded": loaded_name, "error": null, "requires_reload": true}
+
+
 # Mods.waitForMain(Runnable) (N2754,
 # Mods.java:416-427): Frame: run/interrupt outcomes
 # are precomputed flags; GD emits post then
@@ -392,6 +431,55 @@ static func source_mods_ordered_mods_state(last_ordered_mods: Variant, mods: Arr
 # already encoded in the frame result.
 static func source_mods_locate_mod_state(found_name: Variant) -> Dictionary:
 	return {"mod": found_name}
+
+
+# Mods.buildFiles() (N2809, Mods.java:614-653):
+# file/bundle descriptor frame. Mods arrive in
+# orderedMods() order with root listings and walk
+# paths precomputed; GD decides zipFolder, skips
+# special folders and root files, computes tree
+# paths with the exact Java substring offsets (an
+# out-of-range offset is a StringIndexOutOfBounds
+# error with the ops prefix kept), collects
+# bundle*.properties files, fires FileTreeInitEvent,
+# then walks the bundle parent chain loading each
+# locale file, logging per-file failures and
+# continuing. After locateMod (610), before
+# downloadDependencies (768), Java order.
+static func source_mods_build_files_state(mods: Array, special_folders: Array, bundle_chain: Array, reader_outcomes: Dictionary) -> Dictionary:
+	var ops: Array = []
+	var bundles: Dictionary = {}
+	for mod in mods:
+		var zip_folder: bool = not mod.get("file_is_directory", false) and mod.get("root_parent_present", false)
+		var parent_name: Variant = mod.get("root_name") if zip_folder else null
+		for file in mod.get("root_list", []):
+			if file.get("is_directory", false) and not (file.get("name") in special_folders):
+				for path in file.get("walk", []):
+					var begin: int = 1 + String(mod.get("file_path", "")).length() if mod.get("file_is_directory", false) else (String(parent_name).length() + 1 if zip_folder else 0)
+					if begin > String(path).length():
+						return {"ops": ops, "bundles": bundles, "error": {"type": "StringIndexOutOfBoundsException", "begin": begin, "length": String(path).length()}}
+					ops.append(["tree_add_file", String(path).substr(begin), path])
+		if mod.get("bundles_exists", false):
+			for file in mod.get("bundles_list", []):
+				if String(file.get("name", "")).begins_with("bundle") and file.get("extension") == "properties":
+					var bundle_name: String = file.get("name_without_extension")
+					if not bundles.has(bundle_name):
+						bundles[bundle_name] = []
+					bundles[bundle_name].append(file.get("path"))
+					ops.append(["bundles_add", bundle_name, file.get("path")])
+	ops.append(["fire", "FileTreeInitEvent"])
+	for bundle in bundle_chain:
+		var locale_str: String = String(bundle.get("locale", ""))
+		var locale: String = "bundle" + ("" if locale_str.is_empty() else "_" + locale_str)
+		if not bundles.has(locale):
+			bundles[locale] = []
+		for path in bundles.get(locale, []):
+			var outcome: Dictionary = reader_outcomes.get(path, {})
+			if outcome.get("throws", false):
+				ops.append(["log_err", "Error loading bundle: " + String(path) + "/" + locale, outcome.get("error")])
+			else:
+				ops.append(["properties_load", locale, path])
+	return {"ops": ops, "bundles": bundles, "error": null}
 
 
 # Mods.downloadDependencies(Seq) (N2754,
@@ -668,6 +756,45 @@ static func source_mods_context_run_state(meta_name: String, run_throws: bool) -
 	if run_throws:
 		return {"throws": true, "message": "Error loading mod " + meta_name}
 	return {"throws": false, "message": null}
+
+# Mods.findMeta(Fi) (N2809, Mods.java:1041-1056):
+# file descriptor frame. GD probes metaFiles in
+# order, breaking at the first existing child; no
+# existing meta file returns null, but an EMPTY
+# metaFiles list leaves metaFile null and the
+# exists() check itself throws NullPointerException
+# (bug-faithful). The read/Jval/fromJson chain
+# results arrive precomputed; a null parsed meta
+# throws on cleanup(). After contextRun (1032),
+# before resolveDependencies (1059), Java order.
+static func source_mods_find_meta_state(meta_files: Array, existing_children: Array, read_string: String, plain_text: String, parsed_meta: Variant, parse_throws: Variant) -> Dictionary:
+	var ops: Array = []
+	var found: Variant = null
+	for name in meta_files:
+		var exists: bool = name in existing_children
+		ops.append(["child", name, exists])
+		if exists:
+			found = name
+			break
+	if meta_files.is_empty():
+		return {"ops": ops, "meta": null, "error": {"type": "NullPointerException"}}
+	if found == null:
+		return {"ops": ops, "meta": null, "error": null}
+	ops.append(["read_string", found])
+	if parse_throws != null and parse_throws.get("stage") == "read":
+		return {"ops": ops, "meta": null, "error": {"type": parse_throws.get("class_name"), "message": parse_throws.get("message")}}
+	ops.append(["jval_read"])
+	if parse_throws != null and parse_throws.get("stage") == "jval":
+		return {"ops": ops, "meta": null, "error": {"type": parse_throws.get("class_name"), "message": parse_throws.get("message")}}
+	ops.append(["to_string_plain"])
+	ops.append(["from_json", "ModMeta", plain_text])
+	if parse_throws != null and parse_throws.get("stage") == "from_json":
+		return {"ops": ops, "meta": null, "error": {"type": parse_throws.get("class_name"), "message": parse_throws.get("message")}}
+	if parsed_meta == null:
+		return {"ops": ops, "meta": null, "error": {"type": "NullPointerException"}}
+	ops.append(["cleanup"])
+	return {"ops": ops, "meta": parsed_meta, "error": null}
+
 
 # Mods.resolveDependencies(Seq) — Mods.java:1059-1087:
 #     public OrderedMap<String, ModState> resolveDependencies(Seq<ModMeta> metas){

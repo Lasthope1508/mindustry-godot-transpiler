@@ -370270,6 +370270,744 @@
       },
       "runtime_proof": "/root/C08PatchAssetWriteProof",
       "rule": "Source-backed PatchAsset.write(DataOutput) state from PatchAsset.java."
+    },
+    "source_data_patcher_unapply_reload_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_unapply_reload_state",
+      "source_slice": "N2809",
+      "keys": {
+        "applied": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    public void unapply(boolean reloadContentWorld){",
+          "rule": "Precomputed input descriptor for applied.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_unapply_reload_state"
+          ]
+        },
+        "reload_content_world": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(!applied) return;",
+          "rule": "Precomputed input descriptor for reload_content_world.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_unapply_reload_state"
+          ]
+        },
+        "resetters": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        callContentRemove();",
+          "rule": "Precomputed input descriptor for resetters.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_unapply_reload_state"
+          ]
+        },
+        "added_vars": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        resetters.reverse();",
+          "rule": "Precomputed input descriptor for added_vars.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_unapply_reload_state"
+          ]
+        },
+        "after_callbacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                Log.err(\"Failed to un-apply patch!\", e);",
+          "rule": "Precomputed input descriptor for after_callbacks.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_unapply_reload_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherUnapplyReloadProof",
+      "rule": "Source-backed DataPatcher.unapply(boolean) state."
+    },
+    "source_data_patcher_unapply_reload_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_unapply_reload_state",
+      "source_slice": "N2809",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    public void unapply(boolean reloadContentWorld){",
+          "rule": "Precomputed result descriptor for ops.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_unapply_reload_state"
+          ]
+        },
+        "applied": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(!applied) return;",
+          "rule": "Precomputed result descriptor for applied.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_unapply_reload_state"
+          ]
+        },
+        "resetters": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        callContentRemove();",
+          "rule": "Precomputed result descriptor for resetters.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_unapply_reload_state"
+          ]
+        },
+        "added_vars": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        resetters.reverse();",
+          "rule": "Precomputed result descriptor for added_vars.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_unapply_reload_state"
+          ]
+        },
+        "after_callbacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                Log.err(\"Failed to un-apply patch!\", e);",
+          "rule": "Precomputed result descriptor for after_callbacks.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_unapply_reload_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(reloadContentWorld) fixContentArrays();",
+          "rule": "Precomputed result descriptor for error.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_unapply_reload_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherUnapplyReloadProof",
+      "rule": "Source-backed DataPatcher.unapply(boolean) state."
+    },
+    "source_data_patcher_assign_value_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_assign_value_state",
+      "source_slice": "N2809",
+      "keys": {
+        "object_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void assignValue(Object object, String field, FieldData metadata, Prov getter, Cons setter, Object value, boolean modify) throws Exception{",
+          "rule": "Precomputed input descriptor for object_name.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        },
+        "field": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        Object prevValue = getter.get();",
+          "rule": "Precomputed input descriptor for field.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        },
+        "metadata": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                        warn(\"New content must not be instantiated: @\", jsv);",
+          "rule": "Precomputed input descriptor for metadata.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        },
+        "prev_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    parser.listeners.add((type, jsonData, result) -> created(result));",
+          "rule": "Precomputed input descriptor for prev_value.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        },
+        "getter_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            warn(\"Failed to assign @.@ = @: @\", object, field, value, Strings.getStackTrace(e));",
+          "rule": "Precomputed input descriptor for getter_value.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        },
+        "getter_throws": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void assignValue(Object object, String field, FieldData metadata, Prov getter, Cons setter, Object value, boolean modify) throws Exception{",
+          "rule": "Precomputed input descriptor for getter_throws.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        },
+        "value": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        Object prevValue = getter.get();",
+          "rule": "Precomputed input descriptor for value.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        },
+        "modify": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                        warn(\"New content must not be instantiated: @\", jsv);",
+          "rule": "Precomputed input descriptor for modify.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        },
+        "modified_field_throws": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    parser.listeners.add((type, jsonData, result) -> created(result));",
+          "rule": "Precomputed input descriptor for modified_field_throws.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        },
+        "read_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            warn(\"Failed to assign @.@ = @: @\", object, field, value, Strings.getStackTrace(e));",
+          "rule": "Precomputed input descriptor for read_value.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        },
+        "read_throws": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void assignValue(Object object, String field, FieldData metadata, Prov getter, Cons setter, Object value, boolean modify) throws Exception{",
+          "rule": "Precomputed input descriptor for read_throws.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        },
+        "child_fields": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        Object prevValue = getter.get();",
+          "rule": "Precomputed input descriptor for child_fields.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        },
+        "prev_class_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                        warn(\"New content must not be instantiated: @\", jsv);",
+          "rule": "Precomputed input descriptor for prev_class_name.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        },
+        "prev_superclass_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    parser.listeners.add((type, jsonData, result) -> created(result));",
+          "rule": "Precomputed input descriptor for prev_superclass_name.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        },
+        "prev_is_anonymous": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            warn(\"Failed to assign @.@ = @: @\", object, field, value, Strings.getStackTrace(e));",
+          "rule": "Precomputed input descriptor for prev_is_anonymous.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        },
+        "stack_trace": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void assignValue(Object object, String field, FieldData metadata, Prov getter, Cons setter, Object value, boolean modify) throws Exception{",
+          "rule": "Precomputed input descriptor for stack_trace.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherAssignValueProof",
+      "rule": "Source-backed DataPatcher.assignValue(Object,String,FieldData,Prov,Cons,Object,boolean) state."
+    },
+    "source_data_patcher_assign_value_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_assign_value_state",
+      "source_slice": "N2809",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void assignValue(Object object, String field, FieldData metadata, Prov getter, Cons setter, Object value, boolean modify) throws Exception{",
+          "rule": "Precomputed result descriptor for ops.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        },
+        "warnings": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        Object prevValue = getter.get();",
+          "rule": "Precomputed result descriptor for warnings.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                        warn(\"New content must not be instantiated: @\", jsv);",
+          "rule": "Precomputed result descriptor for error.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        },
+        "returned_early": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    parser.listeners.add((type, jsonData, result) -> created(result));",
+          "rule": "Precomputed result descriptor for returned_early.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_value_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherAssignValueProof",
+      "rule": "Source-backed DataPatcher.assignValue(Object,String,FieldData,Prov,Cons,Object,boolean) state."
+    },
+    "source_mods_import_mod_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_import_mod_state",
+      "source_slice": "N2809",
+      "keys": {
+        "file_name_without_extension": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    public LoadedMod importMod(Fi file) throws IOException{",
+          "rule": "Precomputed input descriptor for file_name_without_extension.",
+          "used_by": [
+            "SourceModsState.source_mods_import_mod_state"
+          ]
+        },
+        "existing_zip_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        String baseName = file.nameWithoutExtension().replace(':', '_').replace(' ', '_');",
+          "rule": "Precomputed input descriptor for existing_zip_names.",
+          "used_by": [
+            "SourceModsState.source_mods_import_mod_state"
+          ]
+        },
+        "copy_throws": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        while(modDirectory.child(finalName + \".zip\").exists()){",
+          "rule": "Precomputed input descriptor for copy_throws.",
+          "used_by": [
+            "SourceModsState.source_mods_import_mod_state"
+          ]
+        },
+        "load_throws": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            Core.settings.put(\"mod-\" + loaded.name + \"-enabled\", true);",
+          "rule": "Precomputed input descriptor for load_throws.",
+          "used_by": [
+            "SourceModsState.source_mods_import_mod_state"
+          ]
+        },
+        "loaded_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            Events.fire(Trigger.importMod);",
+          "rule": "Precomputed input descriptor for loaded_name.",
+          "used_by": [
+            "SourceModsState.source_mods_import_mod_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsImportModProof",
+      "rule": "Source-backed Mods.importMod(Fi) state."
+    },
+    "source_mods_import_mod_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_import_mod_state",
+      "source_slice": "N2809",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    public LoadedMod importMod(Fi file) throws IOException{",
+          "rule": "Precomputed result descriptor for ops.",
+          "used_by": [
+            "SourceModsState.source_mods_import_mod_state"
+          ]
+        },
+        "final_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        String baseName = file.nameWithoutExtension().replace(':', '_').replace(' ', '_');",
+          "rule": "Precomputed result descriptor for final_name.",
+          "used_by": [
+            "SourceModsState.source_mods_import_mod_state"
+          ]
+        },
+        "dest_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        while(modDirectory.child(finalName + \".zip\").exists()){",
+          "rule": "Precomputed result descriptor for dest_name.",
+          "used_by": [
+            "SourceModsState.source_mods_import_mod_state"
+          ]
+        },
+        "loaded": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            Core.settings.put(\"mod-\" + loaded.name + \"-enabled\", true);",
+          "rule": "Precomputed result descriptor for loaded.",
+          "used_by": [
+            "SourceModsState.source_mods_import_mod_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            Events.fire(Trigger.importMod);",
+          "rule": "Precomputed result descriptor for error.",
+          "used_by": [
+            "SourceModsState.source_mods_import_mod_state"
+          ]
+        },
+        "requires_reload": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    public LoadedMod importMod(Fi file) throws IOException{",
+          "rule": "Precomputed result descriptor for requires_reload.",
+          "used_by": [
+            "SourceModsState.source_mods_import_mod_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsImportModProof",
+      "rule": "Source-backed Mods.importMod(Fi) state."
+    },
+    "source_mods_build_files_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_build_files_state",
+      "source_slice": "N2809",
+      "keys": {
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    private void buildFiles(){",
+          "rule": "Precomputed input descriptor for mods.",
+          "used_by": [
+            "SourceModsState.source_mods_build_files_state"
+          ]
+        },
+        "special_folders": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            boolean zipFolder = !mod.file.isDirectory() && mod.root.parent() != null;",
+          "rule": "Precomputed input descriptor for special_folders.",
+          "used_by": [
+            "SourceModsState.source_mods_build_files_state"
+          ]
+        },
+        "bundle_chain": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                        bundles.get(name, Seq::new).add(file);",
+          "rule": "Precomputed input descriptor for bundle_chain.",
+          "used_by": [
+            "SourceModsState.source_mods_build_files_state"
+          ]
+        },
+        "reader_outcomes": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        Events.fire(new FileTreeInitEvent());",
+          "rule": "Precomputed input descriptor for reader_outcomes.",
+          "used_by": [
+            "SourceModsState.source_mods_build_files_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsBuildFilesProof",
+      "rule": "Source-backed Mods.buildFiles() state."
+    },
+    "source_mods_build_files_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_build_files_state",
+      "source_slice": "N2809",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    private void buildFiles(){",
+          "rule": "Precomputed result descriptor for ops.",
+          "used_by": [
+            "SourceModsState.source_mods_build_files_state"
+          ]
+        },
+        "bundles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            boolean zipFolder = !mod.file.isDirectory() && mod.root.parent() != null;",
+          "rule": "Precomputed result descriptor for bundles.",
+          "used_by": [
+            "SourceModsState.source_mods_build_files_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                        bundles.get(name, Seq::new).add(file);",
+          "rule": "Precomputed result descriptor for error.",
+          "used_by": [
+            "SourceModsState.source_mods_build_files_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsBuildFilesProof",
+      "rule": "Source-backed Mods.buildFiles() state."
+    },
+    "source_mods_find_meta_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_find_meta_state",
+      "source_slice": "N2809",
+      "keys": {
+        "meta_files": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    public @Nullable ModMeta findMeta(Fi file){",
+          "rule": "Precomputed input descriptor for meta_files.",
+          "used_by": [
+            "SourceModsState.source_mods_find_meta_state"
+          ]
+        },
+        "existing_children": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        for(String name : metaFiles){",
+          "rule": "Precomputed input descriptor for existing_children.",
+          "used_by": [
+            "SourceModsState.source_mods_find_meta_state"
+          ]
+        },
+        "read_string": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(!metaFile.exists()){",
+          "rule": "Precomputed input descriptor for read_string.",
+          "used_by": [
+            "SourceModsState.source_mods_find_meta_state"
+          ]
+        },
+        "plain_text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        ModMeta meta = json.fromJson(ModMeta.class, Jval.read(metaFile.readString()).toString(Jformat.plain));",
+          "rule": "Precomputed input descriptor for plain_text.",
+          "used_by": [
+            "SourceModsState.source_mods_find_meta_state"
+          ]
+        },
+        "parsed_meta": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        meta.cleanup();",
+          "rule": "Precomputed input descriptor for parsed_meta.",
+          "used_by": [
+            "SourceModsState.source_mods_find_meta_state"
+          ]
+        },
+        "parse_throws": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    public @Nullable ModMeta findMeta(Fi file){",
+          "rule": "Precomputed input descriptor for parse_throws.",
+          "used_by": [
+            "SourceModsState.source_mods_find_meta_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsFindMetaProof",
+      "rule": "Source-backed Mods.findMeta(Fi) state."
+    },
+    "source_mods_find_meta_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_find_meta_state",
+      "source_slice": "N2809",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "    public @Nullable ModMeta findMeta(Fi file){",
+          "rule": "Precomputed result descriptor for ops.",
+          "used_by": [
+            "SourceModsState.source_mods_find_meta_state"
+          ]
+        },
+        "meta": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        for(String name : metaFiles){",
+          "rule": "Precomputed result descriptor for meta.",
+          "used_by": [
+            "SourceModsState.source_mods_find_meta_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(!metaFile.exists()){",
+          "rule": "Precomputed result descriptor for error.",
+          "used_by": [
+            "SourceModsState.source_mods_find_meta_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsFindMetaProof",
+      "rule": "Source-backed Mods.findMeta(Fi) state."
+    },
+    "source_scripts_run_console_state_input": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_run_console_state",
+      "source_slice": "N2809",
+      "keys": {
+        "text": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "    public String runConsole(String text){",
+          "rule": "Precomputed input descriptor for text.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_run_console_state"
+          ]
+        },
+        "eval_result": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            Object o = context.evaluateString(scope, text, \"console.js\", 1);",
+          "rule": "Precomputed input descriptor for eval_result.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_run_console_state"
+          ]
+        },
+        "eval_throws": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            if(o instanceof NativeJavaObject n) o = n.unwrap();",
+          "rule": "Precomputed input descriptor for eval_throws.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_run_console_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsRunConsoleProof",
+      "rule": "Source-backed Scripts.runConsole(String) state."
+    },
+    "source_scripts_run_console_state_result": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_run_console_state",
+      "source_slice": "N2809",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "    public String runConsole(String text){",
+          "rule": "Precomputed result descriptor for ops.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_run_console_state"
+          ]
+        },
+        "result": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            Object o = context.evaluateString(scope, text, \"console.js\", 1);",
+          "rule": "Precomputed result descriptor for result.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_run_console_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsRunConsoleProof",
+      "rule": "Source-backed Scripts.runConsole(String) state."
     }
   },
   "version": 1

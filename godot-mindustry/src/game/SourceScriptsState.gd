@@ -22,6 +22,44 @@ class_name SourceScriptsState
 static func source_scripts_has_errored_state(errored: bool) -> Dictionary:
 	return {"has_errored": errored}
 
+# Scripts.runConsole(String) (N2809,
+# Scripts.java:44-65): eval callee-result frame.
+# The evaluateString outcome arrives as a kind
+# descriptor; GD unwraps NativeJavaObject first,
+# then applies the exact Java branch chain: null,
+# Undefined, each primitive/Object array kind via
+# Arrays.toString formatting, NativeArray via its
+# toArray(), else toString() with a null result
+# mapped to the string "null". Float/double
+# elements arrive Java-formatted (Float.toString
+# differs from GD str). A Throwable from evaluate
+# or toString returns getError(t, false) formatting
+# via the sibling. After hasErrored (40), before
+# getError (67), Java order.
+static func source_scripts_run_console_state(text: String, eval_result: Dictionary, eval_throws: Variant) -> Dictionary:
+	var ops: Array = [["evaluate_string", text, "console.js", 1]]
+	if eval_throws != null:
+		return {"ops": ops, "result": source_scripts_get_error_state(eval_throws.get("class_name"), eval_throws.get("message"), false).get("error")}
+	var result: Dictionary = eval_result
+	while result.get("kind") == "java_object":
+		result = result.get("unwrapped")
+	var kind: String = String(result.get("kind", "other"))
+	if kind == "null":
+		return {"ops": ops, "result": "null"}
+	if kind == "undefined":
+		return {"ops": ops, "result": "undefined"}
+	if kind in ["object_array", "int_array", "float_array", "byte_array", "double_array", "long_array", "char_array", "boolean_array", "native_array"]:
+		var parts: Array = []
+		for element in result.get("elements", []):
+			parts.append("null" if element == null else str(element))
+		return {"ops": ops, "result": "[" + ", ".join(parts) + "]"}
+	if result.get("to_string_throws") != null:
+		var failure: Dictionary = result.get("to_string_throws")
+		return {"ops": ops, "result": source_scripts_get_error_state(failure.get("class_name"), failure.get("message"), false).get("error")}
+	var out: Variant = result.get("to_string")
+	return {"ops": ops, "result": "null" if out == null else String(out)}
+
+
 # Scripts.getError(Throwable, boolean) (N2651, Scripts.java:67-70):
 #     private String getError(Throwable t, boolean log){
 #         if(log) Log.err(t);

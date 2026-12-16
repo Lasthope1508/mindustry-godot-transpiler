@@ -82,6 +82,45 @@ static func source_data_patcher_apply_state(patches: Array, content: Array) -> D
 static func source_data_patcher_unapply_state() -> Dictionary:
 	return {"ops": [["unapply", true]]}
 
+# DataPatcher.unapply(boolean) (N2809,
+# DataPatcher.java:269-296): descriptor frame --
+# resetters/afterCallbacks arrive as {token, throws,
+# error} descriptors, addedVars as tokens. GD runs
+# the exact Java order: early return when not
+# applied (nothing cleared), callContentRemove,
+# content restore, applied=false, resetters in
+# REVERSE order each caught + logged, clears,
+# logicVars removal, afterCallbacks (a throw there
+# propagates: later clears and fixContentArrays
+# never run), then fixContentArrays only when
+# reloadContentWorld. After unapply() delegate
+# (265), before getAddedContent (298), Java order.
+static func source_data_patcher_unapply_reload_state(applied: bool, reload_content_world: bool, resetters: Array, added_vars: Array, after_callbacks: Array) -> Dictionary:
+	if not applied:
+		return {"ops": [], "applied": false, "resetters": resetters.duplicate(), "added_vars": added_vars.duplicate(), "after_callbacks": after_callbacks.duplicate(), "error": null}
+	var ops: Array = [["call_content_remove"], ["set_content", "content_loader"], ["set_applied", false]]
+	var reversed_resetters: Array = resetters.duplicate()
+	reversed_resetters.reverse()
+	for reset in reversed_resetters:
+		ops.append(["reset", reset.get("token")])
+		if reset.get("throws", false):
+			ops.append(["log_err", "Failed to un-apply patch!", reset.get("error")])
+	ops.append(["clear_resetters"])
+	for lvar in added_vars:
+		ops.append(["remove_logic_var", lvar])
+	for i in after_callbacks.size():
+		var callback: Dictionary = after_callbacks[i]
+		ops.append(["after_callback", callback.get("token")])
+		if callback.get("throws", false):
+			return {"ops": ops, "applied": false, "resetters": [], "added_vars": [], "after_callbacks": after_callbacks.duplicate(), "error": {"error": callback.get("error")}}
+	ops.append(["clear_after_callbacks"])
+	ops.append(["clear_usedpatches"])
+	ops.append(["clear_added_content"])
+	if reload_content_world:
+		ops.append(["fix_content_arrays"])
+	return {"ops": ops, "applied": false, "resetters": [], "added_vars": [], "after_callbacks": [], "error": null}
+
+
 # DataPatcher.getAddedContent() (DataPatcher.java:298-299):
 #     public Seq<Content> getAddedContent(){
 #         return addedContent;
@@ -207,6 +246,91 @@ static func source_data_patcher_created_state(object: Dictionary, headless: bool
 	elif kind == "content":
 		ops.append(["load", object.get("token")])
 	return {"ops": ops, "parent": null if parent == null else parent.get("token"), "parent_search_evaluated": true}
+
+# DataPatcher.assignValue(...) (N2809,
+# DataPatcher.java:633-678): JsonValue descriptor
+# frame. metadata arrives as {type, element_type,
+# unlockable, is_array, component_type} or null;
+# value as {kind: json/direct, is_object, has_type,
+# text, children} or {kind: direct, value}. The
+# initial getter.get() sits OUTSIDE the try, so a
+# getter throw propagates as error, never warned.
+# Inside: the readValue leg (prev null / non-object
+# / typed / Attributes) warns and returns early for
+# new UnlockableContent, registers the created()
+# listener, and pops it even when readValue throws
+# (caught, warned); the manual leg assigns each
+# named child with metadata derived exactly as Java
+# (ObjectMap passthrough, Seq element type, array
+# component type, child field data, else null) and
+# skips null names; the direct leg sets prevValue
+# into modifiedField. modifiedField in the read leg
+# receives a FRESH getter.get(). A null metadata
+# dereferenced by the condition or the unlockable
+# check lands in the outer warn. After created
+# (347), before resolve (684), Java order.
+static func source_data_patcher_assign_value_state(object_name: String, field: String, metadata: Variant, prev_value: Variant, getter_value: Variant, getter_throws: Variant, value: Dictionary, modify: bool, modified_field_throws: Variant, read_value: Variant, read_throws: Variant, child_fields: Dictionary, prev_class_name: String, prev_superclass_name: String, prev_is_anonymous: bool, stack_trace: String) -> Dictionary:
+	var ops: Array = []
+	var warnings: Array = []
+	if getter_throws != null:
+		return {"ops": ops, "warnings": warnings, "error": getter_throws, "returned_early": false}
+	var value_text: String = String(value.get("text", "")) if value.get("kind") == "json" else ("null" if value.get("value") == null else str(value.get("value")))
+	var caught: Callable = func() -> Dictionary:
+		warnings.append(_data_patcher_format("Failed to assign @.@ = @: @", [object_name, field, value_text, stack_trace]))
+		return {"ops": ops, "warnings": warnings, "error": null, "returned_early": false}
+	if value.get("kind") == "json":
+		var is_object: bool = value.get("is_object", false)
+		var read_leg: bool = false
+		if prev_value == null or not is_object:
+			read_leg = true
+		elif value.get("has_type", false):
+			if metadata == null:
+				return caught.call()
+			read_leg = metadata.get("type") != "MappableContent"
+		if not read_leg and metadata != null and metadata.get("type") == "Attributes":
+			read_leg = true
+		if read_leg:
+			if is_object:
+				if metadata == null:
+					return caught.call()
+				if metadata.get("unlockable", false):
+					warnings.append(_data_patcher_format("New content must not be instantiated: @", [value_text]))
+					return {"ops": ops, "warnings": warnings, "error": null, "returned_early": true}
+			if modify:
+				ops.append(["modified_field", object_name, field, getter_value])
+				if modified_field_throws != null:
+					return caught.call()
+			ops.append(["listeners_add"])
+			if read_throws != null:
+				warnings.append(_data_patcher_format("Failed to read value @.@ = @: (type = @ elementType = @)\n@", [object_name, field, value_text, "null" if metadata == null or metadata.get("type") == null else metadata.get("type"), "null" if metadata == null or metadata.get("element_type") == null else metadata.get("element_type"), read_throws]))
+			else:
+				ops.append(["setter", read_value])
+			ops.append(["listeners_pop"])
+		else:
+			ops.append(["get_fields", prev_superclass_name if prev_is_anonymous else prev_class_name])
+			for child in value.get("children", []):
+				if child.get("name") == null:
+					continue
+				var child_meta: Variant = null
+				if metadata != null and (metadata.get("type") == "ObjectMap" or metadata.get("type") == "ObjectFloatMap"):
+					child_meta = metadata.duplicate()
+				elif metadata != null and metadata.get("type") == "Seq":
+					child_meta = {"type": metadata.get("element_type"), "element_type": null, "key_type": null}
+				elif metadata != null and metadata.get("is_array", false):
+					child_meta = {"type": metadata.get("component_type"), "element_type": null, "key_type": null}
+				elif child_fields.has(child.get("name")):
+					child_meta = child_fields.get(child.get("name")).duplicate()
+				ops.append(["assign", prev_value, child.get("name"), child_meta, object_name, field])
+				if child.get("throws", false):
+					return caught.call()
+	else:
+		if modify:
+			ops.append(["modified_field", object_name, field, prev_value])
+			if modified_field_throws != null:
+				return caught.call()
+		ops.append(["setter", value.get("value")])
+	return {"ops": ops, "warnings": warnings, "error": null, "returned_early": false}
+
 
 # DataPatcher.resolve(Object, String, FieldData) (N2666, DataPatcher.java:684-743):
 #     Object[] resolve(Object object, String field, @Nullable FieldData metadata) throws Exception{
