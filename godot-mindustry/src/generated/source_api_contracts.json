@@ -149627,6 +149627,164 @@
       ],
       "runtime_proof": "/root/C08Save11ReadProof",
       "rule": "Source-backed Save11.read(DataInputStream,CounterInputStream,WorldContext) state."
+    },
+    "SourceSaveIOState.source_save_version_read_map_state": {
+      "status": "active",
+      "source_slice": "N2821",
+      "java_source": "core/src/mindustry/io/SaveVersion.java",
+      "source_method": "SaveVersion.readMap(DataInput,WorldContext)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_save_version_read_map_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_save_version_read_map_state_input.height"
+        },
+        {
+          "name": "generating",
+          "type": "bool",
+          "schema": "source_save_version_read_map_state_input.generating"
+        },
+        {
+          "name": "air_id",
+          "type": "int",
+          "schema": "source_save_version_read_map_state_input.air_id"
+        },
+        {
+          "name": "stone_id",
+          "type": "int",
+          "schema": "source_save_version_read_map_state_input.stone_id"
+        },
+        {
+          "name": "floor_runs",
+          "type": "Array",
+          "schema": "source_save_version_read_map_state_input.floor_runs"
+        },
+        {
+          "name": "block_entries",
+          "type": "Array",
+          "schema": "source_save_version_read_map_state_input.block_entries"
+        },
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_save_version_read_map_state_input.throws_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_save_version_read_map_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "creates",
+        "set_blocks",
+        "begun",
+        "ended",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_save_version_read_map_registration",
+        "test_all_c08_save_version_read_map_input_evidence_is_exact",
+        "test_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08SaveVersionReadMapProof",
+      "rule": "Source-backed SaveVersion.readMap(DataInput,WorldContext) state."
+    },
+    "SourceSaveIOState.source_legacy_save_version_read_legacy_entities_state": {
+      "status": "active",
+      "source_slice": "N2821",
+      "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+      "source_method": "LegacySaveVersion.readLegacyEntities(DataInput)",
+      "params": [
+        {
+          "name": "groups",
+          "type": "int",
+          "schema": "source_legacy_save_version_read_legacy_entities_state_input.groups"
+        },
+        {
+          "name": "amounts",
+          "type": "Array",
+          "schema": "source_legacy_save_version_read_legacy_entities_state_input.amounts"
+        },
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_legacy_save_version_read_legacy_entities_state_input.throws_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_legacy_save_version_read_legacy_entities_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "skips",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_legacy_save_version_read_legacy_entities_registration",
+        "test_all_c08_legacy_save_version_read_legacy_entities_input_evidence_is_exact",
+        "test_legacy_save_version_read_legacy_entities_state",
+        "test_reference_graph_and_actual_c08_legacy_save_version_read_legacy_entities"
+      ],
+      "runtime_proof": "/root/C08LegacySaveVersionReadLegacyEntitiesProof",
+      "rule": "Source-backed LegacySaveVersion.readLegacyEntities(DataInput) state."
+    },
+    "SourceSaveIOState.source_legacy_save_version2_read_world_entities_state": {
+      "status": "active",
+      "source_slice": "N2821",
+      "java_source": "core/src/mindustry/io/versions/LegacySaveVersion2.java",
+      "source_method": "LegacySaveVersion2.readWorldEntities(DataInput,Prov[])",
+      "params": [
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_legacy_save_version2_read_world_entities_state_input.amount"
+        },
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_legacy_save_version2_read_world_entities_state_input.entries"
+        },
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_legacy_save_version2_read_world_entities_state_input.throws_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_legacy_save_version2_read_world_entities_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "added",
+        "count",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_legacy_save_version2_read_world_entities_registration",
+        "test_all_c08_legacy_save_version2_read_world_entities_input_evidence_is_exact",
+        "test_legacy_save_version2_read_world_entities_state",
+        "test_reference_graph_and_actual_c08_legacy_save_version2_read_world_entities"
+      ],
+      "runtime_proof": "/root/C08LegacySaveVersion2ReadWorldEntitiesProof",
+      "rule": "Source-backed LegacySaveVersion2.readWorldEntities(DataInput,Prov[]) state."
     }
   },
   "policy": {
