@@ -224,6 +224,30 @@ static func source_map_objectives_flatten_state(all: Array, objective: Dictionar
 	added.append(flattened)
 	return {"all": result, "objective": flattened, "added": added}
 
+# MapObjectives.update() (MapObjectives.java:137-144):
+# Frame: Bits/stream descriptor bundle confirmed by
+# main thread at numbering 2026-12-16. all entries are
+# descriptors with qualified/update_result precomputed;
+# eachRunning visits qualified objectives only, obj
+# update runs before the net.client() check (short-
+# circuit: net_client_checked counts only true
+# updates), completion reports the all index.
+static func source_map_objectives_update_state(all: Array, net_client: bool) -> Dictionary:
+	var ops: Array = []
+	var completed: Array = []
+	var net_client_checked: int = 0
+	for i in range(all.size()):
+		var obj: Dictionary = all[i]
+		if obj.get("qualified", false):
+			ops.append(["update", i])
+			if obj.get("update_result", false):
+				net_client_checked += 1
+				if not net_client:
+					ops.append(["complete_objective", i])
+					completed.append(i)
+	return {"ops": ops, "completed": completed, "net_client_checked": net_client_checked}
+
+
 # MapObjectives.get(int) (MapObjectives.java:146-148):
 #     public @Nullable MapObjective get(int index){
 #         return index < 0 || index >= all.size ? null : all.get(index);

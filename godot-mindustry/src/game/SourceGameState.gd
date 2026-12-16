@@ -354,6 +354,38 @@ static func source_fog_control_stop_state(static_thread_present: bool, dynamic_t
 	return {"last_entity_update_index": 0, "fog": null, "fog_present": false, "static_events": [], "dynamic_events": [], "static_thread_present": false, "dynamic_thread_present": false, "interrupted": interrupted, "ops": ops}
 
 
+# FogControl.pushStaticBlocks(boolean) (FogControl.java:151-165):
+# Frame: Bits/stream descriptor confirmed by main thread
+# at numbering 2026-12-16. fog Dictionary team_id ->
+# FogData descriptor, fog_present models fog != null,
+# builds are descriptors with has_fog_radius/team_id/
+# tile_x/tile_y/fog_radius (precomputed fogRadius()
+# before arc Mathf.round floor(v + 0.5)). Created teams
+# get fresh empty buffers (grown later by circle); the
+# packed event goes through the pushEvent function
+# below, as Java does, so static_fog off still creates
+# FogData but queues nothing.
+static func source_fog_control_push_static_blocks_state(initial: bool, fog: Dictionary, fog_present: bool, builds: Array, static_fog: bool, headless: bool, player_team_id: int, static_events: Array) -> Dictionary:
+	var new_fog: Dictionary = fog.duplicate() if fog_present else {}
+	var queue: Array = static_events.duplicate()
+	var pushed_events: Array = []
+	var created_teams: Array = []
+	var handled: Array = []
+	for build in builds:
+		if build.get("has_fog_radius", false):
+			var team_id: int = build.get("team_id", 0)
+			if not new_fog.has(team_id):
+				new_fog[team_id] = {"static_data": [], "read": [], "write": [], "last_dynamic_ms": 0, "dynamic_updated": true}
+				created_teams.append(team_id)
+			var radius: int = int(floor(build.get("fog_radius", 0.0) + 0.5))
+			var event: int = (build.get("tile_x", 0) & 0xFFFF) | ((build.get("tile_y", 0) & 0xFFFF) << 16) | ((radius & 0xFFFF) << 32) | ((team_id & 0xFF) << 48)
+			var pushed: Dictionary = source_fog_control_push_event_state(event, initial, static_fog, headless, player_team_id, queue)
+			queue = pushed.get("static_events")
+			pushed_events.append(event)
+			handled.append(pushed.get("handled"))
+	return {"fog": new_fog, "fog_present": true, "static_events": queue, "pushed_events": pushed_events, "created_teams": created_teams, "handled": handled}
+
+
 # FogControl.pushEvent(long, boolean) (FogControl.java:168-175):
 # Frame: static_fog/headless/player_team_id precomputed.
 # The packed FogEvent long is unpacked in GD with the
@@ -405,6 +437,165 @@ static func source_fog_control_force_update_state(team_id: int, build_team_id: i
 		result["handled"] = pushed.get("handled")
 		result["static_events"] = pushed.get("static_events")
 	return result
+
+
+# FogControl.updateStatic() (FogControl.java:345-360):
+# Frame: Bits/stream descriptor confirmed by main thread
+# at numbering 2026-12-16. Packed FogEvent longs are
+# unpacked in GD (x16 y16 radius16 team8); circle is
+# the already-ported function below. A null fog with
+# at least one queued event is the Java
+# NullPointerException at the fog[team] read; with an
+# empty queue fog is never dereferenced. The queue is
+# cleared even when every team data is null.
+static func source_fog_control_update_static_state(fog: Dictionary, fog_present: bool, static_events: Array, ww: int, wh: int) -> Dictionary:
+	var new_fog: Dictionary = fog.duplicate()
+	var applied: int = 0
+	for event in static_events:
+		if not fog_present:
+			return {"fog": fog, "static_events": static_events.duplicate(), "applied": applied, "throws": true}
+		var team: int = (event >> 48) & 0xFF
+		if new_fog.has(team):
+			var entry: Dictionary = new_fog[team].duplicate()
+			entry["static_data"] = source_fog_control_circle_state(entry.get("static_data", []), ww, wh, event & 0xFFFF, (event >> 16) & 0xFFFF, (event >> 32) & 0xFFFF).get("bits")
+			new_fog[team] = entry
+			applied += 1
+	return {"fog": new_fog, "static_events": [], "applied": applied, "throws": false}
+
+
+# FogControl.updateDynamic(Bits) (FogControl.java:395-437):
+# Frame: Bits/stream descriptor confirmed by main thread
+# at numbering 2026-12-16. cleared is a bool Array
+# cleared first (input content is discarded, as Java
+# cleared.clear()); radius <= 0 events skip before the
+# fog dereference, so a null fog only throws on a
+# positive-radius event. The write buffer is cleared
+# once per team (first event), circles draw at rad + 1,
+# then read/write swap for every cleared team.
+static func source_fog_control_update_dynamic_state(cleared: Array, fog: Dictionary, fog_present: bool, dynamic_events: Array, ww: int, wh: int) -> Dictionary:
+	var new_cleared: Array = []
+	new_cleared.resize(256)
+	new_cleared.fill(false)
+	var new_fog: Dictionary = fog.duplicate()
+	for event in dynamic_events:
+		var rad: int = (event >> 32) & 0xFFFF
+		if rad <= 0:
+			continue
+		if not fog_present:
+			return {"cleared": new_cleared, "fog": fog, "dynamic_events": dynamic_events.duplicate(), "swapped": [], "throws": true}
+		var team: int = (event >> 48) & 0xFF
+		if new_fog.has(team):
+			var entry: Dictionary = new_fog[team].duplicate()
+			if not new_cleared[team]:
+				new_cleared[team] = true
+				var wiped: Array = entry.get("write", []).duplicate()
+				wiped.fill(false)
+				entry["write"] = wiped
+			entry["write"] = source_fog_control_circle_state(entry.get("write", []), ww, wh, event & 0xFFFF, (event >> 16) & 0xFFFF, rad + 1).get("bits")
+			new_fog[team] = entry
+	var swapped: Array = []
+	for i in range(256):
+		if new_cleared[i]:
+			var entry: Dictionary = new_fog[i].duplicate()
+			var temp: Variant = entry.get("read", [])
+			entry["read"] = entry.get("write", [])
+			entry["write"] = temp
+			new_fog[i] = entry
+			swapped.append(i)
+	return {"cleared": new_cleared, "fog": new_fog, "dynamic_events": [], "swapped": swapped, "throws": false}
+
+
+# FogControl.write(DataOutput) (FogControl.java:440-473):
+# Frame: Bits/stream descriptor confirmed by main thread
+# at numbering 2026-12-16 (stream-descriptor for the
+# RLE, precedent N2797 writeMap). Bytes are returned
+# as an int Array in stream order: writeByte(used) wraps
+# at 256 teams, writeShort is big-endian with short
+# narrowing, teams ascend, each run caps at 127 with
+# the sign bit for set bits over ww * wh positions
+# (not the world size written in the header). A null
+# fog is the Java NullPointerException at fog[i].
+static func source_fog_control_write_state(fog: Dictionary, fog_present: bool, ww: int, wh: int, world_width: int, world_height: int) -> Dictionary:
+	if not fog_present:
+		return {"bytes": [], "used": 0, "throws": true}
+	var used: int = 0
+	for i in range(256):
+		if fog.has(i):
+			used += 1
+	var bytes: Array = [used & 0xFF, (world_width >> 8) & 0xFF, world_width & 0xFF, (world_height >> 8) & 0xFF, world_height & 0xFF]
+	for i in range(256):
+		if fog.has(i):
+			bytes.append(i & 0xFF)
+			var data: Array = fog[i].get("static_data", [])
+			var size: int = ww * wh
+			var pos: int = 0
+			while pos < size:
+				var consecutives: int = 0
+				var cur: bool = pos < data.size() and data[pos] == true
+				while consecutives < 127 and pos < size:
+					var bit: bool = pos < data.size() and data[pos] == true
+					if cur != bit:
+						break
+					consecutives += 1
+					pos += 1
+				var mask: int = 0x80 if cur else 0
+				bytes.append(mask | consecutives)
+	return {"bytes": bytes, "used": used, "throws": false}
+
+
+# FogControl.read(DataInput) (FogControl.java:476-507):
+# Frame: Bits/stream descriptor confirmed by main thread
+# at numbering 2026-12-16 (stream-descriptor for the
+# RLE, precedent N2797 writeMap). Bytes are consumed
+# in order; running out is the Java EOFException
+# envelope with the partial fog kept. readShort is
+# signed, so negative dims make len negative and the
+# RLE loop never runs (the team FogData is still
+# created, replacing any old entry). Sign runs set
+# [pos, pos + consec) and may overshoot len, growing
+# the Bits; consec 0 only advances the stream.
+static func source_fog_control_read_state(fog: Dictionary, fog_present: bool, bytes: Array) -> Dictionary:
+	var new_fog: Dictionary = fog.duplicate() if fog_present else {}
+	var cursor: int = 0
+	if cursor >= bytes.size():
+		return {"fog": new_fog, "fog_present": true, "ww": 0, "wh": 0, "teams": 0, "throws": true, "throw_kind": "EOFException", "consumed": cursor}
+	var teams: int = bytes[cursor] & 0xFF
+	cursor += 1
+	if cursor + 4 > bytes.size():
+		return {"fog": new_fog, "fog_present": true, "ww": 0, "wh": 0, "teams": teams, "throws": true, "throw_kind": "EOFException", "consumed": bytes.size()}
+	var w: int = wrapi(((bytes[cursor] & 0xFF) << 8) | (bytes[cursor + 1] & 0xFF), -32768, 32768)
+	var h: int = wrapi(((bytes[cursor + 2] & 0xFF) << 8) | (bytes[cursor + 3] & 0xFF), -32768, 32768)
+	cursor += 4
+	var length: int = w * h
+	for ti in range(teams):
+		if cursor >= bytes.size():
+			return {"fog": new_fog, "fog_present": true, "ww": w, "wh": h, "teams": teams, "throws": true, "throw_kind": "EOFException", "consumed": cursor}
+		var team: int = bytes[cursor] & 0xFF
+		cursor += 1
+		var bools: Array = []
+		if length > 0:
+			bools.resize(length)
+			bools.fill(false)
+		var pos: int = 0
+		while pos < length:
+			if cursor >= bytes.size():
+				new_fog[team] = {"static_data": bools, "read": [], "write": [], "last_dynamic_ms": 0, "dynamic_updated": true}
+				return {"fog": new_fog, "fog_present": true, "ww": w, "wh": h, "teams": teams, "throws": true, "throw_kind": "EOFException", "consumed": cursor}
+			var data: int = bytes[cursor] & 0xFF
+			cursor += 1
+			var sign: bool = (data & 0x80) != 0
+			var consec: int = data & 0x7F
+			if sign:
+				if bools.size() < pos + consec:
+					var old_size: int = bools.size()
+					bools.resize(pos + consec)
+					for index in range(old_size, pos + consec):
+						bools[index] = false
+				for index in range(pos, pos + consec):
+					bools[index] = true
+			pos += consec
+		new_fog[team] = {"static_data": bools, "read": [], "write": [], "last_dynamic_ms": 0, "dynamic_updated": true}
+	return {"fog": new_fog, "fog_present": true, "ww": w, "wh": h, "teams": teams, "throws": false, "throw_kind": null, "consumed": cursor}
 
 
 # FogControl.shouldWrite() (FogControl.java:509-512):

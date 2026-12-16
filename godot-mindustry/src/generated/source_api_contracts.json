@@ -146098,6 +146098,299 @@
       ],
       "runtime_proof": "/root/C08ScriptsRunConsoleProof",
       "rule": "Source-backed Scripts.runConsole(String) state."
+    },
+    "SourceGameState.source_fog_control_push_static_blocks_state": {
+      "status": "active",
+      "source_slice": "N2810",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "source_method": "FogControl.pushStaticBlocks(boolean)",
+      "params": [
+        {
+          "name": "initial",
+          "type": "bool",
+          "schema": "source_fog_control_push_static_blocks_state_input.initial"
+        },
+        {
+          "name": "fog",
+          "type": "Dictionary",
+          "schema": "source_fog_control_push_static_blocks_state_input.fog"
+        },
+        {
+          "name": "fog_present",
+          "type": "bool",
+          "schema": "source_fog_control_push_static_blocks_state_input.fog_present"
+        },
+        {
+          "name": "builds",
+          "type": "Array",
+          "schema": "source_fog_control_push_static_blocks_state_input.builds"
+        },
+        {
+          "name": "static_fog",
+          "type": "bool",
+          "schema": "source_fog_control_push_static_blocks_state_input.static_fog"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_fog_control_push_static_blocks_state_input.headless"
+        },
+        {
+          "name": "player_team_id",
+          "type": "int",
+          "schema": "source_fog_control_push_static_blocks_state_input.player_team_id"
+        },
+        {
+          "name": "static_events",
+          "type": "Array",
+          "schema": "source_fog_control_push_static_blocks_state_input.static_events"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "fog",
+        "fog_present",
+        "static_events",
+        "pushed_events",
+        "created_teams",
+        "handled"
+      ],
+      "tests": [
+        "test_c08_fog_control_push_static_blocks_registration",
+        "test_all_c08_fog_control_push_static_blocks_input_evidence_is_exact",
+        "test_fog_control_push_static_blocks_state",
+        "test_reference_graph_and_actual_c08_fog_control_push_static_blocks"
+      ],
+      "runtime_proof": "/root/C08FogControlPushStaticBlocksProof",
+      "rule": "Source-backed FogControl.pushStaticBlocks(boolean) state."
+    },
+    "SourceGameState.source_fog_control_update_static_state": {
+      "status": "active",
+      "source_slice": "N2810",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "source_method": "FogControl.updateStatic()",
+      "params": [
+        {
+          "name": "fog",
+          "type": "Dictionary",
+          "schema": "source_fog_control_update_static_state_input.fog"
+        },
+        {
+          "name": "fog_present",
+          "type": "bool",
+          "schema": "source_fog_control_update_static_state_input.fog_present"
+        },
+        {
+          "name": "static_events",
+          "type": "Array",
+          "schema": "source_fog_control_update_static_state_input.static_events"
+        },
+        {
+          "name": "ww",
+          "type": "int",
+          "schema": "source_fog_control_update_static_state_input.ww"
+        },
+        {
+          "name": "wh",
+          "type": "int",
+          "schema": "source_fog_control_update_static_state_input.wh"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "fog",
+        "static_events",
+        "applied",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_fog_control_update_static_registration",
+        "test_all_c08_fog_control_update_static_input_evidence_is_exact",
+        "test_fog_control_update_static_state",
+        "test_reference_graph_and_actual_c08_fog_control_update_static"
+      ],
+      "runtime_proof": "/root/C08FogControlUpdateStaticProof",
+      "rule": "Source-backed FogControl.updateStatic() state."
+    },
+    "SourceGameState.source_fog_control_update_dynamic_state": {
+      "status": "active",
+      "source_slice": "N2810",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "source_method": "FogControl.updateDynamic(Bits)",
+      "params": [
+        {
+          "name": "cleared",
+          "type": "Array",
+          "schema": "source_fog_control_update_dynamic_state_input.cleared"
+        },
+        {
+          "name": "fog",
+          "type": "Dictionary",
+          "schema": "source_fog_control_update_dynamic_state_input.fog"
+        },
+        {
+          "name": "fog_present",
+          "type": "bool",
+          "schema": "source_fog_control_update_dynamic_state_input.fog_present"
+        },
+        {
+          "name": "dynamic_events",
+          "type": "Array",
+          "schema": "source_fog_control_update_dynamic_state_input.dynamic_events"
+        },
+        {
+          "name": "ww",
+          "type": "int",
+          "schema": "source_fog_control_update_dynamic_state_input.ww"
+        },
+        {
+          "name": "wh",
+          "type": "int",
+          "schema": "source_fog_control_update_dynamic_state_input.wh"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "cleared",
+        "fog",
+        "dynamic_events",
+        "swapped",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_fog_control_update_dynamic_registration",
+        "test_all_c08_fog_control_update_dynamic_input_evidence_is_exact",
+        "test_fog_control_update_dynamic_state",
+        "test_reference_graph_and_actual_c08_fog_control_update_dynamic"
+      ],
+      "runtime_proof": "/root/C08FogControlUpdateDynamicProof",
+      "rule": "Source-backed FogControl.updateDynamic(Bits) state."
+    },
+    "SourceGameState.source_fog_control_write_state": {
+      "status": "active",
+      "source_slice": "N2810",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "source_method": "FogControl.write(DataOutput)",
+      "params": [
+        {
+          "name": "fog",
+          "type": "Dictionary",
+          "schema": "source_fog_control_write_state_input.fog"
+        },
+        {
+          "name": "fog_present",
+          "type": "bool",
+          "schema": "source_fog_control_write_state_input.fog_present"
+        },
+        {
+          "name": "ww",
+          "type": "int",
+          "schema": "source_fog_control_write_state_input.ww"
+        },
+        {
+          "name": "wh",
+          "type": "int",
+          "schema": "source_fog_control_write_state_input.wh"
+        },
+        {
+          "name": "world_width",
+          "type": "int",
+          "schema": "source_fog_control_write_state_input.world_width"
+        },
+        {
+          "name": "world_height",
+          "type": "int",
+          "schema": "source_fog_control_write_state_input.world_height"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "bytes",
+        "used",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_fog_control_write_registration",
+        "test_all_c08_fog_control_write_input_evidence_is_exact",
+        "test_fog_control_write_state",
+        "test_reference_graph_and_actual_c08_fog_control_write"
+      ],
+      "runtime_proof": "/root/C08FogControlWriteProof",
+      "rule": "Source-backed FogControl.write(DataOutput) state."
+    },
+    "SourceGameState.source_fog_control_read_state": {
+      "status": "active",
+      "source_slice": "N2810",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "source_method": "FogControl.read(DataInput)",
+      "params": [
+        {
+          "name": "fog",
+          "type": "Dictionary",
+          "schema": "source_fog_control_read_state_input.fog"
+        },
+        {
+          "name": "fog_present",
+          "type": "bool",
+          "schema": "source_fog_control_read_state_input.fog_present"
+        },
+        {
+          "name": "bytes",
+          "type": "Array",
+          "schema": "source_fog_control_read_state_input.bytes"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "fog",
+        "fog_present",
+        "ww",
+        "wh",
+        "teams",
+        "throws",
+        "throw_kind",
+        "consumed"
+      ],
+      "tests": [
+        "test_c08_fog_control_read_registration",
+        "test_all_c08_fog_control_read_input_evidence_is_exact",
+        "test_fog_control_read_state",
+        "test_reference_graph_and_actual_c08_fog_control_read"
+      ],
+      "runtime_proof": "/root/C08FogControlReadProof",
+      "rule": "Source-backed FogControl.read(DataInput) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_update_state": {
+      "status": "active",
+      "source_slice": "N2810",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.update()",
+      "params": [
+        {
+          "name": "all",
+          "type": "Array",
+          "schema": "source_map_objectives_update_state_input.all"
+        },
+        {
+          "name": "net_client",
+          "type": "bool",
+          "schema": "source_map_objectives_update_state_input.net_client"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "completed",
+        "net_client_checked"
+      ],
+      "tests": [
+        "test_c08_map_objectives_update_registration",
+        "test_all_c08_map_objectives_update_input_evidence_is_exact",
+        "test_map_objectives_update_state",
+        "test_reference_graph_and_actual_c08_map_objectives_update"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesUpdateProof",
+      "rule": "Source-backed MapObjectives.update() state."
     }
   },
   "policy": {

@@ -371008,6 +371008,704 @@
       },
       "runtime_proof": "/root/C08ScriptsRunConsoleProof",
       "rule": "Source-backed Scripts.runConsole(String) state."
+    },
+    "source_fog_control_push_static_blocks_state_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_push_static_blocks_state",
+      "source_slice": "N2810",
+      "keys": {
+        "initial": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    void pushStaticBlocks(boolean initial){",
+          "rule": "Precomputed descriptor for initial.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_static_blocks_state"
+          ]
+        },
+        "fog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(fog == null) fog = new FogData[256];",
+          "rule": "Precomputed descriptor for fog.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_static_blocks_state"
+          ]
+        },
+        "fog_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            for(var build : Groups.build){",
+          "rule": "Precomputed descriptor for fog_present.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_static_blocks_state"
+          ]
+        },
+        "builds": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                if(build.block.flags.contains(BlockFlag.hasFogRadius)){",
+          "rule": "Precomputed descriptor for builds.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_static_blocks_state"
+          ]
+        },
+        "static_fog": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                    if(fog[build.team.id] == null){",
+          "rule": "Precomputed descriptor for static_fog.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_static_blocks_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                        fog[build.team.id] = new FogData();",
+          "rule": "Precomputed descriptor for headless.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_static_blocks_state"
+          ]
+        },
+        "player_team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                    pushEvent(FogEvent.get(build.tile.x, build.tile.y, Mathf.round(build.fogRadius()), build.team.id), initial);",
+          "rule": "Precomputed descriptor for player_team_id.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_static_blocks_state"
+          ]
+        },
+        "static_events": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    void pushStaticBlocks(boolean initial){",
+          "rule": "Precomputed descriptor for static_events.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_static_blocks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlPushStaticBlocksProof",
+      "rule": "Source-backed FogControl.pushStaticBlocks(boolean) state."
+    },
+    "source_fog_control_push_static_blocks_state_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_push_static_blocks_state",
+      "source_slice": "N2810",
+      "keys": {
+        "fog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    void pushStaticBlocks(boolean initial){",
+          "rule": "Precomputed descriptor for fog.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_static_blocks_state"
+          ]
+        },
+        "fog_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(fog == null) fog = new FogData[256];",
+          "rule": "Precomputed descriptor for fog_present.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_static_blocks_state"
+          ]
+        },
+        "static_events": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            for(var build : Groups.build){",
+          "rule": "Precomputed descriptor for static_events.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_static_blocks_state"
+          ]
+        },
+        "pushed_events": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                if(build.block.flags.contains(BlockFlag.hasFogRadius)){",
+          "rule": "Precomputed descriptor for pushed_events.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_static_blocks_state"
+          ]
+        },
+        "created_teams": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                    if(fog[build.team.id] == null){",
+          "rule": "Precomputed descriptor for created_teams.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_static_blocks_state"
+          ]
+        },
+        "handled": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                        fog[build.team.id] = new FogData();",
+          "rule": "Precomputed descriptor for handled.",
+          "used_by": [
+            "SourceGameState.source_fog_control_push_static_blocks_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlPushStaticBlocksProof",
+      "rule": "Source-backed FogControl.pushStaticBlocks(boolean) state."
+    },
+    "source_fog_control_update_static_state_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_update_static_state",
+      "source_slice": "N2810",
+      "keys": {
+        "fog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    void updateStatic(){",
+          "rule": "Precomputed descriptor for fog.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_static_state"
+          ]
+        },
+        "fog_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            int size = staticEvents.size;",
+          "rule": "Precomputed descriptor for fog_present.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_static_state"
+          ]
+        },
+        "static_events": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                long event = staticEvents.items[i];",
+          "rule": "Precomputed descriptor for static_events.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_static_state"
+          ]
+        },
+        "ww": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                int x = FogEvent.x(event), y = FogEvent.y(event), rad = FogEvent.radius(event), team = FogEvent.team(event);",
+          "rule": "Precomputed descriptor for ww.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_static_state"
+          ]
+        },
+        "wh": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                var data = fog[team];",
+          "rule": "Precomputed descriptor for wh.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_static_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlUpdateStaticProof",
+      "rule": "Source-backed FogControl.updateStatic() state."
+    },
+    "source_fog_control_update_static_state_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_update_static_state",
+      "source_slice": "N2810",
+      "keys": {
+        "fog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    void updateStatic(){",
+          "rule": "Precomputed descriptor for fog.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_static_state"
+          ]
+        },
+        "static_events": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            int size = staticEvents.size;",
+          "rule": "Precomputed descriptor for static_events.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_static_state"
+          ]
+        },
+        "applied": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                long event = staticEvents.items[i];",
+          "rule": "Precomputed descriptor for applied.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_static_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                int x = FogEvent.x(event), y = FogEvent.y(event), rad = FogEvent.radius(event), team = FogEvent.team(event);",
+          "rule": "Precomputed descriptor for throws.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_static_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlUpdateStaticProof",
+      "rule": "Source-backed FogControl.updateStatic() state."
+    },
+    "source_fog_control_update_dynamic_state_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_update_dynamic_state",
+      "source_slice": "N2810",
+      "keys": {
+        "cleared": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    void updateDynamic(Bits cleared){",
+          "rule": "Precomputed descriptor for cleared.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_dynamic_state"
+          ]
+        },
+        "fog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        cleared.clear();",
+          "rule": "Precomputed descriptor for fog.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_dynamic_state"
+          ]
+        },
+        "fog_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            int size = dynamicEvents.size;",
+          "rule": "Precomputed descriptor for fog_present.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_dynamic_state"
+          ]
+        },
+        "dynamic_events": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                long event = dynamicEvents.items[i];",
+          "rule": "Precomputed descriptor for dynamic_events.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_dynamic_state"
+          ]
+        },
+        "ww": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                if(rad <= 0) continue;",
+          "rule": "Precomputed descriptor for ww.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_dynamic_state"
+          ]
+        },
+        "wh": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                    if(!cleared.get(team)){",
+          "rule": "Precomputed descriptor for wh.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_dynamic_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlUpdateDynamicProof",
+      "rule": "Source-backed FogControl.updateDynamic(Bits) state."
+    },
+    "source_fog_control_update_dynamic_state_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_update_dynamic_state",
+      "source_slice": "N2810",
+      "keys": {
+        "cleared": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    void updateDynamic(Bits cleared){",
+          "rule": "Precomputed descriptor for cleared.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_dynamic_state"
+          ]
+        },
+        "fog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        cleared.clear();",
+          "rule": "Precomputed descriptor for fog.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_dynamic_state"
+          ]
+        },
+        "dynamic_events": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            int size = dynamicEvents.size;",
+          "rule": "Precomputed descriptor for dynamic_events.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_dynamic_state"
+          ]
+        },
+        "swapped": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                long event = dynamicEvents.items[i];",
+          "rule": "Precomputed descriptor for swapped.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_dynamic_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                if(rad <= 0) continue;",
+          "rule": "Precomputed descriptor for throws.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_dynamic_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlUpdateDynamicProof",
+      "rule": "Source-backed FogControl.updateDynamic(Bits) state."
+    },
+    "source_fog_control_write_state_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_write_state",
+      "source_slice": "N2810",
+      "keys": {
+        "fog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    public void write(DataOutput stream) throws IOException{",
+          "rule": "Precomputed descriptor for fog.",
+          "used_by": [
+            "SourceGameState.source_fog_control_write_state"
+          ]
+        },
+        "fog_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        int used = 0;",
+          "rule": "Precomputed descriptor for fog_present.",
+          "used_by": [
+            "SourceGameState.source_fog_control_write_state"
+          ]
+        },
+        "ww": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            if(fog[i] != null) used ++;",
+          "rule": "Precomputed descriptor for ww.",
+          "used_by": [
+            "SourceGameState.source_fog_control_write_state"
+          ]
+        },
+        "wh": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        stream.writeByte(used);",
+          "rule": "Precomputed descriptor for wh.",
+          "used_by": [
+            "SourceGameState.source_fog_control_write_state"
+          ]
+        },
+        "world_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        stream.writeShort(world.width());",
+          "rule": "Precomputed descriptor for world_width.",
+          "used_by": [
+            "SourceGameState.source_fog_control_write_state"
+          ]
+        },
+        "world_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        stream.writeShort(world.height());",
+          "rule": "Precomputed descriptor for world_height.",
+          "used_by": [
+            "SourceGameState.source_fog_control_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlWriteProof",
+      "rule": "Source-backed FogControl.write(DataOutput) state."
+    },
+    "source_fog_control_write_state_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_write_state",
+      "source_slice": "N2810",
+      "keys": {
+        "bytes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    public void write(DataOutput stream) throws IOException{",
+          "rule": "Precomputed descriptor for bytes.",
+          "used_by": [
+            "SourceGameState.source_fog_control_write_state"
+          ]
+        },
+        "used": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        int used = 0;",
+          "rule": "Precomputed descriptor for used.",
+          "used_by": [
+            "SourceGameState.source_fog_control_write_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            if(fog[i] != null) used ++;",
+          "rule": "Precomputed descriptor for throws.",
+          "used_by": [
+            "SourceGameState.source_fog_control_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlWriteProof",
+      "rule": "Source-backed FogControl.write(DataOutput) state."
+    },
+    "source_fog_control_read_state_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_read_state",
+      "source_slice": "N2810",
+      "keys": {
+        "fog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    public void read(DataInput stream) throws IOException{",
+          "rule": "Precomputed descriptor for fog.",
+          "used_by": [
+            "SourceGameState.source_fog_control_read_state"
+          ]
+        },
+        "fog_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(fog == null) fog = new FogData[256];",
+          "rule": "Precomputed descriptor for fog_present.",
+          "used_by": [
+            "SourceGameState.source_fog_control_read_state"
+          ]
+        },
+        "bytes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        int teams = stream.readUnsignedByte();",
+          "rule": "Precomputed descriptor for bytes.",
+          "used_by": [
+            "SourceGameState.source_fog_control_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlReadProof",
+      "rule": "Source-backed FogControl.read(DataInput) state."
+    },
+    "source_fog_control_read_state_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_read_state",
+      "source_slice": "N2810",
+      "keys": {
+        "fog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "    public void read(DataInput stream) throws IOException{",
+          "rule": "Precomputed descriptor for fog.",
+          "used_by": [
+            "SourceGameState.source_fog_control_read_state"
+          ]
+        },
+        "fog_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(fog == null) fog = new FogData[256];",
+          "rule": "Precomputed descriptor for fog_present.",
+          "used_by": [
+            "SourceGameState.source_fog_control_read_state"
+          ]
+        },
+        "ww": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        int teams = stream.readUnsignedByte();",
+          "rule": "Precomputed descriptor for ww.",
+          "used_by": [
+            "SourceGameState.source_fog_control_read_state"
+          ]
+        },
+        "wh": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        int w = stream.readShort(), h = stream.readShort();",
+          "rule": "Precomputed descriptor for wh.",
+          "used_by": [
+            "SourceGameState.source_fog_control_read_state"
+          ]
+        },
+        "teams": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        int len = w * h;",
+          "rule": "Precomputed descriptor for teams.",
+          "used_by": [
+            "SourceGameState.source_fog_control_read_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        ww = w;",
+          "rule": "Precomputed descriptor for throws.",
+          "used_by": [
+            "SourceGameState.source_fog_control_read_state"
+          ]
+        },
+        "throw_kind": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        wh = h;",
+          "rule": "Precomputed descriptor for throw_kind.",
+          "used_by": [
+            "SourceGameState.source_fog_control_read_state"
+          ]
+        },
+        "consumed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        for(int ti = 0; ti < teams; ti++){",
+          "rule": "Precomputed descriptor for consumed.",
+          "used_by": [
+            "SourceGameState.source_fog_control_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlReadProof",
+      "rule": "Source-backed FogControl.read(DataInput) state."
+    },
+    "source_map_objectives_update_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_update_state",
+      "source_slice": "N2810",
+      "keys": {
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "    public void update(){",
+          "rule": "Precomputed descriptor for all.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_update_state"
+          ]
+        },
+        "net_client": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        eachRunning(obj -> {",
+          "rule": "Precomputed descriptor for net_client.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesUpdateProof",
+      "rule": "Source-backed MapObjectives.update() state."
+    },
+    "source_map_objectives_update_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_update_state",
+      "source_slice": "N2810",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "    public void update(){",
+          "rule": "Precomputed descriptor for ops.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_update_state"
+          ]
+        },
+        "completed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        eachRunning(obj -> {",
+          "rule": "Precomputed descriptor for completed.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_update_state"
+          ]
+        },
+        "net_client_checked": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(obj.update() && !net.client()){",
+          "rule": "Precomputed descriptor for net_client_checked.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesUpdateProof",
+      "rule": "Source-backed MapObjectives.update() state."
     }
   },
   "version": 1
