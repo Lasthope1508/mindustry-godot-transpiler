@@ -144847,6 +144847,373 @@
       ],
       "runtime_proof": "/root/C08SerpuloPlanetGeneratorNoiseProof",
       "rule": "Source-backed SerpuloPlanetGenerator.noise(float, float, double, double, double, double) state."
+    },
+    "SourcePlanetGeneratorState.source_tantros_planet_generator_get_color_state": {
+      "status": "active",
+      "source_slice": "N2806",
+      "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+      "source_method": "TantrosPlanetGenerator.getColor(Vec3, Color)",
+      "params": [
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_tantros_planet_generator_get_color_state_input.seed"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_tantros_planet_generator_get_color_state_input.position"
+        },
+        {
+          "name": "noise_result",
+          "type": "float",
+          "schema": "source_tantros_planet_generator_get_color_state_input.noise_result"
+        },
+        {
+          "name": "c1",
+          "type": "Color",
+          "schema": "source_tantros_planet_generator_get_color_state_input.c1"
+        },
+        {
+          "name": "c2",
+          "type": "Color",
+          "schema": "source_tantros_planet_generator_get_color_state_input.c2"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "color",
+        "depth",
+        "rounded",
+        "t",
+        "packed",
+        "float_bits",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_tantros_planet_generator_get_color_registration",
+        "test_all_c08_tantros_planet_generator_get_color_input_evidence_is_exact",
+        "test_tantros_planet_generator_get_color_state",
+        "test_reference_graph_and_actual_c08_tantros_planet_generator_get_color"
+      ],
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGetColorProof",
+      "rule": "Source-backed TantrosPlanetGenerator.getColor(Vec3, Color) state."
+    },
+    "SourcePlanetGeneratorState.source_tantros_planet_generator_gen_tile_state": {
+      "status": "active",
+      "source_slice": "N2806",
+      "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+      "source_method": "TantrosPlanetGenerator.genTile(Vec3, TileGen)",
+      "params": [
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_tantros_planet_generator_gen_tile_state_input.seed"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_tantros_planet_generator_gen_tile_state_input.position"
+        },
+        {
+          "name": "block",
+          "type": "String",
+          "schema": "source_tantros_planet_generator_gen_tile_state_input.block"
+        },
+        {
+          "name": "chance_redweed",
+          "type": "bool",
+          "schema": "source_tantros_planet_generator_gen_tile_state_input.chance_redweed"
+        },
+        {
+          "name": "chance_purbush",
+          "type": "bool",
+          "schema": "source_tantros_planet_generator_gen_tile_state_input.chance_purbush"
+        },
+        {
+          "name": "chance_yellow_coral",
+          "type": "bool",
+          "schema": "source_tantros_planet_generator_gen_tile_state_input.chance_yellow_coral"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "floor",
+        "block",
+        "overlay",
+        "redmat_checked",
+        "bluemat_checked",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_tantros_planet_generator_gen_tile_registration",
+        "test_all_c08_tantros_planet_generator_gen_tile_input_evidence_is_exact",
+        "test_tantros_planet_generator_gen_tile_state",
+        "test_reference_graph_and_actual_c08_tantros_planet_generator_gen_tile"
+      ],
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGenTileProof",
+      "rule": "Source-backed TantrosPlanetGenerator.genTile(Vec3, TileGen) state."
+    },
+    "SourcePlanetGeneratorState.source_tantros_planet_generator_generate_state": {
+      "status": "active",
+      "source_slice": "N2806",
+      "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+      "source_method": "TantrosPlanetGenerator.generate()",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_tantros_planet_generator_generate_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_tantros_planet_generator_generate_state_input.height"
+        },
+        {
+          "name": "floor",
+          "type": "Array",
+          "schema": "source_tantros_planet_generator_generate_state_input.floor"
+        },
+        {
+          "name": "block",
+          "type": "Array",
+          "schema": "source_tantros_planet_generator_generate_state_input.block"
+        },
+        {
+          "name": "overlay",
+          "type": "Array",
+          "schema": "source_tantros_planet_generator_generate_state_input.overlay"
+        },
+        {
+          "name": "floor_wall",
+          "type": "Array",
+          "schema": "source_tantros_planet_generator_generate_state_input.floor_wall"
+        },
+        {
+          "name": "darkness",
+          "type": "Dictionary",
+          "schema": "source_tantros_planet_generator_generate_state_input.darkness"
+        },
+        {
+          "name": "noise",
+          "type": "Array",
+          "schema": "source_tantros_planet_generator_generate_state_input.noise"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "floor",
+        "block",
+        "overlay",
+        "block_sets",
+        "noise_evaluated",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_tantros_planet_generator_generate_registration",
+        "test_all_c08_tantros_planet_generator_generate_input_evidence_is_exact",
+        "test_tantros_planet_generator_generate_state",
+        "test_reference_graph_and_actual_c08_tantros_planet_generator_generate"
+      ],
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGenerateProof",
+      "rule": "Source-backed TantrosPlanetGenerator.generate() state."
+    },
+    "SourcePlanetGeneratorState.source_tantros_planet_generator_raw_height_state": {
+      "status": "active",
+      "source_slice": "N2806",
+      "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+      "source_method": "TantrosPlanetGenerator.rawHeight(Vec3)",
+      "params": [
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_tantros_planet_generator_raw_height_state_input.seed"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_tantros_planet_generator_raw_height_state_input.position"
+        },
+        {
+          "name": "noise_result",
+          "type": "float",
+          "schema": "source_tantros_planet_generator_raw_height_state_input.noise_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "height",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_tantros_planet_generator_raw_height_registration",
+        "test_all_c08_tantros_planet_generator_raw_height_input_evidence_is_exact",
+        "test_tantros_planet_generator_raw_height_state",
+        "test_reference_graph_and_actual_c08_tantros_planet_generator_raw_height"
+      ],
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorRawHeightProof",
+      "rule": "Source-backed TantrosPlanetGenerator.rawHeight(Vec3) state."
+    },
+    "SourcePlanetGeneratorState.source_tantros_planet_generator_get_block_state": {
+      "status": "active",
+      "source_slice": "N2806",
+      "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+      "source_method": "TantrosPlanetGenerator.getBlock(Vec3)",
+      "params": [
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_tantros_planet_generator_get_block_state_input.seed"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_tantros_planet_generator_get_block_state_input.position"
+        },
+        {
+          "name": "raw_height",
+          "type": "float",
+          "schema": "source_tantros_planet_generator_get_block_state_input.raw_height"
+        },
+        {
+          "name": "temp_noise",
+          "type": "float",
+          "schema": "source_tantros_planet_generator_get_block_state_input.temp_noise"
+        },
+        {
+          "name": "arr",
+          "type": "Array",
+          "schema": "source_tantros_planet_generator_get_block_state_input.arr"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "row",
+        "col",
+        "height",
+        "temp",
+        "throws",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_tantros_planet_generator_get_block_registration",
+        "test_all_c08_tantros_planet_generator_get_block_input_evidence_is_exact",
+        "test_tantros_planet_generator_get_block_state",
+        "test_reference_graph_and_actual_c08_tantros_planet_generator_get_block"
+      ],
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGetBlockProof",
+      "rule": "Source-backed TantrosPlanetGenerator.getBlock(Vec3) state."
+    },
+    "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state": {
+      "status": "active",
+      "source_slice": "N2806",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "source_method": "ErekirPlanetGenerator.getBlock(Vec3)",
+      "params": [
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_erekir_planet_generator_get_block_state_input.seed"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_erekir_planet_generator_get_block_state_input.position"
+        },
+        {
+          "name": "ice",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_get_block_state_input.ice"
+        },
+        {
+          "name": "raw_height",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_get_block_state_input.raw_height"
+        },
+        {
+          "name": "ridged_crystal",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_get_block_state_input.ridged_crystal"
+        },
+        {
+          "name": "ridged_ark",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_get_block_state_input.ridged_ark"
+        },
+        {
+          "name": "terrain",
+          "type": "Array",
+          "schema": "source_erekir_planet_generator_get_block_state_input.terrain"
+        },
+        {
+          "name": "crystal_seed",
+          "type": "int",
+          "schema": "source_erekir_planet_generator_get_block_state_input.crystal_seed"
+        },
+        {
+          "name": "crystal_oct",
+          "type": "int",
+          "schema": "source_erekir_planet_generator_get_block_state_input.crystal_oct"
+        },
+        {
+          "name": "crystal_scl",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_get_block_state_input.crystal_scl"
+        },
+        {
+          "name": "crystal_mag",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_get_block_state_input.crystal_mag"
+        },
+        {
+          "name": "ark_seed",
+          "type": "int",
+          "schema": "source_erekir_planet_generator_get_block_state_input.ark_seed"
+        },
+        {
+          "name": "ark_oct",
+          "type": "int",
+          "schema": "source_erekir_planet_generator_get_block_state_input.ark_oct"
+        },
+        {
+          "name": "ark_scl",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_get_block_state_input.ark_scl"
+        },
+        {
+          "name": "ark_thresh",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_get_block_state_input.ark_thresh"
+        },
+        {
+          "name": "red_thresh",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_get_block_state_input.red_thresh"
+        },
+        {
+          "name": "no_ark_thresh",
+          "type": "float",
+          "schema": "source_erekir_planet_generator_get_block_state_input.no_ark_thresh"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "block",
+        "height",
+        "index",
+        "ark_checked",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_erekir_planet_generator_get_block_registration",
+        "test_all_c08_erekir_planet_generator_get_block_input_evidence_is_exact",
+        "test_erekir_planet_generator_get_block_state",
+        "test_reference_graph_and_actual_c08_erekir_planet_generator_get_block"
+      ],
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorGetBlockProof",
+      "rule": "Source-backed ErekirPlanetGenerator.getBlock(Vec3) state."
     }
   },
   "policy": {

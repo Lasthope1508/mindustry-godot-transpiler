@@ -389,6 +389,33 @@ static func source_erekir_planet_generator_raw_temp_state(seed: int, position: V
 	var temp: float = position.distance_to(Vector3(0, 0, 1)) * 2.2 - noise_result * 2.9
 	return {"temp": temp, "ops": [["simplex_noise3d", seed, 8, 0.54, 1.4, 10.0 + position.x, 10.0 + position.y, 10.0 + position.z]]}
 
+# ErekirPlanetGenerator.getBlock (N2806,
+# ErekirPlanetGenerator.java:64-101): terrain
+# index from scaled clamped height, crystalline
+# early return, carbon floor gate, arkyic leg
+# short-circuit, red/regolith override last.
+# Before genTile (Java 104) in Java order.
+static func source_erekir_planet_generator_get_block_state(seed: int, position: Vector3, ice: float, raw_height: float, ridged_crystal: float, ridged_ark: float, terrain: Array, crystal_seed: int, crystal_oct: int, crystal_scl: float, crystal_mag: float, ark_seed: int, ark_oct: int, ark_scl: float, ark_thresh: float, red_thresh: float, no_ark_thresh: float) -> Dictionary:
+	var height: float = NAN if is_nan(raw_height * 1.2) else clampf(raw_height * 1.2, 0.0, 1.0)
+	var index: int = clampi(0 if is_nan(height * terrain.size()) else int(height * terrain.size()), 0, terrain.size() - 1)
+	var result: String = terrain[index]
+	var ops: Array = [["raw_temp", position], ["raw_height", position], ["ridged_noise3d", seed + crystal_seed, position.x + 4.0, position.y + 8.0, position.z + 1.0, crystal_oct, crystal_scl]]
+	var ark_checked: bool = false
+	if ice < 0.3 + absf(ridged_crystal) * crystal_mag:
+		return {"block": "crystalline-stone", "height": height, "index": index, "ark_checked": ark_checked, "ops": ops}
+	if ice < 0.6 and (result == "rhyolite" or result == "yellow-stone" or result == "regolith"):
+		return {"block": "carbon-stone", "height": height, "index": index, "ark_checked": ark_checked, "ops": ops}
+	ark_checked = ice < red_thresh - no_ark_thresh
+	if ark_checked:
+		ops.append(["ridged_noise3d", seed + ark_seed, position.x + 2.0, position.y + 8.0, position.z + 1.0, ark_oct, ark_scl])
+		if ridged_ark > ark_thresh:
+			result = "beryllic-stone"
+	if ice > red_thresh:
+		result = "red-stone"
+	elif ice > red_thresh - 0.4:
+		result = "regolith"
+	return {"block": result, "height": height, "index": index, "ark_checked": ark_checked, "ops": ops}
+
 # ErekirPlanetGenerator.genTile (N2805,
 # ErekirPlanetGenerator.java:104-121): floor
 # from getBlock descriptor, rhyolite crater
@@ -644,6 +671,27 @@ static func source_serpulo_planet_generator_noise_state(seed: int, x: float, y: 
 static func source_tantros_planet_generator_get_height_state() -> Dictionary:
 	return {"height": 0.0}
 
+# TantrosPlanetGenerator.getColor (N2806,
+# TantrosPlanetGenerator.java:33-36): depth is
+# precomputed noise halved, step round truncates
+# toward zero, lerp factor clamped, alpha 0.8,
+# float bits packed and discarded in Java.
+# Before getSizeScl (Java 39) in Java order.
+static func source_tantros_planet_generator_get_color_state(seed: int, position: Vector3, noise_result: float, c1: Color, c2: Color) -> Dictionary:
+	var depth: float = noise_result / 2.0
+	var rounded: float = 0.0 if is_nan(depth) else int(depth / 0.15) * 0.15
+	var t: float = NAN if is_nan(rounded) else clampf(rounded, 0.0, 1.0)
+	var out := Color(
+		clampf(c1.r + t * (c2.r - c1.r), 0.0, 1.0),
+		clampf(c1.g + t * (c2.g - c1.g), 0.0, 1.0),
+		clampf(c1.b + t * (c2.b - c1.b), 0.0, 1.0),
+		0.8)
+	var packed: int = (int(255.0 * out.a) << 24) | (int(255.0 * out.b) << 16) | (int(255.0 * out.g) << 8) | int(255.0 * out.r)
+	var bytes := PackedByteArray()
+	bytes.resize(4)
+	bytes.encode_s32(0, packed if packed < 2147483648 else packed - 4294967296)
+	return {"color": out, "depth": depth, "rounded": rounded, "t": t, "packed": packed, "float_bits": bytes.decode_float(0), "ops": [["simplex_noise3d", seed, 2, 0.56, 1.7, position.x, position.y, position.z]]}
+
 # TantrosPlanetGenerator.getSizeScl() (N2594, TantrosPlanetGenerator.java:39-41):
 #     public float getSizeScl(){
 #         return 2000;
@@ -664,6 +712,81 @@ static func source_tantros_planet_generator_get_size_scl_state() -> Dictionary:
 # (Java 39) in Java order.
 static func source_tantros_planet_generator_add_weather_state(sector: Variant, rules: Variant) -> Dictionary:
 	return {"ops": [], "sector": sector, "rules": rules}
+
+# TantrosPlanetGenerator.genTile (N2806,
+# TantrosPlanetGenerator.java:49-63): floor
+# from getBlock descriptor, chance legs
+# short-circuit on floor token, yellow coral
+# overrides purbush, TileGen reset defaults.
+# After addWeather (Java 44) in Java order.
+static func source_tantros_planet_generator_gen_tile_state(seed: int, position: Vector3, block: String, chance_redweed: bool, chance_purbush: bool, chance_yellow_coral: bool) -> Dictionary:
+	var floor: String = block
+	var tile_block: String = "air"
+	var ops: Array = [["get_block", position]]
+	var redmat_checked: bool = floor == "redmat"
+	if redmat_checked:
+		ops.append(["chance", 0.1])
+		if chance_redweed:
+			tile_block = "redweed"
+	var bluemat_checked: bool = floor == "bluemat"
+	if bluemat_checked:
+		ops.append(["chance", 0.03])
+		if chance_purbush:
+			tile_block = "purbush"
+		ops.append(["chance", 0.002])
+		if chance_yellow_coral:
+			tile_block = "yellow-coral"
+	return {"floor": floor, "block": tile_block, "overlay": "air", "redmat_checked": redmat_checked, "bluemat_checked": bluemat_checked, "ops": ops}
+
+# TantrosPlanetGenerator.generate (N2806,
+# TantrosPlanetGenerator.java:66-82): pass over
+# tiles, d8 neighbour darkness max from zero,
+# wall when max positive, noise evaluated every
+# tile despite the commented body, launch
+# loadout at int-divided center.
+static func source_tantros_planet_generator_generate_state(width: int, height: int, floor: Array, block: Array, overlay: Array, floor_wall: Array, darkness: Dictionary, noise: Array) -> Dictionary:
+	var out_block: Array = block.duplicate()
+	var block_sets: int = 0
+	var noise_evaluated: int = 0
+	var d8: Array = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]]
+	for y in range(height):
+		for x in range(width):
+			var max_dark: float = 0.0
+			for p in d8:
+				var value: float = darkness.get(str(x + p[0]) + "," + str(y + p[1]), 0.0)
+				max_dark = NAN if is_nan(value) or is_nan(max_dark) else maxf(max_dark, value)
+			var tile_block: String = block[y * width + x]
+			if max_dark > 0.0:
+				tile_block = floor_wall[y * width + x]
+			var _noise_value: float = noise[y * width + x]
+			noise_evaluated += 1
+			if tile_block != block[y * width + x]:
+				out_block[y * width + x] = tile_block
+				block_sets += 1
+	return {"floor": floor.duplicate(), "block": out_block, "overlay": overlay.duplicate(), "block_sets": block_sets, "noise_evaluated": noise_evaluated, "ops": [["place_launch_loadout", width / 2, height / 2]]}
+
+# TantrosPlanetGenerator.rawHeight (N2806,
+# TantrosPlanetGenerator.java:84-86): noise
+# descriptor, literal octaves/persistence/scale,
+# position unscaled.
+static func source_tantros_planet_generator_raw_height_state(seed: int, position: Vector3, noise_result: float) -> Dictionary:
+	return {"height": noise_result, "ops": [["simplex_noise3d", seed, 8, 0.7, 1.0, position.x, position.y, position.z]]}
+
+# TantrosPlanetGenerator.getBlock (N2806,
+# TantrosPlanetGenerator.java:88-99): temp noise
+# at doubled coords, row clamp bound is the
+# column count so temp >= 1 indexes past the
+# single arr row and throws; height scaled and
+# clamped for the column.
+static func source_tantros_planet_generator_get_block_state(seed: int, position: Vector3, raw_height: float, temp_noise: float, arr: Array) -> Dictionary:
+	var height: float = NAN if is_nan(raw_height * 1.2) else clampf(raw_height * 1.2, 0.0, 1.0)
+	var cols: int = arr[0].size()
+	var row: int = clampi(0 if is_nan(temp_noise * arr.size()) else int(temp_noise * arr.size()), 0, cols - 1)
+	var col: int = clampi(0 if is_nan(height * cols) else int(height * cols), 0, cols - 1)
+	var ops: Array = [["raw_height", position], ["simplex_noise3d", seed, 8, 0.6, 0.5, position.x * 2.0, position.y * 2.0 + 99.0, position.z * 2.0]]
+	if row >= arr.size():
+		return {"block": "", "row": row, "col": col, "height": height, "temp": temp_noise, "throws": "ArrayIndexOutOfBoundsException", "ops": ops}
+	return {"block": arr[row][col], "row": row, "col": col, "height": height, "temp": temp_noise, "throws": "", "ops": ops}
 
 # BasicGenerator.generate(Tiles, WorldParams)
 # (N2804, BasicGenerator.java:32-38): assigns

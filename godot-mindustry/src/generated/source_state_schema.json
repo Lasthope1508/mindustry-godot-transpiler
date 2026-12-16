@@ -368106,6 +368106,884 @@
       },
       "runtime_proof": "/root/C08SerpuloPlanetGeneratorNoiseProof",
       "rule": "Source-backed SerpuloPlanetGenerator.noise(float, float, double, double, double, double) state."
+    },
+    "source_tantros_planet_generator_get_color_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_get_color_state",
+      "source_slice": "N2806",
+      "keys": {
+        "seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        float depth = Simplex.noise3d(seed, 2, 0.56, 1.7f, position.x, position.y, position.z) / 2f;",
+          "rule": "Generator seed descriptor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_color_state"
+          ]
+        },
+        "position": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        float depth = Simplex.noise3d(seed, 2, 0.56, 1.7f, position.x, position.y, position.z) / 2f;",
+          "rule": "Sample position.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_color_state"
+          ]
+        },
+        "noise_result": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        float depth = Simplex.noise3d(seed, 2, 0.56, 1.7f, position.x, position.y, position.z) / 2f;",
+          "rule": "Precomputed simplex noise.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_color_state"
+          ]
+        },
+        "c1": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        out.set(c1).lerp(c2, Mathf.clamp(Mathf.round(depth, 0.15f))).a(1f - 0.2f).toFloatBits();",
+          "rule": "Lerp start color field.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_color_state"
+          ]
+        },
+        "c2": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        out.set(c1).lerp(c2, Mathf.clamp(Mathf.round(depth, 0.15f))).a(1f - 0.2f).toFloatBits();",
+          "rule": "Lerp target color field.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGetColorProof",
+      "rule": "Source-backed TantrosPlanetGenerator.getColor(Vec3, Color) state."
+    },
+    "source_tantros_planet_generator_get_color_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_get_color_state",
+      "source_slice": "N2806",
+      "keys": {
+        "color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        out.set(c1).lerp(c2, Mathf.clamp(Mathf.round(depth, 0.15f))).a(1f - 0.2f).toFloatBits();",
+          "rule": "Mutated out color.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_color_state"
+          ]
+        },
+        "depth": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        float depth = Simplex.noise3d(seed, 2, 0.56, 1.7f, position.x, position.y, position.z) / 2f;",
+          "rule": "Halved noise depth.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_color_state"
+          ]
+        },
+        "rounded": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        out.set(c1).lerp(c2, Mathf.clamp(Mathf.round(depth, 0.15f))).a(1f - 0.2f).toFloatBits();",
+          "rule": "Step-rounded depth.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_color_state"
+          ]
+        },
+        "t": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        out.set(c1).lerp(c2, Mathf.clamp(Mathf.round(depth, 0.15f))).a(1f - 0.2f).toFloatBits();",
+          "rule": "Clamped lerp factor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_color_state"
+          ]
+        },
+        "packed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        out.set(c1).lerp(c2, Mathf.clamp(Mathf.round(depth, 0.15f))).a(1f - 0.2f).toFloatBits();",
+          "rule": "Packed ARGB int of float bits.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_color_state"
+          ]
+        },
+        "float_bits": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        out.set(c1).lerp(c2, Mathf.clamp(Mathf.round(depth, 0.15f))).a(1f - 0.2f).toFloatBits();",
+          "rule": "toFloatBits result (discarded in Java).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_color_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        float depth = Simplex.noise3d(seed, 2, 0.56, 1.7f, position.x, position.y, position.z) / 2f;",
+          "rule": "Descriptor ops.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGetColorProof",
+      "rule": "Source-backed TantrosPlanetGenerator.getColor(Vec3, Color) state."
+    },
+    "source_tantros_planet_generator_gen_tile_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_gen_tile_state",
+      "source_slice": "N2806",
+      "keys": {
+        "seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        tile.floor = getBlock(position);",
+          "rule": "Generator seed descriptor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_gen_tile_state"
+          ]
+        },
+        "position": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        tile.floor = getBlock(position);",
+          "rule": "Sample position.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_gen_tile_state"
+          ]
+        },
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        tile.floor = getBlock(position);",
+          "rule": "getBlock callee result token.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_gen_tile_state"
+          ]
+        },
+        "chance_redweed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        if(tile.floor == Blocks.redmat && rand.chance(0.1)){",
+          "rule": "Precomputed chance(0.1).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_gen_tile_state"
+          ]
+        },
+        "chance_purbush": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        if(tile.floor == Blocks.bluemat && rand.chance(0.03)){",
+          "rule": "Precomputed chance(0.03).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_gen_tile_state"
+          ]
+        },
+        "chance_yellow_coral": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        if(tile.floor == Blocks.bluemat && rand.chance(0.002)){",
+          "rule": "Precomputed chance(0.002).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_gen_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGenTileProof",
+      "rule": "Source-backed TantrosPlanetGenerator.genTile(Vec3, TileGen) state."
+    },
+    "source_tantros_planet_generator_gen_tile_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_gen_tile_state",
+      "source_slice": "N2806",
+      "keys": {
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        tile.floor = getBlock(position);",
+          "rule": "Tile floor token.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_gen_tile_state"
+          ]
+        },
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "            tile.block = Blocks.redweed;",
+          "rule": "Tile block token.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_gen_tile_state"
+          ]
+        },
+        "overlay": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        tile.floor = getBlock(position);",
+          "rule": "Tile overlay token (TileGen reset air).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_gen_tile_state"
+          ]
+        },
+        "redmat_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        if(tile.floor == Blocks.redmat && rand.chance(0.1)){",
+          "rule": "Redmat chance leg evaluated.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_gen_tile_state"
+          ]
+        },
+        "bluemat_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        if(tile.floor == Blocks.bluemat && rand.chance(0.03)){",
+          "rule": "Bluemat chance legs evaluated.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_gen_tile_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        tile.floor = getBlock(position);",
+          "rule": "Descriptor ops.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_gen_tile_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGenTileProof",
+      "rule": "Source-backed TantrosPlanetGenerator.genTile(Vec3, TileGen) state."
+    },
+    "source_tantros_planet_generator_generate_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_generate_state",
+      "source_slice": "N2806",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        Schematics.placeLaunchLoadout(width / 2, height / 2);",
+          "rule": "Map width.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_generate_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        Schematics.placeLaunchLoadout(width / 2, height / 2);",
+          "rule": "Map height.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_generate_state"
+          ]
+        },
+        "floor": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "                block = floor.asFloor().wall;",
+          "rule": "Floor tokens flat row-major.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_generate_state"
+          ]
+        },
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "                block = floor.asFloor().wall;",
+          "rule": "Block tokens flat row-major.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_generate_state"
+          ]
+        },
+        "overlay": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        pass((x, y) -> {",
+          "rule": "Overlay tokens flat row-major.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_generate_state"
+          ]
+        },
+        "floor_wall": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "                block = floor.asFloor().wall;",
+          "rule": "Floor wall tokens.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_generate_state"
+          ]
+        },
+        "darkness": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "                max = Math.max(max, world.getDarkness(x + p.x, y + p.y));",
+          "rule": "getDarkness descriptor values keyed x,y.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_generate_state"
+          ]
+        },
+        "noise": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "            if(noise(x, y, 40f, 1f) > 0.9){",
+          "rule": "Precomputed noise(x, y, 40, 1) values.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_generate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGenerateProof",
+      "rule": "Source-backed TantrosPlanetGenerator.generate() state."
+    },
+    "source_tantros_planet_generator_generate_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_generate_state",
+      "source_slice": "N2806",
+      "keys": {
+        "floor": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        pass((x, y) -> {",
+          "rule": "Floor tokens after pass.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_generate_state"
+          ]
+        },
+        "block": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "                block = floor.asFloor().wall;",
+          "rule": "Block tokens after pass.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_generate_state"
+          ]
+        },
+        "overlay": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        pass((x, y) -> {",
+          "rule": "Overlay tokens after pass.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_generate_state"
+          ]
+        },
+        "block_sets": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "                block = floor.asFloor().wall;",
+          "rule": "Changed block write count.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_generate_state"
+          ]
+        },
+        "noise_evaluated": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "            if(noise(x, y, 40f, 1f) > 0.9){",
+          "rule": "Noise evaluations (every tile).",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_generate_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        Schematics.placeLaunchLoadout(width / 2, height / 2);",
+          "rule": "Descriptor ops.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_generate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGenerateProof",
+      "rule": "Source-backed TantrosPlanetGenerator.generate() state."
+    },
+    "source_tantros_planet_generator_raw_height_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_raw_height_state",
+      "source_slice": "N2806",
+      "keys": {
+        "seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        return Simplex.noise3d(seed, 8, 0.7f, 1f, position.x, position.y, position.z);",
+          "rule": "Generator seed descriptor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_raw_height_state"
+          ]
+        },
+        "position": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        return Simplex.noise3d(seed, 8, 0.7f, 1f, position.x, position.y, position.z);",
+          "rule": "Sample position.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_raw_height_state"
+          ]
+        },
+        "noise_result": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        return Simplex.noise3d(seed, 8, 0.7f, 1f, position.x, position.y, position.z);",
+          "rule": "Precomputed simplex noise.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_raw_height_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorRawHeightProof",
+      "rule": "Source-backed TantrosPlanetGenerator.rawHeight(Vec3) state."
+    },
+    "source_tantros_planet_generator_raw_height_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_raw_height_state",
+      "source_slice": "N2806",
+      "keys": {
+        "height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        return Simplex.noise3d(seed, 8, 0.7f, 1f, position.x, position.y, position.z);",
+          "rule": "Raw height.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_raw_height_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        return Simplex.noise3d(seed, 8, 0.7f, 1f, position.x, position.y, position.z);",
+          "rule": "Descriptor ops.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_raw_height_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorRawHeightProof",
+      "rule": "Source-backed TantrosPlanetGenerator.rawHeight(Vec3) state."
+    },
+    "source_tantros_planet_generator_get_block_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_get_block_state",
+      "source_slice": "N2806",
+      "keys": {
+        "seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        float temp = Simplex.noise3d(seed, 8, 0.6, 1f/2f, position.x, position.y + 99f, position.z);",
+          "rule": "Generator seed descriptor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_block_state"
+          ]
+        },
+        "position": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        float height = rawHeight(position);",
+          "rule": "Sample position.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_block_state"
+          ]
+        },
+        "raw_height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        float height = rawHeight(position);",
+          "rule": "rawHeight callee result.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_block_state"
+          ]
+        },
+        "temp_noise": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        float temp = Simplex.noise3d(seed, 8, 0.6, 1f/2f, position.x, position.y + 99f, position.z);",
+          "rule": "Precomputed temp noise.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_block_state"
+          ]
+        },
+        "arr": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        return arr[Mathf.clamp((int)(temp * arr.length), 0, arr[0].length - 1)][Mathf.clamp((int)(height * arr[0].length), 0, arr[0].length - 1)];",
+          "rule": "Terrain token grid.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_block_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGetBlockProof",
+      "rule": "Source-backed TantrosPlanetGenerator.getBlock(Vec3) state."
+    },
+    "source_tantros_planet_generator_get_block_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_tantros_planet_generator_get_block_state",
+      "source_slice": "N2806",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        return arr[Mathf.clamp((int)(temp * arr.length), 0, arr[0].length - 1)][Mathf.clamp((int)(height * arr[0].length), 0, arr[0].length - 1)];",
+          "rule": "Result block token.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_block_state"
+          ]
+        },
+        "row": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        return arr[Mathf.clamp((int)(temp * arr.length), 0, arr[0].length - 1)][Mathf.clamp((int)(height * arr[0].length), 0, arr[0].length - 1)];",
+          "rule": "Arr row index.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_block_state"
+          ]
+        },
+        "col": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        return arr[Mathf.clamp((int)(temp * arr.length), 0, arr[0].length - 1)][Mathf.clamp((int)(height * arr[0].length), 0, arr[0].length - 1)];",
+          "rule": "Arr column index.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_block_state"
+          ]
+        },
+        "height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        height *= 1.2f;",
+          "rule": "Scaled clamped height.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_block_state"
+          ]
+        },
+        "temp": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        float temp = Simplex.noise3d(seed, 8, 0.6, 1f/2f, position.x, position.y + 99f, position.z);",
+          "rule": "Temp noise value.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_block_state"
+          ]
+        },
+        "throws": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        return arr[Mathf.clamp((int)(temp * arr.length), 0, arr[0].length - 1)][Mathf.clamp((int)(height * arr[0].length), 0, arr[0].length - 1)];",
+          "rule": "Array index failure descriptor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_block_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/TantrosPlanetGenerator.java",
+          "java_expr": "        float height = rawHeight(position);",
+          "rule": "Descriptor ops.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_tantros_planet_generator_get_block_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TantrosPlanetGeneratorGetBlockProof",
+      "rule": "Source-backed TantrosPlanetGenerator.getBlock(Vec3) state."
+    },
+    "source_erekir_planet_generator_get_block_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state",
+      "source_slice": "N2806",
+      "keys": {
+        "seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        if(ice < 0.3 + Math.abs(Ridged.noise3d(seed + crystalSeed, px + 4f, py + 8f, pz + 1f, crystalOct, crystalScl)) * crystalMag){",
+          "rule": "Generator seed descriptor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "position": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        float px = position.x, py = position.y, pz = position.z;",
+          "rule": "Sample position.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "ice": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        float ice = rawTemp(position);",
+          "rule": "rawTemp callee result.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "raw_height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        float height = rawHeight(position);",
+          "rule": "rawHeight callee result.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "ridged_crystal": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        if(ice < 0.3 + Math.abs(Ridged.noise3d(seed + crystalSeed, px + 4f, py + 8f, pz + 1f, crystalOct, crystalScl)) * crystalMag){",
+          "rule": "Precomputed crystal ridged noise.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "ridged_ark": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        if(ice < redThresh - noArkThresh && Ridged.noise3d(seed + arkSeed, px + 2f, py + 8f, pz + 1f, arkOct, arkScl) > arkThresh){",
+          "rule": "Precomputed arkyic ridged noise.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "terrain": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        Block result = terrain[Mathf.clamp((int)(height * terrain.length), 0, terrain.length - 1)];",
+          "rule": "Terrain token array.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "crystal_seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        if(ice < 0.3 + Math.abs(Ridged.noise3d(seed + crystalSeed, px + 4f, py + 8f, pz + 1f, crystalOct, crystalScl)) * crystalMag){",
+          "rule": "crystalSeed static.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "crystal_oct": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        if(ice < 0.3 + Math.abs(Ridged.noise3d(seed + crystalSeed, px + 4f, py + 8f, pz + 1f, crystalOct, crystalScl)) * crystalMag){",
+          "rule": "crystalOct static.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "crystal_scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        if(ice < 0.3 + Math.abs(Ridged.noise3d(seed + crystalSeed, px + 4f, py + 8f, pz + 1f, crystalOct, crystalScl)) * crystalMag){",
+          "rule": "crystalScl static.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "crystal_mag": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        if(ice < 0.3 + Math.abs(Ridged.noise3d(seed + crystalSeed, px + 4f, py + 8f, pz + 1f, crystalOct, crystalScl)) * crystalMag){",
+          "rule": "crystalMag static.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "ark_seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        if(ice < redThresh - noArkThresh && Ridged.noise3d(seed + arkSeed, px + 2f, py + 8f, pz + 1f, arkOct, arkScl) > arkThresh){",
+          "rule": "arkSeed static.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "ark_oct": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        if(ice < redThresh - noArkThresh && Ridged.noise3d(seed + arkSeed, px + 2f, py + 8f, pz + 1f, arkOct, arkScl) > arkThresh){",
+          "rule": "arkOct static.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "ark_scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        if(ice < redThresh - noArkThresh && Ridged.noise3d(seed + arkSeed, px + 2f, py + 8f, pz + 1f, arkOct, arkScl) > arkThresh){",
+          "rule": "arkScl static.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "ark_thresh": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        if(ice < redThresh - noArkThresh && Ridged.noise3d(seed + arkSeed, px + 2f, py + 8f, pz + 1f, arkOct, arkScl) > arkThresh){",
+          "rule": "arkThresh static.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "red_thresh": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        if(ice > redThresh){",
+          "rule": "redThresh static.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "no_ark_thresh": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        if(ice < redThresh - noArkThresh && Ridged.noise3d(seed + arkSeed, px + 2f, py + 8f, pz + 1f, arkOct, arkScl) > arkThresh){",
+          "rule": "noArkThresh static.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorGetBlockProof",
+      "rule": "Source-backed ErekirPlanetGenerator.getBlock(Vec3) state."
+    },
+    "source_erekir_planet_generator_get_block_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state",
+      "source_slice": "N2806",
+      "keys": {
+        "block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "            result = Blocks.regolith;",
+          "rule": "Result block token.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        height *= 1.2f;",
+          "rule": "Scaled clamped height.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        Block result = terrain[Mathf.clamp((int)(height * terrain.length), 0, terrain.length - 1)];",
+          "rule": "Terrain index.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "ark_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        if(ice < redThresh - noArkThresh && Ridged.noise3d(seed + arkSeed, px + 2f, py + 8f, pz + 1f, arkOct, arkScl) > arkThresh){",
+          "rule": "Arkyic ridged leg evaluated.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        float ice = rawTemp(position);",
+          "rule": "Descriptor ops.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_planet_generator_get_block_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirPlanetGeneratorGetBlockProof",
+      "rule": "Source-backed ErekirPlanetGenerator.getBlock(Vec3) state."
     }
   },
   "version": 1
