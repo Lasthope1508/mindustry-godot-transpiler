@@ -146391,6 +146391,568 @@
       ],
       "runtime_proof": "/root/C08MapObjectivesUpdateProof",
       "rule": "Source-backed MapObjectives.update() state."
+    },
+    "SourceUniverseState.source_universe_update_state": {
+      "status": "active",
+      "source_slice": "N2811",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "source_method": "Universe.update()",
+      "params": [
+        {
+          "name": "net_client",
+          "type": "bool",
+          "schema": "source_universe_update_state_input.net_client"
+        },
+        {
+          "name": "delta",
+          "type": "float",
+          "schema": "source_universe_update_state_input.delta"
+        },
+        {
+          "name": "second_counter",
+          "type": "float",
+          "schema": "source_universe_update_state_input.second_counter"
+        },
+        {
+          "name": "turn_counter",
+          "type": "float",
+          "schema": "source_universe_update_state_input.turn_counter"
+        },
+        {
+          "name": "turn_duration",
+          "type": "float",
+          "schema": "source_universe_update_state_input.turn_duration"
+        },
+        {
+          "name": "seconds",
+          "type": "int",
+          "schema": "source_universe_update_state_input.seconds"
+        },
+        {
+          "name": "has_sector",
+          "type": "bool",
+          "schema": "source_universe_update_state_input.has_sector"
+        },
+        {
+          "name": "update_lighting",
+          "type": "bool",
+          "schema": "source_universe_update_state_input.update_lighting"
+        },
+        {
+          "name": "preset_present",
+          "type": "bool",
+          "schema": "source_universe_update_state_input.preset_present"
+        },
+        {
+          "name": "preset_no_lighting",
+          "type": "bool",
+          "schema": "source_universe_update_state_input.preset_no_lighting"
+        },
+        {
+          "name": "light",
+          "type": "float",
+          "schema": "source_universe_update_state_input.light"
+        },
+        {
+          "name": "light_src_from",
+          "type": "float",
+          "schema": "source_universe_update_state_input.light_src_from"
+        },
+        {
+          "name": "light_src_to",
+          "type": "float",
+          "schema": "source_universe_update_state_input.light_src_to"
+        },
+        {
+          "name": "light_dst_from",
+          "type": "float",
+          "schema": "source_universe_update_state_input.light_dst_from"
+        },
+        {
+          "name": "light_dst_to",
+          "type": "float",
+          "schema": "source_universe_update_state_input.light_dst_to"
+        },
+        {
+          "name": "ambient_a",
+          "type": "float",
+          "schema": "source_universe_update_state_input.ambient_a"
+        },
+        {
+          "name": "lighting",
+          "type": "bool",
+          "schema": "source_universe_update_state_input.lighting"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "second_counter",
+        "turn_counter",
+        "seconds",
+        "ops",
+        "ambient_a",
+        "lighting",
+        "lighting_applied",
+        "alpha"
+      ],
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof",
+      "rule": "Source-backed Universe.update() state."
+    },
+    "SourceSectorInfoState.source_sector_info_prepare_state": {
+      "status": "active",
+      "source_slice": "N2811",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.prepare(Sector)",
+      "params": [
+        {
+          "name": "entity_present",
+          "type": "bool",
+          "schema": "source_sector_info_prepare_state_input.entity_present"
+        },
+        {
+          "name": "entity_items",
+          "type": "Array",
+          "schema": "source_sector_info_prepare_state_input.entity_items"
+        },
+        {
+          "name": "entity_pos",
+          "type": "int",
+          "schema": "source_sector_info_prepare_state_input.entity_pos"
+        },
+        {
+          "name": "spawn_position",
+          "type": "int",
+          "schema": "source_sector_info_prepare_state_input.spawn_position"
+        },
+        {
+          "name": "wave_spacing",
+          "type": "float",
+          "schema": "source_sector_info_prepare_state_input.wave_spacing"
+        },
+        {
+          "name": "wave",
+          "type": "int",
+          "schema": "source_sector_info_prepare_state_input.wave"
+        },
+        {
+          "name": "win_wave",
+          "type": "int",
+          "schema": "source_sector_info_prepare_state_input.win_wave"
+        },
+        {
+          "name": "waves",
+          "type": "bool",
+          "schema": "source_sector_info_prepare_state_input.waves"
+        },
+        {
+          "name": "attack",
+          "type": "bool",
+          "schema": "source_sector_info_prepare_state_input.attack"
+        },
+        {
+          "name": "cores",
+          "type": "Array",
+          "schema": "source_sector_info_prepare_state_input.cores"
+        },
+        {
+          "name": "entity_storage_capacity",
+          "type": "int",
+          "schema": "source_sector_info_prepare_state_input.entity_storage_capacity"
+        },
+        {
+          "name": "spawn_count",
+          "type": "int",
+          "schema": "source_sector_info_prepare_state_input.spawn_count"
+        },
+        {
+          "name": "preset_name",
+          "type": "Variant",
+          "schema": "source_sector_info_prepare_state_input.preset_name"
+        },
+        {
+          "name": "world_width",
+          "type": "int",
+          "schema": "source_sector_info_prepare_state_input.world_width"
+        },
+        {
+          "name": "world_height",
+          "type": "int",
+          "schema": "source_sector_info_prepare_state_input.world_height"
+        },
+        {
+          "name": "buildings",
+          "type": "Array",
+          "schema": "source_sector_info_prepare_state_input.buildings"
+        },
+        {
+          "name": "unit_light_radii",
+          "type": "Array",
+          "schema": "source_sector_info_prepare_state_input.unit_light_radii"
+        },
+        {
+          "name": "production",
+          "type": "Array",
+          "schema": "source_sector_info_prepare_state_input.production"
+        },
+        {
+          "name": "raw_production",
+          "type": "Array",
+          "schema": "source_sector_info_prepare_state_input.raw_production"
+        },
+        {
+          "name": "pads",
+          "type": "Array",
+          "schema": "source_sector_info_prepare_state_input.pads"
+        },
+        {
+          "name": "export",
+          "type": "Array",
+          "schema": "source_sector_info_prepare_state_input.export"
+        },
+        {
+          "name": "generator_present",
+          "type": "bool",
+          "schema": "source_sector_info_prepare_state_input.generator_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "items",
+        "spawn_position",
+        "wave_spacing",
+        "wave",
+        "win_wave",
+        "waves",
+        "attack",
+        "has_core",
+        "best_core_type",
+        "storage_capacity",
+        "has_spawns",
+        "last_preset_name",
+        "last_width",
+        "last_height",
+        "light_coverage",
+        "production",
+        "raw_production",
+        "export",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof",
+      "rule": "Source-backed SectorInfo.prepare(Sector) state."
+    },
+    "SourceSectorInfoState.source_sector_info_update_state": {
+      "status": "active",
+      "source_slice": "N2811",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "source_method": "SectorInfo.update()",
+      "params": [
+        {
+          "name": "net_client",
+          "type": "bool",
+          "schema": "source_sector_info_update_state_input.net_client"
+        },
+        {
+          "name": "refresh",
+          "type": "bool",
+          "schema": "source_sector_info_update_state_input.refresh"
+        },
+        {
+          "name": "export",
+          "type": "Array",
+          "schema": "source_sector_info_update_state_input.export"
+        },
+        {
+          "name": "imports",
+          "type": "Array",
+          "schema": "source_sector_info_update_state_input.imports"
+        },
+        {
+          "name": "core_deltas",
+          "type": "Variant",
+          "schema": "source_sector_info_update_state_input.core_deltas"
+        },
+        {
+          "name": "production_deltas",
+          "type": "Variant",
+          "schema": "source_sector_info_update_state_input.production_deltas"
+        },
+        {
+          "name": "items_size",
+          "type": "int",
+          "schema": "source_sector_info_update_state_input.items_size"
+        },
+        {
+          "name": "production",
+          "type": "Array",
+          "schema": "source_sector_info_update_state_input.production"
+        },
+        {
+          "name": "raw_production",
+          "type": "Array",
+          "schema": "source_sector_info_update_state_input.raw_production"
+        },
+        {
+          "name": "import_rates",
+          "type": "Array",
+          "schema": "source_sector_info_update_state_input.import_rates"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "export",
+        "imports",
+        "production",
+        "raw_production",
+        "core_deltas",
+        "production_deltas",
+        "early_return"
+      ],
+      "tests": [
+        "test_c08_sector_info_update_registration",
+        "test_all_c08_sector_info_update_input_evidence_is_exact",
+        "test_sector_info_update_state",
+        "test_reference_graph_and_actual_c08_sector_info_update"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateProof",
+      "rule": "Source-backed SectorInfo.update() state."
+    },
+    "SourceSavesState.source_saves_update_state": {
+      "status": "active",
+      "source_slice": "N2811",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "source_method": "Saves.update()",
+      "params": [
+        {
+          "name": "current_present",
+          "type": "bool",
+          "schema": "source_saves_update_state_input.current_present"
+        },
+        {
+          "name": "is_game",
+          "type": "bool",
+          "schema": "source_saves_update_state_input.is_game"
+        },
+        {
+          "name": "is_paused",
+          "type": "bool",
+          "schema": "source_saves_update_state_input.is_paused"
+        },
+        {
+          "name": "has_dialog",
+          "type": "bool",
+          "schema": "source_saves_update_state_input.has_dialog"
+        },
+        {
+          "name": "last_timestamp",
+          "type": "int",
+          "schema": "source_saves_update_state_input.last_timestamp"
+        },
+        {
+          "name": "now_millis",
+          "type": "int",
+          "schema": "source_saves_update_state_input.now_millis"
+        },
+        {
+          "name": "total_playtime",
+          "type": "int",
+          "schema": "source_saves_update_state_input.total_playtime"
+        },
+        {
+          "name": "is_campaign",
+          "type": "bool",
+          "schema": "source_saves_update_state_input.is_campaign"
+        },
+        {
+          "name": "planet_stats_playtime",
+          "type": "int",
+          "schema": "source_saves_update_state_input.planet_stats_playtime"
+        },
+        {
+          "name": "game_over",
+          "type": "bool",
+          "schema": "source_saves_update_state_input.game_over"
+        },
+        {
+          "name": "is_autosave",
+          "type": "bool",
+          "schema": "source_saves_update_state_input.is_autosave"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_saves_update_state_input.time"
+        },
+        {
+          "name": "delta",
+          "type": "float",
+          "schema": "source_saves_update_state_input.delta"
+        },
+        {
+          "name": "save_interval",
+          "type": "int",
+          "schema": "source_saves_update_state_input.save_interval"
+        },
+        {
+          "name": "disable_save",
+          "type": "bool",
+          "schema": "source_saves_update_state_input.disable_save"
+        },
+        {
+          "name": "save_throws",
+          "type": "bool",
+          "schema": "source_saves_update_state_input.save_throws"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_saves_update_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "total_playtime",
+        "planet_stats_playtime",
+        "last_timestamp",
+        "time",
+        "saving",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof",
+      "rule": "Source-backed Saves.update() state."
+    },
+    "SourceSchematicState.source_schematics_load_state": {
+      "status": "active",
+      "source_slice": "N2811",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.load()",
+      "params": [
+        {
+          "name": "loadout_names",
+          "type": "Array",
+          "schema": "source_schematics_load_state_input.loadout_names"
+        },
+        {
+          "name": "directory_files",
+          "type": "Array",
+          "schema": "source_schematics_load_state_input.directory_files"
+        },
+        {
+          "name": "workshop_files",
+          "type": "Array",
+          "schema": "source_schematics_load_state_input.workshop_files"
+        },
+        {
+          "name": "mod_files",
+          "type": "Array",
+          "schema": "source_schematics_load_state_input.mod_files"
+        },
+        {
+          "name": "shadow_buffer_present",
+          "type": "bool",
+          "schema": "source_schematics_load_state_input.shadow_buffer_present"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_schematics_load_state_input.headless"
+        },
+        {
+          "name": "max_schematic_size",
+          "type": "int",
+          "schema": "source_schematics_load_state_input.max_schematic_size"
+        },
+        {
+          "name": "padding",
+          "type": "int",
+          "schema": "source_schematics_load_state_input.padding"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "all",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_schematics_load_registration",
+        "test_all_c08_schematics_load_input_evidence_is_exact",
+        "test_schematics_load_state",
+        "test_reference_graph_and_actual_c08_schematics_load"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadProof",
+      "rule": "Source-backed Schematics.load() state."
+    },
+    "SourceSchematicState.source_schematics_overwrite_state": {
+      "status": "active",
+      "source_slice": "N2811",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.overwrite(Schematic,Schematic)",
+      "params": [
+        {
+          "name": "target",
+          "type": "Dictionary",
+          "schema": "source_schematics_overwrite_state_input.target"
+        },
+        {
+          "name": "new_schematic",
+          "type": "Dictionary",
+          "schema": "source_schematics_overwrite_state_input.new_schematic"
+        },
+        {
+          "name": "has_preview",
+          "type": "bool",
+          "schema": "source_schematics_overwrite_state_input.has_preview"
+        },
+        {
+          "name": "loadouts",
+          "type": "Dictionary",
+          "schema": "source_schematics_overwrite_state_input.loadouts"
+        },
+        {
+          "name": "write_throws",
+          "type": "bool",
+          "schema": "source_schematics_overwrite_state_input.write_throws"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_schematics_overwrite_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "target",
+        "new_schematic",
+        "loadouts",
+        "ops",
+        "preview_removed"
+      ],
+      "tests": [
+        "test_c08_schematics_overwrite_registration",
+        "test_all_c08_schematics_overwrite_input_evidence_is_exact",
+        "test_schematics_overwrite_state",
+        "test_reference_graph_and_actual_c08_schematics_overwrite"
+      ],
+      "runtime_proof": "/root/C08SchematicsOverwriteProof",
+      "rule": "Source-backed Schematics.overwrite(Schematic,Schematic) state."
     }
   },
   "policy": {

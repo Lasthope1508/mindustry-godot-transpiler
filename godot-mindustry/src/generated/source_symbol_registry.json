@@ -321577,6 +321577,2054 @@
         "test_reference_graph_and_actual_c08_map_objectives_update"
       ],
       "runtime_proof": "/root/C08MapObjectivesUpdateProof"
+    },
+    "source_universe_update_state_input.net_client": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_input.net_client",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "    public void update(){",
+      "rule": "Precomputed descriptor for net_client.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_input.delta": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_input.delta",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "            secondCounter += Time.delta / 60f;",
+      "rule": "Precomputed descriptor for delta.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_input.second_counter": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_input.second_counter",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "            if(turnCounter >= turnDuration){",
+      "rule": "Precomputed descriptor for second_counter.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_input.turn_counter": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_input.turn_counter",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "                seconds += (int)secondCounter;",
+      "rule": "Precomputed descriptor for turn_counter.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_input.turn_duration": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_input.turn_duration",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "                if(seconds % 10 == 1){",
+      "rule": "Precomputed descriptor for turn_duration.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_input.seconds": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_input.seconds",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "            float alpha = Mathf.clamp(Mathf.map(light, planet.lightSrcFrom, planet.lightSrcTo, planet.lightDstFrom, planet.lightDstTo));",
+      "rule": "Precomputed descriptor for seconds.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_input.has_sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_input.has_sector",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "            state.rules.ambientLight.a = 1f - alpha;",
+      "rule": "Precomputed descriptor for has_sector.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_input.update_lighting": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_input.update_lighting",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "            state.rules.lighting = !Mathf.equal(alpha, 1f);",
+      "rule": "Precomputed descriptor for update_lighting.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_input.preset_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_input.preset_present",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "    public void update(){",
+      "rule": "Precomputed descriptor for preset_present.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_input.preset_no_lighting": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_input.preset_no_lighting",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "            secondCounter += Time.delta / 60f;",
+      "rule": "Precomputed descriptor for preset_no_lighting.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_input.light": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_input.light",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "            if(turnCounter >= turnDuration){",
+      "rule": "Precomputed descriptor for light.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_input.light_src_from": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_input.light_src_from",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "                seconds += (int)secondCounter;",
+      "rule": "Precomputed descriptor for light_src_from.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_input.light_src_to": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_input.light_src_to",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "                if(seconds % 10 == 1){",
+      "rule": "Precomputed descriptor for light_src_to.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_input.light_dst_from": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_input.light_dst_from",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "            float alpha = Mathf.clamp(Mathf.map(light, planet.lightSrcFrom, planet.lightSrcTo, planet.lightDstFrom, planet.lightDstTo));",
+      "rule": "Precomputed descriptor for light_dst_from.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_input.light_dst_to": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_input.light_dst_to",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "            state.rules.ambientLight.a = 1f - alpha;",
+      "rule": "Precomputed descriptor for light_dst_to.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_input.ambient_a": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_input.ambient_a",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "            state.rules.lighting = !Mathf.equal(alpha, 1f);",
+      "rule": "Precomputed descriptor for ambient_a.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_input.lighting": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_input.lighting",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "    public void update(){",
+      "rule": "Precomputed descriptor for lighting.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_result.second_counter": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_result.second_counter",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "    public void update(){",
+      "rule": "Precomputed descriptor for second_counter.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_result.turn_counter": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_result.turn_counter",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "            secondCounter += Time.delta / 60f;",
+      "rule": "Precomputed descriptor for turn_counter.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_result.seconds": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_result.seconds",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "            if(turnCounter >= turnDuration){",
+      "rule": "Precomputed descriptor for seconds.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_result.ops",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "                seconds += (int)secondCounter;",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_result.ambient_a": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_result.ambient_a",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "                if(seconds % 10 == 1){",
+      "rule": "Precomputed descriptor for ambient_a.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_result.lighting": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_result.lighting",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "            float alpha = Mathf.clamp(Mathf.map(light, planet.lightSrcFrom, planet.lightSrcTo, planet.lightDstFrom, planet.lightDstTo));",
+      "rule": "Precomputed descriptor for lighting.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_result.lighting_applied": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_result.lighting_applied",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "            state.rules.ambientLight.a = 1f - alpha;",
+      "rule": "Precomputed descriptor for lighting_applied.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_universe_update_state_result.alpha": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_update_state",
+      "godot_symbol": "source_universe_update_state_result.alpha",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.update()",
+      "java_expr": "            state.rules.lighting = !Mathf.equal(alpha, 1f);",
+      "rule": "Precomputed descriptor for alpha.",
+      "tests": [
+        "test_c08_universe_update_registration",
+        "test_all_c08_universe_update_input_evidence_is_exact",
+        "test_universe_update_state",
+        "test_reference_graph_and_actual_c08_universe_update"
+      ],
+      "runtime_proof": "/root/C08UniverseUpdateProof"
+    },
+    "source_sector_info_prepare_state_input.entity_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.entity_present",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "    public void prepare(Sector sector){",
+      "rule": "Precomputed descriptor for entity_present.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.entity_items": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.entity_items",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        items.clear();",
+      "rule": "Precomputed descriptor for entity_items.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.entity_pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.entity_pos",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "            if(spawnPosition == 0){",
+      "rule": "Precomputed descriptor for entity_pos.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.spawn_position": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.spawn_position",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        bestCoreType = !hasCore ? Blocks.air : state.rules.defaultTeam.cores().max(e -> e.block.size).block;",
+      "rule": "Precomputed descriptor for spawn_position.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.wave_spacing": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.wave_spacing",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        lightCoverage += state.rules.defaultTeam.data().units.sumf(u -> u.type.lightRadius/2f);",
+      "rule": "Precomputed descriptor for wave_spacing.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.wave",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        if(pads.size == 0 || !pads.contains(t -> t.efficiency > 0)){",
+      "rule": "Precomputed descriptor for wave.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.win_wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.win_wave",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        sector.saveInfo();",
+      "rule": "Precomputed descriptor for win_wave.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.waves": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.waves",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "            sector.planet.generator.beforeSaveWrite(sector);",
+      "rule": "Precomputed descriptor for waves.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.attack": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.attack",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "    public void prepare(Sector sector){",
+      "rule": "Precomputed descriptor for attack.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.cores": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.cores",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        items.clear();",
+      "rule": "Precomputed descriptor for cores.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.entity_storage_capacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.entity_storage_capacity",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "            if(spawnPosition == 0){",
+      "rule": "Precomputed descriptor for entity_storage_capacity.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.spawn_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.spawn_count",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        bestCoreType = !hasCore ? Blocks.air : state.rules.defaultTeam.cores().max(e -> e.block.size).block;",
+      "rule": "Precomputed descriptor for spawn_count.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.preset_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.preset_name",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        lightCoverage += state.rules.defaultTeam.data().units.sumf(u -> u.type.lightRadius/2f);",
+      "rule": "Precomputed descriptor for preset_name.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.world_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.world_width",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        if(pads.size == 0 || !pads.contains(t -> t.efficiency > 0)){",
+      "rule": "Precomputed descriptor for world_width.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.world_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.world_height",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        sector.saveInfo();",
+      "rule": "Precomputed descriptor for world_height.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.buildings": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.buildings",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "            sector.planet.generator.beforeSaveWrite(sector);",
+      "rule": "Precomputed descriptor for buildings.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.unit_light_radii": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.unit_light_radii",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "    public void prepare(Sector sector){",
+      "rule": "Precomputed descriptor for unit_light_radii.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.production": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.production",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        items.clear();",
+      "rule": "Precomputed descriptor for production.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.raw_production": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.raw_production",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "            if(spawnPosition == 0){",
+      "rule": "Precomputed descriptor for raw_production.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.pads": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.pads",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        bestCoreType = !hasCore ? Blocks.air : state.rules.defaultTeam.cores().max(e -> e.block.size).block;",
+      "rule": "Precomputed descriptor for pads.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.export": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.export",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        lightCoverage += state.rules.defaultTeam.data().units.sumf(u -> u.type.lightRadius/2f);",
+      "rule": "Precomputed descriptor for export.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_input.generator_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_input.generator_present",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        if(pads.size == 0 || !pads.contains(t -> t.efficiency > 0)){",
+      "rule": "Precomputed descriptor for generator_present.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_result.items": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_result.items",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "    public void prepare(Sector sector){",
+      "rule": "Precomputed descriptor for items.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_result.spawn_position": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_result.spawn_position",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        items.clear();",
+      "rule": "Precomputed descriptor for spawn_position.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_result.wave_spacing": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_result.wave_spacing",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "            if(spawnPosition == 0){",
+      "rule": "Precomputed descriptor for wave_spacing.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_result.wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_result.wave",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        bestCoreType = !hasCore ? Blocks.air : state.rules.defaultTeam.cores().max(e -> e.block.size).block;",
+      "rule": "Precomputed descriptor for wave.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_result.win_wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_result.win_wave",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        lightCoverage += state.rules.defaultTeam.data().units.sumf(u -> u.type.lightRadius/2f);",
+      "rule": "Precomputed descriptor for win_wave.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_result.waves": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_result.waves",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        if(pads.size == 0 || !pads.contains(t -> t.efficiency > 0)){",
+      "rule": "Precomputed descriptor for waves.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_result.attack": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_result.attack",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        sector.saveInfo();",
+      "rule": "Precomputed descriptor for attack.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_result.has_core": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_result.has_core",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "            sector.planet.generator.beforeSaveWrite(sector);",
+      "rule": "Precomputed descriptor for has_core.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_result.best_core_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_result.best_core_type",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "    public void prepare(Sector sector){",
+      "rule": "Precomputed descriptor for best_core_type.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_result.storage_capacity": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_result.storage_capacity",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        items.clear();",
+      "rule": "Precomputed descriptor for storage_capacity.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_result.has_spawns": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_result.has_spawns",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "            if(spawnPosition == 0){",
+      "rule": "Precomputed descriptor for has_spawns.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_result.last_preset_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_result.last_preset_name",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        bestCoreType = !hasCore ? Blocks.air : state.rules.defaultTeam.cores().max(e -> e.block.size).block;",
+      "rule": "Precomputed descriptor for last_preset_name.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_result.last_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_result.last_width",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        lightCoverage += state.rules.defaultTeam.data().units.sumf(u -> u.type.lightRadius/2f);",
+      "rule": "Precomputed descriptor for last_width.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_result.last_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_result.last_height",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        if(pads.size == 0 || !pads.contains(t -> t.efficiency > 0)){",
+      "rule": "Precomputed descriptor for last_height.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_result.light_coverage": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_result.light_coverage",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        sector.saveInfo();",
+      "rule": "Precomputed descriptor for light_coverage.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_result.production": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_result.production",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "            sector.planet.generator.beforeSaveWrite(sector);",
+      "rule": "Precomputed descriptor for production.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_result.raw_production": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_result.raw_production",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "    public void prepare(Sector sector){",
+      "rule": "Precomputed descriptor for raw_production.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_result.export": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_result.export",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "        items.clear();",
+      "rule": "Precomputed descriptor for export.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_prepare_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "godot_symbol": "source_sector_info_prepare_state_result.ops",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.prepare(Sector)",
+      "java_expr": "            if(spawnPosition == 0){",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_sector_info_prepare_registration",
+        "test_all_c08_sector_info_prepare_input_evidence_is_exact",
+        "test_sector_info_prepare_state",
+        "test_reference_graph_and_actual_c08_sector_info_prepare"
+      ],
+      "runtime_proof": "/root/C08SectorInfoPrepareProof"
+    },
+    "source_sector_info_update_state_input.net_client": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "godot_symbol": "source_sector_info_update_state_input.net_client",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.update()",
+      "java_expr": "    public void update(){",
+      "rule": "Precomputed descriptor for net_client.",
+      "tests": [
+        "test_c08_sector_info_update_registration",
+        "test_all_c08_sector_info_update_input_evidence_is_exact",
+        "test_sector_info_update_state",
+        "test_reference_graph_and_actual_c08_sector_info_update"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateProof"
+    },
+    "source_sector_info_update_state_input.refresh": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "godot_symbol": "source_sector_info_update_state_input.refresh",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.update()",
+      "java_expr": "        if(net.client()) return;",
+      "rule": "Precomputed descriptor for refresh.",
+      "tests": [
+        "test_c08_sector_info_update_registration",
+        "test_all_c08_sector_info_update_input_evidence_is_exact",
+        "test_sector_info_update_state",
+        "test_reference_graph_and_actual_c08_sector_info_update"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateProof"
+    },
+    "source_sector_info_update_state_input.export": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "godot_symbol": "source_sector_info_update_state_input.export",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.update()",
+      "java_expr": "        if(time.get(refreshPeriod)){",
+      "rule": "Precomputed descriptor for export.",
+      "tests": [
+        "test_c08_sector_info_update_registration",
+        "test_all_c08_sector_info_update_input_evidence_is_exact",
+        "test_sector_info_update_state",
+        "test_reference_graph_and_actual_c08_sector_info_update"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateProof"
+    },
+    "source_sector_info_update_state_input.imports": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "godot_symbol": "source_sector_info_update_state_input.imports",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.update()",
+      "java_expr": "            updateStats(export);",
+      "rule": "Precomputed descriptor for imports.",
+      "tests": [
+        "test_c08_sector_info_update_registration",
+        "test_all_c08_sector_info_update_input_evidence_is_exact",
+        "test_sector_info_update_state",
+        "test_reference_graph_and_actual_c08_sector_info_update"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateProof"
+    },
+    "source_sector_info_update_state_input.core_deltas": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "godot_symbol": "source_sector_info_update_state_input.core_deltas",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.update()",
+      "java_expr": "            if(coreDeltas == null) coreDeltas = new int[content.items().size];",
+      "rule": "Precomputed descriptor for core_deltas.",
+      "tests": [
+        "test_c08_sector_info_update_registration",
+        "test_all_c08_sector_info_update_input_evidence_is_exact",
+        "test_sector_info_update_state",
+        "test_reference_graph_and_actual_c08_sector_info_update"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateProof"
+    },
+    "source_sector_info_update_state_input.production_deltas": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "godot_symbol": "source_sector_info_update_state_input.production_deltas",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.update()",
+      "java_expr": "                production.get(item).mean = Math.min(production.get(item).mean, rawProduction.get(item).mean);",
+      "rule": "Precomputed descriptor for production_deltas.",
+      "tests": [
+        "test_c08_sector_info_update_registration",
+        "test_all_c08_sector_info_update_input_evidence_is_exact",
+        "test_sector_info_update_state",
+        "test_reference_graph_and_actual_c08_sector_info_update"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateProof"
+    },
+    "source_sector_info_update_state_input.items_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "godot_symbol": "source_sector_info_update_state_input.items_size",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.update()",
+      "java_expr": "            Arrays.fill(coreDeltas, 0);",
+      "rule": "Precomputed descriptor for items_size.",
+      "tests": [
+        "test_c08_sector_info_update_registration",
+        "test_all_c08_sector_info_update_input_evidence_is_exact",
+        "test_sector_info_update_state",
+        "test_reference_graph_and_actual_c08_sector_info_update"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateProof"
+    },
+    "source_sector_info_update_state_input.production": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "godot_symbol": "source_sector_info_update_state_input.production",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.update()",
+      "java_expr": "            Arrays.fill(productionDeltas, 0);",
+      "rule": "Precomputed descriptor for production.",
+      "tests": [
+        "test_c08_sector_info_update_registration",
+        "test_all_c08_sector_info_update_input_evidence_is_exact",
+        "test_sector_info_update_state",
+        "test_reference_graph_and_actual_c08_sector_info_update"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateProof"
+    },
+    "source_sector_info_update_state_input.raw_production": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "godot_symbol": "source_sector_info_update_state_input.raw_production",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.update()",
+      "java_expr": "    public void update(){",
+      "rule": "Precomputed descriptor for raw_production.",
+      "tests": [
+        "test_c08_sector_info_update_registration",
+        "test_all_c08_sector_info_update_input_evidence_is_exact",
+        "test_sector_info_update_state",
+        "test_reference_graph_and_actual_c08_sector_info_update"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateProof"
+    },
+    "source_sector_info_update_state_input.import_rates": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "godot_symbol": "source_sector_info_update_state_input.import_rates",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.update()",
+      "java_expr": "        if(net.client()) return;",
+      "rule": "Precomputed descriptor for import_rates.",
+      "tests": [
+        "test_c08_sector_info_update_registration",
+        "test_all_c08_sector_info_update_input_evidence_is_exact",
+        "test_sector_info_update_state",
+        "test_reference_graph_and_actual_c08_sector_info_update"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateProof"
+    },
+    "source_sector_info_update_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "godot_symbol": "source_sector_info_update_state_result.ops",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.update()",
+      "java_expr": "    public void update(){",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_sector_info_update_registration",
+        "test_all_c08_sector_info_update_input_evidence_is_exact",
+        "test_sector_info_update_state",
+        "test_reference_graph_and_actual_c08_sector_info_update"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateProof"
+    },
+    "source_sector_info_update_state_result.export": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "godot_symbol": "source_sector_info_update_state_result.export",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.update()",
+      "java_expr": "        if(net.client()) return;",
+      "rule": "Precomputed descriptor for export.",
+      "tests": [
+        "test_c08_sector_info_update_registration",
+        "test_all_c08_sector_info_update_input_evidence_is_exact",
+        "test_sector_info_update_state",
+        "test_reference_graph_and_actual_c08_sector_info_update"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateProof"
+    },
+    "source_sector_info_update_state_result.imports": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "godot_symbol": "source_sector_info_update_state_result.imports",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.update()",
+      "java_expr": "        if(time.get(refreshPeriod)){",
+      "rule": "Precomputed descriptor for imports.",
+      "tests": [
+        "test_c08_sector_info_update_registration",
+        "test_all_c08_sector_info_update_input_evidence_is_exact",
+        "test_sector_info_update_state",
+        "test_reference_graph_and_actual_c08_sector_info_update"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateProof"
+    },
+    "source_sector_info_update_state_result.production": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "godot_symbol": "source_sector_info_update_state_result.production",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.update()",
+      "java_expr": "            updateStats(export);",
+      "rule": "Precomputed descriptor for production.",
+      "tests": [
+        "test_c08_sector_info_update_registration",
+        "test_all_c08_sector_info_update_input_evidence_is_exact",
+        "test_sector_info_update_state",
+        "test_reference_graph_and_actual_c08_sector_info_update"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateProof"
+    },
+    "source_sector_info_update_state_result.raw_production": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "godot_symbol": "source_sector_info_update_state_result.raw_production",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.update()",
+      "java_expr": "            if(coreDeltas == null) coreDeltas = new int[content.items().size];",
+      "rule": "Precomputed descriptor for raw_production.",
+      "tests": [
+        "test_c08_sector_info_update_registration",
+        "test_all_c08_sector_info_update_input_evidence_is_exact",
+        "test_sector_info_update_state",
+        "test_reference_graph_and_actual_c08_sector_info_update"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateProof"
+    },
+    "source_sector_info_update_state_result.core_deltas": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "godot_symbol": "source_sector_info_update_state_result.core_deltas",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.update()",
+      "java_expr": "                production.get(item).mean = Math.min(production.get(item).mean, rawProduction.get(item).mean);",
+      "rule": "Precomputed descriptor for core_deltas.",
+      "tests": [
+        "test_c08_sector_info_update_registration",
+        "test_all_c08_sector_info_update_input_evidence_is_exact",
+        "test_sector_info_update_state",
+        "test_reference_graph_and_actual_c08_sector_info_update"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateProof"
+    },
+    "source_sector_info_update_state_result.production_deltas": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "godot_symbol": "source_sector_info_update_state_result.production_deltas",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.update()",
+      "java_expr": "            Arrays.fill(coreDeltas, 0);",
+      "rule": "Precomputed descriptor for production_deltas.",
+      "tests": [
+        "test_c08_sector_info_update_registration",
+        "test_all_c08_sector_info_update_input_evidence_is_exact",
+        "test_sector_info_update_state",
+        "test_reference_graph_and_actual_c08_sector_info_update"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateProof"
+    },
+    "source_sector_info_update_state_result.early_return": {
+      "status": "source-backed",
+      "godot_owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "godot_symbol": "source_sector_info_update_state_result.early_return",
+      "java_source": "core/src/mindustry/game/SectorInfo.java",
+      "java_method": "SectorInfo.update()",
+      "java_expr": "            Arrays.fill(productionDeltas, 0);",
+      "rule": "Precomputed descriptor for early_return.",
+      "tests": [
+        "test_c08_sector_info_update_registration",
+        "test_all_c08_sector_info_update_input_evidence_is_exact",
+        "test_sector_info_update_state",
+        "test_reference_graph_and_actual_c08_sector_info_update"
+      ],
+      "runtime_proof": "/root/C08SectorInfoUpdateProof"
+    },
+    "source_saves_update_state_input.current_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_input.current_present",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "    public void update(){",
+      "rule": "Precomputed descriptor for current_present.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_input.is_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_input.is_game",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "        && !(state.isPaused() && Core.scene.hasDialog())){",
+      "rule": "Precomputed descriptor for is_game.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_input.is_paused": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_input.is_paused",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "                long change = Time.timeSinceMillis(lastTimestamp);",
+      "rule": "Precomputed descriptor for is_paused.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_input.has_dialog": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_input.has_dialog",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "                    state.getPlanet().stats().playtime += change;",
+      "rule": "Precomputed descriptor for has_dialog.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_input.last_timestamp": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_input.last_timestamp",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "            if(time > Core.settings.getInt(\"saveinterval\") * 60 && !Vars.disableSave){",
+      "rule": "Precomputed descriptor for last_timestamp.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_input.now_millis": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_input.now_millis",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "                Time.runTask(3f, () -> saving = false);",
+      "rule": "Precomputed descriptor for now_millis.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_input.total_playtime": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_input.total_playtime",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "    public void update(){",
+      "rule": "Precomputed descriptor for total_playtime.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_input.is_campaign": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_input.is_campaign",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "        && !(state.isPaused() && Core.scene.hasDialog())){",
+      "rule": "Precomputed descriptor for is_campaign.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_input.planet_stats_playtime": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_input.planet_stats_playtime",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "                long change = Time.timeSinceMillis(lastTimestamp);",
+      "rule": "Precomputed descriptor for planet_stats_playtime.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_input.game_over": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_input.game_over",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "                    state.getPlanet().stats().playtime += change;",
+      "rule": "Precomputed descriptor for game_over.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_input.is_autosave": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_input.is_autosave",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "            if(time > Core.settings.getInt(\"saveinterval\") * 60 && !Vars.disableSave){",
+      "rule": "Precomputed descriptor for is_autosave.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_input.time",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "                Time.runTask(3f, () -> saving = false);",
+      "rule": "Precomputed descriptor for time.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_input.delta": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_input.delta",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "    public void update(){",
+      "rule": "Precomputed descriptor for delta.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_input.save_interval": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_input.save_interval",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "        && !(state.isPaused() && Core.scene.hasDialog())){",
+      "rule": "Precomputed descriptor for save_interval.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_input.disable_save": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_input.disable_save",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "                long change = Time.timeSinceMillis(lastTimestamp);",
+      "rule": "Precomputed descriptor for disable_save.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_input.save_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_input.save_throws",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "                    state.getPlanet().stats().playtime += change;",
+      "rule": "Precomputed descriptor for save_throws.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_input.error",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "            if(time > Core.settings.getInt(\"saveinterval\") * 60 && !Vars.disableSave){",
+      "rule": "Precomputed descriptor for error.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_result.total_playtime": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_result.total_playtime",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "    public void update(){",
+      "rule": "Precomputed descriptor for total_playtime.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_result.planet_stats_playtime": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_result.planet_stats_playtime",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "        && !(state.isPaused() && Core.scene.hasDialog())){",
+      "rule": "Precomputed descriptor for planet_stats_playtime.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_result.last_timestamp": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_result.last_timestamp",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "                long change = Time.timeSinceMillis(lastTimestamp);",
+      "rule": "Precomputed descriptor for last_timestamp.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_result.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_result.time",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "                    state.getPlanet().stats().playtime += change;",
+      "rule": "Precomputed descriptor for time.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_result.saving": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_result.saving",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "            if(time > Core.settings.getInt(\"saveinterval\") * 60 && !Vars.disableSave){",
+      "rule": "Precomputed descriptor for saving.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_saves_update_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSavesState.source_saves_update_state",
+      "godot_symbol": "source_saves_update_state_result.ops",
+      "java_source": "core/src/mindustry/game/Saves.java",
+      "java_method": "Saves.update()",
+      "java_expr": "                Time.runTask(3f, () -> saving = false);",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_saves_update_registration",
+        "test_all_c08_saves_update_input_evidence_is_exact",
+        "test_saves_update_state",
+        "test_reference_graph_and_actual_c08_saves_update"
+      ],
+      "runtime_proof": "/root/C08SavesUpdateProof"
+    },
+    "source_schematics_load_state_input.loadout_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_state",
+      "godot_symbol": "source_schematics_load_state_input.loadout_names",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.load()",
+      "java_expr": "    public void load(){",
+      "rule": "Precomputed descriptor for loadout_names.",
+      "tests": [
+        "test_c08_schematics_load_registration",
+        "test_all_c08_schematics_load_input_evidence_is_exact",
+        "test_schematics_load_state",
+        "test_reference_graph_and_actual_c08_schematics_load"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadProof"
+    },
+    "source_schematics_load_state_input.directory_files": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_state",
+      "godot_symbol": "source_schematics_load_state_input.directory_files",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.load()",
+      "java_expr": "        all.clear();",
+      "rule": "Precomputed descriptor for directory_files.",
+      "tests": [
+        "test_c08_schematics_load_registration",
+        "test_all_c08_schematics_load_input_evidence_is_exact",
+        "test_schematics_load_state",
+        "test_reference_graph_and_actual_c08_schematics_load"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadProof"
+    },
+    "source_schematics_load_state_input.workshop_files": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_state",
+      "godot_symbol": "source_schematics_load_state_input.workshop_files",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.load()",
+      "java_expr": "        loadLoadouts();",
+      "rule": "Precomputed descriptor for workshop_files.",
+      "tests": [
+        "test_c08_schematics_load_registration",
+        "test_all_c08_schematics_load_input_evidence_is_exact",
+        "test_schematics_load_state",
+        "test_reference_graph_and_actual_c08_schematics_load"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadProof"
+    },
+    "source_schematics_load_state_input.mod_files": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_state",
+      "godot_symbol": "source_schematics_load_state_input.mod_files",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.load()",
+      "java_expr": "            if(file.extEquals(schematicExtension)){",
+      "rule": "Precomputed descriptor for mod_files.",
+      "tests": [
+        "test_c08_schematics_load_registration",
+        "test_all_c08_schematics_load_input_evidence_is_exact",
+        "test_schematics_load_state",
+        "test_reference_graph_and_actual_c08_schematics_load"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadProof"
+    },
+    "source_schematics_load_state_input.shadow_buffer_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_state",
+      "godot_symbol": "source_schematics_load_state_input.shadow_buffer_present",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.load()",
+      "java_expr": "        platform.getWorkshopContent(Schematic.class).each(this::loadFile);",
+      "rule": "Precomputed descriptor for shadow_buffer_present.",
+      "tests": [
+        "test_c08_schematics_load_registration",
+        "test_all_c08_schematics_load_input_evidence_is_exact",
+        "test_schematics_load_state",
+        "test_reference_graph_and_actual_c08_schematics_load"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadProof"
+    },
+    "source_schematics_load_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_state",
+      "godot_symbol": "source_schematics_load_state_input.headless",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.load()",
+      "java_expr": "            Schematic s = loadFile(file);",
+      "rule": "Precomputed descriptor for headless.",
+      "tests": [
+        "test_c08_schematics_load_registration",
+        "test_all_c08_schematics_load_input_evidence_is_exact",
+        "test_schematics_load_state",
+        "test_reference_graph_and_actual_c08_schematics_load"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadProof"
+    },
+    "source_schematics_load_state_input.max_schematic_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_state",
+      "godot_symbol": "source_schematics_load_state_input.max_schematic_size",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.load()",
+      "java_expr": "        all.sort();",
+      "rule": "Precomputed descriptor for max_schematic_size.",
+      "tests": [
+        "test_c08_schematics_load_registration",
+        "test_all_c08_schematics_load_input_evidence_is_exact",
+        "test_schematics_load_state",
+        "test_reference_graph_and_actual_c08_schematics_load"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadProof"
+    },
+    "source_schematics_load_state_input.padding": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_state",
+      "godot_symbol": "source_schematics_load_state_input.padding",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.load()",
+      "java_expr": "            Core.app.post(() -> shadowBuffer = new FrameBuffer(maxSchematicSize + padding + 8, maxSchematicSize + padding + 8));",
+      "rule": "Precomputed descriptor for padding.",
+      "tests": [
+        "test_c08_schematics_load_registration",
+        "test_all_c08_schematics_load_input_evidence_is_exact",
+        "test_schematics_load_state",
+        "test_reference_graph_and_actual_c08_schematics_load"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadProof"
+    },
+    "source_schematics_load_state_result.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_state",
+      "godot_symbol": "source_schematics_load_state_result.all",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.load()",
+      "java_expr": "    public void load(){",
+      "rule": "Precomputed descriptor for all.",
+      "tests": [
+        "test_c08_schematics_load_registration",
+        "test_all_c08_schematics_load_input_evidence_is_exact",
+        "test_schematics_load_state",
+        "test_reference_graph_and_actual_c08_schematics_load"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadProof"
+    },
+    "source_schematics_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_load_state",
+      "godot_symbol": "source_schematics_load_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.load()",
+      "java_expr": "        all.clear();",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_schematics_load_registration",
+        "test_all_c08_schematics_load_input_evidence_is_exact",
+        "test_schematics_load_state",
+        "test_reference_graph_and_actual_c08_schematics_load"
+      ],
+      "runtime_proof": "/root/C08SchematicsLoadProof"
+    },
+    "source_schematics_overwrite_state_input.target": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_overwrite_state",
+      "godot_symbol": "source_schematics_overwrite_state_input.target",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.overwrite(Schematic,Schematic)",
+      "java_expr": "    public void overwrite(Schematic target, Schematic newSchematic){",
+      "rule": "Precomputed descriptor for target.",
+      "tests": [
+        "test_c08_schematics_overwrite_registration",
+        "test_all_c08_schematics_overwrite_input_evidence_is_exact",
+        "test_schematics_overwrite_state",
+        "test_reference_graph_and_actual_c08_schematics_overwrite"
+      ],
+      "runtime_proof": "/root/C08SchematicsOverwriteProof"
+    },
+    "source_schematics_overwrite_state_input.new_schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_overwrite_state",
+      "godot_symbol": "source_schematics_overwrite_state_input.new_schematic",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.overwrite(Schematic,Schematic)",
+      "java_expr": "            previews.get(target).dispose();",
+      "rule": "Precomputed descriptor for new_schematic.",
+      "tests": [
+        "test_c08_schematics_overwrite_registration",
+        "test_all_c08_schematics_overwrite_input_evidence_is_exact",
+        "test_schematics_overwrite_state",
+        "test_reference_graph_and_actual_c08_schematics_overwrite"
+      ],
+      "runtime_proof": "/root/C08SchematicsOverwriteProof"
+    },
+    "source_schematics_overwrite_state_input.has_preview": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_overwrite_state",
+      "godot_symbol": "source_schematics_overwrite_state_input.has_preview",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.overwrite(Schematic,Schematic)",
+      "java_expr": "        target.tiles.addAll(newSchematic.tiles);",
+      "rule": "Precomputed descriptor for has_preview.",
+      "tests": [
+        "test_c08_schematics_overwrite_registration",
+        "test_all_c08_schematics_overwrite_input_evidence_is_exact",
+        "test_schematics_overwrite_state",
+        "test_reference_graph_and_actual_c08_schematics_overwrite"
+      ],
+      "runtime_proof": "/root/C08SchematicsOverwriteProof"
+    },
+    "source_schematics_overwrite_state_input.loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_overwrite_state",
+      "godot_symbol": "source_schematics_overwrite_state_input.loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.overwrite(Schematic,Schematic)",
+      "java_expr": "        newSchematic.labels = target.labels;",
+      "rule": "Precomputed descriptor for loadouts.",
+      "tests": [
+        "test_c08_schematics_overwrite_registration",
+        "test_all_c08_schematics_overwrite_input_evidence_is_exact",
+        "test_schematics_overwrite_state",
+        "test_reference_graph_and_actual_c08_schematics_overwrite"
+      ],
+      "runtime_proof": "/root/C08SchematicsOverwriteProof"
+    },
+    "source_schematics_overwrite_state_input.write_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_overwrite_state",
+      "godot_symbol": "source_schematics_overwrite_state_input.write_throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.overwrite(Schematic,Schematic)",
+      "java_expr": "        newSchematic.tags.putAll(target.tags);",
+      "rule": "Precomputed descriptor for write_throws.",
+      "tests": [
+        "test_c08_schematics_overwrite_registration",
+        "test_all_c08_schematics_overwrite_input_evidence_is_exact",
+        "test_schematics_overwrite_state",
+        "test_reference_graph_and_actual_c08_schematics_overwrite"
+      ],
+      "runtime_proof": "/root/C08SchematicsOverwriteProof"
+    },
+    "source_schematics_overwrite_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_overwrite_state",
+      "godot_symbol": "source_schematics_overwrite_state_input.error",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.overwrite(Schematic,Schematic)",
+      "java_expr": "        loadouts.each((block, list) -> list.remove(target));",
+      "rule": "Precomputed descriptor for error.",
+      "tests": [
+        "test_c08_schematics_overwrite_registration",
+        "test_all_c08_schematics_overwrite_input_evidence_is_exact",
+        "test_schematics_overwrite_state",
+        "test_reference_graph_and_actual_c08_schematics_overwrite"
+      ],
+      "runtime_proof": "/root/C08SchematicsOverwriteProof"
+    },
+    "source_schematics_overwrite_state_result.target": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_overwrite_state",
+      "godot_symbol": "source_schematics_overwrite_state_result.target",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.overwrite(Schematic,Schematic)",
+      "java_expr": "    public void overwrite(Schematic target, Schematic newSchematic){",
+      "rule": "Precomputed descriptor for target.",
+      "tests": [
+        "test_c08_schematics_overwrite_registration",
+        "test_all_c08_schematics_overwrite_input_evidence_is_exact",
+        "test_schematics_overwrite_state",
+        "test_reference_graph_and_actual_c08_schematics_overwrite"
+      ],
+      "runtime_proof": "/root/C08SchematicsOverwriteProof"
+    },
+    "source_schematics_overwrite_state_result.new_schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_overwrite_state",
+      "godot_symbol": "source_schematics_overwrite_state_result.new_schematic",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.overwrite(Schematic,Schematic)",
+      "java_expr": "            previews.get(target).dispose();",
+      "rule": "Precomputed descriptor for new_schematic.",
+      "tests": [
+        "test_c08_schematics_overwrite_registration",
+        "test_all_c08_schematics_overwrite_input_evidence_is_exact",
+        "test_schematics_overwrite_state",
+        "test_reference_graph_and_actual_c08_schematics_overwrite"
+      ],
+      "runtime_proof": "/root/C08SchematicsOverwriteProof"
+    },
+    "source_schematics_overwrite_state_result.loadouts": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_overwrite_state",
+      "godot_symbol": "source_schematics_overwrite_state_result.loadouts",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.overwrite(Schematic,Schematic)",
+      "java_expr": "        target.tiles.addAll(newSchematic.tiles);",
+      "rule": "Precomputed descriptor for loadouts.",
+      "tests": [
+        "test_c08_schematics_overwrite_registration",
+        "test_all_c08_schematics_overwrite_input_evidence_is_exact",
+        "test_schematics_overwrite_state",
+        "test_reference_graph_and_actual_c08_schematics_overwrite"
+      ],
+      "runtime_proof": "/root/C08SchematicsOverwriteProof"
+    },
+    "source_schematics_overwrite_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_overwrite_state",
+      "godot_symbol": "source_schematics_overwrite_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.overwrite(Schematic,Schematic)",
+      "java_expr": "        newSchematic.labels = target.labels;",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_schematics_overwrite_registration",
+        "test_all_c08_schematics_overwrite_input_evidence_is_exact",
+        "test_schematics_overwrite_state",
+        "test_reference_graph_and_actual_c08_schematics_overwrite"
+      ],
+      "runtime_proof": "/root/C08SchematicsOverwriteProof"
+    },
+    "source_schematics_overwrite_state_result.preview_removed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_overwrite_state",
+      "godot_symbol": "source_schematics_overwrite_state_result.preview_removed",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.overwrite(Schematic,Schematic)",
+      "java_expr": "        newSchematic.tags.putAll(target.tags);",
+      "rule": "Precomputed descriptor for preview_removed.",
+      "tests": [
+        "test_c08_schematics_overwrite_registration",
+        "test_all_c08_schematics_overwrite_input_evidence_is_exact",
+        "test_schematics_overwrite_state",
+        "test_reference_graph_and_actual_c08_schematics_overwrite"
+      ],
+      "runtime_proof": "/root/C08SchematicsOverwriteProof"
     }
   },
   "version": 1

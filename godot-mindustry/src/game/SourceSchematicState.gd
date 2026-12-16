@@ -180,6 +180,48 @@ static func source_schematics_load_sync_state() -> Dictionary:
 	return {"ops": [["load"]]}
 
 
+# Schematics.load() (Schematics.java:80-106, N2811):
+# entity/file descriptor frame confirmed by main thread
+# 2026-12-16. Clear, loadouts, directory walk filtered
+# by extension, workshop files unfiltered, mod files
+# with mod assigned only on a non-null load, then sort
+# by schematic name and post the shadow buffer unless
+# headless or already present.
+static func source_schematics_load_state(loadout_names: Array, directory_files: Array, workshop_files: Array, mod_files: Array, shadow_buffer_present: bool, headless: bool, max_schematic_size: int, padding: int) -> Dictionary:
+	var ops: Array = [["clear"], ["load_loadouts"]]
+	var all: Array = []
+	for entry in directory_files:
+		if entry.get("ext_equals", false):
+			ops.append(["load_file", entry.get("file", "")])
+			if entry.get("schematic") != null:
+				all.append(entry.get("schematic"))
+	for entry in workshop_files:
+		ops.append(["load_file", entry.get("file", "")])
+		if entry.get("schematic") != null:
+			all.append(entry.get("schematic"))
+	for entry in mod_files:
+		ops.append(["load_file", entry.get("file", "")])
+		if entry.get("schematic") != null:
+			var schem: Dictionary = entry.get("schematic").duplicate()
+			schem["mod"] = entry.get("mod", "")
+			all.append(schem)
+			ops.append(["set_mod", schem.get("name", ""), entry.get("mod", "")])
+	ops.append(["sort"])
+	var sorted: Array = []
+	for schem in all:
+		var inserted := false
+		for i in range(sorted.size()):
+			if String(schem.get("tags", {}).get("name", "unknown")) < String(sorted[i].get("tags", {}).get("name", "unknown")):
+				sorted.insert(i, schem)
+				inserted = true
+				break
+		if not inserted:
+			sorted.append(schem)
+	if not shadow_buffer_present and not headless:
+		ops.append(["post_shadow_buffer", max_schematic_size + padding + 8])
+	return {"all": sorted, "ops": ops}
+
+
 # Schematics.loadLoadouts() (Schematics.java:108-110):
 #     private void loadLoadouts(){
 #         Seq.with(Loadouts.basicShard, Loadouts.basicFoundation, Loadouts.basicNucleus, Loadouts.basicBastion).each(s -> checkLoadout(s, false));
@@ -194,6 +236,47 @@ static func source_schematics_load_loadouts_state(defaults: Array, loadouts: Dic
 		current_loadouts = checked.get("loadouts")
 		current_defaults = checked.get("default_loadouts")
 	return {"loadouts": current_loadouts, "default_loadouts": current_defaults}
+
+
+# Schematics.overwrite(Schematic,Schematic)
+# (Schematics.java:112-136, N2811): entity/file
+# descriptor frame confirmed by main thread 2026-12-16.
+# Preview disposed only when present; target tiles and
+# size take the new schematic's, while labels, tags
+# (putAll, target wins) and file flow back into the new
+# schematic; loadout lists drop the first target entry;
+# write errors log the exact formatted message.
+static func source_schematics_overwrite_state(target: Dictionary, new_schematic: Dictionary, has_preview: bool, loadouts: Dictionary, write_throws: bool, error: String) -> Dictionary:
+	var ops: Array = []
+	var target_out: Dictionary = target.duplicate()
+	var new_out: Dictionary = new_schematic.duplicate()
+	if has_preview:
+		ops.append(["dispose_preview", target.get("name", "")])
+		ops.append(["remove_preview", target.get("name", "")])
+	target_out["tiles"] = new_schematic.get("tiles", []).duplicate()
+	target_out["width"] = new_schematic.get("width", 0)
+	target_out["height"] = new_schematic.get("height", 0)
+	new_out["labels"] = target.get("labels", []).duplicate()
+	var tags: Dictionary = new_schematic.get("tags", {}).duplicate()
+	for key in target.get("tags", {}):
+		tags[key] = target.get("tags", {})[key]
+	new_out["tags"] = tags
+	new_out["file"] = target.get("file", "")
+	var loadouts_out: Dictionary = {}
+	for block in loadouts:
+		var list: Array = loadouts[block].duplicate()
+		var idx := list.find(target.get("name", ""))
+		if idx >= 0:
+			list.remove_at(idx)
+		loadouts_out[block] = list
+	ops.append(["check_loadout", target.get("name", ""), true])
+	var new_name := String(tags.get("name", "unknown"))
+	ops.append(["write", new_name, target.get("file", "")])
+	if write_throws:
+		ops.append(["log_err", "Failed to overwrite schematic '" + new_name + "' (" + String(target.get("file", "")) + ")"])
+		ops.append(["log_err", error])
+		ops.append(["show_exception", error])
+	return {"target": target_out, "new_schematic": new_out, "loadouts": loadouts_out, "ops": ops, "preview_removed": has_preview}
 
 
 # Schematics.loadFile(Fi) (N2794,

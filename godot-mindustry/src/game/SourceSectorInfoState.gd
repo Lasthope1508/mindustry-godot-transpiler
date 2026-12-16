@@ -273,6 +273,132 @@ static func source_sector_info_write_state(attack: bool, win_wave: int, wave: in
 				entity_items.append({"item": entry["item"], "amount": clampi(amount, 0, storage_capacity)})
 	return {"attack": result_attack, "win_wave": result_win_wave, "state_wave": wave, "rules_waves": waves, "rules_wave_spacing": _sector_info_f32(wave_spacing), "rules_win_wave": result_win_wave, "rules_attack_mode": result_attack, "entity_present": entity_present, "entity_items": entity_items, "throws": false}
 
+# SectorInfo.prepare(Sector) (SectorInfo.java:199-256,
+# N2811): entity/file descriptor frame confirmed by main
+# thread 2026-12-16. Items clear before the entity check,
+# spawnPosition is set only while still 0, best core is
+# the max block size (air without a core), lightCoverage
+# sums emitting buildings plus unit radius/2, production
+# means cap at raw (missing raw inserted as a fresh 0
+# stat), export clears without an active launch pad,
+# saveInfo always runs, beforeSaveWrite only with a
+# generator.
+static func source_sector_info_prepare_state(entity_present: bool, entity_items: Array, entity_pos: int, spawn_position: int, wave_spacing: float, wave: int, win_wave: int, waves: bool, attack: bool, cores: Array, entity_storage_capacity: int, spawn_count: int, preset_name: Variant, world_width: int, world_height: int, buildings: Array, unit_light_radii: Array, production: Array, raw_production: Array, pads: Array, export: Array, generator_present: bool) -> Dictionary:
+	var items: Array = []
+	var spawn_pos := spawn_position
+	if entity_present:
+		for i in range(entity_items.size()):
+			items.append({"item": i, "amount": int(entity_items[i])})
+		if spawn_pos == 0:
+			spawn_pos = entity_pos
+	var has_core := entity_present
+	var best_core_type := "air"
+	if has_core:
+		var best_size := -2147483648
+		for core in cores:
+			if int(core.get("size", 0)) > best_size:
+				best_size = int(core.get("size", 0))
+				best_core_type = String(core.get("block", ""))
+	var light_coverage := 0.0
+	for build in buildings:
+		if build.get("emit_light", false):
+			light_coverage = _sector_info_f32(light_coverage + _sector_info_f32(float(build.get("light_radius", 0.0)) * float(build.get("efficiency", 0.0))))
+	for radius in unit_light_radii:
+		light_coverage = _sector_info_f32(light_coverage + _sector_info_f32(float(radius) / 2.0))
+	var raw_out: Array = []
+	for entry in raw_production:
+		raw_out.append({"item": entry.get("item"), "mean": float(entry.get("mean", 0.0))})
+	var prod_out: Array = []
+	for entry in production:
+		var item_id := int(entry.get("item", 0))
+		var raw_mean := 0.0
+		var found := false
+		for raw in raw_out:
+			if int(raw.get("item", -1)) == item_id:
+				raw_mean = float(raw.get("mean", 0.0))
+				found = true
+		if not found:
+			raw_out.append({"item": item_id, "mean": 0.0})
+		var mean := float(entry.get("mean", 0.0))
+		var capped := mean if is_nan(mean) or is_nan(raw_mean) else minf(mean, raw_mean)
+		prod_out.append({"item": item_id, "mean": capped})
+	var export_out: Array = export.duplicate()
+	var any_active_pad := false
+	for eff in pads:
+		if float(eff) > 0.0:
+			any_active_pad = true
+	if pads.is_empty() or not any_active_pad:
+		export_out = []
+	var ops: Array = [["save_info"]]
+	if generator_present:
+		ops.append(["before_save_write"])
+	return {"items": items, "spawn_position": spawn_pos, "wave_spacing": wave_spacing, "wave": wave, "win_wave": win_wave, "waves": waves, "attack": attack, "has_core": has_core, "best_core_type": best_core_type, "storage_capacity": entity_storage_capacity if entity_present else 0, "has_spawns": spawn_count > 0, "last_preset_name": preset_name, "last_width": world_width, "last_height": world_height, "light_coverage": light_coverage, "production": prod_out, "raw_production": raw_out, "export": export_out, "ops": ops}
+
+
+# SectorInfo.update() (SectorInfo.java:260-295, N2811):
+# entity/file descriptor frame confirmed by main thread
+# 2026-12-16. Net clients return immediately; on refresh
+# GD delegates the already-ported updateStats/updateDelta
+# siblings in Java order, allocates null delta arrays at
+# items size, caps production/export/imports means and
+# fills both delta arrays with 0 last.
+static func source_sector_info_update_state(net_client: bool, refresh: bool, export: Array, imports: Array, core_deltas: Variant, production_deltas: Variant, items_size: int, production: Array, raw_production: Array, import_rates: Array) -> Dictionary:
+	if net_client:
+		return {"ops": [], "export": export, "imports": imports, "production": production, "raw_production": raw_production, "core_deltas": core_deltas if core_deltas != null else [], "production_deltas": production_deltas if production_deltas != null else [], "early_return": true}
+	var ops: Array = []
+	var export_out: Array = export
+	var imports_out: Array = imports
+	var prod_out: Array = production
+	var raw_out: Array = raw_production
+	var core_out: Array = core_deltas.duplicate() if core_deltas != null else []
+	var prod_deltas_out: Array = production_deltas.duplicate() if production_deltas != null else []
+	if refresh:
+		ops.append(["update_stats", "export"])
+		export_out = source_sector_info_update_stats_state(export_out).get("stats")
+		ops.append(["update_stats", "imports"])
+		imports_out = source_sector_info_update_stats_state(imports_out).get("stats")
+		if core_deltas == null:
+			core_out = []
+			core_out.resize(items_size)
+			core_out.fill(0)
+		if production_deltas == null:
+			prod_deltas_out = []
+			prod_deltas_out.resize(items_size)
+			prod_deltas_out.fill(0)
+		for i in range(items_size):
+			ops.append(["update_delta", "production", i])
+			prod_out = source_sector_info_update_delta_state(i, prod_out, core_out).get("stats")
+			ops.append(["update_delta", "raw_production", i])
+			raw_out = source_sector_info_update_delta_state(i, raw_out, prod_deltas_out).get("stats")
+			var prod_mean := 0.0
+			var raw_mean := 0.0
+			for entry in prod_out:
+				if int(entry.get("item", -1)) == i:
+					prod_mean = float(entry.get("mean", 0.0))
+			for entry in raw_out:
+				if int(entry.get("item", -1)) == i:
+					raw_mean = float(entry.get("mean", 0.0))
+			prod_mean = prod_mean if is_nan(prod_mean) or is_nan(raw_mean) else minf(prod_mean, raw_mean)
+			for entry in prod_out:
+				if int(entry.get("item", -1)) == i:
+					entry["mean"] = prod_mean
+			for entry in export_out:
+				if int(entry.get("item", -1)) == i:
+					var cap := raw_mean + maxf(-prod_mean, 0.0)
+					var mean := float(entry.get("mean", 0.0))
+					entry["mean"] = mean if is_nan(mean) or is_nan(cap) else minf(mean, cap)
+			for entry in imports_out:
+				if int(entry.get("item", -1)) == i:
+					var rate := float(import_rates[i]) if i < import_rates.size() else 0.0
+					var mean := float(entry.get("mean", 0.0))
+					entry["mean"] = mean if is_nan(mean) or is_nan(rate) else minf(mean, rate)
+		ops.append(["fill", "core_deltas", 0])
+		core_out.fill(0)
+		ops.append(["fill", "production_deltas", 0])
+		prod_deltas_out.fill(0)
+	return {"ops": ops, "export": export_out, "imports": imports_out, "production": prod_out, "raw_production": raw_out, "core_deltas": core_out, "production_deltas": prod_deltas_out, "early_return": false}
+
+
 # SectorInfo.updateStats(ObjectMap) (SectorInfo.java:297-309):
 #     void updateStats(ObjectMap<Item, ExportStat> map){
 #         map.each((item, stat) -> {

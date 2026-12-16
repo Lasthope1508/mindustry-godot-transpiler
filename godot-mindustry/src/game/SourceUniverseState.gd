@@ -53,6 +53,48 @@ static func source_universe_update_planet_state(planet_name: String, parent_offs
 	return {"position": position, "ops": ops, "children_updated": children_updated}
 
 
+# Universe.update() (Universe.java:63-97, N2811):
+# entity/file descriptor frame confirmed by main thread
+# 2026-12-16. Time only advances when not a net client;
+# turnCounter resets to 0 (not modulo) at turnDuration,
+# seconds take the truncated secondCounter and save fires
+# when seconds % 10 == 1. Lighting alpha is the clamped
+# Mathf.map of sector light; ambient a = 1 - alpha and
+# lighting is off exactly when alpha equals 1 (eps 1e-6).
+static func source_universe_update_state(net_client: bool, delta: float, second_counter: float, turn_counter: float, turn_duration: float, seconds: int, has_sector: bool, update_lighting: bool, preset_present: bool, preset_no_lighting: bool, light: float, light_src_from: float, light_src_to: float, light_dst_from: float, light_dst_to: float, ambient_a: float, lighting: bool) -> Dictionary:
+	var ops: Array = []
+	var sc := second_counter
+	var tc := turn_counter
+	var secs := seconds
+	if not net_client:
+		sc = PackedFloat32Array([sc + delta / 60.0])[0]
+		tc = PackedFloat32Array([tc + delta])[0]
+		if tc >= turn_duration:
+			tc = 0.0
+			ops.append(["run_turn"])
+		if sc >= 1.0:
+			secs += int(sc)
+			sc = PackedFloat32Array([fmod(sc, 1.0)])[0]
+			if secs % 10 == 1:
+				ops.append(["save"])
+	var applied := false
+	var alpha: Variant = null
+	var out_a := ambient_a
+	var out_lighting := lighting
+	if has_sector and update_lighting and not (preset_present and preset_no_lighting):
+		applied = true
+		var mapped := light_dst_from + (light - light_src_from) * (light_dst_to - light_dst_from) / (light_src_to - light_src_from)
+		var clamped := mapped
+		if is_nan(mapped):
+			clamped = mapped
+		else:
+			clamped = maxf(minf(mapped, 1.0), 0.0)
+		alpha = PackedFloat32Array([clamped])[0]
+		out_a = PackedFloat32Array([1.0 - float(alpha)])[0]
+		out_lighting = absf(float(alpha) - 1.0) > 0.000001
+	return {"second_counter": sc, "turn_counter": tc, "seconds": secs, "ops": ops, "ambient_a": out_a, "lighting": out_lighting, "lighting_applied": applied, "alpha": alpha}
+
+
 # Universe.clearLoadoutInfo (Universe.java:99-106):
 # lastLoadout nulled, launch resources replaced with a
 # fresh empty seq, four settings keys removed as a

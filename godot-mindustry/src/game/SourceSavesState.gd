@@ -136,6 +136,43 @@ static func source_saves_get_current_state(current_id: Variant) -> Dictionary:
 	return {"current": current_id}
 
 
+# Saves.update() (Saves.java:204-235, N2811):
+# entity/file descriptor frame confirmed by main thread
+# 2026-12-16. Playtime accumulates only with a current
+# slot in game and not paused-with-dialog; the campaign
+# planet stats playtime is a callee-result increment,
+# the F3 stats body is not ported. Autosave time resets
+# only inside the save branch (disableSave keeps it
+# growing) or when the autosave gate is off; a throwing
+# save still logs, schedules saving=false and resets.
+static func source_saves_update_state(current_present: bool, is_game: bool, is_paused: bool, has_dialog: bool, last_timestamp: int, now_millis: int, total_playtime: int, is_campaign: bool, planet_stats_playtime: int, game_over: bool, is_autosave: bool, time: float, delta: float, save_interval: int, disable_save: bool, save_throws: bool, error: String) -> Dictionary:
+	var ops: Array = []
+	var total := total_playtime
+	var stats_playtime := planet_stats_playtime
+	var last_ts := last_timestamp
+	if current_present and is_game and not (is_paused and has_dialog):
+		if last_ts != 0:
+			var change := now_millis - last_ts
+			total += change
+			if is_campaign:
+				stats_playtime += change
+		last_ts = now_millis
+	var out_time := time
+	var saving := false
+	if is_game and not game_over and current_present and is_autosave:
+		out_time = PackedFloat32Array([out_time + delta])[0]
+		if out_time > float(save_interval * 60) and not disable_save:
+			saving = true
+			ops.append(["save"])
+			if save_throws:
+				ops.append(["log_err", error])
+			ops.append(["run_task_saving_false", 3.0])
+			out_time = 0.0
+	else:
+		out_time = 0.0
+	return {"total_playtime": total, "planet_stats_playtime": stats_playtime, "last_timestamp": last_ts, "time": out_time, "saving": saving, "ops": ops}
+
+
 # Saves.getTotalPlaytime() (Saves.java.java:237-239):
 #     public long getTotalPlaytime(){
 #         return totalPlaytime;

@@ -371706,6 +371706,1394 @@
       },
       "runtime_proof": "/root/C08MapObjectivesUpdateProof",
       "rule": "Source-backed MapObjectives.update() state."
+    },
+    "source_universe_update_state_input": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_update_state",
+      "source_slice": "N2811",
+      "keys": {
+        "net_client": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "    public void update(){",
+          "rule": "Precomputed descriptor for net_client.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "delta": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            secondCounter += Time.delta / 60f;",
+          "rule": "Precomputed descriptor for delta.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "second_counter": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            if(turnCounter >= turnDuration){",
+          "rule": "Precomputed descriptor for second_counter.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "turn_counter": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "                seconds += (int)secondCounter;",
+          "rule": "Precomputed descriptor for turn_counter.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "turn_duration": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "                if(seconds % 10 == 1){",
+          "rule": "Precomputed descriptor for turn_duration.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "seconds": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            float alpha = Mathf.clamp(Mathf.map(light, planet.lightSrcFrom, planet.lightSrcTo, planet.lightDstFrom, planet.lightDstTo));",
+          "rule": "Precomputed descriptor for seconds.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "has_sector": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            state.rules.ambientLight.a = 1f - alpha;",
+          "rule": "Precomputed descriptor for has_sector.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "update_lighting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            state.rules.lighting = !Mathf.equal(alpha, 1f);",
+          "rule": "Precomputed descriptor for update_lighting.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "preset_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "    public void update(){",
+          "rule": "Precomputed descriptor for preset_present.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "preset_no_lighting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            secondCounter += Time.delta / 60f;",
+          "rule": "Precomputed descriptor for preset_no_lighting.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "light": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            if(turnCounter >= turnDuration){",
+          "rule": "Precomputed descriptor for light.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "light_src_from": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "                seconds += (int)secondCounter;",
+          "rule": "Precomputed descriptor for light_src_from.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "light_src_to": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "                if(seconds % 10 == 1){",
+          "rule": "Precomputed descriptor for light_src_to.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "light_dst_from": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            float alpha = Mathf.clamp(Mathf.map(light, planet.lightSrcFrom, planet.lightSrcTo, planet.lightDstFrom, planet.lightDstTo));",
+          "rule": "Precomputed descriptor for light_dst_from.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "light_dst_to": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            state.rules.ambientLight.a = 1f - alpha;",
+          "rule": "Precomputed descriptor for light_dst_to.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "ambient_a": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            state.rules.lighting = !Mathf.equal(alpha, 1f);",
+          "rule": "Precomputed descriptor for ambient_a.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "lighting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "    public void update(){",
+          "rule": "Precomputed descriptor for lighting.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseUpdateProof",
+      "rule": "Source-backed Universe.update() state."
+    },
+    "source_universe_update_state_result": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_update_state",
+      "source_slice": "N2811",
+      "keys": {
+        "second_counter": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "    public void update(){",
+          "rule": "Precomputed descriptor for second_counter.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "turn_counter": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            secondCounter += Time.delta / 60f;",
+          "rule": "Precomputed descriptor for turn_counter.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "seconds": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            if(turnCounter >= turnDuration){",
+          "rule": "Precomputed descriptor for seconds.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "                seconds += (int)secondCounter;",
+          "rule": "Precomputed descriptor for ops.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "ambient_a": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "                if(seconds % 10 == 1){",
+          "rule": "Precomputed descriptor for ambient_a.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "lighting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            float alpha = Mathf.clamp(Mathf.map(light, planet.lightSrcFrom, planet.lightSrcTo, planet.lightDstFrom, planet.lightDstTo));",
+          "rule": "Precomputed descriptor for lighting.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "lighting_applied": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            state.rules.ambientLight.a = 1f - alpha;",
+          "rule": "Precomputed descriptor for lighting_applied.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        },
+        "alpha": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            state.rules.lighting = !Mathf.equal(alpha, 1f);",
+          "rule": "Precomputed descriptor for alpha.",
+          "used_by": [
+            "SourceUniverseState.source_universe_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseUpdateProof",
+      "rule": "Source-backed Universe.update() state."
+    },
+    "source_sector_info_prepare_state_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "source_slice": "N2811",
+      "keys": {
+        "entity_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public void prepare(Sector sector){",
+          "rule": "Precomputed descriptor for entity_present.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "entity_items": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        items.clear();",
+          "rule": "Precomputed descriptor for entity_items.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "entity_pos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            if(spawnPosition == 0){",
+          "rule": "Precomputed descriptor for entity_pos.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "spawn_position": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        bestCoreType = !hasCore ? Blocks.air : state.rules.defaultTeam.cores().max(e -> e.block.size).block;",
+          "rule": "Precomputed descriptor for spawn_position.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "wave_spacing": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        lightCoverage += state.rules.defaultTeam.data().units.sumf(u -> u.type.lightRadius/2f);",
+          "rule": "Precomputed descriptor for wave_spacing.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        if(pads.size == 0 || !pads.contains(t -> t.efficiency > 0)){",
+          "rule": "Precomputed descriptor for wave.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "win_wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        sector.saveInfo();",
+          "rule": "Precomputed descriptor for win_wave.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "waves": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            sector.planet.generator.beforeSaveWrite(sector);",
+          "rule": "Precomputed descriptor for waves.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "attack": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public void prepare(Sector sector){",
+          "rule": "Precomputed descriptor for attack.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "cores": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        items.clear();",
+          "rule": "Precomputed descriptor for cores.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "entity_storage_capacity": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            if(spawnPosition == 0){",
+          "rule": "Precomputed descriptor for entity_storage_capacity.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "spawn_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        bestCoreType = !hasCore ? Blocks.air : state.rules.defaultTeam.cores().max(e -> e.block.size).block;",
+          "rule": "Precomputed descriptor for spawn_count.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "preset_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        lightCoverage += state.rules.defaultTeam.data().units.sumf(u -> u.type.lightRadius/2f);",
+          "rule": "Precomputed descriptor for preset_name.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "world_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        if(pads.size == 0 || !pads.contains(t -> t.efficiency > 0)){",
+          "rule": "Precomputed descriptor for world_width.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "world_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        sector.saveInfo();",
+          "rule": "Precomputed descriptor for world_height.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "buildings": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            sector.planet.generator.beforeSaveWrite(sector);",
+          "rule": "Precomputed descriptor for buildings.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "unit_light_radii": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public void prepare(Sector sector){",
+          "rule": "Precomputed descriptor for unit_light_radii.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "production": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        items.clear();",
+          "rule": "Precomputed descriptor for production.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "raw_production": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            if(spawnPosition == 0){",
+          "rule": "Precomputed descriptor for raw_production.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "pads": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        bestCoreType = !hasCore ? Blocks.air : state.rules.defaultTeam.cores().max(e -> e.block.size).block;",
+          "rule": "Precomputed descriptor for pads.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "export": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        lightCoverage += state.rules.defaultTeam.data().units.sumf(u -> u.type.lightRadius/2f);",
+          "rule": "Precomputed descriptor for export.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "generator_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        if(pads.size == 0 || !pads.contains(t -> t.efficiency > 0)){",
+          "rule": "Precomputed descriptor for generator_present.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoPrepareProof",
+      "rule": "Source-backed SectorInfo.prepare(Sector) state."
+    },
+    "source_sector_info_prepare_state_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_prepare_state",
+      "source_slice": "N2811",
+      "keys": {
+        "items": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public void prepare(Sector sector){",
+          "rule": "Precomputed descriptor for items.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "spawn_position": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        items.clear();",
+          "rule": "Precomputed descriptor for spawn_position.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "wave_spacing": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            if(spawnPosition == 0){",
+          "rule": "Precomputed descriptor for wave_spacing.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        bestCoreType = !hasCore ? Blocks.air : state.rules.defaultTeam.cores().max(e -> e.block.size).block;",
+          "rule": "Precomputed descriptor for wave.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "win_wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        lightCoverage += state.rules.defaultTeam.data().units.sumf(u -> u.type.lightRadius/2f);",
+          "rule": "Precomputed descriptor for win_wave.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "waves": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        if(pads.size == 0 || !pads.contains(t -> t.efficiency > 0)){",
+          "rule": "Precomputed descriptor for waves.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "attack": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        sector.saveInfo();",
+          "rule": "Precomputed descriptor for attack.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "has_core": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            sector.planet.generator.beforeSaveWrite(sector);",
+          "rule": "Precomputed descriptor for has_core.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "best_core_type": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public void prepare(Sector sector){",
+          "rule": "Precomputed descriptor for best_core_type.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "storage_capacity": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        items.clear();",
+          "rule": "Precomputed descriptor for storage_capacity.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "has_spawns": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            if(spawnPosition == 0){",
+          "rule": "Precomputed descriptor for has_spawns.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "last_preset_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        bestCoreType = !hasCore ? Blocks.air : state.rules.defaultTeam.cores().max(e -> e.block.size).block;",
+          "rule": "Precomputed descriptor for last_preset_name.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "last_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        lightCoverage += state.rules.defaultTeam.data().units.sumf(u -> u.type.lightRadius/2f);",
+          "rule": "Precomputed descriptor for last_width.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "last_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        if(pads.size == 0 || !pads.contains(t -> t.efficiency > 0)){",
+          "rule": "Precomputed descriptor for last_height.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "light_coverage": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        sector.saveInfo();",
+          "rule": "Precomputed descriptor for light_coverage.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "production": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            sector.planet.generator.beforeSaveWrite(sector);",
+          "rule": "Precomputed descriptor for production.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "raw_production": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public void prepare(Sector sector){",
+          "rule": "Precomputed descriptor for raw_production.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "export": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        items.clear();",
+          "rule": "Precomputed descriptor for export.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            if(spawnPosition == 0){",
+          "rule": "Precomputed descriptor for ops.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_prepare_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoPrepareProof",
+      "rule": "Source-backed SectorInfo.prepare(Sector) state."
+    },
+    "source_sector_info_update_state_input": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "source_slice": "N2811",
+      "keys": {
+        "net_client": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public void update(){",
+          "rule": "Precomputed descriptor for net_client.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_state"
+          ]
+        },
+        "refresh": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        if(net.client()) return;",
+          "rule": "Precomputed descriptor for refresh.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_state"
+          ]
+        },
+        "export": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        if(time.get(refreshPeriod)){",
+          "rule": "Precomputed descriptor for export.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_state"
+          ]
+        },
+        "imports": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            updateStats(export);",
+          "rule": "Precomputed descriptor for imports.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_state"
+          ]
+        },
+        "core_deltas": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            if(coreDeltas == null) coreDeltas = new int[content.items().size];",
+          "rule": "Precomputed descriptor for core_deltas.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_state"
+          ]
+        },
+        "production_deltas": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "                production.get(item).mean = Math.min(production.get(item).mean, rawProduction.get(item).mean);",
+          "rule": "Precomputed descriptor for production_deltas.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_state"
+          ]
+        },
+        "items_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            Arrays.fill(coreDeltas, 0);",
+          "rule": "Precomputed descriptor for items_size.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_state"
+          ]
+        },
+        "production": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            Arrays.fill(productionDeltas, 0);",
+          "rule": "Precomputed descriptor for production.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_state"
+          ]
+        },
+        "raw_production": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public void update(){",
+          "rule": "Precomputed descriptor for raw_production.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_state"
+          ]
+        },
+        "import_rates": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        if(net.client()) return;",
+          "rule": "Precomputed descriptor for import_rates.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoUpdateProof",
+      "rule": "Source-backed SectorInfo.update() state."
+    },
+    "source_sector_info_update_state_result": {
+      "status": "active",
+      "owner": "SourceSectorInfoState.source_sector_info_update_state",
+      "source_slice": "N2811",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "    public void update(){",
+          "rule": "Precomputed descriptor for ops.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_state"
+          ]
+        },
+        "export": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        if(net.client()) return;",
+          "rule": "Precomputed descriptor for export.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_state"
+          ]
+        },
+        "imports": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "        if(time.get(refreshPeriod)){",
+          "rule": "Precomputed descriptor for imports.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_state"
+          ]
+        },
+        "production": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            updateStats(export);",
+          "rule": "Precomputed descriptor for production.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_state"
+          ]
+        },
+        "raw_production": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            if(coreDeltas == null) coreDeltas = new int[content.items().size];",
+          "rule": "Precomputed descriptor for raw_production.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_state"
+          ]
+        },
+        "core_deltas": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "                production.get(item).mean = Math.min(production.get(item).mean, rawProduction.get(item).mean);",
+          "rule": "Precomputed descriptor for core_deltas.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_state"
+          ]
+        },
+        "production_deltas": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            Arrays.fill(coreDeltas, 0);",
+          "rule": "Precomputed descriptor for production_deltas.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_state"
+          ]
+        },
+        "early_return": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SectorInfo.java",
+          "java_expr": "            Arrays.fill(productionDeltas, 0);",
+          "rule": "Precomputed descriptor for early_return.",
+          "used_by": [
+            "SourceSectorInfoState.source_sector_info_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorInfoUpdateProof",
+      "rule": "Source-backed SectorInfo.update() state."
+    },
+    "source_saves_update_state_input": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_update_state",
+      "source_slice": "N2811",
+      "keys": {
+        "current_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "    public void update(){",
+          "rule": "Precomputed descriptor for current_present.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "is_game": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        && !(state.isPaused() && Core.scene.hasDialog())){",
+          "rule": "Precomputed descriptor for is_game.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "is_paused": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                long change = Time.timeSinceMillis(lastTimestamp);",
+          "rule": "Precomputed descriptor for is_paused.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "has_dialog": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                    state.getPlanet().stats().playtime += change;",
+          "rule": "Precomputed descriptor for has_dialog.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "last_timestamp": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            if(time > Core.settings.getInt(\"saveinterval\") * 60 && !Vars.disableSave){",
+          "rule": "Precomputed descriptor for last_timestamp.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "now_millis": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                Time.runTask(3f, () -> saving = false);",
+          "rule": "Precomputed descriptor for now_millis.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "total_playtime": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "    public void update(){",
+          "rule": "Precomputed descriptor for total_playtime.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "is_campaign": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        && !(state.isPaused() && Core.scene.hasDialog())){",
+          "rule": "Precomputed descriptor for is_campaign.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "planet_stats_playtime": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                long change = Time.timeSinceMillis(lastTimestamp);",
+          "rule": "Precomputed descriptor for planet_stats_playtime.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "game_over": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                    state.getPlanet().stats().playtime += change;",
+          "rule": "Precomputed descriptor for game_over.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "is_autosave": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            if(time > Core.settings.getInt(\"saveinterval\") * 60 && !Vars.disableSave){",
+          "rule": "Precomputed descriptor for is_autosave.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                Time.runTask(3f, () -> saving = false);",
+          "rule": "Precomputed descriptor for time.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "delta": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "    public void update(){",
+          "rule": "Precomputed descriptor for delta.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "save_interval": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        && !(state.isPaused() && Core.scene.hasDialog())){",
+          "rule": "Precomputed descriptor for save_interval.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "disable_save": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                long change = Time.timeSinceMillis(lastTimestamp);",
+          "rule": "Precomputed descriptor for disable_save.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "save_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                    state.getPlanet().stats().playtime += change;",
+          "rule": "Precomputed descriptor for save_throws.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            if(time > Core.settings.getInt(\"saveinterval\") * 60 && !Vars.disableSave){",
+          "rule": "Precomputed descriptor for error.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesUpdateProof",
+      "rule": "Source-backed Saves.update() state."
+    },
+    "source_saves_update_state_result": {
+      "status": "active",
+      "owner": "SourceSavesState.source_saves_update_state",
+      "source_slice": "N2811",
+      "keys": {
+        "total_playtime": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "    public void update(){",
+          "rule": "Precomputed descriptor for total_playtime.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "planet_stats_playtime": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "        && !(state.isPaused() && Core.scene.hasDialog())){",
+          "rule": "Precomputed descriptor for planet_stats_playtime.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "last_timestamp": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                long change = Time.timeSinceMillis(lastTimestamp);",
+          "rule": "Precomputed descriptor for last_timestamp.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                    state.getPlanet().stats().playtime += change;",
+          "rule": "Precomputed descriptor for time.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "saving": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "            if(time > Core.settings.getInt(\"saveinterval\") * 60 && !Vars.disableSave){",
+          "rule": "Precomputed descriptor for saving.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Saves.java",
+          "java_expr": "                Time.runTask(3f, () -> saving = false);",
+          "rule": "Precomputed descriptor for ops.",
+          "used_by": [
+            "SourceSavesState.source_saves_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SavesUpdateProof",
+      "rule": "Source-backed Saves.update() state."
+    },
+    "source_schematics_load_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_load_state",
+      "source_slice": "N2811",
+      "keys": {
+        "loadout_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public void load(){",
+          "rule": "Precomputed descriptor for loadout_names.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_state"
+          ]
+        },
+        "directory_files": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        all.clear();",
+          "rule": "Precomputed descriptor for directory_files.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_state"
+          ]
+        },
+        "workshop_files": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        loadLoadouts();",
+          "rule": "Precomputed descriptor for workshop_files.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_state"
+          ]
+        },
+        "mod_files": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            if(file.extEquals(schematicExtension)){",
+          "rule": "Precomputed descriptor for mod_files.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_state"
+          ]
+        },
+        "shadow_buffer_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        platform.getWorkshopContent(Schematic.class).each(this::loadFile);",
+          "rule": "Precomputed descriptor for shadow_buffer_present.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            Schematic s = loadFile(file);",
+          "rule": "Precomputed descriptor for headless.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_state"
+          ]
+        },
+        "max_schematic_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        all.sort();",
+          "rule": "Precomputed descriptor for max_schematic_size.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_state"
+          ]
+        },
+        "padding": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            Core.app.post(() -> shadowBuffer = new FrameBuffer(maxSchematicSize + padding + 8, maxSchematicSize + padding + 8));",
+          "rule": "Precomputed descriptor for padding.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsLoadProof",
+      "rule": "Source-backed Schematics.load() state."
+    },
+    "source_schematics_load_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_load_state",
+      "source_slice": "N2811",
+      "keys": {
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public void load(){",
+          "rule": "Precomputed descriptor for all.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        all.clear();",
+          "rule": "Precomputed descriptor for ops.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsLoadProof",
+      "rule": "Source-backed Schematics.load() state."
+    },
+    "source_schematics_overwrite_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_overwrite_state",
+      "source_slice": "N2811",
+      "keys": {
+        "target": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public void overwrite(Schematic target, Schematic newSchematic){",
+          "rule": "Precomputed descriptor for target.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_overwrite_state"
+          ]
+        },
+        "new_schematic": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            previews.get(target).dispose();",
+          "rule": "Precomputed descriptor for new_schematic.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_overwrite_state"
+          ]
+        },
+        "has_preview": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        target.tiles.addAll(newSchematic.tiles);",
+          "rule": "Precomputed descriptor for has_preview.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_overwrite_state"
+          ]
+        },
+        "loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        newSchematic.labels = target.labels;",
+          "rule": "Precomputed descriptor for loadouts.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_overwrite_state"
+          ]
+        },
+        "write_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        newSchematic.tags.putAll(target.tags);",
+          "rule": "Precomputed descriptor for write_throws.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_overwrite_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        loadouts.each((block, list) -> list.remove(target));",
+          "rule": "Precomputed descriptor for error.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_overwrite_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsOverwriteProof",
+      "rule": "Source-backed Schematics.overwrite(Schematic,Schematic) state."
+    },
+    "source_schematics_overwrite_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_overwrite_state",
+      "source_slice": "N2811",
+      "keys": {
+        "target": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public void overwrite(Schematic target, Schematic newSchematic){",
+          "rule": "Precomputed descriptor for target.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_overwrite_state"
+          ]
+        },
+        "new_schematic": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            previews.get(target).dispose();",
+          "rule": "Precomputed descriptor for new_schematic.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_overwrite_state"
+          ]
+        },
+        "loadouts": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        target.tiles.addAll(newSchematic.tiles);",
+          "rule": "Precomputed descriptor for loadouts.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_overwrite_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        newSchematic.labels = target.labels;",
+          "rule": "Precomputed descriptor for ops.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_overwrite_state"
+          ]
+        },
+        "preview_removed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        newSchematic.tags.putAll(target.tags);",
+          "rule": "Precomputed descriptor for preview_removed.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_overwrite_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsOverwriteProof",
+      "rule": "Source-backed Schematics.overwrite(Schematic,Schematic) state."
     }
   },
   "version": 1
