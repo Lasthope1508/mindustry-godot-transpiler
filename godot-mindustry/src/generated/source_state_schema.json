@@ -377728,6 +377728,396 @@
       },
       "runtime_proof": "/root/C08LegacyRegionSaveVersionReadProof",
       "rule": "Source-backed LegacyRegionSaveVersion.read(DataInputStream,CounterInputStream,WorldContext) state."
+    },
+    "source_save1_read_entities_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save1_read_entities_state",
+      "source_slice": "N2820",
+      "keys": {
+        "throws_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save1.java",
+          "java_expr": "        readLegacyEntities(stream);",
+          "rule": "Throw site or empty.",
+          "used_by": [
+            "SourceSaveIOState.source_save1_read_entities_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save1.java",
+          "java_expr": "        readLegacyEntities(stream);",
+          "rule": "Throw message token.",
+          "used_by": [
+            "SourceSaveIOState.source_save1_read_entities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08Save1ReadEntitiesProof",
+      "rule": "Source-backed Save1.readEntities(DataInput) state."
+    },
+    "source_save1_read_entities_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save1_read_entities_state",
+      "source_slice": "N2820",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save1.java",
+          "java_expr": "        readLegacyEntities(stream);",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save1_read_entities_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save1.java",
+          "java_expr": "        readLegacyEntities(stream);",
+          "rule": "Throw message, empty when completed.",
+          "used_by": [
+            "SourceSaveIOState.source_save1_read_entities_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save1.java",
+          "java_expr": "        readLegacyEntities(stream);",
+          "rule": "True when the delegate returned.",
+          "used_by": [
+            "SourceSaveIOState.source_save1_read_entities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08Save1ReadEntitiesProof",
+      "rule": "Source-backed Save1.readEntities(DataInput) state."
+    },
+    "source_save2_read_entities_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save2_read_entities_state",
+      "source_slice": "N2820",
+      "keys": {
+        "throws_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save2.java",
+          "java_expr": "        readLegacyEntities(stream);",
+          "rule": "Throw site or empty.",
+          "used_by": [
+            "SourceSaveIOState.source_save2_read_entities_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save2.java",
+          "java_expr": "        readLegacyEntities(stream);",
+          "rule": "Throw message token.",
+          "used_by": [
+            "SourceSaveIOState.source_save2_read_entities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08Save2ReadEntitiesProof",
+      "rule": "Source-backed Save2.readEntities(DataInput) state."
+    },
+    "source_save2_read_entities_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save2_read_entities_state",
+      "source_slice": "N2820",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save2.java",
+          "java_expr": "        readLegacyEntities(stream);",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save2_read_entities_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save2.java",
+          "java_expr": "        readLegacyEntities(stream);",
+          "rule": "Throw message, empty when completed.",
+          "used_by": [
+            "SourceSaveIOState.source_save2_read_entities_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save2.java",
+          "java_expr": "        readLegacyEntities(stream);",
+          "rule": "True when the delegate returned.",
+          "used_by": [
+            "SourceSaveIOState.source_save2_read_entities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08Save2ReadEntitiesProof",
+      "rule": "Source-backed Save2.readEntities(DataInput) state."
+    },
+    "source_save3_read_entities_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save3_read_entities_state",
+      "source_slice": "N2820",
+      "keys": {
+        "teamc": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save3.java",
+          "java_expr": "        for(int i = 0; i < teamc; i++){",
+          "rule": "Team count read from the stream.",
+          "used_by": [
+            "SourceSaveIOState.source_save3_read_entities_state"
+          ]
+        },
+        "team_entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save3.java",
+          "java_expr": "            TeamData data = team.data();",
+          "rule": "Per-team [team_id, blocks] descriptor entries.",
+          "used_by": [
+            "SourceSaveIOState.source_save3_read_entities_state"
+          ]
+        },
+        "throws_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save3.java",
+          "java_expr": "        readLegacyEntities(stream);",
+          "rule": "Throw site or empty.",
+          "used_by": [
+            "SourceSaveIOState.source_save3_read_entities_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save3.java",
+          "java_expr": "        readLegacyEntities(stream);",
+          "rule": "Throw message token.",
+          "used_by": [
+            "SourceSaveIOState.source_save3_read_entities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08Save3ReadEntitiesProof",
+      "rule": "Source-backed Save3.readEntities(DataInput) state."
+    },
+    "source_save3_read_entities_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save3_read_entities_state",
+      "source_slice": "N2820",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save3.java",
+          "java_expr": "        for(int i = 0; i < teamc; i++){",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save3_read_entities_state"
+          ]
+        },
+        "plans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save3.java",
+          "java_expr": "                data.plans.addLast(new BlockPlan(stream.readShort(), stream.readShort(), stream.readShort(), content.block(stream.readShort()), stream.readInt()));",
+          "rule": "Collected BlockPlans with short narrowing.",
+          "used_by": [
+            "SourceSaveIOState.source_save3_read_entities_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save3.java",
+          "java_expr": "        readLegacyEntities(stream);",
+          "rule": "Throw message, empty when completed.",
+          "used_by": [
+            "SourceSaveIOState.source_save3_read_entities_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save3.java",
+          "java_expr": "        readLegacyEntities(stream);",
+          "rule": "True when legacy entities read.",
+          "used_by": [
+            "SourceSaveIOState.source_save3_read_entities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08Save3ReadEntitiesProof",
+      "rule": "Source-backed Save3.readEntities(DataInput) state."
+    },
+    "source_save4_read_entities_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save4_read_entities_state",
+      "source_slice": "N2820",
+      "keys": {
+        "throws_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save4.java",
+          "java_expr": "        readWorldEntities(stream, EntityMapping.idMap);",
+          "rule": "Throw site or empty.",
+          "used_by": [
+            "SourceSaveIOState.source_save4_read_entities_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save4.java",
+          "java_expr": "        readWorldEntities(stream, EntityMapping.idMap);",
+          "rule": "Throw message token.",
+          "used_by": [
+            "SourceSaveIOState.source_save4_read_entities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08Save4ReadEntitiesProof",
+      "rule": "Source-backed Save4.readEntities(DataInput) state."
+    },
+    "source_save4_read_entities_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save4_read_entities_state",
+      "source_slice": "N2820",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save4.java",
+          "java_expr": "        readWorldEntities(stream, EntityMapping.idMap);",
+          "rule": "Descriptor ops in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save4_read_entities_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save4.java",
+          "java_expr": "        readWorldEntities(stream, EntityMapping.idMap);",
+          "rule": "Throw message, empty when completed.",
+          "used_by": [
+            "SourceSaveIOState.source_save4_read_entities_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save4.java",
+          "java_expr": "        readWorldEntities(stream, EntityMapping.idMap);",
+          "rule": "True when both reads returned.",
+          "used_by": [
+            "SourceSaveIOState.source_save4_read_entities_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08Save4ReadEntitiesProof",
+      "rule": "Source-backed Save4.readEntities(DataInput) state."
+    },
+    "source_save11_read_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save11_read_state",
+      "source_slice": "N2820",
+      "keys": {
+        "context": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save11.java",
+          "java_expr": "        readRegion(\"content\", stream, counter, this::readContentHeader);",
+          "rule": "WorldContext token passed to meta/map regions.",
+          "used_by": [
+            "SourceSaveIOState.source_save11_read_state"
+          ]
+        },
+        "throws_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save11.java",
+          "java_expr": "            readRegion(\"patches\", stream, counter, this::readDataPatches);",
+          "rule": "Throw site region name or empty.",
+          "used_by": [
+            "SourceSaveIOState.source_save11_read_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save11.java",
+          "java_expr": "            readRegion(\"patches\", stream, counter, this::readDataPatches);",
+          "rule": "Throw message token.",
+          "used_by": [
+            "SourceSaveIOState.source_save11_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08Save11ReadProof",
+      "rule": "Source-backed Save11.read(DataInputStream,CounterInputStream,WorldContext) state."
+    },
+    "source_save11_read_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save11_read_state",
+      "source_slice": "N2820",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save11.java",
+          "java_expr": "            readRegion(\"patches\", stream, counter, this::readDataPatches);",
+          "rule": "Region descriptor ops in Java order.",
+          "used_by": [
+            "SourceSaveIOState.source_save11_read_state"
+          ]
+        },
+        "mapper_cleared": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save11.java",
+          "java_expr": "            readRegion(\"markers\", stream, counter, this::readMarkers);",
+          "rule": "True only when the finally block ran (patches..custom leg).",
+          "used_by": [
+            "SourceSaveIOState.source_save11_read_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save11.java",
+          "java_expr": "            readRegion(\"patches\", stream, counter, this::readDataPatches);",
+          "rule": "Throw message, empty when completed.",
+          "used_by": [
+            "SourceSaveIOState.source_save11_read_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/Save11.java",
+          "java_expr": "            readRegion(\"markers\", stream, counter, this::readMarkers);",
+          "rule": "True when all seven regions read.",
+          "used_by": [
+            "SourceSaveIOState.source_save11_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08Save11ReadProof",
+      "rule": "Source-backed Save11.read(DataInputStream,CounterInputStream,WorldContext) state."
     }
   },
   "version": 1

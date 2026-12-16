@@ -149450,6 +149450,183 @@
       ],
       "runtime_proof": "/root/C08LegacyRegionSaveVersionReadProof",
       "rule": "Source-backed LegacyRegionSaveVersion.read(DataInputStream,CounterInputStream,WorldContext) state."
+    },
+    "SourceSaveIOState.source_save1_read_entities_state": {
+      "status": "active",
+      "source_slice": "N2820",
+      "java_source": "core/src/mindustry/io/versions/Save1.java",
+      "source_method": "Save1.readEntities(DataInput)",
+      "params": [
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_save1_read_entities_state_input.throws_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_save1_read_entities_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_save1_read_entities_registration",
+        "test_all_c08_save1_read_entities_input_evidence_is_exact",
+        "test_save1_read_entities_state",
+        "test_reference_graph_and_actual_c08_save1_read_entities"
+      ],
+      "runtime_proof": "/root/C08Save1ReadEntitiesProof",
+      "rule": "Source-backed Save1.readEntities(DataInput) state."
+    },
+    "SourceSaveIOState.source_save2_read_entities_state": {
+      "status": "active",
+      "source_slice": "N2820",
+      "java_source": "core/src/mindustry/io/versions/Save2.java",
+      "source_method": "Save2.readEntities(DataInput)",
+      "params": [
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_save2_read_entities_state_input.throws_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_save2_read_entities_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_save2_read_entities_registration",
+        "test_all_c08_save2_read_entities_input_evidence_is_exact",
+        "test_save2_read_entities_state",
+        "test_reference_graph_and_actual_c08_save2_read_entities"
+      ],
+      "runtime_proof": "/root/C08Save2ReadEntitiesProof",
+      "rule": "Source-backed Save2.readEntities(DataInput) state."
+    },
+    "SourceSaveIOState.source_save3_read_entities_state": {
+      "status": "active",
+      "source_slice": "N2820",
+      "java_source": "core/src/mindustry/io/versions/Save3.java",
+      "source_method": "Save3.readEntities(DataInput)",
+      "params": [
+        {
+          "name": "teamc",
+          "type": "int",
+          "schema": "source_save3_read_entities_state_input.teamc"
+        },
+        {
+          "name": "team_entries",
+          "type": "Array",
+          "schema": "source_save3_read_entities_state_input.team_entries"
+        },
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_save3_read_entities_state_input.throws_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_save3_read_entities_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "plans",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_save3_read_entities_registration",
+        "test_all_c08_save3_read_entities_input_evidence_is_exact",
+        "test_save3_read_entities_state",
+        "test_reference_graph_and_actual_c08_save3_read_entities"
+      ],
+      "runtime_proof": "/root/C08Save3ReadEntitiesProof",
+      "rule": "Source-backed Save3.readEntities(DataInput) state."
+    },
+    "SourceSaveIOState.source_save4_read_entities_state": {
+      "status": "active",
+      "source_slice": "N2820",
+      "java_source": "core/src/mindustry/io/versions/Save4.java",
+      "source_method": "Save4.readEntities(DataInput)",
+      "params": [
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_save4_read_entities_state_input.throws_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_save4_read_entities_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_save4_read_entities_registration",
+        "test_all_c08_save4_read_entities_input_evidence_is_exact",
+        "test_save4_read_entities_state",
+        "test_reference_graph_and_actual_c08_save4_read_entities"
+      ],
+      "runtime_proof": "/root/C08Save4ReadEntitiesProof",
+      "rule": "Source-backed Save4.readEntities(DataInput) state."
+    },
+    "SourceSaveIOState.source_save11_read_state": {
+      "status": "active",
+      "source_slice": "N2820",
+      "java_source": "core/src/mindustry/io/versions/Save11.java",
+      "source_method": "Save11.read(DataInputStream,CounterInputStream,WorldContext)",
+      "params": [
+        {
+          "name": "context",
+          "type": "Variant",
+          "schema": "source_save11_read_state_input.context"
+        },
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_save11_read_state_input.throws_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_save11_read_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "mapper_cleared",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_save11_read_registration",
+        "test_all_c08_save11_read_input_evidence_is_exact",
+        "test_save11_read_state",
+        "test_reference_graph_and_actual_c08_save11_read"
+      ],
+      "runtime_proof": "/root/C08Save11ReadProof",
+      "rule": "Source-backed Save11.read(DataInputStream,CounterInputStream,WorldContext) state."
     }
   },
   "policy": {

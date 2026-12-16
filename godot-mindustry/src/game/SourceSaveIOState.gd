@@ -1248,3 +1248,100 @@ static func source_legacy_region_save_version_read_state(context: Variant, throw
 	if throws_at == "entities":
 		return {"ops": ops, "mapper_cleared": true, "error": error, "completed": false}
 	return {"ops": ops, "mapper_cleared": true, "error": "", "completed": true}
+
+# Save1.readEntities (N2820, Save1.java:12-14):
+# pure delegate to readLegacyEntities(stream).
+# Frame: stream-descriptor -- callee body is a
+# callee result, not ported here.
+static func source_save1_read_entities_state(throws_at: String, error: String) -> Dictionary:
+	var ops: Array = [["read_legacy_entities"]]
+	if throws_at == "read_legacy_entities":
+		return {"ops": ops, "error": error, "completed": false}
+	return {"ops": ops, "error": "", "completed": true}
+
+# Save2.readEntities (N2820, Save2.java:12-14):
+# pure delegate to readLegacyEntities(stream),
+# identical shape to Save1.
+static func source_save2_read_entities_state(throws_at: String, error: String) -> Dictionary:
+	var ops: Array = [["read_legacy_entities"]]
+	if throws_at == "read_legacy_entities":
+		return {"ops": ops, "error": error, "completed": false}
+	return {"ops": ops, "error": "", "completed": true}
+
+# Save3.readEntities (N2820, Save3.java:17-29):
+# readInt teamc; per team Team.get(readInt),
+# team.data(), readInt blocks, per block
+# plans.addLast(new BlockPlan(readShort x3,
+# content.block(readShort), readInt config));
+# then readLegacyEntities(stream). Negative
+# teamc runs zero team iterations but the legacy
+# read still happens. Frame: stream-descriptor.
+static func source_save3_read_entities_state(teamc: int, team_entries: Array, throws_at: String, error: String) -> Dictionary:
+	var ops: Array = [["read_int", "teamc", teamc]]
+	var plans: Array = []
+	for i in range(maxi(teamc, 0)):
+		var entry: Array = team_entries[i] if i < team_entries.size() else [0, []]
+		var team_id: int = int(entry[0])
+		if throws_at == "team_get_" + str(i):
+			ops.append(["team_get", team_id])
+			return {"ops": ops, "plans": plans, "error": error, "completed": false}
+		ops.append(["team_get", team_id])
+		ops.append(["team_data", team_id])
+		var blocks: Array = entry[1]
+		if throws_at == "read_blocks_" + str(i):
+			ops.append(["read_int", "blocks"])
+			return {"ops": ops, "plans": plans, "error": error, "completed": false}
+		ops.append(["read_int", "blocks", blocks.size()])
+		for j in range(blocks.size()):
+			var b: Array = blocks[j]
+			if throws_at == "add_plan_" + str(i) + "_" + str(j):
+				ops.append(["add_plan", team_id])
+				return {"ops": ops, "plans": plans, "error": error, "completed": false}
+			var plan: Array = [team_id, wrapi(int(b[0]), -32768, 32768), wrapi(int(b[1]), -32768, 32768), wrapi(int(b[2]), -32768, 32768), wrapi(int(b[3]), -32768, 32768), wrapi(int(b[4]), -2147483648, 2147483648)]
+			ops.append(["add_plan", plan])
+			plans.append(plan)
+	ops.append(["read_legacy_entities"])
+	if throws_at == "read_legacy_entities":
+		return {"ops": ops, "plans": plans, "error": error, "completed": false}
+	return {"ops": ops, "plans": plans, "error": "", "completed": true}
+
+# Save4.readEntities (N2820, Save4.java:15-18):
+# readTeamBlocks(stream) then
+# readWorldEntities(stream, EntityMapping.idMap).
+# No entity ID mapping read of its own.
+static func source_save4_read_entities_state(throws_at: String, error: String) -> Dictionary:
+	var ops: Array = [["read_team_blocks"]]
+	if throws_at == "read_team_blocks":
+		return {"ops": ops, "error": error, "completed": false}
+	ops.append(["read_world_entities", "EntityMapping.idMap"])
+	if throws_at == "read_world_entities":
+		return {"ops": ops, "error": error, "completed": false}
+	return {"ops": ops, "error": "", "completed": true}
+
+# Save11.read (N2820, Save11.java:26-39):
+# readRegion meta; readRegion content; try{
+# readRegion patches; readRegion map;
+# readRegion entities; readRegion markers;
+# readRegion custom; }finally{
+# content.setTemporaryMapper(null); }
+# Patches sit BEFORE the map (unlike >= 12) and
+# inside the try; meta/content are outside, so
+# their throws do NOT clear the temporary
+# mapper. Frame: stream-descriptor.
+static func source_save11_read_state(context: Variant, throws_at: String, error: String) -> Dictionary:
+	var ops: Array = [["read_region", "meta", context]]
+	if throws_at == "meta":
+		return {"ops": ops, "mapper_cleared": false, "error": error, "completed": false}
+	ops.append(["read_region", "content"])
+	if throws_at == "content":
+		return {"ops": ops, "mapper_cleared": false, "error": error, "completed": false}
+	for region in ["patches", "map", "entities", "markers", "custom"]:
+		if region == "map":
+			ops.append(["read_region", "map", context])
+		else:
+			ops.append(["read_region", region])
+		if throws_at == region:
+			ops.append(["set_temporary_mapper", null])
+			return {"ops": ops, "mapper_cleared": true, "error": error, "completed": false}
+	ops.append(["set_temporary_mapper", null])
+	return {"ops": ops, "mapper_cleared": true, "error": "", "completed": true}

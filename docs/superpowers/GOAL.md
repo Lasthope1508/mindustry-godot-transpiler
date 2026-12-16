@@ -1059,6 +1059,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2817 `C08PublishableExtraTagsProof` + `C08PublishableHasSteamIDProof` + `C08PublishablePrePublishProof` + `C08ContentRemoveContentProof` + `C08ContentInitProof` + `C08ContentLoadProof` + `C08UnlockableContentOnUnlockProof` + `C08StatusEffectOnRemovedProof` + `C08ItemSeqWriteProof` + `C08ItemSeqReadProof` + `C08MapObjectiveResetProof` — Linux GREEN 2026-12-16 (8 key each). First commit: e1b67db6.
 - [ ] N2818 `C08TypeIOWriteUnitContainerProof` + `C08TypeIOReadUnitContainerProof` + `C08TypeIOReadUnitProof` + `C08TypeIOReadPosEntityProof` + `C08TypeIOReadEntityProof` + `C08TypeIOReadBuildingProof` — Linux GREEN 2026-12-16 (8 key each). First commit: 735d24c1.
 - [ ] N2819 `C08TypeIOReadTileProof` + `C08TypeIOReadPlansProof` + `C08TypeIOBuildingBoxUnboxProof` + `C08TypeIOUnitBoxUnboxProof` + `C08LegacyIOReadServersProof` + `C08LegacyRegionSaveVersionReadProof` — Linux GREEN 2026-12-16 (8 key each). First commit: 1e7abdb5.
+- [ ] N2820 `C08Save1ReadEntitiesProof` + `C08Save2ReadEntitiesProof` + `C08Save3ReadEntitiesProof` + `C08Save4ReadEntitiesProof` + `C08Save11ReadProof` — Linux GREEN 2026-12-16 (8 key each). First commit: 1ba3f1dc.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).
