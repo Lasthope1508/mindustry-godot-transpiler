@@ -325417,6 +325417,1206 @@
         "test_reference_graph_and_actual_c08_logic_update_entities"
       ],
       "runtime_proof": "/root/C08LogicUpdateEntitiesProof"
+    },
+    "source_net_client_read_sync_entity_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_read_sync_entity_state",
+      "godot_symbol": "source_net_client_read_sync_entity_state_input.id",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.readSyncEntity(DataInputStream,Reads)",
+      "java_expr": "    public static void readSyncEntity(DataInputStream input, Reads read) throws IOException{",
+      "rule": "Precomputed descriptor for id.",
+      "tests": [
+        "test_c08_net_client_read_sync_entity_registration",
+        "test_all_c08_net_client_read_sync_entity_input_evidence_is_exact",
+        "test_net_client_read_sync_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_read_sync_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientReadSyncEntityProof"
+    },
+    "source_net_client_read_sync_entity_state_input.type_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_read_sync_entity_state",
+      "godot_symbol": "source_net_client_read_sync_entity_state_input.type_id",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.readSyncEntity(DataInputStream,Reads)",
+      "java_expr": "        Syncc entity = Groups.sync.getByID(id);",
+      "rule": "Precomputed descriptor for type_id.",
+      "tests": [
+        "test_c08_net_client_read_sync_entity_registration",
+        "test_all_c08_net_client_read_sync_entity_input_evidence_is_exact",
+        "test_net_client_read_sync_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_read_sync_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientReadSyncEntityProof"
+    },
+    "source_net_client_read_sync_entity_state_input.entity": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_read_sync_entity_state",
+      "godot_symbol": "source_net_client_read_sync_entity_state_input.entity",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.readSyncEntity(DataInputStream,Reads)",
+      "java_expr": "        if(entity == null && id == player.id()){",
+      "rule": "Precomputed descriptor for entity.",
+      "tests": [
+        "test_c08_net_client_read_sync_entity_registration",
+        "test_all_c08_net_client_read_sync_entity_input_evidence_is_exact",
+        "test_net_client_read_sync_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_read_sync_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientReadSyncEntityProof"
+    },
+    "source_net_client_read_sync_entity_state_input.player_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_read_sync_entity_state",
+      "godot_symbol": "source_net_client_read_sync_entity_state_input.player_id",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.readSyncEntity(DataInputStream,Reads)",
+      "java_expr": "            entity = (Syncc)EntityMapping.map(typeID & 0xFF).get();",
+      "rule": "Precomputed descriptor for player_id.",
+      "tests": [
+        "test_c08_net_client_read_sync_entity_registration",
+        "test_all_c08_net_client_read_sync_entity_input_evidence_is_exact",
+        "test_net_client_read_sync_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_read_sync_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientReadSyncEntityProof"
+    },
+    "source_net_client_read_sync_entity_state_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_read_sync_entity_state",
+      "godot_symbol": "source_net_client_read_sync_entity_state_input.player",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.readSyncEntity(DataInputStream,Reads)",
+      "java_expr": "            if(!netClient.isEntityUsed(entity.id())){",
+      "rule": "Precomputed descriptor for player.",
+      "tests": [
+        "test_c08_net_client_read_sync_entity_registration",
+        "test_all_c08_net_client_read_sync_entity_input_evidence_is_exact",
+        "test_net_client_read_sync_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_read_sync_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientReadSyncEntityProof"
+    },
+    "source_net_client_read_sync_entity_state_input.mapped_entity": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_read_sync_entity_state",
+      "godot_symbol": "source_net_client_read_sync_entity_state_input.mapped_entity",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.readSyncEntity(DataInputStream,Reads)",
+      "java_expr": "        entity.readSync(read);",
+      "rule": "Precomputed descriptor for mapped_entity.",
+      "tests": [
+        "test_c08_net_client_read_sync_entity_registration",
+        "test_all_c08_net_client_read_sync_entity_input_evidence_is_exact",
+        "test_net_client_read_sync_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_read_sync_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientReadSyncEntityProof"
+    },
+    "source_net_client_read_sync_entity_state_input.removed_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_read_sync_entity_state",
+      "godot_symbol": "source_net_client_read_sync_entity_state_input.removed_ids",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.readSyncEntity(DataInputStream,Reads)",
+      "java_expr": "            entity.snapSync();",
+      "rule": "Precomputed descriptor for removed_ids.",
+      "tests": [
+        "test_c08_net_client_read_sync_entity_registration",
+        "test_all_c08_net_client_read_sync_entity_input_evidence_is_exact",
+        "test_net_client_read_sync_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_read_sync_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientReadSyncEntityProof"
+    },
+    "source_net_client_read_sync_entity_state_input.read_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_read_sync_entity_state",
+      "godot_symbol": "source_net_client_read_sync_entity_state_input.read_error",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.readSyncEntity(DataInputStream,Reads)",
+      "java_expr": "            entity.add();",
+      "rule": "Precomputed descriptor for read_error.",
+      "tests": [
+        "test_c08_net_client_read_sync_entity_registration",
+        "test_all_c08_net_client_read_sync_entity_input_evidence_is_exact",
+        "test_net_client_read_sync_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_read_sync_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientReadSyncEntityProof"
+    },
+    "source_net_client_read_sync_entity_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_read_sync_entity_state",
+      "godot_symbol": "source_net_client_read_sync_entity_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.readSyncEntity(DataInputStream,Reads)",
+      "java_expr": "    public static void readSyncEntity(DataInputStream input, Reads read) throws IOException{",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_net_client_read_sync_entity_registration",
+        "test_all_c08_net_client_read_sync_entity_input_evidence_is_exact",
+        "test_net_client_read_sync_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_read_sync_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientReadSyncEntityProof"
+    },
+    "source_net_client_read_sync_entity_state_result.entity": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_read_sync_entity_state",
+      "godot_symbol": "source_net_client_read_sync_entity_state_result.entity",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.readSyncEntity(DataInputStream,Reads)",
+      "java_expr": "        Syncc entity = Groups.sync.getByID(id);",
+      "rule": "Precomputed descriptor for entity.",
+      "tests": [
+        "test_c08_net_client_read_sync_entity_registration",
+        "test_all_c08_net_client_read_sync_entity_input_evidence_is_exact",
+        "test_net_client_read_sync_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_read_sync_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientReadSyncEntityProof"
+    },
+    "source_net_client_read_sync_entity_state_result.add": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_read_sync_entity_state",
+      "godot_symbol": "source_net_client_read_sync_entity_state_result.add",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.readSyncEntity(DataInputStream,Reads)",
+      "java_expr": "        if(entity == null && id == player.id()){",
+      "rule": "Precomputed descriptor for add.",
+      "tests": [
+        "test_c08_net_client_read_sync_entity_registration",
+        "test_all_c08_net_client_read_sync_entity_input_evidence_is_exact",
+        "test_net_client_read_sync_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_read_sync_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientReadSyncEntityProof"
+    },
+    "source_net_client_read_sync_entity_state_result.created": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_read_sync_entity_state",
+      "godot_symbol": "source_net_client_read_sync_entity_state_result.created",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.readSyncEntity(DataInputStream,Reads)",
+      "java_expr": "            entity = (Syncc)EntityMapping.map(typeID & 0xFF).get();",
+      "rule": "Precomputed descriptor for created.",
+      "tests": [
+        "test_c08_net_client_read_sync_entity_registration",
+        "test_all_c08_net_client_read_sync_entity_input_evidence_is_exact",
+        "test_net_client_read_sync_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_read_sync_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientReadSyncEntityProof"
+    },
+    "source_net_client_read_sync_entity_state_result.removed_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_read_sync_entity_state",
+      "godot_symbol": "source_net_client_read_sync_entity_state_result.removed_ids",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.readSyncEntity(DataInputStream,Reads)",
+      "java_expr": "            if(!netClient.isEntityUsed(entity.id())){",
+      "rule": "Precomputed descriptor for removed_ids.",
+      "tests": [
+        "test_c08_net_client_read_sync_entity_registration",
+        "test_all_c08_net_client_read_sync_entity_input_evidence_is_exact",
+        "test_net_client_read_sync_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_read_sync_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientReadSyncEntityProof"
+    },
+    "source_net_client_read_sync_entity_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_read_sync_entity_state",
+      "godot_symbol": "source_net_client_read_sync_entity_state_result.throws",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.readSyncEntity(DataInputStream,Reads)",
+      "java_expr": "        entity.readSync(read);",
+      "rule": "Precomputed descriptor for throws.",
+      "tests": [
+        "test_c08_net_client_read_sync_entity_registration",
+        "test_all_c08_net_client_read_sync_entity_input_evidence_is_exact",
+        "test_net_client_read_sync_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_read_sync_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientReadSyncEntityProof"
+    },
+    "source_net_client_read_sync_entity_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_read_sync_entity_state",
+      "godot_symbol": "source_net_client_read_sync_entity_state_result.error",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.readSyncEntity(DataInputStream,Reads)",
+      "java_expr": "            entity.snapSync();",
+      "rule": "Precomputed descriptor for error.",
+      "tests": [
+        "test_c08_net_client_read_sync_entity_registration",
+        "test_all_c08_net_client_read_sync_entity_input_evidence_is_exact",
+        "test_net_client_read_sync_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_read_sync_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientReadSyncEntityProof"
+    },
+    "source_net_client_entity_snapshot_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_entity_snapshot_state",
+      "godot_symbol": "source_net_client_entity_snapshot_state_input.amount",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.entitySnapshot(short,byte[])",
+      "java_expr": "    public static void entitySnapshot(short amount, byte[] data){",
+      "rule": "Precomputed descriptor for amount.",
+      "tests": [
+        "test_c08_net_client_entity_snapshot_registration",
+        "test_all_c08_net_client_entity_snapshot_input_evidence_is_exact",
+        "test_net_client_entity_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_entity_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientEntitySnapshotProof"
+    },
+    "source_net_client_entity_snapshot_state_input.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_entity_snapshot_state",
+      "godot_symbol": "source_net_client_entity_snapshot_state_input.data",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.entitySnapshot(short,byte[])",
+      "java_expr": "            netClient.lastSnapshotTimestamp = Time.millis();",
+      "rule": "Precomputed descriptor for data.",
+      "tests": [
+        "test_c08_net_client_entity_snapshot_registration",
+        "test_all_c08_net_client_entity_snapshot_input_evidence_is_exact",
+        "test_net_client_entity_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_entity_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientEntitySnapshotProof"
+    },
+    "source_net_client_entity_snapshot_state_input.now_millis": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_entity_snapshot_state",
+      "godot_symbol": "source_net_client_entity_snapshot_state_input.now_millis",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.entitySnapshot(short,byte[])",
+      "java_expr": "            netClient.byteStream.setBytes(data);",
+      "rule": "Precomputed descriptor for now_millis.",
+      "tests": [
+        "test_c08_net_client_entity_snapshot_registration",
+        "test_all_c08_net_client_entity_snapshot_input_evidence_is_exact",
+        "test_net_client_entity_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_entity_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientEntitySnapshotProof"
+    },
+    "source_net_client_entity_snapshot_state_input.entities": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_entity_snapshot_state",
+      "godot_symbol": "source_net_client_entity_snapshot_state_input.entities",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.entitySnapshot(short,byte[])",
+      "java_expr": "            for(int j = 0; j < amount; j++){",
+      "rule": "Precomputed descriptor for entities.",
+      "tests": [
+        "test_c08_net_client_entity_snapshot_registration",
+        "test_all_c08_net_client_entity_snapshot_input_evidence_is_exact",
+        "test_net_client_entity_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_entity_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientEntitySnapshotProof"
+    },
+    "source_net_client_entity_snapshot_state_input.error_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_entity_snapshot_state",
+      "godot_symbol": "source_net_client_entity_snapshot_state_input.error_at",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.entitySnapshot(short,byte[])",
+      "java_expr": "                readSyncEntity(input, reads);",
+      "rule": "Precomputed descriptor for error_at.",
+      "tests": [
+        "test_c08_net_client_entity_snapshot_registration",
+        "test_all_c08_net_client_entity_snapshot_input_evidence_is_exact",
+        "test_net_client_entity_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_entity_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientEntitySnapshotProof"
+    },
+    "source_net_client_entity_snapshot_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_entity_snapshot_state",
+      "godot_symbol": "source_net_client_entity_snapshot_state_input.error",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.entitySnapshot(short,byte[])",
+      "java_expr": "            Log.err(\"Error reading entity snapshot\", e);",
+      "rule": "Precomputed descriptor for error.",
+      "tests": [
+        "test_c08_net_client_entity_snapshot_registration",
+        "test_all_c08_net_client_entity_snapshot_input_evidence_is_exact",
+        "test_net_client_entity_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_entity_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientEntitySnapshotProof"
+    },
+    "source_net_client_entity_snapshot_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_entity_snapshot_state",
+      "godot_symbol": "source_net_client_entity_snapshot_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.entitySnapshot(short,byte[])",
+      "java_expr": "    public static void entitySnapshot(short amount, byte[] data){",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_net_client_entity_snapshot_registration",
+        "test_all_c08_net_client_entity_snapshot_input_evidence_is_exact",
+        "test_net_client_entity_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_entity_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientEntitySnapshotProof"
+    },
+    "source_net_client_entity_snapshot_state_result.last_snapshot_timestamp": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_entity_snapshot_state",
+      "godot_symbol": "source_net_client_entity_snapshot_state_result.last_snapshot_timestamp",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.entitySnapshot(short,byte[])",
+      "java_expr": "            netClient.lastSnapshotTimestamp = Time.millis();",
+      "rule": "Precomputed descriptor for last_snapshot_timestamp.",
+      "tests": [
+        "test_c08_net_client_entity_snapshot_registration",
+        "test_all_c08_net_client_entity_snapshot_input_evidence_is_exact",
+        "test_net_client_entity_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_entity_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientEntitySnapshotProof"
+    },
+    "source_net_client_entity_snapshot_state_result.read_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_entity_snapshot_state",
+      "godot_symbol": "source_net_client_entity_snapshot_state_result.read_count",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.entitySnapshot(short,byte[])",
+      "java_expr": "            netClient.byteStream.setBytes(data);",
+      "rule": "Precomputed descriptor for read_count.",
+      "tests": [
+        "test_c08_net_client_entity_snapshot_registration",
+        "test_all_c08_net_client_entity_snapshot_input_evidence_is_exact",
+        "test_net_client_entity_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_entity_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientEntitySnapshotProof"
+    },
+    "source_net_client_entity_snapshot_state_result.caught": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_entity_snapshot_state",
+      "godot_symbol": "source_net_client_entity_snapshot_state_result.caught",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.entitySnapshot(short,byte[])",
+      "java_expr": "            for(int j = 0; j < amount; j++){",
+      "rule": "Precomputed descriptor for caught.",
+      "tests": [
+        "test_c08_net_client_entity_snapshot_registration",
+        "test_all_c08_net_client_entity_snapshot_input_evidence_is_exact",
+        "test_net_client_entity_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_entity_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientEntitySnapshotProof"
+    },
+    "source_net_client_block_snapshot_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_block_snapshot_state",
+      "godot_symbol": "source_net_client_block_snapshot_state_input.amount",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.blockSnapshot(short,byte[])",
+      "java_expr": "    public static void blockSnapshot(short amount, byte[] data){",
+      "rule": "Precomputed descriptor for amount.",
+      "tests": [
+        "test_c08_net_client_block_snapshot_registration",
+        "test_all_c08_net_client_block_snapshot_input_evidence_is_exact",
+        "test_net_client_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientBlockSnapshotProof"
+    },
+    "source_net_client_block_snapshot_state_input.data": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_block_snapshot_state",
+      "godot_symbol": "source_net_client_block_snapshot_state_input.data",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.blockSnapshot(short,byte[])",
+      "java_expr": "            for(int i = 0; i < amount; i++){",
+      "rule": "Precomputed descriptor for data.",
+      "tests": [
+        "test_c08_net_client_block_snapshot_registration",
+        "test_all_c08_net_client_block_snapshot_input_evidence_is_exact",
+        "test_net_client_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientBlockSnapshotProof"
+    },
+    "source_net_client_block_snapshot_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_block_snapshot_state",
+      "godot_symbol": "source_net_client_block_snapshot_state_input.entries",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.blockSnapshot(short,byte[])",
+      "java_expr": "                Tile tile = world.tile(pos);",
+      "rule": "Precomputed descriptor for entries.",
+      "tests": [
+        "test_c08_net_client_block_snapshot_registration",
+        "test_all_c08_net_client_block_snapshot_input_evidence_is_exact",
+        "test_net_client_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientBlockSnapshotProof"
+    },
+    "source_net_client_block_snapshot_state_input.error_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_block_snapshot_state",
+      "godot_symbol": "source_net_client_block_snapshot_state_input.error_at",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.blockSnapshot(short,byte[])",
+      "java_expr": "                    Log.warn(\"Missing entity at @. Skipping block snapshot.\", tile);",
+      "rule": "Precomputed descriptor for error_at.",
+      "tests": [
+        "test_c08_net_client_block_snapshot_registration",
+        "test_all_c08_net_client_block_snapshot_input_evidence_is_exact",
+        "test_net_client_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientBlockSnapshotProof"
+    },
+    "source_net_client_block_snapshot_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_block_snapshot_state",
+      "godot_symbol": "source_net_client_block_snapshot_state_input.error",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.blockSnapshot(short,byte[])",
+      "java_expr": "                    Log.warn(\"Block ID mismatch at @: @ != @. Skipping block snapshot.\", tile, tile.build.block.id, block);",
+      "rule": "Precomputed descriptor for error.",
+      "tests": [
+        "test_c08_net_client_block_snapshot_registration",
+        "test_all_c08_net_client_block_snapshot_input_evidence_is_exact",
+        "test_net_client_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientBlockSnapshotProof"
+    },
+    "source_net_client_block_snapshot_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_block_snapshot_state",
+      "godot_symbol": "source_net_client_block_snapshot_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.blockSnapshot(short,byte[])",
+      "java_expr": "    public static void blockSnapshot(short amount, byte[] data){",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_net_client_block_snapshot_registration",
+        "test_all_c08_net_client_block_snapshot_input_evidence_is_exact",
+        "test_net_client_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientBlockSnapshotProof"
+    },
+    "source_net_client_block_snapshot_state_result.read_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_block_snapshot_state",
+      "godot_symbol": "source_net_client_block_snapshot_state_result.read_count",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.blockSnapshot(short,byte[])",
+      "java_expr": "            for(int i = 0; i < amount; i++){",
+      "rule": "Precomputed descriptor for read_count.",
+      "tests": [
+        "test_c08_net_client_block_snapshot_registration",
+        "test_all_c08_net_client_block_snapshot_input_evidence_is_exact",
+        "test_net_client_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientBlockSnapshotProof"
+    },
+    "source_net_client_block_snapshot_state_result.broke": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_block_snapshot_state",
+      "godot_symbol": "source_net_client_block_snapshot_state_result.broke",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.blockSnapshot(short,byte[])",
+      "java_expr": "                Tile tile = world.tile(pos);",
+      "rule": "Precomputed descriptor for broke.",
+      "tests": [
+        "test_c08_net_client_block_snapshot_registration",
+        "test_all_c08_net_client_block_snapshot_input_evidence_is_exact",
+        "test_net_client_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientBlockSnapshotProof"
+    },
+    "source_net_client_block_snapshot_state_result.caught": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_block_snapshot_state",
+      "godot_symbol": "source_net_client_block_snapshot_state_result.caught",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.blockSnapshot(short,byte[])",
+      "java_expr": "                    Log.warn(\"Missing entity at @. Skipping block snapshot.\", tile);",
+      "rule": "Precomputed descriptor for caught.",
+      "tests": [
+        "test_c08_net_client_block_snapshot_registration",
+        "test_all_c08_net_client_block_snapshot_input_evidence_is_exact",
+        "test_net_client_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientBlockSnapshotProof"
+    },
+    "source_net_client_state_snapshot_state_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_state_snapshot_state",
+      "godot_symbol": "source_net_client_state_snapshot_state_input.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.stateSnapshot(float,int,int,boolean,boolean,int,byte,long,long,byte[])",
+      "java_expr": "    public static void stateSnapshot(float waveTime, int wave, int enemies, boolean paused, boolean gameOver, int timeData, byte tps, long rand0, long rand1, byte[] coreData){",
+      "rule": "Precomputed descriptor for state.",
+      "tests": [
+        "test_c08_net_client_state_snapshot_registration",
+        "test_all_c08_net_client_state_snapshot_input_evidence_is_exact",
+        "test_net_client_state_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_state_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientStateSnapshotProof"
+    },
+    "source_net_client_state_snapshot_state_input.wave_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_state_snapshot_state",
+      "godot_symbol": "source_net_client_state_snapshot_state_input.wave_time",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.stateSnapshot(float,int,int,boolean,boolean,int,byte,long,long,byte[])",
+      "java_expr": "            if(wave > state.wave){",
+      "rule": "Precomputed descriptor for wave_time.",
+      "tests": [
+        "test_c08_net_client_state_snapshot_registration",
+        "test_all_c08_net_client_state_snapshot_input_evidence_is_exact",
+        "test_net_client_state_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_state_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientStateSnapshotProof"
+    },
+    "source_net_client_state_snapshot_state_input.wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_state_snapshot_state",
+      "godot_symbol": "source_net_client_state_snapshot_state_input.wave",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.stateSnapshot(float,int,int,boolean,boolean,int,byte,long,long,byte[])",
+      "java_expr": "                Events.fire(new WaveEvent());",
+      "rule": "Precomputed descriptor for wave.",
+      "tests": [
+        "test_c08_net_client_state_snapshot_registration",
+        "test_all_c08_net_client_state_snapshot_input_evidence_is_exact",
+        "test_net_client_state_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_state_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientStateSnapshotProof"
+    },
+    "source_net_client_state_snapshot_state_input.enemies": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_state_snapshot_state",
+      "godot_symbol": "source_net_client_state_snapshot_state_input.enemies",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.stateSnapshot(float,int,int,boolean,boolean,int,byte,long,long,byte[])",
+      "java_expr": "            state.serverTps = tps & 0xff;",
+      "rule": "Precomputed descriptor for enemies.",
+      "tests": [
+        "test_c08_net_client_state_snapshot_registration",
+        "test_all_c08_net_client_state_snapshot_input_evidence_is_exact",
+        "test_net_client_state_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_state_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientStateSnapshotProof"
+    },
+    "source_net_client_state_snapshot_state_input.paused": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_state_snapshot_state",
+      "godot_symbol": "source_net_client_state_snapshot_state_input.paused",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.stateSnapshot(float,int,int,boolean,boolean,int,byte,long,long,byte[])",
+      "java_expr": "            GlobalVars.rand.seed0 = rand0;",
+      "rule": "Precomputed descriptor for paused.",
+      "tests": [
+        "test_c08_net_client_state_snapshot_registration",
+        "test_all_c08_net_client_state_snapshot_input_evidence_is_exact",
+        "test_net_client_state_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_state_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientStateSnapshotProof"
+    },
+    "source_net_client_state_snapshot_state_input.game_over": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_state_snapshot_state",
+      "godot_symbol": "source_net_client_state_snapshot_state_input.game_over",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.stateSnapshot(float,int,int,boolean,boolean,int,byte,long,long,byte[])",
+      "java_expr": "            GlobalVars.rand.seed1 = rand1;",
+      "rule": "Precomputed descriptor for game_over.",
+      "tests": [
+        "test_c08_net_client_state_snapshot_registration",
+        "test_all_c08_net_client_state_snapshot_input_evidence_is_exact",
+        "test_net_client_state_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_state_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientStateSnapshotProof"
+    },
+    "source_net_client_state_snapshot_state_input.time_data": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_state_snapshot_state",
+      "godot_symbol": "source_net_client_state_snapshot_state_input.time_data",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.stateSnapshot(float,int,int,boolean,boolean,int,byte,long,long,byte[])",
+      "java_expr": "            universe.updateNetSeconds(timeData);",
+      "rule": "Precomputed descriptor for time_data.",
+      "tests": [
+        "test_c08_net_client_state_snapshot_registration",
+        "test_all_c08_net_client_state_snapshot_input_evidence_is_exact",
+        "test_net_client_state_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_state_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientStateSnapshotProof"
+    },
+    "source_net_client_state_snapshot_state_input.tps": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_state_snapshot_state",
+      "godot_symbol": "source_net_client_state_snapshot_state_input.tps",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.stateSnapshot(float,int,int,boolean,boolean,int,byte,long,long,byte[])",
+      "java_expr": "                if(data.cores.any()){",
+      "rule": "Precomputed descriptor for tps.",
+      "tests": [
+        "test_c08_net_client_state_snapshot_registration",
+        "test_all_c08_net_client_state_snapshot_input_evidence_is_exact",
+        "test_net_client_state_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_state_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientStateSnapshotProof"
+    },
+    "source_net_client_state_snapshot_state_input.rand0": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_state_snapshot_state",
+      "godot_symbol": "source_net_client_state_snapshot_state_input.rand0",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.stateSnapshot(float,int,int,boolean,boolean,int,byte,long,long,byte[])",
+      "java_expr": "                    new ItemModule().read(dataReads);",
+      "rule": "Precomputed descriptor for rand0.",
+      "tests": [
+        "test_c08_net_client_state_snapshot_registration",
+        "test_all_c08_net_client_state_snapshot_input_evidence_is_exact",
+        "test_net_client_state_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_state_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientStateSnapshotProof"
+    },
+    "source_net_client_state_snapshot_state_input.rand1": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_state_snapshot_state",
+      "godot_symbol": "source_net_client_state_snapshot_state_input.rand1",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.stateSnapshot(float,int,int,boolean,boolean,int,byte,long,long,byte[])",
+      "java_expr": "    public static void stateSnapshot(float waveTime, int wave, int enemies, boolean paused, boolean gameOver, int timeData, byte tps, long rand0, long rand1, byte[] coreData){",
+      "rule": "Precomputed descriptor for rand1.",
+      "tests": [
+        "test_c08_net_client_state_snapshot_registration",
+        "test_all_c08_net_client_state_snapshot_input_evidence_is_exact",
+        "test_net_client_state_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_state_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientStateSnapshotProof"
+    },
+    "source_net_client_state_snapshot_state_input.core_data": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_state_snapshot_state",
+      "godot_symbol": "source_net_client_state_snapshot_state_input.core_data",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.stateSnapshot(float,int,int,boolean,boolean,int,byte,long,long,byte[])",
+      "java_expr": "            if(wave > state.wave){",
+      "rule": "Precomputed descriptor for core_data.",
+      "tests": [
+        "test_c08_net_client_state_snapshot_registration",
+        "test_all_c08_net_client_state_snapshot_input_evidence_is_exact",
+        "test_net_client_state_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_state_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientStateSnapshotProof"
+    },
+    "source_net_client_state_snapshot_state_input.teams": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_state_snapshot_state",
+      "godot_symbol": "source_net_client_state_snapshot_state_input.teams",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.stateSnapshot(float,int,int,boolean,boolean,int,byte,long,long,byte[])",
+      "java_expr": "                Events.fire(new WaveEvent());",
+      "rule": "Precomputed descriptor for teams.",
+      "tests": [
+        "test_c08_net_client_state_snapshot_registration",
+        "test_all_c08_net_client_state_snapshot_input_evidence_is_exact",
+        "test_net_client_state_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_state_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientStateSnapshotProof"
+    },
+    "source_net_client_state_snapshot_state_input.read_error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_state_snapshot_state",
+      "godot_symbol": "source_net_client_state_snapshot_state_input.read_error",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.stateSnapshot(float,int,int,boolean,boolean,int,byte,long,long,byte[])",
+      "java_expr": "            state.serverTps = tps & 0xff;",
+      "rule": "Precomputed descriptor for read_error.",
+      "tests": [
+        "test_c08_net_client_state_snapshot_registration",
+        "test_all_c08_net_client_state_snapshot_input_evidence_is_exact",
+        "test_net_client_state_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_state_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientStateSnapshotProof"
+    },
+    "source_net_client_state_snapshot_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_state_snapshot_state",
+      "godot_symbol": "source_net_client_state_snapshot_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.stateSnapshot(float,int,int,boolean,boolean,int,byte,long,long,byte[])",
+      "java_expr": "    public static void stateSnapshot(float waveTime, int wave, int enemies, boolean paused, boolean gameOver, int timeData, byte tps, long rand0, long rand1, byte[] coreData){",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_net_client_state_snapshot_registration",
+        "test_all_c08_net_client_state_snapshot_input_evidence_is_exact",
+        "test_net_client_state_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_state_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientStateSnapshotProof"
+    },
+    "source_net_client_state_snapshot_state_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_state_snapshot_state",
+      "godot_symbol": "source_net_client_state_snapshot_state_result.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.stateSnapshot(float,int,int,boolean,boolean,int,byte,long,long,byte[])",
+      "java_expr": "            if(wave > state.wave){",
+      "rule": "Precomputed descriptor for state.",
+      "tests": [
+        "test_c08_net_client_state_snapshot_registration",
+        "test_all_c08_net_client_state_snapshot_input_evidence_is_exact",
+        "test_net_client_state_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_state_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientStateSnapshotProof"
+    },
+    "source_net_client_state_snapshot_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_state_snapshot_state",
+      "godot_symbol": "source_net_client_state_snapshot_state_result.throws",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.stateSnapshot(float,int,int,boolean,boolean,int,byte,long,long,byte[])",
+      "java_expr": "                Events.fire(new WaveEvent());",
+      "rule": "Precomputed descriptor for throws.",
+      "tests": [
+        "test_c08_net_client_state_snapshot_registration",
+        "test_all_c08_net_client_state_snapshot_input_evidence_is_exact",
+        "test_net_client_state_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_state_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientStateSnapshotProof"
+    },
+    "source_net_client_state_snapshot_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_state_snapshot_state",
+      "godot_symbol": "source_net_client_state_snapshot_state_result.error",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.stateSnapshot(float,int,int,boolean,boolean,int,byte,long,long,byte[])",
+      "java_expr": "            state.serverTps = tps & 0xff;",
+      "rule": "Precomputed descriptor for error.",
+      "tests": [
+        "test_c08_net_client_state_snapshot_registration",
+        "test_all_c08_net_client_state_snapshot_input_evidence_is_exact",
+        "test_net_client_state_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_state_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientStateSnapshotProof"
+    },
+    "source_net_client_update_state_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_update_state",
+      "godot_symbol": "source_net_client_update_state_input.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.update()",
+      "java_expr": "        if(!net.client()) return;",
+      "rule": "Precomputed descriptor for state.",
+      "tests": [
+        "test_c08_net_client_update_registration",
+        "test_all_c08_net_client_update_input_evidence_is_exact",
+        "test_net_client_update_state",
+        "test_reference_graph_and_actual_c08_net_client_update"
+      ],
+      "runtime_proof": "/root/C08NetClientUpdateProof"
+    },
+    "source_net_client_update_state_input.net_client": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_update_state",
+      "godot_symbol": "source_net_client_update_state_input.net_client",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.update()",
+      "java_expr": "                if(lastSnapshotTimestamp > 0 && Time.timeSinceMillis(lastSnapshotTimestamp) > entitySnapshotTimeout){",
+      "rule": "Precomputed descriptor for net_client.",
+      "tests": [
+        "test_c08_net_client_update_registration",
+        "test_all_c08_net_client_update_input_evidence_is_exact",
+        "test_net_client_update_state",
+        "test_reference_graph_and_actual_c08_net_client_update"
+      ],
+      "runtime_proof": "/root/C08NetClientUpdateProof"
+    },
+    "source_net_client_update_state_input.is_game": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_update_state",
+      "godot_symbol": "source_net_client_update_state_input.is_game",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.update()",
+      "java_expr": "                    Log.err(\"Timed out after not received UDP snapshots.\");",
+      "rule": "Precomputed descriptor for is_game.",
+      "tests": [
+        "test_c08_net_client_update_registration",
+        "test_all_c08_net_client_update_input_evidence_is_exact",
+        "test_net_client_update_state",
+        "test_reference_graph_and_actual_c08_net_client_update"
+      ],
+      "runtime_proof": "/root/C08NetClientUpdateProof"
+    },
+    "source_net_client_update_state_input.connecting": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_update_state",
+      "godot_symbol": "source_net_client_update_state_input.connecting",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.update()",
+      "java_expr": "                    ui.showErrorMessage(\"@disconnect.snapshottimeout\");",
+      "rule": "Precomputed descriptor for connecting.",
+      "tests": [
+        "test_c08_net_client_update_registration",
+        "test_all_c08_net_client_update_input_evidence_is_exact",
+        "test_net_client_update_state",
+        "test_reference_graph_and_actual_c08_net_client_update"
+      ],
+      "runtime_proof": "/root/C08NetClientUpdateProof"
+    },
+    "source_net_client_update_state_input.now_millis": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_update_state",
+      "godot_symbol": "source_net_client_update_state_input.now_millis",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.update()",
+      "java_expr": "            timeoutTime += Time.delta;",
+      "rule": "Precomputed descriptor for now_millis.",
+      "tests": [
+        "test_c08_net_client_update_registration",
+        "test_all_c08_net_client_update_input_evidence_is_exact",
+        "test_net_client_update_state",
+        "test_reference_graph_and_actual_c08_net_client_update"
+      ],
+      "runtime_proof": "/root/C08NetClientUpdateProof"
+    },
+    "source_net_client_update_state_input.entity_snapshot_timeout": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_update_state",
+      "godot_symbol": "source_net_client_update_state_input.entity_snapshot_timeout",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.update()",
+      "java_expr": "                Log.err(\"Failed to load data!\");",
+      "rule": "Precomputed descriptor for entity_snapshot_timeout.",
+      "tests": [
+        "test_c08_net_client_update_registration",
+        "test_all_c08_net_client_update_input_evidence_is_exact",
+        "test_net_client_update_state",
+        "test_reference_graph_and_actual_c08_net_client_update"
+      ],
+      "runtime_proof": "/root/C08NetClientUpdateProof"
+    },
+    "source_net_client_update_state_input.delta": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_update_state",
+      "godot_symbol": "source_net_client_update_state_input.delta",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.update()",
+      "java_expr": "                ui.showErrorMessage(\"@disconnect.data\");",
+      "rule": "Precomputed descriptor for delta.",
+      "tests": [
+        "test_c08_net_client_update_registration",
+        "test_all_c08_net_client_update_input_evidence_is_exact",
+        "test_net_client_update_state",
+        "test_reference_graph_and_actual_c08_net_client_update"
+      ],
+      "runtime_proof": "/root/C08NetClientUpdateProof"
+    },
+    "source_net_client_update_state_input.data_timeout": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_update_state",
+      "godot_symbol": "source_net_client_update_state_input.data_timeout",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.update()",
+      "java_expr": "        if(!net.client()) return;",
+      "rule": "Precomputed descriptor for data_timeout.",
+      "tests": [
+        "test_c08_net_client_update_registration",
+        "test_all_c08_net_client_update_input_evidence_is_exact",
+        "test_net_client_update_state",
+        "test_reference_graph_and_actual_c08_net_client_update"
+      ],
+      "runtime_proof": "/root/C08NetClientUpdateProof"
+    },
+    "source_net_client_update_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_update_state",
+      "godot_symbol": "source_net_client_update_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.update()",
+      "java_expr": "        if(!net.client()) return;",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_net_client_update_registration",
+        "test_all_c08_net_client_update_input_evidence_is_exact",
+        "test_net_client_update_state",
+        "test_reference_graph_and_actual_c08_net_client_update"
+      ],
+      "runtime_proof": "/root/C08NetClientUpdateProof"
+    },
+    "source_net_client_update_state_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_update_state",
+      "godot_symbol": "source_net_client_update_state_result.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.update()",
+      "java_expr": "                if(lastSnapshotTimestamp > 0 && Time.timeSinceMillis(lastSnapshotTimestamp) > entitySnapshotTimeout){",
+      "rule": "Precomputed descriptor for state.",
+      "tests": [
+        "test_c08_net_client_update_registration",
+        "test_all_c08_net_client_update_input_evidence_is_exact",
+        "test_net_client_update_state",
+        "test_reference_graph_and_actual_c08_net_client_update"
+      ],
+      "runtime_proof": "/root/C08NetClientUpdateProof"
+    },
+    "source_net_client_sync_state_input.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sync_state",
+      "godot_symbol": "source_net_client_sync_state_input.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sync()",
+      "java_expr": "    void sync(){",
+      "rule": "Precomputed descriptor for state.",
+      "tests": [
+        "test_c08_net_client_sync_registration",
+        "test_all_c08_net_client_sync_input_evidence_is_exact",
+        "test_net_client_sync_state",
+        "test_reference_graph_and_actual_c08_net_client_sync"
+      ],
+      "runtime_proof": "/root/C08NetClientSyncProof"
+    },
+    "source_net_client_sync_state_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sync_state",
+      "godot_symbol": "source_net_client_sync_state_input.player",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sync()",
+      "java_expr": "        if(playerSyncTime.poll()){",
+      "rule": "Precomputed descriptor for player.",
+      "tests": [
+        "test_c08_net_client_sync_registration",
+        "test_all_c08_net_client_sync_input_evidence_is_exact",
+        "test_net_client_sync_state",
+        "test_reference_graph_and_actual_c08_net_client_sync"
+      ],
+      "runtime_proof": "/root/C08NetClientSyncProof"
+    },
+    "source_net_client_sync_state_input.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sync_state",
+      "godot_symbol": "source_net_client_sync_state_input.unit",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sync()",
+      "java_expr": "            int uid = dead || unit == null ? -1 : unit.id;",
+      "rule": "Precomputed descriptor for unit.",
+      "tests": [
+        "test_c08_net_client_sync_registration",
+        "test_all_c08_net_client_sync_input_evidence_is_exact",
+        "test_net_client_sync_state",
+        "test_reference_graph_and_actual_c08_net_client_sync"
+      ],
+      "runtime_proof": "/root/C08NetClientSyncProof"
+    },
+    "source_net_client_sync_state_input.camera": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sync_state",
+      "godot_symbol": "source_net_client_sync_state_input.camera",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sync()",
+      "java_expr": "            Call.clientSnapshot(",
+      "rule": "Precomputed descriptor for camera.",
+      "tests": [
+        "test_c08_net_client_sync_registration",
+        "test_all_c08_net_client_sync_input_evidence_is_exact",
+        "test_net_client_sync_state",
+        "test_reference_graph_and_actual_c08_net_client_sync"
+      ],
+      "runtime_proof": "/root/C08NetClientSyncProof"
+    },
+    "source_net_client_sync_state_input.plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sync_state",
+      "godot_symbol": "source_net_client_sync_state_input.plans",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sync()",
+      "java_expr": "            Call.ping(Time.millis());",
+      "rule": "Precomputed descriptor for plans.",
+      "tests": [
+        "test_c08_net_client_sync_registration",
+        "test_all_c08_net_client_sync_input_evidence_is_exact",
+        "test_net_client_sync_state",
+        "test_reference_graph_and_actual_c08_net_client_sync"
+      ],
+      "runtime_proof": "/root/C08NetClientSyncProof"
+    },
+    "source_net_client_sync_state_input.player_sync_poll": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sync_state",
+      "godot_symbol": "source_net_client_sync_state_input.player_sync_poll",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sync()",
+      "java_expr": "            int id = ++player.lastPreviewPlanGroup;",
+      "rule": "Precomputed descriptor for player_sync_poll.",
+      "tests": [
+        "test_c08_net_client_sync_registration",
+        "test_all_c08_net_client_sync_input_evidence_is_exact",
+        "test_net_client_sync_state",
+        "test_reference_graph_and_actual_c08_net_client_sync"
+      ],
+      "runtime_proof": "/root/C08NetClientSyncProof"
+    },
+    "source_net_client_sync_state_input.ping_poll": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sync_state",
+      "godot_symbol": "source_net_client_sync_state_input.ping_poll",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sync()",
+      "java_expr": "            plansOut.truncate(maxPlayerPreviewPlans);",
+      "rule": "Precomputed descriptor for ping_poll.",
+      "tests": [
+        "test_c08_net_client_sync_registration",
+        "test_all_c08_net_client_sync_input_evidence_is_exact",
+        "test_net_client_sync_state",
+        "test_reference_graph_and_actual_c08_net_client_sync"
+      ],
+      "runtime_proof": "/root/C08NetClientSyncProof"
+    },
+    "source_net_client_sync_state_input.plan_sync_poll": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sync_state",
+      "godot_symbol": "source_net_client_sync_state_input.plan_sync_poll",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sync()",
+      "java_expr": "                final int chunkSize = 900 / 12;",
+      "rule": "Precomputed descriptor for plan_sync_poll.",
+      "tests": [
+        "test_c08_net_client_sync_registration",
+        "test_all_c08_net_client_sync_input_evidence_is_exact",
+        "test_net_client_sync_state",
+        "test_reference_graph_and_actual_c08_net_client_sync"
+      ],
+      "runtime_proof": "/root/C08NetClientSyncProof"
+    },
+    "source_net_client_sync_state_input.now_millis": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sync_state",
+      "godot_symbol": "source_net_client_sync_state_input.now_millis",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sync()",
+      "java_expr": "                Call.clientPlanSnapshot(id, null);",
+      "rule": "Precomputed descriptor for now_millis.",
+      "tests": [
+        "test_c08_net_client_sync_registration",
+        "test_all_c08_net_client_sync_input_evidence_is_exact",
+        "test_net_client_sync_state",
+        "test_reference_graph_and_actual_c08_net_client_sync"
+      ],
+      "runtime_proof": "/root/C08NetClientSyncProof"
+    },
+    "source_net_client_sync_state_input.max_player_preview_plans": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sync_state",
+      "godot_symbol": "source_net_client_sync_state_input.max_player_preview_plans",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sync()",
+      "java_expr": "                        Call.clientPlanSnapshot(id, cb);",
+      "rule": "Precomputed descriptor for max_player_preview_plans.",
+      "tests": [
+        "test_c08_net_client_sync_registration",
+        "test_all_c08_net_client_sync_input_evidence_is_exact",
+        "test_net_client_sync_state",
+        "test_reference_graph_and_actual_c08_net_client_sync"
+      ],
+      "runtime_proof": "/root/C08NetClientSyncProof"
+    },
+    "source_net_client_sync_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sync_state",
+      "godot_symbol": "source_net_client_sync_state_result.ops",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sync()",
+      "java_expr": "    void sync(){",
+      "rule": "Precomputed descriptor for ops.",
+      "tests": [
+        "test_c08_net_client_sync_registration",
+        "test_all_c08_net_client_sync_input_evidence_is_exact",
+        "test_net_client_sync_state",
+        "test_reference_graph_and_actual_c08_net_client_sync"
+      ],
+      "runtime_proof": "/root/C08NetClientSyncProof"
+    },
+    "source_net_client_sync_state_result.state": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sync_state",
+      "godot_symbol": "source_net_client_sync_state_result.state",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sync()",
+      "java_expr": "        if(playerSyncTime.poll()){",
+      "rule": "Precomputed descriptor for state.",
+      "tests": [
+        "test_c08_net_client_sync_registration",
+        "test_all_c08_net_client_sync_input_evidence_is_exact",
+        "test_net_client_sync_state",
+        "test_reference_graph_and_actual_c08_net_client_sync"
+      ],
+      "runtime_proof": "/root/C08NetClientSyncProof"
+    },
+    "source_net_client_sync_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sync_state",
+      "godot_symbol": "source_net_client_sync_state_result.throws",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sync()",
+      "java_expr": "            int uid = dead || unit == null ? -1 : unit.id;",
+      "rule": "Precomputed descriptor for throws.",
+      "tests": [
+        "test_c08_net_client_sync_registration",
+        "test_all_c08_net_client_sync_input_evidence_is_exact",
+        "test_net_client_sync_state",
+        "test_reference_graph_and_actual_c08_net_client_sync"
+      ],
+      "runtime_proof": "/root/C08NetClientSyncProof"
+    },
+    "source_net_client_sync_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_net_client_sync_state",
+      "godot_symbol": "source_net_client_sync_state_result.error",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "java_method": "NetClient.sync()",
+      "java_expr": "            Call.clientSnapshot(",
+      "rule": "Precomputed descriptor for error.",
+      "tests": [
+        "test_c08_net_client_sync_registration",
+        "test_all_c08_net_client_sync_input_evidence_is_exact",
+        "test_net_client_sync_state",
+        "test_reference_graph_and_actual_c08_net_client_sync"
+      ],
+      "runtime_proof": "/root/C08NetClientSyncProof"
     }
   },
   "version": 1

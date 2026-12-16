@@ -147513,6 +147513,395 @@
       ],
       "runtime_proof": "/root/C08LogicUpdateEntitiesProof",
       "rule": "Source-backed Logic.updateEntities() state."
+    },
+    "SourceNetState.source_net_client_read_sync_entity_state": {
+      "status": "active",
+      "source_slice": "N2814",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.readSyncEntity(DataInputStream,Reads)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_net_client_read_sync_entity_state_input.id"
+        },
+        {
+          "name": "type_id",
+          "type": "int",
+          "schema": "source_net_client_read_sync_entity_state_input.type_id"
+        },
+        {
+          "name": "entity",
+          "type": "Variant",
+          "schema": "source_net_client_read_sync_entity_state_input.entity"
+        },
+        {
+          "name": "player_id",
+          "type": "int",
+          "schema": "source_net_client_read_sync_entity_state_input.player_id"
+        },
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_client_read_sync_entity_state_input.player"
+        },
+        {
+          "name": "mapped_entity",
+          "type": "Variant",
+          "schema": "source_net_client_read_sync_entity_state_input.mapped_entity"
+        },
+        {
+          "name": "removed_ids",
+          "type": "Array",
+          "schema": "source_net_client_read_sync_entity_state_input.removed_ids"
+        },
+        {
+          "name": "read_error",
+          "type": "Variant",
+          "schema": "source_net_client_read_sync_entity_state_input.read_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "entity",
+        "add",
+        "created",
+        "removed_ids",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_net_client_read_sync_entity_registration",
+        "test_all_c08_net_client_read_sync_entity_input_evidence_is_exact",
+        "test_net_client_read_sync_entity_state",
+        "test_reference_graph_and_actual_c08_net_client_read_sync_entity"
+      ],
+      "runtime_proof": "/root/C08NetClientReadSyncEntityProof",
+      "rule": "Source-backed NetClient.readSyncEntity(DataInputStream,Reads) state."
+    },
+    "SourceNetState.source_net_client_entity_snapshot_state": {
+      "status": "active",
+      "source_slice": "N2814",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.entitySnapshot(short,byte[])",
+      "params": [
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_net_client_entity_snapshot_state_input.amount"
+        },
+        {
+          "name": "data",
+          "type": "PackedByteArray",
+          "schema": "source_net_client_entity_snapshot_state_input.data"
+        },
+        {
+          "name": "now_millis",
+          "type": "int",
+          "schema": "source_net_client_entity_snapshot_state_input.now_millis"
+        },
+        {
+          "name": "entities",
+          "type": "Array",
+          "schema": "source_net_client_entity_snapshot_state_input.entities"
+        },
+        {
+          "name": "error_at",
+          "type": "int",
+          "schema": "source_net_client_entity_snapshot_state_input.error_at"
+        },
+        {
+          "name": "error",
+          "type": "Variant",
+          "schema": "source_net_client_entity_snapshot_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "last_snapshot_timestamp",
+        "read_count",
+        "caught"
+      ],
+      "tests": [
+        "test_c08_net_client_entity_snapshot_registration",
+        "test_all_c08_net_client_entity_snapshot_input_evidence_is_exact",
+        "test_net_client_entity_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_entity_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientEntitySnapshotProof",
+      "rule": "Source-backed NetClient.entitySnapshot(short,byte[]) state."
+    },
+    "SourceNetState.source_net_client_block_snapshot_state": {
+      "status": "active",
+      "source_slice": "N2814",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.blockSnapshot(short,byte[])",
+      "params": [
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_net_client_block_snapshot_state_input.amount"
+        },
+        {
+          "name": "data",
+          "type": "PackedByteArray",
+          "schema": "source_net_client_block_snapshot_state_input.data"
+        },
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_net_client_block_snapshot_state_input.entries"
+        },
+        {
+          "name": "error_at",
+          "type": "int",
+          "schema": "source_net_client_block_snapshot_state_input.error_at"
+        },
+        {
+          "name": "error",
+          "type": "Variant",
+          "schema": "source_net_client_block_snapshot_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "read_count",
+        "broke",
+        "caught"
+      ],
+      "tests": [
+        "test_c08_net_client_block_snapshot_registration",
+        "test_all_c08_net_client_block_snapshot_input_evidence_is_exact",
+        "test_net_client_block_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_block_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientBlockSnapshotProof",
+      "rule": "Source-backed NetClient.blockSnapshot(short,byte[]) state."
+    },
+    "SourceNetState.source_net_client_state_snapshot_state": {
+      "status": "active",
+      "source_slice": "N2814",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.stateSnapshot(float,int,int,boolean,boolean,int,byte,long,long,byte[])",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_net_client_state_snapshot_state_input.state"
+        },
+        {
+          "name": "wave_time",
+          "type": "float",
+          "schema": "source_net_client_state_snapshot_state_input.wave_time"
+        },
+        {
+          "name": "wave",
+          "type": "int",
+          "schema": "source_net_client_state_snapshot_state_input.wave"
+        },
+        {
+          "name": "enemies",
+          "type": "int",
+          "schema": "source_net_client_state_snapshot_state_input.enemies"
+        },
+        {
+          "name": "paused",
+          "type": "bool",
+          "schema": "source_net_client_state_snapshot_state_input.paused"
+        },
+        {
+          "name": "game_over",
+          "type": "bool",
+          "schema": "source_net_client_state_snapshot_state_input.game_over"
+        },
+        {
+          "name": "time_data",
+          "type": "int",
+          "schema": "source_net_client_state_snapshot_state_input.time_data"
+        },
+        {
+          "name": "tps",
+          "type": "int",
+          "schema": "source_net_client_state_snapshot_state_input.tps"
+        },
+        {
+          "name": "rand0",
+          "type": "int",
+          "schema": "source_net_client_state_snapshot_state_input.rand0"
+        },
+        {
+          "name": "rand1",
+          "type": "int",
+          "schema": "source_net_client_state_snapshot_state_input.rand1"
+        },
+        {
+          "name": "core_data",
+          "type": "PackedByteArray",
+          "schema": "source_net_client_state_snapshot_state_input.core_data"
+        },
+        {
+          "name": "teams",
+          "type": "Array",
+          "schema": "source_net_client_state_snapshot_state_input.teams"
+        },
+        {
+          "name": "read_error",
+          "type": "Variant",
+          "schema": "source_net_client_state_snapshot_state_input.read_error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "state",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_net_client_state_snapshot_registration",
+        "test_all_c08_net_client_state_snapshot_input_evidence_is_exact",
+        "test_net_client_state_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_client_state_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetClientStateSnapshotProof",
+      "rule": "Source-backed NetClient.stateSnapshot(float,int,int,boolean,boolean,int,byte,long,long,byte[]) state."
+    },
+    "SourceNetState.source_net_client_update_state": {
+      "status": "active",
+      "source_slice": "N2814",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.update()",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_net_client_update_state_input.state"
+        },
+        {
+          "name": "net_client",
+          "type": "bool",
+          "schema": "source_net_client_update_state_input.net_client"
+        },
+        {
+          "name": "is_game",
+          "type": "bool",
+          "schema": "source_net_client_update_state_input.is_game"
+        },
+        {
+          "name": "connecting",
+          "type": "bool",
+          "schema": "source_net_client_update_state_input.connecting"
+        },
+        {
+          "name": "now_millis",
+          "type": "int",
+          "schema": "source_net_client_update_state_input.now_millis"
+        },
+        {
+          "name": "entity_snapshot_timeout",
+          "type": "int",
+          "schema": "source_net_client_update_state_input.entity_snapshot_timeout"
+        },
+        {
+          "name": "delta",
+          "type": "float",
+          "schema": "source_net_client_update_state_input.delta"
+        },
+        {
+          "name": "data_timeout",
+          "type": "float",
+          "schema": "source_net_client_update_state_input.data_timeout"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "state"
+      ],
+      "tests": [
+        "test_c08_net_client_update_registration",
+        "test_all_c08_net_client_update_input_evidence_is_exact",
+        "test_net_client_update_state",
+        "test_reference_graph_and_actual_c08_net_client_update"
+      ],
+      "runtime_proof": "/root/C08NetClientUpdateProof",
+      "rule": "Source-backed NetClient.update() state."
+    },
+    "SourceNetState.source_net_client_sync_state": {
+      "status": "active",
+      "source_slice": "N2814",
+      "java_source": "core/src/mindustry/core/NetClient.java",
+      "source_method": "NetClient.sync()",
+      "params": [
+        {
+          "name": "state",
+          "type": "Dictionary",
+          "schema": "source_net_client_sync_state_input.state"
+        },
+        {
+          "name": "player",
+          "type": "Dictionary",
+          "schema": "source_net_client_sync_state_input.player"
+        },
+        {
+          "name": "unit",
+          "type": "Variant",
+          "schema": "source_net_client_sync_state_input.unit"
+        },
+        {
+          "name": "camera",
+          "type": "Dictionary",
+          "schema": "source_net_client_sync_state_input.camera"
+        },
+        {
+          "name": "plans",
+          "type": "Array",
+          "schema": "source_net_client_sync_state_input.plans"
+        },
+        {
+          "name": "player_sync_poll",
+          "type": "bool",
+          "schema": "source_net_client_sync_state_input.player_sync_poll"
+        },
+        {
+          "name": "ping_poll",
+          "type": "bool",
+          "schema": "source_net_client_sync_state_input.ping_poll"
+        },
+        {
+          "name": "plan_sync_poll",
+          "type": "bool",
+          "schema": "source_net_client_sync_state_input.plan_sync_poll"
+        },
+        {
+          "name": "now_millis",
+          "type": "int",
+          "schema": "source_net_client_sync_state_input.now_millis"
+        },
+        {
+          "name": "max_player_preview_plans",
+          "type": "int",
+          "schema": "source_net_client_sync_state_input.max_player_preview_plans"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "state",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_net_client_sync_registration",
+        "test_all_c08_net_client_sync_input_evidence_is_exact",
+        "test_net_client_sync_state",
+        "test_reference_graph_and_actual_c08_net_client_sync"
+      ],
+      "runtime_proof": "/root/C08NetClientSyncProof",
+      "rule": "Source-backed NetClient.sync() state."
     }
   },
   "policy": {

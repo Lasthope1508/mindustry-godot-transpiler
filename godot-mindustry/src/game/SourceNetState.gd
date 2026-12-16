@@ -1265,6 +1265,60 @@ static func source_net_client_player_disconnect_state(state: Variant, player_ids
 		player_ids.erase(playerid)
 	return {"state": state, "removed_ids": removed_ids, "player_ids": player_ids, "player_removed": player_removed}
 
+# NetClient.readSyncEntity(DataInputStream,Reads)
+# (NetClient.java:504-538, N2814): stream/entity
+# descriptor frame; id/type reads, found entity,
+# mapped entity and read error precomputed, GD
+# decides add/created and op order. Player-self
+# leg adds unconditionally; created leg adds only
+# when the id is not in the removed set.
+static func source_net_client_read_sync_entity_state(id: int, type_id: int, entity: Variant, player_id: int, player: Variant, mapped_entity: Variant, removed_ids: Array, read_error: Variant) -> Dictionary:
+	var eid: int = wrapi(id, -2147483648, 2147483648)
+	var ops: Array = [["read_int"], ["read_byte"], ["get_by_id", eid]]
+	var add: bool = false
+	var created: bool = false
+	var current: Variant = entity
+	if current == null and eid == player_id:
+		current = player
+		add = true
+	if current == null:
+		ops.append(["map_entity", wrapi(type_id, -128, 128) & 0xFF])
+		current = mapped_entity
+		ops.append(["set_id", current, eid])
+		created = true
+		if not removed_ids.has(eid):
+			add = true
+	ops.append(["read_sync", current])
+	if read_error != null:
+		return {"ops": ops, "entity": current, "add": add, "created": created, "removed_ids": removed_ids, "throws": true, "error": read_error}
+	if created:
+		ops.append(["snap_sync", current])
+	if add:
+		ops.append(["add", current])
+		ops.append(["add_removed_entity", eid])
+		if not removed_ids.has(eid):
+			removed_ids.append(eid)
+	return {"ops": ops, "entity": current, "add": add, "created": created, "removed_ids": removed_ids, "throws": false, "error": null}
+
+# NetClient.entitySnapshot(short,byte[])
+# (NetClient.java:541-555, N2814): timestamp set
+# before the loop even when amount narrows to a
+# non-positive short; a read error stops the loop
+# and is caught with the exact log message.
+static func source_net_client_entity_snapshot_state(amount: int, data: PackedByteArray, now_millis: int, entities: Array, error_at: int, error: Variant) -> Dictionary:
+	var ops: Array = [["set_last_snapshot_timestamp", now_millis], ["set_bytes", data]]
+	var count: int = wrapi(amount, -32768, 32768)
+	var read_count: int = 0
+	var caught: bool = false
+	for j in range(count):
+		if j == error_at:
+			ops.append(["log_err", "Error reading entity snapshot", error])
+			caught = true
+			break
+		ops.append(["read_sync_entity", entities[j] if j < entities.size() else null])
+		read_count += 1
+	return {"ops": ops, "last_snapshot_timestamp": now_millis, "read_count": read_count, "caught": caught}
+
 # NetClient.hiddenSnapshot(IntSeq)
 # (NetClient.java:558-566, N2755): found
 # entities precomputed parallel to ids; walk
@@ -1283,6 +1337,108 @@ static func source_net_client_hidden_snapshot_state(ids: Array, entities: Array)
 			handled_ids.append(id)
 	return {"ops": ops, "visited_ids": visited_ids, "handled_ids": handled_ids}
 
+
+# NetClient.blockSnapshot(short,byte[])
+# (NetClient.java:569-592, N2814): missing tile or
+# build and block-id mismatch both break (never
+# skip-continue); the catch logs the bare error.
+static func source_net_client_block_snapshot_state(amount: int, data: PackedByteArray, entries: Array, error_at: int, error: Variant) -> Dictionary:
+	var ops: Array = [["set_bytes", data]]
+	var count: int = wrapi(amount, -32768, 32768)
+	var read_count: int = 0
+	var broke: bool = false
+	var caught: bool = false
+	for i in range(count):
+		if i == error_at:
+			ops.append(["log_err", error])
+			caught = true
+			break
+		var entry: Dictionary = entries[i] if i < entries.size() else {}
+		var pos: int = wrapi(int(entry.get("pos", 0)), -2147483648, 2147483648)
+		var block: int = wrapi(int(entry.get("block", 0)), -32768, 32768)
+		ops.append(["read_int", pos])
+		ops.append(["read_short", block])
+		ops.append(["tile_lookup", pos])
+		var tile: Variant = entry.get("tile")
+		var build: Variant = entry.get("build")
+		if tile == null or build == null:
+			ops.append(["log_warn", "Missing entity at @. Skipping block snapshot.", tile])
+			broke = true
+			break
+		if int(entry.get("build_block_id", 0)) != block:
+			ops.append(["log_warn", "Block ID mismatch at @: @ != @. Skipping block snapshot.", tile, int(entry.get("build_block_id", 0)), block])
+			broke = true
+			break
+		ops.append(["build_read_sync", build, int(entry.get("version", 0))])
+		read_count += 1
+	return {"ops": ops, "read_count": read_count, "broke": broke, "caught": caught}
+
+# NetClient.stateSnapshot(...) (NetClient.java:
+# 595-636, N2814): wave event only on a strict
+# increase, then wave is overwritten anyway;
+# menu skips the state set; tps is unsigned;
+# rand seeds assigned directly (not F5 generate);
+# empty cores still consume a throwaway read.
+static func source_net_client_state_snapshot_state(state: Dictionary, wave_time: float, wave: int, enemies: int, paused: bool, game_over: bool, time_data: int, tps: int, rand0: int, rand1: int, core_data: PackedByteArray, teams: Array, read_error: Variant) -> Dictionary:
+	var ops: Array = []
+	if wave > int(state.get("wave", 0)):
+		state["wave"] = wave
+		ops.append(["fire_wave_event"])
+	state["game_over"] = game_over
+	state["wavetime"] = _net_client_f32(wave_time)
+	state["wave"] = wave
+	state["enemies"] = enemies
+	if not bool(state.get("is_menu", false)):
+		ops.append(["set_state", "paused" if paused else "playing"])
+	state["server_tps"] = tps & 0xff
+	ops.append(["set_rand_seed0", rand0])
+	ops.append(["set_rand_seed1", rand1])
+	ops.append(["update_net_seconds", time_data])
+	ops.append(["set_bytes", core_data])
+	if read_error != null:
+		return {"ops": ops, "state": state, "throws": true, "error": read_error}
+	ops.append(["read_unsigned_byte", teams.size()])
+	for entry in teams:
+		var team: int = int(entry.get("team", 0)) & 0xff
+		ops.append(["read_unsigned_byte", team])
+		if bool(entry.get("has_cores", false)):
+			ops.append(["core_items_read", entry.get("core")])
+		else:
+			ops.append(["throwaway_item_module_read"])
+	return {"ops": ops, "state": state, "throws": false, "error": null}
+
+# NetClient.update() (NetClient.java:639-668,
+# N2814): sync descriptor in the game leg;
+# snapshot timeout is strict-greater and a zero
+# timestamp never times out; connecting in game
+# does nothing at all.
+static func source_net_client_update_state(state: Dictionary, net_client: bool, is_game: bool, connecting: bool, now_millis: int, entity_snapshot_timeout: int, delta: float, data_timeout: float) -> Dictionary:
+	var ops: Array = []
+	if not net_client:
+		return {"ops": ops, "state": state}
+	if is_game:
+		if not connecting:
+			ops.append(["sync"])
+			var last: int = int(state.get("last_snapshot_timestamp", 0))
+			if last > 0 and now_millis - last > entity_snapshot_timeout:
+				ops.append(["log_err", "Timed out after not received UDP snapshots."])
+				state["quiet"] = true
+				ops.append(["show_error_message", "@disconnect.snapshottimeout"])
+				ops.append(["net_disconnect"])
+				state["last_snapshot_timestamp"] = 0
+	elif not connecting:
+		ops.append(["net_disconnect"])
+	else:
+		var timeout_time: float = _net_client_f32(_net_client_f32(float(state.get("timeout_time", 0.0))) + _net_client_f32(delta))
+		state["timeout_time"] = timeout_time
+		if timeout_time > data_timeout:
+			ops.append(["log_err", "Failed to load data!"])
+			ops.append(["loadfrag_hide"])
+			state["quiet"] = true
+			ops.append(["show_error_message", "@disconnect.data"])
+			ops.append(["net_disconnect"])
+			state["timeout_time"] = 0.0
+	return {"ops": ops, "state": state}
 
 # NetClient.resetTimeout() (NetClient.java:671-673, N2700):
 # Frame: state Dictionary mutated in place; timeout_time set to
@@ -1371,6 +1527,51 @@ static func source_net_client_add_removed_entity_state(state: Dictionary, id: in
 		removed_ids.append(id)
 	state["removed_ids"] = removed_ids
 	return {"state": state, "removed_ids": removed_ids}
+
+# NetClient.sync() (NetClient.java:742-800,
+# N2814): lastSent post-increments during arg
+# evaluation, so it rises even when a missing
+# unit dereferences; plan group pre-increments;
+# plans truncate before the empty check and
+# chunk at 75 (900/12), size 75 included.
+static func source_net_client_sync_state(state: Dictionary, player: Dictionary, unit: Variant, camera: Dictionary, plans: Array, player_sync_poll: bool, ping_poll: bool, plan_sync_poll: bool, now_millis: int, max_player_preview_plans: int) -> Dictionary:
+	var ops: Array = []
+	if player_sync_poll:
+		var dead: bool = bool(player.get("dead", false))
+		var sent: int = int(state.get("last_sent", 0))
+		state["last_sent"] = sent + 1
+		var uid: int = -1 if dead or unit == null else int(unit.get("id", 0))
+		if not dead and unit == null:
+			return {"ops": ops, "state": state, "throws": true, "error": "NullPointerException"}
+		var px: float = _net_client_f32(float(player.get("x", 0.0)) if dead else float(unit.get("x", 0.0)))
+		var py: float = _net_client_f32(float(player.get("y", 0.0)) if dead else float(unit.get("y", 0.0)))
+		var aim_x: float = 0.0 if dead else _net_client_f32(float(unit.get("aim_x", 0.0)))
+		var aim_y: float = 0.0 if dead else _net_client_f32(float(unit.get("aim_y", 0.0)))
+		var rotation: float = 0.0 if unit == null else _net_client_f32(float(unit.get("rotation", 0.0)))
+		var base_rotation: float = _net_client_f32(float(unit.get("base_rotation", 0.0))) if unit != null and bool(unit.get("is_mech", false)) else 0.0
+		var vel_x: float = 0.0 if unit == null else _net_client_f32(float(unit.get("vel_x", 0.0)))
+		var vel_y: float = 0.0 if unit == null else _net_client_f32(float(unit.get("vel_y", 0.0)))
+		var mine_tile: Variant = null if dead else unit.get("mine_tile")
+		var unit_plans: Variant = unit.get("plans") if bool(player.get("is_builder", false)) and unit != null else null
+		ops.append(["client_snapshot", sent, uid, dead, px, py, aim_x, aim_y, rotation, base_rotation, vel_x, vel_y, mine_tile, bool(player.get("boosting", false)), bool(player.get("shooting", false)), bool(player.get("chat_shown", false)), bool(player.get("is_building", false)), player.get("selected_block"), int(player.get("selected_rotation", 0)), unit_plans, _net_client_f32(float(camera.get("x", 0.0))), _net_client_f32(float(camera.get("y", 0.0))), _net_client_f32(float(camera.get("width", 0.0))), _net_client_f32(float(camera.get("height", 0.0)))])
+	if ping_poll:
+		ops.append(["ping", now_millis])
+	if plan_sync_poll:
+		var group_id: int = int(state.get("last_preview_plan_group", 0)) + 1
+		state["last_preview_plan_group"] = group_id
+		var out_plans: Array = plans.duplicate()
+		if out_plans.size() > max_player_preview_plans:
+			out_plans.resize(maxi(max_player_preview_plans, 0))
+		if out_plans.is_empty():
+			ops.append(["client_plan_snapshot", group_id, null])
+		elif out_plans.size() < 75:
+			ops.append(["client_plan_snapshot", group_id, out_plans])
+		else:
+			var i: int = 0
+			while i < out_plans.size():
+				ops.append(["client_plan_snapshot", group_id, out_plans.slice(i, mini(i + 75, out_plans.size()))])
+				i += 75
+	return {"ops": ops, "state": state, "throws": false, "error": null}
 
 # NetClient.getUsid(String) (N2777): Frame: ip slash-strip
 # in GD (latter part), settings key usid-+ip built in GD,
