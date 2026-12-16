@@ -171,3 +171,62 @@ static func source_scripts_run_script_state(script: String, file: String, wrap: 
 # single Context.exit() delegate descriptor.
 static func source_scripts_dispose_state() -> Dictionary:
 	return {"ops": [["context_exit"]]}
+
+
+# Scripts.ScriptModuleProvider.loadSource(String,
+# Scriptable, Object) (N2823, Scripts.java:121-124):
+# null currentMod returns null without delegating;
+# otherwise delegates with the scripts root child.
+# After dispose (109), inner-class order.
+static func source_scripts_load_source_module_state(current_mod: Variant, module_id: String, validator: Variant, delegate_result: Variant) -> Dictionary:
+	if current_mod == null:
+		return {"result": null, "ops": [], "delegate_called": false}
+	return {"result": delegate_result, "ops": [["load_source_delegate", current_mod.get("name"), module_id, current_mod.get("root_scripts"), validator]], "delegate_called": true}
+
+# Scripts.ScriptModuleProvider.loadSource(LoadedMod,
+# String, Fi, Object) (N2823, Scripts.java:126-144):
+# descriptor frame -- locateMod and the recursive
+# call are callee-results, GD computes the lazy
+# directory regex groups itself. A required mod
+# sets currentMod but the recursive call and the
+# module URI keep the original sourceMod; a folder
+# fallback recurses without touching currentMod;
+# a missing folder or module returns null, and
+# isDirectory is short-circuited when the module
+# does not exist. Buffer size is Vars.bufferSize.
+static func source_scripts_load_source_mod_state(source_mod_name: String, module_id: String, root_path: String, root_uri: String, validator: Variant, required_mod: Variant, dir_exists: bool, recursive_result: Variant, module_exists: bool, module_is_directory: bool) -> Dictionary:
+	var ops: Array = []
+	var regex := RegEx.new()
+	regex.compile("^(.+?)/(.+)")
+	var found := regex.search(module_id)
+	var out: Dictionary = {"result": null, "ops": ops, "matched": found != null, "group1": null, "group2": null, "locate_checked": false, "is_directory_checked": false, "current_mod_changed": false, "current_mod_after": null}
+	if found != null:
+		out["group1"] = found.get_string(1)
+		out["group2"] = found.get_string(2)
+		out["locate_checked"] = true
+		ops.append(["locate_mod", found.get_string(1)])
+		if required_mod == null:
+			var dir: String = root_path + "/" + found.get_string(1)
+			ops.append(["dir_child", dir])
+			if not dir_exists:
+				return out
+			ops.append(["load_source_recursive", source_mod_name, found.get_string(2), dir, validator])
+			out["result"] = recursive_result
+			return out
+		out["current_mod_changed"] = true
+		out["current_mod_after"] = required_mod.get("name")
+		ops.append(["set_current_mod", required_mod.get("name")])
+		ops.append(["load_source_recursive", source_mod_name, found.get_string(2), required_mod.get("root_scripts"), validator])
+		out["result"] = recursive_result
+		return out
+	var module: String = root_path + "/" + module_id + ".js"
+	ops.append(["module_child", module])
+	if not module_exists:
+		return out
+	out["is_directory_checked"] = true
+	if module_is_directory:
+		return out
+	var uri: String = source_mod_name + "/" + module_id + ".js"
+	ops.append(["new_module_source", uri])
+	out["result"] = {"reader_buffer_size": 8192, "uri": uri, "root_uri": root_uri, "validator": validator}
+	return out

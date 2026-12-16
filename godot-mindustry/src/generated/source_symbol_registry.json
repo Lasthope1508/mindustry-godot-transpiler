@@ -331353,6 +331353,1142 @@
         "test_reference_graph_and_actual_c08_content_parser_parse"
       ],
       "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_mod_class_loader_initial_value_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_class_loader_initial_value_state",
+      "godot_symbol": "source_mod_class_loader_initial_value_state_result.result",
+      "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+      "java_method": "ModClassLoader.initialValue()",
+      "java_expr": "            return Boolean.FALSE;",
+      "rule": "Boolean.FALSE initial ThreadLocal value.",
+      "tests": [
+        "test_c08_mod_class_loader_initial_value_registration",
+        "test_all_c08_mod_class_loader_initial_value_input_evidence_is_exact",
+        "test_mod_class_loader_initial_value_state",
+        "test_reference_graph_and_actual_c08_mod_class_loader_initial_value"
+      ],
+      "runtime_proof": "/root/C08ModClassLoaderInitialValueProof"
+    },
+    "source_mod_class_loader_initial_value_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_class_loader_initial_value_state",
+      "godot_symbol": "source_mod_class_loader_initial_value_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+      "java_method": "ModClassLoader.initialValue()",
+      "java_expr": "            return Boolean.FALSE;",
+      "rule": "No ops.",
+      "tests": [
+        "test_c08_mod_class_loader_initial_value_registration",
+        "test_all_c08_mod_class_loader_initial_value_input_evidence_is_exact",
+        "test_mod_class_loader_initial_value_state",
+        "test_reference_graph_and_actual_c08_mod_class_loader_initial_value"
+      ],
+      "runtime_proof": "/root/C08ModClassLoaderInitialValueProof"
+    },
+    "source_mod_class_loader_find_class_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_class_loader_find_class_state",
+      "godot_symbol": "source_mod_class_loader_find_class_state_input.name",
+      "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+      "java_method": "ModClassLoader.findClass(String)",
+      "java_expr": "    protected Class<?> findClass(String name) throws ClassNotFoundException{",
+      "rule": "Class name parameter.",
+      "tests": [
+        "test_c08_mod_class_loader_find_class_registration",
+        "test_all_c08_mod_class_loader_find_class_input_evidence_is_exact",
+        "test_mod_class_loader_find_class_state",
+        "test_reference_graph_and_actual_c08_mod_class_loader_find_class"
+      ],
+      "runtime_proof": "/root/C08ModClassLoaderFindClassProof"
+    },
+    "source_mod_class_loader_find_class_state_input.in_child": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_class_loader_find_class_state",
+      "godot_symbol": "source_mod_class_loader_find_class_state_input.in_child",
+      "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+      "java_method": "ModClassLoader.findClass(String)",
+      "java_expr": "        if(inChild.get()){",
+      "rule": "inChild ThreadLocal value.",
+      "tests": [
+        "test_c08_mod_class_loader_find_class_registration",
+        "test_all_c08_mod_class_loader_find_class_input_evidence_is_exact",
+        "test_mod_class_loader_find_class_state",
+        "test_reference_graph_and_actual_c08_mod_class_loader_find_class"
+      ],
+      "runtime_proof": "/root/C08ModClassLoaderFindClassProof"
+    },
+    "source_mod_class_loader_find_class_state_input.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_class_loader_find_class_state",
+      "godot_symbol": "source_mod_class_loader_find_class_state_input.children",
+      "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+      "java_method": "ModClassLoader.findClass(String)",
+      "java_expr": "        int size = children.size;",
+      "rule": "Child loader descriptors {token, load_result, throws, error_message}.",
+      "tests": [
+        "test_c08_mod_class_loader_find_class_registration",
+        "test_all_c08_mod_class_loader_find_class_input_evidence_is_exact",
+        "test_mod_class_loader_find_class_state",
+        "test_reference_graph_and_actual_c08_mod_class_loader_find_class"
+      ],
+      "runtime_proof": "/root/C08ModClassLoaderFindClassProof"
+    },
+    "source_mod_class_loader_find_class_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_class_loader_find_class_state",
+      "godot_symbol": "source_mod_class_loader_find_class_state_result.result",
+      "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+      "java_method": "ModClassLoader.findClass(String)",
+      "java_expr": "                    return children.get(i).loadClass(name);",
+      "rule": "First successful loadClass result, null on throw.",
+      "tests": [
+        "test_c08_mod_class_loader_find_class_registration",
+        "test_all_c08_mod_class_loader_find_class_input_evidence_is_exact",
+        "test_mod_class_loader_find_class_state",
+        "test_reference_graph_and_actual_c08_mod_class_loader_find_class"
+      ],
+      "runtime_proof": "/root/C08ModClassLoaderFindClassProof"
+    },
+    "source_mod_class_loader_find_class_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_class_loader_find_class_state",
+      "godot_symbol": "source_mod_class_loader_find_class_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+      "java_method": "ModClassLoader.findClass(String)",
+      "java_expr": "                    inChild.set(true);",
+      "rule": "set/load/set ops in Java order, finally included.",
+      "tests": [
+        "test_c08_mod_class_loader_find_class_registration",
+        "test_all_c08_mod_class_loader_find_class_input_evidence_is_exact",
+        "test_mod_class_loader_find_class_state",
+        "test_reference_graph_and_actual_c08_mod_class_loader_find_class"
+      ],
+      "runtime_proof": "/root/C08ModClassLoaderFindClassProof"
+    },
+    "source_mod_class_loader_find_class_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_class_loader_find_class_state",
+      "godot_symbol": "source_mod_class_loader_find_class_state_result.throws",
+      "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+      "java_method": "ModClassLoader.findClass(String)",
+      "java_expr": "        throw (last == null ? new ClassNotFoundException(name) : last);",
+      "rule": "True when ClassNotFoundException propagates.",
+      "tests": [
+        "test_c08_mod_class_loader_find_class_registration",
+        "test_all_c08_mod_class_loader_find_class_input_evidence_is_exact",
+        "test_mod_class_loader_find_class_state",
+        "test_reference_graph_and_actual_c08_mod_class_loader_find_class"
+      ],
+      "runtime_proof": "/root/C08ModClassLoaderFindClassProof"
+    },
+    "source_mod_class_loader_find_class_state_result.error_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_class_loader_find_class_state",
+      "godot_symbol": "source_mod_class_loader_find_class_state_result.error_message",
+      "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+      "java_method": "ModClassLoader.findClass(String)",
+      "java_expr": "        throw (last == null ? new ClassNotFoundException(name) : last);",
+      "rule": "Last child error message, or the class name.",
+      "tests": [
+        "test_c08_mod_class_loader_find_class_registration",
+        "test_all_c08_mod_class_loader_find_class_input_evidence_is_exact",
+        "test_mod_class_loader_find_class_state",
+        "test_reference_graph_and_actual_c08_mod_class_loader_find_class"
+      ],
+      "runtime_proof": "/root/C08ModClassLoaderFindClassProof"
+    },
+    "source_mod_class_loader_find_class_state_result.error_token": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_class_loader_find_class_state",
+      "godot_symbol": "source_mod_class_loader_find_class_state_result.error_token",
+      "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+      "java_method": "ModClassLoader.findClass(String)",
+      "java_expr": "                last = e;",
+      "rule": "Last child token whose exception is rethrown, null for a fresh exception.",
+      "tests": [
+        "test_c08_mod_class_loader_find_class_registration",
+        "test_all_c08_mod_class_loader_find_class_input_evidence_is_exact",
+        "test_mod_class_loader_find_class_state",
+        "test_reference_graph_and_actual_c08_mod_class_loader_find_class"
+      ],
+      "runtime_proof": "/root/C08ModClassLoaderFindClassProof"
+    },
+    "source_mod_class_loader_find_class_state_result.in_child_after": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mod_class_loader_find_class_state",
+      "godot_symbol": "source_mod_class_loader_find_class_state_result.in_child_after",
+      "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+      "java_method": "ModClassLoader.findClass(String)",
+      "java_expr": "                    inChild.set(false);",
+      "rule": "Finally/reset leaves inChild false on every path.",
+      "tests": [
+        "test_c08_mod_class_loader_find_class_registration",
+        "test_all_c08_mod_class_loader_find_class_input_evidence_is_exact",
+        "test_mod_class_loader_find_class_state",
+        "test_reference_graph_and_actual_c08_mod_class_loader_find_class"
+      ],
+      "runtime_proof": "/root/C08ModClassLoaderFindClassProof"
+    },
+    "source_data_audio_loader_unload_state_input.loaded_sounds": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_audio_loader_unload_state",
+      "godot_symbol": "source_data_audio_loader_unload_state_input.loaded_sounds",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "java_method": "DataAudioLoader.unload()",
+      "java_expr": "        for(var sound : loadedSounds){",
+      "rule": "Loaded sound descriptors {token, dispose_throws}.",
+      "tests": [
+        "test_c08_data_audio_loader_unload_registration",
+        "test_all_c08_data_audio_loader_unload_input_evidence_is_exact",
+        "test_data_audio_loader_unload_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_unload"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderUnloadProof"
+    },
+    "source_data_audio_loader_unload_state_input.loaded_music": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_audio_loader_unload_state",
+      "godot_symbol": "source_data_audio_loader_unload_state_input.loaded_music",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "java_method": "DataAudioLoader.unload()",
+      "java_expr": "        for(var music : loadedMusic){",
+      "rule": "Loaded music descriptors {token, dispose_throws}.",
+      "tests": [
+        "test_c08_data_audio_loader_unload_registration",
+        "test_all_c08_data_audio_loader_unload_input_evidence_is_exact",
+        "test_data_audio_loader_unload_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_unload"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderUnloadProof"
+    },
+    "source_data_audio_loader_unload_state_input.registered": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_audio_loader_unload_state",
+      "godot_symbol": "source_data_audio_loader_unload_state_input.registered",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "java_method": "DataAudioLoader.unload()",
+      "java_expr": "           for(String reg : registered){",
+      "rule": "Registered asset descriptors {name, throws}.",
+      "tests": [
+        "test_c08_data_audio_loader_unload_registration",
+        "test_all_c08_data_audio_loader_unload_input_evidence_is_exact",
+        "test_data_audio_loader_unload_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_unload"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderUnloadProof"
+    },
+    "source_data_audio_loader_unload_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_audio_loader_unload_state",
+      "godot_symbol": "source_data_audio_loader_unload_state_input.headless",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "java_method": "DataAudioLoader.unload()",
+      "java_expr": "        if(!Vars.headless){",
+      "rule": "Vars.headless value.",
+      "tests": [
+        "test_c08_data_audio_loader_unload_registration",
+        "test_all_c08_data_audio_loader_unload_input_evidence_is_exact",
+        "test_data_audio_loader_unload_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_unload"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderUnloadProof"
+    },
+    "source_data_audio_loader_unload_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_audio_loader_unload_state",
+      "godot_symbol": "source_data_audio_loader_unload_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "java_method": "DataAudioLoader.unload()",
+      "java_expr": "            sound.dispose();",
+      "rule": "Dispose/unregister/unload/clear ops in Java order.",
+      "tests": [
+        "test_c08_data_audio_loader_unload_registration",
+        "test_all_c08_data_audio_loader_unload_input_evidence_is_exact",
+        "test_data_audio_loader_unload_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_unload"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderUnloadProof"
+    },
+    "source_data_audio_loader_unload_state_result.loaded_sounds_after": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_audio_loader_unload_state",
+      "godot_symbol": "source_data_audio_loader_unload_state_result.loaded_sounds_after",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "java_method": "DataAudioLoader.unload()",
+      "java_expr": "        loadedSounds.clear();",
+      "rule": "Cleared on success, original tokens on throw.",
+      "tests": [
+        "test_c08_data_audio_loader_unload_registration",
+        "test_all_c08_data_audio_loader_unload_input_evidence_is_exact",
+        "test_data_audio_loader_unload_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_unload"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderUnloadProof"
+    },
+    "source_data_audio_loader_unload_state_result.loaded_music_after": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_audio_loader_unload_state",
+      "godot_symbol": "source_data_audio_loader_unload_state_result.loaded_music_after",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "java_method": "DataAudioLoader.unload()",
+      "java_expr": "        loadedMusic.clear();",
+      "rule": "Cleared on success, original tokens on throw.",
+      "tests": [
+        "test_c08_data_audio_loader_unload_registration",
+        "test_all_c08_data_audio_loader_unload_input_evidence_is_exact",
+        "test_data_audio_loader_unload_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_unload"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderUnloadProof"
+    },
+    "source_data_audio_loader_unload_state_result.registered_after": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_audio_loader_unload_state",
+      "godot_symbol": "source_data_audio_loader_unload_state_result.registered_after",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "java_method": "DataAudioLoader.unload()",
+      "java_expr": "        registered.clear();",
+      "rule": "Cleared on success, original names on throw.",
+      "tests": [
+        "test_c08_data_audio_loader_unload_registration",
+        "test_all_c08_data_audio_loader_unload_input_evidence_is_exact",
+        "test_data_audio_loader_unload_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_unload"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderUnloadProof"
+    },
+    "source_data_audio_loader_unload_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_audio_loader_unload_state",
+      "godot_symbol": "source_data_audio_loader_unload_state_result.error",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "java_method": "DataAudioLoader.unload()",
+      "java_expr": "            sound.dispose();",
+      "rule": "Propagating dispose/unload throw descriptor, null normally.",
+      "tests": [
+        "test_c08_data_audio_loader_unload_registration",
+        "test_all_c08_data_audio_loader_unload_input_evidence_is_exact",
+        "test_data_audio_loader_unload_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_unload"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderUnloadProof"
+    },
+    "source_data_audio_loader_unload_state_result.clears_done": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_audio_loader_unload_state",
+      "godot_symbol": "source_data_audio_loader_unload_state_result.clears_done",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "java_method": "DataAudioLoader.unload()",
+      "java_expr": "        loadedSounds.clear();",
+      "rule": "Clears run only when nothing throws.",
+      "tests": [
+        "test_c08_data_audio_loader_unload_registration",
+        "test_all_c08_data_audio_loader_unload_input_evidence_is_exact",
+        "test_data_audio_loader_unload_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_unload"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderUnloadProof"
+    },
+    "source_data_patcher_apply_assets_state_input.applied": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_input.applied",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "        if(applied){",
+      "rule": "applied field before the call.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_input.unapply_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_input.unapply_throws",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "            unapply();",
+      "rule": "unapply() callee-result throw descriptor.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_input.patches": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_input.patches",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "        //patches are read first.",
+      "rule": "PatchAsset descriptors in visited order.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_input.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_input.content",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "        if(!content.isEmpty()){",
+      "rule": "ContentAsset descriptors in visited order.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_input.reload_content_world": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_input.reload_content_world",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "            if(reloadContentWorld) fixContentArrays();",
+      "rule": "reloadContentWorld parameter.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_input.planet_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_input.planet_name",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "                if(Vars.state.rules.planet != null && value.has(\"requiredPlanets\")){",
+      "rule": "rules.planet name, null when no planet.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_input.headless",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "                    if(Vars.headless){",
+      "rule": "Vars.headless value.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_input.mod_contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_input.mod_contents",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "                all.addAll(arr.select(c -> c.minfo.mod == dpMod));",
+      "rule": "Content descriptors selected by minfo.mod == dpMod, callee-result.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_input.errored_contents": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_input.errored_contents",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "            for(var errored : dpMod.erroredContent){",
+      "rule": "dpMod.erroredContent descriptors.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_input.after_callbacks": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_input.after_callbacks",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "        afterCallbacks.each(Runnable::run);",
+      "rule": "afterCallbacks runnable descriptors.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "            unapply();",
+      "rule": "Unapply through after-callback ops in exact Java order.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_result.applied_after": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_result.applied_after",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "        applied = true;",
+      "rule": "applied field after the call.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_result.early_return": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_result.early_return",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "        if(patches.isEmpty() && content.isEmpty()) return;",
+      "rule": "True when both sequences empty.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_result.needs_array_fix": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_result.needs_array_fix",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "                    needsArrayFix = true;",
+      "rule": "needsArrayFix set by item/liquid content.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_result.patches_after": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_result.patches_after",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "        for(var set : patches){",
+      "rule": "Per-patch warnings/error/name/json state.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_result.content_after": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_result.content_after",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "                asset.errored = false;",
+      "rule": "Per-asset errored/warnings/content state.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_result.added_vars": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_result.added_vars",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "                    addedVars.add(Vars.logicVars.put(\"@\" + u.name, u, false));",
+      "rule": "logicVars put results added to addedVars.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_result.removed": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_result.removed",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "                        Vars.content.remove(lastAdded);",
+      "rule": "Content tokens removed from Vars.content in order.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_result.error",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "            unapply();",
+      "rule": "Propagating throw descriptor, null normally.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_result.fix_content_arrays_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_result.fix_content_arrays_called",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "            if(reloadContentWorld) fixContentArrays();",
+      "rule": "fixContentArrays only when reloadContentWorld and content non-empty.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_result.finish_parsing_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_result.finish_parsing_called",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "            parser.finishParsing();",
+      "rule": "parser.finishParsing only inside the content block.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_result.currently_applying_patch": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_result.currently_applying_patch",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "                currentlyApplyingPatch = null;",
+      "rule": "Null after each patch, success or catch.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_result.currently_applying_content": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_result.currently_applying_content",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "            currentlyApplyingContent = null;",
+      "rule": "Null after the content loop.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_data_patcher_apply_assets_state_result.after_callbacks_run": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "godot_symbol": "source_data_patcher_apply_assets_state_result.after_callbacks_run",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "java_expr": "        afterCallbacks.each(Runnable::run);",
+      "rule": "Callback tokens run before any throw.",
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof"
+    },
+    "source_scripts_load_source_module_state_input.current_mod": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_module_state",
+      "godot_symbol": "source_scripts_load_source_module_state_input.current_mod",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(String,Scriptable,Object)",
+      "java_expr": "            if(currentMod == null) return null;",
+      "rule": "currentMod descriptor {name, root_scripts}, null allowed.",
+      "tests": [
+        "test_c08_scripts_load_source_module_registration",
+        "test_all_c08_scripts_load_source_module_input_evidence_is_exact",
+        "test_scripts_load_source_module_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_module"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModuleProof"
+    },
+    "source_scripts_load_source_module_state_input.module_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_module_state",
+      "godot_symbol": "source_scripts_load_source_module_state_input.module_id",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(String,Scriptable,Object)",
+      "java_expr": "        public ModuleSource loadSource(String moduleId, Scriptable paths, Object validator) throws URISyntaxException{",
+      "rule": "moduleId parameter.",
+      "tests": [
+        "test_c08_scripts_load_source_module_registration",
+        "test_all_c08_scripts_load_source_module_input_evidence_is_exact",
+        "test_scripts_load_source_module_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_module"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModuleProof"
+    },
+    "source_scripts_load_source_module_state_input.validator": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_module_state",
+      "godot_symbol": "source_scripts_load_source_module_state_input.validator",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(String,Scriptable,Object)",
+      "java_expr": "        public ModuleSource loadSource(String moduleId, Scriptable paths, Object validator) throws URISyntaxException{",
+      "rule": "validator token, identity preserved.",
+      "tests": [
+        "test_c08_scripts_load_source_module_registration",
+        "test_all_c08_scripts_load_source_module_input_evidence_is_exact",
+        "test_scripts_load_source_module_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_module"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModuleProof"
+    },
+    "source_scripts_load_source_module_state_input.delegate_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_module_state",
+      "godot_symbol": "source_scripts_load_source_module_state_input.delegate_result",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(String,Scriptable,Object)",
+      "java_expr": "            return loadSource(currentMod, moduleId, currentMod.root.child(\"scripts\"), validator);",
+      "rule": "Private loadSource callee-result descriptor.",
+      "tests": [
+        "test_c08_scripts_load_source_module_registration",
+        "test_all_c08_scripts_load_source_module_input_evidence_is_exact",
+        "test_scripts_load_source_module_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_module"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModuleProof"
+    },
+    "source_scripts_load_source_module_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_module_state",
+      "godot_symbol": "source_scripts_load_source_module_state_result.result",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(String,Scriptable,Object)",
+      "java_expr": "            if(currentMod == null) return null;",
+      "rule": "Null without a current mod, delegate result otherwise.",
+      "tests": [
+        "test_c08_scripts_load_source_module_registration",
+        "test_all_c08_scripts_load_source_module_input_evidence_is_exact",
+        "test_scripts_load_source_module_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_module"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModuleProof"
+    },
+    "source_scripts_load_source_module_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_module_state",
+      "godot_symbol": "source_scripts_load_source_module_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(String,Scriptable,Object)",
+      "java_expr": "            return loadSource(currentMod, moduleId, currentMod.root.child(\"scripts\"), validator);",
+      "rule": "Delegate op only when currentMod non-null.",
+      "tests": [
+        "test_c08_scripts_load_source_module_registration",
+        "test_all_c08_scripts_load_source_module_input_evidence_is_exact",
+        "test_scripts_load_source_module_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_module"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModuleProof"
+    },
+    "source_scripts_load_source_module_state_result.delegate_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_module_state",
+      "godot_symbol": "source_scripts_load_source_module_state_result.delegate_called",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(String,Scriptable,Object)",
+      "java_expr": "            return loadSource(currentMod, moduleId, currentMod.root.child(\"scripts\"), validator);",
+      "rule": "Short-circuit pin for the null check.",
+      "tests": [
+        "test_c08_scripts_load_source_module_registration",
+        "test_all_c08_scripts_load_source_module_input_evidence_is_exact",
+        "test_scripts_load_source_module_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_module"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModuleProof"
+    },
+    "source_scripts_load_source_mod_state_input.source_mod_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "godot_symbol": "source_scripts_load_source_mod_state_input.source_mod_name",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "java_expr": "            return new ModuleSource(module.reader(Vars.bufferSize), new URI(sourceMod.name + \"/\" + moduleId + \".js\"), root.file().toURI(), validator);",
+      "rule": "sourceMod.name for the module URI.",
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
+    },
+    "source_scripts_load_source_mod_state_input.module_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "godot_symbol": "source_scripts_load_source_mod_state_input.module_id",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "java_expr": "        private ModuleSource loadSource(LoadedMod sourceMod, String moduleId, Fi root, Object validator) throws URISyntaxException{",
+      "rule": "moduleId parameter.",
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
+    },
+    "source_scripts_load_source_mod_state_input.root_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "godot_symbol": "source_scripts_load_source_mod_state_input.root_path",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "java_expr": "            Fi module = root.child(moduleId + \".js\");",
+      "rule": "root Fi path descriptor.",
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
+    },
+    "source_scripts_load_source_mod_state_input.root_uri": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "godot_symbol": "source_scripts_load_source_mod_state_input.root_uri",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "java_expr": "            return new ModuleSource(module.reader(Vars.bufferSize), new URI(sourceMod.name + \"/\" + moduleId + \".js\"), root.file().toURI(), validator);",
+      "rule": "root.file().toURI() descriptor.",
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
+    },
+    "source_scripts_load_source_mod_state_input.validator": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "godot_symbol": "source_scripts_load_source_mod_state_input.validator",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "java_expr": "        private ModuleSource loadSource(LoadedMod sourceMod, String moduleId, Fi root, Object validator) throws URISyntaxException{",
+      "rule": "validator token, identity preserved.",
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
+    },
+    "source_scripts_load_source_mod_state_input.required_mod": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "godot_symbol": "source_scripts_load_source_mod_state_input.required_mod",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "java_expr": "                LoadedMod required = Vars.mods.locateMod(matched.group(1));",
+      "rule": "locateMod callee-result descriptor, null allowed.",
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
+    },
+    "source_scripts_load_source_mod_state_input.dir_exists": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "godot_symbol": "source_scripts_load_source_mod_state_input.dir_exists",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "java_expr": "                    if(!dir.exists()) return null; // Mod and folder not found",
+      "rule": "Folder Fi exists() result.",
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
+    },
+    "source_scripts_load_source_mod_state_input.recursive_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "godot_symbol": "source_scripts_load_source_mod_state_input.recursive_result",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "java_expr": "                    return loadSource(sourceMod, script, dir, validator);",
+      "rule": "Recursive loadSource callee-result descriptor.",
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
+    },
+    "source_scripts_load_source_mod_state_input.module_exists": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "godot_symbol": "source_scripts_load_source_mod_state_input.module_exists",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "java_expr": "            if(!module.exists() || module.isDirectory()) return null;",
+      "rule": "module.exists() result.",
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
+    },
+    "source_scripts_load_source_mod_state_input.module_is_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "godot_symbol": "source_scripts_load_source_mod_state_input.module_is_directory",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "java_expr": "            if(!module.exists() || module.isDirectory()) return null;",
+      "rule": "module.isDirectory() result.",
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
+    },
+    "source_scripts_load_source_mod_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "godot_symbol": "source_scripts_load_source_mod_state_result.result",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "java_expr": "            if(!module.exists() || module.isDirectory()) return null;",
+      "rule": "ModuleSource descriptor or recursive result, null on miss.",
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
+    },
+    "source_scripts_load_source_mod_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "godot_symbol": "source_scripts_load_source_mod_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "java_expr": "                LoadedMod required = Vars.mods.locateMod(matched.group(1));",
+      "rule": "Locate/recursive/construct ops in Java order.",
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
+    },
+    "source_scripts_load_source_mod_state_result.matched": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "godot_symbol": "source_scripts_load_source_mod_state_result.matched",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "java_expr": "            if(matched.find()){",
+      "rule": "directory regex find() result, computed in GD.",
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
+    },
+    "source_scripts_load_source_mod_state_result.group1": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "godot_symbol": "source_scripts_load_source_mod_state_result.group1",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "java_expr": "                String script = matched.group(2);",
+      "rule": "Matcher group 1, null when unmatched.",
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
+    },
+    "source_scripts_load_source_mod_state_result.group2": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "godot_symbol": "source_scripts_load_source_mod_state_result.group2",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "java_expr": "                String script = matched.group(2);",
+      "rule": "Matcher group 2, null when unmatched.",
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
+    },
+    "source_scripts_load_source_mod_state_result.locate_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "godot_symbol": "source_scripts_load_source_mod_state_result.locate_checked",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "java_expr": "                LoadedMod required = Vars.mods.locateMod(matched.group(1));",
+      "rule": "locateMod evaluated only when matched.",
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
+    },
+    "source_scripts_load_source_mod_state_result.is_directory_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "godot_symbol": "source_scripts_load_source_mod_state_result.is_directory_checked",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "java_expr": "            if(!module.exists() || module.isDirectory()) return null;",
+      "rule": "Short-circuit pin: isDirectory only when module exists.",
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
+    },
+    "source_scripts_load_source_mod_state_result.current_mod_changed": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "godot_symbol": "source_scripts_load_source_mod_state_result.current_mod_changed",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "java_expr": "                currentMod = required;",
+      "rule": "currentMod set only when a required mod is found.",
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
+    },
+    "source_scripts_load_source_mod_state_result.current_mod_after": {
+      "status": "source-backed",
+      "godot_owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "godot_symbol": "source_scripts_load_source_mod_state_result.current_mod_after",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "java_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "java_expr": "                currentMod = required;",
+      "rule": "Required mod name, null when unchanged.",
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof"
     }
   },
   "version": 1

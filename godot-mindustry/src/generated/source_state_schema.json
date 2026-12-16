@@ -379112,6 +379112,815 @@
       },
       "runtime_proof": "/root/C08ContentParserParseProof",
       "rule": "Source-backed ContentParser.parse(LoadedMod,String,String,Fi,ContentType) state from ContentParser.java."
+    },
+    "source_mod_class_loader_initial_value_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_class_loader_initial_value_state",
+      "source_slice": "N2823",
+      "keys": {
+        "result": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+          "java_expr": "            return Boolean.FALSE;",
+          "rule": "Boolean.FALSE initial ThreadLocal value.",
+          "used_by": [
+            "SourceModsState.source_mod_class_loader_initial_value_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+          "java_expr": "            return Boolean.FALSE;",
+          "rule": "No ops.",
+          "used_by": [
+            "SourceModsState.source_mod_class_loader_initial_value_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModClassLoaderInitialValueProof",
+      "rule": "Source-backed ModClassLoader.initialValue() state from ModClassLoader.java."
+    },
+    "source_mod_class_loader_find_class_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_class_loader_find_class_state",
+      "source_slice": "N2823",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+          "java_expr": "    protected Class<?> findClass(String name) throws ClassNotFoundException{",
+          "rule": "Class name parameter.",
+          "used_by": [
+            "SourceModsState.source_mod_class_loader_find_class_state"
+          ]
+        },
+        "in_child": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+          "java_expr": "        if(inChild.get()){",
+          "rule": "inChild ThreadLocal value.",
+          "used_by": [
+            "SourceModsState.source_mod_class_loader_find_class_state"
+          ]
+        },
+        "children": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+          "java_expr": "        int size = children.size;",
+          "rule": "Child loader descriptors {token, load_result, throws, error_message}.",
+          "used_by": [
+            "SourceModsState.source_mod_class_loader_find_class_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModClassLoaderFindClassProof",
+      "rule": "Source-backed ModClassLoader.findClass(String) state from ModClassLoader.java."
+    },
+    "source_mod_class_loader_find_class_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mod_class_loader_find_class_state",
+      "source_slice": "N2823",
+      "keys": {
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+          "java_expr": "                    return children.get(i).loadClass(name);",
+          "rule": "First successful loadClass result, null on throw.",
+          "used_by": [
+            "SourceModsState.source_mod_class_loader_find_class_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+          "java_expr": "                    inChild.set(true);",
+          "rule": "set/load/set ops in Java order, finally included.",
+          "used_by": [
+            "SourceModsState.source_mod_class_loader_find_class_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+          "java_expr": "        throw (last == null ? new ClassNotFoundException(name) : last);",
+          "rule": "True when ClassNotFoundException propagates.",
+          "used_by": [
+            "SourceModsState.source_mod_class_loader_find_class_state"
+          ]
+        },
+        "error_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+          "java_expr": "        throw (last == null ? new ClassNotFoundException(name) : last);",
+          "rule": "Last child error message, or the class name.",
+          "used_by": [
+            "SourceModsState.source_mod_class_loader_find_class_state"
+          ]
+        },
+        "error_token": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+          "java_expr": "                last = e;",
+          "rule": "Last child token whose exception is rethrown, null for a fresh exception.",
+          "used_by": [
+            "SourceModsState.source_mod_class_loader_find_class_state"
+          ]
+        },
+        "in_child_after": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+          "java_expr": "                    inChild.set(false);",
+          "rule": "Finally/reset leaves inChild false on every path.",
+          "used_by": [
+            "SourceModsState.source_mod_class_loader_find_class_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModClassLoaderFindClassProof",
+      "rule": "Source-backed ModClassLoader.findClass(String) state from ModClassLoader.java."
+    },
+    "source_data_audio_loader_unload_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_audio_loader_unload_state",
+      "source_slice": "N2823",
+      "keys": {
+        "loaded_sounds": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+          "java_expr": "        for(var sound : loadedSounds){",
+          "rule": "Loaded sound descriptors {token, dispose_throws}.",
+          "used_by": [
+            "SourceDataManagerState.source_data_audio_loader_unload_state"
+          ]
+        },
+        "loaded_music": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+          "java_expr": "        for(var music : loadedMusic){",
+          "rule": "Loaded music descriptors {token, dispose_throws}.",
+          "used_by": [
+            "SourceDataManagerState.source_data_audio_loader_unload_state"
+          ]
+        },
+        "registered": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+          "java_expr": "           for(String reg : registered){",
+          "rule": "Registered asset descriptors {name, throws}.",
+          "used_by": [
+            "SourceDataManagerState.source_data_audio_loader_unload_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+          "java_expr": "        if(!Vars.headless){",
+          "rule": "Vars.headless value.",
+          "used_by": [
+            "SourceDataManagerState.source_data_audio_loader_unload_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAudioLoaderUnloadProof",
+      "rule": "Source-backed DataAudioLoader.unload() state from DataAudioLoader.java."
+    },
+    "source_data_audio_loader_unload_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_audio_loader_unload_state",
+      "source_slice": "N2823",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+          "java_expr": "            sound.dispose();",
+          "rule": "Dispose/unregister/unload/clear ops in Java order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_audio_loader_unload_state"
+          ]
+        },
+        "loaded_sounds_after": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+          "java_expr": "        loadedSounds.clear();",
+          "rule": "Cleared on success, original tokens on throw.",
+          "used_by": [
+            "SourceDataManagerState.source_data_audio_loader_unload_state"
+          ]
+        },
+        "loaded_music_after": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+          "java_expr": "        loadedMusic.clear();",
+          "rule": "Cleared on success, original tokens on throw.",
+          "used_by": [
+            "SourceDataManagerState.source_data_audio_loader_unload_state"
+          ]
+        },
+        "registered_after": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+          "java_expr": "        registered.clear();",
+          "rule": "Cleared on success, original names on throw.",
+          "used_by": [
+            "SourceDataManagerState.source_data_audio_loader_unload_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+          "java_expr": "            sound.dispose();",
+          "rule": "Propagating dispose/unload throw descriptor, null normally.",
+          "used_by": [
+            "SourceDataManagerState.source_data_audio_loader_unload_state"
+          ]
+        },
+        "clears_done": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+          "java_expr": "        loadedSounds.clear();",
+          "rule": "Clears run only when nothing throws.",
+          "used_by": [
+            "SourceDataManagerState.source_data_audio_loader_unload_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAudioLoaderUnloadProof",
+      "rule": "Source-backed DataAudioLoader.unload() state from DataAudioLoader.java."
+    },
+    "source_data_patcher_apply_assets_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "source_slice": "N2823",
+      "keys": {
+        "applied": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(applied){",
+          "rule": "applied field before the call.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "unapply_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            unapply();",
+          "rule": "unapply() callee-result throw descriptor.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "patches": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        //patches are read first.",
+          "rule": "PatchAsset descriptors in visited order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "content": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(!content.isEmpty()){",
+          "rule": "ContentAsset descriptors in visited order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "reload_content_world": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            if(reloadContentWorld) fixContentArrays();",
+          "rule": "reloadContentWorld parameter.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "planet_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                if(Vars.state.rules.planet != null && value.has(\"requiredPlanets\")){",
+          "rule": "rules.planet name, null when no planet.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    if(Vars.headless){",
+          "rule": "Vars.headless value.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "mod_contents": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                all.addAll(arr.select(c -> c.minfo.mod == dpMod));",
+          "rule": "Content descriptors selected by minfo.mod == dpMod, callee-result.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "errored_contents": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            for(var errored : dpMod.erroredContent){",
+          "rule": "dpMod.erroredContent descriptors.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "after_callbacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        afterCallbacks.each(Runnable::run);",
+          "rule": "afterCallbacks runnable descriptors.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof",
+      "rule": "Source-backed DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean) state from DataPatcher.java."
+    },
+    "source_data_patcher_apply_assets_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_apply_assets_state",
+      "source_slice": "N2823",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            unapply();",
+          "rule": "Unapply through after-callback ops in exact Java order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "applied_after": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        applied = true;",
+          "rule": "applied field after the call.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "early_return": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(patches.isEmpty() && content.isEmpty()) return;",
+          "rule": "True when both sequences empty.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "needs_array_fix": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    needsArrayFix = true;",
+          "rule": "needsArrayFix set by item/liquid content.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "patches_after": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        for(var set : patches){",
+          "rule": "Per-patch warnings/error/name/json state.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "content_after": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                asset.errored = false;",
+          "rule": "Per-asset errored/warnings/content state.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "added_vars": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    addedVars.add(Vars.logicVars.put(\"@\" + u.name, u, false));",
+          "rule": "logicVars put results added to addedVars.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "removed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                        Vars.content.remove(lastAdded);",
+          "rule": "Content tokens removed from Vars.content in order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            unapply();",
+          "rule": "Propagating throw descriptor, null normally.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "fix_content_arrays_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            if(reloadContentWorld) fixContentArrays();",
+          "rule": "fixContentArrays only when reloadContentWorld and content non-empty.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "finish_parsing_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            parser.finishParsing();",
+          "rule": "parser.finishParsing only inside the content block.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "currently_applying_patch": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                currentlyApplyingPatch = null;",
+          "rule": "Null after each patch, success or catch.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "currently_applying_content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            currentlyApplyingContent = null;",
+          "rule": "Null after the content loop.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        },
+        "after_callbacks_run": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        afterCallbacks.each(Runnable::run);",
+          "rule": "Callback tokens run before any throw.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_apply_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof",
+      "rule": "Source-backed DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean) state from DataPatcher.java."
+    },
+    "source_scripts_load_source_module_state_input": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_load_source_module_state",
+      "source_slice": "N2823",
+      "keys": {
+        "current_mod": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            if(currentMod == null) return null;",
+          "rule": "currentMod descriptor {name, root_scripts}, null allowed.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_module_state"
+          ]
+        },
+        "module_id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        public ModuleSource loadSource(String moduleId, Scriptable paths, Object validator) throws URISyntaxException{",
+          "rule": "moduleId parameter.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_module_state"
+          ]
+        },
+        "validator": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        public ModuleSource loadSource(String moduleId, Scriptable paths, Object validator) throws URISyntaxException{",
+          "rule": "validator token, identity preserved.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_module_state"
+          ]
+        },
+        "delegate_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            return loadSource(currentMod, moduleId, currentMod.root.child(\"scripts\"), validator);",
+          "rule": "Private loadSource callee-result descriptor.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_module_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsLoadSourceModuleProof",
+      "rule": "Source-backed Scripts.ScriptModuleProvider.loadSource(String,Scriptable,Object) state from Scripts.java."
+    },
+    "source_scripts_load_source_module_state_result": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_load_source_module_state",
+      "source_slice": "N2823",
+      "keys": {
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            if(currentMod == null) return null;",
+          "rule": "Null without a current mod, delegate result otherwise.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_module_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            return loadSource(currentMod, moduleId, currentMod.root.child(\"scripts\"), validator);",
+          "rule": "Delegate op only when currentMod non-null.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_module_state"
+          ]
+        },
+        "delegate_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            return loadSource(currentMod, moduleId, currentMod.root.child(\"scripts\"), validator);",
+          "rule": "Short-circuit pin for the null check.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_module_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsLoadSourceModuleProof",
+      "rule": "Source-backed Scripts.ScriptModuleProvider.loadSource(String,Scriptable,Object) state from Scripts.java."
+    },
+    "source_scripts_load_source_mod_state_input": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "source_slice": "N2823",
+      "keys": {
+        "source_mod_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            return new ModuleSource(module.reader(Vars.bufferSize), new URI(sourceMod.name + \"/\" + moduleId + \".js\"), root.file().toURI(), validator);",
+          "rule": "sourceMod.name for the module URI.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_mod_state"
+          ]
+        },
+        "module_id": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        private ModuleSource loadSource(LoadedMod sourceMod, String moduleId, Fi root, Object validator) throws URISyntaxException{",
+          "rule": "moduleId parameter.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_mod_state"
+          ]
+        },
+        "root_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            Fi module = root.child(moduleId + \".js\");",
+          "rule": "root Fi path descriptor.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_mod_state"
+          ]
+        },
+        "root_uri": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            return new ModuleSource(module.reader(Vars.bufferSize), new URI(sourceMod.name + \"/\" + moduleId + \".js\"), root.file().toURI(), validator);",
+          "rule": "root.file().toURI() descriptor.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_mod_state"
+          ]
+        },
+        "validator": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "        private ModuleSource loadSource(LoadedMod sourceMod, String moduleId, Fi root, Object validator) throws URISyntaxException{",
+          "rule": "validator token, identity preserved.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_mod_state"
+          ]
+        },
+        "required_mod": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "                LoadedMod required = Vars.mods.locateMod(matched.group(1));",
+          "rule": "locateMod callee-result descriptor, null allowed.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_mod_state"
+          ]
+        },
+        "dir_exists": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "                    if(!dir.exists()) return null; // Mod and folder not found",
+          "rule": "Folder Fi exists() result.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_mod_state"
+          ]
+        },
+        "recursive_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "                    return loadSource(sourceMod, script, dir, validator);",
+          "rule": "Recursive loadSource callee-result descriptor.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_mod_state"
+          ]
+        },
+        "module_exists": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            if(!module.exists() || module.isDirectory()) return null;",
+          "rule": "module.exists() result.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_mod_state"
+          ]
+        },
+        "module_is_directory": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            if(!module.exists() || module.isDirectory()) return null;",
+          "rule": "module.isDirectory() result.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_mod_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof",
+      "rule": "Source-backed Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object) state from Scripts.java."
+    },
+    "source_scripts_load_source_mod_state_result": {
+      "status": "active",
+      "owner": "SourceScriptsState.source_scripts_load_source_mod_state",
+      "source_slice": "N2823",
+      "keys": {
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            if(!module.exists() || module.isDirectory()) return null;",
+          "rule": "ModuleSource descriptor or recursive result, null on miss.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_mod_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "                LoadedMod required = Vars.mods.locateMod(matched.group(1));",
+          "rule": "Locate/recursive/construct ops in Java order.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_mod_state"
+          ]
+        },
+        "matched": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            if(matched.find()){",
+          "rule": "directory regex find() result, computed in GD.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_mod_state"
+          ]
+        },
+        "group1": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "                String script = matched.group(2);",
+          "rule": "Matcher group 1, null when unmatched.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_mod_state"
+          ]
+        },
+        "group2": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "                String script = matched.group(2);",
+          "rule": "Matcher group 2, null when unmatched.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_mod_state"
+          ]
+        },
+        "locate_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "                LoadedMod required = Vars.mods.locateMod(matched.group(1));",
+          "rule": "locateMod evaluated only when matched.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_mod_state"
+          ]
+        },
+        "is_directory_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "            if(!module.exists() || module.isDirectory()) return null;",
+          "rule": "Short-circuit pin: isDirectory only when module exists.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_mod_state"
+          ]
+        },
+        "current_mod_changed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "                currentMod = required;",
+          "rule": "currentMod set only when a required mod is found.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_mod_state"
+          ]
+        },
+        "current_mod_after": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Scripts.java",
+          "java_expr": "                currentMod = required;",
+          "rule": "Required mod name, null when unchanged.",
+          "used_by": [
+            "SourceScriptsState.source_scripts_load_source_mod_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof",
+      "rule": "Source-backed Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object) state from Scripts.java."
     }
   },
   "version": 1

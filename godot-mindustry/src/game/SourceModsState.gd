@@ -614,6 +614,13 @@ static func source_mods_add_parse_listener_state(listeners: Array, hook: Variant
 	updated.append(hook)
 	return {"listeners": updated}
 
+# ModClassLoader.initialValue() (N2823,
+# ModClassLoader.java:9-11): anonymous ThreadLocal
+# override returning Boolean.FALSE. Before
+# addChild (18), Java order.
+static func source_mod_class_loader_initial_value_state() -> Dictionary:
+	return {"result": false, "ops": []}
+
 # ModClassLoader.addChild(ClassLoader) (N2684, ModClassLoader.java):
 #     public void addChild(ClassLoader child){
 #         children.add(child);
@@ -622,6 +629,33 @@ static func source_mod_class_loader_add_child_state(children: Array, child: Vari
 	var updated: Array = children.duplicate()
 	updated.append(child)
 	return {"children": updated}
+
+# ModClassLoader.findClass(String) (N2823,
+# ModClassLoader.java:23-48): descriptor frame --
+# child loadClass is a callee-result. The inChild
+# guard resets the flag and throws a fresh
+# ClassNotFoundException; each child attempt sets
+# the flag and the finally resets it on success
+# and throw alike; the last child exception is
+# rethrown, or a fresh one when there are no
+# children. After addChild (18), Java order.
+static func source_mod_class_loader_find_class_state(name: String, in_child: bool, children: Array) -> Dictionary:
+	var ops: Array = []
+	if in_child:
+		ops.append(["set_in_child", false])
+		return {"result": null, "ops": ops, "throws": true, "error_message": name, "error_token": null, "in_child_after": false}
+	var last: Variant = null
+	for child in children:
+		ops.append(["set_in_child", true])
+		ops.append(["load_class", child.get("token"), name])
+		ops.append(["set_in_child", false])
+		if child.get("throws"):
+			last = child
+		else:
+			return {"result": child.get("load_result"), "ops": ops, "throws": false, "error_message": null, "error_token": null, "in_child_after": false}
+	if last == null:
+		return {"result": null, "ops": ops, "throws": true, "error_message": name, "error_token": null, "in_child_after": false}
+	return {"result": null, "ops": ops, "throws": true, "error_message": last.get("error_message"), "error_token": last.get("token"), "in_child_after": false}
 
 # ClassLoaderCloser.close(ClassLoader) (N2768,
 # ClassLoaderCloser.java:8-12): close op only when

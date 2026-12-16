@@ -71,6 +71,161 @@ static func source_data_patcher_is_patched_state(patched: bool) -> Dictionary:
 static func source_data_patcher_apply_state(patches: Array, content: Array) -> Dictionary:
 	return {"ops": [["apply", patches, content, true]], "reload_content_world": true}
 
+# DataPatcher.apply(Seq, Seq, boolean) (N2823,
+# DataPatcher.java:89-262): descriptor frame --
+# patches/content/mod contents arrive as
+# descriptors, assign/parse/init/postInit/loadIcon
+# are callee-results. GD runs exact Java order:
+# unapply first when applied (a throw there
+# propagates, applied stays true), empty-empty
+# early return (afterCallbacks do NOT run),
+# requiredPlanets removed whenever planet set and
+# key present but only skips headless, patch catch
+# resets name and logs, unsupported content warns
+# and skips before needsArrayFix, parse throw
+# removes a changed last-added and markErrors it
+# else logs, finishParsing/fixContentArrays only
+# inside the content block, icon warning only
+# client-side, afterCallbacks last (throw stops
+# the rest). After the two-arg delegate (84),
+# before unapply (265), Java order.
+static func source_data_patcher_apply_assets_state(applied: bool, unapply_throws: bool, patches: Array, content: Array, reload_content_world: bool, planet_name: Variant, headless: bool, mod_contents: Array, errored_contents: Array, after_callbacks: Array) -> Dictionary:
+	var ops: Array = []
+	var patches_after: Array = []
+	for patch in patches:
+		patches_after.append({"patch": patch.get("patch"), "warnings": [], "error": false, "name": patch.get("initial_name", ""), "json_set": false, "required_planets_removed": false})
+	var content_after: Array = []
+	for asset in content:
+		content_after.append({"path": asset.get("path"), "errored": false, "warnings": [], "content": null, "content_set": false})
+	var out: Dictionary = {"ops": ops, "applied_after": applied, "early_return": false, "needs_array_fix": false, "patches_after": patches_after, "content_after": content_after, "added_vars": [], "removed": [], "error": null, "fix_content_arrays_called": false, "finish_parsing_called": false, "currently_applying_patch": null, "currently_applying_content": null, "after_callbacks_run": []}
+	if applied:
+		ops.append(["unapply"])
+		if unapply_throws:
+			out["error"] = "unapply_throws"
+			return out
+		out["applied_after"] = false
+	if patches.is_empty() and content.is_empty():
+		out["early_return"] = true
+		return out
+	ops.append(["set_current_data_patcher"])
+	out["applied_after"] = true
+	ops.append(["content_copy"])
+	ops.append(["attribute_clone"])
+	ops.append(["reset_attribute_resetter"])
+	for i in patches.size():
+		var desc: Dictionary = patches[i]
+		var after: Dictionary = patches_after[i]
+		ops.append(["clear_patch_warnings", desc.get("patch")])
+		ops.append(["set_patch_error", desc.get("patch"), false])
+		ops.append(["from_json", desc.get("patch")])
+		if desc.get("value_kind") != "object":
+			var message: String = "Patch must be a JSON object." if desc.get("value_kind") == "not_object" else str(desc.get("throw_message"))
+			after["error"] = true
+			after["name"] = ""
+			after["warnings"] = [message]
+			ops.append(["log_err", "Failed to apply patch: " + str(desc.get("patch"))])
+			continue
+		if planet_name != null and desc.get("has_required_planets"):
+			ops.append(["remove_required_planets", desc.get("patch")])
+			after["required_planets_removed"] = true
+			if headless:
+				var planets: Array = desc.get("required_values", []) if desc.get("required_is_array") else [desc.get("required_value")]
+				if not planets.has(planet_name):
+					ops.append(["skip_patch_planet", desc.get("patch")])
+					continue
+		after["json_set"] = true
+		ops.append(["set_patch_json", desc.get("patch")])
+		out["currently_applying_patch"] = desc.get("patch")
+		ops.append(["visit_stack_clear"])
+		after["name"] = desc.get("name_value", "")
+		ops.append(["remove_patch_name", desc.get("patch")])
+		for child in desc.get("children", []):
+			ops.append(["assign", child])
+		out["currently_applying_patch"] = null
+	if not content.is_empty():
+		ops.append(["content_sort"])
+		ops.append(["clear_dp_mod_errored"])
+		for i in content.size():
+			var desc: Dictionary = content[i]
+			var after: Dictionary = content_after[i]
+			out["currently_applying_content"] = desc.get("path")
+			if not desc.get("loadable"):
+				var message: String = "Content " + str(desc.get("path")) + " is of type '" + str(desc.get("type")) + "', which is not supported. Skipping."
+				after["warnings"] = [message]
+				ops.append(["warn", message])
+				continue
+			ops.append(["get_last_added"])
+			ops.append(["new_file", desc.get("path")])
+			if desc.get("type") == "item" or desc.get("type") == "liquid":
+				out["needs_array_fix"] = true
+			ops.append(["parser_parse", desc.get("name")])
+			if desc.get("parse_throws"):
+				after["warnings"] = [desc.get("final_message")]
+				after["errored"] = true
+				var last_added: Variant = desc.get("last_added_after")
+				if desc.get("current_last_added") != last_added and last_added != null:
+					ops.append(["remove_content", last_added])
+					out["removed"].append(last_added)
+					ops.append(["mark_error", last_added, desc.get("path")])
+				else:
+					ops.append(["log_err", "Error loading content: " + str(desc.get("path"))])
+			else:
+				after["content"] = desc.get("parse_content")
+				after["content_set"] = true
+				ops.append(["set_minfo_asset", desc.get("name")])
+		out["currently_applying_content"] = null
+		ops.append(["finish_parsing"])
+		out["finish_parsing_called"] = true
+		ops.append(["added_content_clear"])
+		ops.append(["select_mod_contents"])
+		for errored in errored_contents:
+			if errored.get("error") != null and errored.get("asset_present"):
+				ops.append(["add_errored_warning", errored.get("token"), errored.get("error")])
+			ops.append(["remove_content", errored.get("token")])
+			out["removed"].append(errored.get("token"))
+		for cont in mod_contents:
+			ops.append(["init", cont.get("token")])
+			if cont.get("init_throws"):
+				ops.append(["remove_content", cont.get("token")])
+				out["removed"].append(cont.get("token"))
+				if cont.get("asset_present"):
+					ops.append(["set_asset_errored", cont.get("token")])
+				ops.append(["mark_error", cont.get("token"), cont.get("source_file")])
+		for cont in mod_contents:
+			ops.append(["post_init", cont.get("token")])
+			if cont.get("post_init_throws"):
+				ops.append(["remove_content", cont.get("token")])
+				out["removed"].append(cont.get("token"))
+				if cont.get("asset_present"):
+					ops.append(["set_asset_errored", cont.get("token")])
+				ops.append(["mark_error", cont.get("token"), cont.get("source_file")])
+		for cont in mod_contents:
+			if not cont.get("has_errored") and cont.get("is_unlockable") and not cont.get("logic_var_present"):
+				ops.append(["logic_var_put", "@" + str(cont.get("name"))])
+				out["added_vars"].append(cont.get("logic_var_token"))
+		if not headless:
+			for cont in mod_contents:
+				ops.append(["load_icon", cont.get("token")])
+				ops.append(["load", cont.get("token")])
+				if cont.get("load_throws"):
+					if cont.get("asset_present"):
+						ops.append(["set_asset_errored", cont.get("token")])
+					ops.append(["mark_error", cont.get("token"), cont.get("source_file")])
+				elif cont.get("asset_present") and cont.get("is_unlockable") and not cont.get("ui_icon_found") and cont.get("content_type") != "planet" and cont.get("content_type") != "weather":
+					var cont_name: String = str(cont.get("name"))
+					var message: String = "[" + cont_name.substr(str(cont.get("mod_name")).length() + 1) + "] Could not find an icon. Ensure that you have an image named '" + cont_name + "' loaded. Remember that imported images always have the 'dp-' prefix automatically applied."
+					ops.append(["add_icon_warning", cont.get("token"), message])
+		if reload_content_world:
+			ops.append(["fix_content_arrays"])
+			out["fix_content_arrays_called"] = true
+	for callback in after_callbacks:
+		ops.append(["after_callback", callback.get("token")])
+		out["after_callbacks_run"].append(callback.get("token"))
+		if callback.get("throws"):
+			out["error"] = "after_callback_throws"
+			return out
+	return out
+
 # DataPatcher.unapply() (N2768, DataPatcher.java:265-267):
 #     public void unapply(){
 #         unapply(true);

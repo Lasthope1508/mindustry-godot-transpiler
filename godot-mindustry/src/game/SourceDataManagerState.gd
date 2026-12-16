@@ -374,6 +374,52 @@ static func source_data_audio_loader_load_state(headless: bool, audio_initialize
 		registered.append("dp-" + str(asset.get("name")))
 	return {"ops": ops, "loaded_sounds": loaded_sounds, "loaded_music": loaded_music, "registered": registered, "next_sound_id": next_sound_id}
 
+# DataAudioLoader.unload() (N2823,
+# DataAudioLoader.java:48-67): descriptor frame --
+# sounds dispose then unregister interleaved,
+# music only disposes, registered assets unload
+# only when not headless, and the three clears
+# run last; a dispose/unload throw propagates
+# with the lists still holding their tokens.
+# After load (17), Java order.
+static func source_data_audio_loader_unload_state(loaded_sounds: Array, loaded_music: Array, registered: Array, headless: bool) -> Dictionary:
+	var ops: Array = []
+	var sounds_after: Array = []
+	for sound in loaded_sounds:
+		sounds_after.append(sound.get("token"))
+	var music_after: Array = []
+	for music in loaded_music:
+		music_after.append(music.get("token"))
+	var registered_after: Array = []
+	for reg in registered:
+		registered_after.append(reg.get("name"))
+	var out: Dictionary = {"ops": ops, "loaded_sounds_after": sounds_after, "loaded_music_after": music_after, "registered_after": registered_after, "error": null, "clears_done": false}
+	for sound in loaded_sounds:
+		ops.append(["dispose_sound", sound.get("token")])
+		if sound.get("dispose_throws"):
+			out["error"] = "dispose_sound_throws"
+			return out
+		ops.append(["unregister_sound", sound.get("token")])
+	for music in loaded_music:
+		ops.append(["dispose_music", music.get("token")])
+		if music.get("dispose_throws"):
+			out["error"] = "dispose_music_throws"
+			return out
+	if not headless:
+		for reg in registered:
+			ops.append(["assets_unload", reg.get("name")])
+			if reg.get("throws"):
+				out["error"] = "assets_unload_throws"
+				return out
+	ops.append(["clear_loaded_sounds"])
+	ops.append(["clear_loaded_music"])
+	ops.append(["clear_registered"])
+	out["loaded_sounds_after"] = []
+	out["loaded_music_after"] = []
+	out["registered_after"] = []
+	out["clears_done"] = true
+	return out
+
 # DataBundleLoader.load(Seq<BundleAsset>) (N2793,
 # DataBundleLoader.java:12-42): bundle asset list
 # descriptor in visited order. Frame: empty assets

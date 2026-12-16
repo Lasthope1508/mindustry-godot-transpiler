@@ -150032,6 +150032,314 @@
       ],
       "runtime_proof": "/root/C08ContentParserParseProof",
       "rule": "Source-backed ContentParser.parse(LoadedMod,String,String,Fi,ContentType) state from ContentParser.java."
+    },
+    "SourceModsState.source_mod_class_loader_initial_value_state": {
+      "status": "active",
+      "source_slice": "N2823",
+      "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+      "source_method": "ModClassLoader.initialValue()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_mod_class_loader_initial_value_registration",
+        "test_all_c08_mod_class_loader_initial_value_input_evidence_is_exact",
+        "test_mod_class_loader_initial_value_state",
+        "test_reference_graph_and_actual_c08_mod_class_loader_initial_value"
+      ],
+      "runtime_proof": "/root/C08ModClassLoaderInitialValueProof",
+      "rule": "Source-backed ModClassLoader.initialValue() state from ModClassLoader.java."
+    },
+    "SourceModsState.source_mod_class_loader_find_class_state": {
+      "status": "active",
+      "source_slice": "N2823",
+      "java_source": "core/src/mindustry/mod/ModClassLoader.java",
+      "source_method": "ModClassLoader.findClass(String)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_mod_class_loader_find_class_state_input.name"
+        },
+        {
+          "name": "in_child",
+          "type": "bool",
+          "schema": "source_mod_class_loader_find_class_state_input.in_child"
+        },
+        {
+          "name": "children",
+          "type": "Array",
+          "schema": "source_mod_class_loader_find_class_state_input.children"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result",
+        "ops",
+        "throws",
+        "error_message",
+        "error_token",
+        "in_child_after"
+      ],
+      "tests": [
+        "test_c08_mod_class_loader_find_class_registration",
+        "test_all_c08_mod_class_loader_find_class_input_evidence_is_exact",
+        "test_mod_class_loader_find_class_state",
+        "test_reference_graph_and_actual_c08_mod_class_loader_find_class"
+      ],
+      "runtime_proof": "/root/C08ModClassLoaderFindClassProof",
+      "rule": "Source-backed ModClassLoader.findClass(String) state from ModClassLoader.java."
+    },
+    "SourceDataManagerState.source_data_audio_loader_unload_state": {
+      "status": "active",
+      "source_slice": "N2823",
+      "java_source": "core/src/mindustry/mod/DataAudioLoader.java",
+      "source_method": "DataAudioLoader.unload()",
+      "params": [
+        {
+          "name": "loaded_sounds",
+          "type": "Array",
+          "schema": "source_data_audio_loader_unload_state_input.loaded_sounds"
+        },
+        {
+          "name": "loaded_music",
+          "type": "Array",
+          "schema": "source_data_audio_loader_unload_state_input.loaded_music"
+        },
+        {
+          "name": "registered",
+          "type": "Array",
+          "schema": "source_data_audio_loader_unload_state_input.registered"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_data_audio_loader_unload_state_input.headless"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "loaded_sounds_after",
+        "loaded_music_after",
+        "registered_after",
+        "error",
+        "clears_done"
+      ],
+      "tests": [
+        "test_c08_data_audio_loader_unload_registration",
+        "test_all_c08_data_audio_loader_unload_input_evidence_is_exact",
+        "test_data_audio_loader_unload_state",
+        "test_reference_graph_and_actual_c08_data_audio_loader_unload"
+      ],
+      "runtime_proof": "/root/C08DataAudioLoaderUnloadProof",
+      "rule": "Source-backed DataAudioLoader.unload() state from DataAudioLoader.java."
+    },
+    "SourceDataPatcherState.source_data_patcher_apply_assets_state": {
+      "status": "active",
+      "source_slice": "N2823",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean)",
+      "params": [
+        {
+          "name": "applied",
+          "type": "bool",
+          "schema": "source_data_patcher_apply_assets_state_input.applied"
+        },
+        {
+          "name": "unapply_throws",
+          "type": "bool",
+          "schema": "source_data_patcher_apply_assets_state_input.unapply_throws"
+        },
+        {
+          "name": "patches",
+          "type": "Array",
+          "schema": "source_data_patcher_apply_assets_state_input.patches"
+        },
+        {
+          "name": "content",
+          "type": "Array",
+          "schema": "source_data_patcher_apply_assets_state_input.content"
+        },
+        {
+          "name": "reload_content_world",
+          "type": "bool",
+          "schema": "source_data_patcher_apply_assets_state_input.reload_content_world"
+        },
+        {
+          "name": "planet_name",
+          "type": "Variant",
+          "schema": "source_data_patcher_apply_assets_state_input.planet_name"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_data_patcher_apply_assets_state_input.headless"
+        },
+        {
+          "name": "mod_contents",
+          "type": "Array",
+          "schema": "source_data_patcher_apply_assets_state_input.mod_contents"
+        },
+        {
+          "name": "errored_contents",
+          "type": "Array",
+          "schema": "source_data_patcher_apply_assets_state_input.errored_contents"
+        },
+        {
+          "name": "after_callbacks",
+          "type": "Array",
+          "schema": "source_data_patcher_apply_assets_state_input.after_callbacks"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "applied_after",
+        "early_return",
+        "needs_array_fix",
+        "patches_after",
+        "content_after",
+        "added_vars",
+        "removed",
+        "error",
+        "fix_content_arrays_called",
+        "finish_parsing_called",
+        "currently_applying_patch",
+        "currently_applying_content",
+        "after_callbacks_run"
+      ],
+      "tests": [
+        "test_c08_data_patcher_apply_assets_registration",
+        "test_all_c08_data_patcher_apply_assets_input_evidence_is_exact",
+        "test_data_patcher_apply_assets_state",
+        "test_reference_graph_and_actual_c08_data_patcher_apply_assets"
+      ],
+      "runtime_proof": "/root/C08DataPatcherApplyAssetsProof",
+      "rule": "Source-backed DataPatcher.apply(Seq<PatchAsset>,Seq<ContentAsset>,boolean) state from DataPatcher.java."
+    },
+    "SourceScriptsState.source_scripts_load_source_module_state": {
+      "status": "active",
+      "source_slice": "N2823",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "source_method": "Scripts.ScriptModuleProvider.loadSource(String,Scriptable,Object)",
+      "params": [
+        {
+          "name": "current_mod",
+          "type": "Variant",
+          "schema": "source_scripts_load_source_module_state_input.current_mod"
+        },
+        {
+          "name": "module_id",
+          "type": "String",
+          "schema": "source_scripts_load_source_module_state_input.module_id"
+        },
+        {
+          "name": "validator",
+          "type": "Variant",
+          "schema": "source_scripts_load_source_module_state_input.validator"
+        },
+        {
+          "name": "delegate_result",
+          "type": "Variant",
+          "schema": "source_scripts_load_source_module_state_input.delegate_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result",
+        "ops",
+        "delegate_called"
+      ],
+      "tests": [
+        "test_c08_scripts_load_source_module_registration",
+        "test_all_c08_scripts_load_source_module_input_evidence_is_exact",
+        "test_scripts_load_source_module_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_module"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModuleProof",
+      "rule": "Source-backed Scripts.ScriptModuleProvider.loadSource(String,Scriptable,Object) state from Scripts.java."
+    },
+    "SourceScriptsState.source_scripts_load_source_mod_state": {
+      "status": "active",
+      "source_slice": "N2823",
+      "java_source": "core/src/mindustry/mod/Scripts.java",
+      "source_method": "Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object)",
+      "params": [
+        {
+          "name": "source_mod_name",
+          "type": "String",
+          "schema": "source_scripts_load_source_mod_state_input.source_mod_name"
+        },
+        {
+          "name": "module_id",
+          "type": "String",
+          "schema": "source_scripts_load_source_mod_state_input.module_id"
+        },
+        {
+          "name": "root_path",
+          "type": "String",
+          "schema": "source_scripts_load_source_mod_state_input.root_path"
+        },
+        {
+          "name": "root_uri",
+          "type": "String",
+          "schema": "source_scripts_load_source_mod_state_input.root_uri"
+        },
+        {
+          "name": "validator",
+          "type": "Variant",
+          "schema": "source_scripts_load_source_mod_state_input.validator"
+        },
+        {
+          "name": "required_mod",
+          "type": "Variant",
+          "schema": "source_scripts_load_source_mod_state_input.required_mod"
+        },
+        {
+          "name": "dir_exists",
+          "type": "bool",
+          "schema": "source_scripts_load_source_mod_state_input.dir_exists"
+        },
+        {
+          "name": "recursive_result",
+          "type": "Variant",
+          "schema": "source_scripts_load_source_mod_state_input.recursive_result"
+        },
+        {
+          "name": "module_exists",
+          "type": "bool",
+          "schema": "source_scripts_load_source_mod_state_input.module_exists"
+        },
+        {
+          "name": "module_is_directory",
+          "type": "bool",
+          "schema": "source_scripts_load_source_mod_state_input.module_is_directory"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result",
+        "ops",
+        "matched",
+        "group1",
+        "group2",
+        "locate_checked",
+        "is_directory_checked",
+        "current_mod_changed",
+        "current_mod_after"
+      ],
+      "tests": [
+        "test_c08_scripts_load_source_mod_registration",
+        "test_all_c08_scripts_load_source_mod_input_evidence_is_exact",
+        "test_scripts_load_source_mod_state",
+        "test_reference_graph_and_actual_c08_scripts_load_source_mod"
+      ],
+      "runtime_proof": "/root/C08ScriptsLoadSourceModProof",
+      "rule": "Source-backed Scripts.ScriptModuleProvider.loadSource(LoadedMod,String,Fi,Object) state from Scripts.java."
     }
   },
   "policy": {
