@@ -330521,6 +330521,838 @@
         "test_reference_graph_and_actual_c08_legacy_save_version2_read_world_entities"
       ],
       "runtime_proof": "/root/C08LegacySaveVersion2ReadWorldEntitiesProof"
+    },
+    "source_content_parser_resolve_class_state_input.allow_class_resolution": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_resolve_class_state",
+      "godot_symbol": "source_content_parser_resolve_class_state_input.allow_class_resolution",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.resolveClass(String)",
+      "java_expr": "            if(allowClassResolution){",
+      "rule": "allowClassResolution field value.",
+      "tests": [
+        "test_c08_content_parser_resolve_class_registration",
+        "test_all_c08_content_parser_resolve_class_input_evidence_is_exact",
+        "test_content_parser_resolve_class_state",
+        "test_reference_graph_and_actual_c08_content_parser_resolve_class"
+      ],
+      "runtime_proof": "/root/C08ContentParserResolveClassProof"
+    },
+    "source_content_parser_resolve_class_state_input.class_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_resolve_class_state",
+      "godot_symbol": "source_content_parser_resolve_class_state_input.class_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.resolveClass(String)",
+      "java_expr": "        protected <T> Class<T> resolveClass(String className){",
+      "rule": "Class name being resolved.",
+      "tests": [
+        "test_c08_content_parser_resolve_class_registration",
+        "test_all_c08_content_parser_resolve_class_input_evidence_is_exact",
+        "test_content_parser_resolve_class_state",
+        "test_reference_graph_and_actual_c08_content_parser_resolve_class"
+      ],
+      "runtime_proof": "/root/C08ContentParserResolveClassProof"
+    },
+    "source_content_parser_resolve_class_state_input.super_resolved": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_resolve_class_state",
+      "godot_symbol": "source_content_parser_resolve_class_state_input.super_resolved",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.resolveClass(String)",
+      "java_expr": "                return super.resolveClass(className);",
+      "rule": "Superclass resolveClass result descriptor, callee-result.",
+      "tests": [
+        "test_c08_content_parser_resolve_class_registration",
+        "test_all_c08_content_parser_resolve_class_input_evidence_is_exact",
+        "test_content_parser_resolve_class_state",
+        "test_reference_graph_and_actual_c08_content_parser_resolve_class"
+      ],
+      "runtime_proof": "/root/C08ContentParserResolveClassProof"
+    },
+    "source_content_parser_resolve_class_state_result.resolved": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_resolve_class_state",
+      "godot_symbol": "source_content_parser_resolve_class_state_result.resolved",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.resolveClass(String)",
+      "java_expr": "                return super.resolveClass(className);",
+      "rule": "Superclass result when allowed, null on throw.",
+      "tests": [
+        "test_c08_content_parser_resolve_class_registration",
+        "test_all_c08_content_parser_resolve_class_input_evidence_is_exact",
+        "test_content_parser_resolve_class_state",
+        "test_reference_graph_and_actual_c08_content_parser_resolve_class"
+      ],
+      "runtime_proof": "/root/C08ContentParserResolveClassProof"
+    },
+    "source_content_parser_resolve_class_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_resolve_class_state",
+      "godot_symbol": "source_content_parser_resolve_class_state_result.throws",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.resolveClass(String)",
+      "java_expr": "                throw new SerializationException(\"Resolving arbitrary classes (\" + className + \") is not allowed. Use short names for classes only (without the package prefix).\");",
+      "rule": "True when resolution is disallowed.",
+      "tests": [
+        "test_c08_content_parser_resolve_class_registration",
+        "test_all_c08_content_parser_resolve_class_input_evidence_is_exact",
+        "test_content_parser_resolve_class_state",
+        "test_reference_graph_and_actual_c08_content_parser_resolve_class"
+      ],
+      "runtime_proof": "/root/C08ContentParserResolveClassProof"
+    },
+    "source_content_parser_resolve_class_state_result.error_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_resolve_class_state",
+      "godot_symbol": "source_content_parser_resolve_class_state_result.error_message",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.resolveClass(String)",
+      "java_expr": "                throw new SerializationException(\"Resolving arbitrary classes (\" + className + \") is not allowed. Use short names for classes only (without the package prefix).\");",
+      "rule": "Exact SerializationException message built in GD, null when allowed.",
+      "tests": [
+        "test_c08_content_parser_resolve_class_registration",
+        "test_all_c08_content_parser_resolve_class_input_evidence_is_exact",
+        "test_content_parser_resolve_class_state",
+        "test_reference_graph_and_actual_c08_content_parser_resolve_class"
+      ],
+      "runtime_proof": "/root/C08ContentParserResolveClassProof"
+    },
+    "source_content_parser_resolve_class_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_resolve_class_state",
+      "godot_symbol": "source_content_parser_resolve_class_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.resolveClass(String)",
+      "java_expr": "                return super.resolveClass(className);",
+      "rule": "super_resolve_class op only when allowed.",
+      "tests": [
+        "test_c08_content_parser_resolve_class_registration",
+        "test_all_c08_content_parser_resolve_class_input_evidence_is_exact",
+        "test_content_parser_resolve_class_state",
+        "test_reference_graph_and_actual_c08_content_parser_resolve_class"
+      ],
+      "runtime_proof": "/root/C08ContentParserResolveClassProof"
+    },
+    "source_content_parser_new_instance_state_input.type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_new_instance_state",
+      "godot_symbol": "source_content_parser_new_instance_state_input.type_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.newInstance(Class)",
+      "java_expr": "        protected Object newInstance(Class type){",
+      "rule": "Type being instantiated, by name.",
+      "tests": [
+        "test_c08_content_parser_new_instance_registration",
+        "test_all_c08_content_parser_new_instance_input_evidence_is_exact",
+        "test_content_parser_new_instance_state",
+        "test_reference_graph_and_actual_c08_content_parser_new_instance"
+      ],
+      "runtime_proof": "/root/C08ContentParserNewInstanceProof"
+    },
+    "source_content_parser_new_instance_state_input.super_instance": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_new_instance_state",
+      "godot_symbol": "source_content_parser_new_instance_state_input.super_instance",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.newInstance(Class)",
+      "java_expr": "            Object o = super.newInstance(type);",
+      "rule": "Superclass newInstance result descriptor, callee-result, null allowed.",
+      "tests": [
+        "test_c08_content_parser_new_instance_registration",
+        "test_all_c08_content_parser_new_instance_input_evidence_is_exact",
+        "test_content_parser_new_instance_state",
+        "test_reference_graph_and_actual_c08_content_parser_new_instance"
+      ],
+      "runtime_proof": "/root/C08ContentParserNewInstanceProof"
+    },
+    "source_content_parser_new_instance_state_result.instance": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_new_instance_state",
+      "godot_symbol": "source_content_parser_new_instance_state_result.instance",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.newInstance(Class)",
+      "java_expr": "            return o;",
+      "rule": "The superclass object returned unchanged, by identity.",
+      "tests": [
+        "test_c08_content_parser_new_instance_registration",
+        "test_all_c08_content_parser_new_instance_input_evidence_is_exact",
+        "test_content_parser_new_instance_state",
+        "test_reference_graph_and_actual_c08_content_parser_new_instance"
+      ],
+      "runtime_proof": "/root/C08ContentParserNewInstanceProof"
+    },
+    "source_content_parser_new_instance_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_new_instance_state",
+      "godot_symbol": "source_content_parser_new_instance_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.newInstance(Class)",
+      "java_expr": "            onNewInstance(o, type);",
+      "rule": "super_new_instance then on_new_instance ops in Java order.",
+      "tests": [
+        "test_c08_content_parser_new_instance_registration",
+        "test_all_c08_content_parser_new_instance_input_evidence_is_exact",
+        "test_content_parser_new_instance_state",
+        "test_reference_graph_and_actual_c08_content_parser_new_instance"
+      ],
+      "runtime_proof": "/root/C08ContentParserNewInstanceProof"
+    },
+    "source_content_parser_read_value_state_input.type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_value_state",
+      "godot_symbol": "source_content_parser_read_value_state_input.type_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readValue(Class<T>,Class,JsonValue,Class)",
+      "java_expr": "        public <T> T readValue(Class<T> type, Class elementType, JsonValue jsonData, Class keyType){",
+      "rule": "Requested type by name, null allowed.",
+      "tests": [
+        "test_c08_content_parser_read_value_registration",
+        "test_all_c08_content_parser_read_value_input_evidence_is_exact",
+        "test_content_parser_read_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadValueProof"
+    },
+    "source_content_parser_read_value_state_input.element_type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_value_state",
+      "godot_symbol": "source_content_parser_read_value_state_input.element_type_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readValue(Class<T>,Class,JsonValue,Class)",
+      "java_expr": "        public <T> T readValue(Class<T> type, Class elementType, JsonValue jsonData, Class keyType){",
+      "rule": "Element type by name, null allowed.",
+      "tests": [
+        "test_c08_content_parser_read_value_registration",
+        "test_all_c08_content_parser_read_value_input_evidence_is_exact",
+        "test_content_parser_read_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadValueProof"
+    },
+    "source_content_parser_read_value_state_input.key_type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_value_state",
+      "godot_symbol": "source_content_parser_read_value_state_input.key_type_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readValue(Class<T>,Class,JsonValue,Class)",
+      "java_expr": "        public <T> T readValue(Class<T> type, Class elementType, JsonValue jsonData, Class keyType){",
+      "rule": "Key type by name, null allowed.",
+      "tests": [
+        "test_c08_content_parser_read_value_registration",
+        "test_all_c08_content_parser_read_value_input_evidence_is_exact",
+        "test_content_parser_read_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadValueProof"
+    },
+    "source_content_parser_read_value_state_input.t": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_value_state",
+      "godot_symbol": "source_content_parser_read_value_state_input.t",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readValue(Class<T>,Class,JsonValue,Class)",
+      "java_expr": "            T t = internalRead(type, elementType, jsonData, keyType);",
+      "rule": "internalRead result descriptor, callee-result, null allowed.",
+      "tests": [
+        "test_c08_content_parser_read_value_registration",
+        "test_all_c08_content_parser_read_value_input_evidence_is_exact",
+        "test_content_parser_read_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadValueProof"
+    },
+    "source_content_parser_read_value_state_input.t_is_wrapper": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_value_state",
+      "godot_symbol": "source_content_parser_read_value_state_input.t_is_wrapper",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readValue(Class<T>,Class,JsonValue,Class)",
+      "java_expr": "            if(t != null && !Reflect.isWrapper(t.getClass()) && (type == null || !type.isPrimitive())){",
+      "rule": "Reflect.isWrapper(t.getClass()) result.",
+      "tests": [
+        "test_c08_content_parser_read_value_registration",
+        "test_all_c08_content_parser_read_value_input_evidence_is_exact",
+        "test_content_parser_read_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadValueProof"
+    },
+    "source_content_parser_read_value_state_input.type_is_primitive": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_value_state",
+      "godot_symbol": "source_content_parser_read_value_state_input.type_is_primitive",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readValue(Class<T>,Class,JsonValue,Class)",
+      "java_expr": "            if(t != null && !Reflect.isWrapper(t.getClass()) && (type == null || !type.isPrimitive())){",
+      "rule": "type.isPrimitive() result, evaluated only for non-null type.",
+      "tests": [
+        "test_c08_content_parser_read_value_registration",
+        "test_all_c08_content_parser_read_value_input_evidence_is_exact",
+        "test_content_parser_read_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadValueProof"
+    },
+    "source_content_parser_read_value_state_input.json_is_object": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_value_state",
+      "godot_symbol": "source_content_parser_read_value_state_input.json_is_object",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readValue(Class<T>,Class,JsonValue,Class)",
+      "java_expr": "                if(jsonData.isObject()){",
+      "rule": "jsonData.isObject() result, evaluated only inside the guard.",
+      "tests": [
+        "test_c08_content_parser_read_value_registration",
+        "test_all_c08_content_parser_read_value_input_evidence_is_exact",
+        "test_content_parser_read_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadValueProof"
+    },
+    "source_content_parser_read_value_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_value_state",
+      "godot_symbol": "source_content_parser_read_value_state_result.result",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readValue(Class<T>,Class,JsonValue,Class)",
+      "java_expr": "            return t;",
+      "rule": "internalRead result returned as-is, by identity.",
+      "tests": [
+        "test_c08_content_parser_read_value_registration",
+        "test_all_c08_content_parser_read_value_input_evidence_is_exact",
+        "test_content_parser_read_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadValueProof"
+    },
+    "source_content_parser_read_value_state_result.check_null_fields": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_value_state",
+      "godot_symbol": "source_content_parser_read_value_state_result.check_null_fields",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readValue(Class<T>,Class,JsonValue,Class)",
+      "java_expr": "                checkNullFields(t);",
+      "rule": "True when the guard passes.",
+      "tests": [
+        "test_c08_content_parser_read_value_registration",
+        "test_all_c08_content_parser_read_value_input_evidence_is_exact",
+        "test_content_parser_read_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadValueProof"
+    },
+    "source_content_parser_read_value_state_result.listeners_parsed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_value_state",
+      "godot_symbol": "source_content_parser_read_value_state_result.listeners_parsed",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readValue(Class<T>,Class,JsonValue,Class)",
+      "java_expr": "                    listeners.each(hook -> hook.parsed(type, jsonData, t));",
+      "rule": "True when guard passes and json is an object.",
+      "tests": [
+        "test_c08_content_parser_read_value_registration",
+        "test_all_c08_content_parser_read_value_input_evidence_is_exact",
+        "test_content_parser_read_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadValueProof"
+    },
+    "source_content_parser_read_value_state_result.wrapper_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_value_state",
+      "godot_symbol": "source_content_parser_read_value_state_result.wrapper_checked",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readValue(Class<T>,Class,JsonValue,Class)",
+      "java_expr": "            if(t != null && !Reflect.isWrapper(t.getClass()) && (type == null || !type.isPrimitive())){",
+      "rule": "Short-circuit pin: wrapper test evaluated only for non-null t.",
+      "tests": [
+        "test_c08_content_parser_read_value_registration",
+        "test_all_c08_content_parser_read_value_input_evidence_is_exact",
+        "test_content_parser_read_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadValueProof"
+    },
+    "source_content_parser_read_value_state_result.primitive_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_value_state",
+      "godot_symbol": "source_content_parser_read_value_state_result.primitive_checked",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readValue(Class<T>,Class,JsonValue,Class)",
+      "java_expr": "            if(t != null && !Reflect.isWrapper(t.getClass()) && (type == null || !type.isPrimitive())){",
+      "rule": "Short-circuit pin: isPrimitive evaluated only for non-wrapper t and non-null type.",
+      "tests": [
+        "test_c08_content_parser_read_value_registration",
+        "test_all_c08_content_parser_read_value_input_evidence_is_exact",
+        "test_content_parser_read_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadValueProof"
+    },
+    "source_content_parser_read_value_state_result.object_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_value_state",
+      "godot_symbol": "source_content_parser_read_value_state_result.object_checked",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readValue(Class<T>,Class,JsonValue,Class)",
+      "java_expr": "                if(jsonData.isObject()){",
+      "rule": "Short-circuit pin: isObject evaluated only inside the guard.",
+      "tests": [
+        "test_c08_content_parser_read_value_registration",
+        "test_all_c08_content_parser_read_value_input_evidence_is_exact",
+        "test_content_parser_read_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadValueProof"
+    },
+    "source_content_parser_read_value_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_value_state",
+      "godot_symbol": "source_content_parser_read_value_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readValue(Class<T>,Class,JsonValue,Class)",
+      "java_expr": "            T t = internalRead(type, elementType, jsonData, keyType);",
+      "rule": "internal_read, check_null_fields and listeners_parsed ops in Java order.",
+      "tests": [
+        "test_c08_content_parser_read_value_registration",
+        "test_all_c08_content_parser_read_value_input_evidence_is_exact",
+        "test_content_parser_read_value_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_value"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadValueProof"
+    },
+    "source_content_parser_read_block_consumers_state_input.block_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_block_consumers_state",
+      "godot_symbol": "source_content_parser_read_block_consumers_state_input.block_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readBlockConsumers(Block,JsonValue)",
+      "java_expr": "    public void readBlockConsumers(Block block, JsonValue value){",
+      "rule": "Block name, used in the unknown-type message.",
+      "tests": [
+        "test_c08_content_parser_read_block_consumers_registration",
+        "test_all_c08_content_parser_read_block_consumers_input_evidence_is_exact",
+        "test_content_parser_read_block_consumers_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_block_consumers"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadBlockConsumersProof"
+    },
+    "source_content_parser_read_block_consumers_state_input.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_block_consumers_state",
+      "godot_symbol": "source_content_parser_read_block_consumers_state_input.children",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readBlockConsumers(Block,JsonValue)",
+      "java_expr": "        for(JsonValue child : value){",
+      "rule": "Child descriptors: name, is_string/is_array/is_number, as_string, as_string_array, as_float, find_result, read_value_result, resolve_results.",
+      "tests": [
+        "test_c08_content_parser_read_block_consumers_registration",
+        "test_all_c08_content_parser_read_block_consumers_input_evidence_is_exact",
+        "test_content_parser_read_block_consumers_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_block_consumers"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadBlockConsumersProof"
+    },
+    "source_content_parser_read_block_consumers_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_block_consumers_state",
+      "godot_symbol": "source_content_parser_read_block_consumers_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readBlockConsumers(Block,JsonValue)",
+      "java_expr": "            switch(child.name){",
+      "rule": "Per-child consume/remove/warn op descriptors in Java order; partial on throw.",
+      "tests": [
+        "test_c08_content_parser_read_block_consumers_registration",
+        "test_all_c08_content_parser_read_block_consumers_input_evidence_is_exact",
+        "test_content_parser_read_block_consumers_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_block_consumers"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadBlockConsumersProof"
+    },
+    "source_content_parser_read_block_consumers_state_result.removed_consumes": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_block_consumers_state",
+      "godot_symbol": "source_content_parser_read_block_consumers_state_result.removed_consumes",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readBlockConsumers(Block,JsonValue)",
+      "java_expr": "        value.remove(\"consumes\");",
+      "rule": "True only when the loop completes.",
+      "tests": [
+        "test_c08_content_parser_read_block_consumers_registration",
+        "test_all_c08_content_parser_read_block_consumers_input_evidence_is_exact",
+        "test_content_parser_read_block_consumers_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_block_consumers"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadBlockConsumersProof"
+    },
+    "source_content_parser_read_block_consumers_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_block_consumers_state",
+      "godot_symbol": "source_content_parser_read_block_consumers_state_result.throws",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readBlockConsumers(Block,JsonValue)",
+      "java_expr": "                default -> throw new IllegalArgumentException(\"Unknown consumption type: '\" + child.name + \"' for block '\" + block.name + \"'.\");",
+      "rule": "True on an unknown child name.",
+      "tests": [
+        "test_c08_content_parser_read_block_consumers_registration",
+        "test_all_c08_content_parser_read_block_consumers_input_evidence_is_exact",
+        "test_content_parser_read_block_consumers_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_block_consumers"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadBlockConsumersProof"
+    },
+    "source_content_parser_read_block_consumers_state_result.error_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_block_consumers_state",
+      "godot_symbol": "source_content_parser_read_block_consumers_state_result.error_message",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readBlockConsumers(Block,JsonValue)",
+      "java_expr": "                default -> throw new IllegalArgumentException(\"Unknown consumption type: '\" + child.name + \"' for block '\" + block.name + \"'.\");",
+      "rule": "Exact IllegalArgumentException message built in GD, null on success.",
+      "tests": [
+        "test_c08_content_parser_read_block_consumers_registration",
+        "test_all_c08_content_parser_read_block_consumers_input_evidence_is_exact",
+        "test_content_parser_read_block_consumers_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_block_consumers"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadBlockConsumersProof"
+    },
+    "source_content_parser_parse_state_input.mod_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_input.mod_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "    public Content parse(LoadedMod mod, String name, String json, Fi file, ContentType type) throws Exception{",
+      "rule": "LoadedMod name (mod.name).",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_input.name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "    public Content parse(LoadedMod mod, String name, String json, Fi file, ContentType type) throws Exception{",
+      "rule": "Content name without extension.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_input.json": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_input.json",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "    public Content parse(LoadedMod mod, String name, String json, Fi file, ContentType type) throws Exception{",
+      "rule": "Raw json text.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_input.file_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_input.file_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "        currentFile = file;",
+      "rule": "Source Fi by name.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_input.file_extension": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_input.file_extension",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "        if(file.extension().equals(\"json\")){",
+      "rule": "file.extension() result.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_input.type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_input.type_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "        if(!parsers.containsKey(type)){",
+      "rule": "ContentType by name.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_input.raw_is_json_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_input.raw_is_json_value",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "        if(!(rawValue instanceof JsonValue value)) throw new SerializationException(\"Content JSON must be an object, not a single value.\");",
+      "rule": "rawValue instanceof JsonValue result.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_input.parser_registered": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_input.parser_registered",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "        if(!parsers.containsKey(type)){",
+      "rule": "parsers.containsKey(type) result.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_input.allow_patching": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_input.allow_patching",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "        boolean located = allowPatching && locate(type, name) != null;",
+      "rule": "allowPatching field value.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_input.located_content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_input.located_content",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "        boolean located = allowPatching && locate(type, name) != null;",
+      "rule": "locate(type, name) result descriptor, callee-result, null allowed.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_input.parsed_content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_input.parsed_content",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "        Content c = parsers.get(type).parse(mod.name, name, value);",
+      "rule": "TypeParser parse result descriptor, callee-result.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_result.result",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "        return c;",
+      "rule": "Parsed content descriptor, null on throw.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_result.json_transformed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_result.json_transformed",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "            json = json.replace(\"#\", \"\\\\#\");",
+      "rule": "Json after hash escaping, json extension only.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_result.located": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_result.located",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "        boolean located = allowPatching && locate(type, name) != null;",
+      "rule": "allowPatching && locate non-null.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_result.locate_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_result.locate_checked",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "        boolean located = allowPatching && locate(type, name) != null;",
+      "rule": "Short-circuit pin: locate evaluated only when patching allowed.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_result.throws",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "        if(!(rawValue instanceof JsonValue value)) throw new SerializationException(\"Content JSON must be an object, not a single value.\");",
+      "rule": "True on either SerializationException.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_result.error_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_result.error_message",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "            throw new SerializationException(\"No parsers for content type '\" + type + \"'\");",
+      "rule": "Exact SerializationException message built in GD, null on success.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_result.minfo_mod_set": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_result.minfo_mod_set",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "            c.minfo.mod = mod;",
+      "rule": "True only when not located.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_result.current_mod_after": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_result.current_mod_after",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "        currentMod = null;",
+      "rule": "Mod name left set on throw, null on success.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_result.current_file_after": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_result.current_file_after",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "        currentFile = null;",
+      "rule": "File name left set on throw, null on success.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
+    },
+    "source_content_parser_parse_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_parse_state",
+      "godot_symbol": "source_content_parser_parse_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.parse(LoadedMod,String,String,Fi,ContentType)",
+      "java_expr": "        checkInit();",
+      "rule": "check_init through clear_current_file ops in Java order; partial on throw.",
+      "tests": [
+        "test_c08_content_parser_parse_registration",
+        "test_all_c08_content_parser_parse_input_evidence_is_exact",
+        "test_content_parser_parse_state",
+        "test_reference_graph_and_actual_c08_content_parser_parse"
+      ],
+      "runtime_proof": "/root/C08ContentParserParseProof"
     }
   },
   "version": 1

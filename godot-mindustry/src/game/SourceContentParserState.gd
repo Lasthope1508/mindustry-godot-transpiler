@@ -10,6 +10,160 @@ class_name SourceContentParserState
 # game object is read.
 
 
+# ContentParser parser resolveClass(String)
+# override (N2822, ContentParser.java:414-420):
+# allowed resolution delegates to the Json
+# superclass result descriptor; disallowed
+# throws the exact SerializationException
+# message built in GD, no super op. Frame:
+# descriptor (JsonValue/class-map), confirmed
+# by main thread at numbering.
+static func source_content_parser_resolve_class_state(allow_class_resolution: bool, name: String, super_resolved: Variant) -> Dictionary:
+	if allow_class_resolution:
+		return {"resolved": super_resolved, "throws": false, "error_message": null, "ops": [["super_resolve_class", name]]}
+	return {"resolved": null, "throws": true, "error_message": "Resolving arbitrary classes (" + name + ") is not allowed. Use short names for classes only (without the package prefix).", "ops": []}
+
+# ContentParser parser newInstance(Class)
+# override (N2822, ContentParser.java:423-427):
+# superclass instance first, onNewInstance hook
+# second with the same object by identity, the
+# superclass object returns unchanged.
+static func source_content_parser_new_instance_state(type_name: String, super_instance: Variant) -> Dictionary:
+	return {"instance": super_instance, "ops": [["super_new_instance", type_name], ["on_new_instance", super_instance, type_name]]}
+
+# ContentParser parser readValue(Class, Class,
+# JsonValue, Class) override (N2822,
+# ContentParser.java:430-439): internalRead
+# result descriptor returns as-is; the null /
+# wrapper / primitive guard short-circuits in
+# Java order (flags pin what was evaluated),
+# checkNullFields runs inside the guard and
+# the listeners hook only for object json.
+static func source_content_parser_read_value_state(type_name: Variant, element_type_name: Variant, key_type_name: Variant, t: Variant, t_is_wrapper: bool, type_is_primitive: bool, json_is_object: bool) -> Dictionary:
+	var ops: Array = [["internal_read", type_name, element_type_name, key_type_name]]
+	var wrapper_checked: bool = false
+	var primitive_checked: bool = false
+	var object_checked: bool = false
+	var check_null_fields: bool = false
+	var listeners_parsed: bool = false
+	if t != null:
+		wrapper_checked = true
+		if not t_is_wrapper:
+			var guard: bool = type_name == null
+			if not guard:
+				primitive_checked = true
+				guard = not type_is_primitive
+			if guard:
+				check_null_fields = true
+				ops.append(["check_null_fields", t])
+				object_checked = true
+				if json_is_object:
+					listeners_parsed = true
+					ops.append(["listeners_parsed", type_name, t])
+	return {"result": t, "check_null_fields": check_null_fields, "listeners_parsed": listeners_parsed, "wrapper_checked": wrapper_checked, "primitive_checked": primitive_checked, "object_checked": object_checked, "ops": ops}
+
+# arc Strings.capitalize mirror for the
+# readBlockConsumers remove case: underscore
+# and hyphen become spaces, the following
+# character uppercases.
+static func _content_parser_capitalize(text: String) -> String:
+	var result: String = ""
+	for i in text.length():
+		var c: String = text[i]
+		if c == "_" or c == "-":
+			result += " "
+		elif i == 0 or text[i - 1] == "_" or text[i - 1] == "-":
+			result += c.to_upper()
+		else:
+			result += c
+	return result
+
+# ContentParser.readBlockConsumers(Block,
+# JsonValue) (N2822, ContentParser.java:
+# 524-576): children switch in order, each
+# case an op descriptor; remove resolves the
+# capitalized Consume class name and warns
+# verbatim on the plain Consume fallback;
+# items/liquids branch array/string/other,
+# boost variants chain the boost marker;
+# unknown child throws the exact message
+# with prior ops kept and the consumes key
+# NOT removed; success removes it last.
+# Frame: child descriptors precomputed
+# (is_string/is_array/is_number, as_string,
+# as_string_array, as_float, find_result,
+# read_value_result, resolve_results).
+static func source_content_parser_read_block_consumers_state(block_name: String, children: Array) -> Dictionary:
+	var ops: Array = []
+	for child in children:
+		var child_name: String = child.get("name", "")
+		match child_name:
+			"remove":
+				var values: Array = [child.get("as_string")] if child.get("is_string", false) else child.get("as_string_array", [])
+				for type in values:
+					if type == "all":
+						ops.append(["remove_consumers_all"])
+					else:
+						var consume_name: String = "Consume" + _content_parser_capitalize(type)
+						ops.append(["resolve", consume_name, "Consume"])
+						var resolved: Variant = child.get("resolve_results", {}).get(type)
+						if resolved != "Consume":
+							ops.append(["remove_consumers_assignable", resolved])
+						else:
+							ops.append(["warn", "Unknown consumer type '@' (Class: @) in consume: remove.", type, consume_name])
+			"item":
+				ops.append(["consume_item", child.get("find_result")])
+			"itemCharged":
+				ops.append(["consume", "ConsumeItemCharged", child.get("read_value_result")])
+			"itemFlammable":
+				ops.append(["consume", "ConsumeItemFlammable", child.get("read_value_result")])
+			"itemRadioactive":
+				ops.append(["consume", "ConsumeItemRadioactive", child.get("read_value_result")])
+			"itemExplosive":
+				ops.append(["consume", "ConsumeItemExplosive", child.get("read_value_result")])
+			"itemList":
+				ops.append(["consume", "ConsumeItemList", child.get("read_value_result")])
+			"itemExplode":
+				ops.append(["consume", "ConsumeItemExplode", child.get("read_value_result")])
+			"items":
+				if child.get("is_array", false):
+					ops.append(["consume_items_array", child.get("read_value_result")])
+				elif child.get("is_string", false):
+					ops.append(["consume_items_single", child.get("read_value_result")])
+				else:
+					ops.append(["consume", "ConsumeItems", child.get("read_value_result")])
+			"itemsBoost":
+				if child.get("is_array", false):
+					ops.append(["consume_items_array", child.get("read_value_result"), "boost"])
+				else:
+					ops.append(["consume", "ConsumeItems", child.get("read_value_result"), "boost"])
+			"liquidFlammable":
+				ops.append(["consume", "ConsumeLiquidFlammable", child.get("read_value_result")])
+			"liquid":
+				ops.append(["consume", "ConsumeLiquid", child.get("read_value_result")])
+			"liquids":
+				if child.get("is_array", false):
+					ops.append(["consume_liquids_array", child.get("read_value_result")])
+				else:
+					ops.append(["consume", "ConsumeLiquids", child.get("read_value_result")])
+			"coolant":
+				ops.append(["consume", "ConsumeCoolant", child.get("read_value_result")])
+			"liquidsBoost":
+				if child.get("is_array", false):
+					ops.append(["consume_liquids_array", child.get("read_value_result"), "boost"])
+				else:
+					ops.append(["consume", "ConsumeLiquids", child.get("read_value_result"), "boost"])
+			"power":
+				if child.get("is_number", false):
+					ops.append(["consume_power", child.get("as_float")])
+				else:
+					ops.append(["consume", "ConsumePower", child.get("read_value_result")])
+			"powerBuffered":
+				ops.append(["consume_power_buffered", child.get("as_float")])
+			_:
+				return {"ops": ops, "removed_consumes": false, "throws": true, "error_message": "Unknown consumption type: '" + child_name + "' for block '" + block_name + "'."}
+	return {"ops": ops, "removed_consumes": true, "throws": false, "error_message": null}
+
 # ContentParser.unitType(JsonValue) (N2788,
 # ContentParser.java:887-902): null value and
 # the flying case both give the UnitEntity
@@ -185,6 +339,44 @@ static func source_content_parser_finish_parsing_state(reads: Array, postreads: 
 		if result.get("marked"):
 			marked.append(entry.get("name"))
 	return {"attempted": attempted, "marked": marked, "reads": [], "postreads": [], "to_be_parsed": [], "current_mod": null, "current_file": null, "ops": [["reads_each_attempt"], ["postreads_each_attempt"], ["reads_clear"], ["postreads_clear"], ["to_be_parsed_clear"]]}
+
+# ContentParser.parse(LoadedMod, String, String,
+# Fi, ContentType) (N2822, ContentParser.java:
+# 1024-1054): checkInit first; hash escaping
+# only for the json extension; current file/mod
+# set before fromJson and left set on either
+# SerializationException throw (exact messages
+# built in GD); locate evaluated only when
+# patching is allowed; minfo.mod set only when
+# not located; context cleared last on success.
+# Frame: descriptor, callee results precomputed.
+static func source_content_parser_parse_state(mod_name: String, name: String, json: String, file_name: String, file_extension: String, type_name: String, raw_is_json_value: bool, parser_registered: bool, allow_patching: bool, located_content: Variant, parsed_content: Variant) -> Dictionary:
+	var ops: Array = [["check_init"]]
+	var transformed: String = json
+	if file_extension == "json":
+		transformed = json.replace("#", "\\#")
+	ops.append(["set_current_file", file_name])
+	ops.append(["set_current_mod", mod_name])
+	ops.append(["from_json", transformed])
+	if not raw_is_json_value:
+		return {"result": null, "json_transformed": transformed, "located": false, "locate_checked": false, "throws": true, "error_message": "Content JSON must be an object, not a single value.", "minfo_mod_set": false, "current_mod_after": mod_name, "current_file_after": file_name, "ops": ops}
+	if not parser_registered:
+		return {"result": null, "json_transformed": transformed, "located": false, "locate_checked": false, "throws": true, "error_message": "No parsers for content type '" + type_name + "'", "minfo_mod_set": false, "current_mod_after": mod_name, "current_file_after": file_name, "ops": ops}
+	var locate_checked: bool = allow_patching
+	var located: bool = false
+	if allow_patching:
+		ops.append(["locate", type_name, name])
+		located = located_content != null
+	ops.append(["parser_parse", mod_name, name])
+	ops.append(["set_source_file", file_name])
+	ops.append(["to_be_parsed_add", parsed_content])
+	var minfo_mod_set: bool = false
+	if not located:
+		ops.append(["set_minfo_mod", mod_name])
+		minfo_mod_set = true
+	ops.append(["clear_current_mod"])
+	ops.append(["clear_current_file"])
+	return {"result": parsed_content, "json_transformed": transformed, "located": located, "locate_checked": locate_checked, "throws": false, "error_message": null, "minfo_mod_set": minfo_mod_set, "current_mod_after": null, "current_file_after": null, "ops": ops}
 
 # ContentParser.checkInit() (N2745,
 # ContentParser.java:1056-1060): init descriptor
