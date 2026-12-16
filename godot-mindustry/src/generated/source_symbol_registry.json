@@ -318617,6 +318617,1014 @@
         "test_reference_graph_and_actual_c08_content_parser_read_fields_strip"
       ],
       "runtime_proof": "/root/C08ContentParserReadFieldsStripProof"
+    },
+    "source_data_asset_read_from_zip_state_input.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "godot_symbol": "source_data_asset_read_from_zip_state_input.path",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readFromZip(String, Fi)",
+      "java_expr": "        updateData(file.readBytes());",
+      "rule": "Zip entry path handed to setPath.",
+      "tests": [
+        "test_c08_data_asset_read_from_zip_registration",
+        "test_all_c08_data_asset_read_from_zip_input_evidence_is_exact",
+        "test_data_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof"
+    },
+    "source_data_asset_read_from_zip_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "godot_symbol": "source_data_asset_read_from_zip_state_input.file",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readFromZip(String, Fi)",
+      "java_expr": "        updateData(file.readBytes());",
+      "rule": "Zip file descriptor.",
+      "tests": [
+        "test_c08_data_asset_read_from_zip_registration",
+        "test_all_c08_data_asset_read_from_zip_input_evidence_is_exact",
+        "test_data_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof"
+    },
+    "source_data_asset_read_from_zip_state_input.file_bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "godot_symbol": "source_data_asset_read_from_zip_state_input.file_bytes",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readFromZip(String, Fi)",
+      "java_expr": "        updateData(file.readBytes());",
+      "rule": "file.readBytes result, precomputed.",
+      "tests": [
+        "test_c08_data_asset_read_from_zip_registration",
+        "test_all_c08_data_asset_read_from_zip_input_evidence_is_exact",
+        "test_data_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof"
+    },
+    "source_data_asset_read_from_zip_state_input.type_embedded": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "godot_symbol": "source_data_asset_read_from_zip_state_input.type_embedded",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readFromZip(String, Fi)",
+      "java_expr": "        if(isAlwaysEmbedded()) throw new UnsupportedOperationException(\"Always-embedded assets need custom implementations for reading.\");",
+      "rule": "isAlwaysEmbedded flag of the asset type.",
+      "tests": [
+        "test_c08_data_asset_read_from_zip_registration",
+        "test_all_c08_data_asset_read_from_zip_input_evidence_is_exact",
+        "test_data_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof"
+    },
+    "source_data_asset_read_from_zip_state_input.old_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "godot_symbol": "source_data_asset_read_from_zip_state_input.old_path",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readFromZip(String, Fi)",
+      "java_expr": "        if(isAlwaysEmbedded()) throw new UnsupportedOperationException(\"Always-embedded assets need custom implementations for reading.\");",
+      "rule": "Previous path, kept when the embedded guard throws before setPath.",
+      "tests": [
+        "test_c08_data_asset_read_from_zip_registration",
+        "test_all_c08_data_asset_read_from_zip_input_evidence_is_exact",
+        "test_data_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof"
+    },
+    "source_data_asset_read_from_zip_state_input.old_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "godot_symbol": "source_data_asset_read_from_zip_state_input.old_name",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readFromZip(String, Fi)",
+      "java_expr": "        if(isAlwaysEmbedded()) throw new UnsupportedOperationException(\"Always-embedded assets need custom implementations for reading.\");",
+      "rule": "Previous name, kept when the embedded guard throws.",
+      "tests": [
+        "test_c08_data_asset_read_from_zip_registration",
+        "test_all_c08_data_asset_read_from_zip_input_evidence_is_exact",
+        "test_data_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof"
+    },
+    "source_data_asset_read_from_zip_state_input.hash_to_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "godot_symbol": "source_data_asset_read_from_zip_state_input.hash_to_file",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readFromZip(String, Fi)",
+      "java_expr": "        updateData(file.readBytes());",
+      "rule": "Asset cache hash map for the updateData delegate.",
+      "tests": [
+        "test_c08_data_asset_read_from_zip_registration",
+        "test_all_c08_data_asset_read_from_zip_input_evidence_is_exact",
+        "test_data_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof"
+    },
+    "source_data_asset_read_from_zip_state_input.cache_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "godot_symbol": "source_data_asset_read_from_zip_state_input.cache_directory",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readFromZip(String, Fi)",
+      "java_expr": "        updateData(file.readBytes());",
+      "rule": "Cache directory for the updateData delegate.",
+      "tests": [
+        "test_c08_data_asset_read_from_zip_registration",
+        "test_all_c08_data_asset_read_from_zip_input_evidence_is_exact",
+        "test_data_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof"
+    },
+    "source_data_asset_read_from_zip_state_input.existing_file_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "godot_symbol": "source_data_asset_read_from_zip_state_input.existing_file_length",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readFromZip(String, Fi)",
+      "java_expr": "        updateData(file.readBytes());",
+      "rule": "Existing cache file length for the updateData delegate.",
+      "tests": [
+        "test_c08_data_asset_read_from_zip_registration",
+        "test_all_c08_data_asset_read_from_zip_input_evidence_is_exact",
+        "test_data_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof"
+    },
+    "source_data_asset_read_from_zip_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "godot_symbol": "source_data_asset_read_from_zip_state_input.error",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readFromZip(String, Fi)",
+      "java_expr": "        updateData(file.readBytes());",
+      "rule": "Error descriptor from readBytes, or null.",
+      "tests": [
+        "test_c08_data_asset_read_from_zip_registration",
+        "test_all_c08_data_asset_read_from_zip_input_evidence_is_exact",
+        "test_data_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof"
+    },
+    "source_data_asset_read_from_zip_state_result.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "godot_symbol": "source_data_asset_read_from_zip_state_result.path",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readFromZip(String, Fi)",
+      "java_expr": "        updateData(file.readBytes());",
+      "rule": "Normalized path, or old path on embedded throw.",
+      "tests": [
+        "test_c08_data_asset_read_from_zip_registration",
+        "test_all_c08_data_asset_read_from_zip_input_evidence_is_exact",
+        "test_data_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof"
+    },
+    "source_data_asset_read_from_zip_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "godot_symbol": "source_data_asset_read_from_zip_state_result.name",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readFromZip(String, Fi)",
+      "java_expr": "        updateData(file.readBytes());",
+      "rule": "Asset name, or old name on embedded throw.",
+      "tests": [
+        "test_c08_data_asset_read_from_zip_registration",
+        "test_all_c08_data_asset_read_from_zip_input_evidence_is_exact",
+        "test_data_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof"
+    },
+    "source_data_asset_read_from_zip_state_result.byte_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "godot_symbol": "source_data_asset_read_from_zip_state_result.byte_hash",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readFromZip(String, Fi)",
+      "java_expr": "        updateData(file.readBytes());",
+      "rule": "Hash bytes from updateData, or null.",
+      "tests": [
+        "test_c08_data_asset_read_from_zip_registration",
+        "test_all_c08_data_asset_read_from_zip_input_evidence_is_exact",
+        "test_data_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof"
+    },
+    "source_data_asset_read_from_zip_state_result.string_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "godot_symbol": "source_data_asset_read_from_zip_state_result.string_hash",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readFromZip(String, Fi)",
+      "java_expr": "        updateData(file.readBytes());",
+      "rule": "Encoded hash from updateData, or null.",
+      "tests": [
+        "test_c08_data_asset_read_from_zip_registration",
+        "test_all_c08_data_asset_read_from_zip_input_evidence_is_exact",
+        "test_data_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof"
+    },
+    "source_data_asset_read_from_zip_state_result.hash_to_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "godot_symbol": "source_data_asset_read_from_zip_state_result.hash_to_file",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readFromZip(String, Fi)",
+      "java_expr": "        updateData(file.readBytes());",
+      "rule": "Updated cache hash map.",
+      "tests": [
+        "test_c08_data_asset_read_from_zip_registration",
+        "test_all_c08_data_asset_read_from_zip_input_evidence_is_exact",
+        "test_data_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof"
+    },
+    "source_data_asset_read_from_zip_state_result.wrote": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "godot_symbol": "source_data_asset_read_from_zip_state_result.wrote",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readFromZip(String, Fi)",
+      "java_expr": "        updateData(file.readBytes());",
+      "rule": "Whether the cache file write happens.",
+      "tests": [
+        "test_c08_data_asset_read_from_zip_registration",
+        "test_all_c08_data_asset_read_from_zip_input_evidence_is_exact",
+        "test_data_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof"
+    },
+    "source_data_asset_read_from_zip_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "godot_symbol": "source_data_asset_read_from_zip_state_result.ops",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readFromZip(String, Fi)",
+      "java_expr": "        updateData(file.readBytes());",
+      "rule": "Ordered descriptor ops.",
+      "tests": [
+        "test_c08_data_asset_read_from_zip_registration",
+        "test_all_c08_data_asset_read_from_zip_input_evidence_is_exact",
+        "test_data_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof"
+    },
+    "source_data_asset_read_from_zip_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "godot_symbol": "source_data_asset_read_from_zip_state_result.error",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readFromZip(String, Fi)",
+      "java_expr": "        if(isAlwaysEmbedded()) throw new UnsupportedOperationException(\"Always-embedded assets need custom implementations for reading.\");",
+      "rule": "Embedded-guard throw, readBytes error, or null.",
+      "tests": [
+        "test_c08_data_asset_read_from_zip_registration",
+        "test_all_c08_data_asset_read_from_zip_input_evidence_is_exact",
+        "test_data_asset_read_from_zip_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_from_zip"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof"
+    },
+    "source_data_asset_read_override_state_input.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_override_state",
+      "godot_symbol": "source_data_asset_read_override_state_input.path",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readOverride(String, Fi)",
+      "java_expr": "        setHash(file.sha256());",
+      "rule": "Disk path handed to setPath.",
+      "tests": [
+        "test_c08_data_asset_read_override_registration",
+        "test_all_c08_data_asset_read_override_input_evidence_is_exact",
+        "test_data_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadOverrideProof"
+    },
+    "source_data_asset_read_override_state_input.file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_override_state",
+      "godot_symbol": "source_data_asset_read_override_state_input.file",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readOverride(String, Fi)",
+      "java_expr": "        this.overrideCacheFile = file;",
+      "rule": "Override file descriptor.",
+      "tests": [
+        "test_c08_data_asset_read_override_registration",
+        "test_all_c08_data_asset_read_override_input_evidence_is_exact",
+        "test_data_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadOverrideProof"
+    },
+    "source_data_asset_read_override_state_input.file_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_override_state",
+      "godot_symbol": "source_data_asset_read_override_state_input.file_hash",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readOverride(String, Fi)",
+      "java_expr": "        setHash(file.sha256());",
+      "rule": "file.sha256 result, precomputed.",
+      "tests": [
+        "test_c08_data_asset_read_override_registration",
+        "test_all_c08_data_asset_read_override_input_evidence_is_exact",
+        "test_data_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadOverrideProof"
+    },
+    "source_data_asset_read_override_state_input.hash_to_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_override_state",
+      "godot_symbol": "source_data_asset_read_override_state_input.hash_to_file",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readOverride(String, Fi)",
+      "java_expr": "        assetCache.addOverride(stringHash, file);",
+      "rule": "Asset cache hash map for addOverride.",
+      "tests": [
+        "test_c08_data_asset_read_override_registration",
+        "test_all_c08_data_asset_read_override_input_evidence_is_exact",
+        "test_data_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadOverrideProof"
+    },
+    "source_data_asset_read_override_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_override_state",
+      "godot_symbol": "source_data_asset_read_override_state_input.error",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readOverride(String, Fi)",
+      "java_expr": "        setHash(file.sha256());",
+      "rule": "Error descriptor from sha256, or null.",
+      "tests": [
+        "test_c08_data_asset_read_override_registration",
+        "test_all_c08_data_asset_read_override_input_evidence_is_exact",
+        "test_data_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadOverrideProof"
+    },
+    "source_data_asset_read_override_state_result.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_override_state",
+      "godot_symbol": "source_data_asset_read_override_state_result.path",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readOverride(String, Fi)",
+      "java_expr": "        setHash(file.sha256());",
+      "rule": "Normalized path from the setPath sibling.",
+      "tests": [
+        "test_c08_data_asset_read_override_registration",
+        "test_all_c08_data_asset_read_override_input_evidence_is_exact",
+        "test_data_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadOverrideProof"
+    },
+    "source_data_asset_read_override_state_result.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_override_state",
+      "godot_symbol": "source_data_asset_read_override_state_result.name",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readOverride(String, Fi)",
+      "java_expr": "        setHash(file.sha256());",
+      "rule": "Asset name from the setPath sibling.",
+      "tests": [
+        "test_c08_data_asset_read_override_registration",
+        "test_all_c08_data_asset_read_override_input_evidence_is_exact",
+        "test_data_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadOverrideProof"
+    },
+    "source_data_asset_read_override_state_result.byte_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_override_state",
+      "godot_symbol": "source_data_asset_read_override_state_result.byte_hash",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readOverride(String, Fi)",
+      "java_expr": "        setHash(file.sha256());",
+      "rule": "Hash bytes from setHash, or null.",
+      "tests": [
+        "test_c08_data_asset_read_override_registration",
+        "test_all_c08_data_asset_read_override_input_evidence_is_exact",
+        "test_data_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadOverrideProof"
+    },
+    "source_data_asset_read_override_state_result.string_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_override_state",
+      "godot_symbol": "source_data_asset_read_override_state_result.string_hash",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readOverride(String, Fi)",
+      "java_expr": "        setHash(file.sha256());",
+      "rule": "Encoded hash from setHash, or null.",
+      "tests": [
+        "test_c08_data_asset_read_override_registration",
+        "test_all_c08_data_asset_read_override_input_evidence_is_exact",
+        "test_data_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadOverrideProof"
+    },
+    "source_data_asset_read_override_state_result.override_cache_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_override_state",
+      "godot_symbol": "source_data_asset_read_override_state_result.override_cache_file",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readOverride(String, Fi)",
+      "java_expr": "        this.overrideCacheFile = file;",
+      "rule": "The override file, or null before assignment.",
+      "tests": [
+        "test_c08_data_asset_read_override_registration",
+        "test_all_c08_data_asset_read_override_input_evidence_is_exact",
+        "test_data_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadOverrideProof"
+    },
+    "source_data_asset_read_override_state_result.hash_to_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_override_state",
+      "godot_symbol": "source_data_asset_read_override_state_result.hash_to_file",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readOverride(String, Fi)",
+      "java_expr": "        assetCache.addOverride(stringHash, file);",
+      "rule": "Cache hash map after addOverride.",
+      "tests": [
+        "test_c08_data_asset_read_override_registration",
+        "test_all_c08_data_asset_read_override_input_evidence_is_exact",
+        "test_data_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadOverrideProof"
+    },
+    "source_data_asset_read_override_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_override_state",
+      "godot_symbol": "source_data_asset_read_override_state_result.ops",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readOverride(String, Fi)",
+      "java_expr": "        assetCache.addOverride(stringHash, file);",
+      "rule": "Ordered descriptor ops.",
+      "tests": [
+        "test_c08_data_asset_read_override_registration",
+        "test_all_c08_data_asset_read_override_input_evidence_is_exact",
+        "test_data_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadOverrideProof"
+    },
+    "source_data_asset_read_override_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_override_state",
+      "godot_symbol": "source_data_asset_read_override_state_result.error",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.readOverride(String, Fi)",
+      "java_expr": "        setHash(file.sha256());",
+      "rule": "sha256/setHash error, or null.",
+      "tests": [
+        "test_c08_data_asset_read_override_registration",
+        "test_all_c08_data_asset_read_override_input_evidence_is_exact",
+        "test_data_asset_read_override_state",
+        "test_reference_graph_and_actual_c08_data_asset_read_override"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadOverrideProof"
+    },
+    "source_data_asset_read_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_state",
+      "godot_symbol": "source_data_asset_read_state_input.length",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.read(DataInput)",
+      "java_expr": "        int length = stream.readInt();",
+      "rule": "stream.readInt result, precomputed.",
+      "tests": [
+        "test_c08_data_asset_read_registration",
+        "test_all_c08_data_asset_read_input_evidence_is_exact",
+        "test_data_asset_read_state",
+        "test_reference_graph_and_actual_c08_data_asset_read"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadProof"
+    },
+    "source_data_asset_read_state_input.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_state",
+      "godot_symbol": "source_data_asset_read_state_input.bytes",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.read(DataInput)",
+      "java_expr": "        stream.readFully(data);",
+      "rule": "Bytes available to readFully.",
+      "tests": [
+        "test_c08_data_asset_read_registration",
+        "test_all_c08_data_asset_read_input_evidence_is_exact",
+        "test_data_asset_read_state",
+        "test_reference_graph_and_actual_c08_data_asset_read"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadProof"
+    },
+    "source_data_asset_read_state_input.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_state",
+      "godot_symbol": "source_data_asset_read_state_input.path",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.read(DataInput)",
+      "java_expr": "            Log.err(\"Empty asset in save: @\", path);",
+      "rule": "Asset path for the empty-asset log.",
+      "tests": [
+        "test_c08_data_asset_read_registration",
+        "test_all_c08_data_asset_read_input_evidence_is_exact",
+        "test_data_asset_read_state",
+        "test_reference_graph_and_actual_c08_data_asset_read"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadProof"
+    },
+    "source_data_asset_read_state_input.hash_to_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_state",
+      "godot_symbol": "source_data_asset_read_state_input.hash_to_file",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.read(DataInput)",
+      "java_expr": "        byte[] data = new byte[length];",
+      "rule": "Asset cache hash map for the updateData delegate.",
+      "tests": [
+        "test_c08_data_asset_read_registration",
+        "test_all_c08_data_asset_read_input_evidence_is_exact",
+        "test_data_asset_read_state",
+        "test_reference_graph_and_actual_c08_data_asset_read"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadProof"
+    },
+    "source_data_asset_read_state_input.cache_directory": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_state",
+      "godot_symbol": "source_data_asset_read_state_input.cache_directory",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.read(DataInput)",
+      "java_expr": "        byte[] data = new byte[length];",
+      "rule": "Cache directory for the updateData delegate.",
+      "tests": [
+        "test_c08_data_asset_read_registration",
+        "test_all_c08_data_asset_read_input_evidence_is_exact",
+        "test_data_asset_read_state",
+        "test_reference_graph_and_actual_c08_data_asset_read"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadProof"
+    },
+    "source_data_asset_read_state_input.existing_file_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_state",
+      "godot_symbol": "source_data_asset_read_state_input.existing_file_length",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.read(DataInput)",
+      "java_expr": "        byte[] data = new byte[length];",
+      "rule": "Existing cache file length for the updateData delegate.",
+      "tests": [
+        "test_c08_data_asset_read_registration",
+        "test_all_c08_data_asset_read_input_evidence_is_exact",
+        "test_data_asset_read_state",
+        "test_reference_graph_and_actual_c08_data_asset_read"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadProof"
+    },
+    "source_data_asset_read_state_result.byte_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_state",
+      "godot_symbol": "source_data_asset_read_state_result.byte_hash",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.read(DataInput)",
+      "java_expr": "        byte[] data = new byte[length];",
+      "rule": "Hash bytes from updateData, or null.",
+      "tests": [
+        "test_c08_data_asset_read_registration",
+        "test_all_c08_data_asset_read_input_evidence_is_exact",
+        "test_data_asset_read_state",
+        "test_reference_graph_and_actual_c08_data_asset_read"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadProof"
+    },
+    "source_data_asset_read_state_result.string_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_state",
+      "godot_symbol": "source_data_asset_read_state_result.string_hash",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.read(DataInput)",
+      "java_expr": "        byte[] data = new byte[length];",
+      "rule": "Encoded hash from updateData, or null.",
+      "tests": [
+        "test_c08_data_asset_read_registration",
+        "test_all_c08_data_asset_read_input_evidence_is_exact",
+        "test_data_asset_read_state",
+        "test_reference_graph_and_actual_c08_data_asset_read"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadProof"
+    },
+    "source_data_asset_read_state_result.hash_to_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_state",
+      "godot_symbol": "source_data_asset_read_state_result.hash_to_file",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.read(DataInput)",
+      "java_expr": "        byte[] data = new byte[length];",
+      "rule": "Updated cache hash map.",
+      "tests": [
+        "test_c08_data_asset_read_registration",
+        "test_all_c08_data_asset_read_input_evidence_is_exact",
+        "test_data_asset_read_state",
+        "test_reference_graph_and_actual_c08_data_asset_read"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadProof"
+    },
+    "source_data_asset_read_state_result.wrote": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_state",
+      "godot_symbol": "source_data_asset_read_state_result.wrote",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.read(DataInput)",
+      "java_expr": "        byte[] data = new byte[length];",
+      "rule": "Whether the cache file write happens.",
+      "tests": [
+        "test_c08_data_asset_read_registration",
+        "test_all_c08_data_asset_read_input_evidence_is_exact",
+        "test_data_asset_read_state",
+        "test_reference_graph_and_actual_c08_data_asset_read"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadProof"
+    },
+    "source_data_asset_read_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_state",
+      "godot_symbol": "source_data_asset_read_state_result.ops",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.read(DataInput)",
+      "java_expr": "        stream.readFully(data);",
+      "rule": "Ordered descriptor ops.",
+      "tests": [
+        "test_c08_data_asset_read_registration",
+        "test_all_c08_data_asset_read_input_evidence_is_exact",
+        "test_data_asset_read_state",
+        "test_reference_graph_and_actual_c08_data_asset_read"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadProof"
+    },
+    "source_data_asset_read_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_read_state",
+      "godot_symbol": "source_data_asset_read_state_result.error",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.read(DataInput)",
+      "java_expr": "        byte[] data = new byte[length];",
+      "rule": "Negative length / EOF error, or null.",
+      "tests": [
+        "test_c08_data_asset_read_registration",
+        "test_all_c08_data_asset_read_input_evidence_is_exact",
+        "test_data_asset_read_state",
+        "test_reference_graph_and_actual_c08_data_asset_read"
+      ],
+      "runtime_proof": "/root/C08DataAssetReadProof"
+    },
+    "source_data_asset_write_state_input.override_cache_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_write_state",
+      "godot_symbol": "source_data_asset_write_state_input.override_cache_file",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.write(DataOutput)",
+      "java_expr": "        if(file == null || !file.exists()){",
+      "rule": "Override cache file descriptor, or null.",
+      "tests": [
+        "test_c08_data_asset_write_registration",
+        "test_all_c08_data_asset_write_input_evidence_is_exact",
+        "test_data_asset_write_state",
+        "test_reference_graph_and_actual_c08_data_asset_write"
+      ],
+      "runtime_proof": "/root/C08DataAssetWriteProof"
+    },
+    "source_data_asset_write_state_input.string_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_write_state",
+      "godot_symbol": "source_data_asset_write_state_input.string_hash",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.write(DataOutput)",
+      "java_expr": "        if(file == null || !file.exists()){",
+      "rule": "String hash for the cache lookup, or null.",
+      "tests": [
+        "test_c08_data_asset_write_registration",
+        "test_all_c08_data_asset_write_input_evidence_is_exact",
+        "test_data_asset_write_state",
+        "test_reference_graph_and_actual_c08_data_asset_write"
+      ],
+      "runtime_proof": "/root/C08DataAssetWriteProof"
+    },
+    "source_data_asset_write_state_input.file_by_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_write_state",
+      "godot_symbol": "source_data_asset_write_state_input.file_by_hash",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.write(DataOutput)",
+      "java_expr": "        if(file == null || !file.exists()){",
+      "rule": "Precomputed hash-to-file map.",
+      "tests": [
+        "test_c08_data_asset_write_registration",
+        "test_all_c08_data_asset_write_input_evidence_is_exact",
+        "test_data_asset_write_state",
+        "test_reference_graph_and_actual_c08_data_asset_write"
+      ],
+      "runtime_proof": "/root/C08DataAssetWriteProof"
+    },
+    "source_data_asset_write_state_input.file_exists": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_write_state",
+      "godot_symbol": "source_data_asset_write_state_input.file_exists",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.write(DataOutput)",
+      "java_expr": "        if(file == null || !file.exists()){",
+      "rule": "file.exists result, precomputed.",
+      "tests": [
+        "test_c08_data_asset_write_registration",
+        "test_all_c08_data_asset_write_input_evidence_is_exact",
+        "test_data_asset_write_state",
+        "test_reference_graph_and_actual_c08_data_asset_write"
+      ],
+      "runtime_proof": "/root/C08DataAssetWriteProof"
+    },
+    "source_data_asset_write_state_input.file_bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_write_state",
+      "godot_symbol": "source_data_asset_write_state_input.file_bytes",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.write(DataOutput)",
+      "java_expr": "            byte[] bytes = file.readBytes();",
+      "rule": "file.readBytes result, precomputed.",
+      "tests": [
+        "test_c08_data_asset_write_registration",
+        "test_all_c08_data_asset_write_input_evidence_is_exact",
+        "test_data_asset_write_state",
+        "test_reference_graph_and_actual_c08_data_asset_write"
+      ],
+      "runtime_proof": "/root/C08DataAssetWriteProof"
+    },
+    "source_data_asset_write_state_input.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_write_state",
+      "godot_symbol": "source_data_asset_write_state_input.path",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.write(DataOutput)",
+      "java_expr": "            Log.err(\"Failed to embed asset in save: missing cache file: \" + path);",
+      "rule": "Asset path for the log lines.",
+      "tests": [
+        "test_c08_data_asset_write_registration",
+        "test_all_c08_data_asset_write_input_evidence_is_exact",
+        "test_data_asset_write_state",
+        "test_reference_graph_and_actual_c08_data_asset_write"
+      ],
+      "runtime_proof": "/root/C08DataAssetWriteProof"
+    },
+    "source_data_asset_write_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_write_state",
+      "godot_symbol": "source_data_asset_write_state_input.error",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.write(DataOutput)",
+      "java_expr": "            Log.err(\"Failed to write asset to save: \" + path, e);",
+      "rule": "ArcRuntimeException descriptor from readBytes, or null.",
+      "tests": [
+        "test_c08_data_asset_write_registration",
+        "test_all_c08_data_asset_write_input_evidence_is_exact",
+        "test_data_asset_write_state",
+        "test_reference_graph_and_actual_c08_data_asset_write"
+      ],
+      "runtime_proof": "/root/C08DataAssetWriteProof"
+    },
+    "source_data_asset_write_state_result.cache_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_write_state",
+      "godot_symbol": "source_data_asset_write_state_result.cache_file",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.write(DataOutput)",
+      "java_expr": "        if(file == null || !file.exists()){",
+      "rule": "Resolved cache file, or null.",
+      "tests": [
+        "test_c08_data_asset_write_registration",
+        "test_all_c08_data_asset_write_input_evidence_is_exact",
+        "test_data_asset_write_state",
+        "test_reference_graph_and_actual_c08_data_asset_write"
+      ],
+      "runtime_proof": "/root/C08DataAssetWriteProof"
+    },
+    "source_data_asset_write_state_result.exists_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_write_state",
+      "godot_symbol": "source_data_asset_write_state_result.exists_checked",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.write(DataOutput)",
+      "java_expr": "        if(file == null || !file.exists()){",
+      "rule": "Whether file.exists was consulted (short-circuit pin).",
+      "tests": [
+        "test_c08_data_asset_write_registration",
+        "test_all_c08_data_asset_write_input_evidence_is_exact",
+        "test_data_asset_write_state",
+        "test_reference_graph_and_actual_c08_data_asset_write"
+      ],
+      "runtime_proof": "/root/C08DataAssetWriteProof"
+    },
+    "source_data_asset_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_write_state",
+      "godot_symbol": "source_data_asset_write_state_result.ops",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.write(DataOutput)",
+      "java_expr": "            byte[] bytes = file.readBytes();",
+      "rule": "Ordered descriptor ops.",
+      "tests": [
+        "test_c08_data_asset_write_registration",
+        "test_all_c08_data_asset_write_input_evidence_is_exact",
+        "test_data_asset_write_state",
+        "test_reference_graph_and_actual_c08_data_asset_write"
+      ],
+      "runtime_proof": "/root/C08DataAssetWriteProof"
+    },
+    "source_data_asset_write_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_data_asset_write_state",
+      "godot_symbol": "source_data_asset_write_state_result.error",
+      "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+      "java_method": "DataAsset.write(DataOutput)",
+      "java_expr": "            Log.err(\"Failed to write asset to save: \" + path, e);",
+      "rule": "Always null: the catch logs and writes length 0.",
+      "tests": [
+        "test_c08_data_asset_write_registration",
+        "test_all_c08_data_asset_write_input_evidence_is_exact",
+        "test_data_asset_write_state",
+        "test_reference_graph_and_actual_c08_data_asset_write"
+      ],
+      "runtime_proof": "/root/C08DataAssetWriteProof"
+    },
+    "source_patch_asset_read_stream_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_stream_state",
+      "godot_symbol": "source_patch_asset_read_stream_state_input.length",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.read(DataInput)",
+      "java_expr": "        patch = new String(bytes, Strings.utf8);",
+      "rule": "stream.readInt result, precomputed.",
+      "tests": [
+        "test_c08_patch_asset_read_stream_registration",
+        "test_all_c08_patch_asset_read_stream_input_evidence_is_exact",
+        "test_patch_asset_read_stream_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_stream"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadStreamProof"
+    },
+    "source_patch_asset_read_stream_state_input.bytes": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_stream_state",
+      "godot_symbol": "source_patch_asset_read_stream_state_input.bytes",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.read(DataInput)",
+      "java_expr": "        patch = new String(bytes, Strings.utf8);",
+      "rule": "Bytes available to readFully.",
+      "tests": [
+        "test_c08_patch_asset_read_stream_registration",
+        "test_all_c08_patch_asset_read_stream_input_evidence_is_exact",
+        "test_patch_asset_read_stream_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_stream"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadStreamProof"
+    },
+    "source_patch_asset_read_stream_state_input.old_patch": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_stream_state",
+      "godot_symbol": "source_patch_asset_read_stream_state_input.old_patch",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.read(DataInput)",
+      "java_expr": "        patch = new String(bytes, Strings.utf8);",
+      "rule": "Previous patch, kept on throw.",
+      "tests": [
+        "test_c08_patch_asset_read_stream_registration",
+        "test_all_c08_patch_asset_read_stream_input_evidence_is_exact",
+        "test_patch_asset_read_stream_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_stream"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadStreamProof"
+    },
+    "source_patch_asset_read_stream_state_result.patch": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_stream_state",
+      "godot_symbol": "source_patch_asset_read_stream_state_result.patch",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.read(DataInput)",
+      "java_expr": "        patch = new String(bytes, Strings.utf8);",
+      "rule": "Decoded patch, or old patch on throw.",
+      "tests": [
+        "test_c08_patch_asset_read_stream_registration",
+        "test_all_c08_patch_asset_read_stream_input_evidence_is_exact",
+        "test_patch_asset_read_stream_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_stream"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadStreamProof"
+    },
+    "source_patch_asset_read_stream_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_stream_state",
+      "godot_symbol": "source_patch_asset_read_stream_state_result.ops",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.read(DataInput)",
+      "java_expr": "        patch = new String(bytes, Strings.utf8);",
+      "rule": "Ordered descriptor ops.",
+      "tests": [
+        "test_c08_patch_asset_read_stream_registration",
+        "test_all_c08_patch_asset_read_stream_input_evidence_is_exact",
+        "test_patch_asset_read_stream_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_stream"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadStreamProof"
+    },
+    "source_patch_asset_read_stream_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_read_stream_state",
+      "godot_symbol": "source_patch_asset_read_stream_state_result.error",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.read(DataInput)",
+      "java_expr": "        patch = new String(bytes, Strings.utf8);",
+      "rule": "Negative length / EOF error, or null.",
+      "tests": [
+        "test_c08_patch_asset_read_stream_registration",
+        "test_all_c08_patch_asset_read_stream_input_evidence_is_exact",
+        "test_patch_asset_read_stream_state",
+        "test_reference_graph_and_actual_c08_patch_asset_read_stream"
+      ],
+      "runtime_proof": "/root/C08PatchAssetReadStreamProof"
+    },
+    "source_patch_asset_write_state_input.patch": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_write_state",
+      "godot_symbol": "source_patch_asset_write_state_input.patch",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.write(DataOutput)",
+      "java_expr": "        byte[] bytes = patch.getBytes(Strings.utf8);",
+      "rule": "Patch string to encode.",
+      "tests": [
+        "test_c08_patch_asset_write_registration",
+        "test_all_c08_patch_asset_write_input_evidence_is_exact",
+        "test_patch_asset_write_state",
+        "test_reference_graph_and_actual_c08_patch_asset_write"
+      ],
+      "runtime_proof": "/root/C08PatchAssetWriteProof"
+    },
+    "source_patch_asset_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_write_state",
+      "godot_symbol": "source_patch_asset_write_state_result.ops",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.write(DataOutput)",
+      "java_expr": "        byte[] bytes = patch.getBytes(Strings.utf8);",
+      "rule": "Ordered descriptor ops.",
+      "tests": [
+        "test_c08_patch_asset_write_registration",
+        "test_all_c08_patch_asset_write_input_evidence_is_exact",
+        "test_patch_asset_write_state",
+        "test_reference_graph_and_actual_c08_patch_asset_write"
+      ],
+      "runtime_proof": "/root/C08PatchAssetWriteProof"
+    },
+    "source_patch_asset_write_state_result.byte_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_patch_asset_write_state",
+      "godot_symbol": "source_patch_asset_write_state_result.byte_length",
+      "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+      "java_method": "PatchAsset.write(DataOutput)",
+      "java_expr": "        byte[] bytes = patch.getBytes(Strings.utf8);",
+      "rule": "UTF-8 byte length written.",
+      "tests": [
+        "test_c08_patch_asset_write_registration",
+        "test_all_c08_patch_asset_write_input_evidence_is_exact",
+        "test_patch_asset_write_state",
+        "test_reference_graph_and_actual_c08_patch_asset_write"
+      ],
+      "runtime_proof": "/root/C08PatchAssetWriteProof"
     }
   },
   "version": 1

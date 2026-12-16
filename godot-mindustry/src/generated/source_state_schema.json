@@ -369532,6 +369532,744 @@
       },
       "runtime_proof": "/root/C08ContentParserReadFieldsStripProof",
       "rule": "Source-backed ContentParser.readFields(Object, JsonValue, boolean) state from ContentParser.java."
+    },
+    "source_data_asset_read_from_zip_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "source_slice": "N2808",
+      "keys": {
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        updateData(file.readBytes());",
+          "rule": "Zip entry path handed to setPath.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_from_zip_state"
+          ]
+        },
+        "file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        updateData(file.readBytes());",
+          "rule": "Zip file descriptor.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_from_zip_state"
+          ]
+        },
+        "file_bytes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        updateData(file.readBytes());",
+          "rule": "file.readBytes result, precomputed.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_from_zip_state"
+          ]
+        },
+        "type_embedded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        if(isAlwaysEmbedded()) throw new UnsupportedOperationException(\"Always-embedded assets need custom implementations for reading.\");",
+          "rule": "isAlwaysEmbedded flag of the asset type.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_from_zip_state"
+          ]
+        },
+        "old_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        if(isAlwaysEmbedded()) throw new UnsupportedOperationException(\"Always-embedded assets need custom implementations for reading.\");",
+          "rule": "Previous path, kept when the embedded guard throws before setPath.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_from_zip_state"
+          ]
+        },
+        "old_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        if(isAlwaysEmbedded()) throw new UnsupportedOperationException(\"Always-embedded assets need custom implementations for reading.\");",
+          "rule": "Previous name, kept when the embedded guard throws.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_from_zip_state"
+          ]
+        },
+        "hash_to_file": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        updateData(file.readBytes());",
+          "rule": "Asset cache hash map for the updateData delegate.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_from_zip_state"
+          ]
+        },
+        "cache_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        updateData(file.readBytes());",
+          "rule": "Cache directory for the updateData delegate.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_from_zip_state"
+          ]
+        },
+        "existing_file_length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        updateData(file.readBytes());",
+          "rule": "Existing cache file length for the updateData delegate.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_from_zip_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        updateData(file.readBytes());",
+          "rule": "Error descriptor from readBytes, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_from_zip_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof",
+      "rule": "Source-backed DataAsset.readFromZip(String, Fi) state from DataAsset.java."
+    },
+    "source_data_asset_read_from_zip_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_read_from_zip_state",
+      "source_slice": "N2808",
+      "keys": {
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        updateData(file.readBytes());",
+          "rule": "Normalized path, or old path on embedded throw.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_from_zip_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        updateData(file.readBytes());",
+          "rule": "Asset name, or old name on embedded throw.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_from_zip_state"
+          ]
+        },
+        "byte_hash": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        updateData(file.readBytes());",
+          "rule": "Hash bytes from updateData, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_from_zip_state"
+          ]
+        },
+        "string_hash": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        updateData(file.readBytes());",
+          "rule": "Encoded hash from updateData, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_from_zip_state"
+          ]
+        },
+        "hash_to_file": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        updateData(file.readBytes());",
+          "rule": "Updated cache hash map.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_from_zip_state"
+          ]
+        },
+        "wrote": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        updateData(file.readBytes());",
+          "rule": "Whether the cache file write happens.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_from_zip_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        updateData(file.readBytes());",
+          "rule": "Ordered descriptor ops.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_from_zip_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        if(isAlwaysEmbedded()) throw new UnsupportedOperationException(\"Always-embedded assets need custom implementations for reading.\");",
+          "rule": "Embedded-guard throw, readBytes error, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_from_zip_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetReadFromZipProof",
+      "rule": "Source-backed DataAsset.readFromZip(String, Fi) state from DataAsset.java."
+    },
+    "source_data_asset_read_override_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_read_override_state",
+      "source_slice": "N2808",
+      "keys": {
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        setHash(file.sha256());",
+          "rule": "Disk path handed to setPath.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_override_state"
+          ]
+        },
+        "file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        this.overrideCacheFile = file;",
+          "rule": "Override file descriptor.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_override_state"
+          ]
+        },
+        "file_hash": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        setHash(file.sha256());",
+          "rule": "file.sha256 result, precomputed.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_override_state"
+          ]
+        },
+        "hash_to_file": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        assetCache.addOverride(stringHash, file);",
+          "rule": "Asset cache hash map for addOverride.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_override_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        setHash(file.sha256());",
+          "rule": "Error descriptor from sha256, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_override_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetReadOverrideProof",
+      "rule": "Source-backed DataAsset.readOverride(String, Fi) state from DataAsset.java."
+    },
+    "source_data_asset_read_override_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_read_override_state",
+      "source_slice": "N2808",
+      "keys": {
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        setHash(file.sha256());",
+          "rule": "Normalized path from the setPath sibling.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_override_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        setHash(file.sha256());",
+          "rule": "Asset name from the setPath sibling.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_override_state"
+          ]
+        },
+        "byte_hash": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        setHash(file.sha256());",
+          "rule": "Hash bytes from setHash, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_override_state"
+          ]
+        },
+        "string_hash": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        setHash(file.sha256());",
+          "rule": "Encoded hash from setHash, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_override_state"
+          ]
+        },
+        "override_cache_file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        this.overrideCacheFile = file;",
+          "rule": "The override file, or null before assignment.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_override_state"
+          ]
+        },
+        "hash_to_file": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        assetCache.addOverride(stringHash, file);",
+          "rule": "Cache hash map after addOverride.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_override_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        assetCache.addOverride(stringHash, file);",
+          "rule": "Ordered descriptor ops.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_override_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        setHash(file.sha256());",
+          "rule": "sha256/setHash error, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_override_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetReadOverrideProof",
+      "rule": "Source-backed DataAsset.readOverride(String, Fi) state from DataAsset.java."
+    },
+    "source_data_asset_read_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_read_state",
+      "source_slice": "N2808",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        int length = stream.readInt();",
+          "rule": "stream.readInt result, precomputed.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_state"
+          ]
+        },
+        "bytes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        stream.readFully(data);",
+          "rule": "Bytes available to readFully.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_state"
+          ]
+        },
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "            Log.err(\"Empty asset in save: @\", path);",
+          "rule": "Asset path for the empty-asset log.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_state"
+          ]
+        },
+        "hash_to_file": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        byte[] data = new byte[length];",
+          "rule": "Asset cache hash map for the updateData delegate.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_state"
+          ]
+        },
+        "cache_directory": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        byte[] data = new byte[length];",
+          "rule": "Cache directory for the updateData delegate.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_state"
+          ]
+        },
+        "existing_file_length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        byte[] data = new byte[length];",
+          "rule": "Existing cache file length for the updateData delegate.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetReadProof",
+      "rule": "Source-backed DataAsset.read(DataInput) state from DataAsset.java."
+    },
+    "source_data_asset_read_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_read_state",
+      "source_slice": "N2808",
+      "keys": {
+        "byte_hash": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        byte[] data = new byte[length];",
+          "rule": "Hash bytes from updateData, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_state"
+          ]
+        },
+        "string_hash": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        byte[] data = new byte[length];",
+          "rule": "Encoded hash from updateData, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_state"
+          ]
+        },
+        "hash_to_file": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        byte[] data = new byte[length];",
+          "rule": "Updated cache hash map.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_state"
+          ]
+        },
+        "wrote": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        byte[] data = new byte[length];",
+          "rule": "Whether the cache file write happens.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        stream.readFully(data);",
+          "rule": "Ordered descriptor ops.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        byte[] data = new byte[length];",
+          "rule": "Negative length / EOF error, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetReadProof",
+      "rule": "Source-backed DataAsset.read(DataInput) state from DataAsset.java."
+    },
+    "source_data_asset_write_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_write_state",
+      "source_slice": "N2808",
+      "keys": {
+        "override_cache_file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        if(file == null || !file.exists()){",
+          "rule": "Override cache file descriptor, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_write_state"
+          ]
+        },
+        "string_hash": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        if(file == null || !file.exists()){",
+          "rule": "String hash for the cache lookup, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_write_state"
+          ]
+        },
+        "file_by_hash": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        if(file == null || !file.exists()){",
+          "rule": "Precomputed hash-to-file map.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_write_state"
+          ]
+        },
+        "file_exists": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        if(file == null || !file.exists()){",
+          "rule": "file.exists result, precomputed.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_write_state"
+          ]
+        },
+        "file_bytes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "            byte[] bytes = file.readBytes();",
+          "rule": "file.readBytes result, precomputed.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_write_state"
+          ]
+        },
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "            Log.err(\"Failed to embed asset in save: missing cache file: \" + path);",
+          "rule": "Asset path for the log lines.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_write_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "            Log.err(\"Failed to write asset to save: \" + path, e);",
+          "rule": "ArcRuntimeException descriptor from readBytes, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetWriteProof",
+      "rule": "Source-backed DataAsset.write(DataOutput) state from DataAsset.java."
+    },
+    "source_data_asset_write_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_data_asset_write_state",
+      "source_slice": "N2808",
+      "keys": {
+        "cache_file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        if(file == null || !file.exists()){",
+          "rule": "Resolved cache file, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_write_state"
+          ]
+        },
+        "exists_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "        if(file == null || !file.exists()){",
+          "rule": "Whether file.exists was consulted (short-circuit pin).",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_write_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "            byte[] bytes = file.readBytes();",
+          "rule": "Ordered descriptor ops.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_write_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/DataAsset.java",
+          "java_expr": "            Log.err(\"Failed to write asset to save: \" + path, e);",
+          "rule": "Always null: the catch logs and writes length 0.",
+          "used_by": [
+            "SourceDataAssetState.source_data_asset_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataAssetWriteProof",
+      "rule": "Source-backed DataAsset.write(DataOutput) state from DataAsset.java."
+    },
+    "source_patch_asset_read_stream_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_patch_asset_read_stream_state",
+      "source_slice": "N2808",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = new String(bytes, Strings.utf8);",
+          "rule": "stream.readInt result, precomputed.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_stream_state"
+          ]
+        },
+        "bytes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = new String(bytes, Strings.utf8);",
+          "rule": "Bytes available to readFully.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_stream_state"
+          ]
+        },
+        "old_patch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = new String(bytes, Strings.utf8);",
+          "rule": "Previous patch, kept on throw.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_stream_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PatchAssetReadStreamProof",
+      "rule": "Source-backed PatchAsset.read(DataInput) state from PatchAsset.java."
+    },
+    "source_patch_asset_read_stream_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_patch_asset_read_stream_state",
+      "source_slice": "N2808",
+      "keys": {
+        "patch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = new String(bytes, Strings.utf8);",
+          "rule": "Decoded patch, or old patch on throw.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_stream_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = new String(bytes, Strings.utf8);",
+          "rule": "Ordered descriptor ops.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_stream_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        patch = new String(bytes, Strings.utf8);",
+          "rule": "Negative length / EOF error, or null.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_read_stream_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PatchAssetReadStreamProof",
+      "rule": "Source-backed PatchAsset.read(DataInput) state from PatchAsset.java."
+    },
+    "source_patch_asset_write_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_patch_asset_write_state",
+      "source_slice": "N2808",
+      "keys": {
+        "patch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        byte[] bytes = patch.getBytes(Strings.utf8);",
+          "rule": "Patch string to encode.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PatchAssetWriteProof",
+      "rule": "Source-backed PatchAsset.write(DataOutput) state from PatchAsset.java."
+    },
+    "source_patch_asset_write_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_patch_asset_write_state",
+      "source_slice": "N2808",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        byte[] bytes = patch.getBytes(Strings.utf8);",
+          "rule": "Ordered descriptor ops.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_write_state"
+          ]
+        },
+        "byte_length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/PatchAsset.java",
+          "java_expr": "        byte[] bytes = patch.getBytes(Strings.utf8);",
+          "rule": "UTF-8 byte length written.",
+          "used_by": [
+            "SourceDataAssetState.source_patch_asset_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PatchAssetWriteProof",
+      "rule": "Source-backed PatchAsset.write(DataOutput) state from PatchAsset.java."
     }
   },
   "version": 1

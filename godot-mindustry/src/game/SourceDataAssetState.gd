@@ -246,6 +246,52 @@ static func source_patch_asset_get_data_state(patch: String) -> Dictionary:
 static func source_patch_asset_get_type_state() -> Dictionary:
 	return {"type": "DataAssetType.patch"}
 
+
+# PatchAsset.read(DataInput) (N2808,
+# PatchAsset.java:56-61): int length, exactly
+# that many bytes decoded as UTF-8 into patch;
+# unlike the base read there is no empty
+# special case -- length 0 assigns the empty
+# string. Negative length and short stream
+# keep the Java exception shapes and the old
+# patch. Frame: file/stream descriptor
+# confirmed by the main thread at numbering
+# 2026-12-16 -- the readInt result and
+# available bytes arrive precomputed; GD
+# decodes itself. The generic decl and
+# readFully lines are already owned by
+# N2740/N2790 and are not re-extracted.
+# Between getType (51) and write (64) in
+# Java order.
+static func source_patch_asset_read_stream_state(length: int, bytes: Array, old_patch: String) -> Dictionary:
+	if length < 0:
+		return {"patch": old_patch, "ops": [["read_int"]], "error": {"error": "NegativeArraySizeException", "length": length}}
+	var ops: Array = [["read_int"], ["read_fully", length]]
+	if bytes.size() < length:
+		return {"patch": old_patch, "ops": ops, "error": {"error": "EOFException"}}
+	var packed := PackedByteArray()
+	for value in bytes.slice(0, length):
+		packed.append(int(value))
+	return {"patch": packed.get_string_from_utf8(), "ops": ops, "error": null}
+
+
+# PatchAsset.write(DataOutput) (N2808,
+# PatchAsset.java:64-68): int UTF-8 byte
+# length, then the bytes. Frame: file/stream
+# descriptor confirmed by the main thread at
+# numbering 2026-12-16 -- GD encodes the
+# patch itself and emits the ops in Java
+# order. The generic decl and write lines are
+# already owned by N2740/N2790 and are not
+# re-extracted. Between read (56) and
+# toString (71) in Java order.
+static func source_patch_asset_write_state(patch: String) -> Dictionary:
+	var packed := patch.to_utf8_buffer()
+	var bytes: Array = []
+	for value in packed:
+		bytes.append(int(value))
+	return {"ops": [["write_int", bytes.size()], ["write", bytes]], "byte_length": bytes.size()}
+
 # SoundAsset.getType() (SoundAsset.java:6-8):
 #     @Override
 #     public DataAssetType getType(){
@@ -407,6 +453,108 @@ static func source_data_asset_get_cache_file_state(override_cache_file: Variant,
 	if override_cache_file != null:
 		return {"cache_file": override_cache_file}
 	return {"cache_file": source_data_asset_cache_get_state(string_hash, file_by_hash).get("file")}
+
+# DataAsset.readFromZip(String, Fi) (N2808,
+# DataAsset.java:71-75): the always-embedded
+# guard throws BEFORE setPath, so the old
+# path/name survive; otherwise setPath runs
+# before the bytes are read, so a read failure
+# keeps the new path and no hash. Frame:
+# file/stream descriptor confirmed by the main
+# thread at numbering 2026-12-16 (precedent
+# N2790/N2791/N2797) -- file/readBytes result
+# and error arrive precomputed; GD calls the
+# setPath and updateData siblings itself.
+# PatchAsset overrides this (N2790) with no
+# hash bookkeeping. Between getCacheFile (67)
+# and readOverride (78) in Java order.
+static func source_data_asset_read_from_zip_state(path: String, file: Variant, file_bytes: Array, type_embedded: bool, old_path: String, old_name: String, hash_to_file: Dictionary, cache_directory: String, existing_file_length: int, error: Variant) -> Dictionary:
+	if type_embedded:
+		return {"path": old_path, "name": old_name, "byte_hash": null, "string_hash": null, "hash_to_file": hash_to_file, "wrote": false, "ops": [], "error": {"error": "UnsupportedOperationException", "message": "Always-embedded assets need custom implementations for reading."}}
+	var set_path: Dictionary = source_data_asset_set_path_state(path)
+	var ops: Array = [["read_bytes", file]]
+	if error != null:
+		return {"path": set_path.get("path"), "name": set_path.get("name"), "byte_hash": null, "string_hash": null, "hash_to_file": hash_to_file, "wrote": false, "ops": ops, "error": error}
+	var updated: Dictionary = source_data_asset_update_data_state(file_bytes, hash_to_file, cache_directory, existing_file_length)
+	return {"path": set_path.get("path"), "name": set_path.get("name"), "byte_hash": updated.get("byte_hash"), "string_hash": updated.get("string_hash"), "hash_to_file": updated.get("hash_to_file"), "wrote": updated.get("wrote"), "ops": ops, "error": null}
+
+
+# DataAsset.readOverride(String, Fi) (N2808,
+# DataAsset.java:78-84): setPath first, then
+# setHash(file.sha256()), the override file
+# assignment, and addOverride -- a sha256 or
+# setHash failure keeps the new path with no
+# override registered. Frame: file/stream
+# descriptor confirmed by the main thread at
+# numbering 2026-12-16 -- the sha256 result
+# and error arrive precomputed; GD calls the
+# setPath, setHash and addOverride siblings.
+# PatchAsset overrides this (N2790) with no
+# hash bookkeeping. Between readFromZip (71)
+# and read (86) in Java order.
+static func source_data_asset_read_override_state(path: String, file: Variant, file_hash: Array, hash_to_file: Dictionary, error: Variant) -> Dictionary:
+	var set_path: Dictionary = source_data_asset_set_path_state(path)
+	var ops: Array = [["sha256", file]]
+	if error != null:
+		return {"path": set_path.get("path"), "name": set_path.get("name"), "byte_hash": null, "string_hash": null, "override_cache_file": null, "hash_to_file": hash_to_file, "ops": ops, "error": error}
+	var hash_result: Dictionary = source_data_asset_set_hash_state(file_hash)
+	if hash_result.has("error"):
+		return {"path": set_path.get("path"), "name": set_path.get("name"), "byte_hash": null, "string_hash": null, "override_cache_file": null, "hash_to_file": hash_to_file, "ops": ops, "error": hash_result.get("error")}
+	var added: Dictionary = source_data_asset_cache_add_override_state(hash_to_file, hash_result.get("string_hash"), file)
+	ops.append(["add_override", hash_result.get("string_hash"), file])
+	return {"path": set_path.get("path"), "name": set_path.get("name"), "byte_hash": hash_result.get("byte_hash"), "string_hash": hash_result.get("string_hash"), "override_cache_file": file, "hash_to_file": added.get("hash_to_file"), "ops": ops, "error": null}
+
+
+# DataAsset.read(DataInput) (N2808,
+# DataAsset.java:86-96): int length; length 0
+# only logs and returns with no update;
+# negative length keeps the Java
+# NegativeArraySize shape; a short stream is
+# the readFully EOF shape; otherwise exactly
+# length bytes go to updateData. Frame:
+# file/stream descriptor confirmed by the
+# main thread at numbering 2026-12-16 -- the
+# readInt result and available bytes arrive
+# precomputed. The generic decl line is
+# already owned by N2740 and is not
+# re-extracted. Between readOverride (78)
+# and write (98) in Java order.
+static func source_data_asset_read_state(length: int, bytes: Array, path: String, hash_to_file: Dictionary, cache_directory: String, existing_file_length: int) -> Dictionary:
+	if length == 0:
+		return {"byte_hash": null, "string_hash": null, "hash_to_file": hash_to_file, "wrote": false, "ops": [["read_int"], ["log_err", "Empty asset in save: @", path]], "error": null}
+	if length < 0:
+		return {"byte_hash": null, "string_hash": null, "hash_to_file": hash_to_file, "wrote": false, "ops": [["read_int"]], "error": {"error": "NegativeArraySizeException", "length": length}}
+	var ops: Array = [["read_int"], ["read_fully", length]]
+	if bytes.size() < length:
+		return {"byte_hash": null, "string_hash": null, "hash_to_file": hash_to_file, "wrote": false, "ops": ops, "error": {"error": "EOFException"}}
+	var updated: Dictionary = source_data_asset_update_data_state(bytes.slice(0, length), hash_to_file, cache_directory, existing_file_length)
+	return {"byte_hash": updated.get("byte_hash"), "string_hash": updated.get("string_hash"), "hash_to_file": updated.get("hash_to_file"), "wrote": updated.get("wrote"), "ops": ops, "error": null}
+
+
+# DataAsset.write(DataOutput) (N2808,
+# DataAsset.java:98-115): a null or missing
+# cache file logs and writes length 0 (the
+# exists check short-circuits on null); the
+# readBytes ArcRuntimeException is caught,
+# logged, and also writes length 0; success
+# writes the int length then the bytes.
+# Frame: file/stream descriptor confirmed by
+# the main thread at numbering 2026-12-16 --
+# exists/readBytes results and the caught
+# error arrive precomputed; GD resolves the
+# cache file via the getCacheFile sibling.
+# The generic decl line is already owned by
+# N2740 and is not re-extracted. Between
+# read (86) and toString (118) in Java order.
+static func source_data_asset_write_state(override_cache_file: Variant, string_hash: Variant, file_by_hash: Dictionary, file_exists: bool, file_bytes: Array, path: String, error: Variant) -> Dictionary:
+	var file: Variant = source_data_asset_get_cache_file_state(override_cache_file, string_hash, file_by_hash).get("cache_file")
+	if file == null:
+		return {"cache_file": null, "exists_checked": false, "ops": [["log_err", "Failed to embed asset in save: missing cache file: " + path], ["write_int", 0]], "error": null}
+	if not file_exists:
+		return {"cache_file": file, "exists_checked": true, "ops": [["log_err", "Failed to embed asset in save: missing cache file: " + path], ["write_int", 0]], "error": null}
+	if error != null:
+		return {"cache_file": file, "exists_checked": true, "ops": [["read_bytes", file], ["log_err", "Failed to write asset to save: " + path, error], ["write_int", 0]], "error": null}
+	return {"cache_file": file, "exists_checked": true, "ops": [["read_bytes", file], ["write_int", file_bytes.size()], ["write", file_bytes]], "error": null}
 
 # DataAsset.toString() (DataAsset.java:118-120):
 #     @Override
