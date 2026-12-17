@@ -333385,6 +333385,1062 @@
         "test_reference_graph_and_actual_c08_schematics_read_file"
       ],
       "runtime_proof": "/root/C08SchematicsReadFileProof"
+    },
+    "source_schematics_create_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_create_state",
+      "godot_symbol": "source_schematics_create_state_input.x",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.create(int, int, int, int)",
+      "java_expr": "    public Schematic create(int x, int y, int x2, int y2){",
+      "rule": "Source-backed Schematics.create(int, int, int, int) input x.",
+      "tests": [
+        "test_c08_schematics_create_registration",
+        "test_all_c08_schematics_create_input_evidence_is_exact",
+        "test_schematics_create_state",
+        "test_reference_graph_and_actual_c08_schematics_create"
+      ],
+      "runtime_proof": "/root/C08SchematicsCreateProof"
+    },
+    "source_schematics_create_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_create_state",
+      "godot_symbol": "source_schematics_create_state_input.y",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.create(int, int, int, int)",
+      "java_expr": "    public Schematic create(int x, int y, int x2, int y2){",
+      "rule": "Source-backed Schematics.create(int, int, int, int) input y.",
+      "tests": [
+        "test_c08_schematics_create_registration",
+        "test_all_c08_schematics_create_input_evidence_is_exact",
+        "test_schematics_create_state",
+        "test_reference_graph_and_actual_c08_schematics_create"
+      ],
+      "runtime_proof": "/root/C08SchematicsCreateProof"
+    },
+    "source_schematics_create_state_input.x2": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_create_state",
+      "godot_symbol": "source_schematics_create_state_input.x2",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.create(int, int, int, int)",
+      "java_expr": "    public Schematic create(int x, int y, int x2, int y2){",
+      "rule": "Source-backed Schematics.create(int, int, int, int) input x2.",
+      "tests": [
+        "test_c08_schematics_create_registration",
+        "test_all_c08_schematics_create_input_evidence_is_exact",
+        "test_schematics_create_state",
+        "test_reference_graph_and_actual_c08_schematics_create"
+      ],
+      "runtime_proof": "/root/C08SchematicsCreateProof"
+    },
+    "source_schematics_create_state_input.y2": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_create_state",
+      "godot_symbol": "source_schematics_create_state_input.y2",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.create(int, int, int, int)",
+      "java_expr": "    public Schematic create(int x, int y, int x2, int y2){",
+      "rule": "Source-backed Schematics.create(int, int, int, int) input y2.",
+      "tests": [
+        "test_c08_schematics_create_registration",
+        "test_all_c08_schematics_create_input_evidence_is_exact",
+        "test_schematics_create_state",
+        "test_reference_graph_and_actual_c08_schematics_create"
+      ],
+      "runtime_proof": "/root/C08SchematicsCreateProof"
+    },
+    "source_schematics_create_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_create_state",
+      "godot_symbol": "source_schematics_create_state_input.headless",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.create(int, int, int, int)",
+      "java_expr": "        Team team = headless ? null : Vars.player.team();",
+      "rule": "Source-backed Schematics.create(int, int, int, int) input headless.",
+      "tests": [
+        "test_c08_schematics_create_registration",
+        "test_all_c08_schematics_create_input_evidence_is_exact",
+        "test_schematics_create_state",
+        "test_reference_graph_and_actual_c08_schematics_create"
+      ],
+      "runtime_proof": "/root/C08SchematicsCreateProof"
+    },
+    "source_schematics_create_state_input.player_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_create_state",
+      "godot_symbol": "source_schematics_create_state_input.player_team",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.create(int, int, int, int)",
+      "java_expr": "        Team team = headless ? null : Vars.player.team();",
+      "rule": "Source-backed Schematics.create(int, int, int, int) input player_team.",
+      "tests": [
+        "test_c08_schematics_create_registration",
+        "test_all_c08_schematics_create_input_evidence_is_exact",
+        "test_schematics_create_state",
+        "test_reference_graph_and_actual_c08_schematics_create"
+      ],
+      "runtime_proof": "/root/C08SchematicsCreateProof"
+    },
+    "source_schematics_create_state_input.normalized": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_create_state",
+      "godot_symbol": "source_schematics_create_state_input.normalized",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.create(int, int, int, int)",
+      "java_expr": "        NormalizeResult result = Placement.normalizeArea(x, y, x2, y2, 0, false, maxSchematicSize);",
+      "rule": "Source-backed Schematics.create(int, int, int, int) input normalized.",
+      "tests": [
+        "test_c08_schematics_create_registration",
+        "test_all_c08_schematics_create_input_evidence_is_exact",
+        "test_schematics_create_state",
+        "test_reference_graph_and_actual_c08_schematics_create"
+      ],
+      "runtime_proof": "/root/C08SchematicsCreateProof"
+    },
+    "source_schematics_create_state_input.max_schematic_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_create_state",
+      "godot_symbol": "source_schematics_create_state_input.max_schematic_size",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.create(int, int, int, int)",
+      "java_expr": "        NormalizeResult result = Placement.normalizeArea(x, y, x2, y2, 0, false, maxSchematicSize);",
+      "rule": "Source-backed Schematics.create(int, int, int, int) input max_schematic_size.",
+      "tests": [
+        "test_c08_schematics_create_registration",
+        "test_all_c08_schematics_create_input_evidence_is_exact",
+        "test_schematics_create_state",
+        "test_reference_graph_and_actual_c08_schematics_create"
+      ],
+      "runtime_proof": "/root/C08SchematicsCreateProof"
+    },
+    "source_schematics_create_state_input.cells": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_create_state",
+      "godot_symbol": "source_schematics_create_state_input.cells",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.create(int, int, int, int)",
+      "java_expr": "                Building linked = world.build(cx, cy);",
+      "rule": "Source-backed Schematics.create(int, int, int, int) input cells.",
+      "tests": [
+        "test_c08_schematics_create_registration",
+        "test_all_c08_schematics_create_input_evidence_is_exact",
+        "test_schematics_create_state",
+        "test_reference_graph_and_actual_c08_schematics_create"
+      ],
+      "runtime_proof": "/root/C08SchematicsCreateProof"
+    },
+    "source_schematics_create_state_result.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_create_state",
+      "godot_symbol": "source_schematics_create_state_result.schematic",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.create(int, int, int, int)",
+      "java_expr": "        return new Schematic(tiles, new StringMap(), width, height);",
+      "rule": "Source-backed Schematics.create(int, int, int, int) output schematic.",
+      "tests": [
+        "test_c08_schematics_create_registration",
+        "test_all_c08_schematics_create_input_evidence_is_exact",
+        "test_schematics_create_state",
+        "test_reference_graph_and_actual_c08_schematics_create"
+      ],
+      "runtime_proof": "/root/C08SchematicsCreateProof"
+    },
+    "source_schematics_create_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_create_state",
+      "godot_symbol": "source_schematics_create_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.create(int, int, int, int)",
+      "java_expr": "        NormalizeResult result = Placement.normalizeArea(x, y, x2, y2, 0, false, maxSchematicSize);",
+      "rule": "Source-backed Schematics.create(int, int, int, int) output ops.",
+      "tests": [
+        "test_c08_schematics_create_registration",
+        "test_all_c08_schematics_create_input_evidence_is_exact",
+        "test_schematics_create_state",
+        "test_reference_graph_and_actual_c08_schematics_create"
+      ],
+      "runtime_proof": "/root/C08SchematicsCreateProof"
+    },
+    "source_schematics_create_state_result.found": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_create_state",
+      "godot_symbol": "source_schematics_create_state_result.found",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.create(int, int, int, int)",
+      "java_expr": "        boolean found = false;",
+      "rule": "Source-backed Schematics.create(int, int, int, int) output found.",
+      "tests": [
+        "test_c08_schematics_create_registration",
+        "test_all_c08_schematics_create_input_evidence_is_exact",
+        "test_schematics_create_state",
+        "test_reference_graph_and_actual_c08_schematics_create"
+      ],
+      "runtime_proof": "/root/C08SchematicsCreateProof"
+    },
+    "source_schematics_create_state_result.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_create_state",
+      "godot_symbol": "source_schematics_create_state_result.team",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.create(int, int, int, int)",
+      "java_expr": "        Team team = headless ? null : Vars.player.team();",
+      "rule": "Source-backed Schematics.create(int, int, int, int) output team.",
+      "tests": [
+        "test_c08_schematics_create_registration",
+        "test_all_c08_schematics_create_input_evidence_is_exact",
+        "test_schematics_create_state",
+        "test_reference_graph_and_actual_c08_schematics_create"
+      ],
+      "runtime_proof": "/root/C08SchematicsCreateProof"
+    },
+    "source_schematics_create_state_result.bounds": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_create_state",
+      "godot_symbol": "source_schematics_create_state_result.bounds",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.create(int, int, int, int)",
+      "java_expr": "        int minx = x2, miny = y2, maxx = x, maxy = y;",
+      "rule": "Source-backed Schematics.create(int, int, int, int) output bounds.",
+      "tests": [
+        "test_c08_schematics_create_registration",
+        "test_all_c08_schematics_create_input_evidence_is_exact",
+        "test_schematics_create_state",
+        "test_reference_graph_and_actual_c08_schematics_create"
+      ],
+      "runtime_proof": "/root/C08SchematicsCreateProof"
+    },
+    "source_schematics_read_stream_state_input.header_reads": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_stream_state",
+      "godot_symbol": "source_schematics_read_stream_state_input.header_reads",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(InputStream)",
+      "java_expr": "            if(input.read() != b){",
+      "rule": "Source-backed Schematics.read(InputStream) input header_reads.",
+      "tests": [
+        "test_c08_schematics_read_stream_registration",
+        "test_all_c08_schematics_read_stream_input_evidence_is_exact",
+        "test_schematics_read_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_read_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadStreamProof"
+    },
+    "source_schematics_read_stream_state_input.version_read": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_stream_state",
+      "godot_symbol": "source_schematics_read_stream_state_input.version_read",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(InputStream)",
+      "java_expr": "        int ver = input.read();",
+      "rule": "Source-backed Schematics.read(InputStream) input version_read.",
+      "tests": [
+        "test_c08_schematics_read_stream_registration",
+        "test_all_c08_schematics_read_stream_input_evidence_is_exact",
+        "test_schematics_read_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_read_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadStreamProof"
+    },
+    "source_schematics_read_stream_state_input.limit_schematic_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_stream_state",
+      "godot_symbol": "source_schematics_read_stream_state_input.limit_schematic_size",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(InputStream)",
+      "java_expr": "            if(limitSchematicSize && (width > 128 || height > 128)) throw new IOException(\"Invalid schematic: Too large (max possible size is 128x128)\");",
+      "rule": "Source-backed Schematics.read(InputStream) input limit_schematic_size.",
+      "tests": [
+        "test_c08_schematics_read_stream_registration",
+        "test_all_c08_schematics_read_stream_input_evidence_is_exact",
+        "test_schematics_read_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_read_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadStreamProof"
+    },
+    "source_schematics_read_stream_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_stream_state",
+      "godot_symbol": "source_schematics_read_stream_state_input.width",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(InputStream)",
+      "java_expr": "            short width = stream.readShort(), height = stream.readShort();",
+      "rule": "Source-backed Schematics.read(InputStream) input width.",
+      "tests": [
+        "test_c08_schematics_read_stream_registration",
+        "test_all_c08_schematics_read_stream_input_evidence_is_exact",
+        "test_schematics_read_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_read_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadStreamProof"
+    },
+    "source_schematics_read_stream_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_stream_state",
+      "godot_symbol": "source_schematics_read_stream_state_input.height",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(InputStream)",
+      "java_expr": "            short width = stream.readShort(), height = stream.readShort();",
+      "rule": "Source-backed Schematics.read(InputStream) input height.",
+      "tests": [
+        "test_c08_schematics_read_stream_registration",
+        "test_all_c08_schematics_read_stream_input_evidence_is_exact",
+        "test_schematics_read_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_read_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadStreamProof"
+    },
+    "source_schematics_read_stream_state_input.tag_pairs": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_stream_state",
+      "godot_symbol": "source_schematics_read_stream_state_input.tag_pairs",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(InputStream)",
+      "java_expr": "                map.put(stream.readUTF(), stream.readUTF());",
+      "rule": "Source-backed Schematics.read(InputStream) input tag_pairs.",
+      "tests": [
+        "test_c08_schematics_read_stream_registration",
+        "test_all_c08_schematics_read_stream_input_evidence_is_exact",
+        "test_schematics_read_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_read_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadStreamProof"
+    },
+    "source_schematics_read_stream_state_input.labels_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_stream_state",
+      "godot_symbol": "source_schematics_read_stream_state_input.labels_result",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(InputStream)",
+      "java_expr": "                labels = JsonIO.read(String[].class, map.get(\"labels\", \"[]\"));",
+      "rule": "Source-backed Schematics.read(InputStream) input labels_result.",
+      "tests": [
+        "test_c08_schematics_read_stream_registration",
+        "test_all_c08_schematics_read_stream_input_evidence_is_exact",
+        "test_schematics_read_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_read_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadStreamProof"
+    },
+    "source_schematics_read_stream_state_input.labels_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_stream_state",
+      "godot_symbol": "source_schematics_read_stream_state_input.labels_throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(InputStream)",
+      "java_expr": "            }catch(Exception ignored){}",
+      "rule": "Source-backed Schematics.read(InputStream) input labels_throws.",
+      "tests": [
+        "test_c08_schematics_read_stream_registration",
+        "test_all_c08_schematics_read_stream_input_evidence_is_exact",
+        "test_schematics_read_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_read_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadStreamProof"
+    },
+    "source_schematics_read_stream_state_input.block_entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_stream_state",
+      "godot_symbol": "source_schematics_read_stream_state_input.block_entries",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(InputStream)",
+      "java_expr": "                blocks.put(i, block == null || block instanceof LegacyBlock ? Blocks.air : block);",
+      "rule": "Source-backed Schematics.read(InputStream) input block_entries.",
+      "tests": [
+        "test_c08_schematics_read_stream_registration",
+        "test_all_c08_schematics_read_stream_input_evidence_is_exact",
+        "test_schematics_read_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_read_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadStreamProof"
+    },
+    "source_schematics_read_stream_state_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_stream_state",
+      "godot_symbol": "source_schematics_read_stream_state_input.total",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(InputStream)",
+      "java_expr": "            int total = stream.readInt();",
+      "rule": "Source-backed Schematics.read(InputStream) input total.",
+      "tests": [
+        "test_c08_schematics_read_stream_registration",
+        "test_all_c08_schematics_read_stream_input_evidence_is_exact",
+        "test_schematics_read_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_read_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadStreamProof"
+    },
+    "source_schematics_read_stream_state_input.tile_entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_stream_state",
+      "godot_symbol": "source_schematics_read_stream_state_input.tile_entries",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(InputStream)",
+      "java_expr": "                Block block = blocks.get(stream.readByte());",
+      "rule": "Source-backed Schematics.read(InputStream) input tile_entries.",
+      "tests": [
+        "test_c08_schematics_read_stream_registration",
+        "test_all_c08_schematics_read_stream_input_evidence_is_exact",
+        "test_schematics_read_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_read_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadStreamProof"
+    },
+    "source_schematics_read_stream_state_result.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_stream_state",
+      "godot_symbol": "source_schematics_read_stream_state_result.schematic",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(InputStream)",
+      "java_expr": "            return out;",
+      "rule": "Source-backed Schematics.read(InputStream) output schematic.",
+      "tests": [
+        "test_c08_schematics_read_stream_registration",
+        "test_all_c08_schematics_read_stream_input_evidence_is_exact",
+        "test_schematics_read_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_read_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadStreamProof"
+    },
+    "source_schematics_read_stream_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_stream_state",
+      "godot_symbol": "source_schematics_read_stream_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(InputStream)",
+      "java_expr": "        try(DataInputStream stream = new DataInputStream(new InflaterInputStream(input))){",
+      "rule": "Source-backed Schematics.read(InputStream) output ops.",
+      "tests": [
+        "test_c08_schematics_read_stream_registration",
+        "test_all_c08_schematics_read_stream_input_evidence_is_exact",
+        "test_schematics_read_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_read_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadStreamProof"
+    },
+    "source_schematics_read_stream_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_stream_state",
+      "godot_symbol": "source_schematics_read_stream_state_result.throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(InputStream)",
+      "java_expr": "    public static Schematic read(InputStream input) throws IOException{",
+      "rule": "Source-backed Schematics.read(InputStream) output throws.",
+      "tests": [
+        "test_c08_schematics_read_stream_registration",
+        "test_all_c08_schematics_read_stream_input_evidence_is_exact",
+        "test_schematics_read_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_read_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadStreamProof"
+    },
+    "source_schematics_read_stream_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_stream_state",
+      "godot_symbol": "source_schematics_read_stream_state_result.message",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(InputStream)",
+      "java_expr": "                throw new IOException(\"Not a schematic file (missing header).\");",
+      "rule": "Source-backed Schematics.read(InputStream) output message.",
+      "tests": [
+        "test_c08_schematics_read_stream_registration",
+        "test_all_c08_schematics_read_stream_input_evidence_is_exact",
+        "test_schematics_read_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_read_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadStreamProof"
+    },
+    "source_schematics_read_stream_state_result.version": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_stream_state",
+      "godot_symbol": "source_schematics_read_stream_state_result.version",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(InputStream)",
+      "java_expr": "        int ver = input.read();",
+      "rule": "Source-backed Schematics.read(InputStream) output version.",
+      "tests": [
+        "test_c08_schematics_read_stream_registration",
+        "test_all_c08_schematics_read_stream_input_evidence_is_exact",
+        "test_schematics_read_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_read_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadStreamProof"
+    },
+    "source_schematics_read_stream_state_result.mapper_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_read_stream_state",
+      "godot_symbol": "source_schematics_read_stream_state_result.mapper_present",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.read(InputStream)",
+      "java_expr": "            if(map.containsKey(\"contentMap\")){",
+      "rule": "Source-backed Schematics.read(InputStream) output mapper_present.",
+      "tests": [
+        "test_c08_schematics_read_stream_registration",
+        "test_all_c08_schematics_read_stream_input_evidence_is_exact",
+        "test_schematics_read_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_read_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadStreamProof"
+    },
+    "source_schematics_write_stream_state_input.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_stream_state",
+      "godot_symbol": "source_schematics_write_stream_state_input.schematic",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.write(Schematic, OutputStream)",
+      "java_expr": "    public static void write(Schematic schematic, OutputStream output) throws IOException{",
+      "rule": "Source-backed Schematics.write(Schematic, OutputStream) input schematic.",
+      "tests": [
+        "test_c08_schematics_write_stream_registration",
+        "test_all_c08_schematics_write_stream_input_evidence_is_exact",
+        "test_schematics_write_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_write_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteStreamProof"
+    },
+    "source_schematics_write_stream_state_input.output": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_stream_state",
+      "godot_symbol": "source_schematics_write_stream_state_input.output",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.write(Schematic, OutputStream)",
+      "java_expr": "    public static void write(Schematic schematic, OutputStream output) throws IOException{",
+      "rule": "Source-backed Schematics.write(Schematic, OutputStream) input output.",
+      "tests": [
+        "test_c08_schematics_write_stream_registration",
+        "test_all_c08_schematics_write_stream_input_evidence_is_exact",
+        "test_schematics_write_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_write_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteStreamProof"
+    },
+    "source_schematics_write_stream_state_input.write_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_stream_state",
+      "godot_symbol": "source_schematics_write_stream_state_input.write_throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.write(Schematic, OutputStream)",
+      "java_expr": "    public static void write(Schematic schematic, OutputStream output) throws IOException{",
+      "rule": "Source-backed Schematics.write(Schematic, OutputStream) input write_throws.",
+      "tests": [
+        "test_c08_schematics_write_stream_registration",
+        "test_all_c08_schematics_write_stream_input_evidence_is_exact",
+        "test_schematics_write_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_write_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteStreamProof"
+    },
+    "source_schematics_write_stream_state_input.io_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_stream_state",
+      "godot_symbol": "source_schematics_write_stream_state_input.io_message",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.write(Schematic, OutputStream)",
+      "java_expr": "    public static void write(Schematic schematic, OutputStream output) throws IOException{",
+      "rule": "Source-backed Schematics.write(Schematic, OutputStream) input io_message.",
+      "tests": [
+        "test_c08_schematics_write_stream_registration",
+        "test_all_c08_schematics_write_stream_input_evidence_is_exact",
+        "test_schematics_write_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_write_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteStreamProof"
+    },
+    "source_schematics_write_stream_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_stream_state",
+      "godot_symbol": "source_schematics_write_stream_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.write(Schematic, OutputStream)",
+      "java_expr": "        output.write(header);",
+      "rule": "Source-backed Schematics.write(Schematic, OutputStream) output ops.",
+      "tests": [
+        "test_c08_schematics_write_stream_registration",
+        "test_all_c08_schematics_write_stream_input_evidence_is_exact",
+        "test_schematics_write_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_write_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteStreamProof"
+    },
+    "source_schematics_write_stream_state_result.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_stream_state",
+      "godot_symbol": "source_schematics_write_stream_state_result.tags",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.write(Schematic, OutputStream)",
+      "java_expr": "            schematic.tags.put(\"labels\", JsonIO.write(schematic.labels.toArray(String.class)));",
+      "rule": "Source-backed Schematics.write(Schematic, OutputStream) output tags.",
+      "tests": [
+        "test_c08_schematics_write_stream_registration",
+        "test_all_c08_schematics_write_stream_input_evidence_is_exact",
+        "test_schematics_write_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_write_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteStreamProof"
+    },
+    "source_schematics_write_stream_state_result.blocks": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_stream_state",
+      "godot_symbol": "source_schematics_write_stream_state_result.blocks",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.write(Schematic, OutputStream)",
+      "java_expr": "            OrderedSet<Block> blocks = new OrderedSet<>();",
+      "rule": "Source-backed Schematics.write(Schematic, OutputStream) output blocks.",
+      "tests": [
+        "test_c08_schematics_write_stream_registration",
+        "test_all_c08_schematics_write_stream_input_evidence_is_exact",
+        "test_schematics_write_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_write_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteStreamProof"
+    },
+    "source_schematics_write_stream_state_result.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_stream_state",
+      "godot_symbol": "source_schematics_write_stream_state_result.content_map",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.write(Schematic, OutputStream)",
+      "java_expr": "            IntMap<ObjectIntMap<String>> contentMap = new IntMap<>();",
+      "rule": "Source-backed Schematics.write(Schematic, OutputStream) output content_map.",
+      "tests": [
+        "test_c08_schematics_write_stream_registration",
+        "test_all_c08_schematics_write_stream_input_evidence_is_exact",
+        "test_schematics_write_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_write_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteStreamProof"
+    },
+    "source_schematics_write_stream_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_stream_state",
+      "godot_symbol": "source_schematics_write_stream_state_result.throws",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.write(Schematic, OutputStream)",
+      "java_expr": "    public static void write(Schematic schematic, OutputStream output) throws IOException{",
+      "rule": "Source-backed Schematics.write(Schematic, OutputStream) output throws.",
+      "tests": [
+        "test_c08_schematics_write_stream_registration",
+        "test_all_c08_schematics_write_stream_input_evidence_is_exact",
+        "test_schematics_write_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_write_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteStreamProof"
+    },
+    "source_schematics_write_stream_state_result.message": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_write_stream_state",
+      "godot_symbol": "source_schematics_write_stream_state_result.message",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.write(Schematic, OutputStream)",
+      "java_expr": "    public static void write(Schematic schematic, OutputStream output) throws IOException{",
+      "rule": "Source-backed Schematics.write(Schematic, OutputStream) output message.",
+      "tests": [
+        "test_c08_schematics_write_stream_registration",
+        "test_all_c08_schematics_write_stream_input_evidence_is_exact",
+        "test_schematics_write_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_write_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteStreamProof"
+    },
+    "source_schematics_rotate_state_input.input": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotate_state",
+      "godot_symbol": "source_schematics_rotate_state_input.input",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotate(Schematic, int)",
+      "java_expr": "    public static Schematic rotate(Schematic input, int times){",
+      "rule": "Source-backed Schematics.rotate(Schematic, int) input input.",
+      "tests": [
+        "test_c08_schematics_rotate_registration",
+        "test_all_c08_schematics_rotate_input_evidence_is_exact",
+        "test_schematics_rotate_state",
+        "test_reference_graph_and_actual_c08_schematics_rotate"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotateProof"
+    },
+    "source_schematics_rotate_state_input.times": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotate_state",
+      "godot_symbol": "source_schematics_rotate_state_input.times",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotate(Schematic, int)",
+      "java_expr": "    public static Schematic rotate(Schematic input, int times){",
+      "rule": "Source-backed Schematics.rotate(Schematic, int) input times.",
+      "tests": [
+        "test_c08_schematics_rotate_registration",
+        "test_all_c08_schematics_rotate_input_evidence_is_exact",
+        "test_schematics_rotate_state",
+        "test_reference_graph_and_actual_c08_schematics_rotate"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotateProof"
+    },
+    "source_schematics_rotate_state_input.rotated_results": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotate_state",
+      "godot_symbol": "source_schematics_rotate_state_input.rotated_results",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotate(Schematic, int)",
+      "java_expr": "            input = rotated(input, sign);",
+      "rule": "Source-backed Schematics.rotate(Schematic, int) input rotated_results.",
+      "tests": [
+        "test_c08_schematics_rotate_registration",
+        "test_all_c08_schematics_rotate_input_evidence_is_exact",
+        "test_schematics_rotate_state",
+        "test_reference_graph_and_actual_c08_schematics_rotate"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotateProof"
+    },
+    "source_schematics_rotate_state_result.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotate_state",
+      "godot_symbol": "source_schematics_rotate_state_result.schematic",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotate(Schematic, int)",
+      "java_expr": "        return input;",
+      "rule": "Source-backed Schematics.rotate(Schematic, int) output schematic.",
+      "tests": [
+        "test_c08_schematics_rotate_registration",
+        "test_all_c08_schematics_rotate_input_evidence_is_exact",
+        "test_schematics_rotate_state",
+        "test_reference_graph_and_actual_c08_schematics_rotate"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotateProof"
+    },
+    "source_schematics_rotate_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotate_state",
+      "godot_symbol": "source_schematics_rotate_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotate(Schematic, int)",
+      "java_expr": "            input = rotated(input, sign);",
+      "rule": "Source-backed Schematics.rotate(Schematic, int) output ops.",
+      "tests": [
+        "test_c08_schematics_rotate_registration",
+        "test_all_c08_schematics_rotate_input_evidence_is_exact",
+        "test_schematics_rotate_state",
+        "test_reference_graph_and_actual_c08_schematics_rotate"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotateProof"
+    },
+    "source_schematics_rotate_state_result.sign": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotate_state",
+      "godot_symbol": "source_schematics_rotate_state_result.sign",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotate(Schematic, int)",
+      "java_expr": "        boolean sign = times > 0;",
+      "rule": "Source-backed Schematics.rotate(Schematic, int) output sign.",
+      "tests": [
+        "test_c08_schematics_rotate_registration",
+        "test_all_c08_schematics_rotate_input_evidence_is_exact",
+        "test_schematics_rotate_state",
+        "test_reference_graph_and_actual_c08_schematics_rotate"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotateProof"
+    },
+    "source_schematics_rotate_state_result.rotations": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_rotate_state",
+      "godot_symbol": "source_schematics_rotate_state_result.rotations",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.rotate(Schematic, int)",
+      "java_expr": "        for(int i = 0; i < Math.abs(times); i++){",
+      "rule": "Source-backed Schematics.rotate(Schematic, int) output rotations.",
+      "tests": [
+        "test_c08_schematics_rotate_registration",
+        "test_all_c08_schematics_rotate_input_evidence_is_exact",
+        "test_schematics_rotate_state",
+        "test_reference_graph_and_actual_c08_schematics_rotate"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotateProof"
+    },
+    "source_spawn_group_create_unit_state_input.group": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state",
+      "godot_symbol": "source_spawn_group_create_unit_state_input.group",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>)",
+      "java_expr": "    public Unit createUnit(Team team, float x, float y, float rotation, int wave, Cons<Unit> cons){",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) input group.",
+      "tests": [
+        "test_c08_spawn_group_create_unit_registration",
+        "test_all_c08_spawn_group_create_unit_input_evidence_is_exact",
+        "test_spawn_group_create_unit_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitProof"
+    },
+    "source_spawn_group_create_unit_state_input.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state",
+      "godot_symbol": "source_spawn_group_create_unit_state_input.team",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>)",
+      "java_expr": "    public Unit createUnit(Team team, float x, float y, float rotation, int wave, Cons<Unit> cons){",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) input team.",
+      "tests": [
+        "test_c08_spawn_group_create_unit_registration",
+        "test_all_c08_spawn_group_create_unit_input_evidence_is_exact",
+        "test_spawn_group_create_unit_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitProof"
+    },
+    "source_spawn_group_create_unit_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state",
+      "godot_symbol": "source_spawn_group_create_unit_state_input.x",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>)",
+      "java_expr": "    public Unit createUnit(Team team, float x, float y, float rotation, int wave, Cons<Unit> cons){",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) input x.",
+      "tests": [
+        "test_c08_spawn_group_create_unit_registration",
+        "test_all_c08_spawn_group_create_unit_input_evidence_is_exact",
+        "test_spawn_group_create_unit_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitProof"
+    },
+    "source_spawn_group_create_unit_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state",
+      "godot_symbol": "source_spawn_group_create_unit_state_input.y",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>)",
+      "java_expr": "    public Unit createUnit(Team team, float x, float y, float rotation, int wave, Cons<Unit> cons){",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) input y.",
+      "tests": [
+        "test_c08_spawn_group_create_unit_registration",
+        "test_all_c08_spawn_group_create_unit_input_evidence_is_exact",
+        "test_spawn_group_create_unit_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitProof"
+    },
+    "source_spawn_group_create_unit_state_input.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state",
+      "godot_symbol": "source_spawn_group_create_unit_state_input.rotation",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>)",
+      "java_expr": "    public Unit createUnit(Team team, float x, float y, float rotation, int wave, Cons<Unit> cons){",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) input rotation.",
+      "tests": [
+        "test_c08_spawn_group_create_unit_registration",
+        "test_all_c08_spawn_group_create_unit_input_evidence_is_exact",
+        "test_spawn_group_create_unit_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitProof"
+    },
+    "source_spawn_group_create_unit_state_input.wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state",
+      "godot_symbol": "source_spawn_group_create_unit_state_input.wave",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>)",
+      "java_expr": "    public Unit createUnit(Team team, float x, float y, float rotation, int wave, Cons<Unit> cons){",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) input wave.",
+      "tests": [
+        "test_c08_spawn_group_create_unit_registration",
+        "test_all_c08_spawn_group_create_unit_input_evidence_is_exact",
+        "test_spawn_group_create_unit_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitProof"
+    },
+    "source_spawn_group_create_unit_state_input.cons": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state",
+      "godot_symbol": "source_spawn_group_create_unit_state_input.cons",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>)",
+      "java_expr": "    public Unit createUnit(Team team, float x, float y, float rotation, int wave, Cons<Unit> cons){",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) input cons.",
+      "tests": [
+        "test_c08_spawn_group_create_unit_registration",
+        "test_all_c08_spawn_group_create_unit_input_evidence_is_exact",
+        "test_spawn_group_create_unit_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitProof"
+    },
+    "source_spawn_group_create_unit_state_input.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state",
+      "godot_symbol": "source_spawn_group_create_unit_state_input.unit",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>)",
+      "java_expr": "        Unit unit = type.spawn(team, x, y, rotation, cons);",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) input unit.",
+      "tests": [
+        "test_c08_spawn_group_create_unit_registration",
+        "test_all_c08_spawn_group_create_unit_input_evidence_is_exact",
+        "test_spawn_group_create_unit_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitProof"
+    },
+    "source_spawn_group_create_unit_state_input.payload_units": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state",
+      "godot_symbol": "source_spawn_group_create_unit_state_input.payload_units",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>)",
+      "java_expr": "                Unit payload = type.create(unit.team);",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) input payload_units.",
+      "tests": [
+        "test_c08_spawn_group_create_unit_registration",
+        "test_all_c08_spawn_group_create_unit_input_evidence_is_exact",
+        "test_spawn_group_create_unit_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitProof"
+    },
+    "source_spawn_group_create_unit_state_result.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state",
+      "godot_symbol": "source_spawn_group_create_unit_state_result.unit",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>)",
+      "java_expr": "        return unit;",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) output unit.",
+      "tests": [
+        "test_c08_spawn_group_create_unit_registration",
+        "test_all_c08_spawn_group_create_unit_input_evidence_is_exact",
+        "test_spawn_group_create_unit_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitProof"
+    },
+    "source_spawn_group_create_unit_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state",
+      "godot_symbol": "source_spawn_group_create_unit_state_result.ops",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>)",
+      "java_expr": "        Unit unit = type.spawn(team, x, y, rotation, cons);",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) output ops.",
+      "tests": [
+        "test_c08_spawn_group_create_unit_registration",
+        "test_all_c08_spawn_group_create_unit_input_evidence_is_exact",
+        "test_spawn_group_create_unit_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitProof"
+    },
+    "source_spawn_group_create_unit_state_result.shield": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state",
+      "godot_symbol": "source_spawn_group_create_unit_state_result.shield",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>)",
+      "java_expr": "        unit.shield = getShield(wave);",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) output shield.",
+      "tests": [
+        "test_c08_spawn_group_create_unit_registration",
+        "test_all_c08_spawn_group_create_unit_input_evidence_is_exact",
+        "test_spawn_group_create_unit_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitProof"
+    },
+    "source_spawn_group_create_unit_wave_state_input.group": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_wave_state",
+      "godot_symbol": "source_spawn_group_create_unit_wave_state_input.group",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.createUnit(Team, int)",
+      "java_expr": "    public Unit createUnit(Team team, int wave){",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, int) input group.",
+      "tests": [
+        "test_c08_spawn_group_create_unit_wave_registration",
+        "test_all_c08_spawn_group_create_unit_wave_input_evidence_is_exact",
+        "test_spawn_group_create_unit_wave_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit_wave"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitWaveProof"
+    },
+    "source_spawn_group_create_unit_wave_state_input.team": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_wave_state",
+      "godot_symbol": "source_spawn_group_create_unit_wave_state_input.team",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.createUnit(Team, int)",
+      "java_expr": "    public Unit createUnit(Team team, int wave){",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, int) input team.",
+      "tests": [
+        "test_c08_spawn_group_create_unit_wave_registration",
+        "test_all_c08_spawn_group_create_unit_wave_input_evidence_is_exact",
+        "test_spawn_group_create_unit_wave_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit_wave"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitWaveProof"
+    },
+    "source_spawn_group_create_unit_wave_state_input.wave": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_wave_state",
+      "godot_symbol": "source_spawn_group_create_unit_wave_state_input.wave",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.createUnit(Team, int)",
+      "java_expr": "    public Unit createUnit(Team team, int wave){",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, int) input wave.",
+      "tests": [
+        "test_c08_spawn_group_create_unit_wave_registration",
+        "test_all_c08_spawn_group_create_unit_wave_input_evidence_is_exact",
+        "test_spawn_group_create_unit_wave_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit_wave"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitWaveProof"
+    },
+    "source_spawn_group_create_unit_wave_state_input.delegate_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_wave_state",
+      "godot_symbol": "source_spawn_group_create_unit_wave_state_input.delegate_result",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.createUnit(Team, int)",
+      "java_expr": "        return createUnit(team, 0f, 0f, 0f, wave, u -> {});",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, int) input delegate_result.",
+      "tests": [
+        "test_c08_spawn_group_create_unit_wave_registration",
+        "test_all_c08_spawn_group_create_unit_wave_input_evidence_is_exact",
+        "test_spawn_group_create_unit_wave_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit_wave"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitWaveProof"
+    },
+    "source_spawn_group_create_unit_wave_state_result.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_wave_state",
+      "godot_symbol": "source_spawn_group_create_unit_wave_state_result.unit",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.createUnit(Team, int)",
+      "java_expr": "        return createUnit(team, 0f, 0f, 0f, wave, u -> {});",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, int) output unit.",
+      "tests": [
+        "test_c08_spawn_group_create_unit_wave_registration",
+        "test_all_c08_spawn_group_create_unit_wave_input_evidence_is_exact",
+        "test_spawn_group_create_unit_wave_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit_wave"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitWaveProof"
+    },
+    "source_spawn_group_create_unit_wave_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_wave_state",
+      "godot_symbol": "source_spawn_group_create_unit_wave_state_result.ops",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "java_method": "SpawnGroup.createUnit(Team, int)",
+      "java_expr": "        return createUnit(team, 0f, 0f, 0f, wave, u -> {});",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, int) output ops.",
+      "tests": [
+        "test_c08_spawn_group_create_unit_wave_registration",
+        "test_all_c08_spawn_group_create_unit_wave_input_evidence_is_exact",
+        "test_spawn_group_create_unit_wave_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit_wave"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitWaveProof"
     }
   },
   "version": 1

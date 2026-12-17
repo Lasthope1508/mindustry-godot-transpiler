@@ -600,6 +600,75 @@ static func source_schematics_write_base64_state(bytes: PackedByteArray, write_t
 	return {"base64": encoded, "ops": ops, "throws": false, "message": ""}
 
 
+# Schematics.create(int, int, int, int)
+# (Schematics.java:377-439, N2826): normalize-area
+# descriptor, then GD runs both scan loops itself
+# over cell descriptors. Undiscovered or not-visible
+# buildings are skipped in both loops; invisible
+# non-core blocks never count, cores count even
+# invisible; even size bot differs from odd; not
+# found returns the 1x1 empty schematic; counted
+# dedupes by pos; construct uses current block and
+# last config; rotation narrows to signed byte.
+# Before placeLaunchLoadout (453), Java order.
+static func source_schematics_create_state(x: int, y: int, x2: int, y2: int, headless: bool, player_team: Variant, normalized: Dictionary, max_schematic_size: int, cells: Array) -> Dictionary:
+	var team: Variant = null if headless else player_team
+	var ops: Array = [["normalize_area", x, y, x2, y2, 0, false, max_schematic_size]]
+	var nx: int = int(normalized.get("x", x))
+	var ny: int = int(normalized.get("y", y))
+	var nx2: int = int(normalized.get("x2", x2))
+	var ny2: int = int(normalized.get("y2", y2))
+	var minx: int = nx2
+	var miny: int = ny2
+	var maxx: int = nx
+	var maxy: int = ny
+	var found: bool = false
+	for cell in cells:
+		var cx: int = int(cell.get("cx", 0))
+		var cy: int = int(cell.get("cy", 0))
+		if cx < nx or cx > nx2 or cy < ny or cy > ny2:
+			continue
+		var linked: Variant = cell.get("building", null)
+		if linked != null and (not linked.get("discovered", true) or not linked.get("was_visible", true)):
+			continue
+		var real_block: Variant = null
+		if linked != null:
+			real_block = linked.get("current", null) if linked.get("is_construct", false) else linked.get("block", null)
+		if linked != null and real_block != null and (real_block.get("visible", false) or real_block.get("is_core", false)):
+			var size: int = int(real_block.get("size", 1))
+			var top: int = int(size / 2)
+			var bot: int = -int(size / 2) if size % 2 == 1 else -int((size - 1) / 2)
+			minx = mini(int(linked.get("tile_x", 0)) + bot, minx)
+			miny = mini(int(linked.get("tile_y", 0)) + bot, miny)
+			maxx = maxi(int(linked.get("tile_x", 0)) + top, maxx)
+			maxy = maxi(int(linked.get("tile_y", 0)) + top, maxy)
+			found = true
+	if not found:
+		return {"schematic": {"tiles": [], "tags": {}, "width": 1, "height": 1}, "ops": ops, "found": false, "team": team, "bounds": [nx, ny, nx2, ny2]}
+	var width: int = maxx - minx + 1
+	var height: int = maxy - miny + 1
+	var offset_x: int = -minx
+	var offset_y: int = -miny
+	var counted: Dictionary = {}
+	var tiles: Array = []
+	for cell in cells:
+		var cx2: int = int(cell.get("cx", 0))
+		var cy2: int = int(cell.get("cy", 0))
+		if cx2 < nx or cx2 > nx2 or cy2 < ny or cy2 > ny2:
+			continue
+		var tile: Variant = cell.get("building", null)
+		if tile != null and (not tile.get("discovered", true) or not tile.get("was_visible", true)):
+			continue
+		var real2: Variant = null
+		if tile != null:
+			real2 = tile.get("current", null) if tile.get("is_construct", false) else tile.get("block", null)
+		if tile != null and not counted.has(tile.get("pos", 0)) and real2 != null and (real2.get("visible", false) or real2.get("is_core", false)):
+			var config: Variant = tile.get("last_config", null) if tile.get("is_construct", false) else tile.get("config", null)
+			tiles.append({"block": real2, "x": int(tile.get("tile_x", 0)) + offset_x, "y": int(tile.get("tile_y", 0)) + offset_y, "config": config, "rotation": wrapi(int(tile.get("rotation", 0)), -128, 128)})
+			counted[tile.get("pos", 0)] = true
+	return {"schematic": {"tiles": tiles, "tags": {}, "width": width, "height": height}, "ops": ops, "found": true, "team": team, "bounds": [minx, miny, maxx, maxy]}
+
+
 # Schematics.placeLaunchLoadout(int, int)
 # (Schematics.java:453-457, N2776): placeLoadout
 # descriptor first; null build throws the verbatim
@@ -660,6 +729,61 @@ static func source_schematics_read_file_state(file: Variant, read_result: Dictio
 	return {"schematic": read_result, "ops": ops, "throws": false, "message": "", "name_set": name_set, "name_evaluated": name_set, "file_set": true}
 
 
+# Schematics.read(InputStream)
+# (Schematics.java:543-617, N2826): header bytes
+# compared one by one, version gate verbatim,
+# stream descriptor fields; size and total limits
+# only above 128 / 128*128; tag pairs overwrite;
+# contentMap tag sets the mapper flag; labels parse
+# failure is ignored (labels stay null); unknown or
+# legacy blocks fall back to air and their tiles are
+# skipped after config and rotation are read; a
+# missing block index yields a null block tile that
+# is still added; version 0 uses the map config
+# descriptor, later versions the object config.
+# After read(Fi) (534), before write(Fi) (619).
+static func source_schematics_read_stream_state(header_reads: Array, version_read: int, limit_schematic_size: bool, width: int, height: int, tag_pairs: Array, labels_result: Variant, labels_throws: bool, block_entries: Array, total: int, tile_entries: Array) -> Dictionary:
+	var ops: Array = []
+	var header: Array = [109, 115, 99, 104]
+	for i in range(header.size()):
+		ops.append(["header_read", i])
+		if i >= header_reads.size() or int(header_reads[i]) != header[i]:
+			return {"schematic": {}, "ops": ops, "throws": true, "message": "Not a schematic file (missing header).", "version": version_read, "mapper_present": false}
+	if version_read > 1:
+		return {"schematic": {}, "ops": ops, "throws": true, "message": "Unknown version: " + str(version_read) + " (are you trying to load a schematic from a newer version of the game?)", "version": version_read, "mapper_present": false}
+	ops.append(["open_inflater"])
+	if limit_schematic_size and (width > 128 or height > 128):
+		return {"schematic": {}, "ops": ops, "throws": true, "message": "Invalid schematic: Too large (max possible size is 128x128)", "version": version_read, "mapper_present": false}
+	var tags: Dictionary = {}
+	for pair in tag_pairs:
+		tags[pair[0]] = pair[1]
+	var mapper_present: bool = tags.has("contentMap")
+	if mapper_present:
+		ops.append(["content_mapper", tags.get("contentMap", "{}")])
+	var labels: Variant = null
+	ops.append(["read_labels", tags.get("labels", "[]")])
+	if not labels_throws:
+		labels = labels_result
+	var blocks: Dictionary = {}
+	for i in range(block_entries.size()):
+		var entry: Dictionary = block_entries[i]
+		var resolved: Variant = entry.get("resolved", null)
+		blocks[i] = "air" if resolved == null or entry.get("is_legacy", false) else resolved
+	if limit_schematic_size and total > 128 * 128:
+		return {"schematic": {}, "ops": ops, "throws": true, "message": "Invalid schematic: Too many blocks.", "version": version_read, "mapper_present": mapper_present}
+	var tiles: Array = []
+	for i in range(mini(total, tile_entries.size())):
+		var entry2: Dictionary = tile_entries[i]
+		var block: Variant = blocks.get(int(entry2.get("block_index", 0)), null)
+		var position: int = int(entry2.get("position", 0))
+		var config: Variant = entry2.get("map_config", null) if version_read == 0 else entry2.get("config", null)
+		if version_read != 0:
+			ops.append(["read_object", false, mapper_present])
+		if block != "air":
+			tiles.append({"block": block, "x": _point2_short((position >> 16) & 0xFFFF), "y": _point2_short(position & 0xFFFF), "config": config, "rotation": wrapi(int(entry2.get("rotation", 0)), -128, 128)})
+	return {"schematic": {"tiles": tiles, "tags": tags, "width": width, "height": height, "labels": labels}, "ops": ops, "throws": false, "message": "", "version": version_read, "mapper_present": mapper_present}
+
+
 # Schematics.write(Schematic, Fi)
 # (Schematics.java:619-621, N2776): file.write
 # (false, 1024) stream descriptor then the
@@ -672,6 +796,72 @@ static func source_schematics_write_state(schematic: Variant, file: Variant, wri
 		return {"ops": ops, "throws": true}
 	ops.append(["write_stream", schematic])
 	return {"ops": ops, "throws": false}
+
+
+# Schematics.write(Schematic, OutputStream)
+# (Schematics.java:623-669, N2826): header and
+# version bytes first, then the deflater stream
+# descriptor ops in Java order. Labels and
+# contentMap tags are put into the schematic tags
+# (mutated, existing keys keep their position);
+# content map collects mappable tile configs by
+# type ordinal; block dictionary is first-seen
+# ordered dedupe; counts and rotation narrow to
+# signed byte; tile position packs signed. A stream
+# throw stops before any tag mutation. After
+# write(Fi) (619), before mapConfig (672).
+static func source_schematics_write_stream_state(schematic: Dictionary, output: Variant, write_throws: bool, io_message: String) -> Dictionary:
+	var tags: Array = []
+	for pair in schematic.get("tags", []):
+		tags.append([pair[0], pair[1]])
+	var ops: Array = [["write_header", [109, 115, 99, 104]], ["write_version", 1], ["open_deflater", output]]
+	if write_throws:
+		return {"ops": ops, "tags": tags, "blocks": [], "content_map": {}, "throws": true, "message": io_message}
+	ops.append(["write_short", int(schematic.get("width", 0))])
+	ops.append(["write_short", int(schematic.get("height", 0))])
+	var labels_put: bool = false
+	for pair in tags:
+		if pair[0] == "labels":
+			pair[1] = schematic.get("labels_json", "[]")
+			labels_put = true
+	if not labels_put:
+		tags.append(["labels", schematic.get("labels_json", "[]")])
+	var content_map: Dictionary = {}
+	for tile in schematic.get("tiles", []):
+		if tile.get("config_mappable", false):
+			var ordinal: int = int(tile.get("config_type_ordinal", 0))
+			if not content_map.has(ordinal):
+				content_map[ordinal] = {}
+			content_map[ordinal][tile.get("config_name", "")] = int(tile.get("config_id", 0))
+	var cmap_put: bool = false
+	for pair in tags:
+		if pair[0] == "contentMap":
+			pair[1] = schematic.get("content_map_json", "{}")
+			cmap_put = true
+	if not cmap_put:
+		tags.append(["contentMap", schematic.get("content_map_json", "{}")])
+	ops.append(["write_byte", wrapi(tags.size(), -128, 128)])
+	for pair in tags:
+		ops.append(["write_utf", pair[0]])
+		ops.append(["write_utf", pair[1]])
+	var blocks: Array = []
+	for tile in schematic.get("tiles", []):
+		if not blocks.has(tile.get("block", null)):
+			blocks.append(tile.get("block", null))
+	ops.append(["write_byte", wrapi(blocks.size(), -128, 128)])
+	for block_name in blocks:
+		ops.append(["write_utf", block_name])
+	ops.append(["write_int", schematic.get("tiles", []).size()])
+	for tile in schematic.get("tiles", []):
+		ops.append(["write_byte", wrapi(blocks.find(tile.get("block", null)), -128, 128)])
+		var packed: int = ((int(tile.get("x", 0)) & 0xFFFF) << 16) | (int(tile.get("y", 0)) & 0xFFFF)
+		if packed >= 2147483648:
+			packed -= 4294967296
+		ops.append(["write_int", packed])
+		ops.append(["write_object", tile.get("config", null)])
+		ops.append(["write_byte", wrapi(int(tile.get("rotation", 0)), -128, 128)])
+	ops.append(["close_stream"])
+	return {"ops": ops, "tags": tags, "blocks": blocks, "content_map": content_map, "throws": false, "message": ""}
 
 
 # Schematics.mapConfig(Block, int, int) (Schematics.java:672-679):
@@ -699,3 +889,23 @@ static func source_schematics_map_config_state(block_kind: String, value: int, p
 		"LightBlock":
 			return {"config": value}
 	return {"config": null}
+
+# Schematics.rotate(Schematic, int)
+# (Schematics.java:685-693, N2826): zero times
+# returns the input itself; sign is times > 0; the
+# rotated descriptor results chain abs(times)
+# times. Integer.MIN_VALUE quirk: Java Math.abs
+# stays negative so the loop never runs. The
+# rotated body itself is not ported here. After
+# mapConfig (672), Java order.
+static func source_schematics_rotate_state(input: Variant, times: int, rotated_results: Array) -> Dictionary:
+	if times == 0:
+		return {"schematic": input, "ops": [], "sign": false, "rotations": 0}
+	var sign: bool = times > 0
+	var rotations: int = 0 if times == -2147483648 else absi(times)
+	var ops: Array = []
+	var current: Variant = input
+	for i in range(rotations):
+		ops.append(["rotated", sign])
+		current = rotated_results[i]
+	return {"schematic": current, "ops": ops, "sign": sign, "rotations": rotations}

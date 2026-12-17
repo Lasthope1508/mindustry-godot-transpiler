@@ -104,6 +104,47 @@ static func source_wave_spawn_can_spawn_state(spawn: int, position: int) -> Dict
 	# N2444 isSpawning, same pure-predicate shape.
 	return {"can_spawn": spawn == -1 or spawn == position}
 
+# SpawnGroup.createUnit(Team, float, float, float,
+# int, Cons<Unit>) (SpawnGroup.java:81-104, N2826):
+# spawn descriptor first, effect applied for
+# 999999f only when non-null, items only when
+# non-null, shield is max(shields + shieldScaling
+# * (wave - begin), 0) assigned on the unit, and
+# payloads load only for a payload-capable unit
+# with null payload types skipped. After
+# getShield (76), before write (112), Java order.
+static func source_spawn_group_create_unit_state(group: Dictionary, team: Variant, x: float, y: float, rotation: float, wave: int, cons: Variant, unit: Dictionary, payload_units: Array) -> Dictionary:
+	var ops: Array = [["spawn", group.get("type", null), team, x, y, rotation, cons]]
+	if group.get("effect", null) != null:
+		ops.append(["apply", group.get("effect", null), 999999.0])
+	var items: Variant = group.get("items", null)
+	if items != null:
+		ops.append(["add_item", items.get("item", null), items.get("amount", 0)])
+	var shield: float = maxf(float(group.get("shields", 0.0)) + float(group.get("shield_scaling", 0.0)) * float(wave - int(group.get("begin", 0))), 0.0)
+	unit["shield"] = shield
+	var payloads: Variant = group.get("payloads", null)
+	if payloads != null and unit.get("is_payloadc", false):
+		var payload_index: int = 0
+		for payload_type in payloads:
+			if payload_type == null:
+				continue
+			ops.append(["create_payload", payload_type, unit.get("team", null)])
+			ops.append(["pickup", payload_units[payload_index]])
+			payload_index += 1
+	return {"unit": unit, "ops": ops, "shield": shield}
+
+
+# SpawnGroup.createUnit(Team, int)
+# (SpawnGroup.java:107-109, N2826): pure delegate
+# to the full overload at origin with zero rotation
+# and the empty consumer; delegate result identity
+# kept. After createUnit full (81), before write
+# (112), Java order.
+static func source_spawn_group_create_unit_wave_state(group: Dictionary, team: Variant, wave: int, delegate_result: Variant) -> Dictionary:
+	var ops: Array = [["create_unit", team, 0.0, 0.0, 0.0, wave, "empty_cons", group]]
+	return {"unit": delegate_result, "ops": ops}
+
+
 # SpawnGroup.write(Json) (N2503).
 # SpawnGroup.write(Json) (SpawnGroup.java:112-128): a SPARSE
 # write of the group as a JSON object. `if(type == null) type

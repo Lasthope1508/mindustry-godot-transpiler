@@ -150618,6 +150618,346 @@
       ],
       "runtime_proof": "/root/C08SchematicsReadFileProof",
       "rule": "Source-backed Schematics.read(Fi) state."
+    },
+    "SourceSchematicState.source_schematics_create_state": {
+      "status": "active",
+      "source_slice": "N2826",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.create(int, int, int, int)",
+      "params": [
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_schematics_create_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_schematics_create_state_input.y"
+        },
+        {
+          "name": "x2",
+          "type": "int",
+          "schema": "source_schematics_create_state_input.x2"
+        },
+        {
+          "name": "y2",
+          "type": "int",
+          "schema": "source_schematics_create_state_input.y2"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_schematics_create_state_input.headless"
+        },
+        {
+          "name": "player_team",
+          "type": "Variant",
+          "schema": "source_schematics_create_state_input.player_team"
+        },
+        {
+          "name": "normalized",
+          "type": "Dictionary",
+          "schema": "source_schematics_create_state_input.normalized"
+        },
+        {
+          "name": "max_schematic_size",
+          "type": "int",
+          "schema": "source_schematics_create_state_input.max_schematic_size"
+        },
+        {
+          "name": "cells",
+          "type": "Array",
+          "schema": "source_schematics_create_state_input.cells"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "schematic",
+        "ops",
+        "found",
+        "team",
+        "bounds"
+      ],
+      "tests": [
+        "test_c08_schematics_create_registration",
+        "test_all_c08_schematics_create_input_evidence_is_exact",
+        "test_schematics_create_state",
+        "test_reference_graph_and_actual_c08_schematics_create"
+      ],
+      "runtime_proof": "/root/C08SchematicsCreateProof",
+      "rule": "Source-backed Schematics.create(int, int, int, int) state."
+    },
+    "SourceSchematicState.source_schematics_read_stream_state": {
+      "status": "active",
+      "source_slice": "N2826",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.read(InputStream)",
+      "params": [
+        {
+          "name": "header_reads",
+          "type": "Array",
+          "schema": "source_schematics_read_stream_state_input.header_reads"
+        },
+        {
+          "name": "version_read",
+          "type": "int",
+          "schema": "source_schematics_read_stream_state_input.version_read"
+        },
+        {
+          "name": "limit_schematic_size",
+          "type": "bool",
+          "schema": "source_schematics_read_stream_state_input.limit_schematic_size"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_schematics_read_stream_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_schematics_read_stream_state_input.height"
+        },
+        {
+          "name": "tag_pairs",
+          "type": "Array",
+          "schema": "source_schematics_read_stream_state_input.tag_pairs"
+        },
+        {
+          "name": "labels_result",
+          "type": "Variant",
+          "schema": "source_schematics_read_stream_state_input.labels_result"
+        },
+        {
+          "name": "labels_throws",
+          "type": "bool",
+          "schema": "source_schematics_read_stream_state_input.labels_throws"
+        },
+        {
+          "name": "block_entries",
+          "type": "Array",
+          "schema": "source_schematics_read_stream_state_input.block_entries"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_schematics_read_stream_state_input.total"
+        },
+        {
+          "name": "tile_entries",
+          "type": "Array",
+          "schema": "source_schematics_read_stream_state_input.tile_entries"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "schematic",
+        "ops",
+        "throws",
+        "message",
+        "version",
+        "mapper_present"
+      ],
+      "tests": [
+        "test_c08_schematics_read_stream_registration",
+        "test_all_c08_schematics_read_stream_input_evidence_is_exact",
+        "test_schematics_read_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_read_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsReadStreamProof",
+      "rule": "Source-backed Schematics.read(InputStream) state."
+    },
+    "SourceSchematicState.source_schematics_write_stream_state": {
+      "status": "active",
+      "source_slice": "N2826",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.write(Schematic, OutputStream)",
+      "params": [
+        {
+          "name": "schematic",
+          "type": "Dictionary",
+          "schema": "source_schematics_write_stream_state_input.schematic"
+        },
+        {
+          "name": "output",
+          "type": "Variant",
+          "schema": "source_schematics_write_stream_state_input.output"
+        },
+        {
+          "name": "write_throws",
+          "type": "bool",
+          "schema": "source_schematics_write_stream_state_input.write_throws"
+        },
+        {
+          "name": "io_message",
+          "type": "String",
+          "schema": "source_schematics_write_stream_state_input.io_message"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "tags",
+        "blocks",
+        "content_map",
+        "throws",
+        "message"
+      ],
+      "tests": [
+        "test_c08_schematics_write_stream_registration",
+        "test_all_c08_schematics_write_stream_input_evidence_is_exact",
+        "test_schematics_write_stream_state",
+        "test_reference_graph_and_actual_c08_schematics_write_stream"
+      ],
+      "runtime_proof": "/root/C08SchematicsWriteStreamProof",
+      "rule": "Source-backed Schematics.write(Schematic, OutputStream) state."
+    },
+    "SourceSchematicState.source_schematics_rotate_state": {
+      "status": "active",
+      "source_slice": "N2826",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.rotate(Schematic, int)",
+      "params": [
+        {
+          "name": "input",
+          "type": "Variant",
+          "schema": "source_schematics_rotate_state_input.input"
+        },
+        {
+          "name": "times",
+          "type": "int",
+          "schema": "source_schematics_rotate_state_input.times"
+        },
+        {
+          "name": "rotated_results",
+          "type": "Array",
+          "schema": "source_schematics_rotate_state_input.rotated_results"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "schematic",
+        "ops",
+        "sign",
+        "rotations"
+      ],
+      "tests": [
+        "test_c08_schematics_rotate_registration",
+        "test_all_c08_schematics_rotate_input_evidence_is_exact",
+        "test_schematics_rotate_state",
+        "test_reference_graph_and_actual_c08_schematics_rotate"
+      ],
+      "runtime_proof": "/root/C08SchematicsRotateProof",
+      "rule": "Source-backed Schematics.rotate(Schematic, int) state."
+    },
+    "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state": {
+      "status": "active",
+      "source_slice": "N2826",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "source_method": "SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>)",
+      "params": [
+        {
+          "name": "group",
+          "type": "Dictionary",
+          "schema": "source_spawn_group_create_unit_state_input.group"
+        },
+        {
+          "name": "team",
+          "type": "Variant",
+          "schema": "source_spawn_group_create_unit_state_input.team"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_spawn_group_create_unit_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_spawn_group_create_unit_state_input.y"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_spawn_group_create_unit_state_input.rotation"
+        },
+        {
+          "name": "wave",
+          "type": "int",
+          "schema": "source_spawn_group_create_unit_state_input.wave"
+        },
+        {
+          "name": "cons",
+          "type": "Variant",
+          "schema": "source_spawn_group_create_unit_state_input.cons"
+        },
+        {
+          "name": "unit",
+          "type": "Dictionary",
+          "schema": "source_spawn_group_create_unit_state_input.unit"
+        },
+        {
+          "name": "payload_units",
+          "type": "Array",
+          "schema": "source_spawn_group_create_unit_state_input.payload_units"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "unit",
+        "ops",
+        "shield"
+      ],
+      "tests": [
+        "test_c08_spawn_group_create_unit_registration",
+        "test_all_c08_spawn_group_create_unit_input_evidence_is_exact",
+        "test_spawn_group_create_unit_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitProof",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) state."
+    },
+    "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_wave_state": {
+      "status": "active",
+      "source_slice": "N2826",
+      "java_source": "core/src/mindustry/game/SpawnGroup.java",
+      "source_method": "SpawnGroup.createUnit(Team, int)",
+      "params": [
+        {
+          "name": "group",
+          "type": "Dictionary",
+          "schema": "source_spawn_group_create_unit_wave_state_input.group"
+        },
+        {
+          "name": "team",
+          "type": "Variant",
+          "schema": "source_spawn_group_create_unit_wave_state_input.team"
+        },
+        {
+          "name": "wave",
+          "type": "int",
+          "schema": "source_spawn_group_create_unit_wave_state_input.wave"
+        },
+        {
+          "name": "delegate_result",
+          "type": "Variant",
+          "schema": "source_spawn_group_create_unit_wave_state_input.delegate_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "unit",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_spawn_group_create_unit_wave_registration",
+        "test_all_c08_spawn_group_create_unit_wave_input_evidence_is_exact",
+        "test_spawn_group_create_unit_wave_state",
+        "test_reference_graph_and_actual_c08_spawn_group_create_unit_wave"
+      ],
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitWaveProof",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, int) state."
     }
   },
   "policy": {

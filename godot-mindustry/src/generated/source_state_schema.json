@@ -380589,6 +380589,774 @@
       },
       "runtime_proof": "/root/C08SchematicsReadFileProof",
       "rule": "Source-backed Schematics.read(Fi) state."
+    },
+    "source_schematics_create_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_create_state",
+      "source_slice": "N2826",
+      "keys": {
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public Schematic create(int x, int y, int x2, int y2){",
+          "rule": "Source-backed Schematics.create(int, int, int, int) input x.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_create_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public Schematic create(int x, int y, int x2, int y2){",
+          "rule": "Source-backed Schematics.create(int, int, int, int) input y.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_create_state"
+          ]
+        },
+        "x2": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public Schematic create(int x, int y, int x2, int y2){",
+          "rule": "Source-backed Schematics.create(int, int, int, int) input x2.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_create_state"
+          ]
+        },
+        "y2": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public Schematic create(int x, int y, int x2, int y2){",
+          "rule": "Source-backed Schematics.create(int, int, int, int) input y2.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_create_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        Team team = headless ? null : Vars.player.team();",
+          "rule": "Source-backed Schematics.create(int, int, int, int) input headless.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_create_state"
+          ]
+        },
+        "player_team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        Team team = headless ? null : Vars.player.team();",
+          "rule": "Source-backed Schematics.create(int, int, int, int) input player_team.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_create_state"
+          ]
+        },
+        "normalized": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        NormalizeResult result = Placement.normalizeArea(x, y, x2, y2, 0, false, maxSchematicSize);",
+          "rule": "Source-backed Schematics.create(int, int, int, int) input normalized.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_create_state"
+          ]
+        },
+        "max_schematic_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        NormalizeResult result = Placement.normalizeArea(x, y, x2, y2, 0, false, maxSchematicSize);",
+          "rule": "Source-backed Schematics.create(int, int, int, int) input max_schematic_size.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_create_state"
+          ]
+        },
+        "cells": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "                Building linked = world.build(cx, cy);",
+          "rule": "Source-backed Schematics.create(int, int, int, int) input cells.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_create_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsCreateProof",
+      "rule": "Source-backed Schematics.create(int, int, int, int) state."
+    },
+    "source_schematics_create_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_create_state",
+      "source_slice": "N2826",
+      "keys": {
+        "schematic": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return new Schematic(tiles, new StringMap(), width, height);",
+          "rule": "Source-backed Schematics.create(int, int, int, int) output schematic.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_create_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        NormalizeResult result = Placement.normalizeArea(x, y, x2, y2, 0, false, maxSchematicSize);",
+          "rule": "Source-backed Schematics.create(int, int, int, int) output ops.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_create_state"
+          ]
+        },
+        "found": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        boolean found = false;",
+          "rule": "Source-backed Schematics.create(int, int, int, int) output found.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_create_state"
+          ]
+        },
+        "team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        Team team = headless ? null : Vars.player.team();",
+          "rule": "Source-backed Schematics.create(int, int, int, int) output team.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_create_state"
+          ]
+        },
+        "bounds": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        int minx = x2, miny = y2, maxx = x, maxy = y;",
+          "rule": "Source-backed Schematics.create(int, int, int, int) output bounds.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_create_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsCreateProof",
+      "rule": "Source-backed Schematics.create(int, int, int, int) state."
+    },
+    "source_schematics_read_stream_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_read_stream_state",
+      "source_slice": "N2826",
+      "keys": {
+        "header_reads": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            if(input.read() != b){",
+          "rule": "Source-backed Schematics.read(InputStream) input header_reads.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_stream_state"
+          ]
+        },
+        "version_read": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        int ver = input.read();",
+          "rule": "Source-backed Schematics.read(InputStream) input version_read.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_stream_state"
+          ]
+        },
+        "limit_schematic_size": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            if(limitSchematicSize && (width > 128 || height > 128)) throw new IOException(\"Invalid schematic: Too large (max possible size is 128x128)\");",
+          "rule": "Source-backed Schematics.read(InputStream) input limit_schematic_size.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_stream_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            short width = stream.readShort(), height = stream.readShort();",
+          "rule": "Source-backed Schematics.read(InputStream) input width.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_stream_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            short width = stream.readShort(), height = stream.readShort();",
+          "rule": "Source-backed Schematics.read(InputStream) input height.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_stream_state"
+          ]
+        },
+        "tag_pairs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "                map.put(stream.readUTF(), stream.readUTF());",
+          "rule": "Source-backed Schematics.read(InputStream) input tag_pairs.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_stream_state"
+          ]
+        },
+        "labels_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "                labels = JsonIO.read(String[].class, map.get(\"labels\", \"[]\"));",
+          "rule": "Source-backed Schematics.read(InputStream) input labels_result.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_stream_state"
+          ]
+        },
+        "labels_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            }catch(Exception ignored){}",
+          "rule": "Source-backed Schematics.read(InputStream) input labels_throws.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_stream_state"
+          ]
+        },
+        "block_entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "                blocks.put(i, block == null || block instanceof LegacyBlock ? Blocks.air : block);",
+          "rule": "Source-backed Schematics.read(InputStream) input block_entries.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_stream_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            int total = stream.readInt();",
+          "rule": "Source-backed Schematics.read(InputStream) input total.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_stream_state"
+          ]
+        },
+        "tile_entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "                Block block = blocks.get(stream.readByte());",
+          "rule": "Source-backed Schematics.read(InputStream) input tile_entries.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_stream_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsReadStreamProof",
+      "rule": "Source-backed Schematics.read(InputStream) state."
+    },
+    "source_schematics_read_stream_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_read_stream_state",
+      "source_slice": "N2826",
+      "keys": {
+        "schematic": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            return out;",
+          "rule": "Source-backed Schematics.read(InputStream) output schematic.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_stream_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        try(DataInputStream stream = new DataInputStream(new InflaterInputStream(input))){",
+          "rule": "Source-backed Schematics.read(InputStream) output ops.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_stream_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public static Schematic read(InputStream input) throws IOException{",
+          "rule": "Source-backed Schematics.read(InputStream) output throws.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_stream_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "                throw new IOException(\"Not a schematic file (missing header).\");",
+          "rule": "Source-backed Schematics.read(InputStream) output message.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_stream_state"
+          ]
+        },
+        "version": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        int ver = input.read();",
+          "rule": "Source-backed Schematics.read(InputStream) output version.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_stream_state"
+          ]
+        },
+        "mapper_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            if(map.containsKey(\"contentMap\")){",
+          "rule": "Source-backed Schematics.read(InputStream) output mapper_present.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_read_stream_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsReadStreamProof",
+      "rule": "Source-backed Schematics.read(InputStream) state."
+    },
+    "source_schematics_write_stream_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_write_stream_state",
+      "source_slice": "N2826",
+      "keys": {
+        "schematic": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public static void write(Schematic schematic, OutputStream output) throws IOException{",
+          "rule": "Source-backed Schematics.write(Schematic, OutputStream) input schematic.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_stream_state"
+          ]
+        },
+        "output": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public static void write(Schematic schematic, OutputStream output) throws IOException{",
+          "rule": "Source-backed Schematics.write(Schematic, OutputStream) input output.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_stream_state"
+          ]
+        },
+        "write_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public static void write(Schematic schematic, OutputStream output) throws IOException{",
+          "rule": "Source-backed Schematics.write(Schematic, OutputStream) input write_throws.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_stream_state"
+          ]
+        },
+        "io_message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public static void write(Schematic schematic, OutputStream output) throws IOException{",
+          "rule": "Source-backed Schematics.write(Schematic, OutputStream) input io_message.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_stream_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsWriteStreamProof",
+      "rule": "Source-backed Schematics.write(Schematic, OutputStream) state."
+    },
+    "source_schematics_write_stream_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_write_stream_state",
+      "source_slice": "N2826",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        output.write(header);",
+          "rule": "Source-backed Schematics.write(Schematic, OutputStream) output ops.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_stream_state"
+          ]
+        },
+        "tags": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            schematic.tags.put(\"labels\", JsonIO.write(schematic.labels.toArray(String.class)));",
+          "rule": "Source-backed Schematics.write(Schematic, OutputStream) output tags.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_stream_state"
+          ]
+        },
+        "blocks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            OrderedSet<Block> blocks = new OrderedSet<>();",
+          "rule": "Source-backed Schematics.write(Schematic, OutputStream) output blocks.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_stream_state"
+          ]
+        },
+        "content_map": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            IntMap<ObjectIntMap<String>> contentMap = new IntMap<>();",
+          "rule": "Source-backed Schematics.write(Schematic, OutputStream) output content_map.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_stream_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public static void write(Schematic schematic, OutputStream output) throws IOException{",
+          "rule": "Source-backed Schematics.write(Schematic, OutputStream) output throws.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_stream_state"
+          ]
+        },
+        "message": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public static void write(Schematic schematic, OutputStream output) throws IOException{",
+          "rule": "Source-backed Schematics.write(Schematic, OutputStream) output message.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_write_stream_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsWriteStreamProof",
+      "rule": "Source-backed Schematics.write(Schematic, OutputStream) state."
+    },
+    "source_schematics_rotate_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_rotate_state",
+      "source_slice": "N2826",
+      "keys": {
+        "input": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public static Schematic rotate(Schematic input, int times){",
+          "rule": "Source-backed Schematics.rotate(Schematic, int) input input.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotate_state"
+          ]
+        },
+        "times": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public static Schematic rotate(Schematic input, int times){",
+          "rule": "Source-backed Schematics.rotate(Schematic, int) input times.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotate_state"
+          ]
+        },
+        "rotated_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            input = rotated(input, sign);",
+          "rule": "Source-backed Schematics.rotate(Schematic, int) input rotated_results.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsRotateProof",
+      "rule": "Source-backed Schematics.rotate(Schematic, int) state."
+    },
+    "source_schematics_rotate_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_rotate_state",
+      "source_slice": "N2826",
+      "keys": {
+        "schematic": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return input;",
+          "rule": "Source-backed Schematics.rotate(Schematic, int) output schematic.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotate_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            input = rotated(input, sign);",
+          "rule": "Source-backed Schematics.rotate(Schematic, int) output ops.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotate_state"
+          ]
+        },
+        "sign": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        boolean sign = times > 0;",
+          "rule": "Source-backed Schematics.rotate(Schematic, int) output sign.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotate_state"
+          ]
+        },
+        "rotations": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        for(int i = 0; i < Math.abs(times); i++){",
+          "rule": "Source-backed Schematics.rotate(Schematic, int) output rotations.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_rotate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsRotateProof",
+      "rule": "Source-backed Schematics.rotate(Schematic, int) state."
+    },
+    "source_spawn_group_create_unit_state_input": {
+      "status": "active",
+      "owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state",
+      "source_slice": "N2826",
+      "keys": {
+        "group": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "    public Unit createUnit(Team team, float x, float y, float rotation, int wave, Cons<Unit> cons){",
+          "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) input group.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state"
+          ]
+        },
+        "team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "    public Unit createUnit(Team team, float x, float y, float rotation, int wave, Cons<Unit> cons){",
+          "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) input team.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "    public Unit createUnit(Team team, float x, float y, float rotation, int wave, Cons<Unit> cons){",
+          "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) input x.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "    public Unit createUnit(Team team, float x, float y, float rotation, int wave, Cons<Unit> cons){",
+          "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) input y.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "    public Unit createUnit(Team team, float x, float y, float rotation, int wave, Cons<Unit> cons){",
+          "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) input rotation.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state"
+          ]
+        },
+        "wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "    public Unit createUnit(Team team, float x, float y, float rotation, int wave, Cons<Unit> cons){",
+          "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) input wave.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state"
+          ]
+        },
+        "cons": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "    public Unit createUnit(Team team, float x, float y, float rotation, int wave, Cons<Unit> cons){",
+          "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) input cons.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state"
+          ]
+        },
+        "unit": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "        Unit unit = type.spawn(team, x, y, rotation, cons);",
+          "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) input unit.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state"
+          ]
+        },
+        "payload_units": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "                Unit payload = type.create(unit.team);",
+          "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) input payload_units.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitProof",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) state."
+    },
+    "source_spawn_group_create_unit_state_result": {
+      "status": "active",
+      "owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state",
+      "source_slice": "N2826",
+      "keys": {
+        "unit": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "        return unit;",
+          "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) output unit.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "        Unit unit = type.spawn(team, x, y, rotation, cons);",
+          "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) output ops.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state"
+          ]
+        },
+        "shield": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "        unit.shield = getShield(wave);",
+          "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) output shield.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitProof",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, float, float, float, int, Cons<Unit>) state."
+    },
+    "source_spawn_group_create_unit_wave_state_input": {
+      "status": "active",
+      "owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_wave_state",
+      "source_slice": "N2826",
+      "keys": {
+        "group": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "    public Unit createUnit(Team team, int wave){",
+          "rule": "Source-backed SpawnGroup.createUnit(Team, int) input group.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_wave_state"
+          ]
+        },
+        "team": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "    public Unit createUnit(Team team, int wave){",
+          "rule": "Source-backed SpawnGroup.createUnit(Team, int) input team.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_wave_state"
+          ]
+        },
+        "wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "    public Unit createUnit(Team team, int wave){",
+          "rule": "Source-backed SpawnGroup.createUnit(Team, int) input wave.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_wave_state"
+          ]
+        },
+        "delegate_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "        return createUnit(team, 0f, 0f, 0f, wave, u -> {});",
+          "rule": "Source-backed SpawnGroup.createUnit(Team, int) input delegate_result.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_wave_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitWaveProof",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, int) state."
+    },
+    "source_spawn_group_create_unit_wave_state_result": {
+      "status": "active",
+      "owner": "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_wave_state",
+      "source_slice": "N2826",
+      "keys": {
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "        return createUnit(team, 0f, 0f, 0f, wave, u -> {});",
+          "rule": "Source-backed SpawnGroup.createUnit(Team, int) output unit.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_wave_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/SpawnGroup.java",
+          "java_expr": "        return createUnit(team, 0f, 0f, 0f, wave, u -> {});",
+          "rule": "Source-backed SpawnGroup.createUnit(Team, int) output ops.",
+          "used_by": [
+            "SourceWaveSpawnRuntimeState.source_spawn_group_create_unit_wave_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SpawnGroupCreateUnitWaveProof",
+      "rule": "Source-backed SpawnGroup.createUnit(Team, int) state."
     }
   },
   "version": 1
