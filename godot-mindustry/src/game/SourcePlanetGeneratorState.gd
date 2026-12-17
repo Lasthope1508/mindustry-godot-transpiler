@@ -1472,6 +1472,106 @@ static func source_base_generator_get_difficulty_wall_state(size: int, difficult
 	var index: int = clampi(raw, 0, selected.size() - 1)
 	return {"wall": names[index], "selected": names, "index": index, "frac": frac}
 
+# BaseGenerator.generate(Tiles, Seq, Tile, Team,
+# Sector, float) (N2832, BaseGenerator.java:
+# 42-172): entity/chance-value descriptor --
+# tiles/cores stored before the empty-schematics
+# early return (no seed ops then); chance and
+# range results precomputed per tile, evaluated
+# in Java short-circuit order and recorded as
+# chance ops; wall angle 70 strict-greater skip,
+# payload neighbours abort the small-wall tile,
+# large walls need 3 of 4, path clear skips
+# tiles within coreDst entirely. Rand/Astar not
+# ported. After getDifficultyWall (33), before
+# postGenerate (174) in Java order.
+static func source_base_generator_generate_sector_state(tiles: Variant, cores: Array, spawn: Variant, team: Variant, sector_id: int, difficulty: float, bases_cores_empty: bool, core_parts: Array, items: Array, pass_tiles: Array, wall: Variant, wall_large: Variant, wall_tiles: Array, large_wall_tiles: Array, path_tiles: Array) -> Dictionary:
+	if bases_cores_empty:
+		return {"ops": [], "returned_early": true, "passes": 0, "base_chance": 0.0, "resource_chance": 0.0, "non_resource_chance": 0.0, "wall_angle": 70, "core_dst": 80.0}
+	var ops: Array = [["set_seed", sector_id], ["next_double"]]
+	var diff32: float = PackedFloat32Array([difficulty])[0]
+	var base_chance: float = PackedFloat32Array([0.7 + (2.1 - 0.7) * diff32])[0]
+	var resource_chance: float = 0.5 * base_chance
+	var non_resource_chance: float = 0.002 * base_chance
+	var passes: int = 1 if diff32 < 0.4 else 3 if diff32 < 0.8 else 5
+	ops.append(["get_difficulty_wall", 1, diff32])
+	ops.append(["get_difficulty_wall", 2, diff32])
+	for i in range(cores.size()):
+		var core: Dictionary = cores[i]
+		ops.append(["clear_overlay", core.get("id")])
+		var frac: float = PackedFloat32Array([(diff32 + PackedFloat32Array([float(core_parts[i].get("range_result", 0.0))])[0]) / 1.4])[0]
+		ops.append(["place_loadout", core_parts[i].get("schematic"), frac, core.get("x"), core.get("y"), team, false])
+		for item in items:
+			ops.append(["items_add", core.get("id"), item, core.get("item_capacity")])
+	for pass_index in range(passes):
+		for tile in pass_tiles[pass_index]:
+			if not bool(tile.get("always_replace", false)):
+				continue
+			var group: bool = tile.get("overlay_item_drop") != null
+			if not group and tile.get("drop") != null:
+				ops.append(["chance", "drop", non_resource_chance])
+				group = bool(tile.get("chance_drop", false))
+			if not group and tile.get("liquid_drop") != null:
+				ops.append(["chance", "liquid", non_resource_chance * 2.0])
+				group = bool(tile.get("chance_liquid", false))
+			var cond: bool = false
+			if group:
+				ops.append(["chance", "resource", resource_chance])
+				cond = bool(tile.get("chance_resource", false))
+			if cond:
+				var resource: Variant = tile.get("drop") if tile.get("drop") != null else tile.get("liquid_drop")
+				ops.append(["for_resource", resource])
+				if not bool(tile.get("parts_empty", false)):
+					var part_frac: float = PackedFloat32Array([diff32 + PackedFloat32Array([float(tile.get("part_range", 0.0))])[0]])[0]
+					ops.append(["try_place", tile.get("part"), part_frac, tile.get("x"), tile.get("y"), team])
+			else:
+				ops.append(["chance", "else", non_resource_chance])
+				if bool(tile.get("chance_else", false)):
+					ops.append(["try_place", tile.get("else_part"), PackedFloat32Array([float(tile.get("else_random", 0.0))])[0], tile.get("x"), tile.get("y"), team])
+	for tile in wall_tiles:
+		if not bool(tile.get("always_replace", false)):
+			continue
+		var blocked: bool = false
+		for neighbor in tile.get("neighbors_d4", []):
+			if neighbor != null and bool(neighbor.get("is_payload", false)):
+				blocked = true
+				break
+		if blocked:
+			continue
+		var any: bool = false
+		for neighbor in tile.get("neighbors_d8", []):
+			if neighbor == null:
+				continue
+			if float(neighbor.get("angle_dist", 0.0)) > 70.0:
+				continue
+			if bool(neighbor.get("team_match", false)) and not bool(neighbor.get("is_wall", false)) and not bool(neighbor.get("is_shock_mine", false)):
+				any = true
+				break
+		if any:
+			ops.append(["set_block", tile.get("id"), wall, team])
+	for tile in large_wall_tiles:
+		var walls: int = 0
+		var valid: bool = true
+		for cell in tile.get("cells", []):
+			if cell == null or int(cell.get("size", 0)) != 1 or (not bool(cell.get("is_wall_block", false)) and not bool(cell.get("always_replace", false))):
+				valid = false
+				break
+			if bool(cell.get("is_wall_block", false)):
+				walls += 1
+		if valid and walls >= 3:
+			ops.append(["set_block", tile.get("id"), wall_large, team])
+	for i in range(cores.size()):
+		ops.append(["pathfind", cores[i].get("id"), spawn, 80.0])
+		for tile in path_tiles[i]:
+			if bool(tile.get("within", false)):
+				continue
+			if bool(tile.get("team_wave", false)):
+				ops.append(["set_block", tile.get("id"), "air"])
+			for neighbor in tile.get("neighbors_d8", []):
+				if neighbor != null and bool(neighbor.get("team_wave", false)):
+					ops.append(["set_block", neighbor.get("id"), "air"])
+	return {"ops": ops, "returned_early": false, "passes": passes, "base_chance": base_chance, "resource_chance": resource_chance, "non_resource_chance": non_resource_chance, "wall_angle": 70, "core_dst": 80.0}
+
 # BaseGenerator.postGenerate() (N2767,
 # BaseGenerator.java:174-187): null tiles return
 # early; otherwise visited order over tile
@@ -1530,6 +1630,65 @@ static func source_base_generator_pass_state(cores: Array, world_width: int, wor
 # (189) and set (275) in Java order.
 static func source_base_generator_try_place_state(part: Variant, x: int, y: int, team: Variant, rand: Variant, delegate_result: bool) -> Dictionary:
 	return {"ops": [["try_place", part, x, y, team, rand, null]], "result": delegate_result}
+
+# BaseGenerator.tryPlace(BasePart, int, int, Team,
+# Rand, Intc2) (N2832, BaseGenerator.java:
+# 206-273): entity/chance-value descriptor --
+# rotation precomputed (Rand not ported), axis
+# truncates half dims, center rotates CCW around
+# axis, corner truncates toward zero; validation
+# skipped under insanity, oil-extractor rule is
+# sum <= 0.001 only when not taken; posc fires
+# only after validation; drill ore set skips
+# null placed tiles before the random neighbour;
+# place uses int-divided half result dims, then
+# matching drill builds fill with the required
+# item. After tryPlace 5-arg (198), before set
+# (275) in Java order.
+static func source_base_generator_try_place_cons_state(part: Dictionary, x: int, y: int, team: Variant, rotation: int, result_tiles: Array, insanity: bool, posc_present: bool) -> Dictionary:
+	var axis_x: int = int(float(part.get("schematic_width", 0)) / 2.0)
+	var axis_y: int = int(float(part.get("schematic_height", 0)) / 2.0)
+	var ops: Array = [["rotate", part.get("schematic"), rotation]]
+	var rad: float = deg_to_rad(float(rotation * 90))
+	var vx: float = float(part.get("center_x", 0)) - float(axis_x)
+	var vy: float = float(part.get("center_y", 0)) - float(axis_y)
+	var rotator_x: float = float(axis_x) + vx * cos(rad) - vy * sin(rad)
+	var rotator_y: float = float(axis_y) + vx * sin(rad) + vy * cos(rad)
+	var cx: int = x - int(rotator_x)
+	var cy: int = y - int(rotator_y)
+	if not insanity:
+		for tile in result_tiles:
+			var real_x: int = int(tile.get("x", 0)) + cx
+			var real_y: int = int(tile.get("y", 0)) + cy
+			ops.append(["is_taken", tile.get("block"), real_x, real_y, bool(tile.get("is_taken", false))])
+			if bool(tile.get("is_taken", false)):
+				return {"ops": ops, "result": false, "cx": cx, "cy": cy, "rotation": rotation, "axis": [axis_x, axis_y], "rotator": [rotator_x, rotator_y]}
+			if bool(tile.get("is_oil_extractor", false)):
+				ops.append(["oil_sum", tile.get("block"), real_x, real_y, float(tile.get("oil_sum", 0.0))])
+				if float(tile.get("oil_sum", 0.0)) <= 0.001:
+					return {"ops": ops, "result": false, "cx": cx, "cy": cy, "rotation": rotation, "axis": [axis_x, axis_y], "rotator": [rotator_x, rotator_y]}
+	if posc_present:
+		for tile in result_tiles:
+			ops.append(["posc", int(tile.get("x", 0)) + cx, int(tile.get("y", 0)) + cy])
+	if bool(part.get("required_is_item", false)):
+		for tile in result_tiles:
+			if not bool(tile.get("is_drill", false)):
+				continue
+			if insanity and bool(tile.get("is_taken_again", false)):
+				continue
+			for entry in tile.get("iterate_taken", []):
+				if bool(entry.get("placed_null", false)):
+					continue
+				if bool(entry.get("placed_has_surface", false)):
+					ops.append(["set", entry.get("placed_id"), part.get("required_item")])
+				if bool(entry.get("rand_has_surface", false)):
+					ops.append(["set", entry.get("rand_id"), part.get("required_item")])
+	ops.append(["place", cx + int(part.get("result_width", 0)) / 2, cy + int(part.get("result_height", 0)) / 2, team, false])
+	if bool(part.get("required_is_item", false)):
+		for tile in result_tiles:
+			if bool(tile.get("is_drill", false)) and bool(tile.get("build_present", false)) and bool(tile.get("build_block_matches", false)):
+				ops.append(["items_add", tile.get("build_id"), part.get("required_item"), tile.get("build_item_capacity")])
+	return {"ops": ops, "result": true, "cx": cx, "cy": cy, "rotation": rotation, "axis": [axis_x, axis_y], "rotator": [rotator_x, rotator_y]}
 
 # BaseGenerator.set(Tile, Item) (N2749,
 # BaseGenerator.java:275-281): ores map wins

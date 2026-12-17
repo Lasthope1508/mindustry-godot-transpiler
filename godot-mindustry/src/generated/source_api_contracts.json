@@ -152670,6 +152670,174 @@
       ],
       "runtime_proof": "/root/C08SectorDamageApplyProof",
       "rule": "Source-backed SectorDamage.apply(float) state."
+    },
+    "SourcePlanetGeneratorState.source_base_generator_generate_sector_state": {
+      "status": "active",
+      "source_slice": "N2832",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "source_method": "BaseGenerator.generate(Tiles, Seq<Tile>, Tile, Team, Sector, float)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Variant",
+          "schema": "source_base_generator_generate_sector_state_input.tiles"
+        },
+        {
+          "name": "cores",
+          "type": "Array",
+          "schema": "source_base_generator_generate_sector_state_input.cores"
+        },
+        {
+          "name": "spawn",
+          "type": "Variant",
+          "schema": "source_base_generator_generate_sector_state_input.spawn"
+        },
+        {
+          "name": "team",
+          "type": "Variant",
+          "schema": "source_base_generator_generate_sector_state_input.team"
+        },
+        {
+          "name": "sector_id",
+          "type": "int",
+          "schema": "source_base_generator_generate_sector_state_input.sector_id"
+        },
+        {
+          "name": "difficulty",
+          "type": "float",
+          "schema": "source_base_generator_generate_sector_state_input.difficulty"
+        },
+        {
+          "name": "bases_cores_empty",
+          "type": "bool",
+          "schema": "source_base_generator_generate_sector_state_input.bases_cores_empty"
+        },
+        {
+          "name": "core_parts",
+          "type": "Array",
+          "schema": "source_base_generator_generate_sector_state_input.core_parts"
+        },
+        {
+          "name": "items",
+          "type": "Array",
+          "schema": "source_base_generator_generate_sector_state_input.items"
+        },
+        {
+          "name": "pass_tiles",
+          "type": "Array",
+          "schema": "source_base_generator_generate_sector_state_input.pass_tiles"
+        },
+        {
+          "name": "wall",
+          "type": "Variant",
+          "schema": "source_base_generator_generate_sector_state_input.wall"
+        },
+        {
+          "name": "wall_large",
+          "type": "Variant",
+          "schema": "source_base_generator_generate_sector_state_input.wall_large"
+        },
+        {
+          "name": "wall_tiles",
+          "type": "Array",
+          "schema": "source_base_generator_generate_sector_state_input.wall_tiles"
+        },
+        {
+          "name": "large_wall_tiles",
+          "type": "Array",
+          "schema": "source_base_generator_generate_sector_state_input.large_wall_tiles"
+        },
+        {
+          "name": "path_tiles",
+          "type": "Array",
+          "schema": "source_base_generator_generate_sector_state_input.path_tiles"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "returned_early",
+        "passes",
+        "base_chance",
+        "resource_chance",
+        "non_resource_chance",
+        "wall_angle",
+        "core_dst"
+      ],
+      "tests": [
+        "test_c08_base_generator_generate_sector_registration",
+        "test_all_c08_base_generator_generate_sector_input_evidence_is_exact",
+        "test_base_generator_generate_sector_state",
+        "test_reference_graph_and_actual_c08_base_generator_generate_sector"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorGenerateSectorProof",
+      "rule": "Source-backed BaseGenerator.generate(Tiles, Seq<Tile>, Tile, Team, Sector, float) state."
+    },
+    "SourcePlanetGeneratorState.source_base_generator_try_place_cons_state": {
+      "status": "active",
+      "source_slice": "N2832",
+      "java_source": "core/src/mindustry/maps/generators/BaseGenerator.java",
+      "source_method": "BaseGenerator.tryPlace(BasePart, int, int, Team, Rand, Intc2)",
+      "params": [
+        {
+          "name": "part",
+          "type": "Dictionary",
+          "schema": "source_base_generator_try_place_cons_state_input.part"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_base_generator_try_place_cons_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_base_generator_try_place_cons_state_input.y"
+        },
+        {
+          "name": "team",
+          "type": "Variant",
+          "schema": "source_base_generator_try_place_cons_state_input.team"
+        },
+        {
+          "name": "rotation",
+          "type": "int",
+          "schema": "source_base_generator_try_place_cons_state_input.rotation"
+        },
+        {
+          "name": "result_tiles",
+          "type": "Array",
+          "schema": "source_base_generator_try_place_cons_state_input.result_tiles"
+        },
+        {
+          "name": "insanity",
+          "type": "bool",
+          "schema": "source_base_generator_try_place_cons_state_input.insanity"
+        },
+        {
+          "name": "posc_present",
+          "type": "bool",
+          "schema": "source_base_generator_try_place_cons_state_input.posc_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "cx",
+        "cy",
+        "rotation",
+        "axis",
+        "rotator"
+      ],
+      "tests": [
+        "test_c08_base_generator_try_place_cons_registration",
+        "test_all_c08_base_generator_try_place_cons_input_evidence_is_exact",
+        "test_base_generator_try_place_cons_state",
+        "test_reference_graph_and_actual_c08_base_generator_try_place_cons"
+      ],
+      "runtime_proof": "/root/C08BaseGeneratorTryPlaceConsProof",
+      "rule": "Source-backed BaseGenerator.tryPlace(BasePart, int, int, Team, Rand, Intc2) state."
     }
   },
   "policy": {
