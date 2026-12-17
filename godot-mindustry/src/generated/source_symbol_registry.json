@@ -335305,6 +335305,902 @@
         "test_reference_graph_and_actual_c08_unit_type_apply_color"
       ],
       "runtime_proof": "/root/C08UnitTypeApplyColorProof"
+    },
+    "source_schematics_get_buffer_state_input.mobile": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_input.mobile",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "    public FrameBuffer getBuffer(Schematic schematic){",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) input mobile.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_schematics_get_buffer_state_input.time_since_clear": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_input.time_since_clear",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "        //only runs every 2 seconds",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) input time_since_clear.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_schematics_get_buffer_state_input.previews": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_input.previews",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "        //only runs every 2 seconds",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) input previews.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_schematics_get_buffer_state_input.ordered_keys": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_input.ordered_keys",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "        if(mobile && Time.timeSinceMillis(lastClearTime) > 1000 * 2 && previews.size > maxPreviewsMobile){",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) input ordered_keys.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_schematics_get_buffer_state_input.max_previews_mobile": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_input.max_previews_mobile",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "        //only runs every 2 seconds",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) input max_previews_mobile.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_schematics_get_buffer_state_input.schematic_key": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_input.schematic_key",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "    public FrameBuffer getBuffer(Schematic schematic){",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) input schematic_key.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_schematics_get_buffer_state_input.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_input.schematic",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "    public FrameBuffer getBuffer(Schematic schematic){",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) input schematic.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_schematics_get_buffer_state_input.padding": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_input.padding",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "            Tmp.m2.set(Draw.trans());",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) input padding.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_schematics_get_buffer_state_input.resolution": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_input.resolution",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "            Tmp.m2.set(Draw.trans());",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) input resolution.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_schematics_get_buffer_state_input.tilesize": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_input.tilesize",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "            Draw.flush();",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) input tilesize.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_schematics_get_buffer_state_input.shadow_width": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_input.shadow_width",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "            Draw.trans().idt();",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) input shadow_width.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_schematics_get_buffer_state_input.shadow_height": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_input.shadow_height",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "            Draw.trans().idt();",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) input shadow_height.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_schematics_get_buffer_state_input.new_buffer": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_input.new_buffer",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "            Tmp.m2.set(Draw.trans());",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) input new_buffer.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_schematics_get_buffer_state_input.now_millis": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_input.now_millis",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "            //update last clear time",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) input now_millis.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_schematics_get_buffer_state_input.last_clear_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_input.last_clear_time",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "        //only runs every 2 seconds",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) input last_clear_time.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_schematics_get_buffer_state_result.buffer": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_result.buffer",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "        return previews.get(schematic);",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) output buffer.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_schematics_get_buffer_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "            Draw.blend();",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) output ops.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_schematics_get_buffer_state_result.previews": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_result.previews",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "            previews.put(schematic, buffer);",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) output previews.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_schematics_get_buffer_state_result.last_clear_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_result.last_clear_time",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "            //update last clear time",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) output last_clear_time.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_schematics_get_buffer_state_result.cleared_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "godot_symbol": "source_schematics_get_buffer_state_result.cleared_count",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "java_method": "Schematics.getBuffer(Schematic)",
+      "java_expr": "            Seq<Schematic> keys = previews.orderedKeys().copy();",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) output cleared_count.",
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof"
+    },
+    "source_map_objectives_lookup_region_state_input.kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_lookup_region_state",
+      "godot_symbol": "source_map_objectives_lookup_region_state_input.kind",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.lookupRegion(Object, TextureRegion)",
+      "java_expr": "    private static void lookupRegion(Object texture, TextureRegion out){",
+      "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input kind.",
+      "tests": [
+        "test_c08_map_objectives_lookup_region_registration",
+        "test_all_c08_map_objectives_lookup_region_input_evidence_is_exact",
+        "test_map_objectives_lookup_region_state",
+        "test_reference_graph_and_actual_c08_map_objectives_lookup_region"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLookupRegionProof"
+    },
+    "source_map_objectives_lookup_region_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_lookup_region_state",
+      "godot_symbol": "source_map_objectives_lookup_region_state_input.name",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.lookupRegion(Object, TextureRegion)",
+      "java_expr": "        if(texture instanceof String name){",
+      "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input name.",
+      "tests": [
+        "test_c08_map_objectives_lookup_region_registration",
+        "test_all_c08_map_objectives_lookup_region_input_evidence_is_exact",
+        "test_map_objectives_lookup_region_state",
+        "test_reference_graph_and_actual_c08_map_objectives_lookup_region"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLookupRegionProof"
+    },
+    "source_map_objectives_lookup_region_state_input.atlas_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_lookup_region_state",
+      "godot_symbol": "source_map_objectives_lookup_region_state_input.atlas_region",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.lookupRegion(Object, TextureRegion)",
+      "java_expr": "            TextureRegion region = Core.atlas.find(name);",
+      "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input atlas_region.",
+      "tests": [
+        "test_c08_map_objectives_lookup_region_registration",
+        "test_all_c08_map_objectives_lookup_region_input_evidence_is_exact",
+        "test_map_objectives_lookup_region_state",
+        "test_reference_graph_and_actual_c08_map_objectives_lookup_region"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLookupRegionProof"
+    },
+    "source_map_objectives_lookup_region_state_input.region_found": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_lookup_region_state",
+      "godot_symbol": "source_map_objectives_lookup_region_state_input.region_found",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.lookupRegion(Object, TextureRegion)",
+      "java_expr": "            if(region.found()){",
+      "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input region_found.",
+      "tests": [
+        "test_c08_map_objectives_lookup_region_registration",
+        "test_all_c08_map_objectives_lookup_region_input_evidence_is_exact",
+        "test_map_objectives_lookup_region_state",
+        "test_reference_graph_and_actual_c08_map_objectives_lookup_region"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLookupRegionProof"
+    },
+    "source_map_objectives_lookup_region_state_input.assets_loaded": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_lookup_region_state",
+      "godot_symbol": "source_map_objectives_lookup_region_state_input.assets_loaded",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.lookupRegion(Object, TextureRegion)",
+      "java_expr": "            }else if(Core.assets.isLoaded(name, Texture.class)){",
+      "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input assets_loaded.",
+      "tests": [
+        "test_c08_map_objectives_lookup_region_registration",
+        "test_all_c08_map_objectives_lookup_region_input_evidence_is_exact",
+        "test_map_objectives_lookup_region_state",
+        "test_reference_graph_and_actual_c08_map_objectives_lookup_region"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLookupRegionProof"
+    },
+    "source_map_objectives_lookup_region_state_input.asset_texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_lookup_region_state",
+      "godot_symbol": "source_map_objectives_lookup_region_state_input.asset_texture",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.lookupRegion(Object, TextureRegion)",
+      "java_expr": "                out.set(Core.assets.get(name, Texture.class));",
+      "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input asset_texture.",
+      "tests": [
+        "test_c08_map_objectives_lookup_region_registration",
+        "test_all_c08_map_objectives_lookup_region_input_evidence_is_exact",
+        "test_map_objectives_lookup_region_state",
+        "test_reference_graph_and_actual_c08_map_objectives_lookup_region"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLookupRegionProof"
+    },
+    "source_map_objectives_lookup_region_state_input.error_region": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_lookup_region_state",
+      "godot_symbol": "source_map_objectives_lookup_region_state_input.error_region",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.lookupRegion(Object, TextureRegion)",
+      "java_expr": "                out.set(Core.atlas.find(\"error\"));",
+      "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input error_region.",
+      "tests": [
+        "test_c08_map_objectives_lookup_region_registration",
+        "test_all_c08_map_objectives_lookup_region_input_evidence_is_exact",
+        "test_map_objectives_lookup_region_state",
+        "test_reference_graph_and_actual_c08_map_objectives_lookup_region"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLookupRegionProof"
+    },
+    "source_map_objectives_lookup_region_state_input.full_icon": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_lookup_region_state",
+      "godot_symbol": "source_map_objectives_lookup_region_state_input.full_icon",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.lookupRegion(Object, TextureRegion)",
+      "java_expr": "            out.set(u.fullIcon);",
+      "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input full_icon.",
+      "tests": [
+        "test_c08_map_objectives_lookup_region_registration",
+        "test_all_c08_map_objectives_lookup_region_input_evidence_is_exact",
+        "test_map_objectives_lookup_region_state",
+        "test_reference_graph_and_actual_c08_map_objectives_lookup_region"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLookupRegionProof"
+    },
+    "source_map_objectives_lookup_region_state_input.is_added": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_lookup_region_state",
+      "godot_symbol": "source_map_objectives_lookup_region_state_input.is_added",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.lookupRegion(Object, TextureRegion)",
+      "java_expr": "        }else if(texture instanceof LogicDisplayBuild d && d.isAdded()){",
+      "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input is_added.",
+      "tests": [
+        "test_c08_map_objectives_lookup_region_registration",
+        "test_all_c08_map_objectives_lookup_region_input_evidence_is_exact",
+        "test_map_objectives_lookup_region_state",
+        "test_reference_graph_and_actual_c08_map_objectives_lookup_region"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLookupRegionProof"
+    },
+    "source_map_objectives_lookup_region_state_input.canvas_texture": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_lookup_region_state",
+      "godot_symbol": "source_map_objectives_lookup_region_state_input.canvas_texture",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.lookupRegion(Object, TextureRegion)",
+      "java_expr": "            c.updateTexture();",
+      "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input canvas_texture.",
+      "tests": [
+        "test_c08_map_objectives_lookup_region_registration",
+        "test_all_c08_map_objectives_lookup_region_input_evidence_is_exact",
+        "test_map_objectives_lookup_region_state",
+        "test_reference_graph_and_actual_c08_map_objectives_lookup_region"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLookupRegionProof"
+    },
+    "source_map_objectives_lookup_region_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_lookup_region_state",
+      "godot_symbol": "source_map_objectives_lookup_region_state_result.ops",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.lookupRegion(Object, TextureRegion)",
+      "java_expr": "                out.set(region);",
+      "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) output ops.",
+      "tests": [
+        "test_c08_map_objectives_lookup_region_registration",
+        "test_all_c08_map_objectives_lookup_region_input_evidence_is_exact",
+        "test_map_objectives_lookup_region_state",
+        "test_reference_graph_and_actual_c08_map_objectives_lookup_region"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLookupRegionProof"
+    },
+    "source_map_objectives_lookup_region_state_result.out_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_lookup_region_state",
+      "godot_symbol": "source_map_objectives_lookup_region_state_result.out_value",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.lookupRegion(Object, TextureRegion)",
+      "java_expr": "                out.set(region);",
+      "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) output out_value.",
+      "tests": [
+        "test_c08_map_objectives_lookup_region_registration",
+        "test_all_c08_map_objectives_lookup_region_input_evidence_is_exact",
+        "test_map_objectives_lookup_region_state",
+        "test_reference_graph_and_actual_c08_map_objectives_lookup_region"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLookupRegionProof"
+    },
+    "source_map_objectives_lookup_region_state_result.out_set": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_lookup_region_state",
+      "godot_symbol": "source_map_objectives_lookup_region_state_result.out_set",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.lookupRegion(Object, TextureRegion)",
+      "java_expr": "                out.set(region);",
+      "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) output out_set.",
+      "tests": [
+        "test_c08_map_objectives_lookup_region_registration",
+        "test_all_c08_map_objectives_lookup_region_input_evidence_is_exact",
+        "test_map_objectives_lookup_region_state",
+        "test_reference_graph_and_actual_c08_map_objectives_lookup_region"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLookupRegionProof"
+    },
+    "source_map_objectives_lookup_region_state_result.branch": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_lookup_region_state",
+      "godot_symbol": "source_map_objectives_lookup_region_state_result.branch",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.lookupRegion(Object, TextureRegion)",
+      "java_expr": "        if(texture instanceof String name){",
+      "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) output branch.",
+      "tests": [
+        "test_c08_map_objectives_lookup_region_registration",
+        "test_all_c08_map_objectives_lookup_region_input_evidence_is_exact",
+        "test_map_objectives_lookup_region_state",
+        "test_reference_graph_and_actual_c08_map_objectives_lookup_region"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLookupRegionProof"
+    },
+    "source_map_objectives_lookup_region_state_result.assets_loaded_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_lookup_region_state",
+      "godot_symbol": "source_map_objectives_lookup_region_state_result.assets_loaded_evaluated",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.lookupRegion(Object, TextureRegion)",
+      "java_expr": "            }else if(Core.assets.isLoaded(name, Texture.class)){",
+      "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) output assets_loaded_evaluated.",
+      "tests": [
+        "test_c08_map_objectives_lookup_region_registration",
+        "test_all_c08_map_objectives_lookup_region_input_evidence_is_exact",
+        "test_map_objectives_lookup_region_state",
+        "test_reference_graph_and_actual_c08_map_objectives_lookup_region"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLookupRegionProof"
+    },
+    "source_map_objectives_lookup_region_state_result.is_added_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_lookup_region_state",
+      "godot_symbol": "source_map_objectives_lookup_region_state_result.is_added_evaluated",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.lookupRegion(Object, TextureRegion)",
+      "java_expr": "        }else if(texture instanceof LogicDisplayBuild d && d.isAdded()){",
+      "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) output is_added_evaluated.",
+      "tests": [
+        "test_c08_map_objectives_lookup_region_registration",
+        "test_all_c08_map_objectives_lookup_region_input_evidence_is_exact",
+        "test_map_objectives_lookup_region_state",
+        "test_reference_graph_and_actual_c08_map_objectives_lookup_region"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLookupRegionProof"
+    },
+    "source_objective_build_state_input.table": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objective_build_state",
+      "godot_symbol": "source_objective_build_state_input.table",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.Objective.build(Table)",
+      "java_expr": "        default void build(Table table){",
+      "rule": "Source-backed Objectives.Objective.build(Table) input table.",
+      "tests": [
+        "test_c08_objective_build_registration",
+        "test_all_c08_objective_build_input_evidence_is_exact",
+        "test_objective_build_state",
+        "test_reference_graph_and_actual_c08_objective_build"
+      ],
+      "runtime_proof": "/root/C08ObjectiveBuildProof"
+    },
+    "source_objective_build_state_result.table": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objective_build_state",
+      "godot_symbol": "source_objective_build_state_result.table",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.Objective.build(Table)",
+      "java_expr": "        default void build(Table table){",
+      "rule": "Source-backed Objectives.Objective.build(Table) output table.",
+      "tests": [
+        "test_c08_objective_build_registration",
+        "test_all_c08_objective_build_input_evidence_is_exact",
+        "test_objective_build_state",
+        "test_reference_graph_and_actual_c08_objective_build"
+      ],
+      "runtime_proof": "/root/C08ObjectiveBuildProof"
+    },
+    "source_objective_build_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceObjectivesState.source_objective_build_state",
+      "godot_symbol": "source_objective_build_state_result.ops",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "java_method": "Objectives.Objective.build(Table)",
+      "java_expr": "        default void build(Table table){",
+      "rule": "Source-backed Objectives.Objective.build(Table) output ops.",
+      "tests": [
+        "test_c08_objective_build_registration",
+        "test_all_c08_objective_build_input_evidence_is_exact",
+        "test_objective_build_state",
+        "test_reference_graph_and_actual_c08_objective_build"
+      ],
+      "runtime_proof": "/root/C08ObjectiveBuildProof"
+    },
+    "source_filter_option_slider_display_state_input.option": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_filter_option_slider_display_state",
+      "godot_symbol": "source_filter_option_slider_display_state_input.option",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "java_method": "FilterOption.SliderOption.display()",
+      "java_expr": "        public SliderOption display(){",
+      "rule": "Source-backed FilterOption.SliderOption.display() input option.",
+      "tests": [
+        "test_c08_filter_option_slider_display_registration",
+        "test_all_c08_filter_option_slider_display_input_evidence_is_exact",
+        "test_filter_option_slider_display_state",
+        "test_reference_graph_and_actual_c08_filter_option_slider_display"
+      ],
+      "runtime_proof": "/root/C08FilterOptionSliderDisplayProof"
+    },
+    "source_filter_option_slider_display_state_result.option": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_filter_option_slider_display_state",
+      "godot_symbol": "source_filter_option_slider_display_state_result.option",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "java_method": "FilterOption.SliderOption.display()",
+      "java_expr": "            return this;",
+      "rule": "Source-backed FilterOption.SliderOption.display() output option.",
+      "tests": [
+        "test_c08_filter_option_slider_display_registration",
+        "test_all_c08_filter_option_slider_display_input_evidence_is_exact",
+        "test_filter_option_slider_display_state",
+        "test_reference_graph_and_actual_c08_filter_option_slider_display"
+      ],
+      "runtime_proof": "/root/C08FilterOptionSliderDisplayProof"
+    },
+    "source_filter_option_slider_display_state_result.display": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_filter_option_slider_display_state",
+      "godot_symbol": "source_filter_option_slider_display_state_result.display",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "java_method": "FilterOption.SliderOption.display()",
+      "java_expr": "            display = true;",
+      "rule": "Source-backed FilterOption.SliderOption.display() output display.",
+      "tests": [
+        "test_c08_filter_option_slider_display_registration",
+        "test_all_c08_filter_option_slider_display_input_evidence_is_exact",
+        "test_filter_option_slider_display_state",
+        "test_reference_graph_and_actual_c08_filter_option_slider_display"
+      ],
+      "runtime_proof": "/root/C08FilterOptionSliderDisplayProof"
+    },
+    "source_filter_option_slider_build_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_filter_option_slider_build_state",
+      "godot_symbol": "source_filter_option_slider_build_state_input.name",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "java_method": "FilterOption.SliderOption.build(Table)",
+      "java_expr": "        public void build(Table table){",
+      "rule": "Source-backed FilterOption.SliderOption.build(Table) input name.",
+      "tests": [
+        "test_c08_filter_option_slider_build_registration",
+        "test_all_c08_filter_option_slider_build_input_evidence_is_exact",
+        "test_filter_option_slider_build_state",
+        "test_reference_graph_and_actual_c08_filter_option_slider_build"
+      ],
+      "runtime_proof": "/root/C08FilterOptionSliderBuildProof"
+    },
+    "source_filter_option_slider_build_state_input.display": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_filter_option_slider_build_state",
+      "godot_symbol": "source_filter_option_slider_build_state_input.display",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "java_method": "FilterOption.SliderOption.build(Table)",
+      "java_expr": "            if(!display){",
+      "rule": "Source-backed FilterOption.SliderOption.build(Table) input display.",
+      "tests": [
+        "test_c08_filter_option_slider_build_registration",
+        "test_all_c08_filter_option_slider_build_input_evidence_is_exact",
+        "test_filter_option_slider_build_state",
+        "test_reference_graph_and_actual_c08_filter_option_slider_build"
+      ],
+      "runtime_proof": "/root/C08FilterOptionSliderBuildProof"
+    },
+    "source_filter_option_slider_build_state_input.getter_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_filter_option_slider_build_state",
+      "godot_symbol": "source_filter_option_slider_build_state_input.getter_value",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "java_method": "FilterOption.SliderOption.build(Table)",
+      "java_expr": "                base = t;",
+      "rule": "Source-backed FilterOption.SliderOption.build(Table) input getter_value.",
+      "tests": [
+        "test_c08_filter_option_slider_build_registration",
+        "test_all_c08_filter_option_slider_build_input_evidence_is_exact",
+        "test_filter_option_slider_build_state",
+        "test_reference_graph_and_actual_c08_filter_option_slider_build"
+      ],
+      "runtime_proof": "/root/C08FilterOptionSliderBuildProof"
+    },
+    "source_filter_option_slider_build_state_input.min_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_filter_option_slider_build_state",
+      "godot_symbol": "source_filter_option_slider_build_state_input.min_value",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "java_method": "FilterOption.SliderOption.build(Table)",
+      "java_expr": "            Slider slider = new Slider(min, max, step, false);",
+      "rule": "Source-backed FilterOption.SliderOption.build(Table) input min_value.",
+      "tests": [
+        "test_c08_filter_option_slider_build_registration",
+        "test_all_c08_filter_option_slider_build_input_evidence_is_exact",
+        "test_filter_option_slider_build_state",
+        "test_reference_graph_and_actual_c08_filter_option_slider_build"
+      ],
+      "runtime_proof": "/root/C08FilterOptionSliderBuildProof"
+    },
+    "source_filter_option_slider_build_state_input.max_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_filter_option_slider_build_state",
+      "godot_symbol": "source_filter_option_slider_build_state_input.max_value",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "java_method": "FilterOption.SliderOption.build(Table)",
+      "java_expr": "            Slider slider = new Slider(min, max, step, false);",
+      "rule": "Source-backed FilterOption.SliderOption.build(Table) input max_value.",
+      "tests": [
+        "test_c08_filter_option_slider_build_registration",
+        "test_all_c08_filter_option_slider_build_input_evidence_is_exact",
+        "test_filter_option_slider_build_state",
+        "test_reference_graph_and_actual_c08_filter_option_slider_build"
+      ],
+      "runtime_proof": "/root/C08FilterOptionSliderBuildProof"
+    },
+    "source_filter_option_slider_build_state_input.step": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_filter_option_slider_build_state",
+      "godot_symbol": "source_filter_option_slider_build_state_input.step",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "java_method": "FilterOption.SliderOption.build(Table)",
+      "java_expr": "            Slider slider = new Slider(min, max, step, false);",
+      "rule": "Source-backed FilterOption.SliderOption.build(Table) input step.",
+      "tests": [
+        "test_c08_filter_option_slider_build_registration",
+        "test_all_c08_filter_option_slider_build_input_evidence_is_exact",
+        "test_filter_option_slider_build_state",
+        "test_reference_graph_and_actual_c08_filter_option_slider_build"
+      ],
+      "runtime_proof": "/root/C08FilterOptionSliderBuildProof"
+    },
+    "source_filter_option_slider_build_state_input.update_editor_on_change": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_filter_option_slider_build_state",
+      "godot_symbol": "source_filter_option_slider_build_state_input.update_editor_on_change",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "java_method": "FilterOption.SliderOption.build(Table)",
+      "java_expr": "            if(updateEditorOnChange){",
+      "rule": "Source-backed FilterOption.SliderOption.build(Table) input update_editor_on_change.",
+      "tests": [
+        "test_c08_filter_option_slider_build_registration",
+        "test_all_c08_filter_option_slider_build_input_evidence_is_exact",
+        "test_filter_option_slider_build_state",
+        "test_reference_graph_and_actual_c08_filter_option_slider_build"
+      ],
+      "runtime_proof": "/root/C08FilterOptionSliderBuildProof"
+    },
+    "source_filter_option_slider_build_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_filter_option_slider_build_state",
+      "godot_symbol": "source_filter_option_slider_build_state_result.ops",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "java_method": "FilterOption.SliderOption.build(Table)",
+      "java_expr": "            table.stack(slider, base).colspan(2).pad(3).growX().row();",
+      "rule": "Source-backed FilterOption.SliderOption.build(Table) output ops.",
+      "tests": [
+        "test_c08_filter_option_slider_build_registration",
+        "test_all_c08_filter_option_slider_build_input_evidence_is_exact",
+        "test_filter_option_slider_build_state",
+        "test_reference_graph_and_actual_c08_filter_option_slider_build"
+      ],
+      "runtime_proof": "/root/C08FilterOptionSliderBuildProof"
+    },
+    "source_filter_option_slider_build_state_result.base_kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_filter_option_slider_build_state",
+      "godot_symbol": "source_filter_option_slider_build_state_result.base_kind",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "java_method": "FilterOption.SliderOption.build(Table)",
+      "java_expr": "            Element base;",
+      "rule": "Source-backed FilterOption.SliderOption.build(Table) output base_kind.",
+      "tests": [
+        "test_c08_filter_option_slider_build_registration",
+        "test_all_c08_filter_option_slider_build_input_evidence_is_exact",
+        "test_filter_option_slider_build_state",
+        "test_reference_graph_and_actual_c08_filter_option_slider_build"
+      ],
+      "runtime_proof": "/root/C08FilterOptionSliderBuildProof"
+    },
+    "source_filter_option_slider_build_state_result.getter_evaluations": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_filter_option_slider_build_state",
+      "godot_symbol": "source_filter_option_slider_build_state_result.getter_evaluations",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "java_method": "FilterOption.SliderOption.build(Table)",
+      "java_expr": "            slider.setValue(getter.get());",
+      "rule": "Source-backed FilterOption.SliderOption.build(Table) output getter_evaluations.",
+      "tests": [
+        "test_c08_filter_option_slider_build_registration",
+        "test_all_c08_filter_option_slider_build_input_evidence_is_exact",
+        "test_filter_option_slider_build_state",
+        "test_reference_graph_and_actual_c08_filter_option_slider_build"
+      ],
+      "runtime_proof": "/root/C08FilterOptionSliderBuildProof"
+    },
+    "source_filter_option_toggle_build_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_filter_option_toggle_build_state",
+      "godot_symbol": "source_filter_option_toggle_build_state_input.name",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "java_method": "FilterOption.ToggleOption.build(Table)",
+      "java_expr": "        public void build(Table table){",
+      "rule": "Source-backed FilterOption.ToggleOption.build(Table) input name.",
+      "tests": [
+        "test_c08_filter_option_toggle_build_registration",
+        "test_all_c08_filter_option_toggle_build_input_evidence_is_exact",
+        "test_filter_option_toggle_build_state",
+        "test_reference_graph_and_actual_c08_filter_option_toggle_build"
+      ],
+      "runtime_proof": "/root/C08FilterOptionToggleBuildProof"
+    },
+    "source_filter_option_toggle_build_state_input.getter_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_filter_option_toggle_build_state",
+      "godot_symbol": "source_filter_option_toggle_build_state_input.getter_value",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "java_method": "FilterOption.ToggleOption.build(Table)",
+      "java_expr": "            check.setChecked(getter.get());",
+      "rule": "Source-backed FilterOption.ToggleOption.build(Table) input getter_value.",
+      "tests": [
+        "test_c08_filter_option_toggle_build_registration",
+        "test_all_c08_filter_option_toggle_build_input_evidence_is_exact",
+        "test_filter_option_toggle_build_state",
+        "test_reference_graph_and_actual_c08_filter_option_toggle_build"
+      ],
+      "runtime_proof": "/root/C08FilterOptionToggleBuildProof"
+    },
+    "source_filter_option_toggle_build_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_filter_option_toggle_build_state",
+      "godot_symbol": "source_filter_option_toggle_build_state_result.ops",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "java_method": "FilterOption.ToggleOption.build(Table)",
+      "java_expr": "            table.row();",
+      "rule": "Source-backed FilterOption.ToggleOption.build(Table) output ops.",
+      "tests": [
+        "test_c08_filter_option_toggle_build_registration",
+        "test_all_c08_filter_option_toggle_build_input_evidence_is_exact",
+        "test_filter_option_toggle_build_state",
+        "test_reference_graph_and_actual_c08_filter_option_toggle_build"
+      ],
+      "runtime_proof": "/root/C08FilterOptionToggleBuildProof"
+    },
+    "source_filter_option_toggle_build_state_result.getter_evaluations": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_filter_option_toggle_build_state",
+      "godot_symbol": "source_filter_option_toggle_build_state_result.getter_evaluations",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "java_method": "FilterOption.ToggleOption.build(Table)",
+      "java_expr": "            check.setChecked(getter.get());",
+      "rule": "Source-backed FilterOption.ToggleOption.build(Table) output getter_evaluations.",
+      "tests": [
+        "test_c08_filter_option_toggle_build_registration",
+        "test_all_c08_filter_option_toggle_build_input_evidence_is_exact",
+        "test_filter_option_toggle_build_state",
+        "test_reference_graph_and_actual_c08_filter_option_toggle_build"
+      ],
+      "runtime_proof": "/root/C08FilterOptionToggleBuildProof"
     }
   },
   "version": 1

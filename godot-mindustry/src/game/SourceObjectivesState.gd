@@ -133,3 +133,10 @@ static func source_objectives_onplanet_display_state(display_text: String) -> Di
 static func source_objectives_onplanet_to_string_state(planet_name: String) -> Dictionary:
 	return {"to_string": "onPlanet: " + planet_name}
 
+
+
+# Objectives.Objective.build(Table) (Objectives.java:151-153, N2828):
+# the interface default body is empty; the table is untouched and no
+# ops are recorded. Concrete objective overrides are not ported here.
+static func source_objective_build_state(table: Variant) -> Dictionary:
+	return {"table": table, "ops": []}

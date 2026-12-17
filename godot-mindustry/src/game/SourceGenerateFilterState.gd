@@ -1365,3 +1365,56 @@ static func source_river_noise_filter_apply_state(in_block: String, in_floor: St
 		if noise >= threshold2 and floor2 != "air":
 			out_floor = floor2
 	return {"block": out_block, "floor": out_floor, "overlay": in_overlay}
+
+
+# FilterOption.SliderOption.display() (FilterOption.java:57-60, N2828):
+# sets the display flag true in place and returns the same option.
+static func source_filter_option_slider_display_state(option: Dictionary) -> Dictionary:
+	option["display"] = true
+	return {"option": option, "display": true}
+
+
+# FilterOption.SliderOption.build(Table) (FilterOption.java:63-88,
+# N2828): presentation-descriptor op sequence. Without display the base
+# is a wrapped outline label and the getter runs once (slider value);
+# with display the base is a margin table whose value label reads the
+# getter, so it runs twice. Base is touch-disabled either way; the
+# slider hooks changed or released by the editor-update flag, then the
+# stack row spans both columns.
+static func source_filter_option_slider_build_state(name: String, display: bool, getter_value: float, min_value: float, max_value: float, step: float, update_editor_on_change: bool) -> Dictionary:
+	var ops: Array = []
+	var base_kind: String
+	var getter_evaluations: int = 1
+	if not display:
+		base_kind = "label"
+		ops.append(["label_new", "@filter.option." + name])
+		ops.append(["label_wrap", true])
+		ops.append(["label_style", "outlineLabel"])
+	else:
+		base_kind = "table"
+		getter_evaluations = 2
+		ops.append(["table_new", 11.0, 11.0])
+		ops.append(["table_add", "@filter.option." + name, true, true, "outlineLabel"])
+		ops.append(["table_label_auto_fixed", getter_value, 2, "outlineLabel", "right", "right", 6])
+	ops.append(["base_touchable", "disabled"])
+	ops.append(["slider_new", min_value, max_value, step, false])
+	ops.append(["slider_moved", "setter"])
+	ops.append(["slider_set_value", getter_value])
+	if update_editor_on_change:
+		ops.append(["slider_changed", "changed"])
+	else:
+		ops.append(["slider_released", "changed"])
+	ops.append(["table_stack", "slider", "base", 2, 3, true, true])
+	return {"ops": ops, "base_kind": base_kind, "getter_evaluations": getter_evaluations}
+
+
+# FilterOption.ToggleOption.build(Table) (FilterOption.java:157-162,
+# N2828): row first, then the checkbox wired to the setter, its checked
+# state read from the getter once, then the changed hook.
+static func source_filter_option_toggle_build_state(name: String, getter_value: bool) -> Dictionary:
+	var ops: Array = []
+	ops.append(["table_row"])
+	ops.append(["table_check", "@filter.option." + name, "setter", true, 5, 5, "center"])
+	ops.append(["check_set_checked", getter_value])
+	ops.append(["check_changed", "changed"])
+	return {"ops": ops, "getter_evaluations": 1}

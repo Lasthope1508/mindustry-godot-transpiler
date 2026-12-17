@@ -388,6 +388,74 @@ static func source_schematics_has_preview_state(has_preview: bool) -> Dictionary
 	return {"has_preview": has_preview}
 
 
+# Schematics.getBuffer(Schematic) (Schematics.java:200-279, N2828):
+# presentation-descriptor frame; previews is a key->buffer Dictionary,
+# ordered_keys the orderedKeys copy, schematic a {width, height, tiles}
+# descriptor, new_buffer the freshly allocated FrameBuffer descriptor.
+# Mobile clear runs only when mobile and strictly over 2s since the last
+# clear and strictly over the mobile cap; it disposes the oldest excess
+# previews and stamps last_clear_time only inside that branch. A cached
+# preview returns as-is with no draw ops; a miss records the full shadow
+# then plan draw sequence, stores the new buffer and returns it.
+static func source_schematics_get_buffer_state(mobile: bool, time_since_clear: int, previews: Dictionary, ordered_keys: Array, max_previews_mobile: int, schematic_key: String, schematic: Dictionary, padding: int, resolution: int, tilesize: int, shadow_width: int, shadow_height: int, new_buffer: Variant, now_millis: int, last_clear_time: int) -> Dictionary:
+	var ops: Array = []
+	var out_previews: Dictionary = previews.duplicate()
+	var out_last_clear: int = last_clear_time
+	var cleared: int = 0
+	if mobile and time_since_clear > 1000 * 2 and out_previews.size() > max_previews_mobile:
+		cleared = out_previews.size() - max_previews_mobile
+		for i in cleared:
+			var key: Variant = ordered_keys[i]
+			ops.append(["dispose", key])
+			out_previews.erase(key)
+		out_last_clear = now_millis
+	if not out_previews.has(schematic_key):
+		var width: int = schematic["width"]
+		var height: int = schematic["height"]
+		var buffer_width: int = (width + padding) * resolution
+		var buffer_height: int = (height + padding) * resolution
+		ops.append(["blend"])
+		ops.append(["reset"])
+		ops.append(["save_proj_trans"])
+		ops.append(["new_buffer", buffer_width, buffer_height])
+		ops.append(["shadow_begin", "clear"])
+		ops.append(["trans_idt"])
+		ops.append(["proj_ortho", 0, 0, shadow_width, shadow_height])
+		ops.append(["color"])
+		for t in schematic["tiles"]:
+			var size: int = t["size"]
+			var offsetx: int = -(size - 1) / 2
+			var offsety: int = -(size - 1) / 2
+			for dx in size:
+				for dy in size:
+					var wx: int = t["x"] + dx + offsetx
+					var wy: int = t["y"] + dy + offsety
+					ops.append(["fill_square", padding / 2.0 + wx + 0.5, padding / 2.0 + wy + 0.5, 0.5])
+		ops.append(["shadow_end"])
+		ops.append(["buffer_begin", "clear"])
+		ops.append(["proj_ortho", 0, buffer_height, buffer_width, -buffer_height])
+		ops.append(["tr1_set", 0, 0, width + padding, height + padding])
+		ops.append(["color", 0.0, 0.0, 0.0, 1.0])
+		ops.append(["rect", buffer_width / 2.0, buffer_height / 2.0, buffer_width, -buffer_height])
+		ops.append(["color"])
+		var plans: Array = []
+		for t in schematic["tiles"]:
+			plans.append({"x": t["x"], "y": t["y"], "rotation": t["rotation"], "block": t["block"], "config": t["config"], "anim_scale": 1.0, "world_context": false})
+		ops.append(["flush"])
+		ops.append(["trans_scale_translate", float(resolution) / tilesize, float(resolution) / tilesize, tilesize * 1.5, tilesize * 1.5])
+		for i in plans.size():
+			ops.append(["plan_region", i, plans[i]["anim_scale"], plans[i]["world_context"]])
+		for i in plans.size():
+			ops.append(["plan_config_top", i])
+		ops.append(["flush"])
+		ops.append(["trans_idt"])
+		ops.append(["buffer_end"])
+		ops.append(["restore_proj_trans"])
+		out_previews[schematic_key] = new_buffer
+		ops.append(["put", schematic_key])
+	return {"buffer": out_previews.get(schematic_key), "ops": ops, "previews": out_previews, "last_clear_time": out_last_clear, "cleared_count": cleared}
+
+
 # Schematics.toPlans(Schematic, int, int) (Schematics.java:282-283):
 #     public Seq<BuildPlan> toPlans(Schematic schem, int x, int y){
 #         return toPlans(schem, x, y, true);

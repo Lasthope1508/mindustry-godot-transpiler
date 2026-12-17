@@ -1461,6 +1461,51 @@ static func source_map_objectives_quad_marker_set_uv_state(marker: Dictionary, i
 	return {"marker": result}
 
 
+# MapObjectives.lookupRegion(Object, TextureRegion)
+# (MapObjectives.java:1392-1413, N2828): kind-tagged
+# presentation descriptor in Java branch order. String
+# looks up the atlas first, then loaded assets, else the
+# error region; assets check short-circuits when found.
+# Unlockable sets fullIcon as-is. Logic display and canvas
+# only take their branch when added -- not added falls
+# through to the error region; canvas with a null texture
+# updates but sets nothing.
+static func source_map_objectives_lookup_region_state(kind: String, name: String, atlas_region: Variant, region_found: bool, assets_loaded: bool, asset_texture: Variant, error_region: Variant, full_icon: Variant, is_added: bool, canvas_texture: Variant) -> Dictionary:
+	var ops: Array = []
+	var assets_evaluated: bool = false
+	var added_evaluated: bool = kind == "logic_display" or kind == "canvas"
+	if kind == "string":
+		ops.append(["atlas_find", name])
+		if region_found:
+			ops.append(["out_set", atlas_region])
+			return {"ops": ops, "out_value": atlas_region, "out_set": true, "branch": "string_found", "assets_loaded_evaluated": false, "is_added_evaluated": false}
+		assets_evaluated = true
+		ops.append(["assets_is_loaded", name])
+		if assets_loaded:
+			ops.append(["assets_get", name])
+			ops.append(["out_set", asset_texture])
+			return {"ops": ops, "out_value": asset_texture, "out_set": true, "branch": "string_asset", "assets_loaded_evaluated": assets_evaluated, "is_added_evaluated": false}
+		ops.append(["atlas_find", "error"])
+		ops.append(["out_set", error_region])
+		return {"ops": ops, "out_value": error_region, "out_set": true, "branch": "string_error", "assets_loaded_evaluated": assets_evaluated, "is_added_evaluated": false}
+	if kind == "unlockable":
+		ops.append(["out_set", full_icon])
+		return {"ops": ops, "out_value": full_icon, "out_set": true, "branch": "unlockable", "assets_loaded_evaluated": false, "is_added_evaluated": false}
+	if kind == "logic_display" and is_added:
+		ops.append(["ensure_buffer"])
+		ops.append(["get_buffer_region"])
+		return {"ops": ops, "out_value": null, "out_set": false, "branch": "logic_display", "assets_loaded_evaluated": false, "is_added_evaluated": true}
+	if kind == "canvas" and is_added:
+		ops.append(["update_texture"])
+		if canvas_texture != null:
+			ops.append(["out_set", canvas_texture])
+			return {"ops": ops, "out_value": canvas_texture, "out_set": true, "branch": "canvas", "assets_loaded_evaluated": false, "is_added_evaluated": true}
+		return {"ops": ops, "out_value": null, "out_set": false, "branch": "canvas_null", "assets_loaded_evaluated": false, "is_added_evaluated": true}
+	ops.append(["atlas_find", "error"])
+	ops.append(["out_set", error_region])
+	return {"ops": ops, "out_value": error_region, "out_set": true, "branch": "error", "assets_loaded_evaluated": false, "is_added_evaluated": added_evaluated}
+
+
 # MapObjectives.prepareTexture (MapObjectives.java:
 # 1415-1429): display/canvas kind plus isAdded guard in
 # Java order; null-or-disposed resource resets the

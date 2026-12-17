@@ -151469,6 +151469,320 @@
       "runtime_proof": "/root/C08PlanetFillProof; /root/C08PlanetRenderSectorsProof; /root/C08PlanetSetPlaneProof; /root/C08UnitTypeApplyOutlineColorProof; /root/C08UnitTypeApplyColorProof",
       "rule": "Source-backed N2827 bundled entity-descriptor state.",
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_planet_fill_state; SourceContentRegistryRuntimeState.source_planet_render_sectors_state; SourceContentRegistryRuntimeState.source_planet_set_plane_state; SourceUnitTypeState.source_unit_type_apply_outline_color_state; SourceUnitTypeState.source_unit_type_apply_color_state"
+    },
+    "SourceSchematicState.source_schematics_get_buffer_state": {
+      "status": "active",
+      "source_slice": "N2828",
+      "java_source": "core/src/mindustry/game/Schematics.java",
+      "source_method": "Schematics.getBuffer(Schematic)",
+      "params": [
+        {
+          "name": "mobile",
+          "type": "bool",
+          "schema": "source_schematics_get_buffer_state_input.mobile"
+        },
+        {
+          "name": "time_since_clear",
+          "type": "int",
+          "schema": "source_schematics_get_buffer_state_input.time_since_clear"
+        },
+        {
+          "name": "previews",
+          "type": "Dictionary",
+          "schema": "source_schematics_get_buffer_state_input.previews"
+        },
+        {
+          "name": "ordered_keys",
+          "type": "Array",
+          "schema": "source_schematics_get_buffer_state_input.ordered_keys"
+        },
+        {
+          "name": "max_previews_mobile",
+          "type": "int",
+          "schema": "source_schematics_get_buffer_state_input.max_previews_mobile"
+        },
+        {
+          "name": "schematic_key",
+          "type": "String",
+          "schema": "source_schematics_get_buffer_state_input.schematic_key"
+        },
+        {
+          "name": "schematic",
+          "type": "Dictionary",
+          "schema": "source_schematics_get_buffer_state_input.schematic"
+        },
+        {
+          "name": "padding",
+          "type": "int",
+          "schema": "source_schematics_get_buffer_state_input.padding"
+        },
+        {
+          "name": "resolution",
+          "type": "int",
+          "schema": "source_schematics_get_buffer_state_input.resolution"
+        },
+        {
+          "name": "tilesize",
+          "type": "int",
+          "schema": "source_schematics_get_buffer_state_input.tilesize"
+        },
+        {
+          "name": "shadow_width",
+          "type": "int",
+          "schema": "source_schematics_get_buffer_state_input.shadow_width"
+        },
+        {
+          "name": "shadow_height",
+          "type": "int",
+          "schema": "source_schematics_get_buffer_state_input.shadow_height"
+        },
+        {
+          "name": "new_buffer",
+          "type": "Variant",
+          "schema": "source_schematics_get_buffer_state_input.new_buffer"
+        },
+        {
+          "name": "now_millis",
+          "type": "int",
+          "schema": "source_schematics_get_buffer_state_input.now_millis"
+        },
+        {
+          "name": "last_clear_time",
+          "type": "int",
+          "schema": "source_schematics_get_buffer_state_input.last_clear_time"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "buffer",
+        "ops",
+        "previews",
+        "last_clear_time",
+        "cleared_count"
+      ],
+      "tests": [
+        "test_c08_schematics_get_buffer_registration",
+        "test_all_c08_schematics_get_buffer_input_evidence_is_exact",
+        "test_schematics_get_buffer_state",
+        "test_reference_graph_and_actual_c08_schematics_get_buffer"
+      ],
+      "runtime_proof": "/root/C08SchematicsGetBufferProof",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_lookup_region_state": {
+      "status": "active",
+      "source_slice": "N2828",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.lookupRegion(Object, TextureRegion)",
+      "params": [
+        {
+          "name": "kind",
+          "type": "String",
+          "schema": "source_map_objectives_lookup_region_state_input.kind"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_map_objectives_lookup_region_state_input.name"
+        },
+        {
+          "name": "atlas_region",
+          "type": "Variant",
+          "schema": "source_map_objectives_lookup_region_state_input.atlas_region"
+        },
+        {
+          "name": "region_found",
+          "type": "bool",
+          "schema": "source_map_objectives_lookup_region_state_input.region_found"
+        },
+        {
+          "name": "assets_loaded",
+          "type": "bool",
+          "schema": "source_map_objectives_lookup_region_state_input.assets_loaded"
+        },
+        {
+          "name": "asset_texture",
+          "type": "Variant",
+          "schema": "source_map_objectives_lookup_region_state_input.asset_texture"
+        },
+        {
+          "name": "error_region",
+          "type": "Variant",
+          "schema": "source_map_objectives_lookup_region_state_input.error_region"
+        },
+        {
+          "name": "full_icon",
+          "type": "Variant",
+          "schema": "source_map_objectives_lookup_region_state_input.full_icon"
+        },
+        {
+          "name": "is_added",
+          "type": "bool",
+          "schema": "source_map_objectives_lookup_region_state_input.is_added"
+        },
+        {
+          "name": "canvas_texture",
+          "type": "Variant",
+          "schema": "source_map_objectives_lookup_region_state_input.canvas_texture"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "out_value",
+        "out_set",
+        "branch",
+        "assets_loaded_evaluated",
+        "is_added_evaluated"
+      ],
+      "tests": [
+        "test_c08_map_objectives_lookup_region_registration",
+        "test_all_c08_map_objectives_lookup_region_input_evidence_is_exact",
+        "test_map_objectives_lookup_region_state",
+        "test_reference_graph_and_actual_c08_map_objectives_lookup_region"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesLookupRegionProof",
+      "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) state."
+    },
+    "SourceObjectivesState.source_objective_build_state": {
+      "status": "active",
+      "source_slice": "N2828",
+      "java_source": "core/src/mindustry/game/Objectives.java",
+      "source_method": "Objectives.Objective.build(Table)",
+      "params": [
+        {
+          "name": "table",
+          "type": "Variant",
+          "schema": "source_objective_build_state_input.table"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "table",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_objective_build_registration",
+        "test_all_c08_objective_build_input_evidence_is_exact",
+        "test_objective_build_state",
+        "test_reference_graph_and_actual_c08_objective_build"
+      ],
+      "runtime_proof": "/root/C08ObjectiveBuildProof",
+      "rule": "Source-backed Objectives.Objective.build(Table) state."
+    },
+    "SourceGenerateFilterState.source_filter_option_slider_display_state": {
+      "status": "active",
+      "source_slice": "N2828",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "source_method": "FilterOption.SliderOption.display()",
+      "params": [
+        {
+          "name": "option",
+          "type": "Dictionary",
+          "schema": "source_filter_option_slider_display_state_input.option"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "option",
+        "display"
+      ],
+      "tests": [
+        "test_c08_filter_option_slider_display_registration",
+        "test_all_c08_filter_option_slider_display_input_evidence_is_exact",
+        "test_filter_option_slider_display_state",
+        "test_reference_graph_and_actual_c08_filter_option_slider_display"
+      ],
+      "runtime_proof": "/root/C08FilterOptionSliderDisplayProof",
+      "rule": "Source-backed FilterOption.SliderOption.display() state."
+    },
+    "SourceGenerateFilterState.source_filter_option_slider_build_state": {
+      "status": "active",
+      "source_slice": "N2828",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "source_method": "FilterOption.SliderOption.build(Table)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_filter_option_slider_build_state_input.name"
+        },
+        {
+          "name": "display",
+          "type": "bool",
+          "schema": "source_filter_option_slider_build_state_input.display"
+        },
+        {
+          "name": "getter_value",
+          "type": "float",
+          "schema": "source_filter_option_slider_build_state_input.getter_value"
+        },
+        {
+          "name": "min_value",
+          "type": "float",
+          "schema": "source_filter_option_slider_build_state_input.min_value"
+        },
+        {
+          "name": "max_value",
+          "type": "float",
+          "schema": "source_filter_option_slider_build_state_input.max_value"
+        },
+        {
+          "name": "step",
+          "type": "float",
+          "schema": "source_filter_option_slider_build_state_input.step"
+        },
+        {
+          "name": "update_editor_on_change",
+          "type": "bool",
+          "schema": "source_filter_option_slider_build_state_input.update_editor_on_change"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "base_kind",
+        "getter_evaluations"
+      ],
+      "tests": [
+        "test_c08_filter_option_slider_build_registration",
+        "test_all_c08_filter_option_slider_build_input_evidence_is_exact",
+        "test_filter_option_slider_build_state",
+        "test_reference_graph_and_actual_c08_filter_option_slider_build"
+      ],
+      "runtime_proof": "/root/C08FilterOptionSliderBuildProof",
+      "rule": "Source-backed FilterOption.SliderOption.build(Table) state."
+    },
+    "SourceGenerateFilterState.source_filter_option_toggle_build_state": {
+      "status": "active",
+      "source_slice": "N2828",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "source_method": "FilterOption.ToggleOption.build(Table)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_filter_option_toggle_build_state_input.name"
+        },
+        {
+          "name": "getter_value",
+          "type": "bool",
+          "schema": "source_filter_option_toggle_build_state_input.getter_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "getter_evaluations"
+      ],
+      "tests": [
+        "test_c08_filter_option_toggle_build_registration",
+        "test_all_c08_filter_option_toggle_build_input_evidence_is_exact",
+        "test_filter_option_toggle_build_state",
+        "test_reference_graph_and_actual_c08_filter_option_toggle_build"
+      ],
+      "runtime_proof": "/root/C08FilterOptionToggleBuildProof",
+      "rule": "Source-backed FilterOption.ToggleOption.build(Table) state."
     }
   },
   "policy": {

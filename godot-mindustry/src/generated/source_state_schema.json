@@ -381987,6 +381987,674 @@
       },
       "runtime_proof": "/root/C08UnitTypeApplyColorProof",
       "rule": "Source-backed UnitType.applyColor(Unit) state."
+    },
+    "source_schematics_get_buffer_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "source_slice": "N2828",
+      "keys": {
+        "mobile": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public FrameBuffer getBuffer(Schematic schematic){",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) input mobile.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        },
+        "time_since_clear": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        //only runs every 2 seconds",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) input time_since_clear.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        },
+        "previews": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        //only runs every 2 seconds",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) input previews.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        },
+        "ordered_keys": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        if(mobile && Time.timeSinceMillis(lastClearTime) > 1000 * 2 && previews.size > maxPreviewsMobile){",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) input ordered_keys.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        },
+        "max_previews_mobile": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        //only runs every 2 seconds",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) input max_previews_mobile.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        },
+        "schematic_key": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public FrameBuffer getBuffer(Schematic schematic){",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) input schematic_key.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        },
+        "schematic": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "    public FrameBuffer getBuffer(Schematic schematic){",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) input schematic.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        },
+        "padding": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            Tmp.m2.set(Draw.trans());",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) input padding.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        },
+        "resolution": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            Tmp.m2.set(Draw.trans());",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) input resolution.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        },
+        "tilesize": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            Draw.flush();",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) input tilesize.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        },
+        "shadow_width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            Draw.trans().idt();",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) input shadow_width.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        },
+        "shadow_height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            Draw.trans().idt();",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) input shadow_height.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        },
+        "new_buffer": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            Tmp.m2.set(Draw.trans());",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) input new_buffer.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        },
+        "now_millis": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            //update last clear time",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) input now_millis.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        },
+        "last_clear_time": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        //only runs every 2 seconds",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) input last_clear_time.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetBufferProof",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) state."
+    },
+    "source_schematics_get_buffer_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematics_get_buffer_state",
+      "source_slice": "N2828",
+      "keys": {
+        "buffer": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "        return previews.get(schematic);",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) output buffer.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            Draw.blend();",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) output ops.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        },
+        "previews": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            previews.put(schematic, buffer);",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) output previews.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        },
+        "last_clear_time": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            //update last clear time",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) output last_clear_time.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        },
+        "cleared_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematics.java",
+          "java_expr": "            Seq<Schematic> keys = previews.orderedKeys().copy();",
+          "rule": "Source-backed Schematics.getBuffer(Schematic) output cleared_count.",
+          "used_by": [
+            "SourceSchematicState.source_schematics_get_buffer_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicsGetBufferProof",
+      "rule": "Source-backed Schematics.getBuffer(Schematic) state."
+    },
+    "source_map_objectives_lookup_region_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_lookup_region_state",
+      "source_slice": "N2828",
+      "keys": {
+        "kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "    private static void lookupRegion(Object texture, TextureRegion out){",
+          "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input kind.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_lookup_region_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        if(texture instanceof String name){",
+          "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input name.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_lookup_region_state"
+          ]
+        },
+        "atlas_region": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            TextureRegion region = Core.atlas.find(name);",
+          "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input atlas_region.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_lookup_region_state"
+          ]
+        },
+        "region_found": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(region.found()){",
+          "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input region_found.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_lookup_region_state"
+          ]
+        },
+        "assets_loaded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            }else if(Core.assets.isLoaded(name, Texture.class)){",
+          "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input assets_loaded.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_lookup_region_state"
+          ]
+        },
+        "asset_texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                out.set(Core.assets.get(name, Texture.class));",
+          "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input asset_texture.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_lookup_region_state"
+          ]
+        },
+        "error_region": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                out.set(Core.atlas.find(\"error\"));",
+          "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input error_region.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_lookup_region_state"
+          ]
+        },
+        "full_icon": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            out.set(u.fullIcon);",
+          "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input full_icon.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_lookup_region_state"
+          ]
+        },
+        "is_added": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        }else if(texture instanceof LogicDisplayBuild d && d.isAdded()){",
+          "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input is_added.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_lookup_region_state"
+          ]
+        },
+        "canvas_texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            c.updateTexture();",
+          "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) input canvas_texture.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_lookup_region_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesLookupRegionProof",
+      "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) state."
+    },
+    "source_map_objectives_lookup_region_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_lookup_region_state",
+      "source_slice": "N2828",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                out.set(region);",
+          "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) output ops.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_lookup_region_state"
+          ]
+        },
+        "out_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                out.set(region);",
+          "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) output out_value.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_lookup_region_state"
+          ]
+        },
+        "out_set": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                out.set(region);",
+          "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) output out_set.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_lookup_region_state"
+          ]
+        },
+        "branch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        if(texture instanceof String name){",
+          "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) output branch.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_lookup_region_state"
+          ]
+        },
+        "assets_loaded_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            }else if(Core.assets.isLoaded(name, Texture.class)){",
+          "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) output assets_loaded_evaluated.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_lookup_region_state"
+          ]
+        },
+        "is_added_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        }else if(texture instanceof LogicDisplayBuild d && d.isAdded()){",
+          "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) output is_added_evaluated.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_lookup_region_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesLookupRegionProof",
+      "rule": "Source-backed MapObjectives.lookupRegion(Object, TextureRegion) state."
+    },
+    "source_objective_build_state_input": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objective_build_state",
+      "source_slice": "N2828",
+      "keys": {
+        "table": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "        default void build(Table table){",
+          "rule": "Source-backed Objectives.Objective.build(Table) input table.",
+          "used_by": [
+            "SourceObjectivesState.source_objective_build_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectiveBuildProof",
+      "rule": "Source-backed Objectives.Objective.build(Table) state."
+    },
+    "source_objective_build_state_result": {
+      "status": "active",
+      "owner": "SourceObjectivesState.source_objective_build_state",
+      "source_slice": "N2828",
+      "keys": {
+        "table": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "        default void build(Table table){",
+          "rule": "Source-backed Objectives.Objective.build(Table) output table.",
+          "used_by": [
+            "SourceObjectivesState.source_objective_build_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Objectives.java",
+          "java_expr": "        default void build(Table table){",
+          "rule": "Source-backed Objectives.Objective.build(Table) output ops.",
+          "used_by": [
+            "SourceObjectivesState.source_objective_build_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectiveBuildProof",
+      "rule": "Source-backed Objectives.Objective.build(Table) state."
+    },
+    "source_filter_option_slider_display_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_filter_option_slider_display_state",
+      "source_slice": "N2828",
+      "keys": {
+        "option": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "        public SliderOption display(){",
+          "rule": "Source-backed FilterOption.SliderOption.display() input option.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_slider_display_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FilterOptionSliderDisplayProof",
+      "rule": "Source-backed FilterOption.SliderOption.display() state."
+    },
+    "source_filter_option_slider_display_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_filter_option_slider_display_state",
+      "source_slice": "N2828",
+      "keys": {
+        "option": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "            return this;",
+          "rule": "Source-backed FilterOption.SliderOption.display() output option.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_slider_display_state"
+          ]
+        },
+        "display": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "            display = true;",
+          "rule": "Source-backed FilterOption.SliderOption.display() output display.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_slider_display_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FilterOptionSliderDisplayProof",
+      "rule": "Source-backed FilterOption.SliderOption.display() state."
+    },
+    "source_filter_option_slider_build_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_filter_option_slider_build_state",
+      "source_slice": "N2828",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "        public void build(Table table){",
+          "rule": "Source-backed FilterOption.SliderOption.build(Table) input name.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_slider_build_state"
+          ]
+        },
+        "display": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "            if(!display){",
+          "rule": "Source-backed FilterOption.SliderOption.build(Table) input display.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_slider_build_state"
+          ]
+        },
+        "getter_value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "                base = t;",
+          "rule": "Source-backed FilterOption.SliderOption.build(Table) input getter_value.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_slider_build_state"
+          ]
+        },
+        "min_value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "            Slider slider = new Slider(min, max, step, false);",
+          "rule": "Source-backed FilterOption.SliderOption.build(Table) input min_value.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_slider_build_state"
+          ]
+        },
+        "max_value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "            Slider slider = new Slider(min, max, step, false);",
+          "rule": "Source-backed FilterOption.SliderOption.build(Table) input max_value.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_slider_build_state"
+          ]
+        },
+        "step": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "            Slider slider = new Slider(min, max, step, false);",
+          "rule": "Source-backed FilterOption.SliderOption.build(Table) input step.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_slider_build_state"
+          ]
+        },
+        "update_editor_on_change": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "            if(updateEditorOnChange){",
+          "rule": "Source-backed FilterOption.SliderOption.build(Table) input update_editor_on_change.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_slider_build_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FilterOptionSliderBuildProof",
+      "rule": "Source-backed FilterOption.SliderOption.build(Table) state."
+    },
+    "source_filter_option_slider_build_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_filter_option_slider_build_state",
+      "source_slice": "N2828",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "            table.stack(slider, base).colspan(2).pad(3).growX().row();",
+          "rule": "Source-backed FilterOption.SliderOption.build(Table) output ops.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_slider_build_state"
+          ]
+        },
+        "base_kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "            Element base;",
+          "rule": "Source-backed FilterOption.SliderOption.build(Table) output base_kind.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_slider_build_state"
+          ]
+        },
+        "getter_evaluations": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "            slider.setValue(getter.get());",
+          "rule": "Source-backed FilterOption.SliderOption.build(Table) output getter_evaluations.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_slider_build_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FilterOptionSliderBuildProof",
+      "rule": "Source-backed FilterOption.SliderOption.build(Table) state."
+    },
+    "source_filter_option_toggle_build_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_filter_option_toggle_build_state",
+      "source_slice": "N2828",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "        public void build(Table table){",
+          "rule": "Source-backed FilterOption.ToggleOption.build(Table) input name.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_toggle_build_state"
+          ]
+        },
+        "getter_value": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "            check.setChecked(getter.get());",
+          "rule": "Source-backed FilterOption.ToggleOption.build(Table) input getter_value.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_toggle_build_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FilterOptionToggleBuildProof",
+      "rule": "Source-backed FilterOption.ToggleOption.build(Table) state."
+    },
+    "source_filter_option_toggle_build_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_filter_option_toggle_build_state",
+      "source_slice": "N2828",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "            table.row();",
+          "rule": "Source-backed FilterOption.ToggleOption.build(Table) output ops.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_toggle_build_state"
+          ]
+        },
+        "getter_evaluations": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "            check.setChecked(getter.get());",
+          "rule": "Source-backed FilterOption.ToggleOption.build(Table) output getter_evaluations.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_toggle_build_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FilterOptionToggleBuildProof",
+      "rule": "Source-backed FilterOption.ToggleOption.build(Table) state."
     }
   },
   "version": 1
