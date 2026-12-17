@@ -152838,6 +152838,446 @@
       ],
       "runtime_proof": "/root/C08BaseGeneratorTryPlaceConsProof",
       "rule": "Source-backed BaseGenerator.tryPlace(BasePart, int, int, Team, Rand, Intc2) state."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state": {
+      "status": "active",
+      "source_slice": "N2833",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "params": [
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_serpulo_get_emissive_color_state_input.position"
+        },
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_serpulo_get_emissive_color_state_input.seed"
+        },
+        {
+          "name": "sectors",
+          "type": "Array",
+          "schema": "source_serpulo_get_emissive_color_state_input.sectors"
+        },
+        {
+          "name": "crux_color",
+          "type": "Color",
+          "schema": "source_serpulo_get_emissive_color_state_input.crux_color"
+        },
+        {
+          "name": "sharded_color",
+          "type": "Color",
+          "schema": "source_serpulo_get_emissive_color_state_input.sharded_color"
+        },
+        {
+          "name": "out_color",
+          "type": "Color",
+          "schema": "source_serpulo_get_emissive_color_state_input.out_color"
+        },
+        {
+          "name": "near_noise",
+          "type": "float",
+          "schema": "source_serpulo_get_emissive_color_state_input.near_noise"
+        },
+        {
+          "name": "far_noise",
+          "type": "float",
+          "schema": "source_serpulo_get_emissive_color_state_input.far_noise"
+        },
+        {
+          "name": "capture_noise",
+          "type": "float",
+          "schema": "source_serpulo_get_emissive_color_state_input.capture_noise"
+        },
+        {
+          "name": "mul_noise",
+          "type": "float",
+          "schema": "source_serpulo_get_emissive_color_state_input.mul_noise"
+        },
+        {
+          "name": "lerp_noise",
+          "type": "float",
+          "schema": "source_serpulo_get_emissive_color_state_input.lerp_noise"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "out_color",
+        "branch",
+        "dst",
+        "capture_dst",
+        "light_scl",
+        "near_base",
+        "capture_checked",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) state."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_room_join_state": {
+      "status": "active",
+      "source_slice": "N2833",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.Room.join(int, int, int, int)",
+      "params": [
+        {
+          "name": "x1",
+          "type": "int",
+          "schema": "source_serpulo_room_join_state_input.x1"
+        },
+        {
+          "name": "y1",
+          "type": "int",
+          "schema": "source_serpulo_room_join_state_input.y1"
+        },
+        {
+          "name": "x2",
+          "type": "int",
+          "schema": "source_serpulo_room_join_state_input.x2"
+        },
+        {
+          "name": "y2",
+          "type": "int",
+          "schema": "source_serpulo_room_join_state_input.y2"
+        },
+        {
+          "name": "nscl_rand",
+          "type": "float",
+          "schema": "source_serpulo_room_join_state_input.nscl_rand"
+        },
+        {
+          "name": "stroke",
+          "type": "int",
+          "schema": "source_serpulo_room_join_state_input.stroke"
+        },
+        {
+          "name": "path",
+          "type": "Array",
+          "schema": "source_serpulo_room_join_state_input.path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "nscl",
+        "stroke",
+        "heuristic",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_serpulo_room_join_registration",
+        "test_all_c08_serpulo_room_join_input_evidence_is_exact",
+        "test_serpulo_room_join_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.join(int, int, int, int) state."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_room_connect_state": {
+      "status": "active",
+      "source_slice": "N2833",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.Room.connect(Room)",
+      "params": [
+        {
+          "name": "room",
+          "type": "Dictionary",
+          "schema": "source_serpulo_room_connect_state_input.room"
+        },
+        {
+          "name": "to",
+          "type": "Dictionary",
+          "schema": "source_serpulo_room_connect_state_input.to"
+        },
+        {
+          "name": "connected_ids",
+          "type": "Array",
+          "schema": "source_serpulo_room_connect_state_input.connected_ids"
+        },
+        {
+          "name": "indirect_paths",
+          "type": "bool",
+          "schema": "source_serpulo_room_connect_state_input.indirect_paths"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_serpulo_room_connect_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_serpulo_room_connect_state_input.height"
+        },
+        {
+          "name": "chance_result",
+          "type": "bool",
+          "schema": "source_serpulo_room_connect_state_input.chance_result"
+        },
+        {
+          "name": "random_direction",
+          "type": "Vector2",
+          "schema": "source_serpulo_room_connect_state_input.random_direction"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "connected_ids",
+        "midpoint",
+        "mx",
+        "my",
+        "ops",
+        "returned_early"
+      ],
+      "tests": [
+        "test_c08_serpulo_room_connect_registration",
+        "test_all_c08_serpulo_room_connect_input_evidence_is_exact",
+        "test_serpulo_room_connect_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connect(Room) state."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_room_join_liquid_state": {
+      "status": "active",
+      "source_slice": "N2833",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int)",
+      "params": [
+        {
+          "name": "x1",
+          "type": "int",
+          "schema": "source_serpulo_room_join_liquid_state_input.x1"
+        },
+        {
+          "name": "y1",
+          "type": "int",
+          "schema": "source_serpulo_room_join_liquid_state_input.y1"
+        },
+        {
+          "name": "x2",
+          "type": "int",
+          "schema": "source_serpulo_room_join_liquid_state_input.x2"
+        },
+        {
+          "name": "y2",
+          "type": "int",
+          "schema": "source_serpulo_room_join_liquid_state_input.y2"
+        },
+        {
+          "name": "nscl_rand",
+          "type": "float",
+          "schema": "source_serpulo_room_join_liquid_state_input.nscl_rand"
+        },
+        {
+          "name": "rad",
+          "type": "int",
+          "schema": "source_serpulo_room_join_liquid_state_input.rad"
+        },
+        {
+          "name": "path",
+          "type": "Array",
+          "schema": "source_serpulo_room_join_liquid_state_input.path"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_serpulo_room_join_liquid_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_serpulo_room_join_liquid_state_input.height"
+        },
+        {
+          "name": "cells",
+          "type": "Dictionary",
+          "schema": "source_serpulo_room_join_liquid_state_input.cells"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "nscl",
+        "rad",
+        "avoid",
+        "heuristic",
+        "ops",
+        "skipped"
+      ],
+      "tests": [
+        "test_c08_serpulo_room_join_liquid_registration",
+        "test_all_c08_serpulo_room_join_liquid_input_evidence_is_exact",
+        "test_serpulo_room_join_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinLiquidProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int) state."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_room_connect_liquid_state": {
+      "status": "active",
+      "source_slice": "N2833",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.Room.connectLiquid(Room)",
+      "params": [
+        {
+          "name": "room",
+          "type": "Dictionary",
+          "schema": "source_serpulo_room_connect_liquid_state_input.room"
+        },
+        {
+          "name": "to",
+          "type": "Dictionary",
+          "schema": "source_serpulo_room_connect_liquid_state_input.to"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_serpulo_room_connect_liquid_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_serpulo_room_connect_liquid_state_input.height"
+        },
+        {
+          "name": "random_direction",
+          "type": "Vector2",
+          "schema": "source_serpulo_room_connect_liquid_state_input.random_direction"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "midpoint",
+        "mx",
+        "my",
+        "ops",
+        "returned_early"
+      ],
+      "tests": [
+        "test_c08_serpulo_room_connect_liquid_registration",
+        "test_all_c08_serpulo_room_connect_liquid_input_evidence_is_exact",
+        "test_serpulo_room_connect_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectLiquidProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connectLiquid(Room) state."
+    },
+    "SourcePlanetGeneratorState.source_asteroid_generator_generate_state": {
+      "status": "active",
+      "source_slice": "N2833",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "source_method": "AsteroidGenerator.generate()",
+      "params": [
+        {
+          "name": "planet_id",
+          "type": "int",
+          "schema": "source_asteroid_generator_generate_state_input.planet_id"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_asteroid_generator_generate_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_asteroid_generator_generate_state_input.height"
+        },
+        {
+          "name": "min",
+          "type": "int",
+          "schema": "source_asteroid_generator_generate_state_input.min"
+        },
+        {
+          "name": "max",
+          "type": "int",
+          "schema": "source_asteroid_generator_generate_state_input.max"
+        },
+        {
+          "name": "center_radius",
+          "type": "int",
+          "schema": "source_asteroid_generator_generate_state_input.center_radius"
+        },
+        {
+          "name": "asteroids",
+          "type": "Array",
+          "schema": "source_asteroid_generator_generate_state_input.asteroids"
+        },
+        {
+          "name": "small_asteroids",
+          "type": "Array",
+          "schema": "source_asteroid_generator_generate_state_input.small_asteroids"
+        },
+        {
+          "name": "spawn_side",
+          "type": "int",
+          "schema": "source_asteroid_generator_generate_state_input.spawn_side"
+        },
+        {
+          "name": "sector_planet",
+          "type": "Variant",
+          "schema": "source_asteroid_generator_generate_state_input.sector_planet"
+        },
+        {
+          "name": "waves_result",
+          "type": "Variant",
+          "schema": "source_asteroid_generator_generate_state_input.waves_result"
+        },
+        {
+          "name": "lead_scale",
+          "type": "float",
+          "schema": "source_asteroid_generator_generate_state_input.lead_scale"
+        },
+        {
+          "name": "copper_scale",
+          "type": "float",
+          "schema": "source_asteroid_generator_generate_state_input.copper_scale"
+        },
+        {
+          "name": "thorium_scl",
+          "type": "float",
+          "schema": "source_asteroid_generator_generate_state_input.thorium_scl"
+        },
+        {
+          "name": "graphite_scale",
+          "type": "float",
+          "schema": "source_asteroid_generator_generate_state_input.graphite_scale"
+        },
+        {
+          "name": "beryllium_scale",
+          "type": "float",
+          "schema": "source_asteroid_generator_generate_state_input.beryllium_scale"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "seed",
+        "sx",
+        "sy",
+        "spawn_x",
+        "spawn_y",
+        "planet_background",
+        "drag_multiplier",
+        "border_darkness",
+        "waves",
+        "hide_spawns",
+        "spawns",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof",
+      "rule": "Source-backed AsteroidGenerator.generate() state."
     }
   },
   "policy": {

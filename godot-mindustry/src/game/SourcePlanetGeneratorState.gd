@@ -355,6 +355,42 @@ static func source_asteroid_generator_asteroid_state(ax: int, ay: int, radius: i
 	return {"floor": floor_name, "chance_evaluated": chance_evaluated, "ops": ops, "set_count": ops.size()}
 
 
+# AsteroidGenerator.generate (N2833,
+# AsteroidGenerator.java:50-154): seed from planet
+# id, center/main/small asteroid legs, pass and ore
+# descriptor ops in Java order, spawn overlay from
+# the d8edge corner table, rules assignments.
+static func source_asteroid_generator_generate_state(planet_id: int, width: int, height: int, min: int, max: int, center_radius: int, asteroids: Array, small_asteroids: Array, spawn_side: int, sector_planet: Variant, waves_result: Variant, lead_scale: float, copper_scale: float, thorium_scl: float, graphite_scale: float, beryllium_scale: float) -> Dictionary:
+	var sx: int = width / 2
+	var sy: int = height / 2
+	var ops: Array = [["set_floor_all", "empty"], ["asteroid", sx, sy, center_radius], ["random", min, max]]
+	for a in asteroids:
+		ops.append(["asteroid", a[0], a[1], a[2]])
+	ops.append(["random", min, max])
+	for a in small_asteroids:
+		ops.append(["asteroid", a[0], a[1], a[2]])
+	ops.append(["pass", "ridged_stone"])
+	ops.append(["pass", "walls_inside"])
+	ops.append(["pass", "craters"])
+	ops.append(["decoration", 0.017])
+	ops.append(["ore_around", "ore-lead", "stone-wall", 3, 70.0, 0.6 * lead_scale])
+	ops.append(["ore", "ore-copper", "ferric-stone", 5.0, 0.8 * copper_scale])
+	ops.append(["ore", "ore-thorium", "beryllic-stone", 4.0, 0.9 * thorium_scl])
+	ops.append(["ore", "ore-thorium", "carbon-stone", 4.0, 0.9 * thorium_scl])
+	ops.append(["wall_ore", "carbon-wall", "graphitic-wall", 35.0, 0.57 * graphite_scale])
+	ops.append(["wall_ore", "beryllic-stone-wall", "wall-ore-beryllium", 50.0, 0.62 * beryllium_scale])
+	ops.append(["pass", "titanium"])
+	var edges: Array = [[1, 1], [-1, 1], [-1, -1], [1, -1]]
+	var size_offset: int = width / 2 - 1
+	var spawn_x: int = size_offset * edges[spawn_side][0] + width / 2
+	var spawn_y: int = size_offset * edges[spawn_side][1] + height / 2
+	ops.append(["random", 3])
+	ops.append(["set_overlay", spawn_x, spawn_y, "spawn"])
+	ops.append(["place_launch_loadout", sx, sy])
+	ops.append(["waves_generate", 0.5, false, true, false])
+	var background: Dictionary = {"planet": sector_planet, "zoom": 1.0, "cam_pos": Vector3(1.2388899, 1.6047299, 2.4758825)}
+	return {"seed": planet_id, "sx": sx, "sy": sy, "spawn_x": spawn_x, "spawn_y": spawn_y, "planet_background": background, "drag_multiplier": 0.7, "border_darkness": false, "waves": true, "hide_spawns": false, "spawns": waves_result, "ops": ops}
+
 # AsteroidGenerator.getSectorSize(Sector) (N2594, AsteroidGenerator.java:157-159):
 #     public int getSectorSize(Sector sector){
 #         return 500;
@@ -620,6 +656,64 @@ static func source_serpulo_planet_generator_get_height_state(raw_height: float, 
 	var height: float = NAN if is_nan(raw_height) or is_nan(water) else maxf(raw_height, water)
 	return {"height": height}
 
+# SerpuloPlanetGenerator.getEmissiveColor (N2833,
+# SerpuloPlanetGenerator.java:141-179): sector scan
+# enemy-uncaptured vs else-if base, light scale cap
+# then pow5-out only below 1, near/far metal legs,
+# capture leg only when the first leg fails; noise
+# values precomputed, out color unchanged on none.
+static func _serpulo_emissive_mix(base: Color, mul_factor: float, target: Color, lerp_t: float) -> Color:
+	var r: float = clampf(base.r * mul_factor, 0.0, 1.0)
+	var g: float = clampf(base.g * mul_factor, 0.0, 1.0)
+	var b: float = clampf(base.b * mul_factor, 0.0, 1.0)
+	return Color(r + (target.r - r) * lerp_t, g + (target.g - g) * lerp_t, b + (target.b - b) * lerp_t, base.a + (target.a - base.a) * lerp_t)
+
+static func source_serpulo_get_emissive_color_state(position: Vector3, seed: int, sectors: Array, crux_color: Color, sharded_color: Color, out_color: Color, near_noise: float, far_noise: float, capture_noise: float, mul_noise: float, lerp_noise: float) -> Dictionary:
+	var base_pos := Vector3(0.9341721, 0.0, 0.3568221)
+	var dst: float = 999.0
+	var capture_dst: float = 999.0
+	var light_scl: float = 0.0
+	for sector in sectors:
+		if sector.get("has_enemy_base", false) and not sector.get("is_captured", false):
+			var offset: float = float(sector.get("difficulty", 0.0)) / 10.0 * 0.03 - 0.03 if sector.get("preset_present", false) else 0.0
+			dst = minf(dst, position.distance_to(sector.get("tile_v")) - offset)
+		elif sector.get("has_base", false):
+			var cdst: float = position.distance_to(sector.get("tile_v"))
+			if cdst < capture_dst:
+				capture_dst = cdst
+				light_scl = float(sector.get("light_coverage", 0.0))
+	light_scl = minf(light_scl / 50000.0, 1.3)
+	if light_scl < 1.0:
+		light_scl = 1.0 - pow(1.0 - light_scl, 5.0)
+	var base_dst: float = position.distance_to(base_pos)
+	var near_base: bool = base_dst < 0.3
+	var ops: Array = []
+	var branch: String = "none"
+	var result: Color = out_color
+	var capture_checked: bool = false
+	var first_leg: bool
+	if near_base:
+		ops.append(["simplex_noise3d", seed + 1, 3, 0.4, 5.5, position.x, position.y + 200.0, position.z])
+		var freq_leg: float = 1.0 if fmod(base_dst, 0.05) < 0.025 else 0.0
+		first_leg = dst * 0.25 + near_noise * 0.08 + freq_leg * 0.07 < 0.08
+	else:
+		ops.append(["simplex_noise3d", seed, 3, 0.4, 9.0, position.x, position.y + 370.0, position.z])
+		first_leg = dst * 0.25 + far_noise * 0.06 < 0.045
+	if first_leg:
+		branch = "crux"
+		ops.append(["simplex_noise3d", seed, 1, 1, 9.0, position.x, position.y + 99.0, position.z])
+		ops.append(["simplex_noise3d", seed, 1, 1, 9.0, position.x, position.y + 999.0, position.z])
+		result = _serpulo_emissive_mix(crux_color, 0.8 + mul_noise * 0.4, sharded_color, 0.2 * lerp_noise)
+	else:
+		capture_checked = true
+		ops.append(["simplex_noise3d", seed, 3, 0.4, 9.0, position.x, position.y + 600.0, position.z])
+		if capture_dst * 0.25 + capture_noise * 0.07 < 0.05 * light_scl:
+			branch = "sharded"
+			ops.append(["simplex_noise3d", seed, 1, 1, 9.0, position.x, position.y + 99.0, position.z])
+			ops.append(["simplex_noise3d", seed, 1, 1, 9.0, position.x, position.y + 999.0, position.z])
+			result = _serpulo_emissive_mix(sharded_color, 0.7 + mul_noise * 0.4, crux_color, 0.3 * lerp_noise)
+	return {"out_color": result, "branch": branch, "dst": dst, "capture_dst": capture_dst, "light_scl": light_scl, "near_base": near_base, "capture_checked": capture_checked, "ops": ops}
+
 # SerpuloPlanetGenerator.genTile (N2805,
 # SerpuloPlanetGenerator.java:182-190): floor
 # from getBlock visualOnly false, dark panel
@@ -681,6 +775,82 @@ static func source_serpulo_planet_generator_noise_state(seed: int, x: float, y: 
 	var value: float = PackedFloat32Array([noise_result * PackedFloat32Array([mag])[0]])[0]
 	return {"value": value, "ops": [["project", x, y], ["simplex_noise3d", seed, octaves, falloff, 1.0 / scl, projected.x * 5.0, projected.y * 5.0, projected.z * 5.0]]}
 
+
+# SerpuloPlanetGenerator.Room methods (N2833,
+# SerpuloPlanetGenerator.java:256-325, local class
+# inside generate): pathfind/brush and join legs as
+# descriptor ops, random/noise values precomputed.
+static func source_serpulo_room_join_state(x1: int, y1: int, x2: int, y2: int, nscl_rand: float, stroke: int, path: Array) -> Dictionary:
+	var nscl: float = PackedFloat32Array([nscl_rand * 6.0])[0]
+	var heuristic: Dictionary = {"solid_cost": 50.0, "open_cost": 0.0, "octaves": 2, "falloff": 0.4, "noise_scl": 1.0 / nscl, "noise_mag": 500.0}
+	return {"nscl": nscl, "stroke": stroke, "heuristic": heuristic, "ops": [["random", 100.0, 140.0], ["random", 3, 9], ["pathfind", x1, y1, x2, y2, nscl, "manhattan"], ["brush", path, stroke]]}
+
+static func _serpulo_room_midpoint(room: Dictionary, to: Dictionary, width: int, height: int, offset: Vector2) -> Vector2:
+	var midpoint := Vector2((float(to.get("x")) + float(room.get("x"))) * 0.5, (float(to.get("y")) + float(room.get("y"))) * 0.5)
+	midpoint += offset
+	midpoint -= Vector2(width / 2.0, height / 2.0)
+	var limit_len: float = width / 2.0 / sqrt(3.0)
+	if midpoint.length() > limit_len:
+		midpoint = midpoint.normalized() * limit_len
+	midpoint += Vector2(width / 2.0, height / 2.0)
+	return midpoint
+
+static func source_serpulo_room_connect_state(room: Dictionary, to: Dictionary, connected_ids: Array, indirect_paths: bool, width: int, height: int, chance_result: bool, random_direction: Vector2) -> Dictionary:
+	var connected: Array = connected_ids.duplicate()
+	var added: bool = not connected.has(to.get("id"))
+	if added:
+		connected.append(to.get("id"))
+	if not added or to.get("id") == room.get("id"):
+		return {"connected_ids": connected, "midpoint": Vector2.ZERO, "mx": 0, "my": 0, "ops": [], "returned_early": true}
+	var raw_mid := Vector2((float(to.get("x")) + float(room.get("x"))) * 0.5, (float(to.get("y")) + float(room.get("y"))) * 0.5)
+	var self_pos := Vector2(float(room.get("x")), float(room.get("y")))
+	var offset: Vector2
+	if indirect_paths:
+		var ang: float = rad_to_deg(atan2(float(room.get("y")) - float(to.get("y")), float(room.get("x")) - float(to.get("x"))))
+		if ang < 0.0:
+			ang += 360.0
+		ang += 90.0 * (1.0 if chance_result else -1.0)
+		offset = Vector2(1, 0).rotated(deg_to_rad(ang)) * (raw_mid.distance_to(self_pos) * 2.0)
+	else:
+		offset = random_direction * raw_mid.distance_to(self_pos)
+	var midpoint: Vector2 = _serpulo_room_midpoint(room, to, width, height, offset)
+	var mx: int = int(midpoint.x)
+	var my: int = int(midpoint.y)
+	return {"connected_ids": connected, "midpoint": midpoint, "mx": mx, "my": my, "ops": [["next_float"], ["join", room.get("x"), room.get("y"), mx, my], ["join", mx, my, to.get("x"), to.get("y")]], "returned_early": false}
+
+static func source_serpulo_room_join_liquid_state(x1: int, y1: int, x2: int, y2: int, nscl_rand: float, rad: int, path: Array, width: int, height: int, cells: Dictionary) -> Dictionary:
+	var nscl: float = PackedFloat32Array([nscl_rand * 6.0])[0]
+	var avoid: int = 2 + rad
+	var heuristic: Dictionary = {"solid_or_dry_cost": 70.0, "open_cost": 0.0, "octaves": 2, "falloff": 0.4, "noise_scl": 1.0 / nscl, "noise_mag": 500.0}
+	var ops: Array = [["random", 100.0, 140.0], ["random", 7, 11], ["pathfind", x1, y1, x2, y2, nscl, "manhattan"]]
+	var skipped: int = 0
+	for t in path:
+		var tx: int = int(t.get("x"))
+		var ty: int = int(t.get("y"))
+		if (tx - x2) * (tx - x2) + (ty - y2) * (ty - y2) <= avoid * avoid:
+			skipped += 1
+			continue
+		for dx in range(-rad, rad + 1):
+			for dy in range(-rad, rad + 1):
+				var wx: int = tx + dx
+				var wy: int = ty + dy
+				if wx >= 0 and wy >= 0 and wx < width and wy < height and dx * dx + dy * dy < rad * rad:
+					ops.append(["set_block", wx, wy, "air"])
+					var cell: Dictionary = cells.get("%d,%d" % [wx, wy], {})
+					if dx * dx + dy * dy < (rad - 1) * (rad - 1) and not cell.get("is_liquid", false):
+						var floor_name: String = cell.get("floor", "")
+						ops.append(["set_floor", wx, wy, "sand-water" if floor_name == "sand" or floor_name == "salt" else "darksand-tainted-water"])
+	return {"nscl": nscl, "rad": rad, "avoid": avoid, "heuristic": heuristic, "ops": ops, "skipped": skipped}
+
+static func source_serpulo_room_connect_liquid_state(room: Dictionary, to: Dictionary, width: int, height: int, random_direction: Vector2) -> Dictionary:
+	if to.get("id") == room.get("id"):
+		return {"midpoint": Vector2.ZERO, "mx": 0, "my": 0, "ops": [], "returned_early": true}
+	var raw_mid := Vector2((float(to.get("x")) + float(room.get("x"))) * 0.5, (float(to.get("y")) + float(room.get("y"))) * 0.5)
+	var offset: Vector2 = random_direction * raw_mid.distance_to(Vector2(float(room.get("x")), float(room.get("y"))))
+	var midpoint: Vector2 = _serpulo_room_midpoint(room, to, width, height, offset)
+	var mx: int = int(midpoint.x)
+	var my: int = int(midpoint.y)
+	return {"midpoint": midpoint, "mx": mx, "my": my, "ops": [["next_float"], ["join_liquid", room.get("x"), room.get("y"), mx, my], ["join_liquid", mx, my, to.get("x"), to.get("y")]], "returned_early": false}
 
 # TantrosPlanetGenerator.getHeight(Vec3) (N2594, TantrosPlanetGenerator.java:28-30):
 #     public float getHeight(Vec3 position){

@@ -339529,6 +339529,1574 @@
         "test_reference_graph_and_actual_c08_base_generator_try_place_cons"
       ],
       "runtime_proof": "/root/C08BaseGeneratorTryPlaceConsProof"
+    },
+    "source_serpulo_get_emissive_color_state_input.position": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state",
+      "godot_symbol": "source_serpulo_get_emissive_color_state_input.position",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "java_expr": "    public void getEmissiveColor(Vec3 position, Color out){",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) field position.",
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof"
+    },
+    "source_serpulo_get_emissive_color_state_input.seed": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state",
+      "godot_symbol": "source_serpulo_get_emissive_color_state_input.seed",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "java_expr": "            dst*metalDstScl + Simplex.noise3d(seed + 1, 3, 0.4, 5.5f, position.x, position.y + 200f, position.z)*0.08f + ((basePos.dst(position) + 0.00f) % freq < freq/2f ? 1f : 0f) * 0.07f < 0.08f/* || dst <= 0.0001f*/ :",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) field seed.",
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof"
+    },
+    "source_serpulo_get_emissive_color_state_input.sectors": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state",
+      "godot_symbol": "source_serpulo_get_emissive_color_state_input.sectors",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "java_expr": "        Object[] sectors = Planets.serpulo.sectors.items;",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) field sectors.",
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof"
+    },
+    "source_serpulo_get_emissive_color_state_input.crux_color": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state",
+      "godot_symbol": "source_serpulo_get_emissive_color_state_input.crux_color",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "java_expr": "            out.set(Team.crux.color)",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) field crux_color.",
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof"
+    },
+    "source_serpulo_get_emissive_color_state_input.sharded_color": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state",
+      "godot_symbol": "source_serpulo_get_emissive_color_state_input.sharded_color",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "java_expr": "            out.set(Team.sharded.color).mul(0.7f + Simplex.noise3d(seed, 1, 1, 9f, position.x, position.y + 99f, position.z) * 0.4f)",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) field sharded_color.",
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof"
+    },
+    "source_serpulo_get_emissive_color_state_input.out_color": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state",
+      "godot_symbol": "source_serpulo_get_emissive_color_state_input.out_color",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "java_expr": "    public void getEmissiveColor(Vec3 position, Color out){",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) field out_color.",
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof"
+    },
+    "source_serpulo_get_emissive_color_state_input.near_noise": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state",
+      "godot_symbol": "source_serpulo_get_emissive_color_state_input.near_noise",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "java_expr": "            dst*metalDstScl + Simplex.noise3d(seed + 1, 3, 0.4, 5.5f, position.x, position.y + 200f, position.z)*0.08f + ((basePos.dst(position) + 0.00f) % freq < freq/2f ? 1f : 0f) * 0.07f < 0.08f/* || dst <= 0.0001f*/ :",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) field near_noise.",
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof"
+    },
+    "source_serpulo_get_emissive_color_state_input.far_noise": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state",
+      "godot_symbol": "source_serpulo_get_emissive_color_state_input.far_noise",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "java_expr": "            dst*metalDstScl + Simplex.noise3d(seed, 3, 0.4, 9f, position.x, position.y + 370f, position.z)*0.06f < 0.045){",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) field far_noise.",
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof"
+    },
+    "source_serpulo_get_emissive_color_state_input.capture_noise": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state",
+      "godot_symbol": "source_serpulo_get_emissive_color_state_input.capture_noise",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "java_expr": "        }else if(captureDst*metalDstScl + Simplex.noise3d(seed, 3, 0.4, 9f, position.x, position.y + 600f, position.z)*0.07f < 0.05 * lightScl){",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) field capture_noise.",
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof"
+    },
+    "source_serpulo_get_emissive_color_state_input.mul_noise": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state",
+      "godot_symbol": "source_serpulo_get_emissive_color_state_input.mul_noise",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "java_expr": "                .mul(0.8f + Simplex.noise3d(seed, 1, 1, 9f, position.x, position.y + 99f, position.z) * 0.4f)",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) field mul_noise.",
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof"
+    },
+    "source_serpulo_get_emissive_color_state_input.lerp_noise": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state",
+      "godot_symbol": "source_serpulo_get_emissive_color_state_input.lerp_noise",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "java_expr": "                .lerp(Team.sharded.color, 0.2f*Simplex.noise3d(seed, 1, 1, 9f, position.x, position.y + 999f, position.z)).toFloatBits();",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) field lerp_noise.",
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof"
+    },
+    "source_serpulo_get_emissive_color_state_result.out_color": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state",
+      "godot_symbol": "source_serpulo_get_emissive_color_state_result.out_color",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "java_expr": "            out.set(Team.crux.color)",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) field out_color.",
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof"
+    },
+    "source_serpulo_get_emissive_color_state_result.branch": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state",
+      "godot_symbol": "source_serpulo_get_emissive_color_state_result.branch",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "java_expr": "            out.set(Team.crux.color)",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) field branch.",
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof"
+    },
+    "source_serpulo_get_emissive_color_state_result.dst": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state",
+      "godot_symbol": "source_serpulo_get_emissive_color_state_result.dst",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "java_expr": "        float dst = 999f, captureDst = 999f, lightScl = 0f;",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) field dst.",
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof"
+    },
+    "source_serpulo_get_emissive_color_state_result.capture_dst": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state",
+      "godot_symbol": "source_serpulo_get_emissive_color_state_result.capture_dst",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "java_expr": "        float dst = 999f, captureDst = 999f, lightScl = 0f;",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) field capture_dst.",
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof"
+    },
+    "source_serpulo_get_emissive_color_state_result.light_scl": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state",
+      "godot_symbol": "source_serpulo_get_emissive_color_state_result.light_scl",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "java_expr": "        lightScl = Math.min(lightScl / 50000f, 1.3f);",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) field light_scl.",
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof"
+    },
+    "source_serpulo_get_emissive_color_state_result.near_base": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state",
+      "godot_symbol": "source_serpulo_get_emissive_color_state_result.near_base",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "java_expr": "        if(position.dst(basePos) < 0.3f ?",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) field near_base.",
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof"
+    },
+    "source_serpulo_get_emissive_color_state_result.capture_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state",
+      "godot_symbol": "source_serpulo_get_emissive_color_state_result.capture_checked",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "java_expr": "        }else if(captureDst*metalDstScl + Simplex.noise3d(seed, 3, 0.4, 9f, position.x, position.y + 600f, position.z)*0.07f < 0.05 * lightScl){",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) field capture_checked.",
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof"
+    },
+    "source_serpulo_get_emissive_color_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_get_emissive_color_state",
+      "godot_symbol": "source_serpulo_get_emissive_color_state_result.ops",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color)",
+      "java_expr": "            out.set(Team.crux.color)",
+      "rule": "Source-backed SerpuloPlanetGenerator.getEmissiveColor(Vec3, Color) field ops.",
+      "tests": [
+        "test_c08_serpulo_get_emissive_color_registration",
+        "test_all_c08_serpulo_get_emissive_color_input_evidence_is_exact",
+        "test_serpulo_get_emissive_color_state",
+        "test_reference_graph_and_actual_c08_serpulo_get_emissive_color"
+      ],
+      "runtime_proof": "/root/C08SerpuloGetEmissiveColorProof"
+    },
+    "source_serpulo_room_join_state_input.x1": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_state",
+      "godot_symbol": "source_serpulo_room_join_state_input.x1",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.join(int, int, int, int)",
+      "java_expr": "            void join(int x1, int y1, int x2, int y2){",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.join(int, int, int, int) field x1.",
+      "tests": [
+        "test_c08_serpulo_room_join_registration",
+        "test_all_c08_serpulo_room_join_input_evidence_is_exact",
+        "test_serpulo_room_join_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinProof"
+    },
+    "source_serpulo_room_join_state_input.y1": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_state",
+      "godot_symbol": "source_serpulo_room_join_state_input.y1",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.join(int, int, int, int)",
+      "java_expr": "            void join(int x1, int y1, int x2, int y2){",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.join(int, int, int, int) field y1.",
+      "tests": [
+        "test_c08_serpulo_room_join_registration",
+        "test_all_c08_serpulo_room_join_input_evidence_is_exact",
+        "test_serpulo_room_join_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinProof"
+    },
+    "source_serpulo_room_join_state_input.x2": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_state",
+      "godot_symbol": "source_serpulo_room_join_state_input.x2",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.join(int, int, int, int)",
+      "java_expr": "            void join(int x1, int y1, int x2, int y2){",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.join(int, int, int, int) field x2.",
+      "tests": [
+        "test_c08_serpulo_room_join_registration",
+        "test_all_c08_serpulo_room_join_input_evidence_is_exact",
+        "test_serpulo_room_join_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinProof"
+    },
+    "source_serpulo_room_join_state_input.y2": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_state",
+      "godot_symbol": "source_serpulo_room_join_state_input.y2",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.join(int, int, int, int)",
+      "java_expr": "            void join(int x1, int y1, int x2, int y2){",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.join(int, int, int, int) field y2.",
+      "tests": [
+        "test_c08_serpulo_room_join_registration",
+        "test_all_c08_serpulo_room_join_input_evidence_is_exact",
+        "test_serpulo_room_join_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinProof"
+    },
+    "source_serpulo_room_join_state_input.nscl_rand": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_state",
+      "godot_symbol": "source_serpulo_room_join_state_input.nscl_rand",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.join(int, int, int, int)",
+      "java_expr": "                float nscl = rand.random(100f, 140f) * 6f;",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.join(int, int, int, int) field nscl_rand.",
+      "tests": [
+        "test_c08_serpulo_room_join_registration",
+        "test_all_c08_serpulo_room_join_input_evidence_is_exact",
+        "test_serpulo_room_join_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinProof"
+    },
+    "source_serpulo_room_join_state_input.stroke": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_state",
+      "godot_symbol": "source_serpulo_room_join_state_input.stroke",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.join(int, int, int, int)",
+      "java_expr": "                int stroke = rand.random(3, 9);",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.join(int, int, int, int) field stroke.",
+      "tests": [
+        "test_c08_serpulo_room_join_registration",
+        "test_all_c08_serpulo_room_join_input_evidence_is_exact",
+        "test_serpulo_room_join_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinProof"
+    },
+    "source_serpulo_room_join_state_input.path": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_state",
+      "godot_symbol": "source_serpulo_room_join_state_input.path",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.join(int, int, int, int)",
+      "java_expr": "                brush(pathfind(x1, y1, x2, y2, tile -> (tile.solid() ? 50f : 0f) + noise(tile.x, tile.y, 2, 0.4f, 1f / nscl) * 500, Astar.manhattan), stroke);",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.join(int, int, int, int) field path.",
+      "tests": [
+        "test_c08_serpulo_room_join_registration",
+        "test_all_c08_serpulo_room_join_input_evidence_is_exact",
+        "test_serpulo_room_join_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinProof"
+    },
+    "source_serpulo_room_join_state_result.nscl": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_state",
+      "godot_symbol": "source_serpulo_room_join_state_result.nscl",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.join(int, int, int, int)",
+      "java_expr": "                float nscl = rand.random(100f, 140f) * 6f;",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.join(int, int, int, int) field nscl.",
+      "tests": [
+        "test_c08_serpulo_room_join_registration",
+        "test_all_c08_serpulo_room_join_input_evidence_is_exact",
+        "test_serpulo_room_join_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinProof"
+    },
+    "source_serpulo_room_join_state_result.stroke": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_state",
+      "godot_symbol": "source_serpulo_room_join_state_result.stroke",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.join(int, int, int, int)",
+      "java_expr": "                int stroke = rand.random(3, 9);",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.join(int, int, int, int) field stroke.",
+      "tests": [
+        "test_c08_serpulo_room_join_registration",
+        "test_all_c08_serpulo_room_join_input_evidence_is_exact",
+        "test_serpulo_room_join_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinProof"
+    },
+    "source_serpulo_room_join_state_result.heuristic": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_state",
+      "godot_symbol": "source_serpulo_room_join_state_result.heuristic",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.join(int, int, int, int)",
+      "java_expr": "                brush(pathfind(x1, y1, x2, y2, tile -> (tile.solid() ? 50f : 0f) + noise(tile.x, tile.y, 2, 0.4f, 1f / nscl) * 500, Astar.manhattan), stroke);",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.join(int, int, int, int) field heuristic.",
+      "tests": [
+        "test_c08_serpulo_room_join_registration",
+        "test_all_c08_serpulo_room_join_input_evidence_is_exact",
+        "test_serpulo_room_join_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinProof"
+    },
+    "source_serpulo_room_join_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_state",
+      "godot_symbol": "source_serpulo_room_join_state_result.ops",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.join(int, int, int, int)",
+      "java_expr": "                brush(pathfind(x1, y1, x2, y2, tile -> (tile.solid() ? 50f : 0f) + noise(tile.x, tile.y, 2, 0.4f, 1f / nscl) * 500, Astar.manhattan), stroke);",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.join(int, int, int, int) field ops.",
+      "tests": [
+        "test_c08_serpulo_room_join_registration",
+        "test_all_c08_serpulo_room_join_input_evidence_is_exact",
+        "test_serpulo_room_join_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinProof"
+    },
+    "source_serpulo_room_connect_state_input.room": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_state",
+      "godot_symbol": "source_serpulo_room_connect_state_input.room",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connect(Room)",
+      "java_expr": "            void connect(Room to){",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connect(Room) field room.",
+      "tests": [
+        "test_c08_serpulo_room_connect_registration",
+        "test_all_c08_serpulo_room_connect_input_evidence_is_exact",
+        "test_serpulo_room_connect_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectProof"
+    },
+    "source_serpulo_room_connect_state_input.to": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_state",
+      "godot_symbol": "source_serpulo_room_connect_state_input.to",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connect(Room)",
+      "java_expr": "            void connect(Room to){",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connect(Room) field to.",
+      "tests": [
+        "test_c08_serpulo_room_connect_registration",
+        "test_all_c08_serpulo_room_connect_input_evidence_is_exact",
+        "test_serpulo_room_connect_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectProof"
+    },
+    "source_serpulo_room_connect_state_input.connected_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_state",
+      "godot_symbol": "source_serpulo_room_connect_state_input.connected_ids",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connect(Room)",
+      "java_expr": "                if(!connected.add(to) || to == this) return;",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connect(Room) field connected_ids.",
+      "tests": [
+        "test_c08_serpulo_room_connect_registration",
+        "test_all_c08_serpulo_room_connect_input_evidence_is_exact",
+        "test_serpulo_room_connect_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectProof"
+    },
+    "source_serpulo_room_connect_state_input.indirect_paths": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_state",
+      "godot_symbol": "source_serpulo_room_connect_state_input.indirect_paths",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connect(Room)",
+      "java_expr": "                if(indirectPaths){",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connect(Room) field indirect_paths.",
+      "tests": [
+        "test_c08_serpulo_room_connect_registration",
+        "test_all_c08_serpulo_room_connect_input_evidence_is_exact",
+        "test_serpulo_room_connect_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectProof"
+    },
+    "source_serpulo_room_connect_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_state",
+      "godot_symbol": "source_serpulo_room_connect_state_input.width",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connect(Room)",
+      "java_expr": "                midpoint.sub(width/2f, height/2f).limit(width / 2f / Mathf.sqrt3).add(width/2f, height/2f);",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connect(Room) field width.",
+      "tests": [
+        "test_c08_serpulo_room_connect_registration",
+        "test_all_c08_serpulo_room_connect_input_evidence_is_exact",
+        "test_serpulo_room_connect_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectProof"
+    },
+    "source_serpulo_room_connect_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_state",
+      "godot_symbol": "source_serpulo_room_connect_state_input.height",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connect(Room)",
+      "java_expr": "                midpoint.sub(width/2f, height/2f).limit(width / 2f / Mathf.sqrt3).add(width/2f, height/2f);",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connect(Room) field height.",
+      "tests": [
+        "test_c08_serpulo_room_connect_registration",
+        "test_all_c08_serpulo_room_connect_input_evidence_is_exact",
+        "test_serpulo_room_connect_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectProof"
+    },
+    "source_serpulo_room_connect_state_input.chance_result": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_state",
+      "godot_symbol": "source_serpulo_room_connect_state_input.chance_result",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connect(Room)",
+      "java_expr": "                    midpoint.add(Tmp.v2.set(1, 0f).setAngle(Angles.angle(to.x, to.y, x, y) + 90f * (rand.chance(0.5) ? 1f : -1f)).scl(Tmp.v1.dst(x, y) * 2f));",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connect(Room) field chance_result.",
+      "tests": [
+        "test_c08_serpulo_room_connect_registration",
+        "test_all_c08_serpulo_room_connect_input_evidence_is_exact",
+        "test_serpulo_room_connect_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectProof"
+    },
+    "source_serpulo_room_connect_state_input.random_direction": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_state",
+      "godot_symbol": "source_serpulo_room_connect_state_input.random_direction",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connect(Room)",
+      "java_expr": "                    midpoint.add(Tmp.v2.setToRandomDirection(rand).scl(Tmp.v1.dst(x, y)));",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connect(Room) field random_direction.",
+      "tests": [
+        "test_c08_serpulo_room_connect_registration",
+        "test_all_c08_serpulo_room_connect_input_evidence_is_exact",
+        "test_serpulo_room_connect_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectProof"
+    },
+    "source_serpulo_room_connect_state_result.connected_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_state",
+      "godot_symbol": "source_serpulo_room_connect_state_result.connected_ids",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connect(Room)",
+      "java_expr": "                if(!connected.add(to) || to == this) return;",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connect(Room) field connected_ids.",
+      "tests": [
+        "test_c08_serpulo_room_connect_registration",
+        "test_all_c08_serpulo_room_connect_input_evidence_is_exact",
+        "test_serpulo_room_connect_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectProof"
+    },
+    "source_serpulo_room_connect_state_result.midpoint": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_state",
+      "godot_symbol": "source_serpulo_room_connect_state_result.midpoint",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connect(Room)",
+      "java_expr": "                Vec2 midpoint = Tmp.v1.set(to.x, to.y).add(x, y).scl(0.5f);",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connect(Room) field midpoint.",
+      "tests": [
+        "test_c08_serpulo_room_connect_registration",
+        "test_all_c08_serpulo_room_connect_input_evidence_is_exact",
+        "test_serpulo_room_connect_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectProof"
+    },
+    "source_serpulo_room_connect_state_result.mx": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_state",
+      "godot_symbol": "source_serpulo_room_connect_state_result.mx",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connect(Room)",
+      "java_expr": "                int mx = (int)midpoint.x, my = (int)midpoint.y;",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connect(Room) field mx.",
+      "tests": [
+        "test_c08_serpulo_room_connect_registration",
+        "test_all_c08_serpulo_room_connect_input_evidence_is_exact",
+        "test_serpulo_room_connect_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectProof"
+    },
+    "source_serpulo_room_connect_state_result.my": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_state",
+      "godot_symbol": "source_serpulo_room_connect_state_result.my",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connect(Room)",
+      "java_expr": "                int mx = (int)midpoint.x, my = (int)midpoint.y;",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connect(Room) field my.",
+      "tests": [
+        "test_c08_serpulo_room_connect_registration",
+        "test_all_c08_serpulo_room_connect_input_evidence_is_exact",
+        "test_serpulo_room_connect_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectProof"
+    },
+    "source_serpulo_room_connect_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_state",
+      "godot_symbol": "source_serpulo_room_connect_state_result.ops",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connect(Room)",
+      "java_expr": "                join(x, y, mx, my);",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connect(Room) field ops.",
+      "tests": [
+        "test_c08_serpulo_room_connect_registration",
+        "test_all_c08_serpulo_room_connect_input_evidence_is_exact",
+        "test_serpulo_room_connect_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectProof"
+    },
+    "source_serpulo_room_connect_state_result.returned_early": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_state",
+      "godot_symbol": "source_serpulo_room_connect_state_result.returned_early",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connect(Room)",
+      "java_expr": "                if(!connected.add(to) || to == this) return;",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connect(Room) field returned_early.",
+      "tests": [
+        "test_c08_serpulo_room_connect_registration",
+        "test_all_c08_serpulo_room_connect_input_evidence_is_exact",
+        "test_serpulo_room_connect_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectProof"
+    },
+    "source_serpulo_room_join_liquid_state_input.x1": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_liquid_state",
+      "godot_symbol": "source_serpulo_room_join_liquid_state_input.x1",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int)",
+      "java_expr": "            void joinLiquid(int x1, int y1, int x2, int y2){",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int) field x1.",
+      "tests": [
+        "test_c08_serpulo_room_join_liquid_registration",
+        "test_all_c08_serpulo_room_join_liquid_input_evidence_is_exact",
+        "test_serpulo_room_join_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinLiquidProof"
+    },
+    "source_serpulo_room_join_liquid_state_input.y1": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_liquid_state",
+      "godot_symbol": "source_serpulo_room_join_liquid_state_input.y1",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int)",
+      "java_expr": "            void joinLiquid(int x1, int y1, int x2, int y2){",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int) field y1.",
+      "tests": [
+        "test_c08_serpulo_room_join_liquid_registration",
+        "test_all_c08_serpulo_room_join_liquid_input_evidence_is_exact",
+        "test_serpulo_room_join_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinLiquidProof"
+    },
+    "source_serpulo_room_join_liquid_state_input.x2": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_liquid_state",
+      "godot_symbol": "source_serpulo_room_join_liquid_state_input.x2",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int)",
+      "java_expr": "            void joinLiquid(int x1, int y1, int x2, int y2){",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int) field x2.",
+      "tests": [
+        "test_c08_serpulo_room_join_liquid_registration",
+        "test_all_c08_serpulo_room_join_liquid_input_evidence_is_exact",
+        "test_serpulo_room_join_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinLiquidProof"
+    },
+    "source_serpulo_room_join_liquid_state_input.y2": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_liquid_state",
+      "godot_symbol": "source_serpulo_room_join_liquid_state_input.y2",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int)",
+      "java_expr": "            void joinLiquid(int x1, int y1, int x2, int y2){",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int) field y2.",
+      "tests": [
+        "test_c08_serpulo_room_join_liquid_registration",
+        "test_all_c08_serpulo_room_join_liquid_input_evidence_is_exact",
+        "test_serpulo_room_join_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinLiquidProof"
+    },
+    "source_serpulo_room_join_liquid_state_input.nscl_rand": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_liquid_state",
+      "godot_symbol": "source_serpulo_room_join_liquid_state_input.nscl_rand",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int)",
+      "java_expr": "                float nscl = rand.random(100f, 140f) * 6f;",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int) field nscl_rand.",
+      "tests": [
+        "test_c08_serpulo_room_join_liquid_registration",
+        "test_all_c08_serpulo_room_join_liquid_input_evidence_is_exact",
+        "test_serpulo_room_join_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinLiquidProof"
+    },
+    "source_serpulo_room_join_liquid_state_input.rad": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_liquid_state",
+      "godot_symbol": "source_serpulo_room_join_liquid_state_input.rad",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int)",
+      "java_expr": "                int rad = rand.random(7, 11);",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int) field rad.",
+      "tests": [
+        "test_c08_serpulo_room_join_liquid_registration",
+        "test_all_c08_serpulo_room_join_liquid_input_evidence_is_exact",
+        "test_serpulo_room_join_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinLiquidProof"
+    },
+    "source_serpulo_room_join_liquid_state_input.path": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_liquid_state",
+      "godot_symbol": "source_serpulo_room_join_liquid_state_input.path",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int)",
+      "java_expr": "                var path = pathfind(x1, y1, x2, y2, tile -> (tile.solid() || !tile.floor().isLiquid ? 70f : 0f) + noise(tile.x, tile.y, 2, 0.4f, 1f / nscl) * 500, Astar.manhattan);",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int) field path.",
+      "tests": [
+        "test_c08_serpulo_room_join_liquid_registration",
+        "test_all_c08_serpulo_room_join_liquid_input_evidence_is_exact",
+        "test_serpulo_room_join_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinLiquidProof"
+    },
+    "source_serpulo_room_join_liquid_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_liquid_state",
+      "godot_symbol": "source_serpulo_room_join_liquid_state_input.width",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int)",
+      "java_expr": "                            if(Structs.inBounds(wx, wy, width, height) && Mathf.within(x, y, rad)){",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int) field width.",
+      "tests": [
+        "test_c08_serpulo_room_join_liquid_registration",
+        "test_all_c08_serpulo_room_join_liquid_input_evidence_is_exact",
+        "test_serpulo_room_join_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinLiquidProof"
+    },
+    "source_serpulo_room_join_liquid_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_liquid_state",
+      "godot_symbol": "source_serpulo_room_join_liquid_state_input.height",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int)",
+      "java_expr": "                            if(Structs.inBounds(wx, wy, width, height) && Mathf.within(x, y, rad)){",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int) field height.",
+      "tests": [
+        "test_c08_serpulo_room_join_liquid_registration",
+        "test_all_c08_serpulo_room_join_liquid_input_evidence_is_exact",
+        "test_serpulo_room_join_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinLiquidProof"
+    },
+    "source_serpulo_room_join_liquid_state_input.cells": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_liquid_state",
+      "godot_symbol": "source_serpulo_room_join_liquid_state_input.cells",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int)",
+      "java_expr": "                                if(Mathf.within(x, y, rad - 1) && !other.floor().isLiquid){",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int) field cells.",
+      "tests": [
+        "test_c08_serpulo_room_join_liquid_registration",
+        "test_all_c08_serpulo_room_join_liquid_input_evidence_is_exact",
+        "test_serpulo_room_join_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinLiquidProof"
+    },
+    "source_serpulo_room_join_liquid_state_result.nscl": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_liquid_state",
+      "godot_symbol": "source_serpulo_room_join_liquid_state_result.nscl",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int)",
+      "java_expr": "                float nscl = rand.random(100f, 140f) * 6f;",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int) field nscl.",
+      "tests": [
+        "test_c08_serpulo_room_join_liquid_registration",
+        "test_all_c08_serpulo_room_join_liquid_input_evidence_is_exact",
+        "test_serpulo_room_join_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinLiquidProof"
+    },
+    "source_serpulo_room_join_liquid_state_result.rad": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_liquid_state",
+      "godot_symbol": "source_serpulo_room_join_liquid_state_result.rad",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int)",
+      "java_expr": "                int rad = rand.random(7, 11);",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int) field rad.",
+      "tests": [
+        "test_c08_serpulo_room_join_liquid_registration",
+        "test_all_c08_serpulo_room_join_liquid_input_evidence_is_exact",
+        "test_serpulo_room_join_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinLiquidProof"
+    },
+    "source_serpulo_room_join_liquid_state_result.avoid": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_liquid_state",
+      "godot_symbol": "source_serpulo_room_join_liquid_state_result.avoid",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int)",
+      "java_expr": "                int avoid = 2 + rad;",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int) field avoid.",
+      "tests": [
+        "test_c08_serpulo_room_join_liquid_registration",
+        "test_all_c08_serpulo_room_join_liquid_input_evidence_is_exact",
+        "test_serpulo_room_join_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinLiquidProof"
+    },
+    "source_serpulo_room_join_liquid_state_result.heuristic": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_liquid_state",
+      "godot_symbol": "source_serpulo_room_join_liquid_state_result.heuristic",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int)",
+      "java_expr": "                var path = pathfind(x1, y1, x2, y2, tile -> (tile.solid() || !tile.floor().isLiquid ? 70f : 0f) + noise(tile.x, tile.y, 2, 0.4f, 1f / nscl) * 500, Astar.manhattan);",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int) field heuristic.",
+      "tests": [
+        "test_c08_serpulo_room_join_liquid_registration",
+        "test_all_c08_serpulo_room_join_liquid_input_evidence_is_exact",
+        "test_serpulo_room_join_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinLiquidProof"
+    },
+    "source_serpulo_room_join_liquid_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_liquid_state",
+      "godot_symbol": "source_serpulo_room_join_liquid_state_result.ops",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int)",
+      "java_expr": "                                other.setBlock(Blocks.air);",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int) field ops.",
+      "tests": [
+        "test_c08_serpulo_room_join_liquid_registration",
+        "test_all_c08_serpulo_room_join_liquid_input_evidence_is_exact",
+        "test_serpulo_room_join_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinLiquidProof"
+    },
+    "source_serpulo_room_join_liquid_state_result.skipped": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_join_liquid_state",
+      "godot_symbol": "source_serpulo_room_join_liquid_state_result.skipped",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int)",
+      "java_expr": "                    if(Mathf.dst2(t.x, t.y, x2, y2) <= avoid * avoid){",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.joinLiquid(int, int, int, int) field skipped.",
+      "tests": [
+        "test_c08_serpulo_room_join_liquid_registration",
+        "test_all_c08_serpulo_room_join_liquid_input_evidence_is_exact",
+        "test_serpulo_room_join_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_join_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomJoinLiquidProof"
+    },
+    "source_serpulo_room_connect_liquid_state_input.room": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_liquid_state",
+      "godot_symbol": "source_serpulo_room_connect_liquid_state_input.room",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connectLiquid(Room)",
+      "java_expr": "            void connectLiquid(Room to){",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connectLiquid(Room) field room.",
+      "tests": [
+        "test_c08_serpulo_room_connect_liquid_registration",
+        "test_all_c08_serpulo_room_connect_liquid_input_evidence_is_exact",
+        "test_serpulo_room_connect_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectLiquidProof"
+    },
+    "source_serpulo_room_connect_liquid_state_input.to": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_liquid_state",
+      "godot_symbol": "source_serpulo_room_connect_liquid_state_input.to",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connectLiquid(Room)",
+      "java_expr": "            void connectLiquid(Room to){",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connectLiquid(Room) field to.",
+      "tests": [
+        "test_c08_serpulo_room_connect_liquid_registration",
+        "test_all_c08_serpulo_room_connect_liquid_input_evidence_is_exact",
+        "test_serpulo_room_connect_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectLiquidProof"
+    },
+    "source_serpulo_room_connect_liquid_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_liquid_state",
+      "godot_symbol": "source_serpulo_room_connect_liquid_state_input.width",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connectLiquid(Room)",
+      "java_expr": "                midpoint.sub(width/2f, height/2f).limit(width / 2f / Mathf.sqrt3).add(width/2f, height/2f);",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connectLiquid(Room) field width.",
+      "tests": [
+        "test_c08_serpulo_room_connect_liquid_registration",
+        "test_all_c08_serpulo_room_connect_liquid_input_evidence_is_exact",
+        "test_serpulo_room_connect_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectLiquidProof"
+    },
+    "source_serpulo_room_connect_liquid_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_liquid_state",
+      "godot_symbol": "source_serpulo_room_connect_liquid_state_input.height",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connectLiquid(Room)",
+      "java_expr": "                midpoint.sub(width/2f, height/2f).limit(width / 2f / Mathf.sqrt3).add(width/2f, height/2f);",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connectLiquid(Room) field height.",
+      "tests": [
+        "test_c08_serpulo_room_connect_liquid_registration",
+        "test_all_c08_serpulo_room_connect_liquid_input_evidence_is_exact",
+        "test_serpulo_room_connect_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectLiquidProof"
+    },
+    "source_serpulo_room_connect_liquid_state_input.random_direction": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_liquid_state",
+      "godot_symbol": "source_serpulo_room_connect_liquid_state_input.random_direction",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connectLiquid(Room)",
+      "java_expr": "                midpoint.add(Tmp.v2.setToRandomDirection(rand).scl(Tmp.v1.dst(x, y)));",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connectLiquid(Room) field random_direction.",
+      "tests": [
+        "test_c08_serpulo_room_connect_liquid_registration",
+        "test_all_c08_serpulo_room_connect_liquid_input_evidence_is_exact",
+        "test_serpulo_room_connect_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectLiquidProof"
+    },
+    "source_serpulo_room_connect_liquid_state_result.midpoint": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_liquid_state",
+      "godot_symbol": "source_serpulo_room_connect_liquid_state_result.midpoint",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connectLiquid(Room)",
+      "java_expr": "                Vec2 midpoint = Tmp.v1.set(to.x, to.y).add(x, y).scl(0.5f);",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connectLiquid(Room) field midpoint.",
+      "tests": [
+        "test_c08_serpulo_room_connect_liquid_registration",
+        "test_all_c08_serpulo_room_connect_liquid_input_evidence_is_exact",
+        "test_serpulo_room_connect_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectLiquidProof"
+    },
+    "source_serpulo_room_connect_liquid_state_result.mx": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_liquid_state",
+      "godot_symbol": "source_serpulo_room_connect_liquid_state_result.mx",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connectLiquid(Room)",
+      "java_expr": "                int mx = (int)midpoint.x, my = (int)midpoint.y;",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connectLiquid(Room) field mx.",
+      "tests": [
+        "test_c08_serpulo_room_connect_liquid_registration",
+        "test_all_c08_serpulo_room_connect_liquid_input_evidence_is_exact",
+        "test_serpulo_room_connect_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectLiquidProof"
+    },
+    "source_serpulo_room_connect_liquid_state_result.my": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_liquid_state",
+      "godot_symbol": "source_serpulo_room_connect_liquid_state_result.my",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connectLiquid(Room)",
+      "java_expr": "                int mx = (int)midpoint.x, my = (int)midpoint.y;",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connectLiquid(Room) field my.",
+      "tests": [
+        "test_c08_serpulo_room_connect_liquid_registration",
+        "test_all_c08_serpulo_room_connect_liquid_input_evidence_is_exact",
+        "test_serpulo_room_connect_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectLiquidProof"
+    },
+    "source_serpulo_room_connect_liquid_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_liquid_state",
+      "godot_symbol": "source_serpulo_room_connect_liquid_state_result.ops",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connectLiquid(Room)",
+      "java_expr": "                joinLiquid(x, y, mx, my);",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connectLiquid(Room) field ops.",
+      "tests": [
+        "test_c08_serpulo_room_connect_liquid_registration",
+        "test_all_c08_serpulo_room_connect_liquid_input_evidence_is_exact",
+        "test_serpulo_room_connect_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectLiquidProof"
+    },
+    "source_serpulo_room_connect_liquid_state_result.returned_early": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_serpulo_room_connect_liquid_state",
+      "godot_symbol": "source_serpulo_room_connect_liquid_state_result.returned_early",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "java_method": "SerpuloPlanetGenerator.Room.connectLiquid(Room)",
+      "java_expr": "                if(to == this) return;",
+      "rule": "Source-backed SerpuloPlanetGenerator.Room.connectLiquid(Room) field returned_early.",
+      "tests": [
+        "test_c08_serpulo_room_connect_liquid_registration",
+        "test_all_c08_serpulo_room_connect_liquid_input_evidence_is_exact",
+        "test_serpulo_room_connect_liquid_state",
+        "test_reference_graph_and_actual_c08_serpulo_room_connect_liquid"
+      ],
+      "runtime_proof": "/root/C08SerpuloRoomConnectLiquidProof"
+    },
+    "source_asteroid_generator_generate_state_input.planet_id": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_input.planet_id",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        seed = state.rules.sector.planet.id;",
+      "rule": "Source-backed AsteroidGenerator.generate() field planet_id.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_input.width",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        int sx = width/2, sy = height/2;",
+      "rule": "Source-backed AsteroidGenerator.generate() field width.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_input.height",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        int sx = width/2, sy = height/2;",
+      "rule": "Source-backed AsteroidGenerator.generate() field height.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_input.min": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_input.min",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        int amount = rand.random(min, max);",
+      "rule": "Source-backed AsteroidGenerator.generate() field min.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_input.max": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_input.max",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        int amount = rand.random(min, max);",
+      "rule": "Source-backed AsteroidGenerator.generate() field max.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_input.center_radius": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_input.center_radius",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        asteroid(sx, sy, rand.random(30, 50));",
+      "rule": "Source-backed AsteroidGenerator.generate() field center_radius.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_input.asteroids": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_input.asteroids",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "            asteroid((int)ax, (int)ay, (int)radius);",
+      "rule": "Source-backed AsteroidGenerator.generate() field asteroids.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_input.small_asteroids": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_input.small_asteroids",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "            asteroid((int)ax, (int)ay, (int)radius);",
+      "rule": "Source-backed AsteroidGenerator.generate() field small_asteroids.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_input.spawn_side": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_input.spawn_side",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        int spawnSide = rand.random(3);",
+      "rule": "Source-backed AsteroidGenerator.generate() field spawn_side.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_input.sector_planet": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_input.sector_planet",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "            planet = sector.planet;",
+      "rule": "Source-backed AsteroidGenerator.generate() field sector_planet.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_input.waves_result": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_input.waves_result",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        state.rules.spawns = Waves.generate(0.5f, rand, false, true, false);",
+      "rule": "Source-backed AsteroidGenerator.generate() field waves_result.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_input.lead_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_input.lead_scale",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        oreAround(Blocks.oreLead, Blocks.stoneWall, 3, 70f, 0.6f * leadScale);",
+      "rule": "Source-backed AsteroidGenerator.generate() field lead_scale.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_input.copper_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_input.copper_scale",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        ore(Blocks.oreCopper, Blocks.ferricStone, 5f, 0.8f * copperScale);",
+      "rule": "Source-backed AsteroidGenerator.generate() field copper_scale.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_input.thorium_scl": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_input.thorium_scl",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        ore(Blocks.oreThorium, Blocks.beryllicStone, 4f, 0.9f * thoriumScl);",
+      "rule": "Source-backed AsteroidGenerator.generate() field thorium_scl.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_input.graphite_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_input.graphite_scale",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        wallOre(Blocks.carbonWall, Blocks.graphiticWall, 35f, 0.57f * graphiteScale);",
+      "rule": "Source-backed AsteroidGenerator.generate() field graphite_scale.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_input.beryllium_scale": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_input.beryllium_scale",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        wallOre(Blocks.beryllicStoneWall, Blocks.wallOreBeryllium, 50f, 0.62f * berylliumScale);",
+      "rule": "Source-backed AsteroidGenerator.generate() field beryllium_scale.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_result.seed": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_result.seed",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        seed = state.rules.sector.planet.id;",
+      "rule": "Source-backed AsteroidGenerator.generate() field seed.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_result.sx": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_result.sx",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        int sx = width/2, sy = height/2;",
+      "rule": "Source-backed AsteroidGenerator.generate() field sx.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_result.sy": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_result.sy",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        int sx = width/2, sy = height/2;",
+      "rule": "Source-backed AsteroidGenerator.generate() field sy.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_result.spawn_x": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_result.spawn_x",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        tiles.getn(sizeOffset * Geometry.d8edge[spawnSide].x + width/2, sizeOffset * Geometry.d8edge[spawnSide].y + height/2).setOverlay(Blocks.spawn);",
+      "rule": "Source-backed AsteroidGenerator.generate() field spawn_x.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_result.spawn_y": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_result.spawn_y",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        tiles.getn(sizeOffset * Geometry.d8edge[spawnSide].x + width/2, sizeOffset * Geometry.d8edge[spawnSide].y + height/2).setOverlay(Blocks.spawn);",
+      "rule": "Source-backed AsteroidGenerator.generate() field spawn_y.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_result.planet_background": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_result.planet_background",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        state.rules.planetBackground = new PlanetParams(){{",
+      "rule": "Source-backed AsteroidGenerator.generate() field planet_background.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_result.drag_multiplier": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_result.drag_multiplier",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        state.rules.dragMultiplier = 0.7f; //yes, space actually has 0 drag but true 0% drag is very annoying",
+      "rule": "Source-backed AsteroidGenerator.generate() field drag_multiplier.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_result.border_darkness": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_result.border_darkness",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        state.rules.borderDarkness = false;",
+      "rule": "Source-backed AsteroidGenerator.generate() field border_darkness.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_result.waves": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_result.waves",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        state.rules.waves = true;",
+      "rule": "Source-backed AsteroidGenerator.generate() field waves.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_result.hide_spawns": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_result.hide_spawns",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        state.rules.hideSpawns = false;",
+      "rule": "Source-backed AsteroidGenerator.generate() field hide_spawns.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_result.spawns": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_result.spawns",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        state.rules.spawns = Waves.generate(0.5f, rand, false, true, false);",
+      "rule": "Source-backed AsteroidGenerator.generate() field spawns.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
+    },
+    "source_asteroid_generator_generate_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_generate_state",
+      "godot_symbol": "source_asteroid_generator_generate_state_result.ops",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.generate()",
+      "java_expr": "        asteroid(sx, sy, rand.random(30, 50));",
+      "rule": "Source-backed AsteroidGenerator.generate() field ops.",
+      "tests": [
+        "test_c08_asteroid_generator_generate_registration",
+        "test_all_c08_asteroid_generator_generate_input_evidence_is_exact",
+        "test_asteroid_generator_generate_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_generate"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof"
     }
   },
   "version": 1
