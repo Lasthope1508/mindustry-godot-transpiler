@@ -153278,6 +153278,173 @@
       ],
       "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof",
       "rule": "Source-backed AsteroidGenerator.generate() state."
+    },
+    "SourcePlanetGeneratorState.source_serpulo_generate_state": {
+      "status": "active",
+      "source_slice": "N2834",
+      "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+      "source_method": "SerpuloPlanetGenerator.generate()",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_serpulo_generate_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_serpulo_generate_state_input.height"
+        },
+        {
+          "name": "rooms",
+          "type": "int",
+          "schema": "source_serpulo_generate_state_input.rooms"
+        },
+        {
+          "name": "room_positions",
+          "type": "Array",
+          "schema": "source_serpulo_generate_state_input.room_positions"
+        },
+        {
+          "name": "sector_threat",
+          "type": "float",
+          "schema": "source_serpulo_generate_state_input.sector_threat"
+        },
+        {
+          "name": "enemy_spawns",
+          "type": "int",
+          "schema": "source_serpulo_generate_state_input.enemy_spawns"
+        },
+        {
+          "name": "spawn_candidates",
+          "type": "Array",
+          "schema": "source_serpulo_generate_state_input.spawn_candidates"
+        },
+        {
+          "name": "connections",
+          "type": "int",
+          "schema": "source_serpulo_generate_state_input.connections"
+        },
+        {
+          "name": "connection_pairs",
+          "type": "Array",
+          "schema": "source_serpulo_generate_state_input.connection_pairs"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_serpulo_generate_state_input.total"
+        },
+        {
+          "name": "waters",
+          "type": "int",
+          "schema": "source_serpulo_generate_state_input.waters"
+        },
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_serpulo_generate_state_input.seed"
+        },
+        {
+          "name": "sector_id",
+          "type": "int",
+          "schema": "source_serpulo_generate_state_input.sector_id"
+        },
+        {
+          "name": "poles",
+          "type": "float",
+          "schema": "source_serpulo_generate_state_input.poles"
+        },
+        {
+          "name": "coal_noise",
+          "type": "float",
+          "schema": "source_serpulo_generate_state_input.coal_noise"
+        },
+        {
+          "name": "titanium_noise",
+          "type": "float",
+          "schema": "source_serpulo_generate_state_input.titanium_noise"
+        },
+        {
+          "name": "thorium_noise",
+          "type": "float",
+          "schema": "source_serpulo_generate_state_input.thorium_noise"
+        },
+        {
+          "name": "scrap_chance",
+          "type": "bool",
+          "schema": "source_serpulo_generate_state_input.scrap_chance"
+        },
+        {
+          "name": "freq_randoms",
+          "type": "Array",
+          "schema": "source_serpulo_generate_state_input.freq_randoms"
+        },
+        {
+          "name": "ruin_count",
+          "type": "int",
+          "schema": "source_serpulo_generate_state_input.ruin_count"
+        },
+        {
+          "name": "ruin_placed",
+          "type": "int",
+          "schema": "source_serpulo_generate_state_input.ruin_placed"
+        },
+        {
+          "name": "has_enemy_base",
+          "type": "bool",
+          "schema": "source_serpulo_generate_state_input.has_enemy_base"
+        },
+        {
+          "name": "ground_spawns",
+          "type": "int",
+          "schema": "source_serpulo_generate_state_input.ground_spawns"
+        },
+        {
+          "name": "default_env",
+          "type": "int",
+          "schema": "source_serpulo_generate_state_input.default_env"
+        },
+        {
+          "name": "waves_result",
+          "type": "Variant",
+          "schema": "source_serpulo_generate_state_input.waves_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "radius",
+        "roomseq",
+        "spawn",
+        "enemies",
+        "spawn_attempts",
+        "enemy_spawns_max",
+        "connections_min",
+        "connections_max",
+        "naval",
+        "ores",
+        "frequencies",
+        "thorium_id_checked",
+        "ruin_placed_effective",
+        "attack_mode",
+        "win_wave",
+        "wave_spacing",
+        "waves",
+        "env",
+        "enemy_core_build_radius",
+        "waves_args",
+        "ground_spawns_evaluated",
+        "spawns",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_serpulo_generate_registration",
+        "test_all_c08_serpulo_generate_input_evidence_is_exact",
+        "test_serpulo_generate_state",
+        "test_reference_graph_and_actual_c08_serpulo_generate"
+      ],
+      "runtime_proof": "/root/C08SerpuloGenerateProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.generate() state."
     }
   },
   "policy": {

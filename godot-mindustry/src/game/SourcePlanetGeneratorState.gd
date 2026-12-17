@@ -776,6 +776,88 @@ static func source_serpulo_planet_generator_noise_state(seed: int, x: float, y: 
 	return {"value": value, "ops": [["project", x, y], ["simplex_noise3d", seed, octaves, falloff, 1.0 / scl, projected.x * 5.0, projected.y * 5.0, projected.z * 5.0]]}
 
 
+# SerpuloPlanetGenerator.generate (N2834, SLOT-C7
+# part 1, SerpuloPlanetGenerator.java:243-742):
+# noise/chance-value descriptor; random/noise
+# values and Room connect results precomputed
+# (Room methods ported N2833, not re-claimed).
+static func source_serpulo_generate_state(width: int, height: int, rooms: int, room_positions: Array, sector_threat: float, enemy_spawns: int, spawn_candidates: Array, connections: int, connection_pairs: Array, total: int, waters: int, seed: int, sector_id: int, poles: float, coal_noise: float, titanium_noise: float, thorium_noise: float, scrap_chance: bool, freq_randoms: Array, ruin_count: int, ruin_placed: int, has_enemy_base: bool, ground_spawns: int, default_env: int, waves_result: Variant) -> Dictionary:
+	var ops: Array = [["cells", 4], ["distort", 10.0, 12.0]]
+	var radius: float = PackedFloat32Array([float(width) / 2.0 / sqrt(3.0)])[0]
+	var roomseq: Array = []
+	for pos in room_positions:
+		roomseq.append([int(pos[0]), int(pos[1]), int(pos[2])])
+	var enemy_spawns_max: int = maxi(int(PackedFloat32Array([sector_threat * 4.0])[0]), 1)
+	var spawn: Array = []
+	var enemies: Array = []
+	var spawn_attempts: int = 0
+	for i in spawn_candidates.size():
+		spawn_attempts += 1
+		var cand: Dictionary = spawn_candidates[i]
+		if int(cand.get("water_tiles")) <= 4 or i * 5 + 5 >= 360:
+			spawn = [int(cand.get("cx")), int(cand.get("cy")), int(cand.get("spawn_radius"))]
+			roomseq.append(spawn)
+			for e in cand.get("enemies", []):
+				var eroom: Array = [int(e[0]), int(e[1]), int(e[2])]
+				roomseq.append(eroom)
+				enemies.append(eroom)
+			break
+	for room in roomseq:
+		ops.append(["erase", room[0], room[1], room[2]])
+	for pair in connection_pairs:
+		ops.append(["connect", pair[0], pair[1]])
+	for idx in roomseq.size():
+		ops.append(["spawn_connect", idx])
+	ops.append(["cells", 1])
+	var naval: bool = float(waters) / float(total) >= 0.19
+	if naval:
+		for idx in enemies.size():
+			ops.append(["connect_liquid", idx])
+	ops.append(["distort", 10.0, 6.0])
+	ops.append(["rivers"])
+	ops.append(["shoreline"])
+	if naval:
+		ops.append(["deepen"])
+	var ores: Array = ["ore-copper", "ore-lead"]
+	if PackedFloat32Array([coal_noise * 0.5 + poles])[0] > PackedFloat32Array([0.25 * 1.3])[0]:
+		ores.append("ore-coal")
+	if PackedFloat32Array([titanium_noise * 0.5 + poles])[0] > PackedFloat32Array([0.5 * 1.3])[0]:
+		ores.append("ore-titanium")
+	var thorium_id_checked: bool = PackedFloat32Array([thorium_noise * 0.5 + poles])[0] > PackedFloat32Array([0.7 * 1.3])[0]
+	if thorium_id_checked and sector_id != 218:
+		ores.append("ore-thorium")
+	if scrap_chance:
+		ores.append("ore-scrap")
+	var frequencies: Array = []
+	for i in ores.size():
+		frequencies.append(PackedFloat32Array([float(freq_randoms[i]) - float(i) * 0.01 + poles * 0.04])[0])
+	ops.append(["ore_pass", ores.duplicate()])
+	ops.append(["trim_dark"])
+	ops.append(["median", 2])
+	ops.append(["inverse_flood_fill", spawn.duplicate()])
+	ops.append(["tech"])
+	ops.append(["detail_pass"])
+	var ruin_placed_effective: int = 0
+	if ruin_count > 0:
+		ruin_placed_effective = ruin_placed
+		ops.append(["ruins", ruin_count, ruin_placed])
+	ops.append(["remove_invalid_ores"])
+	ops.append(["place_launch_loadout", spawn.duplicate()])
+	for eroom in enemies:
+		ops.append(["enemy_spawn_overlay", eroom[0], eroom[1]])
+	var difficulty: float = sector_threat
+	var attack_mode: bool = has_enemy_base
+	var win_wave: int = 0
+	if has_enemy_base:
+		ops.append(["basegen_generate", enemies.size()])
+	else:
+		win_wave = 10 + 5 * int(maxf(PackedFloat32Array([difficulty * 10.0])[0], 1.0))
+	var wave_spacing: float = PackedFloat32Array([7800.0 + (3600.0 - 7800.0) * maxf(difficulty - 0.4, 0.0)])[0]
+	var ground_spawns_evaluated: bool = attack_mode
+	var waves_args: Array = [difficulty, sector_id, attack_mode, attack_mode and ground_spawns == 0, naval]
+	ops.append(["waves_generate", waves_args.duplicate()])
+	return {"radius": radius, "roomseq": roomseq, "spawn": spawn, "enemies": enemies, "spawn_attempts": spawn_attempts, "enemy_spawns_max": enemy_spawns_max, "connections_min": maxi(rooms - 1, 1), "connections_max": rooms + 3, "naval": naval, "ores": ores, "frequencies": frequencies, "thorium_id_checked": thorium_id_checked, "ruin_placed_effective": ruin_placed_effective, "attack_mode": attack_mode, "win_wave": win_wave, "wave_spacing": wave_spacing, "waves": true, "env": default_env, "enemy_core_build_radius": 600.0, "waves_args": waves_args, "ground_spawns_evaluated": ground_spawns_evaluated, "spawns": waves_result, "ops": ops}
+
 # SerpuloPlanetGenerator.Room methods (N2833,
 # SerpuloPlanetGenerator.java:256-325, local class
 # inside generate): pathfind/brush and join legs as

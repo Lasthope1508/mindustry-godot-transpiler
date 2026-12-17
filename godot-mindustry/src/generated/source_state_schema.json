@@ -386174,6 +386174,504 @@
       },
       "runtime_proof": "/root/C08AsteroidGeneratorGenerateProof",
       "rule": "Source-backed AsteroidGenerator.generate() state."
+    },
+    "source_serpulo_generate_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_generate_state",
+      "source_slice": "N2834",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        float radius = width / 2f / Mathf.sqrt3;",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field width.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "                midpoint.sub(width/2f, height/2f).limit(width / 2f / Mathf.sqrt3).add(width/2f, height/2f);",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field height.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "rooms": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        int rooms = rand.random(2, 5);",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field rooms.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "room_positions": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "            roomseq.add(new Room((int)rx, (int)ry, (int)rrad));",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field room_positions.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "sector_threat": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        int enemySpawns = rand.random(1, Math.max((int)(sector.threat * 4), 1));",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field sector_threat.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "enemy_spawns": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        int enemySpawns = rand.random(1, Math.max((int)(sector.threat * 4), 1));",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field enemy_spawns.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "spawn_candidates": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "            if(waterTiles <= 4 || (i + angleStep >= 360)){",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field spawn_candidates.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "connections": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        int connections = rand.random(Math.max(rooms - 1, 1), rooms + 3);",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field connections.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "connection_pairs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "            roomseq.random(rand).connect(roomseq.random(rand));",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field connection_pairs.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        boolean naval = (float)waters / total >= 0.19f;",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field total.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "waters": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        boolean naval = (float)waters / total >= 0.19f;",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field waters.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        if(Simplex.noise3d(seed, 2, 0.5, scl, sector.tile.v.x, sector.tile.v.y, sector.tile.v.z)*nmag + poles > 0.25f*addscl){",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field seed.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "sector_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        if(Simplex.noise3d(seed, 2, 0.5, scl, sector.tile.v.x + 2, sector.tile.v.y, sector.tile.v.z)*nmag + poles > 0.7f*addscl && sector.id != 218){",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field sector_id.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "poles": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        float poles = Math.abs(sector.tile.v.y);",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field poles.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "coal_noise": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        if(Simplex.noise3d(seed, 2, 0.5, scl, sector.tile.v.x, sector.tile.v.y, sector.tile.v.z)*nmag + poles > 0.25f*addscl){",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field coal_noise.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "titanium_noise": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        if(Simplex.noise3d(seed, 2, 0.5, scl, sector.tile.v.x + 1, sector.tile.v.y, sector.tile.v.z)*nmag + poles > 0.5f*addscl){",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field titanium_noise.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "thorium_noise": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        if(Simplex.noise3d(seed, 2, 0.5, scl, sector.tile.v.x + 2, sector.tile.v.y, sector.tile.v.z)*nmag + poles > 0.7f*addscl && sector.id != 218){",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field thorium_noise.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "scrap_chance": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        if(rand.chance(0.25)){",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field scrap_chance.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "freq_randoms": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "            frequencies.add(rand.random(-0.1f, 0.01f) - i * 0.01f + poles * 0.04f);",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field freq_randoms.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "ruin_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        int ruinCount = rand.random(-2, 4);",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field ruin_count.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "ruin_placed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "                    placed ++;",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field ruin_placed.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "has_enemy_base": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        if(sector.hasEnemyBase()){",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field has_enemy_base.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "ground_spawns": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        state.rules.spawns = Waves.generate(difficulty, new Rand(sector.id), state.rules.attackMode, state.rules.attackMode && spawner.countGroundSpawns() == 0, naval);",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field ground_spawns.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "default_env": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        state.rules.env = sector.planet.defaultEnv;",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field default_env.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "waves_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        state.rules.spawns = Waves.generate(difficulty, new Rand(sector.id), state.rules.attackMode, state.rules.attackMode && spawner.countGroundSpawns() == 0, naval);",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field waves_result.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloGenerateProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.generate() state."
+    },
+    "source_serpulo_generate_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_serpulo_generate_state",
+      "source_slice": "N2834",
+      "keys": {
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        float radius = width / 2f / Mathf.sqrt3;",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field radius.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "roomseq": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        Seq<Room> roomseq = new Seq<>();",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field roomseq.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "spawn": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "                roomseq.add(spawn = new Room(cx, cy, rand.random(8, 15)));",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field spawn.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "enemies": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        Seq<Room> enemies = new Seq<>();",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field enemies.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "spawn_attempts": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        for(int i = 0; i < 360; i+= angleStep){",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field spawn_attempts.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "enemy_spawns_max": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        int enemySpawns = rand.random(1, Math.max((int)(sector.threat * 4), 1));",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field enemy_spawns_max.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "connections_min": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        int connections = rand.random(Math.max(rooms - 1, 1), rooms + 3);",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field connections_min.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "connections_max": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        int connections = rand.random(Math.max(rooms - 1, 1), rooms + 3);",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field connections_max.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "naval": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        boolean naval = (float)waters / total >= 0.19f;",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field naval.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "ores": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        Seq<Block> ores = Seq.with(Blocks.oreCopper, Blocks.oreLead);",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field ores.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "frequencies": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        FloatSeq frequencies = new FloatSeq();",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field frequencies.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "thorium_id_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        if(Simplex.noise3d(seed, 2, 0.5, scl, sector.tile.v.x + 2, sector.tile.v.y, sector.tile.v.z)*nmag + poles > 0.7f*addscl && sector.id != 218){",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field thorium_id_checked.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "ruin_placed_effective": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "            int placed = 0;",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field ruin_placed_effective.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "attack_mode": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "            state.rules.attackMode = sector.info.attack = true;",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field attack_mode.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "win_wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "            state.rules.winWave = sector.info.winWave = 10 + 5 * (int)Math.max(difficulty * 10, 1);",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field win_wave.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "wave_spacing": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        state.rules.waveSpacing = Mathf.lerp(60 * 65 * 2, 60f * 60f * 1f, Math.max(difficulty - waveTimeDec, 0f));",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field wave_spacing.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "waves": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        state.rules.waves = true;",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field waves.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "env": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        state.rules.env = sector.planet.defaultEnv;",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field env.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "enemy_core_build_radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        state.rules.enemyCoreBuildRadius = 600f;",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field enemy_core_build_radius.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "waves_args": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        state.rules.spawns = Waves.generate(difficulty, new Rand(sector.id), state.rules.attackMode, state.rules.attackMode && spawner.countGroundSpawns() == 0, naval);",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field waves_args.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "ground_spawns_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        state.rules.spawns = Waves.generate(difficulty, new Rand(sector.id), state.rules.attackMode, state.rules.attackMode && spawner.countGroundSpawns() == 0, naval);",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field ground_spawns_evaluated.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "spawns": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        state.rules.spawns = Waves.generate(difficulty, new Rand(sector.id), state.rules.attackMode, state.rules.attackMode && spawner.countGroundSpawns() == 0, naval);",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field spawns.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/SerpuloPlanetGenerator.java",
+          "java_expr": "        cells(4);",
+          "rule": "Source-backed SerpuloPlanetGenerator.generate() field ops.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_serpulo_generate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloGenerateProof",
+      "rule": "Source-backed SerpuloPlanetGenerator.generate() state."
     }
   },
   "version": 1
