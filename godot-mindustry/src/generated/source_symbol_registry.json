@@ -345881,6 +345881,86 @@
         "test_reference_graph_and_actual_c08_game_service_check_update"
       ],
       "runtime_proof": "/root/C08GameServiceCheckUpdateProof"
+    },
+    "source_game_service_register_events_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_register_events_state",
+      "godot_symbol": "source_game_service_register_events_state_input.context",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.registerEvents()",
+      "java_expr": "    private void checkUpdate(){",
+      "rule": "Source-backed GameService.registerEvents() field context.",
+      "tests": [
+        "test_c08_game_service_register_events_registration",
+        "test_all_c08_game_service_register_events_input_evidence_is_exact",
+        "test_game_service_register_events_state",
+        "test_reference_graph_and_actual_c08_game_service_register_events"
+      ],
+      "runtime_proof": "/root/C08GameServiceRegisterEventsProof"
+    },
+    "source_game_service_register_events_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_register_events_state",
+      "godot_symbol": "source_game_service_register_events_state_result.completed",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.registerEvents()",
+      "java_expr": "        if(Items.thorium.unlocked()) obtainThorium.complete();",
+      "rule": "Source-backed GameService.registerEvents() field completed.",
+      "tests": [
+        "test_c08_game_service_register_events_registration",
+        "test_all_c08_game_service_register_events_input_evidence_is_exact",
+        "test_game_service_register_events_state",
+        "test_reference_graph_and_actual_c08_game_service_register_events"
+      ],
+      "runtime_proof": "/root/C08GameServiceRegisterEventsProof"
+    },
+    "source_game_service_register_events_state_result.registrations": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_register_events_state",
+      "godot_symbol": "source_game_service_register_events_state_result.registrations",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.registerEvents()",
+      "java_expr": "        Events.run(Trigger.openConsole, () -> openConsole.complete());",
+      "rule": "Source-backed GameService.registerEvents() field registrations.",
+      "tests": [
+        "test_c08_game_service_register_events_registration",
+        "test_all_c08_game_service_register_events_input_evidence_is_exact",
+        "test_game_service_register_events_state",
+        "test_reference_graph_and_actual_c08_game_service_register_events"
+      ],
+      "runtime_proof": "/root/C08GameServiceRegisterEventsProof"
+    },
+    "source_game_service_register_events_state_result.event_completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_register_events_state",
+      "godot_symbol": "source_game_service_register_events_state_result.event_completed",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.registerEvents()",
+      "java_expr": "                issueAttackCommand.complete();",
+      "rule": "Source-backed GameService.registerEvents() field event_completed.",
+      "tests": [
+        "test_c08_game_service_register_events_registration",
+        "test_all_c08_game_service_register_events_input_evidence_is_exact",
+        "test_game_service_register_events_state",
+        "test_reference_graph_and_actual_c08_game_service_register_events"
+      ],
+      "runtime_proof": "/root/C08GameServiceRegisterEventsProof"
+    },
+    "source_game_service_register_events_state_result.stat_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_register_events_state",
+      "godot_symbol": "source_game_service_register_events_state_result.stat_ops",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.registerEvents()",
+      "java_expr": "                    SStat.unitsDestroyed.add();",
+      "rule": "Source-backed GameService.registerEvents() field stat_ops.",
+      "tests": [
+        "test_c08_game_service_register_events_registration",
+        "test_all_c08_game_service_register_events_input_evidence_is_exact",
+        "test_game_service_register_events_state",
+        "test_reference_graph_and_actual_c08_game_service_register_events"
+      ],
+      "runtime_proof": "/root/C08GameServiceRegisterEventsProof"
     }
   },
   "version": 1

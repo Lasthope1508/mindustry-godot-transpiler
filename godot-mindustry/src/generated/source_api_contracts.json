@@ -154528,6 +154528,34 @@
       ],
       "runtime_proof": "/root/C08GameServiceCheckUpdateProof",
       "rule": "Source-backed GameService.checkUpdate() state."
+    },
+    "SourceGameServiceState.source_game_service_register_events_state": {
+      "status": "active",
+      "source_slice": "N2840",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "source_method": "GameService.registerEvents()",
+      "params": [
+        {
+          "name": "context",
+          "type": "Dictionary",
+          "schema": "source_game_service_register_events_state_input.context"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "completed",
+        "registrations",
+        "event_completed",
+        "stat_ops"
+      ],
+      "tests": [
+        "test_c08_game_service_register_events_registration",
+        "test_all_c08_game_service_register_events_input_evidence_is_exact",
+        "test_game_service_register_events_state",
+        "test_reference_graph_and_actual_c08_game_service_register_events"
+      ],
+      "runtime_proof": "/root/C08GameServiceRegisterEventsProof",
+      "rule": "Source-backed GameService.registerEvents() state."
     }
   },
   "policy": {

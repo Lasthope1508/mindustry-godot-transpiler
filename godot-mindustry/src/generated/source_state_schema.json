@@ -389542,6 +389542,74 @@
       },
       "runtime_proof": "/root/C08GameServiceCheckUpdateProof",
       "rule": "Source-backed GameService.checkUpdate() state."
+    },
+    "source_game_service_register_events_state_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_register_events_state",
+      "source_slice": "N2840",
+      "keys": {
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    private void checkUpdate(){",
+          "rule": "Source-backed GameService.registerEvents() field context.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_register_events_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceRegisterEventsProof",
+      "rule": "Source-backed GameService.registerEvents() state."
+    },
+    "source_game_service_register_events_state_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_register_events_state",
+      "source_slice": "N2840",
+      "keys": {
+        "completed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        if(Items.thorium.unlocked()) obtainThorium.complete();",
+          "rule": "Source-backed GameService.registerEvents() field completed.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_register_events_state"
+          ]
+        },
+        "registrations": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "        Events.run(Trigger.openConsole, () -> openConsole.complete());",
+          "rule": "Source-backed GameService.registerEvents() field registrations.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_register_events_state"
+          ]
+        },
+        "event_completed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "                issueAttackCommand.complete();",
+          "rule": "Source-backed GameService.registerEvents() field event_completed.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_register_events_state"
+          ]
+        },
+        "stat_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "                    SStat.unitsDestroyed.add();",
+          "rule": "Source-backed GameService.registerEvents() field stat_ops.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_register_events_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceRegisterEventsProof",
+      "rule": "Source-backed GameService.registerEvents() state."
     }
   },
   "version": 1
