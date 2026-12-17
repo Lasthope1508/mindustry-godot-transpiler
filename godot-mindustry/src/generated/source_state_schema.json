@@ -381357,6 +381357,636 @@
       },
       "runtime_proof": "/root/C08SpawnGroupCreateUnitWaveProof",
       "rule": "Source-backed SpawnGroup.createUnit(Team, int) state."
+    },
+    "source_planet_fill_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_fill_state",
+      "source_slice": "N2827",
+      "keys": {
+        "outline_rad": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void fill(VertexBatch3D batch, Sector sector, Color color, float offset){",
+          "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) input outline_rad.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_fill_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float rr = outlineRad * radius + offset;",
+          "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) input radius.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_fill_state"
+          ]
+        },
+        "offset": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void fill(VertexBatch3D batch, Sector sector, Color color, float offset){",
+          "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) input offset.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_fill_state"
+          ]
+        },
+        "corners": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        for(int i = 0; i < sector.tile.corners.length; i++){",
+          "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) input corners.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_fill_state"
+          ]
+        },
+        "tile_v": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            batch.tri(Tmp.v31.set(c.v).setLength(rr), Tmp.v32.set(next.v).setLength(rr), Tmp.v33.set(sector.tile.v).setLength(rr), color);",
+          "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) input tile_v.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_fill_state"
+          ]
+        },
+        "color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public void fill(VertexBatch3D batch, Sector sector, Color color, float offset){",
+          "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) input color.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_fill_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetFillProof",
+      "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) state."
+    },
+    "source_planet_fill_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_fill_state",
+      "source_slice": "N2827",
+      "keys": {
+        "rr": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float rr = outlineRad * radius + offset;",
+          "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) output rr.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_fill_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            batch.tri(Tmp.v31.set(c.v).setLength(rr), Tmp.v32.set(next.v).setLength(rr), Tmp.v33.set(sector.tile.v).setLength(rr), color);",
+          "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) output ops.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_fill_state"
+          ]
+        },
+        "tri_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        for(int i = 0; i < sector.tile.corners.length; i++){",
+          "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) output tri_count.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_fill_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetFillProof",
+      "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) state."
+    },
+    "source_planet_render_sectors_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_render_sectors_state",
+      "source_slice": "N2827",
+      "keys": {
+        "renderer_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(params.renderer != null){",
+          "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) input renderer_present.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_render_sectors_state"
+          ]
+        },
+        "outline_rad": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float scaledOutlineRad = outlineRad * radius;",
+          "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) input outline_rad.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_render_sectors_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float scaledOutlineRad = outlineRad * radius;",
+          "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) input radius.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_render_sectors_state"
+          ]
+        },
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Vec3 tile = intersect(cam.getMouseRay(), scaledOutlineRad);",
+          "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) input tile.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_render_sectors_state"
+          ]
+        },
+        "position": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Shaders.planetGrid.mouse.lerp(tile == null ? Vec3.Zero : tile.sub(position).rotate(Vec3.Y, getRotation()), 0.2f);",
+          "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) input position.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_render_sectors_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Shaders.planetGrid.mouse.lerp(tile == null ? Vec3.Zero : tile.sub(position).rotate(Vec3.Y, getRotation()), 0.2f);",
+          "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) input rotation.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_render_sectors_state"
+          ]
+        },
+        "mouse": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Shaders.planetGrid.mouse.lerp(tile == null ? Vec3.Zero : tile.sub(position).rotate(Vec3.Y, getRotation()), 0.2f);",
+          "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) input mouse.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_render_sectors_state"
+          ]
+        },
+        "cam_combined": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        shader.setUniformMatrix4(\"u_proj\", cam.combined.val);",
+          "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) input cam_combined.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_render_sectors_state"
+          ]
+        },
+        "transform_val": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        shader.setUniformMatrix4(\"u_trans\", getTransform(mat).val);",
+          "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) input transform_val.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_render_sectors_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetRenderSectorsProof",
+      "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) state."
+    },
+    "source_planet_render_sectors_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_render_sectors_state",
+      "source_slice": "N2827",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        mesh.render(shader, Gl.lines);",
+          "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) output ops.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_render_sectors_state"
+          ]
+        },
+        "scaled_outline_rad": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float scaledOutlineRad = outlineRad * radius;",
+          "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) output scaled_outline_rad.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_render_sectors_state"
+          ]
+        },
+        "mouse": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Shaders.planetGrid.mouse.lerp(tile == null ? Vec3.Zero : tile.sub(position).rotate(Vec3.Y, getRotation()), 0.2f);",
+          "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) output mouse.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_render_sectors_state"
+          ]
+        },
+        "mouse_target": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        Shaders.planetGrid.mouse.lerp(tile == null ? Vec3.Zero : tile.sub(position).rotate(Vec3.Y, getRotation()), 0.2f);",
+          "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) output mouse_target.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_render_sectors_state"
+          ]
+        },
+        "get_transform_calls": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        shader.setUniformMatrix4(\"u_trans\", getTransform(mat).val);",
+          "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) output get_transform_calls.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_render_sectors_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetRenderSectorsProof",
+      "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) state."
+    },
+    "source_planet_set_plane_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_set_plane_state",
+      "source_slice": "N2827",
+      "keys": {
+        "tile_v": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.v33.set(sector.tile.v).setLength((outlineRad + length) * radius).rotate(Vec3.Y, rotation).add(position),",
+          "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) input tile_v.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_set_plane_state"
+          ]
+        },
+        "outline_rad": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.v33.set(sector.tile.v).setLength((outlineRad + length) * radius).rotate(Vec3.Y, rotation).add(position),",
+          "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) input outline_rad.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_set_plane_state"
+          ]
+        },
+        "radius": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.v33.set(sector.tile.v).setLength((outlineRad + length) * radius).rotate(Vec3.Y, rotation).add(position),",
+          "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) input radius.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_set_plane_state"
+          ]
+        },
+        "position": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.v33.set(sector.tile.v).setLength((outlineRad + length) * radius).rotate(Vec3.Y, rotation).add(position),",
+          "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) input position.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_set_plane_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float rotation = -getRotation();",
+          "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) input rotation.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_set_plane_state"
+          ]
+        },
+        "plane_projected": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            sector.plane.project(Tmp.v32.set(sector.tile.v).add(Vec3.Y)).sub(sector.tile.v, radius).rotate(Vec3.Y, rotation).nor(),",
+          "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) input plane_projected.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_set_plane_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetSetPlaneProof",
+      "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) state."
+    },
+    "source_planet_set_plane_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_set_plane_state",
+      "source_slice": "N2827",
+      "keys": {
+        "origin": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.v33.set(sector.tile.v).setLength((outlineRad + length) * radius).rotate(Vec3.Y, rotation).add(position),",
+          "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) output origin.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_set_plane_state"
+          ]
+        },
+        "face": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            sector.plane.project(Tmp.v32.set(sector.tile.v).add(Vec3.Y)).sub(sector.tile.v, radius).rotate(Vec3.Y, rotation).nor(),",
+          "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) output face.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_set_plane_state"
+          ]
+        },
+        "right": {
+          "type": "Vector3",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            Tmp.v31.set(Tmp.v32).rotate(Vec3.Y, -rotation).add(sector.tile.v).rotate(sector.tile.v, 90).sub(sector.tile.v).rotate(Vec3.Y, rotation).nor()",
+          "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) output right.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_set_plane_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        projector.setPlane(",
+          "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) output ops.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_set_plane_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float rotation = -getRotation();",
+          "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) output rotation.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_set_plane_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetSetPlaneProof",
+      "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) state."
+    },
+    "source_unit_type_apply_outline_color_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_apply_outline_color_state",
+      "source_slice": "N2827",
+      "keys": {
+        "drown_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(unit.drownTime > 0 && unit.lastDrownFloor != null){",
+          "rule": "Source-backed UnitType.applyOutlineColor(Unit) input drown_time.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_outline_color_state"
+          ]
+        },
+        "floor_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(unit.drownTime > 0 && unit.lastDrownFloor != null){",
+          "rule": "Source-backed UnitType.applyOutlineColor(Unit) input floor_present.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_outline_color_state"
+          ]
+        },
+        "map_color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Draw.color(Color.white, Tmp.c1.set(unit.lastDrownFloor.mapColor).mul(0.8f), unit.drownTime * 0.9f);",
+          "rule": "Source-backed UnitType.applyOutlineColor(Unit) input map_color.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_outline_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeApplyOutlineColorProof",
+      "rule": "Source-backed UnitType.applyOutlineColor(Unit) state."
+    },
+    "source_unit_type_apply_outline_color_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_apply_outline_color_state",
+      "source_slice": "N2827",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Draw.color(Color.white, Tmp.c1.set(unit.lastDrownFloor.mapColor).mul(0.8f), unit.drownTime * 0.9f);",
+          "rule": "Source-backed UnitType.applyOutlineColor(Unit) output ops.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_outline_color_state"
+          ]
+        },
+        "floor_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(unit.drownTime > 0 && unit.lastDrownFloor != null){",
+          "rule": "Source-backed UnitType.applyOutlineColor(Unit) output floor_checked.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_outline_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeApplyOutlineColorProof",
+      "rule": "Source-backed UnitType.applyOutlineColor(Unit) state."
+    },
+    "source_unit_type_apply_color_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_apply_color_state",
+      "source_slice": "N2827",
+      "keys": {
+        "heal_flash": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(healFlash){",
+          "rule": "Source-backed UnitType.applyColor(Unit) input heal_flash.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_color_state"
+          ]
+        },
+        "heal_color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Tmp.c1.set(Color.white).lerp(healColor, Mathf.clamp(unit.healTime - unit.hitTime));",
+          "rule": "Source-backed UnitType.applyColor(Unit) input heal_color.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_color_state"
+          ]
+        },
+        "heal_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Tmp.c1.set(Color.white).lerp(healColor, Mathf.clamp(unit.healTime - unit.hitTime));",
+          "rule": "Source-backed UnitType.applyColor(Unit) input heal_time.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_color_state"
+          ]
+        },
+        "hit_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Tmp.c1.set(Color.white).lerp(healColor, Mathf.clamp(unit.healTime - unit.hitTime));",
+          "rule": "Source-backed UnitType.applyColor(Unit) input hit_time.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_color_state"
+          ]
+        },
+        "tmp_c1": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.mixcol(Tmp.c1, Math.max(unit.hitTime, !healFlash ? 0f : Mathf.clamp(unit.healTime)));",
+          "rule": "Source-backed UnitType.applyColor(Unit) input tmp_c1.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_color_state"
+          ]
+        },
+        "drown_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(unit.drownTime > 0 && unit.lastDrownFloor != null){",
+          "rule": "Source-backed UnitType.applyColor(Unit) input drown_time.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_color_state"
+          ]
+        },
+        "floor_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(unit.drownTime > 0 && unit.lastDrownFloor != null){",
+          "rule": "Source-backed UnitType.applyColor(Unit) input floor_present.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_color_state"
+          ]
+        },
+        "map_color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            Draw.mixcol(Tmp.c1.set(unit.lastDrownFloor.mapColor).mul(0.83f), unit.drownTime * 0.9f);",
+          "rule": "Source-backed UnitType.applyColor(Unit) input map_color.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_color_state"
+          ]
+        },
+        "renderer_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(renderer != null && renderer.overlays != null){",
+          "rule": "Source-backed UnitType.applyColor(Unit) input renderer_present.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_color_state"
+          ]
+        },
+        "overlays_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(renderer != null && renderer.overlays != null){",
+          "rule": "Source-backed UnitType.applyColor(Unit) input overlays_present.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeApplyColorProof",
+      "rule": "Source-backed UnitType.applyColor(Unit) state."
+    },
+    "source_unit_type_apply_color_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_apply_color_state",
+      "source_slice": "N2827",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            renderer.overlays.checkApplySelection(unit);",
+          "rule": "Source-backed UnitType.applyColor(Unit) output ops.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_color_state"
+          ]
+        },
+        "tmp_c1": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.mixcol(Tmp.c1, Math.max(unit.hitTime, !healFlash ? 0f : Mathf.clamp(unit.healTime)));",
+          "rule": "Source-backed UnitType.applyColor(Unit) output tmp_c1.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_color_state"
+          ]
+        },
+        "mixcol_alpha": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        Draw.mixcol(Tmp.c1, Math.max(unit.hitTime, !healFlash ? 0f : Mathf.clamp(unit.healTime)));",
+          "rule": "Source-backed UnitType.applyColor(Unit) output mixcol_alpha.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_color_state"
+          ]
+        },
+        "floor_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(unit.drownTime > 0 && unit.lastDrownFloor != null){",
+          "rule": "Source-backed UnitType.applyColor(Unit) output floor_checked.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_color_state"
+          ]
+        },
+        "overlays_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(renderer != null && renderer.overlays != null){",
+          "rule": "Source-backed UnitType.applyColor(Unit) output overlays_checked.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_apply_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeApplyColorProof",
+      "rule": "Source-backed UnitType.applyColor(Unit) state."
     }
   },
   "version": 1

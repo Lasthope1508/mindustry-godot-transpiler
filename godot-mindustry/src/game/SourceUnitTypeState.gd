@@ -941,6 +941,47 @@ static func source_unit_type_set_engines_mirror_state(engines: Array, array: Arr
 static func source_unit_engine_copy_state(x: float, y: float, radius: float, rotation: float) -> Dictionary:
 	return {"x": x, "y": y, "radius": radius, "rotation": rotation}
 
+# UnitType.applyOutlineColor/applyColor (N2827,
+# UnitType.java:1982-2002): entity-descriptor frame;
+# Draw side effects are descriptor ops in exact Java
+# order. Arc Color.mul(float) scales RGB only (alpha
+# kept) then clamps; short-circuit evaluated flags pin
+# floor/overlays checks. After engine copy in this
+# home, before the generated bridges.
+static func _unit_type_color_mul_rgb(color: Color, scale: float) -> Color:
+	return Color(clampf(color.r * scale, 0.0, 1.0), clampf(color.g * scale, 0.0, 1.0), clampf(color.b * scale, 0.0, 1.0), color.a)
+
+
+static func source_unit_type_apply_outline_color_state(drown_time: float, floor_present: bool, map_color: Color) -> Dictionary:
+	var ops: Array = []
+	var floor_checked := false
+	if drown_time > 0.0:
+		floor_checked = true
+		if floor_present:
+			ops.append(["draw_color", Color.WHITE, _unit_type_color_mul_rgb(map_color, 0.8), drown_time * 0.9])
+	return {"ops": ops, "floor_checked": floor_checked}
+
+
+static func source_unit_type_apply_color_state(heal_flash: bool, heal_color: Color, heal_time: float, hit_time: float, tmp_c1: Color, drown_time: float, floor_present: bool, map_color: Color, renderer_present: bool, overlays_present: bool) -> Dictionary:
+	var ops: Array = [["draw_color_reset"]]
+	var c1: Color = tmp_c1
+	if heal_flash:
+		c1 = Color.WHITE.lerp(heal_color, clampf(heal_time - hit_time, 0.0, 1.0))
+	var mixcol_alpha: float = maxf(hit_time, clampf(heal_time, 0.0, 1.0) if heal_flash else 0.0)
+	ops.append(["mixcol", c1, mixcol_alpha])
+	var floor_checked := false
+	if drown_time > 0.0:
+		floor_checked = true
+		if floor_present:
+			c1 = _unit_type_color_mul_rgb(map_color, 0.83)
+			ops.append(["mixcol", c1, drown_time * 0.9])
+	var overlays_checked := false
+	if renderer_present:
+		overlays_checked = true
+		if overlays_present:
+			ops.append(["check_apply_selection"])
+	return {"ops": ops, "tmp_c1": c1, "mixcol_alpha": mixcol_alpha, "floor_checked": floor_checked, "overlays_checked": overlays_checked}
+
 static func generated_create_controller_bridge_state(controller_get: Callable, unit: Variant) -> Dictionary:
 	var result: Variant = _generated_call(source_text.SOURCE_UNIT_TYPE_CREATE_CONTROLLER_GENERATED_METHOD, [controller_get, unit])
 	var canonical := create_controller_state(controller_get, unit)

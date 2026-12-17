@@ -150958,6 +150958,517 @@
       ],
       "runtime_proof": "/root/C08SpawnGroupCreateUnitWaveProof",
       "rule": "Source-backed SpawnGroup.createUnit(Team, int) state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_fill_state": {
+      "status": "active",
+      "source_slice": "N2827",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.fill(VertexBatch3D, Sector, Color, float)",
+      "params": [
+        {
+          "name": "outline_rad",
+          "type": "float",
+          "schema": "source_planet_fill_state_input.outline_rad"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_fill_state_input.radius"
+        },
+        {
+          "name": "offset",
+          "type": "float",
+          "schema": "source_planet_fill_state_input.offset"
+        },
+        {
+          "name": "corners",
+          "type": "Array",
+          "schema": "source_planet_fill_state_input.corners"
+        },
+        {
+          "name": "tile_v",
+          "type": "Vector3",
+          "schema": "source_planet_fill_state_input.tile_v"
+        },
+        {
+          "name": "color",
+          "type": "Color",
+          "schema": "source_planet_fill_state_input.color"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "rr",
+        "ops",
+        "tri_count"
+      ],
+      "tests": [
+        "test_c08_planet_fill_registration",
+        "test_all_c08_planet_fill_input_evidence_is_exact",
+        "test_planet_fill_state",
+        "test_reference_graph_and_actual_c08_planet_fill"
+      ],
+      "runtime_proof": "/root/C08PlanetFillProof",
+      "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_render_sectors_state": {
+      "status": "active",
+      "source_slice": "N2827",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams)",
+      "params": [
+        {
+          "name": "renderer_present",
+          "type": "bool",
+          "schema": "source_planet_render_sectors_state_input.renderer_present"
+        },
+        {
+          "name": "outline_rad",
+          "type": "float",
+          "schema": "source_planet_render_sectors_state_input.outline_rad"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_render_sectors_state_input.radius"
+        },
+        {
+          "name": "tile",
+          "type": "Variant",
+          "schema": "source_planet_render_sectors_state_input.tile"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_planet_render_sectors_state_input.position"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_planet_render_sectors_state_input.rotation"
+        },
+        {
+          "name": "mouse",
+          "type": "Vector3",
+          "schema": "source_planet_render_sectors_state_input.mouse"
+        },
+        {
+          "name": "cam_combined",
+          "type": "Array",
+          "schema": "source_planet_render_sectors_state_input.cam_combined"
+        },
+        {
+          "name": "transform_val",
+          "type": "Array",
+          "schema": "source_planet_render_sectors_state_input.transform_val"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "scaled_outline_rad",
+        "mouse",
+        "mouse_target",
+        "get_transform_calls"
+      ],
+      "tests": [
+        "test_c08_planet_render_sectors_registration",
+        "test_all_c08_planet_render_sectors_input_evidence_is_exact",
+        "test_planet_render_sectors_state",
+        "test_reference_graph_and_actual_c08_planet_render_sectors"
+      ],
+      "runtime_proof": "/root/C08PlanetRenderSectorsProof",
+      "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_set_plane_state": {
+      "status": "active",
+      "source_slice": "N2827",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "source_method": "Planet.setPlane(Sector, PlaneBatch3D)",
+      "params": [
+        {
+          "name": "tile_v",
+          "type": "Vector3",
+          "schema": "source_planet_set_plane_state_input.tile_v"
+        },
+        {
+          "name": "outline_rad",
+          "type": "float",
+          "schema": "source_planet_set_plane_state_input.outline_rad"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_set_plane_state_input.radius"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_planet_set_plane_state_input.position"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_planet_set_plane_state_input.rotation"
+        },
+        {
+          "name": "plane_projected",
+          "type": "Vector3",
+          "schema": "source_planet_set_plane_state_input.plane_projected"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "origin",
+        "face",
+        "right",
+        "ops",
+        "rotation"
+      ],
+      "tests": [
+        "test_c08_planet_set_plane_registration",
+        "test_all_c08_planet_set_plane_input_evidence_is_exact",
+        "test_planet_set_plane_state",
+        "test_reference_graph_and_actual_c08_planet_set_plane"
+      ],
+      "runtime_proof": "/root/C08PlanetSetPlaneProof",
+      "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) state."
+    },
+    "SourceUnitTypeState.source_unit_type_apply_outline_color_state": {
+      "status": "active",
+      "source_slice": "N2827",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.applyOutlineColor(Unit)",
+      "params": [
+        {
+          "name": "drown_time",
+          "type": "float",
+          "schema": "source_unit_type_apply_outline_color_state_input.drown_time"
+        },
+        {
+          "name": "floor_present",
+          "type": "bool",
+          "schema": "source_unit_type_apply_outline_color_state_input.floor_present"
+        },
+        {
+          "name": "map_color",
+          "type": "Color",
+          "schema": "source_unit_type_apply_outline_color_state_input.map_color"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "floor_checked"
+      ],
+      "tests": [
+        "test_c08_unit_type_apply_outline_color_registration",
+        "test_all_c08_unit_type_apply_outline_color_input_evidence_is_exact",
+        "test_unit_type_apply_outline_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_outline_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyOutlineColorProof",
+      "rule": "Source-backed UnitType.applyOutlineColor(Unit) state."
+    },
+    "SourceUnitTypeState.source_unit_type_apply_color_state": {
+      "status": "active",
+      "source_slice": "N2827",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.applyColor(Unit)",
+      "params": [
+        {
+          "name": "heal_flash",
+          "type": "bool",
+          "schema": "source_unit_type_apply_color_state_input.heal_flash"
+        },
+        {
+          "name": "heal_color",
+          "type": "Color",
+          "schema": "source_unit_type_apply_color_state_input.heal_color"
+        },
+        {
+          "name": "heal_time",
+          "type": "float",
+          "schema": "source_unit_type_apply_color_state_input.heal_time"
+        },
+        {
+          "name": "hit_time",
+          "type": "float",
+          "schema": "source_unit_type_apply_color_state_input.hit_time"
+        },
+        {
+          "name": "tmp_c1",
+          "type": "Color",
+          "schema": "source_unit_type_apply_color_state_input.tmp_c1"
+        },
+        {
+          "name": "drown_time",
+          "type": "float",
+          "schema": "source_unit_type_apply_color_state_input.drown_time"
+        },
+        {
+          "name": "floor_present",
+          "type": "bool",
+          "schema": "source_unit_type_apply_color_state_input.floor_present"
+        },
+        {
+          "name": "map_color",
+          "type": "Color",
+          "schema": "source_unit_type_apply_color_state_input.map_color"
+        },
+        {
+          "name": "renderer_present",
+          "type": "bool",
+          "schema": "source_unit_type_apply_color_state_input.renderer_present"
+        },
+        {
+          "name": "overlays_present",
+          "type": "bool",
+          "schema": "source_unit_type_apply_color_state_input.overlays_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "tmp_c1",
+        "mixcol_alpha",
+        "floor_checked",
+        "overlays_checked"
+      ],
+      "tests": [
+        "test_c08_unit_type_apply_color_registration",
+        "test_all_c08_unit_type_apply_color_input_evidence_is_exact",
+        "test_unit_type_apply_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyColorProof",
+      "rule": "Source-backed UnitType.applyColor(Unit) state."
+    },
+    "SourceContentRegistryRuntimeState.source_planet_fill_state; SourceContentRegistryRuntimeState.source_planet_render_sectors_state; SourceContentRegistryRuntimeState.source_planet_set_plane_state; SourceUnitTypeState.source_unit_type_apply_outline_color_state; SourceUnitTypeState.source_unit_type_apply_color_state": {
+      "status": "active",
+      "source_slice": "N2827",
+      "java_source": "core/src/mindustry/type/Planet.java; core/src/mindustry/type/UnitType.java",
+      "source_method": "Planet.fill(VertexBatch3D, Sector, Color, float); Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams); Planet.setPlane(Sector, PlaneBatch3D); UnitType.applyOutlineColor(Unit); UnitType.applyColor(Unit)",
+      "params": [
+        {
+          "name": "outline_rad",
+          "type": "float",
+          "schema": "source_planet_fill_state_input.outline_rad"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_fill_state_input.radius"
+        },
+        {
+          "name": "offset",
+          "type": "float",
+          "schema": "source_planet_fill_state_input.offset"
+        },
+        {
+          "name": "corners",
+          "type": "Array",
+          "schema": "source_planet_fill_state_input.corners"
+        },
+        {
+          "name": "tile_v",
+          "type": "Vector3",
+          "schema": "source_planet_fill_state_input.tile_v"
+        },
+        {
+          "name": "color",
+          "type": "Color",
+          "schema": "source_planet_fill_state_input.color"
+        },
+        {
+          "name": "renderer_present",
+          "type": "bool",
+          "schema": "source_planet_render_sectors_state_input.renderer_present"
+        },
+        {
+          "name": "outline_rad",
+          "type": "float",
+          "schema": "source_planet_render_sectors_state_input.outline_rad"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_render_sectors_state_input.radius"
+        },
+        {
+          "name": "tile",
+          "type": "Variant",
+          "schema": "source_planet_render_sectors_state_input.tile"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_planet_render_sectors_state_input.position"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_planet_render_sectors_state_input.rotation"
+        },
+        {
+          "name": "mouse",
+          "type": "Vector3",
+          "schema": "source_planet_render_sectors_state_input.mouse"
+        },
+        {
+          "name": "cam_combined",
+          "type": "Array",
+          "schema": "source_planet_render_sectors_state_input.cam_combined"
+        },
+        {
+          "name": "transform_val",
+          "type": "Array",
+          "schema": "source_planet_render_sectors_state_input.transform_val"
+        },
+        {
+          "name": "tile_v",
+          "type": "Vector3",
+          "schema": "source_planet_set_plane_state_input.tile_v"
+        },
+        {
+          "name": "outline_rad",
+          "type": "float",
+          "schema": "source_planet_set_plane_state_input.outline_rad"
+        },
+        {
+          "name": "radius",
+          "type": "float",
+          "schema": "source_planet_set_plane_state_input.radius"
+        },
+        {
+          "name": "position",
+          "type": "Vector3",
+          "schema": "source_planet_set_plane_state_input.position"
+        },
+        {
+          "name": "rotation",
+          "type": "float",
+          "schema": "source_planet_set_plane_state_input.rotation"
+        },
+        {
+          "name": "plane_projected",
+          "type": "Vector3",
+          "schema": "source_planet_set_plane_state_input.plane_projected"
+        },
+        {
+          "name": "drown_time",
+          "type": "float",
+          "schema": "source_unit_type_apply_outline_color_state_input.drown_time"
+        },
+        {
+          "name": "floor_present",
+          "type": "bool",
+          "schema": "source_unit_type_apply_outline_color_state_input.floor_present"
+        },
+        {
+          "name": "map_color",
+          "type": "Color",
+          "schema": "source_unit_type_apply_outline_color_state_input.map_color"
+        },
+        {
+          "name": "heal_flash",
+          "type": "bool",
+          "schema": "source_unit_type_apply_color_state_input.heal_flash"
+        },
+        {
+          "name": "heal_color",
+          "type": "Color",
+          "schema": "source_unit_type_apply_color_state_input.heal_color"
+        },
+        {
+          "name": "heal_time",
+          "type": "float",
+          "schema": "source_unit_type_apply_color_state_input.heal_time"
+        },
+        {
+          "name": "hit_time",
+          "type": "float",
+          "schema": "source_unit_type_apply_color_state_input.hit_time"
+        },
+        {
+          "name": "tmp_c1",
+          "type": "Color",
+          "schema": "source_unit_type_apply_color_state_input.tmp_c1"
+        },
+        {
+          "name": "drown_time",
+          "type": "float",
+          "schema": "source_unit_type_apply_color_state_input.drown_time"
+        },
+        {
+          "name": "floor_present",
+          "type": "bool",
+          "schema": "source_unit_type_apply_color_state_input.floor_present"
+        },
+        {
+          "name": "map_color",
+          "type": "Color",
+          "schema": "source_unit_type_apply_color_state_input.map_color"
+        },
+        {
+          "name": "renderer_present",
+          "type": "bool",
+          "schema": "source_unit_type_apply_color_state_input.renderer_present"
+        },
+        {
+          "name": "overlays_present",
+          "type": "bool",
+          "schema": "source_unit_type_apply_color_state_input.overlays_present"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "rr",
+        "ops",
+        "tri_count",
+        "ops",
+        "scaled_outline_rad",
+        "mouse",
+        "mouse_target",
+        "get_transform_calls",
+        "origin",
+        "face",
+        "right",
+        "ops",
+        "rotation",
+        "ops",
+        "floor_checked",
+        "ops",
+        "tmp_c1",
+        "mixcol_alpha",
+        "floor_checked",
+        "overlays_checked"
+      ],
+      "tests": [
+        "test_c08_planet_fill_registration",
+        "test_all_c08_planet_fill_input_evidence_is_exact",
+        "test_planet_fill_state",
+        "test_reference_graph_and_actual_c08_planet_fill",
+        "test_c08_planet_render_sectors_registration",
+        "test_all_c08_planet_render_sectors_input_evidence_is_exact",
+        "test_planet_render_sectors_state",
+        "test_reference_graph_and_actual_c08_planet_render_sectors",
+        "test_c08_planet_set_plane_registration",
+        "test_all_c08_planet_set_plane_input_evidence_is_exact",
+        "test_planet_set_plane_state",
+        "test_reference_graph_and_actual_c08_planet_set_plane",
+        "test_c08_unit_type_apply_outline_color_registration",
+        "test_all_c08_unit_type_apply_outline_color_input_evidence_is_exact",
+        "test_unit_type_apply_outline_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_outline_color",
+        "test_c08_unit_type_apply_color_registration",
+        "test_all_c08_unit_type_apply_color_input_evidence_is_exact",
+        "test_unit_type_apply_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_color"
+      ],
+      "runtime_proof": "/root/C08PlanetFillProof; /root/C08PlanetRenderSectorsProof; /root/C08PlanetSetPlaneProof; /root/C08UnitTypeApplyOutlineColorProof; /root/C08UnitTypeApplyColorProof",
+      "rule": "Source-backed N2827 bundled entity-descriptor state.",
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_planet_fill_state; SourceContentRegistryRuntimeState.source_planet_render_sectors_state; SourceContentRegistryRuntimeState.source_planet_set_plane_state; SourceUnitTypeState.source_unit_type_apply_outline_color_state; SourceUnitTypeState.source_unit_type_apply_color_state"
     }
   },
   "policy": {

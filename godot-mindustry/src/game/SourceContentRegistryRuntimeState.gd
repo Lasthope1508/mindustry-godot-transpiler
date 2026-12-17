@@ -3030,6 +3030,61 @@ static func source_planet_intersect_state(ray_origin: Vector3, ray_direction: Ve
 static func source_planet_visible_state(visible: bool) -> Dictionary:
 	return {"visible": visible}
 
+# Planet.fill/renderSectors/setPlane (N2827, Planet.java:586-712):
+# entity-descriptor frame; batch/shader/projector side
+# effects are descriptor ops in exact Java order, no live
+# planet/batch object is ported. After visible (529) in
+# Java order (lookAt 692 sits after setPlane in Java but
+# was ported earlier in this home).
+static func _planet_set_length(vec: Vector3, length: float) -> Vector3:
+	var old_len2: float = vec.length_squared()
+	var len2: float = length * length
+	if old_len2 == 0.0 or old_len2 == len2:
+		return vec
+	return vec * sqrt(len2 / old_len2)
+
+
+static func _planet_rotate_y(vec: Vector3, degrees: float) -> Vector3:
+	var angle: float = deg_to_rad(degrees)
+	var c: float = cos(angle)
+	var s: float = sin(angle)
+	return Vector3(c * vec.x + s * vec.z, vec.y, -s * vec.x + c * vec.z)
+
+
+static func source_planet_fill_state(outline_rad: float, radius: float, offset: float, corners: Array, tile_v: Vector3, color: Color) -> Dictionary:
+	var rr: float = PackedFloat32Array([outline_rad * radius + offset])[0]
+	var ops: Array = []
+	for i in range(corners.size()):
+		var corner: Vector3 = corners[i]
+		var next_corner: Vector3 = corners[(i + 1) % corners.size()]
+		ops.append(["tri", _planet_set_length(corner, rr), _planet_set_length(next_corner, rr), _planet_set_length(tile_v, rr), color])
+	return {"rr": rr, "ops": ops, "tri_count": ops.size()}
+
+
+static func source_planet_render_sectors_state(renderer_present: bool, outline_rad: float, radius: float, tile: Variant, position: Vector3, rotation: float, mouse: Vector3, cam_combined: Array, transform_val: Array) -> Dictionary:
+	var ops: Array = [["proj_mul_transform"]]
+	if renderer_present:
+		ops.append(["renderer_render_sectors"])
+	var scaled_outline_rad: float = PackedFloat32Array([outline_rad * radius])[0]
+	var mouse_target: Vector3 = Vector3.ZERO if tile == null else _planet_rotate_y((tile as Vector3) - position, rotation)
+	var new_mouse: Vector3 = mouse.lerp(mouse_target, 0.2)
+	ops.append(["mouse_lerp", mouse_target, 0.2])
+	ops.append(["shader_bind"])
+	ops.append(["set_uniform_matrix4", "u_proj", cam_combined])
+	ops.append(["set_uniform_matrix4", "u_trans", transform_val])
+	ops.append(["shader_apply"])
+	ops.append(["mesh_render_lines"])
+	return {"ops": ops, "scaled_outline_rad": scaled_outline_rad, "mouse": new_mouse, "mouse_target": mouse_target, "get_transform_calls": 2}
+
+
+static func source_planet_set_plane_state(tile_v: Vector3, outline_rad: float, radius: float, position: Vector3, rotation: float, plane_projected: Vector3) -> Dictionary:
+	var neg_rotation: float = -rotation
+	var length: float = 0.01
+	var origin: Vector3 = _planet_rotate_y(_planet_set_length(tile_v, (outline_rad + length) * radius), neg_rotation) + position
+	var face: Vector3 = _planet_rotate_y(plane_projected - tile_v * radius, neg_rotation).normalized()
+	var right: Vector3 = _planet_rotate_y(((_planet_rotate_y(face, rotation) + tile_v).rotated(tile_v.normalized(), deg_to_rad(90.0))) - tile_v, neg_rotation).normalized()
+	return {"origin": origin, "face": face, "right": right, "ops": [["set_plane", origin, face, right]], "rotation": neg_rotation}
+
 # Planet.lookAt(Sector, Vec3) (N2675, Planet.java:692-694):
 #     public Vec3 lookAt(Sector sector, Vec3 out){
 #         return out.set(sector.tile.v).rotate(Vec3.Y, -getRotation());

@@ -334441,6 +334441,870 @@
         "test_reference_graph_and_actual_c08_spawn_group_create_unit_wave"
       ],
       "runtime_proof": "/root/C08SpawnGroupCreateUnitWaveProof"
+    },
+    "source_planet_fill_state_input.outline_rad": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_fill_state",
+      "godot_symbol": "source_planet_fill_state_input.outline_rad",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.fill(VertexBatch3D, Sector, Color, float)",
+      "java_expr": "    public void fill(VertexBatch3D batch, Sector sector, Color color, float offset){",
+      "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) input outline_rad.",
+      "tests": [
+        "test_c08_planet_fill_registration",
+        "test_all_c08_planet_fill_input_evidence_is_exact",
+        "test_planet_fill_state",
+        "test_reference_graph_and_actual_c08_planet_fill"
+      ],
+      "runtime_proof": "/root/C08PlanetFillProof"
+    },
+    "source_planet_fill_state_input.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_fill_state",
+      "godot_symbol": "source_planet_fill_state_input.radius",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.fill(VertexBatch3D, Sector, Color, float)",
+      "java_expr": "        float rr = outlineRad * radius + offset;",
+      "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) input radius.",
+      "tests": [
+        "test_c08_planet_fill_registration",
+        "test_all_c08_planet_fill_input_evidence_is_exact",
+        "test_planet_fill_state",
+        "test_reference_graph_and_actual_c08_planet_fill"
+      ],
+      "runtime_proof": "/root/C08PlanetFillProof"
+    },
+    "source_planet_fill_state_input.offset": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_fill_state",
+      "godot_symbol": "source_planet_fill_state_input.offset",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.fill(VertexBatch3D, Sector, Color, float)",
+      "java_expr": "    public void fill(VertexBatch3D batch, Sector sector, Color color, float offset){",
+      "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) input offset.",
+      "tests": [
+        "test_c08_planet_fill_registration",
+        "test_all_c08_planet_fill_input_evidence_is_exact",
+        "test_planet_fill_state",
+        "test_reference_graph_and_actual_c08_planet_fill"
+      ],
+      "runtime_proof": "/root/C08PlanetFillProof"
+    },
+    "source_planet_fill_state_input.corners": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_fill_state",
+      "godot_symbol": "source_planet_fill_state_input.corners",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.fill(VertexBatch3D, Sector, Color, float)",
+      "java_expr": "        for(int i = 0; i < sector.tile.corners.length; i++){",
+      "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) input corners.",
+      "tests": [
+        "test_c08_planet_fill_registration",
+        "test_all_c08_planet_fill_input_evidence_is_exact",
+        "test_planet_fill_state",
+        "test_reference_graph_and_actual_c08_planet_fill"
+      ],
+      "runtime_proof": "/root/C08PlanetFillProof"
+    },
+    "source_planet_fill_state_input.tile_v": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_fill_state",
+      "godot_symbol": "source_planet_fill_state_input.tile_v",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.fill(VertexBatch3D, Sector, Color, float)",
+      "java_expr": "            batch.tri(Tmp.v31.set(c.v).setLength(rr), Tmp.v32.set(next.v).setLength(rr), Tmp.v33.set(sector.tile.v).setLength(rr), color);",
+      "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) input tile_v.",
+      "tests": [
+        "test_c08_planet_fill_registration",
+        "test_all_c08_planet_fill_input_evidence_is_exact",
+        "test_planet_fill_state",
+        "test_reference_graph_and_actual_c08_planet_fill"
+      ],
+      "runtime_proof": "/root/C08PlanetFillProof"
+    },
+    "source_planet_fill_state_input.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_fill_state",
+      "godot_symbol": "source_planet_fill_state_input.color",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.fill(VertexBatch3D, Sector, Color, float)",
+      "java_expr": "    public void fill(VertexBatch3D batch, Sector sector, Color color, float offset){",
+      "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) input color.",
+      "tests": [
+        "test_c08_planet_fill_registration",
+        "test_all_c08_planet_fill_input_evidence_is_exact",
+        "test_planet_fill_state",
+        "test_reference_graph_and_actual_c08_planet_fill"
+      ],
+      "runtime_proof": "/root/C08PlanetFillProof"
+    },
+    "source_planet_fill_state_result.rr": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_fill_state",
+      "godot_symbol": "source_planet_fill_state_result.rr",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.fill(VertexBatch3D, Sector, Color, float)",
+      "java_expr": "        float rr = outlineRad * radius + offset;",
+      "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) output rr.",
+      "tests": [
+        "test_c08_planet_fill_registration",
+        "test_all_c08_planet_fill_input_evidence_is_exact",
+        "test_planet_fill_state",
+        "test_reference_graph_and_actual_c08_planet_fill"
+      ],
+      "runtime_proof": "/root/C08PlanetFillProof"
+    },
+    "source_planet_fill_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_fill_state",
+      "godot_symbol": "source_planet_fill_state_result.ops",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.fill(VertexBatch3D, Sector, Color, float)",
+      "java_expr": "            batch.tri(Tmp.v31.set(c.v).setLength(rr), Tmp.v32.set(next.v).setLength(rr), Tmp.v33.set(sector.tile.v).setLength(rr), color);",
+      "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) output ops.",
+      "tests": [
+        "test_c08_planet_fill_registration",
+        "test_all_c08_planet_fill_input_evidence_is_exact",
+        "test_planet_fill_state",
+        "test_reference_graph_and_actual_c08_planet_fill"
+      ],
+      "runtime_proof": "/root/C08PlanetFillProof"
+    },
+    "source_planet_fill_state_result.tri_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_fill_state",
+      "godot_symbol": "source_planet_fill_state_result.tri_count",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.fill(VertexBatch3D, Sector, Color, float)",
+      "java_expr": "        for(int i = 0; i < sector.tile.corners.length; i++){",
+      "rule": "Source-backed Planet.fill(VertexBatch3D, Sector, Color, float) output tri_count.",
+      "tests": [
+        "test_c08_planet_fill_registration",
+        "test_all_c08_planet_fill_input_evidence_is_exact",
+        "test_planet_fill_state",
+        "test_reference_graph_and_actual_c08_planet_fill"
+      ],
+      "runtime_proof": "/root/C08PlanetFillProof"
+    },
+    "source_planet_render_sectors_state_input.renderer_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_render_sectors_state",
+      "godot_symbol": "source_planet_render_sectors_state_input.renderer_present",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams)",
+      "java_expr": "        if(params.renderer != null){",
+      "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) input renderer_present.",
+      "tests": [
+        "test_c08_planet_render_sectors_registration",
+        "test_all_c08_planet_render_sectors_input_evidence_is_exact",
+        "test_planet_render_sectors_state",
+        "test_reference_graph_and_actual_c08_planet_render_sectors"
+      ],
+      "runtime_proof": "/root/C08PlanetRenderSectorsProof"
+    },
+    "source_planet_render_sectors_state_input.outline_rad": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_render_sectors_state",
+      "godot_symbol": "source_planet_render_sectors_state_input.outline_rad",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams)",
+      "java_expr": "        float scaledOutlineRad = outlineRad * radius;",
+      "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) input outline_rad.",
+      "tests": [
+        "test_c08_planet_render_sectors_registration",
+        "test_all_c08_planet_render_sectors_input_evidence_is_exact",
+        "test_planet_render_sectors_state",
+        "test_reference_graph_and_actual_c08_planet_render_sectors"
+      ],
+      "runtime_proof": "/root/C08PlanetRenderSectorsProof"
+    },
+    "source_planet_render_sectors_state_input.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_render_sectors_state",
+      "godot_symbol": "source_planet_render_sectors_state_input.radius",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams)",
+      "java_expr": "        float scaledOutlineRad = outlineRad * radius;",
+      "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) input radius.",
+      "tests": [
+        "test_c08_planet_render_sectors_registration",
+        "test_all_c08_planet_render_sectors_input_evidence_is_exact",
+        "test_planet_render_sectors_state",
+        "test_reference_graph_and_actual_c08_planet_render_sectors"
+      ],
+      "runtime_proof": "/root/C08PlanetRenderSectorsProof"
+    },
+    "source_planet_render_sectors_state_input.tile": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_render_sectors_state",
+      "godot_symbol": "source_planet_render_sectors_state_input.tile",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams)",
+      "java_expr": "        Vec3 tile = intersect(cam.getMouseRay(), scaledOutlineRad);",
+      "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) input tile.",
+      "tests": [
+        "test_c08_planet_render_sectors_registration",
+        "test_all_c08_planet_render_sectors_input_evidence_is_exact",
+        "test_planet_render_sectors_state",
+        "test_reference_graph_and_actual_c08_planet_render_sectors"
+      ],
+      "runtime_proof": "/root/C08PlanetRenderSectorsProof"
+    },
+    "source_planet_render_sectors_state_input.position": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_render_sectors_state",
+      "godot_symbol": "source_planet_render_sectors_state_input.position",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams)",
+      "java_expr": "        Shaders.planetGrid.mouse.lerp(tile == null ? Vec3.Zero : tile.sub(position).rotate(Vec3.Y, getRotation()), 0.2f);",
+      "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) input position.",
+      "tests": [
+        "test_c08_planet_render_sectors_registration",
+        "test_all_c08_planet_render_sectors_input_evidence_is_exact",
+        "test_planet_render_sectors_state",
+        "test_reference_graph_and_actual_c08_planet_render_sectors"
+      ],
+      "runtime_proof": "/root/C08PlanetRenderSectorsProof"
+    },
+    "source_planet_render_sectors_state_input.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_render_sectors_state",
+      "godot_symbol": "source_planet_render_sectors_state_input.rotation",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams)",
+      "java_expr": "        Shaders.planetGrid.mouse.lerp(tile == null ? Vec3.Zero : tile.sub(position).rotate(Vec3.Y, getRotation()), 0.2f);",
+      "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) input rotation.",
+      "tests": [
+        "test_c08_planet_render_sectors_registration",
+        "test_all_c08_planet_render_sectors_input_evidence_is_exact",
+        "test_planet_render_sectors_state",
+        "test_reference_graph_and_actual_c08_planet_render_sectors"
+      ],
+      "runtime_proof": "/root/C08PlanetRenderSectorsProof"
+    },
+    "source_planet_render_sectors_state_input.mouse": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_render_sectors_state",
+      "godot_symbol": "source_planet_render_sectors_state_input.mouse",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams)",
+      "java_expr": "        Shaders.planetGrid.mouse.lerp(tile == null ? Vec3.Zero : tile.sub(position).rotate(Vec3.Y, getRotation()), 0.2f);",
+      "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) input mouse.",
+      "tests": [
+        "test_c08_planet_render_sectors_registration",
+        "test_all_c08_planet_render_sectors_input_evidence_is_exact",
+        "test_planet_render_sectors_state",
+        "test_reference_graph_and_actual_c08_planet_render_sectors"
+      ],
+      "runtime_proof": "/root/C08PlanetRenderSectorsProof"
+    },
+    "source_planet_render_sectors_state_input.cam_combined": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_render_sectors_state",
+      "godot_symbol": "source_planet_render_sectors_state_input.cam_combined",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams)",
+      "java_expr": "        shader.setUniformMatrix4(\"u_proj\", cam.combined.val);",
+      "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) input cam_combined.",
+      "tests": [
+        "test_c08_planet_render_sectors_registration",
+        "test_all_c08_planet_render_sectors_input_evidence_is_exact",
+        "test_planet_render_sectors_state",
+        "test_reference_graph_and_actual_c08_planet_render_sectors"
+      ],
+      "runtime_proof": "/root/C08PlanetRenderSectorsProof"
+    },
+    "source_planet_render_sectors_state_input.transform_val": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_render_sectors_state",
+      "godot_symbol": "source_planet_render_sectors_state_input.transform_val",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams)",
+      "java_expr": "        shader.setUniformMatrix4(\"u_trans\", getTransform(mat).val);",
+      "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) input transform_val.",
+      "tests": [
+        "test_c08_planet_render_sectors_registration",
+        "test_all_c08_planet_render_sectors_input_evidence_is_exact",
+        "test_planet_render_sectors_state",
+        "test_reference_graph_and_actual_c08_planet_render_sectors"
+      ],
+      "runtime_proof": "/root/C08PlanetRenderSectorsProof"
+    },
+    "source_planet_render_sectors_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_render_sectors_state",
+      "godot_symbol": "source_planet_render_sectors_state_result.ops",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams)",
+      "java_expr": "        mesh.render(shader, Gl.lines);",
+      "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) output ops.",
+      "tests": [
+        "test_c08_planet_render_sectors_registration",
+        "test_all_c08_planet_render_sectors_input_evidence_is_exact",
+        "test_planet_render_sectors_state",
+        "test_reference_graph_and_actual_c08_planet_render_sectors"
+      ],
+      "runtime_proof": "/root/C08PlanetRenderSectorsProof"
+    },
+    "source_planet_render_sectors_state_result.scaled_outline_rad": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_render_sectors_state",
+      "godot_symbol": "source_planet_render_sectors_state_result.scaled_outline_rad",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams)",
+      "java_expr": "        float scaledOutlineRad = outlineRad * radius;",
+      "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) output scaled_outline_rad.",
+      "tests": [
+        "test_c08_planet_render_sectors_registration",
+        "test_all_c08_planet_render_sectors_input_evidence_is_exact",
+        "test_planet_render_sectors_state",
+        "test_reference_graph_and_actual_c08_planet_render_sectors"
+      ],
+      "runtime_proof": "/root/C08PlanetRenderSectorsProof"
+    },
+    "source_planet_render_sectors_state_result.mouse": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_render_sectors_state",
+      "godot_symbol": "source_planet_render_sectors_state_result.mouse",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams)",
+      "java_expr": "        Shaders.planetGrid.mouse.lerp(tile == null ? Vec3.Zero : tile.sub(position).rotate(Vec3.Y, getRotation()), 0.2f);",
+      "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) output mouse.",
+      "tests": [
+        "test_c08_planet_render_sectors_registration",
+        "test_all_c08_planet_render_sectors_input_evidence_is_exact",
+        "test_planet_render_sectors_state",
+        "test_reference_graph_and_actual_c08_planet_render_sectors"
+      ],
+      "runtime_proof": "/root/C08PlanetRenderSectorsProof"
+    },
+    "source_planet_render_sectors_state_result.mouse_target": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_render_sectors_state",
+      "godot_symbol": "source_planet_render_sectors_state_result.mouse_target",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams)",
+      "java_expr": "        Shaders.planetGrid.mouse.lerp(tile == null ? Vec3.Zero : tile.sub(position).rotate(Vec3.Y, getRotation()), 0.2f);",
+      "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) output mouse_target.",
+      "tests": [
+        "test_c08_planet_render_sectors_registration",
+        "test_all_c08_planet_render_sectors_input_evidence_is_exact",
+        "test_planet_render_sectors_state",
+        "test_reference_graph_and_actual_c08_planet_render_sectors"
+      ],
+      "runtime_proof": "/root/C08PlanetRenderSectorsProof"
+    },
+    "source_planet_render_sectors_state_result.get_transform_calls": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_render_sectors_state",
+      "godot_symbol": "source_planet_render_sectors_state_result.get_transform_calls",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams)",
+      "java_expr": "        shader.setUniformMatrix4(\"u_trans\", getTransform(mat).val);",
+      "rule": "Source-backed Planet.renderSectors(VertexBatch3D, Camera3D, PlanetParams) output get_transform_calls.",
+      "tests": [
+        "test_c08_planet_render_sectors_registration",
+        "test_all_c08_planet_render_sectors_input_evidence_is_exact",
+        "test_planet_render_sectors_state",
+        "test_reference_graph_and_actual_c08_planet_render_sectors"
+      ],
+      "runtime_proof": "/root/C08PlanetRenderSectorsProof"
+    },
+    "source_planet_set_plane_state_input.tile_v": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_set_plane_state",
+      "godot_symbol": "source_planet_set_plane_state_input.tile_v",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.setPlane(Sector, PlaneBatch3D)",
+      "java_expr": "            Tmp.v33.set(sector.tile.v).setLength((outlineRad + length) * radius).rotate(Vec3.Y, rotation).add(position),",
+      "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) input tile_v.",
+      "tests": [
+        "test_c08_planet_set_plane_registration",
+        "test_all_c08_planet_set_plane_input_evidence_is_exact",
+        "test_planet_set_plane_state",
+        "test_reference_graph_and_actual_c08_planet_set_plane"
+      ],
+      "runtime_proof": "/root/C08PlanetSetPlaneProof"
+    },
+    "source_planet_set_plane_state_input.outline_rad": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_set_plane_state",
+      "godot_symbol": "source_planet_set_plane_state_input.outline_rad",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.setPlane(Sector, PlaneBatch3D)",
+      "java_expr": "            Tmp.v33.set(sector.tile.v).setLength((outlineRad + length) * radius).rotate(Vec3.Y, rotation).add(position),",
+      "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) input outline_rad.",
+      "tests": [
+        "test_c08_planet_set_plane_registration",
+        "test_all_c08_planet_set_plane_input_evidence_is_exact",
+        "test_planet_set_plane_state",
+        "test_reference_graph_and_actual_c08_planet_set_plane"
+      ],
+      "runtime_proof": "/root/C08PlanetSetPlaneProof"
+    },
+    "source_planet_set_plane_state_input.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_set_plane_state",
+      "godot_symbol": "source_planet_set_plane_state_input.radius",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.setPlane(Sector, PlaneBatch3D)",
+      "java_expr": "            Tmp.v33.set(sector.tile.v).setLength((outlineRad + length) * radius).rotate(Vec3.Y, rotation).add(position),",
+      "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) input radius.",
+      "tests": [
+        "test_c08_planet_set_plane_registration",
+        "test_all_c08_planet_set_plane_input_evidence_is_exact",
+        "test_planet_set_plane_state",
+        "test_reference_graph_and_actual_c08_planet_set_plane"
+      ],
+      "runtime_proof": "/root/C08PlanetSetPlaneProof"
+    },
+    "source_planet_set_plane_state_input.position": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_set_plane_state",
+      "godot_symbol": "source_planet_set_plane_state_input.position",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.setPlane(Sector, PlaneBatch3D)",
+      "java_expr": "            Tmp.v33.set(sector.tile.v).setLength((outlineRad + length) * radius).rotate(Vec3.Y, rotation).add(position),",
+      "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) input position.",
+      "tests": [
+        "test_c08_planet_set_plane_registration",
+        "test_all_c08_planet_set_plane_input_evidence_is_exact",
+        "test_planet_set_plane_state",
+        "test_reference_graph_and_actual_c08_planet_set_plane"
+      ],
+      "runtime_proof": "/root/C08PlanetSetPlaneProof"
+    },
+    "source_planet_set_plane_state_input.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_set_plane_state",
+      "godot_symbol": "source_planet_set_plane_state_input.rotation",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.setPlane(Sector, PlaneBatch3D)",
+      "java_expr": "        float rotation = -getRotation();",
+      "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) input rotation.",
+      "tests": [
+        "test_c08_planet_set_plane_registration",
+        "test_all_c08_planet_set_plane_input_evidence_is_exact",
+        "test_planet_set_plane_state",
+        "test_reference_graph_and_actual_c08_planet_set_plane"
+      ],
+      "runtime_proof": "/root/C08PlanetSetPlaneProof"
+    },
+    "source_planet_set_plane_state_input.plane_projected": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_set_plane_state",
+      "godot_symbol": "source_planet_set_plane_state_input.plane_projected",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.setPlane(Sector, PlaneBatch3D)",
+      "java_expr": "            sector.plane.project(Tmp.v32.set(sector.tile.v).add(Vec3.Y)).sub(sector.tile.v, radius).rotate(Vec3.Y, rotation).nor(),",
+      "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) input plane_projected.",
+      "tests": [
+        "test_c08_planet_set_plane_registration",
+        "test_all_c08_planet_set_plane_input_evidence_is_exact",
+        "test_planet_set_plane_state",
+        "test_reference_graph_and_actual_c08_planet_set_plane"
+      ],
+      "runtime_proof": "/root/C08PlanetSetPlaneProof"
+    },
+    "source_planet_set_plane_state_result.origin": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_set_plane_state",
+      "godot_symbol": "source_planet_set_plane_state_result.origin",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.setPlane(Sector, PlaneBatch3D)",
+      "java_expr": "            Tmp.v33.set(sector.tile.v).setLength((outlineRad + length) * radius).rotate(Vec3.Y, rotation).add(position),",
+      "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) output origin.",
+      "tests": [
+        "test_c08_planet_set_plane_registration",
+        "test_all_c08_planet_set_plane_input_evidence_is_exact",
+        "test_planet_set_plane_state",
+        "test_reference_graph_and_actual_c08_planet_set_plane"
+      ],
+      "runtime_proof": "/root/C08PlanetSetPlaneProof"
+    },
+    "source_planet_set_plane_state_result.face": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_set_plane_state",
+      "godot_symbol": "source_planet_set_plane_state_result.face",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.setPlane(Sector, PlaneBatch3D)",
+      "java_expr": "            sector.plane.project(Tmp.v32.set(sector.tile.v).add(Vec3.Y)).sub(sector.tile.v, radius).rotate(Vec3.Y, rotation).nor(),",
+      "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) output face.",
+      "tests": [
+        "test_c08_planet_set_plane_registration",
+        "test_all_c08_planet_set_plane_input_evidence_is_exact",
+        "test_planet_set_plane_state",
+        "test_reference_graph_and_actual_c08_planet_set_plane"
+      ],
+      "runtime_proof": "/root/C08PlanetSetPlaneProof"
+    },
+    "source_planet_set_plane_state_result.right": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_set_plane_state",
+      "godot_symbol": "source_planet_set_plane_state_result.right",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.setPlane(Sector, PlaneBatch3D)",
+      "java_expr": "            Tmp.v31.set(Tmp.v32).rotate(Vec3.Y, -rotation).add(sector.tile.v).rotate(sector.tile.v, 90).sub(sector.tile.v).rotate(Vec3.Y, rotation).nor()",
+      "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) output right.",
+      "tests": [
+        "test_c08_planet_set_plane_registration",
+        "test_all_c08_planet_set_plane_input_evidence_is_exact",
+        "test_planet_set_plane_state",
+        "test_reference_graph_and_actual_c08_planet_set_plane"
+      ],
+      "runtime_proof": "/root/C08PlanetSetPlaneProof"
+    },
+    "source_planet_set_plane_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_set_plane_state",
+      "godot_symbol": "source_planet_set_plane_state_result.ops",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.setPlane(Sector, PlaneBatch3D)",
+      "java_expr": "        projector.setPlane(",
+      "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) output ops.",
+      "tests": [
+        "test_c08_planet_set_plane_registration",
+        "test_all_c08_planet_set_plane_input_evidence_is_exact",
+        "test_planet_set_plane_state",
+        "test_reference_graph_and_actual_c08_planet_set_plane"
+      ],
+      "runtime_proof": "/root/C08PlanetSetPlaneProof"
+    },
+    "source_planet_set_plane_state_result.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_set_plane_state",
+      "godot_symbol": "source_planet_set_plane_state_result.rotation",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.setPlane(Sector, PlaneBatch3D)",
+      "java_expr": "        float rotation = -getRotation();",
+      "rule": "Source-backed Planet.setPlane(Sector, PlaneBatch3D) output rotation.",
+      "tests": [
+        "test_c08_planet_set_plane_registration",
+        "test_all_c08_planet_set_plane_input_evidence_is_exact",
+        "test_planet_set_plane_state",
+        "test_reference_graph_and_actual_c08_planet_set_plane"
+      ],
+      "runtime_proof": "/root/C08PlanetSetPlaneProof"
+    },
+    "source_unit_type_apply_outline_color_state_input.drown_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_outline_color_state",
+      "godot_symbol": "source_unit_type_apply_outline_color_state_input.drown_time",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyOutlineColor(Unit)",
+      "java_expr": "        if(unit.drownTime > 0 && unit.lastDrownFloor != null){",
+      "rule": "Source-backed UnitType.applyOutlineColor(Unit) input drown_time.",
+      "tests": [
+        "test_c08_unit_type_apply_outline_color_registration",
+        "test_all_c08_unit_type_apply_outline_color_input_evidence_is_exact",
+        "test_unit_type_apply_outline_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_outline_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyOutlineColorProof"
+    },
+    "source_unit_type_apply_outline_color_state_input.floor_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_outline_color_state",
+      "godot_symbol": "source_unit_type_apply_outline_color_state_input.floor_present",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyOutlineColor(Unit)",
+      "java_expr": "        if(unit.drownTime > 0 && unit.lastDrownFloor != null){",
+      "rule": "Source-backed UnitType.applyOutlineColor(Unit) input floor_present.",
+      "tests": [
+        "test_c08_unit_type_apply_outline_color_registration",
+        "test_all_c08_unit_type_apply_outline_color_input_evidence_is_exact",
+        "test_unit_type_apply_outline_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_outline_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyOutlineColorProof"
+    },
+    "source_unit_type_apply_outline_color_state_input.map_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_outline_color_state",
+      "godot_symbol": "source_unit_type_apply_outline_color_state_input.map_color",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyOutlineColor(Unit)",
+      "java_expr": "            Draw.color(Color.white, Tmp.c1.set(unit.lastDrownFloor.mapColor).mul(0.8f), unit.drownTime * 0.9f);",
+      "rule": "Source-backed UnitType.applyOutlineColor(Unit) input map_color.",
+      "tests": [
+        "test_c08_unit_type_apply_outline_color_registration",
+        "test_all_c08_unit_type_apply_outline_color_input_evidence_is_exact",
+        "test_unit_type_apply_outline_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_outline_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyOutlineColorProof"
+    },
+    "source_unit_type_apply_outline_color_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_outline_color_state",
+      "godot_symbol": "source_unit_type_apply_outline_color_state_result.ops",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyOutlineColor(Unit)",
+      "java_expr": "            Draw.color(Color.white, Tmp.c1.set(unit.lastDrownFloor.mapColor).mul(0.8f), unit.drownTime * 0.9f);",
+      "rule": "Source-backed UnitType.applyOutlineColor(Unit) output ops.",
+      "tests": [
+        "test_c08_unit_type_apply_outline_color_registration",
+        "test_all_c08_unit_type_apply_outline_color_input_evidence_is_exact",
+        "test_unit_type_apply_outline_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_outline_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyOutlineColorProof"
+    },
+    "source_unit_type_apply_outline_color_state_result.floor_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_outline_color_state",
+      "godot_symbol": "source_unit_type_apply_outline_color_state_result.floor_checked",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyOutlineColor(Unit)",
+      "java_expr": "        if(unit.drownTime > 0 && unit.lastDrownFloor != null){",
+      "rule": "Source-backed UnitType.applyOutlineColor(Unit) output floor_checked.",
+      "tests": [
+        "test_c08_unit_type_apply_outline_color_registration",
+        "test_all_c08_unit_type_apply_outline_color_input_evidence_is_exact",
+        "test_unit_type_apply_outline_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_outline_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyOutlineColorProof"
+    },
+    "source_unit_type_apply_color_state_input.heal_flash": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_color_state",
+      "godot_symbol": "source_unit_type_apply_color_state_input.heal_flash",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyColor(Unit)",
+      "java_expr": "        if(healFlash){",
+      "rule": "Source-backed UnitType.applyColor(Unit) input heal_flash.",
+      "tests": [
+        "test_c08_unit_type_apply_color_registration",
+        "test_all_c08_unit_type_apply_color_input_evidence_is_exact",
+        "test_unit_type_apply_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyColorProof"
+    },
+    "source_unit_type_apply_color_state_input.heal_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_color_state",
+      "godot_symbol": "source_unit_type_apply_color_state_input.heal_color",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyColor(Unit)",
+      "java_expr": "            Tmp.c1.set(Color.white).lerp(healColor, Mathf.clamp(unit.healTime - unit.hitTime));",
+      "rule": "Source-backed UnitType.applyColor(Unit) input heal_color.",
+      "tests": [
+        "test_c08_unit_type_apply_color_registration",
+        "test_all_c08_unit_type_apply_color_input_evidence_is_exact",
+        "test_unit_type_apply_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyColorProof"
+    },
+    "source_unit_type_apply_color_state_input.heal_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_color_state",
+      "godot_symbol": "source_unit_type_apply_color_state_input.heal_time",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyColor(Unit)",
+      "java_expr": "            Tmp.c1.set(Color.white).lerp(healColor, Mathf.clamp(unit.healTime - unit.hitTime));",
+      "rule": "Source-backed UnitType.applyColor(Unit) input heal_time.",
+      "tests": [
+        "test_c08_unit_type_apply_color_registration",
+        "test_all_c08_unit_type_apply_color_input_evidence_is_exact",
+        "test_unit_type_apply_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyColorProof"
+    },
+    "source_unit_type_apply_color_state_input.hit_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_color_state",
+      "godot_symbol": "source_unit_type_apply_color_state_input.hit_time",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyColor(Unit)",
+      "java_expr": "            Tmp.c1.set(Color.white).lerp(healColor, Mathf.clamp(unit.healTime - unit.hitTime));",
+      "rule": "Source-backed UnitType.applyColor(Unit) input hit_time.",
+      "tests": [
+        "test_c08_unit_type_apply_color_registration",
+        "test_all_c08_unit_type_apply_color_input_evidence_is_exact",
+        "test_unit_type_apply_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyColorProof"
+    },
+    "source_unit_type_apply_color_state_input.tmp_c1": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_color_state",
+      "godot_symbol": "source_unit_type_apply_color_state_input.tmp_c1",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyColor(Unit)",
+      "java_expr": "        Draw.mixcol(Tmp.c1, Math.max(unit.hitTime, !healFlash ? 0f : Mathf.clamp(unit.healTime)));",
+      "rule": "Source-backed UnitType.applyColor(Unit) input tmp_c1.",
+      "tests": [
+        "test_c08_unit_type_apply_color_registration",
+        "test_all_c08_unit_type_apply_color_input_evidence_is_exact",
+        "test_unit_type_apply_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyColorProof"
+    },
+    "source_unit_type_apply_color_state_input.drown_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_color_state",
+      "godot_symbol": "source_unit_type_apply_color_state_input.drown_time",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyColor(Unit)",
+      "java_expr": "        if(unit.drownTime > 0 && unit.lastDrownFloor != null){",
+      "rule": "Source-backed UnitType.applyColor(Unit) input drown_time.",
+      "tests": [
+        "test_c08_unit_type_apply_color_registration",
+        "test_all_c08_unit_type_apply_color_input_evidence_is_exact",
+        "test_unit_type_apply_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyColorProof"
+    },
+    "source_unit_type_apply_color_state_input.floor_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_color_state",
+      "godot_symbol": "source_unit_type_apply_color_state_input.floor_present",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyColor(Unit)",
+      "java_expr": "        if(unit.drownTime > 0 && unit.lastDrownFloor != null){",
+      "rule": "Source-backed UnitType.applyColor(Unit) input floor_present.",
+      "tests": [
+        "test_c08_unit_type_apply_color_registration",
+        "test_all_c08_unit_type_apply_color_input_evidence_is_exact",
+        "test_unit_type_apply_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyColorProof"
+    },
+    "source_unit_type_apply_color_state_input.map_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_color_state",
+      "godot_symbol": "source_unit_type_apply_color_state_input.map_color",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyColor(Unit)",
+      "java_expr": "            Draw.mixcol(Tmp.c1.set(unit.lastDrownFloor.mapColor).mul(0.83f), unit.drownTime * 0.9f);",
+      "rule": "Source-backed UnitType.applyColor(Unit) input map_color.",
+      "tests": [
+        "test_c08_unit_type_apply_color_registration",
+        "test_all_c08_unit_type_apply_color_input_evidence_is_exact",
+        "test_unit_type_apply_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyColorProof"
+    },
+    "source_unit_type_apply_color_state_input.renderer_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_color_state",
+      "godot_symbol": "source_unit_type_apply_color_state_input.renderer_present",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyColor(Unit)",
+      "java_expr": "        if(renderer != null && renderer.overlays != null){",
+      "rule": "Source-backed UnitType.applyColor(Unit) input renderer_present.",
+      "tests": [
+        "test_c08_unit_type_apply_color_registration",
+        "test_all_c08_unit_type_apply_color_input_evidence_is_exact",
+        "test_unit_type_apply_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyColorProof"
+    },
+    "source_unit_type_apply_color_state_input.overlays_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_color_state",
+      "godot_symbol": "source_unit_type_apply_color_state_input.overlays_present",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyColor(Unit)",
+      "java_expr": "        if(renderer != null && renderer.overlays != null){",
+      "rule": "Source-backed UnitType.applyColor(Unit) input overlays_present.",
+      "tests": [
+        "test_c08_unit_type_apply_color_registration",
+        "test_all_c08_unit_type_apply_color_input_evidence_is_exact",
+        "test_unit_type_apply_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyColorProof"
+    },
+    "source_unit_type_apply_color_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_color_state",
+      "godot_symbol": "source_unit_type_apply_color_state_result.ops",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyColor(Unit)",
+      "java_expr": "            renderer.overlays.checkApplySelection(unit);",
+      "rule": "Source-backed UnitType.applyColor(Unit) output ops.",
+      "tests": [
+        "test_c08_unit_type_apply_color_registration",
+        "test_all_c08_unit_type_apply_color_input_evidence_is_exact",
+        "test_unit_type_apply_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyColorProof"
+    },
+    "source_unit_type_apply_color_state_result.tmp_c1": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_color_state",
+      "godot_symbol": "source_unit_type_apply_color_state_result.tmp_c1",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyColor(Unit)",
+      "java_expr": "        Draw.mixcol(Tmp.c1, Math.max(unit.hitTime, !healFlash ? 0f : Mathf.clamp(unit.healTime)));",
+      "rule": "Source-backed UnitType.applyColor(Unit) output tmp_c1.",
+      "tests": [
+        "test_c08_unit_type_apply_color_registration",
+        "test_all_c08_unit_type_apply_color_input_evidence_is_exact",
+        "test_unit_type_apply_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyColorProof"
+    },
+    "source_unit_type_apply_color_state_result.mixcol_alpha": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_color_state",
+      "godot_symbol": "source_unit_type_apply_color_state_result.mixcol_alpha",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyColor(Unit)",
+      "java_expr": "        Draw.mixcol(Tmp.c1, Math.max(unit.hitTime, !healFlash ? 0f : Mathf.clamp(unit.healTime)));",
+      "rule": "Source-backed UnitType.applyColor(Unit) output mixcol_alpha.",
+      "tests": [
+        "test_c08_unit_type_apply_color_registration",
+        "test_all_c08_unit_type_apply_color_input_evidence_is_exact",
+        "test_unit_type_apply_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyColorProof"
+    },
+    "source_unit_type_apply_color_state_result.floor_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_color_state",
+      "godot_symbol": "source_unit_type_apply_color_state_result.floor_checked",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyColor(Unit)",
+      "java_expr": "        if(unit.drownTime > 0 && unit.lastDrownFloor != null){",
+      "rule": "Source-backed UnitType.applyColor(Unit) output floor_checked.",
+      "tests": [
+        "test_c08_unit_type_apply_color_registration",
+        "test_all_c08_unit_type_apply_color_input_evidence_is_exact",
+        "test_unit_type_apply_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyColorProof"
+    },
+    "source_unit_type_apply_color_state_result.overlays_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_apply_color_state",
+      "godot_symbol": "source_unit_type_apply_color_state_result.overlays_checked",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.applyColor(Unit)",
+      "java_expr": "        if(renderer != null && renderer.overlays != null){",
+      "rule": "Source-backed UnitType.applyColor(Unit) output overlays_checked.",
+      "tests": [
+        "test_c08_unit_type_apply_color_registration",
+        "test_all_c08_unit_type_apply_color_input_evidence_is_exact",
+        "test_unit_type_apply_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_apply_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeApplyColorProof"
     }
   },
   "version": 1
