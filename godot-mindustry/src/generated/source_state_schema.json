@@ -383931,6 +383931,745 @@
       },
       "runtime_proof": "/root/C08WorldGeneratorPostGenerateProof",
       "rule": "Source-backed WorldGenerator.postGenerate(Tiles) state."
+    },
+    "source_maps_read_filters_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_read_filters_state",
+      "source_slice": "N2831",
+      "keys": {
+        "str_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        if(str == null || str.isEmpty()){",
+          "rule": "Source-backed Maps.readFilters(String) field str_present.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_filters_state"
+          ]
+        },
+        "str_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public Seq<GenerateFilter> readFilters(String str){",
+          "rule": "Source-backed Maps.readFilters(String) field str_value.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_filters_state"
+          ]
+        },
+        "blocks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            for(Block block : content.blocks()){",
+          "rule": "Source-backed Maps.readFilters(String) field blocks.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_filters_state"
+          ]
+        },
+        "json_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                return JsonIO.read(Seq.class, str);",
+          "rule": "Source-backed Maps.readFilters(String) field json_result.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_filters_state"
+          ]
+        },
+        "json_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            }catch(Throwable e){",
+          "rule": "Source-backed Maps.readFilters(String) field json_throws.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_filters_state"
+          ]
+        },
+        "default_ores": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            addDefaultOres(filters);",
+          "rule": "Source-backed Maps.readFilters(String) field default_ores.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_filters_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsReadFiltersProof",
+      "rule": "Source-backed Maps.readFilters(String) state."
+    },
+    "source_maps_read_filters_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_read_filters_state",
+      "source_slice": "N2831",
+      "keys": {
+        "filters": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            Seq<GenerateFilter> filters = new Seq<>();",
+          "rule": "Source-backed Maps.readFilters(String) field filters.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_filters_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            addDefaultOres(filters);",
+          "rule": "Source-backed Maps.readFilters(String) field ops.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_filters_state"
+          ]
+        },
+        "source": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                return JsonIO.read(Seq.class, str);",
+          "rule": "Source-backed Maps.readFilters(String) field source.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_filters_state"
+          ]
+        },
+        "floor_checked": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                if(block.isFloor() && block.inEditor && block.asFloor().decoration != Blocks.air){",
+          "rule": "Source-backed Maps.readFilters(String) field floor_checked.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_filters_state"
+          ]
+        },
+        "editor_checked": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                if(block.isFloor() && block.inEditor && block.asFloor().decoration != Blocks.air){",
+          "rule": "Source-backed Maps.readFilters(String) field editor_checked.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_filters_state"
+          ]
+        },
+        "decoration_checked": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "                if(block.isFloor() && block.inEditor && block.asFloor().decoration != Blocks.air){",
+          "rule": "Source-backed Maps.readFilters(String) field decoration_checked.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_filters_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsReadFiltersProof",
+      "rule": "Source-backed Maps.readFilters(String) state."
+    },
+    "source_map_preview_loader_setup_loaders_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_map_preview_loader_setup_loaders_state",
+      "source_slice": "N2831",
+      "keys": {
+        "setup_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "        }catch(Exception e){",
+          "rule": "Source-backed MapPreviewLoader.setupLoaders() field setup_throws.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_setup_loaders_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapPreviewLoaderSetupLoadersProof",
+      "rule": "Source-backed MapPreviewLoader.setupLoaders() state."
+    },
+    "source_map_preview_loader_setup_loaders_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_map_preview_loader_setup_loaders_state",
+      "source_slice": "N2831",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "            Events.on(WorldLoadEvent.class, e -> {",
+          "rule": "Source-backed MapPreviewLoader.setupLoaders() field ops.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_setup_loaders_state"
+          ]
+        },
+        "registered": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "            Events.run(Trigger.update, () -> check = inst);",
+          "rule": "Source-backed MapPreviewLoader.setupLoaders() field registered.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_setup_loaders_state"
+          ]
+        },
+        "preview_loaded": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "            boolean[] previewLoaded = {false, false, false};",
+          "rule": "Source-backed MapPreviewLoader.setupLoaders() field preview_loaded.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_setup_loaders_state"
+          ]
+        },
+        "check_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "            Runnable inst = check;",
+          "rule": "Source-backed MapPreviewLoader.setupLoaders() field check_present.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_setup_loaders_state"
+          ]
+        },
+        "field_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+          "java_expr": "            boolean[] previewLoaded = {false, false, false};",
+          "rule": "Source-backed MapPreviewLoader.setupLoaders() field field_names.",
+          "used_by": [
+            "SourceMapsState.source_map_preview_loader_setup_loaders_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapPreviewLoaderSetupLoadersProof",
+      "rule": "Source-backed MapPreviewLoader.setupLoaders() state."
+    },
+    "source_asteroid_generator_asteroid_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state",
+      "source_slice": "N2831",
+      "keys": {
+        "ax": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+          "java_expr": "    void asteroid(int ax, int ay, int radius){",
+          "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field ax.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state"
+          ]
+        },
+        "ay": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+          "java_expr": "    void asteroid(int ax, int ay, int radius){",
+          "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field ay.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state"
+          ]
+        },
+        "radius": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+          "java_expr": "    void asteroid(int ax, int ay, int radius){",
+          "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field radius.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state"
+          ]
+        },
+        "chance_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+          "java_expr": "            rand.chance(iceChance) ? Blocks.ice :",
+          "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field chance_results.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state"
+          ]
+        },
+        "cells": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+          "java_expr": "                if(tiles.in(x, y) &&  Mathf.dst(x, y, ax, ay) / radius + Simplex.noise2d(seed, octaves, persistence, 1f / scale, x, y) * mag < thresh){",
+          "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field cells.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state"
+          ]
+        },
+        "mag": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+          "java_expr": "                if(tiles.in(x, y) &&  Mathf.dst(x, y, ax, ay) / radius + Simplex.noise2d(seed, octaves, persistence, 1f / scale, x, y) * mag < thresh){",
+          "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field mag.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state"
+          ]
+        },
+        "thresh": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+          "java_expr": "                if(tiles.in(x, y) &&  Mathf.dst(x, y, ax, ay) / radius + Simplex.noise2d(seed, octaves, persistence, 1f / scale, x, y) * mag < thresh){",
+          "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field thresh.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AsteroidGeneratorAsteroidProof",
+      "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) state."
+    },
+    "source_asteroid_generator_asteroid_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state",
+      "source_slice": "N2831",
+      "keys": {
+        "floor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+          "java_expr": "            Blocks.stone",
+          "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field floor.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state"
+          ]
+        },
+        "chance_evaluated": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+          "java_expr": "            rand.chance(carbonChance) ? Blocks.carbonStone :",
+          "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field chance_evaluated.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+          "java_expr": "                    tiles.getn(x, y).setFloor(floor);",
+          "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field ops.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state"
+          ]
+        },
+        "set_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+          "java_expr": "                    tiles.getn(x, y).setFloor(floor);",
+          "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field set_count.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08AsteroidGeneratorAsteroidProof",
+      "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) state."
+    },
+    "source_sector_submissions_register_sectors_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_sector_submissions_register_sectors_state",
+      "source_slice": "N2831",
+      "keys": {
+        "registrations": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    public static void registerSectors(){",
+          "rule": "Source-backed SectorSubmissions.registerSectors() field registrations.",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_sectors_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "    public static void registerSectors(){",
+          "rule": "Source-backed SectorSubmissions.registerSectors() field count.",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_sectors_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "        Planets.serpulo.sectors.get(27).preset.shieldSectors.addAll(Planets.serpulo.sectors.get(246), Planets.serpulo.sectors.get(244), Planets.serpulo.sectors.get(242));",
+          "rule": "Source-backed SectorSubmissions.registerSectors() field ops.",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_sectors_state"
+          ]
+        },
+        "presets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+          "java_expr": "        new SectorPreset(\"fallenVessel\", serpulo, -1){{",
+          "rule": "Source-backed SectorSubmissions.registerSectors() field presets.",
+          "used_by": [
+            "SourceMapsState.source_sector_submissions_register_sectors_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSectorsProof",
+      "rule": "Source-backed SectorSubmissions.registerSectors() state."
+    },
+    "source_file_map_generator_generate_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_file_map_generator_generate_state",
+      "source_slice": "N2831",
+      "keys": {
+        "map_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+          "java_expr": "        if(map == null) throw new RuntimeException(\"Generator has null map, cannot be used.\");",
+          "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field map_present.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_file_map_generator_generate_state"
+          ]
+        },
+        "map_file": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+          "java_expr": "        SaveIO.load(map.file, world.new FilterContext(map){",
+          "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field map_file.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_file_map_generator_generate_state"
+          ]
+        },
+        "sector_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+          "java_expr": "        Sector sector = state.rules.sector;",
+          "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field sector_present.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_file_map_generator_generate_state"
+          ]
+        },
+        "core_position_override": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+          "java_expr": "            if(params.corePositionOverride != 0 && sector != null){",
+          "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field core_position_override.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_file_map_generator_generate_state"
+          ]
+        },
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+          "java_expr": "        for(Tile tile : tiles){",
+          "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field tiles.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_file_map_generator_generate_state"
+          ]
+        },
+        "cores_empty": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+          "java_expr": "        Block coreTypeToUse = state.rules.defaultTeam.cores().isEmpty() ? sector.planet.defaultCore : state.rules.defaultTeam.core().block;",
+          "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field cores_empty.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_file_map_generator_generate_state"
+          ]
+        },
+        "default_core": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+          "java_expr": "        Block coreTypeToUse = state.rules.defaultTeam.cores().isEmpty() ? sector.planet.defaultCore : state.rules.defaultTeam.core().block;",
+          "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field default_core.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_file_map_generator_generate_state"
+          ]
+        },
+        "current_core_block": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+          "java_expr": "        Block coreTypeToUse = state.rules.defaultTeam.cores().isEmpty() ? sector.planet.defaultCore : state.rules.defaultTeam.core().block;",
+          "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field current_core_block.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_file_map_generator_generate_state"
+          ]
+        },
+        "add_starting_items": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+          "java_expr": "                    if(preset.addStartingItems || !preset.planet.allowLaunchLoadout){",
+          "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field add_starting_items.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_file_map_generator_generate_state"
+          ]
+        },
+        "planet_allow_launch_loadout": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+          "java_expr": "                    if(preset.addStartingItems || !preset.planet.allowLaunchLoadout){",
+          "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field planet_allow_launch_loadout.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_file_map_generator_generate_state"
+          ]
+        },
+        "sector_allow_launch_loadout": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+          "java_expr": "                    if(sector.allowLaunchLoadout()){",
+          "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field sector_allow_launch_loadout.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_file_map_generator_generate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) state."
+    },
+    "source_file_map_generator_generate_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_file_map_generator_generate_state",
+      "source_slice": "N2831",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+          "java_expr": "        world.setGenerating(false);",
+          "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field ops.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_file_map_generator_generate_state"
+          ]
+        },
+        "any_cores": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+          "java_expr": "        boolean anyCores = false;",
+          "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field any_cores.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_file_map_generator_generate_state"
+          ]
+        },
+        "core_type_to_use": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+          "java_expr": "        Block coreTypeToUse = state.rules.defaultTeam.cores().isEmpty() ? sector.planet.defaultCore : state.rules.defaultTeam.core().block;",
+          "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field core_type_to_use.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_file_map_generator_generate_state"
+          ]
+        },
+        "threw": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+          "java_expr": "            throw new IllegalArgumentException(\"All maps must have a core.\");",
+          "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field threw.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_file_map_generator_generate_state"
+          ]
+        },
+        "state_map_set": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+          "java_expr": "        state.map = map;",
+          "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field state_map_set.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_file_map_generator_generate_state"
+          ]
+        },
+        "planet_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+          "java_expr": "                    if(preset.addStartingItems || !preset.planet.allowLaunchLoadout){",
+          "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field planet_evaluated.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_file_map_generator_generate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) state."
+    },
+    "source_sector_damage_apply_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_sector_damage_apply_state",
+      "source_slice": "N2831",
+      "keys": {
+        "fraction": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "    public static void apply(float fraction){",
+          "rule": "Source-backed SectorDamage.apply(float) field fraction.",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_apply_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "        float[][] values = new float[tiles.width][tiles.height];",
+          "rule": "Source-backed SectorDamage.apply(float) field width.",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_apply_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "        float[][] values = new float[tiles.width][tiles.height];",
+          "rule": "Source-backed SectorDamage.apply(float) field height.",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_apply_state"
+          ]
+        },
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "        for(Tile tile : tiles){",
+          "rule": "Source-backed SectorDamage.apply(float) field tiles.",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_apply_state"
+          ]
+        },
+        "core_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "        Building core = state.rules.defaultTeam.core();",
+          "rule": "Source-backed SectorDamage.apply(float) field core_present.",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_apply_state"
+          ]
+        },
+        "core_key": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "                Seq<Tile> path = Astar.pathfind(spawner, core.tile, SectorDamage::cost, t -> !(t.block().isStatic() && t.solid()));",
+          "rule": "Source-backed SectorDamage.apply(float) field core_key.",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_apply_state"
+          ]
+        },
+        "paths": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "                Seq<Tile> path = Astar.pathfind(spawner, core.tile, SectorDamage::cost, t -> !(t.block().isStatic() && t.solid()));",
+          "rule": "Source-backed SectorDamage.apply(float) field paths.",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_apply_state"
+          ]
+        },
+        "chance_results": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "                            if(rubble && !other.floor().solid && !other.floor().isLiquid && Mathf.chance(0.4)){",
+          "rule": "Source-backed SectorDamage.apply(float) field chance_results.",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorDamageApplyProof",
+      "rule": "Source-backed SectorDamage.apply(float) state."
+    },
+    "source_sector_damage_apply_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_sector_damage_apply_state",
+      "source_slice": "N2831",
+      "keys": {
+        "frontier": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "                frontier.add(tile);",
+          "rule": "Source-backed SectorDamage.apply(float) field frontier.",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_apply_state"
+          ]
+        },
+        "values": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "                values[tile.x][tile.y] = fraction * 24;",
+          "rule": "Source-backed SectorDamage.apply(float) field values.",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_apply_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "                        r.tile.remove();",
+          "rule": "Source-backed SectorDamage.apply(float) field ops.",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_apply_state"
+          ]
+        },
+        "peak": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "                peak = Math.max(peak, frontier.size);",
+          "rule": "Source-backed SectorDamage.apply(float) field peak.",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_apply_state"
+          ]
+        },
+        "final_health": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "                            other.build.health -= currDamage;",
+          "rule": "Source-backed SectorDamage.apply(float) field final_health.",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_apply_state"
+          ]
+        },
+        "falloff": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/SectorDamage.java",
+          "java_expr": "        float falloff = (fraction) / (Math.max(tiles.width, tiles.height) * Mathf.sqrt2);",
+          "rule": "Source-backed SectorDamage.apply(float) field falloff.",
+          "used_by": [
+            "SourceMapsState.source_sector_damage_apply_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorDamageApplyProof",
+      "rule": "Source-backed SectorDamage.apply(float) state."
     }
   },
   "version": 1

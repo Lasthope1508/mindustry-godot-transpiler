@@ -366,6 +366,37 @@ static func source_maps_remove_map_state(maps: Array, map: Dictionary) -> Dictio
 	map_out["texture"] = null
 	return {"maps": remaining, "removed": removed, "texture_disposed": disposed, "map": map_out, "ops": ops}
 
+# Maps.readFilters(String) (N2831, Maps.java:324-350):
+# null/empty builds default scatter filters with
+# short-circuit floor/editor/decoration checks then
+# addDefaultOres descriptor; non-empty returns the
+# JsonIO callee result only (F2 body not ported), on
+# throw printStackTrace then recurse readFilters("").
+static func source_maps_read_filters_state(str_present: bool, str_value: String, blocks: Array, json_result: Variant, json_throws: bool, default_ores: Array) -> Dictionary:
+	if not str_present or str_value.is_empty():
+		var filters: Array = []
+		var floor_checked: int = 0
+		var editor_checked: int = 0
+		var decoration_checked: int = 0
+		for block in blocks:
+			floor_checked += 1
+			if block.get("is_floor"):
+				editor_checked += 1
+				if block.get("in_editor"):
+					decoration_checked += 1
+					if block.get("decoration_name") != "air":
+						filters.append({"type": "scatter", "flooronto": block.get("floor_name"), "block": block.get("decoration_name")})
+		for ore in default_ores:
+			filters.append(ore)
+		return {"filters": filters, "ops": [["add_default_ores"]], "source": "default", "floor_checked": floor_checked, "editor_checked": editor_checked, "decoration_checked": decoration_checked}
+	if json_throws:
+		var inner: Dictionary = source_maps_read_filters_state(true, "", blocks, null, false, default_ores)
+		inner["source"] = "default_after_error"
+		inner["ops"] = [["jsonio_read"], ["print_stack_trace"], ["read_filters_empty"]] + inner.get("ops")
+		return inner
+	return {"filters": json_result, "ops": [["jsonio_read"]], "source": "json", "floor_checked": 0, "editor_checked": 0, "decoration_checked": 0}
+
+
 # Maps.addDefaultOres(Seq<GenerateFilter>) (N2719,
 # Maps.java:352-359): appends one OreFilter per
 # block that is an overlay AND oreDefault, in
@@ -686,6 +717,19 @@ static func source_map_preview_loader_load_sync_state(manager: Variant, file_nam
 static func source_map_preview_loader_get_dependencies_state() -> Dictionary:
 	return {"dependencies": ["contentcreate:Content"]}
 
+# MapPreviewLoader.setupLoaders() (N2831,
+# MapPreviewLoader.java:65-91): reflection field
+# names decoded from the byte arrays verbatim;
+# handler registration order descriptor, throw
+# prints stack trace and registers nothing.
+static func source_map_preview_loader_setup_loaders_state(setup_throws: bool) -> Dictionary:
+	var field_names: Array = ["mindustry.game.Rules", "fog", "rules", "schematicsAllowed", "staticFog"]
+	if setup_throws:
+		return {"ops": [["try_setup_loaders"], ["print_stack_trace"]], "registered": false, "preview_loaded": [false, false, false], "check_present": false, "field_names": field_names}
+	var ops: Array = [["class_for_name", "mindustry.game.Rules"], ["get_fields", "fog", "rules", "schematicsAllowed", "staticFog"], ["events_on", "WorldLoadEvent"], ["events_on", "ResetEvent"], ["events_run", "Trigger.update", "check"], ["events_run", "Trigger.update", "restore_check"]]
+	return {"ops": ops, "registered": true, "preview_loaded": [false, false, false], "check_present": true, "field_names": field_names}
+
+
 # MapPreviewLoader.checkPreviews() (N2763,
 # MapPreviewLoader.java:93-97): run the static check
 # descriptor only when present (flag precomputed).
@@ -693,6 +737,116 @@ static func source_map_preview_loader_check_previews_state(check_present: bool) 
 	if check_present:
 		return {"ran": true, "ops": [["check_run"]]}
 	return {"ran": false, "ops": []}
+
+# SectorDamage.apply(float) (N2831,
+# SectorDamage.java:18-158): tile/path/chance
+# descriptors precomputed; frontier seeding,
+# per-spawner health-target removal with break-out,
+# full-fraction core kill and phase-two BFS
+# propagation mirrored, float32 values.
+static func source_sector_damage_apply_state(fraction: float, width: int, height: int, tiles: Array, core_present: bool, core_key: String, paths: Dictionary, chance_results: Dictionary) -> Dictionary:
+	var f: float = PackedFloat32Array([fraction])[0]
+	var by_key: Dictionary = {}
+	for tile in tiles:
+		by_key[str(tile.get("x")) + "," + str(tile.get("y"))] = tile
+	var frontier: Array = []
+	var values: Dictionary = {}
+	var final_health: Dictionary = {}
+	for tile in tiles:
+		var key: String = str(tile.get("x")) + "," + str(tile.get("y"))
+		if tile.get("build_present"):
+			final_health[key] = PackedFloat32Array([tile.get("build_health")])[0]
+		if (tile.get("block_is_core") and tile.get("team") == "wave") or tile.get("overlay_spawn"):
+			frontier.append(key)
+			values[key] = PackedFloat32Array([f * 24.0])[0]
+	var ops: Array = []
+	var radius: int = 3
+	if core_present and not frontier.is_empty():
+		for spawner in frontier.duplicate():
+			var path: Array = paths.get(spawner, [])
+			var total_health: float = 1.0
+			if f < 1.0:
+				total_health = 0.0
+				for path_key in path:
+					var pt: Dictionary = by_key.get(path_key, {})
+					var s: float = 0.0
+					for dx in range(-radius, radius + 1):
+						for dy in range(-radius, radius + 1):
+							var wx: int = dx + int(pt.get("x", 0))
+							var wy: int = dy + int(pt.get("y", 0))
+							if wx >= 0 and wy >= 0 and wx < width and wy < height and dx * dx + dy * dy < radius * radius:
+								var other: Dictionary = by_key.get(str(wx) + "," + str(wy), {})
+								if not other.is_empty() and not other.get("block_is_core"):
+									s += (float(other.get("build_health")) / float(int(other.get("block_size")) * int(other.get("block_size")))) if other.get("team") == "default" and other.get("build_present") else 0.0
+					total_health += s
+			var target_health: float = PackedFloat32Array([total_health * f])[0]
+			var health_count: float = 0.0
+			var removal: Array = []
+			var broke: bool = false
+			for path_key in path:
+				if broke or not (health_count < target_health or f >= 1.0):
+					break
+				var pt2: Dictionary = by_key.get(path_key, {})
+				for dx in range(-radius, radius + 1):
+					if broke:
+						break
+					for dy in range(-radius, radius + 1):
+						var wx2: int = dx + int(pt2.get("x", 0))
+						var wy2: int = dy + int(pt2.get("y", 0))
+						if wx2 >= 0 and wy2 >= 0 and wx2 < width and wy2 < height and dx * dx + dy * dy < radius * radius:
+							var other2: Dictionary = by_key.get(str(wx2) + "," + str(wy2), {})
+							var okey: String = str(wx2) + "," + str(wy2)
+							if not other2.is_empty() and other2.get("build_present") and other2.get("team") == "default" and not other2.get("block_is_core") and not removal.has(okey):
+								if not other2.get("floor_solid") and not other2.get("floor_liquid") and chance_results.get(okey, false):
+									ops.append(["rubble", okey])
+								health_count += float(other2.get("build_health"))
+								removal.append(okey)
+								if health_count >= target_health and f < 0.999:
+									broke = true
+									break
+			for rkey in removal:
+				ops.append(["add_plan_remove", rkey])
+	if f >= 1.0:
+		for tile in tiles:
+			if tile.get("block_is_core") and tile.get("team") == "default":
+				ops.append(["remove_core", str(tile.get("x")) + "," + str(tile.get("y"))])
+	var falloff: float = PackedFloat32Array([f / (maxi(width, height) * sqrt(2.0))])[0]
+	var peak: int = 0
+	if f > 0.15:
+		var queue: Array = frontier.duplicate()
+		while not queue.is_empty():
+			peak = maxi(peak, queue.size())
+			var key2: String = queue.pop_front()
+			var tile2: Dictionary = by_key.get(key2, {})
+			var curr_damage: float = PackedFloat32Array([float(values.get(key2, 0.0)) - falloff])[0]
+			var dirs: Array = [[1, 0], [0, 1], [-1, 0], [0, -1]]
+			for d in dirs:
+				var cx: int = int(tile2.get("x", 0)) + d[0]
+				var cy: int = int(tile2.get("y", 0)) + d[1]
+				var ckey: String = str(cx) + "," + str(cy)
+				if cx >= 0 and cy >= 0 and cx < width and cy < height and float(values.get(ckey, 0.0)) < curr_damage:
+					var other3: Dictionary = by_key.get(ckey, {})
+					if other3.is_empty():
+						continue
+					var result_damage: float = curr_damage
+					if other3.get("build_present") and other3.get("team") == "default":
+						result_damage = PackedFloat32Array([curr_damage - float(final_health.get(ckey, 0.0))])[0]
+						final_health[ckey] = PackedFloat32Array([float(final_health.get(ckey, 0.0)) - curr_damage])[0]
+						if other3.get("block_is_core"):
+							final_health[ckey] = maxf(float(final_health[ckey]), 1.0)
+						if float(final_health[ckey]) < 0.0:
+							if not other3.get("floor_solid") and not other3.get("floor_liquid") and chance_results.get(ckey, false):
+								ops.append(["rubble", ckey])
+							ops.append(["add_plan_remove", ckey])
+						else:
+							ops.append(["notify_health_changed", ckey])
+					elif other3.get("solid") and not other3.get("synthetic"):
+						continue
+					if result_damage > 0.0 and float(values.get(ckey, 0.0)) < result_damage:
+						queue.append(ckey)
+						values[ckey] = result_damage
+	return {"frontier": frontier, "values": values, "ops": ops, "peak": peak, "final_health": final_health, "falloff": falloff}
+
 
 # SectorDamage.cost(Tile) (N2645, SectorDamage.java:160-164):
 #     static float cost(Tile tile){
@@ -723,6 +877,73 @@ static func source_sector_submissions_get_sector_thread_state(sector_id: int, ge
 			return {"thread": null}
 		return {"thread": sub.get("thread_link") if sub.get("map_file_link").is_empty() else sub.get("map_file_link")}
 	return {"thread": null}
+
+
+# SectorSubmissions.registerSectors() (N2831,
+# SectorSubmissions.java:26-114): the full
+# registration table in Java order (captureWave
+# -1 / difficulty 0 defaults), sector 27
+# showHidden, shield sectors and the three
+# trailing presets as descriptors.
+static func source_sector_submissions_register_sectors_state() -> Dictionary:
+	var table: Array = [
+		[76, "Tyrant-classZzz", "https://discord.com/channels/391020510269669376/1379926833411391580/1479890094486716499", -1, 8.0],
+		[47, "tinport", "https://discord.com/channels/391020510269669376/1379926802591645820/1481778410018570274", -1, 0.0],
+		[225, "Summi", "https://discord.com/channels/391020510269669376/1379926925719376152/1419026814826709103", -1, 0.0],
+		[111, "gausofid", "https://discord.com/channels/391020510269669376/1379926842659569864/1422257393042985114", -1, 0.0],
+		[176, "wpx", "https://discord.com/channels/391020510269669376/1379926887203213353/1419025548696621209", -1, 0.0],
+		[13, "hoijlhj", "https://discord.com/channels/391020510269669376/1379926785164312810/1402569635299065948", -1, 0.0],
+		[259, "tinport", "https://discord.com/channels/391020510269669376/1379928048245280871/1381300770866987049", -1, 0.0],
+		[192, "Skeledragon", "https://discord.com/channels/391020510269669376/1379926914122256449/1380767793989029923", -1, 0.0],
+		[127, "playfree", "https://discord.com/channels/391020510269669376/1379926869465632829/1380253194428354602", -1, 0.0],
+		[207, "cyan", "https://discord.com/channels/391020510269669376/1379926923370827827/1405919087883976837", -1, 0.0],
+		[94, "Wine", "https://discord.com/channels/391020510269669376/1379926838079393802/1433736458174468197", -1, 0.0],
+		[16, "Namero", "https://discord.com/channels/391020510269669376/1379926788280680579/1409970152283312352", -1, 0.0],
+		[116, "Jamespire", "https://discord.com/channels/391020510269669376/1379926845058711734/1483297088426082336", -1, 0.0],
+		[69, "Oct", "https://discord.com/channels/391020510269669376/1379926831326822610/1406230980120940556", -1, 0.0],
+		[92, "Locla^Glass", "https://discord.com/channels/391020510269669376/1379926835621527615/1484550444369051772", -1, 0.0],
+		[197, "Hengryton Luck", "https://discord.com/channels/391020510269669376/1379926916911599676/1423257237341863966", -1, 0.0],
+		[67, "Ếch ngồi đáy giếng", "https://discord.com/channels/391020510269669376/1379926828696866898/1389981795386396768", -1, 0.0],
+		[180, "Locla^Glass", "https://discord.com/channels/391020510269669376/1379926889648619580/1426523800815538178", -1, 0.0],
+		[55, "Amomogus391", "https://discord.com/channels/391020510269669376/1379926823277695189/1478733623829200910", -1, 0.0],
+		[19, "Hengryton Luck", "https://discord.com/channels/391020510269669376/1379926792479183019/1424375936169545730", -1, 0.0],
+		[200, "Axye", "https://discord.com/channels/391020510269669376/1379926918429806755/1419180347232485448", -1, 0.0],
+		[191, "tinport", "https://discord.com/channels/391020510269669376/1379926912004001914/1421139764819660884", -1, 0.0],
+		[6, "Locla^Glass", "https://discord.com/channels/391020510269669376/1379926782966497322/1437001083221184535", -1, 9.0],
+		[265, "Dem0", "https://discord.com/channels/391020510269669376/1379928052921929891/1450757980206137359", -1, 0.0],
+		[161, "Hengryton Luck", "https://discord.com/channels/391020510269669376/1379926882203730024/1416686287204782217", -1, 0.0],
+		[24, "Stormrider", "https://discord.com/channels/391020510269669376/1379926797042581716/1419213541512187935", -1, 0.0],
+		[263, "Locla^Glass", "https://discord.com/channels/391020510269669376/1379928050010951694/1483982628268019916", -1, 0.0],
+		[66, "quad", "https://discord.com/channels/391020510269669376/1379926825941078128/1419165493008535706", -1, 0.0],
+		[248, "iqtik123", "https://discord.com/channels/391020510269669376/1379926979129774151/1417864622412922890", -1, 0.0],
+		[133, "wpx", "https://discord.com/channels/391020510269669376/1379926871227240770/1419018550932279440", -1, 0.0],
+		[185, "quad", "https://discord.com/channels/391020510269669376/1379926892181983283/1419231958336016458", -1, 0.0],
+		[254, "wpx", "https://discord.com/channels/391020510269669376/1379928045577703424/1420456601667502193", -1, 0.0],
+		[0, "iqtik123", "https://discord.com/channels/391020510269669376/1379926780860698784/1482671494268977341", -1, 0.0],
+		[30, "cyan", "https://discord.com/channels/391020510269669376/1379926800854945823/1423932799647481910", -1, 0.0],
+		[20, "Namero", "https://discord.com/channels/391020510269669376/1379926794114961634/1406768731471872162", -1, 0.0],
+		[162, "Bravo Tizmo", "https://discord.com/channels/391020510269669376/1379926884606808247/1443239231366500415", -1, 0.0],
+		[230, "Jamespire", "https://discord.com/channels/391020510269669376/1379926927585841163/1483113630202335447", -1, 0.0],
+		[240, "hhhi17", "https://discord.com/channels/391020510269669376/1253758616117186590/1253758616117186590", -1, 8.0],
+		[202, "D&X", "https://discord.com/channels/391020510269669376/1253760205091635201/1253760205091635201", 33, 6.0],
+		[246, "enwyz", "https://discord.com/channels/391020510269669376/1379926839559979030/1429203869514207255", -1, 0.0],
+		[244, "Chocomint", "https://discord.com/channels/391020510269669376/1379926929636851812/1474447354982563840", -1, 0.0],
+		[242, "cyan", "https://discord.com/channels/391020510269669376/1379926873152164004/1470268689201889464", -1, 0.0],
+		[243, "Jamespire", "https://discord.com/channels/391020510269669376/1379926876457537547/1484013941477609543", -1, 0.0],
+		[247, "Locla^Glass", "https://discord.com/channels/391020510269669376/1379926976361533752/1431827990295220266", -1, 0.0],
+		[245, "Grushashusha", "https://discord.com/channels/391020510269669376/1379926971286290584/1485245072034365462", -1, 0.0],
+		[27, "Stormrider", "https://discord.com/channels/391020510269669376/1379926798833287289/1451252137224044722", -1, 10.0]
+	]
+	var registrations: Array = []
+	for row in table:
+		registrations.append({"sector": row[0], "author": row[1], "link": row[2], "capture_wave": row[3], "difficulty": PackedFloat32Array([row[4]])[0]})
+	var ops: Array = [["show_hidden", 27], ["shield_sectors_add_all", 27, [246, 244, 242]]]
+	var presets: Array = [
+		{"name": "fallenVessel", "sector": -1, "require_unlock": false, "capture_wave": 70, "difficulty": 9.0},
+		{"name": "geothermalStronghold", "sector": 264, "require_unlock": false, "capture_wave": 0, "difficulty": 10.0},
+		{"name": "cruxscape", "sector": 54, "require_unlock": false, "capture_wave": 0, "difficulty": 10.0},
+	]
+	return {"registrations": registrations, "count": registrations.size(), "ops": ops, "presets": presets}
 
 
 # SectorSubmissions.registerSerpuloSector(int, String, String)

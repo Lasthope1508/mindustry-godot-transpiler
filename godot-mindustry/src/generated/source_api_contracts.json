@@ -152361,6 +152361,315 @@
       ],
       "runtime_proof": "/root/C08WorldGeneratorPostGenerateProof",
       "rule": "Source-backed WorldGenerator.postGenerate(Tiles) state."
+    },
+    "SourceMapsState.source_maps_read_filters_state": {
+      "status": "active",
+      "source_slice": "N2831",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.readFilters(String)",
+      "params": [
+        {
+          "name": "str_present",
+          "type": "bool",
+          "schema": "source_maps_read_filters_state_input.str_present"
+        },
+        {
+          "name": "str_value",
+          "type": "String",
+          "schema": "source_maps_read_filters_state_input.str_value"
+        },
+        {
+          "name": "blocks",
+          "type": "Array",
+          "schema": "source_maps_read_filters_state_input.blocks"
+        },
+        {
+          "name": "json_result",
+          "type": "Variant",
+          "schema": "source_maps_read_filters_state_input.json_result"
+        },
+        {
+          "name": "json_throws",
+          "type": "bool",
+          "schema": "source_maps_read_filters_state_input.json_throws"
+        },
+        {
+          "name": "default_ores",
+          "type": "Array",
+          "schema": "source_maps_read_filters_state_input.default_ores"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "filters",
+        "ops",
+        "source",
+        "floor_checked",
+        "editor_checked",
+        "decoration_checked"
+      ],
+      "tests": [
+        "test_c08_maps_read_filters_registration",
+        "test_all_c08_maps_read_filters_input_evidence_is_exact",
+        "test_maps_read_filters_state",
+        "test_reference_graph_and_actual_c08_maps_read_filters"
+      ],
+      "runtime_proof": "/root/C08MapsReadFiltersProof",
+      "rule": "Source-backed Maps.readFilters(String) state."
+    },
+    "SourceMapsState.source_map_preview_loader_setup_loaders_state": {
+      "status": "active",
+      "source_slice": "N2831",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "source_method": "MapPreviewLoader.setupLoaders()",
+      "params": [
+        {
+          "name": "setup_throws",
+          "type": "bool",
+          "schema": "source_map_preview_loader_setup_loaders_state_input.setup_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "registered",
+        "preview_loaded",
+        "check_present",
+        "field_names"
+      ],
+      "tests": [
+        "test_c08_map_preview_loader_setup_loaders_registration",
+        "test_all_c08_map_preview_loader_setup_loaders_input_evidence_is_exact",
+        "test_map_preview_loader_setup_loaders_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_setup_loaders"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderSetupLoadersProof",
+      "rule": "Source-backed MapPreviewLoader.setupLoaders() state."
+    },
+    "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state": {
+      "status": "active",
+      "source_slice": "N2831",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "source_method": "AsteroidGenerator.asteroid(int, int, int)",
+      "params": [
+        {
+          "name": "ax",
+          "type": "int",
+          "schema": "source_asteroid_generator_asteroid_state_input.ax"
+        },
+        {
+          "name": "ay",
+          "type": "int",
+          "schema": "source_asteroid_generator_asteroid_state_input.ay"
+        },
+        {
+          "name": "radius",
+          "type": "int",
+          "schema": "source_asteroid_generator_asteroid_state_input.radius"
+        },
+        {
+          "name": "chance_results",
+          "type": "Array",
+          "schema": "source_asteroid_generator_asteroid_state_input.chance_results"
+        },
+        {
+          "name": "cells",
+          "type": "Array",
+          "schema": "source_asteroid_generator_asteroid_state_input.cells"
+        },
+        {
+          "name": "mag",
+          "type": "float",
+          "schema": "source_asteroid_generator_asteroid_state_input.mag"
+        },
+        {
+          "name": "thresh",
+          "type": "float",
+          "schema": "source_asteroid_generator_asteroid_state_input.thresh"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "floor",
+        "chance_evaluated",
+        "ops",
+        "set_count"
+      ],
+      "tests": [
+        "test_c08_asteroid_generator_asteroid_registration",
+        "test_all_c08_asteroid_generator_asteroid_input_evidence_is_exact",
+        "test_asteroid_generator_asteroid_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_asteroid"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorAsteroidProof",
+      "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) state."
+    },
+    "SourceMapsState.source_sector_submissions_register_sectors_state": {
+      "status": "active",
+      "source_slice": "N2831",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "source_method": "SectorSubmissions.registerSectors()",
+      "params": [],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "registrations",
+        "count",
+        "ops",
+        "presets"
+      ],
+      "tests": [
+        "test_c08_sector_submissions_register_sectors_registration",
+        "test_all_c08_sector_submissions_register_sectors_input_evidence_is_exact",
+        "test_sector_submissions_register_sectors_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_sectors"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSectorsProof",
+      "rule": "Source-backed SectorSubmissions.registerSectors() state."
+    },
+    "SourcePlanetGeneratorState.source_file_map_generator_generate_state": {
+      "status": "active",
+      "source_slice": "N2831",
+      "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+      "source_method": "FileMapGenerator.generate(Tiles, WorldParams)",
+      "params": [
+        {
+          "name": "map_present",
+          "type": "bool",
+          "schema": "source_file_map_generator_generate_state_input.map_present"
+        },
+        {
+          "name": "map_file",
+          "type": "String",
+          "schema": "source_file_map_generator_generate_state_input.map_file"
+        },
+        {
+          "name": "sector_present",
+          "type": "bool",
+          "schema": "source_file_map_generator_generate_state_input.sector_present"
+        },
+        {
+          "name": "core_position_override",
+          "type": "int",
+          "schema": "source_file_map_generator_generate_state_input.core_position_override"
+        },
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_file_map_generator_generate_state_input.tiles"
+        },
+        {
+          "name": "cores_empty",
+          "type": "bool",
+          "schema": "source_file_map_generator_generate_state_input.cores_empty"
+        },
+        {
+          "name": "default_core",
+          "type": "String",
+          "schema": "source_file_map_generator_generate_state_input.default_core"
+        },
+        {
+          "name": "current_core_block",
+          "type": "String",
+          "schema": "source_file_map_generator_generate_state_input.current_core_block"
+        },
+        {
+          "name": "add_starting_items",
+          "type": "bool",
+          "schema": "source_file_map_generator_generate_state_input.add_starting_items"
+        },
+        {
+          "name": "planet_allow_launch_loadout",
+          "type": "bool",
+          "schema": "source_file_map_generator_generate_state_input.planet_allow_launch_loadout"
+        },
+        {
+          "name": "sector_allow_launch_loadout",
+          "type": "bool",
+          "schema": "source_file_map_generator_generate_state_input.sector_allow_launch_loadout"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "any_cores",
+        "core_type_to_use",
+        "threw",
+        "state_map_set",
+        "planet_evaluated"
+      ],
+      "tests": [
+        "test_c08_file_map_generator_generate_registration",
+        "test_all_c08_file_map_generator_generate_input_evidence_is_exact",
+        "test_file_map_generator_generate_state",
+        "test_reference_graph_and_actual_c08_file_map_generator_generate"
+      ],
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) state."
+    },
+    "SourceMapsState.source_sector_damage_apply_state": {
+      "status": "active",
+      "source_slice": "N2831",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "source_method": "SectorDamage.apply(float)",
+      "params": [
+        {
+          "name": "fraction",
+          "type": "float",
+          "schema": "source_sector_damage_apply_state_input.fraction"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_sector_damage_apply_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_sector_damage_apply_state_input.height"
+        },
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_sector_damage_apply_state_input.tiles"
+        },
+        {
+          "name": "core_present",
+          "type": "bool",
+          "schema": "source_sector_damage_apply_state_input.core_present"
+        },
+        {
+          "name": "core_key",
+          "type": "String",
+          "schema": "source_sector_damage_apply_state_input.core_key"
+        },
+        {
+          "name": "paths",
+          "type": "Dictionary",
+          "schema": "source_sector_damage_apply_state_input.paths"
+        },
+        {
+          "name": "chance_results",
+          "type": "Dictionary",
+          "schema": "source_sector_damage_apply_state_input.chance_results"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "frontier",
+        "values",
+        "ops",
+        "peak",
+        "final_health",
+        "falloff"
+      ],
+      "tests": [
+        "test_c08_sector_damage_apply_registration",
+        "test_all_c08_sector_damage_apply_input_evidence_is_exact",
+        "test_sector_damage_apply_state",
+        "test_reference_graph_and_actual_c08_sector_damage_apply"
+      ],
+      "runtime_proof": "/root/C08SectorDamageApplyProof",
+      "rule": "Source-backed SectorDamage.apply(float) state."
     }
   },
   "policy": {

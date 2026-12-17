@@ -329,6 +329,32 @@ static func source_planet_generator_get_sector_size_state(sector_rect_radius: fl
 	var res: int = int(sector_rect_radius * size_scl)
 	return {"sector_size": res if res % 2 == 0 else res + 1}
 
+# AsteroidGenerator.asteroid(int, int, int) (N2831,
+# AsteroidGenerator.java:31-47): floor chance chain
+# short-circuits in Java order; cell noise values
+# precomputed, dst/radius + noise*mag < thresh
+# strict float32, out-of-bounds never evaluated.
+static func source_asteroid_generator_asteroid_state(ax: int, ay: int, radius: int, chance_results: Array, cells: Array, mag: float, thresh: float) -> Dictionary:
+	var floors: Array = ["ice", "carbon-stone", "beryllic-stone", "ferric-stone"]
+	var floor_name: String = "stone"
+	var chance_evaluated: int = 0
+	for i in range(mini(chance_results.size(), 4)):
+		chance_evaluated += 1
+		if chance_results[i]:
+			floor_name = floors[i]
+			break
+	if chance_results.size() < 4 and floor_name == "stone":
+		chance_evaluated = chance_results.size()
+	var ops: Array = []
+	for cell in cells:
+		if cell.get("in_bounds"):
+			var dst: float = sqrt(float((int(cell.get("x")) - ax) * (int(cell.get("x")) - ax) + (int(cell.get("y")) - ay) * (int(cell.get("y")) - ay)))
+			var value: float = PackedFloat32Array([dst / float(radius) + float(cell.get("noise")) * PackedFloat32Array([mag])[0]])[0]
+			if value < PackedFloat32Array([thresh])[0]:
+				ops.append(["set_floor", cell.get("x"), cell.get("y"), floor_name])
+	return {"floor": floor_name, "chance_evaluated": chance_evaluated, "ops": ops, "set_count": ops.size()}
+
+
 # AsteroidGenerator.getSectorSize(Sector) (N2594, AsteroidGenerator.java:157-159):
 #     public int getSectorSize(Sector sector){
 #         return 500;
@@ -1594,3 +1620,53 @@ static func source_serpulo_planet_generator_post_generate_state(tiles: Variant, 
 # empty Array. Appended at end of file.
 static func source_world_generator_post_generate_state(tiles: Variant) -> Dictionary:
 	return {"ops": [], "tiles": tiles}
+
+# FileMapGenerator.generate(Tiles, WorldParams)
+# (N2831, FileMapGenerator.java:65-149): null map
+# throws verbatim; load sequence, core override /
+# center-core branches and items short-circuit as
+# descriptor ops; no core throws verbatim and
+# state.map stays unset.
+static func source_file_map_generator_generate_state(map_present: bool, map_file: String, sector_present: bool, core_position_override: int, tiles: Array, cores_empty: bool, default_core: String, current_core_block: String, add_starting_items: bool, planet_allow_launch_loadout: bool, sector_allow_launch_loadout: bool) -> Dictionary:
+	if not map_present:
+		return {"ops": [], "any_cores": false, "core_type_to_use": null, "threw": "Generator has null map, cannot be used.", "state_map_set": false, "planet_evaluated": false}
+	var ops: Array = [["set_generating", false], ["saveio_load", map_file, sector_present, true], ["set_generating", true]]
+	if sector_present:
+		ops.append(["restore_sector"])
+	var core_type_to_use: Variant = default_core if cores_empty else current_core_block
+	var any_cores: bool = false
+	var planet_evaluated: bool = false
+	for tile in tiles:
+		if tile.get("overlay_spawn"):
+			ops.append(["geometry_circle", tile.get("x"), tile.get("y"), 10])
+			if tile.get("overlay_item_drop"):
+				ops.append(["clear_overlay", tile.get("x"), tile.get("y")])
+		if core_position_override != 0 and sector_present:
+			if int(tile.get("pos")) == core_position_override:
+				if sector_allow_launch_loadout:
+					ops.append(["place_launch_loadout", tile.get("x"), tile.get("y")])
+				else:
+					ops.append(["set_block", tile.get("x"), tile.get("y"), core_type_to_use])
+				any_cores = true
+				var items: bool = add_starting_items
+				if not items:
+					planet_evaluated = true
+					items = not planet_allow_launch_loadout
+				if items:
+					ops.append(["items_clear_add_loadout", tile.get("x"), tile.get("y")])
+			elif tile.get("build_is_core") and tile.get("team_default") and int(tile.get("build_pos")) != core_position_override:
+				ops.append(["remove_tile", tile.get("x"), tile.get("y")])
+		elif tile.get("is_center") and tile.get("block_is_core") and tile.get("team_default") and not any_cores:
+			if sector_present and sector_allow_launch_loadout:
+				ops.append(["place_launch_loadout", tile.get("x"), tile.get("y")])
+			any_cores = true
+			var items2: bool = add_starting_items
+			if not items2:
+				planet_evaluated = true
+				items2 = not planet_allow_launch_loadout
+			if items2:
+				ops.append(["items_clear_add_loadout", tile.get("x"), tile.get("y")])
+	if not any_cores:
+		return {"ops": ops, "any_cores": false, "core_type_to_use": core_type_to_use, "threw": "All maps must have a core.", "state_map_set": false, "planet_evaluated": planet_evaluated}
+	ops.append(["state_map_set"])
+	return {"ops": ops, "any_cores": true, "core_type_to_use": core_type_to_use, "threw": null, "state_map_set": true, "planet_evaluated": planet_evaluated}

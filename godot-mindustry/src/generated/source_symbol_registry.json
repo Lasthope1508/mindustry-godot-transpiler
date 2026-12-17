@@ -337897,6 +337897,1030 @@
         "test_reference_graph_and_actual_c08_world_generator_post_generate"
       ],
       "runtime_proof": "/root/C08WorldGeneratorPostGenerateProof"
+    },
+    "source_maps_read_filters_state_input.str_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_read_filters_state",
+      "godot_symbol": "source_maps_read_filters_state_input.str_present",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.readFilters(String)",
+      "java_expr": "        if(str == null || str.isEmpty()){",
+      "rule": "Source-backed Maps.readFilters(String) field str_present.",
+      "tests": [
+        "test_c08_maps_read_filters_registration",
+        "test_all_c08_maps_read_filters_input_evidence_is_exact",
+        "test_maps_read_filters_state",
+        "test_reference_graph_and_actual_c08_maps_read_filters"
+      ],
+      "runtime_proof": "/root/C08MapsReadFiltersProof"
+    },
+    "source_maps_read_filters_state_input.str_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_read_filters_state",
+      "godot_symbol": "source_maps_read_filters_state_input.str_value",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.readFilters(String)",
+      "java_expr": "    public Seq<GenerateFilter> readFilters(String str){",
+      "rule": "Source-backed Maps.readFilters(String) field str_value.",
+      "tests": [
+        "test_c08_maps_read_filters_registration",
+        "test_all_c08_maps_read_filters_input_evidence_is_exact",
+        "test_maps_read_filters_state",
+        "test_reference_graph_and_actual_c08_maps_read_filters"
+      ],
+      "runtime_proof": "/root/C08MapsReadFiltersProof"
+    },
+    "source_maps_read_filters_state_input.blocks": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_read_filters_state",
+      "godot_symbol": "source_maps_read_filters_state_input.blocks",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.readFilters(String)",
+      "java_expr": "            for(Block block : content.blocks()){",
+      "rule": "Source-backed Maps.readFilters(String) field blocks.",
+      "tests": [
+        "test_c08_maps_read_filters_registration",
+        "test_all_c08_maps_read_filters_input_evidence_is_exact",
+        "test_maps_read_filters_state",
+        "test_reference_graph_and_actual_c08_maps_read_filters"
+      ],
+      "runtime_proof": "/root/C08MapsReadFiltersProof"
+    },
+    "source_maps_read_filters_state_input.json_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_read_filters_state",
+      "godot_symbol": "source_maps_read_filters_state_input.json_result",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.readFilters(String)",
+      "java_expr": "                return JsonIO.read(Seq.class, str);",
+      "rule": "Source-backed Maps.readFilters(String) field json_result.",
+      "tests": [
+        "test_c08_maps_read_filters_registration",
+        "test_all_c08_maps_read_filters_input_evidence_is_exact",
+        "test_maps_read_filters_state",
+        "test_reference_graph_and_actual_c08_maps_read_filters"
+      ],
+      "runtime_proof": "/root/C08MapsReadFiltersProof"
+    },
+    "source_maps_read_filters_state_input.json_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_read_filters_state",
+      "godot_symbol": "source_maps_read_filters_state_input.json_throws",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.readFilters(String)",
+      "java_expr": "            }catch(Throwable e){",
+      "rule": "Source-backed Maps.readFilters(String) field json_throws.",
+      "tests": [
+        "test_c08_maps_read_filters_registration",
+        "test_all_c08_maps_read_filters_input_evidence_is_exact",
+        "test_maps_read_filters_state",
+        "test_reference_graph_and_actual_c08_maps_read_filters"
+      ],
+      "runtime_proof": "/root/C08MapsReadFiltersProof"
+    },
+    "source_maps_read_filters_state_input.default_ores": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_read_filters_state",
+      "godot_symbol": "source_maps_read_filters_state_input.default_ores",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.readFilters(String)",
+      "java_expr": "            addDefaultOres(filters);",
+      "rule": "Source-backed Maps.readFilters(String) field default_ores.",
+      "tests": [
+        "test_c08_maps_read_filters_registration",
+        "test_all_c08_maps_read_filters_input_evidence_is_exact",
+        "test_maps_read_filters_state",
+        "test_reference_graph_and_actual_c08_maps_read_filters"
+      ],
+      "runtime_proof": "/root/C08MapsReadFiltersProof"
+    },
+    "source_maps_read_filters_state_result.filters": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_read_filters_state",
+      "godot_symbol": "source_maps_read_filters_state_result.filters",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.readFilters(String)",
+      "java_expr": "            Seq<GenerateFilter> filters = new Seq<>();",
+      "rule": "Source-backed Maps.readFilters(String) field filters.",
+      "tests": [
+        "test_c08_maps_read_filters_registration",
+        "test_all_c08_maps_read_filters_input_evidence_is_exact",
+        "test_maps_read_filters_state",
+        "test_reference_graph_and_actual_c08_maps_read_filters"
+      ],
+      "runtime_proof": "/root/C08MapsReadFiltersProof"
+    },
+    "source_maps_read_filters_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_read_filters_state",
+      "godot_symbol": "source_maps_read_filters_state_result.ops",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.readFilters(String)",
+      "java_expr": "            addDefaultOres(filters);",
+      "rule": "Source-backed Maps.readFilters(String) field ops.",
+      "tests": [
+        "test_c08_maps_read_filters_registration",
+        "test_all_c08_maps_read_filters_input_evidence_is_exact",
+        "test_maps_read_filters_state",
+        "test_reference_graph_and_actual_c08_maps_read_filters"
+      ],
+      "runtime_proof": "/root/C08MapsReadFiltersProof"
+    },
+    "source_maps_read_filters_state_result.source": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_read_filters_state",
+      "godot_symbol": "source_maps_read_filters_state_result.source",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.readFilters(String)",
+      "java_expr": "                return JsonIO.read(Seq.class, str);",
+      "rule": "Source-backed Maps.readFilters(String) field source.",
+      "tests": [
+        "test_c08_maps_read_filters_registration",
+        "test_all_c08_maps_read_filters_input_evidence_is_exact",
+        "test_maps_read_filters_state",
+        "test_reference_graph_and_actual_c08_maps_read_filters"
+      ],
+      "runtime_proof": "/root/C08MapsReadFiltersProof"
+    },
+    "source_maps_read_filters_state_result.floor_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_read_filters_state",
+      "godot_symbol": "source_maps_read_filters_state_result.floor_checked",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.readFilters(String)",
+      "java_expr": "                if(block.isFloor() && block.inEditor && block.asFloor().decoration != Blocks.air){",
+      "rule": "Source-backed Maps.readFilters(String) field floor_checked.",
+      "tests": [
+        "test_c08_maps_read_filters_registration",
+        "test_all_c08_maps_read_filters_input_evidence_is_exact",
+        "test_maps_read_filters_state",
+        "test_reference_graph_and_actual_c08_maps_read_filters"
+      ],
+      "runtime_proof": "/root/C08MapsReadFiltersProof"
+    },
+    "source_maps_read_filters_state_result.editor_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_read_filters_state",
+      "godot_symbol": "source_maps_read_filters_state_result.editor_checked",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.readFilters(String)",
+      "java_expr": "                if(block.isFloor() && block.inEditor && block.asFloor().decoration != Blocks.air){",
+      "rule": "Source-backed Maps.readFilters(String) field editor_checked.",
+      "tests": [
+        "test_c08_maps_read_filters_registration",
+        "test_all_c08_maps_read_filters_input_evidence_is_exact",
+        "test_maps_read_filters_state",
+        "test_reference_graph_and_actual_c08_maps_read_filters"
+      ],
+      "runtime_proof": "/root/C08MapsReadFiltersProof"
+    },
+    "source_maps_read_filters_state_result.decoration_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_read_filters_state",
+      "godot_symbol": "source_maps_read_filters_state_result.decoration_checked",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.readFilters(String)",
+      "java_expr": "                if(block.isFloor() && block.inEditor && block.asFloor().decoration != Blocks.air){",
+      "rule": "Source-backed Maps.readFilters(String) field decoration_checked.",
+      "tests": [
+        "test_c08_maps_read_filters_registration",
+        "test_all_c08_maps_read_filters_input_evidence_is_exact",
+        "test_maps_read_filters_state",
+        "test_reference_graph_and_actual_c08_maps_read_filters"
+      ],
+      "runtime_proof": "/root/C08MapsReadFiltersProof"
+    },
+    "source_map_preview_loader_setup_loaders_state_input.setup_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_setup_loaders_state",
+      "godot_symbol": "source_map_preview_loader_setup_loaders_state_input.setup_throws",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.setupLoaders()",
+      "java_expr": "        }catch(Exception e){",
+      "rule": "Source-backed MapPreviewLoader.setupLoaders() field setup_throws.",
+      "tests": [
+        "test_c08_map_preview_loader_setup_loaders_registration",
+        "test_all_c08_map_preview_loader_setup_loaders_input_evidence_is_exact",
+        "test_map_preview_loader_setup_loaders_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_setup_loaders"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderSetupLoadersProof"
+    },
+    "source_map_preview_loader_setup_loaders_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_setup_loaders_state",
+      "godot_symbol": "source_map_preview_loader_setup_loaders_state_result.ops",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.setupLoaders()",
+      "java_expr": "            Events.on(WorldLoadEvent.class, e -> {",
+      "rule": "Source-backed MapPreviewLoader.setupLoaders() field ops.",
+      "tests": [
+        "test_c08_map_preview_loader_setup_loaders_registration",
+        "test_all_c08_map_preview_loader_setup_loaders_input_evidence_is_exact",
+        "test_map_preview_loader_setup_loaders_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_setup_loaders"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderSetupLoadersProof"
+    },
+    "source_map_preview_loader_setup_loaders_state_result.registered": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_setup_loaders_state",
+      "godot_symbol": "source_map_preview_loader_setup_loaders_state_result.registered",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.setupLoaders()",
+      "java_expr": "            Events.run(Trigger.update, () -> check = inst);",
+      "rule": "Source-backed MapPreviewLoader.setupLoaders() field registered.",
+      "tests": [
+        "test_c08_map_preview_loader_setup_loaders_registration",
+        "test_all_c08_map_preview_loader_setup_loaders_input_evidence_is_exact",
+        "test_map_preview_loader_setup_loaders_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_setup_loaders"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderSetupLoadersProof"
+    },
+    "source_map_preview_loader_setup_loaders_state_result.preview_loaded": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_setup_loaders_state",
+      "godot_symbol": "source_map_preview_loader_setup_loaders_state_result.preview_loaded",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.setupLoaders()",
+      "java_expr": "            boolean[] previewLoaded = {false, false, false};",
+      "rule": "Source-backed MapPreviewLoader.setupLoaders() field preview_loaded.",
+      "tests": [
+        "test_c08_map_preview_loader_setup_loaders_registration",
+        "test_all_c08_map_preview_loader_setup_loaders_input_evidence_is_exact",
+        "test_map_preview_loader_setup_loaders_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_setup_loaders"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderSetupLoadersProof"
+    },
+    "source_map_preview_loader_setup_loaders_state_result.check_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_setup_loaders_state",
+      "godot_symbol": "source_map_preview_loader_setup_loaders_state_result.check_present",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.setupLoaders()",
+      "java_expr": "            Runnable inst = check;",
+      "rule": "Source-backed MapPreviewLoader.setupLoaders() field check_present.",
+      "tests": [
+        "test_c08_map_preview_loader_setup_loaders_registration",
+        "test_all_c08_map_preview_loader_setup_loaders_input_evidence_is_exact",
+        "test_map_preview_loader_setup_loaders_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_setup_loaders"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderSetupLoadersProof"
+    },
+    "source_map_preview_loader_setup_loaders_state_result.field_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_map_preview_loader_setup_loaders_state",
+      "godot_symbol": "source_map_preview_loader_setup_loaders_state_result.field_names",
+      "java_source": "core/src/mindustry/maps/MapPreviewLoader.java",
+      "java_method": "MapPreviewLoader.setupLoaders()",
+      "java_expr": "            boolean[] previewLoaded = {false, false, false};",
+      "rule": "Source-backed MapPreviewLoader.setupLoaders() field field_names.",
+      "tests": [
+        "test_c08_map_preview_loader_setup_loaders_registration",
+        "test_all_c08_map_preview_loader_setup_loaders_input_evidence_is_exact",
+        "test_map_preview_loader_setup_loaders_state",
+        "test_reference_graph_and_actual_c08_map_preview_loader_setup_loaders"
+      ],
+      "runtime_proof": "/root/C08MapPreviewLoaderSetupLoadersProof"
+    },
+    "source_asteroid_generator_asteroid_state_input.ax": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state",
+      "godot_symbol": "source_asteroid_generator_asteroid_state_input.ax",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.asteroid(int, int, int)",
+      "java_expr": "    void asteroid(int ax, int ay, int radius){",
+      "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field ax.",
+      "tests": [
+        "test_c08_asteroid_generator_asteroid_registration",
+        "test_all_c08_asteroid_generator_asteroid_input_evidence_is_exact",
+        "test_asteroid_generator_asteroid_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_asteroid"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorAsteroidProof"
+    },
+    "source_asteroid_generator_asteroid_state_input.ay": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state",
+      "godot_symbol": "source_asteroid_generator_asteroid_state_input.ay",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.asteroid(int, int, int)",
+      "java_expr": "    void asteroid(int ax, int ay, int radius){",
+      "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field ay.",
+      "tests": [
+        "test_c08_asteroid_generator_asteroid_registration",
+        "test_all_c08_asteroid_generator_asteroid_input_evidence_is_exact",
+        "test_asteroid_generator_asteroid_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_asteroid"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorAsteroidProof"
+    },
+    "source_asteroid_generator_asteroid_state_input.radius": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state",
+      "godot_symbol": "source_asteroid_generator_asteroid_state_input.radius",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.asteroid(int, int, int)",
+      "java_expr": "    void asteroid(int ax, int ay, int radius){",
+      "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field radius.",
+      "tests": [
+        "test_c08_asteroid_generator_asteroid_registration",
+        "test_all_c08_asteroid_generator_asteroid_input_evidence_is_exact",
+        "test_asteroid_generator_asteroid_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_asteroid"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorAsteroidProof"
+    },
+    "source_asteroid_generator_asteroid_state_input.chance_results": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state",
+      "godot_symbol": "source_asteroid_generator_asteroid_state_input.chance_results",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.asteroid(int, int, int)",
+      "java_expr": "            rand.chance(iceChance) ? Blocks.ice :",
+      "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field chance_results.",
+      "tests": [
+        "test_c08_asteroid_generator_asteroid_registration",
+        "test_all_c08_asteroid_generator_asteroid_input_evidence_is_exact",
+        "test_asteroid_generator_asteroid_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_asteroid"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorAsteroidProof"
+    },
+    "source_asteroid_generator_asteroid_state_input.cells": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state",
+      "godot_symbol": "source_asteroid_generator_asteroid_state_input.cells",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.asteroid(int, int, int)",
+      "java_expr": "                if(tiles.in(x, y) &&  Mathf.dst(x, y, ax, ay) / radius + Simplex.noise2d(seed, octaves, persistence, 1f / scale, x, y) * mag < thresh){",
+      "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field cells.",
+      "tests": [
+        "test_c08_asteroid_generator_asteroid_registration",
+        "test_all_c08_asteroid_generator_asteroid_input_evidence_is_exact",
+        "test_asteroid_generator_asteroid_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_asteroid"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorAsteroidProof"
+    },
+    "source_asteroid_generator_asteroid_state_input.mag": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state",
+      "godot_symbol": "source_asteroid_generator_asteroid_state_input.mag",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.asteroid(int, int, int)",
+      "java_expr": "                if(tiles.in(x, y) &&  Mathf.dst(x, y, ax, ay) / radius + Simplex.noise2d(seed, octaves, persistence, 1f / scale, x, y) * mag < thresh){",
+      "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field mag.",
+      "tests": [
+        "test_c08_asteroid_generator_asteroid_registration",
+        "test_all_c08_asteroid_generator_asteroid_input_evidence_is_exact",
+        "test_asteroid_generator_asteroid_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_asteroid"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorAsteroidProof"
+    },
+    "source_asteroid_generator_asteroid_state_input.thresh": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state",
+      "godot_symbol": "source_asteroid_generator_asteroid_state_input.thresh",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.asteroid(int, int, int)",
+      "java_expr": "                if(tiles.in(x, y) &&  Mathf.dst(x, y, ax, ay) / radius + Simplex.noise2d(seed, octaves, persistence, 1f / scale, x, y) * mag < thresh){",
+      "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field thresh.",
+      "tests": [
+        "test_c08_asteroid_generator_asteroid_registration",
+        "test_all_c08_asteroid_generator_asteroid_input_evidence_is_exact",
+        "test_asteroid_generator_asteroid_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_asteroid"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorAsteroidProof"
+    },
+    "source_asteroid_generator_asteroid_state_result.floor": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state",
+      "godot_symbol": "source_asteroid_generator_asteroid_state_result.floor",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.asteroid(int, int, int)",
+      "java_expr": "            Blocks.stone",
+      "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field floor.",
+      "tests": [
+        "test_c08_asteroid_generator_asteroid_registration",
+        "test_all_c08_asteroid_generator_asteroid_input_evidence_is_exact",
+        "test_asteroid_generator_asteroid_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_asteroid"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorAsteroidProof"
+    },
+    "source_asteroid_generator_asteroid_state_result.chance_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state",
+      "godot_symbol": "source_asteroid_generator_asteroid_state_result.chance_evaluated",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.asteroid(int, int, int)",
+      "java_expr": "            rand.chance(carbonChance) ? Blocks.carbonStone :",
+      "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field chance_evaluated.",
+      "tests": [
+        "test_c08_asteroid_generator_asteroid_registration",
+        "test_all_c08_asteroid_generator_asteroid_input_evidence_is_exact",
+        "test_asteroid_generator_asteroid_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_asteroid"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorAsteroidProof"
+    },
+    "source_asteroid_generator_asteroid_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state",
+      "godot_symbol": "source_asteroid_generator_asteroid_state_result.ops",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.asteroid(int, int, int)",
+      "java_expr": "                    tiles.getn(x, y).setFloor(floor);",
+      "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field ops.",
+      "tests": [
+        "test_c08_asteroid_generator_asteroid_registration",
+        "test_all_c08_asteroid_generator_asteroid_input_evidence_is_exact",
+        "test_asteroid_generator_asteroid_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_asteroid"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorAsteroidProof"
+    },
+    "source_asteroid_generator_asteroid_state_result.set_count": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_asteroid_generator_asteroid_state",
+      "godot_symbol": "source_asteroid_generator_asteroid_state_result.set_count",
+      "java_source": "core/src/mindustry/maps/planet/AsteroidGenerator.java",
+      "java_method": "AsteroidGenerator.asteroid(int, int, int)",
+      "java_expr": "                    tiles.getn(x, y).setFloor(floor);",
+      "rule": "Source-backed AsteroidGenerator.asteroid(int, int, int) field set_count.",
+      "tests": [
+        "test_c08_asteroid_generator_asteroid_registration",
+        "test_all_c08_asteroid_generator_asteroid_input_evidence_is_exact",
+        "test_asteroid_generator_asteroid_state",
+        "test_reference_graph_and_actual_c08_asteroid_generator_asteroid"
+      ],
+      "runtime_proof": "/root/C08AsteroidGeneratorAsteroidProof"
+    },
+    "source_sector_submissions_register_sectors_state_result.registrations": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_sectors_state",
+      "godot_symbol": "source_sector_submissions_register_sectors_state_result.registrations",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSectors()",
+      "java_expr": "    public static void registerSectors(){",
+      "rule": "Source-backed SectorSubmissions.registerSectors() field registrations.",
+      "tests": [
+        "test_c08_sector_submissions_register_sectors_registration",
+        "test_all_c08_sector_submissions_register_sectors_input_evidence_is_exact",
+        "test_sector_submissions_register_sectors_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_sectors"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSectorsProof"
+    },
+    "source_sector_submissions_register_sectors_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_sectors_state",
+      "godot_symbol": "source_sector_submissions_register_sectors_state_result.count",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSectors()",
+      "java_expr": "    public static void registerSectors(){",
+      "rule": "Source-backed SectorSubmissions.registerSectors() field count.",
+      "tests": [
+        "test_c08_sector_submissions_register_sectors_registration",
+        "test_all_c08_sector_submissions_register_sectors_input_evidence_is_exact",
+        "test_sector_submissions_register_sectors_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_sectors"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSectorsProof"
+    },
+    "source_sector_submissions_register_sectors_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_sectors_state",
+      "godot_symbol": "source_sector_submissions_register_sectors_state_result.ops",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSectors()",
+      "java_expr": "        Planets.serpulo.sectors.get(27).preset.shieldSectors.addAll(Planets.serpulo.sectors.get(246), Planets.serpulo.sectors.get(244), Planets.serpulo.sectors.get(242));",
+      "rule": "Source-backed SectorSubmissions.registerSectors() field ops.",
+      "tests": [
+        "test_c08_sector_submissions_register_sectors_registration",
+        "test_all_c08_sector_submissions_register_sectors_input_evidence_is_exact",
+        "test_sector_submissions_register_sectors_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_sectors"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSectorsProof"
+    },
+    "source_sector_submissions_register_sectors_state_result.presets": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_submissions_register_sectors_state",
+      "godot_symbol": "source_sector_submissions_register_sectors_state_result.presets",
+      "java_source": "core/src/mindustry/maps/SectorSubmissions.java",
+      "java_method": "SectorSubmissions.registerSectors()",
+      "java_expr": "        new SectorPreset(\"fallenVessel\", serpulo, -1){{",
+      "rule": "Source-backed SectorSubmissions.registerSectors() field presets.",
+      "tests": [
+        "test_c08_sector_submissions_register_sectors_registration",
+        "test_all_c08_sector_submissions_register_sectors_input_evidence_is_exact",
+        "test_sector_submissions_register_sectors_state",
+        "test_reference_graph_and_actual_c08_sector_submissions_register_sectors"
+      ],
+      "runtime_proof": "/root/C08SectorSubmissionsRegisterSectorsProof"
+    },
+    "source_file_map_generator_generate_state_input.map_present": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_file_map_generator_generate_state",
+      "godot_symbol": "source_file_map_generator_generate_state_input.map_present",
+      "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+      "java_method": "FileMapGenerator.generate(Tiles, WorldParams)",
+      "java_expr": "        if(map == null) throw new RuntimeException(\"Generator has null map, cannot be used.\");",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field map_present.",
+      "tests": [
+        "test_c08_file_map_generator_generate_registration",
+        "test_all_c08_file_map_generator_generate_input_evidence_is_exact",
+        "test_file_map_generator_generate_state",
+        "test_reference_graph_and_actual_c08_file_map_generator_generate"
+      ],
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof"
+    },
+    "source_file_map_generator_generate_state_input.map_file": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_file_map_generator_generate_state",
+      "godot_symbol": "source_file_map_generator_generate_state_input.map_file",
+      "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+      "java_method": "FileMapGenerator.generate(Tiles, WorldParams)",
+      "java_expr": "        SaveIO.load(map.file, world.new FilterContext(map){",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field map_file.",
+      "tests": [
+        "test_c08_file_map_generator_generate_registration",
+        "test_all_c08_file_map_generator_generate_input_evidence_is_exact",
+        "test_file_map_generator_generate_state",
+        "test_reference_graph_and_actual_c08_file_map_generator_generate"
+      ],
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof"
+    },
+    "source_file_map_generator_generate_state_input.sector_present": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_file_map_generator_generate_state",
+      "godot_symbol": "source_file_map_generator_generate_state_input.sector_present",
+      "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+      "java_method": "FileMapGenerator.generate(Tiles, WorldParams)",
+      "java_expr": "        Sector sector = state.rules.sector;",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field sector_present.",
+      "tests": [
+        "test_c08_file_map_generator_generate_registration",
+        "test_all_c08_file_map_generator_generate_input_evidence_is_exact",
+        "test_file_map_generator_generate_state",
+        "test_reference_graph_and_actual_c08_file_map_generator_generate"
+      ],
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof"
+    },
+    "source_file_map_generator_generate_state_input.core_position_override": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_file_map_generator_generate_state",
+      "godot_symbol": "source_file_map_generator_generate_state_input.core_position_override",
+      "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+      "java_method": "FileMapGenerator.generate(Tiles, WorldParams)",
+      "java_expr": "            if(params.corePositionOverride != 0 && sector != null){",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field core_position_override.",
+      "tests": [
+        "test_c08_file_map_generator_generate_registration",
+        "test_all_c08_file_map_generator_generate_input_evidence_is_exact",
+        "test_file_map_generator_generate_state",
+        "test_reference_graph_and_actual_c08_file_map_generator_generate"
+      ],
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof"
+    },
+    "source_file_map_generator_generate_state_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_file_map_generator_generate_state",
+      "godot_symbol": "source_file_map_generator_generate_state_input.tiles",
+      "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+      "java_method": "FileMapGenerator.generate(Tiles, WorldParams)",
+      "java_expr": "        for(Tile tile : tiles){",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field tiles.",
+      "tests": [
+        "test_c08_file_map_generator_generate_registration",
+        "test_all_c08_file_map_generator_generate_input_evidence_is_exact",
+        "test_file_map_generator_generate_state",
+        "test_reference_graph_and_actual_c08_file_map_generator_generate"
+      ],
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof"
+    },
+    "source_file_map_generator_generate_state_input.cores_empty": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_file_map_generator_generate_state",
+      "godot_symbol": "source_file_map_generator_generate_state_input.cores_empty",
+      "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+      "java_method": "FileMapGenerator.generate(Tiles, WorldParams)",
+      "java_expr": "        Block coreTypeToUse = state.rules.defaultTeam.cores().isEmpty() ? sector.planet.defaultCore : state.rules.defaultTeam.core().block;",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field cores_empty.",
+      "tests": [
+        "test_c08_file_map_generator_generate_registration",
+        "test_all_c08_file_map_generator_generate_input_evidence_is_exact",
+        "test_file_map_generator_generate_state",
+        "test_reference_graph_and_actual_c08_file_map_generator_generate"
+      ],
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof"
+    },
+    "source_file_map_generator_generate_state_input.default_core": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_file_map_generator_generate_state",
+      "godot_symbol": "source_file_map_generator_generate_state_input.default_core",
+      "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+      "java_method": "FileMapGenerator.generate(Tiles, WorldParams)",
+      "java_expr": "        Block coreTypeToUse = state.rules.defaultTeam.cores().isEmpty() ? sector.planet.defaultCore : state.rules.defaultTeam.core().block;",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field default_core.",
+      "tests": [
+        "test_c08_file_map_generator_generate_registration",
+        "test_all_c08_file_map_generator_generate_input_evidence_is_exact",
+        "test_file_map_generator_generate_state",
+        "test_reference_graph_and_actual_c08_file_map_generator_generate"
+      ],
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof"
+    },
+    "source_file_map_generator_generate_state_input.current_core_block": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_file_map_generator_generate_state",
+      "godot_symbol": "source_file_map_generator_generate_state_input.current_core_block",
+      "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+      "java_method": "FileMapGenerator.generate(Tiles, WorldParams)",
+      "java_expr": "        Block coreTypeToUse = state.rules.defaultTeam.cores().isEmpty() ? sector.planet.defaultCore : state.rules.defaultTeam.core().block;",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field current_core_block.",
+      "tests": [
+        "test_c08_file_map_generator_generate_registration",
+        "test_all_c08_file_map_generator_generate_input_evidence_is_exact",
+        "test_file_map_generator_generate_state",
+        "test_reference_graph_and_actual_c08_file_map_generator_generate"
+      ],
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof"
+    },
+    "source_file_map_generator_generate_state_input.add_starting_items": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_file_map_generator_generate_state",
+      "godot_symbol": "source_file_map_generator_generate_state_input.add_starting_items",
+      "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+      "java_method": "FileMapGenerator.generate(Tiles, WorldParams)",
+      "java_expr": "                    if(preset.addStartingItems || !preset.planet.allowLaunchLoadout){",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field add_starting_items.",
+      "tests": [
+        "test_c08_file_map_generator_generate_registration",
+        "test_all_c08_file_map_generator_generate_input_evidence_is_exact",
+        "test_file_map_generator_generate_state",
+        "test_reference_graph_and_actual_c08_file_map_generator_generate"
+      ],
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof"
+    },
+    "source_file_map_generator_generate_state_input.planet_allow_launch_loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_file_map_generator_generate_state",
+      "godot_symbol": "source_file_map_generator_generate_state_input.planet_allow_launch_loadout",
+      "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+      "java_method": "FileMapGenerator.generate(Tiles, WorldParams)",
+      "java_expr": "                    if(preset.addStartingItems || !preset.planet.allowLaunchLoadout){",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field planet_allow_launch_loadout.",
+      "tests": [
+        "test_c08_file_map_generator_generate_registration",
+        "test_all_c08_file_map_generator_generate_input_evidence_is_exact",
+        "test_file_map_generator_generate_state",
+        "test_reference_graph_and_actual_c08_file_map_generator_generate"
+      ],
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof"
+    },
+    "source_file_map_generator_generate_state_input.sector_allow_launch_loadout": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_file_map_generator_generate_state",
+      "godot_symbol": "source_file_map_generator_generate_state_input.sector_allow_launch_loadout",
+      "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+      "java_method": "FileMapGenerator.generate(Tiles, WorldParams)",
+      "java_expr": "                    if(sector.allowLaunchLoadout()){",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field sector_allow_launch_loadout.",
+      "tests": [
+        "test_c08_file_map_generator_generate_registration",
+        "test_all_c08_file_map_generator_generate_input_evidence_is_exact",
+        "test_file_map_generator_generate_state",
+        "test_reference_graph_and_actual_c08_file_map_generator_generate"
+      ],
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof"
+    },
+    "source_file_map_generator_generate_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_file_map_generator_generate_state",
+      "godot_symbol": "source_file_map_generator_generate_state_result.ops",
+      "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+      "java_method": "FileMapGenerator.generate(Tiles, WorldParams)",
+      "java_expr": "        world.setGenerating(false);",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field ops.",
+      "tests": [
+        "test_c08_file_map_generator_generate_registration",
+        "test_all_c08_file_map_generator_generate_input_evidence_is_exact",
+        "test_file_map_generator_generate_state",
+        "test_reference_graph_and_actual_c08_file_map_generator_generate"
+      ],
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof"
+    },
+    "source_file_map_generator_generate_state_result.any_cores": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_file_map_generator_generate_state",
+      "godot_symbol": "source_file_map_generator_generate_state_result.any_cores",
+      "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+      "java_method": "FileMapGenerator.generate(Tiles, WorldParams)",
+      "java_expr": "        boolean anyCores = false;",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field any_cores.",
+      "tests": [
+        "test_c08_file_map_generator_generate_registration",
+        "test_all_c08_file_map_generator_generate_input_evidence_is_exact",
+        "test_file_map_generator_generate_state",
+        "test_reference_graph_and_actual_c08_file_map_generator_generate"
+      ],
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof"
+    },
+    "source_file_map_generator_generate_state_result.core_type_to_use": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_file_map_generator_generate_state",
+      "godot_symbol": "source_file_map_generator_generate_state_result.core_type_to_use",
+      "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+      "java_method": "FileMapGenerator.generate(Tiles, WorldParams)",
+      "java_expr": "        Block coreTypeToUse = state.rules.defaultTeam.cores().isEmpty() ? sector.planet.defaultCore : state.rules.defaultTeam.core().block;",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field core_type_to_use.",
+      "tests": [
+        "test_c08_file_map_generator_generate_registration",
+        "test_all_c08_file_map_generator_generate_input_evidence_is_exact",
+        "test_file_map_generator_generate_state",
+        "test_reference_graph_and_actual_c08_file_map_generator_generate"
+      ],
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof"
+    },
+    "source_file_map_generator_generate_state_result.threw": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_file_map_generator_generate_state",
+      "godot_symbol": "source_file_map_generator_generate_state_result.threw",
+      "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+      "java_method": "FileMapGenerator.generate(Tiles, WorldParams)",
+      "java_expr": "            throw new IllegalArgumentException(\"All maps must have a core.\");",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field threw.",
+      "tests": [
+        "test_c08_file_map_generator_generate_registration",
+        "test_all_c08_file_map_generator_generate_input_evidence_is_exact",
+        "test_file_map_generator_generate_state",
+        "test_reference_graph_and_actual_c08_file_map_generator_generate"
+      ],
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof"
+    },
+    "source_file_map_generator_generate_state_result.state_map_set": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_file_map_generator_generate_state",
+      "godot_symbol": "source_file_map_generator_generate_state_result.state_map_set",
+      "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+      "java_method": "FileMapGenerator.generate(Tiles, WorldParams)",
+      "java_expr": "        state.map = map;",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field state_map_set.",
+      "tests": [
+        "test_c08_file_map_generator_generate_registration",
+        "test_all_c08_file_map_generator_generate_input_evidence_is_exact",
+        "test_file_map_generator_generate_state",
+        "test_reference_graph_and_actual_c08_file_map_generator_generate"
+      ],
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof"
+    },
+    "source_file_map_generator_generate_state_result.planet_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_file_map_generator_generate_state",
+      "godot_symbol": "source_file_map_generator_generate_state_result.planet_evaluated",
+      "java_source": "core/src/mindustry/maps/generators/FileMapGenerator.java",
+      "java_method": "FileMapGenerator.generate(Tiles, WorldParams)",
+      "java_expr": "                    if(preset.addStartingItems || !preset.planet.allowLaunchLoadout){",
+      "rule": "Source-backed FileMapGenerator.generate(Tiles, WorldParams) field planet_evaluated.",
+      "tests": [
+        "test_c08_file_map_generator_generate_registration",
+        "test_all_c08_file_map_generator_generate_input_evidence_is_exact",
+        "test_file_map_generator_generate_state",
+        "test_reference_graph_and_actual_c08_file_map_generator_generate"
+      ],
+      "runtime_proof": "/root/C08FileMapGeneratorGenerateProof"
+    },
+    "source_sector_damage_apply_state_input.fraction": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_apply_state",
+      "godot_symbol": "source_sector_damage_apply_state_input.fraction",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.apply(float)",
+      "java_expr": "    public static void apply(float fraction){",
+      "rule": "Source-backed SectorDamage.apply(float) field fraction.",
+      "tests": [
+        "test_c08_sector_damage_apply_registration",
+        "test_all_c08_sector_damage_apply_input_evidence_is_exact",
+        "test_sector_damage_apply_state",
+        "test_reference_graph_and_actual_c08_sector_damage_apply"
+      ],
+      "runtime_proof": "/root/C08SectorDamageApplyProof"
+    },
+    "source_sector_damage_apply_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_apply_state",
+      "godot_symbol": "source_sector_damage_apply_state_input.width",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.apply(float)",
+      "java_expr": "        float[][] values = new float[tiles.width][tiles.height];",
+      "rule": "Source-backed SectorDamage.apply(float) field width.",
+      "tests": [
+        "test_c08_sector_damage_apply_registration",
+        "test_all_c08_sector_damage_apply_input_evidence_is_exact",
+        "test_sector_damage_apply_state",
+        "test_reference_graph_and_actual_c08_sector_damage_apply"
+      ],
+      "runtime_proof": "/root/C08SectorDamageApplyProof"
+    },
+    "source_sector_damage_apply_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_apply_state",
+      "godot_symbol": "source_sector_damage_apply_state_input.height",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.apply(float)",
+      "java_expr": "        float[][] values = new float[tiles.width][tiles.height];",
+      "rule": "Source-backed SectorDamage.apply(float) field height.",
+      "tests": [
+        "test_c08_sector_damage_apply_registration",
+        "test_all_c08_sector_damage_apply_input_evidence_is_exact",
+        "test_sector_damage_apply_state",
+        "test_reference_graph_and_actual_c08_sector_damage_apply"
+      ],
+      "runtime_proof": "/root/C08SectorDamageApplyProof"
+    },
+    "source_sector_damage_apply_state_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_apply_state",
+      "godot_symbol": "source_sector_damage_apply_state_input.tiles",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.apply(float)",
+      "java_expr": "        for(Tile tile : tiles){",
+      "rule": "Source-backed SectorDamage.apply(float) field tiles.",
+      "tests": [
+        "test_c08_sector_damage_apply_registration",
+        "test_all_c08_sector_damage_apply_input_evidence_is_exact",
+        "test_sector_damage_apply_state",
+        "test_reference_graph_and_actual_c08_sector_damage_apply"
+      ],
+      "runtime_proof": "/root/C08SectorDamageApplyProof"
+    },
+    "source_sector_damage_apply_state_input.core_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_apply_state",
+      "godot_symbol": "source_sector_damage_apply_state_input.core_present",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.apply(float)",
+      "java_expr": "        Building core = state.rules.defaultTeam.core();",
+      "rule": "Source-backed SectorDamage.apply(float) field core_present.",
+      "tests": [
+        "test_c08_sector_damage_apply_registration",
+        "test_all_c08_sector_damage_apply_input_evidence_is_exact",
+        "test_sector_damage_apply_state",
+        "test_reference_graph_and_actual_c08_sector_damage_apply"
+      ],
+      "runtime_proof": "/root/C08SectorDamageApplyProof"
+    },
+    "source_sector_damage_apply_state_input.core_key": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_apply_state",
+      "godot_symbol": "source_sector_damage_apply_state_input.core_key",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.apply(float)",
+      "java_expr": "                Seq<Tile> path = Astar.pathfind(spawner, core.tile, SectorDamage::cost, t -> !(t.block().isStatic() && t.solid()));",
+      "rule": "Source-backed SectorDamage.apply(float) field core_key.",
+      "tests": [
+        "test_c08_sector_damage_apply_registration",
+        "test_all_c08_sector_damage_apply_input_evidence_is_exact",
+        "test_sector_damage_apply_state",
+        "test_reference_graph_and_actual_c08_sector_damage_apply"
+      ],
+      "runtime_proof": "/root/C08SectorDamageApplyProof"
+    },
+    "source_sector_damage_apply_state_input.paths": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_apply_state",
+      "godot_symbol": "source_sector_damage_apply_state_input.paths",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.apply(float)",
+      "java_expr": "                Seq<Tile> path = Astar.pathfind(spawner, core.tile, SectorDamage::cost, t -> !(t.block().isStatic() && t.solid()));",
+      "rule": "Source-backed SectorDamage.apply(float) field paths.",
+      "tests": [
+        "test_c08_sector_damage_apply_registration",
+        "test_all_c08_sector_damage_apply_input_evidence_is_exact",
+        "test_sector_damage_apply_state",
+        "test_reference_graph_and_actual_c08_sector_damage_apply"
+      ],
+      "runtime_proof": "/root/C08SectorDamageApplyProof"
+    },
+    "source_sector_damage_apply_state_input.chance_results": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_apply_state",
+      "godot_symbol": "source_sector_damage_apply_state_input.chance_results",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.apply(float)",
+      "java_expr": "                            if(rubble && !other.floor().solid && !other.floor().isLiquid && Mathf.chance(0.4)){",
+      "rule": "Source-backed SectorDamage.apply(float) field chance_results.",
+      "tests": [
+        "test_c08_sector_damage_apply_registration",
+        "test_all_c08_sector_damage_apply_input_evidence_is_exact",
+        "test_sector_damage_apply_state",
+        "test_reference_graph_and_actual_c08_sector_damage_apply"
+      ],
+      "runtime_proof": "/root/C08SectorDamageApplyProof"
+    },
+    "source_sector_damage_apply_state_result.frontier": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_apply_state",
+      "godot_symbol": "source_sector_damage_apply_state_result.frontier",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.apply(float)",
+      "java_expr": "                frontier.add(tile);",
+      "rule": "Source-backed SectorDamage.apply(float) field frontier.",
+      "tests": [
+        "test_c08_sector_damage_apply_registration",
+        "test_all_c08_sector_damage_apply_input_evidence_is_exact",
+        "test_sector_damage_apply_state",
+        "test_reference_graph_and_actual_c08_sector_damage_apply"
+      ],
+      "runtime_proof": "/root/C08SectorDamageApplyProof"
+    },
+    "source_sector_damage_apply_state_result.values": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_apply_state",
+      "godot_symbol": "source_sector_damage_apply_state_result.values",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.apply(float)",
+      "java_expr": "                values[tile.x][tile.y] = fraction * 24;",
+      "rule": "Source-backed SectorDamage.apply(float) field values.",
+      "tests": [
+        "test_c08_sector_damage_apply_registration",
+        "test_all_c08_sector_damage_apply_input_evidence_is_exact",
+        "test_sector_damage_apply_state",
+        "test_reference_graph_and_actual_c08_sector_damage_apply"
+      ],
+      "runtime_proof": "/root/C08SectorDamageApplyProof"
+    },
+    "source_sector_damage_apply_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_apply_state",
+      "godot_symbol": "source_sector_damage_apply_state_result.ops",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.apply(float)",
+      "java_expr": "                        r.tile.remove();",
+      "rule": "Source-backed SectorDamage.apply(float) field ops.",
+      "tests": [
+        "test_c08_sector_damage_apply_registration",
+        "test_all_c08_sector_damage_apply_input_evidence_is_exact",
+        "test_sector_damage_apply_state",
+        "test_reference_graph_and_actual_c08_sector_damage_apply"
+      ],
+      "runtime_proof": "/root/C08SectorDamageApplyProof"
+    },
+    "source_sector_damage_apply_state_result.peak": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_apply_state",
+      "godot_symbol": "source_sector_damage_apply_state_result.peak",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.apply(float)",
+      "java_expr": "                peak = Math.max(peak, frontier.size);",
+      "rule": "Source-backed SectorDamage.apply(float) field peak.",
+      "tests": [
+        "test_c08_sector_damage_apply_registration",
+        "test_all_c08_sector_damage_apply_input_evidence_is_exact",
+        "test_sector_damage_apply_state",
+        "test_reference_graph_and_actual_c08_sector_damage_apply"
+      ],
+      "runtime_proof": "/root/C08SectorDamageApplyProof"
+    },
+    "source_sector_damage_apply_state_result.final_health": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_apply_state",
+      "godot_symbol": "source_sector_damage_apply_state_result.final_health",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.apply(float)",
+      "java_expr": "                            other.build.health -= currDamage;",
+      "rule": "Source-backed SectorDamage.apply(float) field final_health.",
+      "tests": [
+        "test_c08_sector_damage_apply_registration",
+        "test_all_c08_sector_damage_apply_input_evidence_is_exact",
+        "test_sector_damage_apply_state",
+        "test_reference_graph_and_actual_c08_sector_damage_apply"
+      ],
+      "runtime_proof": "/root/C08SectorDamageApplyProof"
+    },
+    "source_sector_damage_apply_state_result.falloff": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_sector_damage_apply_state",
+      "godot_symbol": "source_sector_damage_apply_state_result.falloff",
+      "java_source": "core/src/mindustry/maps/SectorDamage.java",
+      "java_method": "SectorDamage.apply(float)",
+      "java_expr": "        float falloff = (fraction) / (Math.max(tiles.width, tiles.height) * Mathf.sqrt2);",
+      "rule": "Source-backed SectorDamage.apply(float) field falloff.",
+      "tests": [
+        "test_c08_sector_damage_apply_registration",
+        "test_all_c08_sector_damage_apply_input_evidence_is_exact",
+        "test_sector_damage_apply_state",
+        "test_reference_graph_and_actual_c08_sector_damage_apply"
+      ],
+      "runtime_proof": "/root/C08SectorDamageApplyProof"
     }
   },
   "version": 1
