@@ -586,6 +586,67 @@ static func source_world_load_sector_params_state(sector: Variant, sector_id: in
 		ops.append(["spawn_position_set", core_pos])
 	return {"ops": ops, "throws": false, "error": null, "info_waves": info_waves, "spawn_position": spawn_position, "rules_sector_set": true}
 
+# World.setSectorRules(Sector, boolean)
+# (World.java:299-335, N2838): entity descriptor
+# frame -- sector dict carries preset name (null
+# when preset-less), planet name/id and planet
+# fields; tiles carry precomputed darkness and
+# drop descriptors {name, type_ordinal, id} or
+# null. Map name from preset else planet plus
+# sector id; weather op; limitMapArea saved,
+# cleared for the scan, restored after; tiles at
+# darkness >= 3 skipped; floor/overlay/liquid
+# drops need a static block, wall drop does not;
+# content deduped first-seen then resources
+# sorted by content type then id; planet cloud
+# color/env/planet assigned; applyRules gets
+# the negated saveInfo; saveInfo last when set.
+# After loadSector params (265), before
+# filterContext (337), Java order.
+static func source_world_set_sector_rules_state(sector: Dictionary, save_info: bool, tiles: Array, limit_map_area: bool) -> Dictionary:
+	var preset_name: Variant = sector.get("preset_name")
+	var map_name: String = str(preset_name) if preset_name != null else str(sector.get("planet_name")) + "; Sector " + str(int(sector.get("sector_id", 0)))
+	var ops: Array = [["map_new", map_name], ["rules_sector", sector], ["add_weather", sector]]
+	var border: bool = limit_map_area
+	var content_seen: Array = []
+	var seen_names: Array = []
+	var skipped_dark: int = 0
+	for tile in tiles:
+		if float(tile.get("darkness", 0.0)) >= 3.0:
+			skipped_dark += 1
+			continue
+		var is_static: bool = tile.get("block_static") == true
+		var floor_item: Variant = tile.get("floor_item")
+		if floor_item != null and is_static and not seen_names.has(floor_item.get("name")):
+			seen_names.append(floor_item.get("name"))
+			content_seen.append(floor_item)
+		var overlay_item: Variant = tile.get("overlay_item")
+		if overlay_item != null and is_static and not seen_names.has(overlay_item.get("name")):
+			seen_names.append(overlay_item.get("name"))
+			content_seen.append(overlay_item)
+		var wall_drop: Variant = tile.get("wall_drop")
+		if wall_drop != null and not seen_names.has(wall_drop.get("name")):
+			seen_names.append(wall_drop.get("name"))
+			content_seen.append(wall_drop)
+		var liquid: Variant = tile.get("floor_liquid")
+		if liquid != null and is_static and not seen_names.has(liquid.get("name")):
+			seen_names.append(liquid.get("name"))
+			content_seen.append(liquid)
+	var resources: Array = content_seen.duplicate()
+	resources.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if int(a.get("type_ordinal", 0)) != int(b.get("type_ordinal", 0)):
+			return int(a.get("type_ordinal", 0)) < int(b.get("type_ordinal", 0))
+		return int(a.get("id", 0)) < int(b.get("id", 0)))
+	ops.append(["cloud_color", sector.get("land_cloud_color")])
+	ops.append(["env", sector.get("default_env")])
+	ops.append(["rules_planet", sector.get("planet")])
+	ops.append(["apply_rules", not save_info])
+	ops.append(["resources", resources])
+	if save_info:
+		ops.append(["save_info"])
+	return {"ops": ops, "map_name": map_name, "resources": resources, "content_seen": content_seen, "skipped_dark": skipped_dark, "limit_map_area": border, "cloud_color": sector.get("land_cloud_color"), "env": sector.get("default_env"), "apply_rules_generate": not save_info, "save_info_called": save_info}
+
+
 # World.filterContext(Map) (N2613, World.java:337-338):
 #     public Context filterContext(Map map){
 #         return new FilterContext(map);
@@ -607,6 +668,58 @@ static func source_world_filter_context_state(map_id: int) -> Dictionary:
 # filterContext (337), before addDarkness (395).
 static func source_world_load_map_state(map: Variant) -> Dictionary:
 	return {"ops": [["load_map_rules", map, "new_rules"]], "map": map}
+
+
+# World.loadMap(Map, Rules) (World.java:345-393,
+# N2838): entity/file descriptor frame -- custom
+# loader, load throw, headless and team core
+# counts precomputed in context; check_rules
+# carries pvp/attack flags and colored names.
+# Custom loader short-circuits before SaveIO; a
+# load throw logs, shows the invalid message and
+# posts menu only when not headless, clears
+# generating and returns; state map assigned
+# only after a clean load; invalid reset, then
+# default no-spawn, pvp two-core and attack
+# branches in Java order; headless invalid
+# throws the no-cores MapException before any
+# menu post; invalid posts menu last. After
+# loadMap delegate (341), before addDarkness.
+static func source_world_load_map_rules_state(map: Variant, check_rules: Dictionary, context: Dictionary) -> Dictionary:
+	var ops: Array = []
+	if context.get("custom_loader") == true:
+		ops.append(["custom_loader_run", map])
+		return {"ops": ops, "invalid_map": context.get("invalid_map_initial") == true, "generating": context.get("generating_initial") == true, "state_map": context.get("state_map_initial"), "throws": false, "error": null}
+	ops.append(["saveio_load", map])
+	if context.get("load_throws") == true:
+		ops.append(["log_err", context.get("error")])
+		var invalid: bool = context.get("invalid_map_initial") == true
+		if context.get("headless") != true:
+			ops.append(["show_error", "@map.invalid"])
+			ops.append(["post_menu"])
+			invalid = true
+		return {"ops": ops, "invalid_map": invalid, "generating": false, "state_map": context.get("state_map_initial"), "throws": false, "error": null}
+	var invalid_map: bool = false
+	var headless: bool = context.get("headless") == true
+	if not headless:
+		if int(context.get("default_team_cores", 0)) == 0 and check_rules.get("pvp") != true:
+			invalid_map = true
+			ops.append(["show_error", "map.nospawn:" + str(check_rules.get("default_team_colored"))])
+		elif check_rules.get("pvp") == true:
+			if int(context.get("active_has_core_count", 0)) < 2:
+				invalid_map = true
+				ops.append(["show_error", "@map.nospawn.pvp"])
+		elif check_rules.get("attack_mode") == true:
+			invalid_map = context.get("wave_team_no_cores") == true
+			if invalid_map:
+				ops.append(["show_error", "map.nospawn.attack:" + str(check_rules.get("wave_team_colored"))])
+	else:
+		invalid_map = context.get("any_active_has_core") != true
+		if invalid_map:
+			return {"ops": ops, "invalid_map": true, "generating": context.get("generating_initial") == true, "state_map": map, "throws": true, "error": "Map has no cores!"}
+	if invalid_map:
+		ops.append(["post_menu"])
+	return {"ops": ops, "invalid_map": invalid_map, "generating": context.get("generating_initial") == true, "state_map": map, "throws": false, "error": null}
 
 
 # World.addDarkness(Tiles) (N2715, World.java:395-446):
@@ -717,6 +830,57 @@ static func source_world_check_map_area_state(x: int, y: int, w: int, h: int, te
 			ops.append(["check_allow_update", t, b])
 		out_teams.append(out_buildings)
 	return {"teams": out_teams, "ops": ops}
+
+# World.getDarkness(int, int) (World.java:
+# 480-531, N2838): entity descriptor frame --
+# rules flags, limit rect, sector geometry and
+# the noise/distance callee values precomputed
+# in context. Border leg: edgeBlend 2, edge
+# distance to the map or limit rect, darkness
+# (2 - edgeDst) * 2 when edgeDst <= 2. Sector
+# leg only for a preset-less sector: polygon
+# step/prev/next from corners, raw distance
+# over sqrt3 minus 1 plus both noises, circle
+# distance truncated toward zero, only a
+# positive value raises darkness. Darkened
+# tile data max-combined last. After
+# checkMapArea (465), before raycastEachWorld.
+static func source_world_get_darkness_state(x: int, y: int, context: Dictionary) -> Dictionary:
+	var dark: float = 0.0
+	var edge_dst: Variant = null
+	var circle_dst: Variant = null
+	var border_evaluated: bool = context.get("border_darkness") == true
+	if border_evaluated:
+		var edge_blend: int = 2
+		var width: int = int(context.get("tiles_width", 0))
+		var height: int = int(context.get("tiles_height", 0))
+		if context.get("limit_map_area") != true:
+			edge_dst = mini(x, mini(y, mini(-(x - (width - 1)), -(y - (height - 1)))))
+		else:
+			var limit_x: int = int(context.get("limit_x", 0))
+			var limit_y: int = int(context.get("limit_y", 0))
+			edge_dst = mini(x - limit_x, mini(y - limit_y, mini(-(x - (limit_x + int(context.get("limit_width", 0)) - 1)), -(y - (limit_y + int(context.get("limit_height", 0)) - 1)))))
+		if int(edge_dst) <= edge_blend:
+			dark = maxf(float(edge_blend - int(edge_dst)) * (4.0 / float(edge_blend)), dark)
+	var sector_evaluated: bool = context.get("has_sector") == true and context.get("preset_present") != true
+	if sector_evaluated:
+		var circle_blend: int = 5
+		var offset: float = float(context.get("rect_rotation", 0.0)) + 90.0
+		var angle: float = float(context.get("angle_to_center", 0.0)) + offset
+		var sides: int = int(context.get("corners", 1))
+		var step: float = 360.0 / float(sides)
+		var prev: float = floorf(angle / step + 0.5) * step
+		var length: float = float(context.get("sector_size", 0.0)) / 2.0
+		var raw_dst: float = float(context.get("distance_line_point", 0.0)) / sqrt(3.0) - 1.0
+		raw_dst += float(context.get("noise_1", 0.0)) + float(context.get("noise_2", 0.0))
+		circle_dst = int(raw_dst - (length - float(circle_blend)))
+		if int(circle_dst) > 0:
+			dark = maxf(float(int(circle_dst)), dark)
+	var tile_evaluated: bool = context.get("tile_present") == true and context.get("tile_darkened") == true
+	if tile_evaluated:
+		dark = maxf(dark, float(int(context.get("tile_data", 0))))
+	return {"darkness": dark, "edge_dst": edge_dst, "circle_dst": circle_dst, "border_evaluated": border_evaluated, "sector_evaluated": sector_evaluated, "tile_evaluated": tile_evaluated}
+
 
 # World.raycastEachWorld(float, float, float,
 # float, Raycaster) (N2715, World.java:533-535):

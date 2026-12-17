@@ -388276,6 +388276,704 @@
       },
       "runtime_proof": "/root/C08NetServerClientSnapshotProof",
       "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) state."
+    },
+    "source_world_set_sector_rules_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_set_sector_rules_state",
+      "source_slice": "N2838",
+      "keys": {
+        "sector": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    private void setSectorRules(Sector sector, boolean saveInfo){",
+          "rule": "Source-backed World.setSectorRules(Sector,boolean) field sector.",
+          "used_by": [
+            "SourceWorldState.source_world_set_sector_rules_state"
+          ]
+        },
+        "save_info": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    private void setSectorRules(Sector sector, boolean saveInfo){",
+          "rule": "Source-backed World.setSectorRules(Sector,boolean) field save_info.",
+          "used_by": [
+            "SourceWorldState.source_world_set_sector_rules_state"
+          ]
+        },
+        "tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            if(getDarkness(tile.x, tile.y) >= 3){",
+          "rule": "Source-backed World.setSectorRules(Sector,boolean) field tiles.",
+          "used_by": [
+            "SourceWorldState.source_world_set_sector_rules_state"
+          ]
+        },
+        "limit_map_area": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        boolean border = state.rules.limitMapArea;",
+          "rule": "Source-backed World.setSectorRules(Sector,boolean) field limit_map_area.",
+          "used_by": [
+            "SourceWorldState.source_world_set_sector_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldSetSectorRulesProof",
+      "rule": "Source-backed World.setSectorRules(Sector,boolean) state."
+    },
+    "source_world_set_sector_rules_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_set_sector_rules_state",
+      "source_slice": "N2838",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        sector.planet.generator.addWeather(sector, state.rules);",
+          "rule": "Source-backed World.setSectorRules(Sector,boolean) field ops.",
+          "used_by": [
+            "SourceWorldState.source_world_set_sector_rules_state"
+          ]
+        },
+        "map_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        state.map = new Map(StringMap.of(\"name\", sector.preset == null ? sector.planet.localizedName + \"; Sector \" + sector.id : sector.preset.localizedName));",
+          "rule": "Source-backed World.setSectorRules(Sector,boolean) field map_name.",
+          "used_by": [
+            "SourceWorldState.source_world_set_sector_rules_state"
+          ]
+        },
+        "resources": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        sector.info.resources = content.toSeq();",
+          "rule": "Source-backed World.setSectorRules(Sector,boolean) field resources.",
+          "used_by": [
+            "SourceWorldState.source_world_set_sector_rules_state"
+          ]
+        },
+        "content_seen": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        ObjectSet<UnlockableContent> content = new ObjectSet<>();",
+          "rule": "Source-backed World.setSectorRules(Sector,boolean) field content_seen.",
+          "used_by": [
+            "SourceWorldState.source_world_set_sector_rules_state"
+          ]
+        },
+        "skipped_dark": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            if(getDarkness(tile.x, tile.y) >= 3){",
+          "rule": "Source-backed World.setSectorRules(Sector,boolean) field skipped_dark.",
+          "used_by": [
+            "SourceWorldState.source_world_set_sector_rules_state"
+          ]
+        },
+        "limit_map_area": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        state.rules.limitMapArea = border;",
+          "rule": "Source-backed World.setSectorRules(Sector,boolean) field limit_map_area.",
+          "used_by": [
+            "SourceWorldState.source_world_set_sector_rules_state"
+          ]
+        },
+        "cloud_color": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        state.rules.cloudColor = sector.planet.landCloudColor;",
+          "rule": "Source-backed World.setSectorRules(Sector,boolean) field cloud_color.",
+          "used_by": [
+            "SourceWorldState.source_world_set_sector_rules_state"
+          ]
+        },
+        "env": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        sector.planet.applyRules(state.rules, !saveInfo);",
+          "rule": "Source-backed World.setSectorRules(Sector,boolean) field env.",
+          "used_by": [
+            "SourceWorldState.source_world_set_sector_rules_state"
+          ]
+        },
+        "apply_rules_generate": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        sector.planet.applyRules(state.rules, !saveInfo);",
+          "rule": "Source-backed World.setSectorRules(Sector,boolean) field apply_rules_generate.",
+          "used_by": [
+            "SourceWorldState.source_world_set_sector_rules_state"
+          ]
+        },
+        "save_info_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            sector.saveInfo();",
+          "rule": "Source-backed World.setSectorRules(Sector,boolean) field save_info_called.",
+          "used_by": [
+            "SourceWorldState.source_world_set_sector_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldSetSectorRulesProof",
+      "rule": "Source-backed World.setSectorRules(Sector,boolean) state."
+    },
+    "source_world_load_map_rules_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_load_map_rules_state",
+      "source_slice": "N2838",
+      "keys": {
+        "map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public void loadMap(Map map, Rules checkRules){",
+          "rule": "Source-backed World.loadMap(Map,Rules) field map.",
+          "used_by": [
+            "SourceWorldState.source_world_load_map_rules_state"
+          ]
+        },
+        "check_rules": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public void loadMap(Map map, Rules checkRules){",
+          "rule": "Source-backed World.loadMap(Map,Rules) field check_rules.",
+          "used_by": [
+            "SourceWorldState.source_world_load_map_rules_state"
+          ]
+        },
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        if(customMapLoaders.containsKey(map)){",
+          "rule": "Source-backed World.loadMap(Map,Rules) field context.",
+          "used_by": [
+            "SourceWorldState.source_world_load_map_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldLoadMapRulesProof",
+      "rule": "Source-backed World.loadMap(Map,Rules) state."
+    },
+    "source_world_load_map_rules_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_load_map_rules_state",
+      "source_slice": "N2838",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            SaveIO.load(map.file, new FilterContext(map));",
+          "rule": "Source-backed World.loadMap(Map,Rules) field ops.",
+          "used_by": [
+            "SourceWorldState.source_world_load_map_rules_state"
+          ]
+        },
+        "invalid_map": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        invalidMap = false;",
+          "rule": "Source-backed World.loadMap(Map,Rules) field invalid_map.",
+          "used_by": [
+            "SourceWorldState.source_world_load_map_rules_state"
+          ]
+        },
+        "generating": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            generating = false;",
+          "rule": "Source-backed World.loadMap(Map,Rules) field generating.",
+          "used_by": [
+            "SourceWorldState.source_world_load_map_rules_state"
+          ]
+        },
+        "state_map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public void loadMap(Map map, Rules checkRules){",
+          "rule": "Source-backed World.loadMap(Map,Rules) field state_map.",
+          "used_by": [
+            "SourceWorldState.source_world_load_map_rules_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                throw new MapException(map, \"Map has no cores!\");",
+          "rule": "Source-backed World.loadMap(Map,Rules) field throws.",
+          "used_by": [
+            "SourceWorldState.source_world_load_map_rules_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "                throw new MapException(map, \"Map has no cores!\");",
+          "rule": "Source-backed World.loadMap(Map,Rules) field error.",
+          "used_by": [
+            "SourceWorldState.source_world_load_map_rules_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldLoadMapRulesProof",
+      "rule": "Source-backed World.loadMap(Map,Rules) state."
+    },
+    "source_world_get_darkness_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_get_darkness_state",
+      "source_slice": "N2838",
+      "keys": {
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public float getDarkness(int x, int y){",
+          "rule": "Source-backed World.getDarkness(int,int) field x.",
+          "used_by": [
+            "SourceWorldState.source_world_get_darkness_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public float getDarkness(int x, int y){",
+          "rule": "Source-backed World.getDarkness(int,int) field y.",
+          "used_by": [
+            "SourceWorldState.source_world_get_darkness_state"
+          ]
+        },
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        if(Vars.state.rules.borderDarkness){",
+          "rule": "Source-backed World.getDarkness(int,int) field context.",
+          "used_by": [
+            "SourceWorldState.source_world_get_darkness_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldGetDarknessProof",
+      "rule": "Source-backed World.getDarkness(int,int) state."
+    },
+    "source_world_get_darkness_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_get_darkness_state",
+      "source_slice": "N2838",
+      "keys": {
+        "darkness": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        float dark = 0;",
+          "rule": "Source-backed World.getDarkness(int,int) field darkness.",
+          "used_by": [
+            "SourceWorldState.source_world_get_darkness_state"
+          ]
+        },
+        "edge_dst": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            int edgeDst;",
+          "rule": "Source-backed World.getDarkness(int,int) field edge_dst.",
+          "used_by": [
+            "SourceWorldState.source_world_get_darkness_state"
+          ]
+        },
+        "circle_dst": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "            int circleDst = (int)(rawDst - (length - circleBlend));",
+          "rule": "Source-backed World.getDarkness(int,int) field circle_dst.",
+          "used_by": [
+            "SourceWorldState.source_world_get_darkness_state"
+          ]
+        },
+        "border_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        if(Vars.state.rules.borderDarkness){",
+          "rule": "Source-backed World.getDarkness(int,int) field border_evaluated.",
+          "used_by": [
+            "SourceWorldState.source_world_get_darkness_state"
+          ]
+        },
+        "sector_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        if(state.hasSector() && state.getSector().preset == null){",
+          "rule": "Source-backed World.getDarkness(int,int) field sector_evaluated.",
+          "used_by": [
+            "SourceWorldState.source_world_get_darkness_state"
+          ]
+        },
+        "tile_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        if(tile != null && tile.isDarkened()){",
+          "rule": "Source-backed World.getDarkness(int,int) field tile_evaluated.",
+          "used_by": [
+            "SourceWorldState.source_world_get_darkness_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldGetDarknessProof",
+      "rule": "Source-backed World.getDarkness(int,int) state."
+    },
+    "source_control_init_state_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_init_state",
+      "source_slice": "N2838",
+      "keys": {
+        "uiscale_changed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        if(Core.settings.getBool(\"uiscalechanged\", false)){",
+          "rule": "Source-backed Control.init() field uiscale_changed.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_init_state"
+          ]
+        },
+        "delta": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                    return Core.bundle.format(\"uiscale.reset\", (int)((countdown[0] -= Time.delta) / 60f));",
+          "rule": "Source-backed Control.init() field delta.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlInitProof",
+      "rule": "Source-backed Control.init() state."
+    },
+    "source_control_init_state_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_init_state",
+      "source_slice": "N2838",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        platform.updateRPC();",
+          "rule": "Source-backed Control.init() field ops.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_init_state"
+          ]
+        },
+        "dialog_shown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                dialog.show();",
+          "rule": "Source-backed Control.init() field dialog_shown.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_init_state"
+          ]
+        },
+        "countdown_after": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                float[] countdown = {60 * 11};",
+          "rule": "Source-backed Control.init() field countdown_after.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_init_state"
+          ]
+        },
+        "label_seconds": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                    return Core.bundle.format(\"uiscale.reset\", (int)((countdown[0] -= Time.delta) / 60f));",
+          "rule": "Source-backed Control.init() field label_seconds.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_init_state"
+          ]
+        },
+        "exit_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                    Core.settings.put(\"uiscale\", 100);",
+          "rule": "Source-backed Control.init() field exit_ops.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_init_state"
+          ]
+        },
+        "ok_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                    Core.settings.put(\"uiscalechanged\", false);",
+          "rule": "Source-backed Control.init() field ok_ops.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlInitProof",
+      "rule": "Source-backed Control.init() state."
+    },
+    "source_control_play_map_playtest_state_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_play_map_playtest_state",
+      "source_slice": "N2838",
+      "keys": {
+        "map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void playMap(Map map, Rules rules, boolean playtest){",
+          "rule": "Source-backed Control.playMap(Map,Rules,boolean) field map.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_map_playtest_state"
+          ]
+        },
+        "rules": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void playMap(Map map, Rules rules, boolean playtest){",
+          "rule": "Source-backed Control.playMap(Map,Rules,boolean) field rules.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_map_playtest_state"
+          ]
+        },
+        "playtest": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    public void playMap(Map map, Rules rules, boolean playtest){",
+          "rule": "Source-backed Control.playMap(Map,Rules,boolean) field playtest.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_map_playtest_state"
+          ]
+        },
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(settings.getBool(\"savecreate\") && !world.isInvalidMap() && !playtest){",
+          "rule": "Source-backed Control.playMap(Map,Rules,boolean) field context.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_map_playtest_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlPlayMapPlaytestProof",
+      "rule": "Source-backed Control.playMap(Map,Rules,boolean) state."
+    },
+    "source_control_play_map_playtest_state_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_play_map_playtest_state",
+      "source_slice": "N2838",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        ui.loadAnd(() -> {",
+          "rule": "Source-backed Control.playMap(Map,Rules,boolean) field ops.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_map_playtest_state"
+          ]
+        },
+        "playtesting_map": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(playtest) state.playtestingMap = map;",
+          "rule": "Source-backed Control.playMap(Map,Rules,boolean) field playtesting_map.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_map_playtest_state"
+          ]
+        },
+        "sector": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            state.rules.sector = null;",
+          "rule": "Source-backed Control.playMap(Map,Rules,boolean) field sector.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_map_playtest_state"
+          ]
+        },
+        "editor": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            state.rules.editor = false;",
+          "rule": "Source-backed Control.playMap(Map,Rules,boolean) field editor.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_map_playtest_state"
+          ]
+        },
+        "save_added": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                control.saves.addSave(map.name() + \" \" + new SimpleDateFormat(\"MMM dd h:mm\", Locale.getDefault()).format(new Date()));",
+          "rule": "Source-backed Control.playMap(Map,Rules,boolean) field save_added.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_map_playtest_state"
+          ]
+        },
+        "resumed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                ui.editor.resumeAfterPlaytest(map);",
+          "rule": "Source-backed Control.playMap(Map,Rules,boolean) field resumed.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_map_playtest_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlPlayMapPlaytestProof",
+      "rule": "Source-backed Control.playMap(Map,Rules,boolean) state."
+    },
+    "source_control_play_sector_reloader_state_input": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_play_sector_reloader_state",
+      "source_slice": "N2838",
+      "keys": {
+        "origin": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    void playSector(@Nullable Sector origin, Sector sector, WorldReloader reloader){",
+          "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) field origin.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_sector_reloader_state"
+          ]
+        },
+        "sector": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    void playSector(@Nullable Sector origin, Sector sector, WorldReloader reloader){",
+          "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) field sector.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_sector_reloader_state"
+          ]
+        },
+        "reloader": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "    void playSector(@Nullable Sector origin, Sector sector, WorldReloader reloader){",
+          "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) field reloader.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_sector_reloader_state"
+          ]
+        },
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            boolean clearSave = sector.planet.clearSectorOnLose || sector.planet.campaignRules.clearSectorOnLose;",
+          "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) field context.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_sector_reloader_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlPlaySectorReloaderProof",
+      "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) state."
+    },
+    "source_control_play_sector_reloader_state_result": {
+      "status": "active",
+      "owner": "SourceGameHeadlessState.source_control_play_sector_reloader_state",
+      "source_slice": "N2838",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "        ui.loadAnd(() -> {",
+          "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) field ops.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_sector_reloader_state"
+          ]
+        },
+        "clear_save": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            boolean clearSave = sector.planet.clearSectorOnLose || sector.planet.campaignRules.clearSectorOnLose;",
+          "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) field clear_save.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_sector_reloader_state"
+          ]
+        },
+        "branch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "            if(slot != null && !clearSectors && (!clearSave || sector.info.hasCore)){",
+          "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) field branch.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_sector_reloader_state"
+          ]
+        },
+        "sector_save": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                    sector.save = null;",
+          "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) field sector_save.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_sector_reloader_state"
+          ]
+        },
+        "returned_early": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Control.java",
+          "java_expr": "                            if(spawn == null){",
+          "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) field returned_early.",
+          "used_by": [
+            "SourceGameHeadlessState.source_control_play_sector_reloader_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ControlPlaySectorReloaderProof",
+      "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) state."
     }
   },
   "version": 1

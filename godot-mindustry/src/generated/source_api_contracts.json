@@ -154091,6 +154091,259 @@
       ],
       "runtime_proof": "/root/C08NetServerClientSnapshotProof",
       "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) state."
+    },
+    "SourceWorldState.source_world_set_sector_rules_state": {
+      "status": "active",
+      "source_slice": "N2838",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.setSectorRules(Sector,boolean)",
+      "params": [
+        {
+          "name": "sector",
+          "type": "Dictionary",
+          "schema": "source_world_set_sector_rules_state_input.sector"
+        },
+        {
+          "name": "save_info",
+          "type": "bool",
+          "schema": "source_world_set_sector_rules_state_input.save_info"
+        },
+        {
+          "name": "tiles",
+          "type": "Array",
+          "schema": "source_world_set_sector_rules_state_input.tiles"
+        },
+        {
+          "name": "limit_map_area",
+          "type": "bool",
+          "schema": "source_world_set_sector_rules_state_input.limit_map_area"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "map_name",
+        "resources",
+        "content_seen",
+        "skipped_dark",
+        "limit_map_area",
+        "cloud_color",
+        "env",
+        "apply_rules_generate",
+        "save_info_called"
+      ],
+      "tests": [
+        "test_c08_world_set_sector_rules_registration",
+        "test_all_c08_world_set_sector_rules_input_evidence_is_exact",
+        "test_world_set_sector_rules_state",
+        "test_reference_graph_and_actual_c08_world_set_sector_rules"
+      ],
+      "runtime_proof": "/root/C08WorldSetSectorRulesProof",
+      "rule": "Source-backed World.setSectorRules(Sector,boolean) state."
+    },
+    "SourceWorldState.source_world_load_map_rules_state": {
+      "status": "active",
+      "source_slice": "N2838",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.loadMap(Map,Rules)",
+      "params": [
+        {
+          "name": "map",
+          "type": "Variant",
+          "schema": "source_world_load_map_rules_state_input.map"
+        },
+        {
+          "name": "check_rules",
+          "type": "Dictionary",
+          "schema": "source_world_load_map_rules_state_input.check_rules"
+        },
+        {
+          "name": "context",
+          "type": "Dictionary",
+          "schema": "source_world_load_map_rules_state_input.context"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "invalid_map",
+        "generating",
+        "state_map",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_world_load_map_rules_registration",
+        "test_all_c08_world_load_map_rules_input_evidence_is_exact",
+        "test_world_load_map_rules_state",
+        "test_reference_graph_and_actual_c08_world_load_map_rules"
+      ],
+      "runtime_proof": "/root/C08WorldLoadMapRulesProof",
+      "rule": "Source-backed World.loadMap(Map,Rules) state."
+    },
+    "SourceWorldState.source_world_get_darkness_state": {
+      "status": "active",
+      "source_slice": "N2838",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.getDarkness(int,int)",
+      "params": [
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_world_get_darkness_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_world_get_darkness_state_input.y"
+        },
+        {
+          "name": "context",
+          "type": "Dictionary",
+          "schema": "source_world_get_darkness_state_input.context"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "darkness",
+        "edge_dst",
+        "circle_dst",
+        "border_evaluated",
+        "sector_evaluated",
+        "tile_evaluated"
+      ],
+      "tests": [
+        "test_c08_world_get_darkness_registration",
+        "test_all_c08_world_get_darkness_input_evidence_is_exact",
+        "test_world_get_darkness_state",
+        "test_reference_graph_and_actual_c08_world_get_darkness"
+      ],
+      "runtime_proof": "/root/C08WorldGetDarknessProof",
+      "rule": "Source-backed World.getDarkness(int,int) state."
+    },
+    "SourceGameHeadlessState.source_control_init_state": {
+      "status": "active",
+      "source_slice": "N2838",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.init()",
+      "params": [
+        {
+          "name": "uiscale_changed",
+          "type": "bool",
+          "schema": "source_control_init_state_input.uiscale_changed"
+        },
+        {
+          "name": "delta",
+          "type": "float",
+          "schema": "source_control_init_state_input.delta"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "dialog_shown",
+        "countdown_after",
+        "label_seconds",
+        "exit_ops",
+        "ok_ops"
+      ],
+      "tests": [
+        "test_c08_control_init_registration",
+        "test_all_c08_control_init_input_evidence_is_exact",
+        "test_control_init_state",
+        "test_reference_graph_and_actual_c08_control_init"
+      ],
+      "runtime_proof": "/root/C08ControlInitProof",
+      "rule": "Source-backed Control.init() state."
+    },
+    "SourceGameHeadlessState.source_control_play_map_playtest_state": {
+      "status": "active",
+      "source_slice": "N2838",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.playMap(Map,Rules,boolean)",
+      "params": [
+        {
+          "name": "map",
+          "type": "Variant",
+          "schema": "source_control_play_map_playtest_state_input.map"
+        },
+        {
+          "name": "rules",
+          "type": "Variant",
+          "schema": "source_control_play_map_playtest_state_input.rules"
+        },
+        {
+          "name": "playtest",
+          "type": "bool",
+          "schema": "source_control_play_map_playtest_state_input.playtest"
+        },
+        {
+          "name": "context",
+          "type": "Dictionary",
+          "schema": "source_control_play_map_playtest_state_input.context"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "playtesting_map",
+        "sector",
+        "editor",
+        "save_added",
+        "resumed"
+      ],
+      "tests": [
+        "test_c08_control_play_map_playtest_registration",
+        "test_all_c08_control_play_map_playtest_input_evidence_is_exact",
+        "test_control_play_map_playtest_state",
+        "test_reference_graph_and_actual_c08_control_play_map_playtest"
+      ],
+      "runtime_proof": "/root/C08ControlPlayMapPlaytestProof",
+      "rule": "Source-backed Control.playMap(Map,Rules,boolean) state."
+    },
+    "SourceGameHeadlessState.source_control_play_sector_reloader_state": {
+      "status": "active",
+      "source_slice": "N2838",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "source_method": "Control.playSector(Sector,Sector,WorldReloader)",
+      "params": [
+        {
+          "name": "origin",
+          "type": "Variant",
+          "schema": "source_control_play_sector_reloader_state_input.origin"
+        },
+        {
+          "name": "sector",
+          "type": "Dictionary",
+          "schema": "source_control_play_sector_reloader_state_input.sector"
+        },
+        {
+          "name": "reloader",
+          "type": "Variant",
+          "schema": "source_control_play_sector_reloader_state_input.reloader"
+        },
+        {
+          "name": "context",
+          "type": "Dictionary",
+          "schema": "source_control_play_sector_reloader_state_input.context"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "clear_save",
+        "branch",
+        "sector_save",
+        "returned_early"
+      ],
+      "tests": [
+        "test_c08_control_play_sector_reloader_registration",
+        "test_all_c08_control_play_sector_reloader_input_evidence_is_exact",
+        "test_control_play_sector_reloader_state",
+        "test_reference_graph_and_actual_c08_control_play_sector_reloader"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorReloaderProof",
+      "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) state."
     }
   },
   "policy": {

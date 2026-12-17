@@ -344201,6 +344201,950 @@
         "test_reference_graph_and_actual_c08_net_server_client_snapshot"
       ],
       "runtime_proof": "/root/C08NetServerClientSnapshotProof"
+    },
+    "source_world_set_sector_rules_state_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_set_sector_rules_state",
+      "godot_symbol": "source_world_set_sector_rules_state_input.sector",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.setSectorRules(Sector,boolean)",
+      "java_expr": "    private void setSectorRules(Sector sector, boolean saveInfo){",
+      "rule": "Source-backed World.setSectorRules(Sector,boolean) field sector.",
+      "tests": [
+        "test_c08_world_set_sector_rules_registration",
+        "test_all_c08_world_set_sector_rules_input_evidence_is_exact",
+        "test_world_set_sector_rules_state",
+        "test_reference_graph_and_actual_c08_world_set_sector_rules"
+      ],
+      "runtime_proof": "/root/C08WorldSetSectorRulesProof"
+    },
+    "source_world_set_sector_rules_state_input.save_info": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_set_sector_rules_state",
+      "godot_symbol": "source_world_set_sector_rules_state_input.save_info",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.setSectorRules(Sector,boolean)",
+      "java_expr": "    private void setSectorRules(Sector sector, boolean saveInfo){",
+      "rule": "Source-backed World.setSectorRules(Sector,boolean) field save_info.",
+      "tests": [
+        "test_c08_world_set_sector_rules_registration",
+        "test_all_c08_world_set_sector_rules_input_evidence_is_exact",
+        "test_world_set_sector_rules_state",
+        "test_reference_graph_and_actual_c08_world_set_sector_rules"
+      ],
+      "runtime_proof": "/root/C08WorldSetSectorRulesProof"
+    },
+    "source_world_set_sector_rules_state_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_set_sector_rules_state",
+      "godot_symbol": "source_world_set_sector_rules_state_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.setSectorRules(Sector,boolean)",
+      "java_expr": "            if(getDarkness(tile.x, tile.y) >= 3){",
+      "rule": "Source-backed World.setSectorRules(Sector,boolean) field tiles.",
+      "tests": [
+        "test_c08_world_set_sector_rules_registration",
+        "test_all_c08_world_set_sector_rules_input_evidence_is_exact",
+        "test_world_set_sector_rules_state",
+        "test_reference_graph_and_actual_c08_world_set_sector_rules"
+      ],
+      "runtime_proof": "/root/C08WorldSetSectorRulesProof"
+    },
+    "source_world_set_sector_rules_state_input.limit_map_area": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_set_sector_rules_state",
+      "godot_symbol": "source_world_set_sector_rules_state_input.limit_map_area",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.setSectorRules(Sector,boolean)",
+      "java_expr": "        boolean border = state.rules.limitMapArea;",
+      "rule": "Source-backed World.setSectorRules(Sector,boolean) field limit_map_area.",
+      "tests": [
+        "test_c08_world_set_sector_rules_registration",
+        "test_all_c08_world_set_sector_rules_input_evidence_is_exact",
+        "test_world_set_sector_rules_state",
+        "test_reference_graph_and_actual_c08_world_set_sector_rules"
+      ],
+      "runtime_proof": "/root/C08WorldSetSectorRulesProof"
+    },
+    "source_world_set_sector_rules_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_set_sector_rules_state",
+      "godot_symbol": "source_world_set_sector_rules_state_result.ops",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.setSectorRules(Sector,boolean)",
+      "java_expr": "        sector.planet.generator.addWeather(sector, state.rules);",
+      "rule": "Source-backed World.setSectorRules(Sector,boolean) field ops.",
+      "tests": [
+        "test_c08_world_set_sector_rules_registration",
+        "test_all_c08_world_set_sector_rules_input_evidence_is_exact",
+        "test_world_set_sector_rules_state",
+        "test_reference_graph_and_actual_c08_world_set_sector_rules"
+      ],
+      "runtime_proof": "/root/C08WorldSetSectorRulesProof"
+    },
+    "source_world_set_sector_rules_state_result.map_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_set_sector_rules_state",
+      "godot_symbol": "source_world_set_sector_rules_state_result.map_name",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.setSectorRules(Sector,boolean)",
+      "java_expr": "        state.map = new Map(StringMap.of(\"name\", sector.preset == null ? sector.planet.localizedName + \"; Sector \" + sector.id : sector.preset.localizedName));",
+      "rule": "Source-backed World.setSectorRules(Sector,boolean) field map_name.",
+      "tests": [
+        "test_c08_world_set_sector_rules_registration",
+        "test_all_c08_world_set_sector_rules_input_evidence_is_exact",
+        "test_world_set_sector_rules_state",
+        "test_reference_graph_and_actual_c08_world_set_sector_rules"
+      ],
+      "runtime_proof": "/root/C08WorldSetSectorRulesProof"
+    },
+    "source_world_set_sector_rules_state_result.resources": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_set_sector_rules_state",
+      "godot_symbol": "source_world_set_sector_rules_state_result.resources",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.setSectorRules(Sector,boolean)",
+      "java_expr": "        sector.info.resources = content.toSeq();",
+      "rule": "Source-backed World.setSectorRules(Sector,boolean) field resources.",
+      "tests": [
+        "test_c08_world_set_sector_rules_registration",
+        "test_all_c08_world_set_sector_rules_input_evidence_is_exact",
+        "test_world_set_sector_rules_state",
+        "test_reference_graph_and_actual_c08_world_set_sector_rules"
+      ],
+      "runtime_proof": "/root/C08WorldSetSectorRulesProof"
+    },
+    "source_world_set_sector_rules_state_result.content_seen": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_set_sector_rules_state",
+      "godot_symbol": "source_world_set_sector_rules_state_result.content_seen",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.setSectorRules(Sector,boolean)",
+      "java_expr": "        ObjectSet<UnlockableContent> content = new ObjectSet<>();",
+      "rule": "Source-backed World.setSectorRules(Sector,boolean) field content_seen.",
+      "tests": [
+        "test_c08_world_set_sector_rules_registration",
+        "test_all_c08_world_set_sector_rules_input_evidence_is_exact",
+        "test_world_set_sector_rules_state",
+        "test_reference_graph_and_actual_c08_world_set_sector_rules"
+      ],
+      "runtime_proof": "/root/C08WorldSetSectorRulesProof"
+    },
+    "source_world_set_sector_rules_state_result.skipped_dark": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_set_sector_rules_state",
+      "godot_symbol": "source_world_set_sector_rules_state_result.skipped_dark",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.setSectorRules(Sector,boolean)",
+      "java_expr": "            if(getDarkness(tile.x, tile.y) >= 3){",
+      "rule": "Source-backed World.setSectorRules(Sector,boolean) field skipped_dark.",
+      "tests": [
+        "test_c08_world_set_sector_rules_registration",
+        "test_all_c08_world_set_sector_rules_input_evidence_is_exact",
+        "test_world_set_sector_rules_state",
+        "test_reference_graph_and_actual_c08_world_set_sector_rules"
+      ],
+      "runtime_proof": "/root/C08WorldSetSectorRulesProof"
+    },
+    "source_world_set_sector_rules_state_result.limit_map_area": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_set_sector_rules_state",
+      "godot_symbol": "source_world_set_sector_rules_state_result.limit_map_area",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.setSectorRules(Sector,boolean)",
+      "java_expr": "        state.rules.limitMapArea = border;",
+      "rule": "Source-backed World.setSectorRules(Sector,boolean) field limit_map_area.",
+      "tests": [
+        "test_c08_world_set_sector_rules_registration",
+        "test_all_c08_world_set_sector_rules_input_evidence_is_exact",
+        "test_world_set_sector_rules_state",
+        "test_reference_graph_and_actual_c08_world_set_sector_rules"
+      ],
+      "runtime_proof": "/root/C08WorldSetSectorRulesProof"
+    },
+    "source_world_set_sector_rules_state_result.cloud_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_set_sector_rules_state",
+      "godot_symbol": "source_world_set_sector_rules_state_result.cloud_color",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.setSectorRules(Sector,boolean)",
+      "java_expr": "        state.rules.cloudColor = sector.planet.landCloudColor;",
+      "rule": "Source-backed World.setSectorRules(Sector,boolean) field cloud_color.",
+      "tests": [
+        "test_c08_world_set_sector_rules_registration",
+        "test_all_c08_world_set_sector_rules_input_evidence_is_exact",
+        "test_world_set_sector_rules_state",
+        "test_reference_graph_and_actual_c08_world_set_sector_rules"
+      ],
+      "runtime_proof": "/root/C08WorldSetSectorRulesProof"
+    },
+    "source_world_set_sector_rules_state_result.env": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_set_sector_rules_state",
+      "godot_symbol": "source_world_set_sector_rules_state_result.env",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.setSectorRules(Sector,boolean)",
+      "java_expr": "        sector.planet.applyRules(state.rules, !saveInfo);",
+      "rule": "Source-backed World.setSectorRules(Sector,boolean) field env.",
+      "tests": [
+        "test_c08_world_set_sector_rules_registration",
+        "test_all_c08_world_set_sector_rules_input_evidence_is_exact",
+        "test_world_set_sector_rules_state",
+        "test_reference_graph_and_actual_c08_world_set_sector_rules"
+      ],
+      "runtime_proof": "/root/C08WorldSetSectorRulesProof"
+    },
+    "source_world_set_sector_rules_state_result.apply_rules_generate": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_set_sector_rules_state",
+      "godot_symbol": "source_world_set_sector_rules_state_result.apply_rules_generate",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.setSectorRules(Sector,boolean)",
+      "java_expr": "        sector.planet.applyRules(state.rules, !saveInfo);",
+      "rule": "Source-backed World.setSectorRules(Sector,boolean) field apply_rules_generate.",
+      "tests": [
+        "test_c08_world_set_sector_rules_registration",
+        "test_all_c08_world_set_sector_rules_input_evidence_is_exact",
+        "test_world_set_sector_rules_state",
+        "test_reference_graph_and_actual_c08_world_set_sector_rules"
+      ],
+      "runtime_proof": "/root/C08WorldSetSectorRulesProof"
+    },
+    "source_world_set_sector_rules_state_result.save_info_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_set_sector_rules_state",
+      "godot_symbol": "source_world_set_sector_rules_state_result.save_info_called",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.setSectorRules(Sector,boolean)",
+      "java_expr": "            sector.saveInfo();",
+      "rule": "Source-backed World.setSectorRules(Sector,boolean) field save_info_called.",
+      "tests": [
+        "test_c08_world_set_sector_rules_registration",
+        "test_all_c08_world_set_sector_rules_input_evidence_is_exact",
+        "test_world_set_sector_rules_state",
+        "test_reference_graph_and_actual_c08_world_set_sector_rules"
+      ],
+      "runtime_proof": "/root/C08WorldSetSectorRulesProof"
+    },
+    "source_world_load_map_rules_state_input.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_map_rules_state",
+      "godot_symbol": "source_world_load_map_rules_state_input.map",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadMap(Map,Rules)",
+      "java_expr": "    public void loadMap(Map map, Rules checkRules){",
+      "rule": "Source-backed World.loadMap(Map,Rules) field map.",
+      "tests": [
+        "test_c08_world_load_map_rules_registration",
+        "test_all_c08_world_load_map_rules_input_evidence_is_exact",
+        "test_world_load_map_rules_state",
+        "test_reference_graph_and_actual_c08_world_load_map_rules"
+      ],
+      "runtime_proof": "/root/C08WorldLoadMapRulesProof"
+    },
+    "source_world_load_map_rules_state_input.check_rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_map_rules_state",
+      "godot_symbol": "source_world_load_map_rules_state_input.check_rules",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadMap(Map,Rules)",
+      "java_expr": "    public void loadMap(Map map, Rules checkRules){",
+      "rule": "Source-backed World.loadMap(Map,Rules) field check_rules.",
+      "tests": [
+        "test_c08_world_load_map_rules_registration",
+        "test_all_c08_world_load_map_rules_input_evidence_is_exact",
+        "test_world_load_map_rules_state",
+        "test_reference_graph_and_actual_c08_world_load_map_rules"
+      ],
+      "runtime_proof": "/root/C08WorldLoadMapRulesProof"
+    },
+    "source_world_load_map_rules_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_map_rules_state",
+      "godot_symbol": "source_world_load_map_rules_state_input.context",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadMap(Map,Rules)",
+      "java_expr": "        if(customMapLoaders.containsKey(map)){",
+      "rule": "Source-backed World.loadMap(Map,Rules) field context.",
+      "tests": [
+        "test_c08_world_load_map_rules_registration",
+        "test_all_c08_world_load_map_rules_input_evidence_is_exact",
+        "test_world_load_map_rules_state",
+        "test_reference_graph_and_actual_c08_world_load_map_rules"
+      ],
+      "runtime_proof": "/root/C08WorldLoadMapRulesProof"
+    },
+    "source_world_load_map_rules_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_map_rules_state",
+      "godot_symbol": "source_world_load_map_rules_state_result.ops",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadMap(Map,Rules)",
+      "java_expr": "            SaveIO.load(map.file, new FilterContext(map));",
+      "rule": "Source-backed World.loadMap(Map,Rules) field ops.",
+      "tests": [
+        "test_c08_world_load_map_rules_registration",
+        "test_all_c08_world_load_map_rules_input_evidence_is_exact",
+        "test_world_load_map_rules_state",
+        "test_reference_graph_and_actual_c08_world_load_map_rules"
+      ],
+      "runtime_proof": "/root/C08WorldLoadMapRulesProof"
+    },
+    "source_world_load_map_rules_state_result.invalid_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_map_rules_state",
+      "godot_symbol": "source_world_load_map_rules_state_result.invalid_map",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadMap(Map,Rules)",
+      "java_expr": "        invalidMap = false;",
+      "rule": "Source-backed World.loadMap(Map,Rules) field invalid_map.",
+      "tests": [
+        "test_c08_world_load_map_rules_registration",
+        "test_all_c08_world_load_map_rules_input_evidence_is_exact",
+        "test_world_load_map_rules_state",
+        "test_reference_graph_and_actual_c08_world_load_map_rules"
+      ],
+      "runtime_proof": "/root/C08WorldLoadMapRulesProof"
+    },
+    "source_world_load_map_rules_state_result.generating": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_map_rules_state",
+      "godot_symbol": "source_world_load_map_rules_state_result.generating",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadMap(Map,Rules)",
+      "java_expr": "            generating = false;",
+      "rule": "Source-backed World.loadMap(Map,Rules) field generating.",
+      "tests": [
+        "test_c08_world_load_map_rules_registration",
+        "test_all_c08_world_load_map_rules_input_evidence_is_exact",
+        "test_world_load_map_rules_state",
+        "test_reference_graph_and_actual_c08_world_load_map_rules"
+      ],
+      "runtime_proof": "/root/C08WorldLoadMapRulesProof"
+    },
+    "source_world_load_map_rules_state_result.state_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_map_rules_state",
+      "godot_symbol": "source_world_load_map_rules_state_result.state_map",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadMap(Map,Rules)",
+      "java_expr": "    public void loadMap(Map map, Rules checkRules){",
+      "rule": "Source-backed World.loadMap(Map,Rules) field state_map.",
+      "tests": [
+        "test_c08_world_load_map_rules_registration",
+        "test_all_c08_world_load_map_rules_input_evidence_is_exact",
+        "test_world_load_map_rules_state",
+        "test_reference_graph_and_actual_c08_world_load_map_rules"
+      ],
+      "runtime_proof": "/root/C08WorldLoadMapRulesProof"
+    },
+    "source_world_load_map_rules_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_map_rules_state",
+      "godot_symbol": "source_world_load_map_rules_state_result.throws",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadMap(Map,Rules)",
+      "java_expr": "                throw new MapException(map, \"Map has no cores!\");",
+      "rule": "Source-backed World.loadMap(Map,Rules) field throws.",
+      "tests": [
+        "test_c08_world_load_map_rules_registration",
+        "test_all_c08_world_load_map_rules_input_evidence_is_exact",
+        "test_world_load_map_rules_state",
+        "test_reference_graph_and_actual_c08_world_load_map_rules"
+      ],
+      "runtime_proof": "/root/C08WorldLoadMapRulesProof"
+    },
+    "source_world_load_map_rules_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_load_map_rules_state",
+      "godot_symbol": "source_world_load_map_rules_state_result.error",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.loadMap(Map,Rules)",
+      "java_expr": "                throw new MapException(map, \"Map has no cores!\");",
+      "rule": "Source-backed World.loadMap(Map,Rules) field error.",
+      "tests": [
+        "test_c08_world_load_map_rules_registration",
+        "test_all_c08_world_load_map_rules_input_evidence_is_exact",
+        "test_world_load_map_rules_state",
+        "test_reference_graph_and_actual_c08_world_load_map_rules"
+      ],
+      "runtime_proof": "/root/C08WorldLoadMapRulesProof"
+    },
+    "source_world_get_darkness_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_get_darkness_state",
+      "godot_symbol": "source_world_get_darkness_state_input.x",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.getDarkness(int,int)",
+      "java_expr": "    public float getDarkness(int x, int y){",
+      "rule": "Source-backed World.getDarkness(int,int) field x.",
+      "tests": [
+        "test_c08_world_get_darkness_registration",
+        "test_all_c08_world_get_darkness_input_evidence_is_exact",
+        "test_world_get_darkness_state",
+        "test_reference_graph_and_actual_c08_world_get_darkness"
+      ],
+      "runtime_proof": "/root/C08WorldGetDarknessProof"
+    },
+    "source_world_get_darkness_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_get_darkness_state",
+      "godot_symbol": "source_world_get_darkness_state_input.y",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.getDarkness(int,int)",
+      "java_expr": "    public float getDarkness(int x, int y){",
+      "rule": "Source-backed World.getDarkness(int,int) field y.",
+      "tests": [
+        "test_c08_world_get_darkness_registration",
+        "test_all_c08_world_get_darkness_input_evidence_is_exact",
+        "test_world_get_darkness_state",
+        "test_reference_graph_and_actual_c08_world_get_darkness"
+      ],
+      "runtime_proof": "/root/C08WorldGetDarknessProof"
+    },
+    "source_world_get_darkness_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_get_darkness_state",
+      "godot_symbol": "source_world_get_darkness_state_input.context",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.getDarkness(int,int)",
+      "java_expr": "        if(Vars.state.rules.borderDarkness){",
+      "rule": "Source-backed World.getDarkness(int,int) field context.",
+      "tests": [
+        "test_c08_world_get_darkness_registration",
+        "test_all_c08_world_get_darkness_input_evidence_is_exact",
+        "test_world_get_darkness_state",
+        "test_reference_graph_and_actual_c08_world_get_darkness"
+      ],
+      "runtime_proof": "/root/C08WorldGetDarknessProof"
+    },
+    "source_world_get_darkness_state_result.darkness": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_get_darkness_state",
+      "godot_symbol": "source_world_get_darkness_state_result.darkness",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.getDarkness(int,int)",
+      "java_expr": "        float dark = 0;",
+      "rule": "Source-backed World.getDarkness(int,int) field darkness.",
+      "tests": [
+        "test_c08_world_get_darkness_registration",
+        "test_all_c08_world_get_darkness_input_evidence_is_exact",
+        "test_world_get_darkness_state",
+        "test_reference_graph_and_actual_c08_world_get_darkness"
+      ],
+      "runtime_proof": "/root/C08WorldGetDarknessProof"
+    },
+    "source_world_get_darkness_state_result.edge_dst": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_get_darkness_state",
+      "godot_symbol": "source_world_get_darkness_state_result.edge_dst",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.getDarkness(int,int)",
+      "java_expr": "            int edgeDst;",
+      "rule": "Source-backed World.getDarkness(int,int) field edge_dst.",
+      "tests": [
+        "test_c08_world_get_darkness_registration",
+        "test_all_c08_world_get_darkness_input_evidence_is_exact",
+        "test_world_get_darkness_state",
+        "test_reference_graph_and_actual_c08_world_get_darkness"
+      ],
+      "runtime_proof": "/root/C08WorldGetDarknessProof"
+    },
+    "source_world_get_darkness_state_result.circle_dst": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_get_darkness_state",
+      "godot_symbol": "source_world_get_darkness_state_result.circle_dst",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.getDarkness(int,int)",
+      "java_expr": "            int circleDst = (int)(rawDst - (length - circleBlend));",
+      "rule": "Source-backed World.getDarkness(int,int) field circle_dst.",
+      "tests": [
+        "test_c08_world_get_darkness_registration",
+        "test_all_c08_world_get_darkness_input_evidence_is_exact",
+        "test_world_get_darkness_state",
+        "test_reference_graph_and_actual_c08_world_get_darkness"
+      ],
+      "runtime_proof": "/root/C08WorldGetDarknessProof"
+    },
+    "source_world_get_darkness_state_result.border_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_get_darkness_state",
+      "godot_symbol": "source_world_get_darkness_state_result.border_evaluated",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.getDarkness(int,int)",
+      "java_expr": "        if(Vars.state.rules.borderDarkness){",
+      "rule": "Source-backed World.getDarkness(int,int) field border_evaluated.",
+      "tests": [
+        "test_c08_world_get_darkness_registration",
+        "test_all_c08_world_get_darkness_input_evidence_is_exact",
+        "test_world_get_darkness_state",
+        "test_reference_graph_and_actual_c08_world_get_darkness"
+      ],
+      "runtime_proof": "/root/C08WorldGetDarknessProof"
+    },
+    "source_world_get_darkness_state_result.sector_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_get_darkness_state",
+      "godot_symbol": "source_world_get_darkness_state_result.sector_evaluated",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.getDarkness(int,int)",
+      "java_expr": "        if(state.hasSector() && state.getSector().preset == null){",
+      "rule": "Source-backed World.getDarkness(int,int) field sector_evaluated.",
+      "tests": [
+        "test_c08_world_get_darkness_registration",
+        "test_all_c08_world_get_darkness_input_evidence_is_exact",
+        "test_world_get_darkness_state",
+        "test_reference_graph_and_actual_c08_world_get_darkness"
+      ],
+      "runtime_proof": "/root/C08WorldGetDarknessProof"
+    },
+    "source_world_get_darkness_state_result.tile_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_get_darkness_state",
+      "godot_symbol": "source_world_get_darkness_state_result.tile_evaluated",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.getDarkness(int,int)",
+      "java_expr": "        if(tile != null && tile.isDarkened()){",
+      "rule": "Source-backed World.getDarkness(int,int) field tile_evaluated.",
+      "tests": [
+        "test_c08_world_get_darkness_registration",
+        "test_all_c08_world_get_darkness_input_evidence_is_exact",
+        "test_world_get_darkness_state",
+        "test_reference_graph_and_actual_c08_world_get_darkness"
+      ],
+      "runtime_proof": "/root/C08WorldGetDarknessProof"
+    },
+    "source_control_init_state_input.uiscale_changed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_init_state",
+      "godot_symbol": "source_control_init_state_input.uiscale_changed",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.init()",
+      "java_expr": "        if(Core.settings.getBool(\"uiscalechanged\", false)){",
+      "rule": "Source-backed Control.init() field uiscale_changed.",
+      "tests": [
+        "test_c08_control_init_registration",
+        "test_all_c08_control_init_input_evidence_is_exact",
+        "test_control_init_state",
+        "test_reference_graph_and_actual_c08_control_init"
+      ],
+      "runtime_proof": "/root/C08ControlInitProof"
+    },
+    "source_control_init_state_input.delta": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_init_state",
+      "godot_symbol": "source_control_init_state_input.delta",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.init()",
+      "java_expr": "                    return Core.bundle.format(\"uiscale.reset\", (int)((countdown[0] -= Time.delta) / 60f));",
+      "rule": "Source-backed Control.init() field delta.",
+      "tests": [
+        "test_c08_control_init_registration",
+        "test_all_c08_control_init_input_evidence_is_exact",
+        "test_control_init_state",
+        "test_reference_graph_and_actual_c08_control_init"
+      ],
+      "runtime_proof": "/root/C08ControlInitProof"
+    },
+    "source_control_init_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_init_state",
+      "godot_symbol": "source_control_init_state_result.ops",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.init()",
+      "java_expr": "        platform.updateRPC();",
+      "rule": "Source-backed Control.init() field ops.",
+      "tests": [
+        "test_c08_control_init_registration",
+        "test_all_c08_control_init_input_evidence_is_exact",
+        "test_control_init_state",
+        "test_reference_graph_and_actual_c08_control_init"
+      ],
+      "runtime_proof": "/root/C08ControlInitProof"
+    },
+    "source_control_init_state_result.dialog_shown": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_init_state",
+      "godot_symbol": "source_control_init_state_result.dialog_shown",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.init()",
+      "java_expr": "                dialog.show();",
+      "rule": "Source-backed Control.init() field dialog_shown.",
+      "tests": [
+        "test_c08_control_init_registration",
+        "test_all_c08_control_init_input_evidence_is_exact",
+        "test_control_init_state",
+        "test_reference_graph_and_actual_c08_control_init"
+      ],
+      "runtime_proof": "/root/C08ControlInitProof"
+    },
+    "source_control_init_state_result.countdown_after": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_init_state",
+      "godot_symbol": "source_control_init_state_result.countdown_after",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.init()",
+      "java_expr": "                float[] countdown = {60 * 11};",
+      "rule": "Source-backed Control.init() field countdown_after.",
+      "tests": [
+        "test_c08_control_init_registration",
+        "test_all_c08_control_init_input_evidence_is_exact",
+        "test_control_init_state",
+        "test_reference_graph_and_actual_c08_control_init"
+      ],
+      "runtime_proof": "/root/C08ControlInitProof"
+    },
+    "source_control_init_state_result.label_seconds": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_init_state",
+      "godot_symbol": "source_control_init_state_result.label_seconds",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.init()",
+      "java_expr": "                    return Core.bundle.format(\"uiscale.reset\", (int)((countdown[0] -= Time.delta) / 60f));",
+      "rule": "Source-backed Control.init() field label_seconds.",
+      "tests": [
+        "test_c08_control_init_registration",
+        "test_all_c08_control_init_input_evidence_is_exact",
+        "test_control_init_state",
+        "test_reference_graph_and_actual_c08_control_init"
+      ],
+      "runtime_proof": "/root/C08ControlInitProof"
+    },
+    "source_control_init_state_result.exit_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_init_state",
+      "godot_symbol": "source_control_init_state_result.exit_ops",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.init()",
+      "java_expr": "                    Core.settings.put(\"uiscale\", 100);",
+      "rule": "Source-backed Control.init() field exit_ops.",
+      "tests": [
+        "test_c08_control_init_registration",
+        "test_all_c08_control_init_input_evidence_is_exact",
+        "test_control_init_state",
+        "test_reference_graph_and_actual_c08_control_init"
+      ],
+      "runtime_proof": "/root/C08ControlInitProof"
+    },
+    "source_control_init_state_result.ok_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_init_state",
+      "godot_symbol": "source_control_init_state_result.ok_ops",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.init()",
+      "java_expr": "                    Core.settings.put(\"uiscalechanged\", false);",
+      "rule": "Source-backed Control.init() field ok_ops.",
+      "tests": [
+        "test_c08_control_init_registration",
+        "test_all_c08_control_init_input_evidence_is_exact",
+        "test_control_init_state",
+        "test_reference_graph_and_actual_c08_control_init"
+      ],
+      "runtime_proof": "/root/C08ControlInitProof"
+    },
+    "source_control_play_map_playtest_state_input.map": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_map_playtest_state",
+      "godot_symbol": "source_control_play_map_playtest_state_input.map",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playMap(Map,Rules,boolean)",
+      "java_expr": "    public void playMap(Map map, Rules rules, boolean playtest){",
+      "rule": "Source-backed Control.playMap(Map,Rules,boolean) field map.",
+      "tests": [
+        "test_c08_control_play_map_playtest_registration",
+        "test_all_c08_control_play_map_playtest_input_evidence_is_exact",
+        "test_control_play_map_playtest_state",
+        "test_reference_graph_and_actual_c08_control_play_map_playtest"
+      ],
+      "runtime_proof": "/root/C08ControlPlayMapPlaytestProof"
+    },
+    "source_control_play_map_playtest_state_input.rules": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_map_playtest_state",
+      "godot_symbol": "source_control_play_map_playtest_state_input.rules",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playMap(Map,Rules,boolean)",
+      "java_expr": "    public void playMap(Map map, Rules rules, boolean playtest){",
+      "rule": "Source-backed Control.playMap(Map,Rules,boolean) field rules.",
+      "tests": [
+        "test_c08_control_play_map_playtest_registration",
+        "test_all_c08_control_play_map_playtest_input_evidence_is_exact",
+        "test_control_play_map_playtest_state",
+        "test_reference_graph_and_actual_c08_control_play_map_playtest"
+      ],
+      "runtime_proof": "/root/C08ControlPlayMapPlaytestProof"
+    },
+    "source_control_play_map_playtest_state_input.playtest": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_map_playtest_state",
+      "godot_symbol": "source_control_play_map_playtest_state_input.playtest",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playMap(Map,Rules,boolean)",
+      "java_expr": "    public void playMap(Map map, Rules rules, boolean playtest){",
+      "rule": "Source-backed Control.playMap(Map,Rules,boolean) field playtest.",
+      "tests": [
+        "test_c08_control_play_map_playtest_registration",
+        "test_all_c08_control_play_map_playtest_input_evidence_is_exact",
+        "test_control_play_map_playtest_state",
+        "test_reference_graph_and_actual_c08_control_play_map_playtest"
+      ],
+      "runtime_proof": "/root/C08ControlPlayMapPlaytestProof"
+    },
+    "source_control_play_map_playtest_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_map_playtest_state",
+      "godot_symbol": "source_control_play_map_playtest_state_input.context",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playMap(Map,Rules,boolean)",
+      "java_expr": "            if(settings.getBool(\"savecreate\") && !world.isInvalidMap() && !playtest){",
+      "rule": "Source-backed Control.playMap(Map,Rules,boolean) field context.",
+      "tests": [
+        "test_c08_control_play_map_playtest_registration",
+        "test_all_c08_control_play_map_playtest_input_evidence_is_exact",
+        "test_control_play_map_playtest_state",
+        "test_reference_graph_and_actual_c08_control_play_map_playtest"
+      ],
+      "runtime_proof": "/root/C08ControlPlayMapPlaytestProof"
+    },
+    "source_control_play_map_playtest_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_map_playtest_state",
+      "godot_symbol": "source_control_play_map_playtest_state_result.ops",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playMap(Map,Rules,boolean)",
+      "java_expr": "        ui.loadAnd(() -> {",
+      "rule": "Source-backed Control.playMap(Map,Rules,boolean) field ops.",
+      "tests": [
+        "test_c08_control_play_map_playtest_registration",
+        "test_all_c08_control_play_map_playtest_input_evidence_is_exact",
+        "test_control_play_map_playtest_state",
+        "test_reference_graph_and_actual_c08_control_play_map_playtest"
+      ],
+      "runtime_proof": "/root/C08ControlPlayMapPlaytestProof"
+    },
+    "source_control_play_map_playtest_state_result.playtesting_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_map_playtest_state",
+      "godot_symbol": "source_control_play_map_playtest_state_result.playtesting_map",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playMap(Map,Rules,boolean)",
+      "java_expr": "            if(playtest) state.playtestingMap = map;",
+      "rule": "Source-backed Control.playMap(Map,Rules,boolean) field playtesting_map.",
+      "tests": [
+        "test_c08_control_play_map_playtest_registration",
+        "test_all_c08_control_play_map_playtest_input_evidence_is_exact",
+        "test_control_play_map_playtest_state",
+        "test_reference_graph_and_actual_c08_control_play_map_playtest"
+      ],
+      "runtime_proof": "/root/C08ControlPlayMapPlaytestProof"
+    },
+    "source_control_play_map_playtest_state_result.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_map_playtest_state",
+      "godot_symbol": "source_control_play_map_playtest_state_result.sector",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playMap(Map,Rules,boolean)",
+      "java_expr": "            state.rules.sector = null;",
+      "rule": "Source-backed Control.playMap(Map,Rules,boolean) field sector.",
+      "tests": [
+        "test_c08_control_play_map_playtest_registration",
+        "test_all_c08_control_play_map_playtest_input_evidence_is_exact",
+        "test_control_play_map_playtest_state",
+        "test_reference_graph_and_actual_c08_control_play_map_playtest"
+      ],
+      "runtime_proof": "/root/C08ControlPlayMapPlaytestProof"
+    },
+    "source_control_play_map_playtest_state_result.editor": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_map_playtest_state",
+      "godot_symbol": "source_control_play_map_playtest_state_result.editor",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playMap(Map,Rules,boolean)",
+      "java_expr": "            state.rules.editor = false;",
+      "rule": "Source-backed Control.playMap(Map,Rules,boolean) field editor.",
+      "tests": [
+        "test_c08_control_play_map_playtest_registration",
+        "test_all_c08_control_play_map_playtest_input_evidence_is_exact",
+        "test_control_play_map_playtest_state",
+        "test_reference_graph_and_actual_c08_control_play_map_playtest"
+      ],
+      "runtime_proof": "/root/C08ControlPlayMapPlaytestProof"
+    },
+    "source_control_play_map_playtest_state_result.save_added": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_map_playtest_state",
+      "godot_symbol": "source_control_play_map_playtest_state_result.save_added",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playMap(Map,Rules,boolean)",
+      "java_expr": "                control.saves.addSave(map.name() + \" \" + new SimpleDateFormat(\"MMM dd h:mm\", Locale.getDefault()).format(new Date()));",
+      "rule": "Source-backed Control.playMap(Map,Rules,boolean) field save_added.",
+      "tests": [
+        "test_c08_control_play_map_playtest_registration",
+        "test_all_c08_control_play_map_playtest_input_evidence_is_exact",
+        "test_control_play_map_playtest_state",
+        "test_reference_graph_and_actual_c08_control_play_map_playtest"
+      ],
+      "runtime_proof": "/root/C08ControlPlayMapPlaytestProof"
+    },
+    "source_control_play_map_playtest_state_result.resumed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_map_playtest_state",
+      "godot_symbol": "source_control_play_map_playtest_state_result.resumed",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playMap(Map,Rules,boolean)",
+      "java_expr": "                ui.editor.resumeAfterPlaytest(map);",
+      "rule": "Source-backed Control.playMap(Map,Rules,boolean) field resumed.",
+      "tests": [
+        "test_c08_control_play_map_playtest_registration",
+        "test_all_c08_control_play_map_playtest_input_evidence_is_exact",
+        "test_control_play_map_playtest_state",
+        "test_reference_graph_and_actual_c08_control_play_map_playtest"
+      ],
+      "runtime_proof": "/root/C08ControlPlayMapPlaytestProof"
+    },
+    "source_control_play_sector_reloader_state_input.origin": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_sector_reloader_state",
+      "godot_symbol": "source_control_play_sector_reloader_state_input.origin",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playSector(Sector,Sector,WorldReloader)",
+      "java_expr": "    void playSector(@Nullable Sector origin, Sector sector, WorldReloader reloader){",
+      "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) field origin.",
+      "tests": [
+        "test_c08_control_play_sector_reloader_registration",
+        "test_all_c08_control_play_sector_reloader_input_evidence_is_exact",
+        "test_control_play_sector_reloader_state",
+        "test_reference_graph_and_actual_c08_control_play_sector_reloader"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorReloaderProof"
+    },
+    "source_control_play_sector_reloader_state_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_sector_reloader_state",
+      "godot_symbol": "source_control_play_sector_reloader_state_input.sector",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playSector(Sector,Sector,WorldReloader)",
+      "java_expr": "    void playSector(@Nullable Sector origin, Sector sector, WorldReloader reloader){",
+      "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) field sector.",
+      "tests": [
+        "test_c08_control_play_sector_reloader_registration",
+        "test_all_c08_control_play_sector_reloader_input_evidence_is_exact",
+        "test_control_play_sector_reloader_state",
+        "test_reference_graph_and_actual_c08_control_play_sector_reloader"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorReloaderProof"
+    },
+    "source_control_play_sector_reloader_state_input.reloader": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_sector_reloader_state",
+      "godot_symbol": "source_control_play_sector_reloader_state_input.reloader",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playSector(Sector,Sector,WorldReloader)",
+      "java_expr": "    void playSector(@Nullable Sector origin, Sector sector, WorldReloader reloader){",
+      "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) field reloader.",
+      "tests": [
+        "test_c08_control_play_sector_reloader_registration",
+        "test_all_c08_control_play_sector_reloader_input_evidence_is_exact",
+        "test_control_play_sector_reloader_state",
+        "test_reference_graph_and_actual_c08_control_play_sector_reloader"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorReloaderProof"
+    },
+    "source_control_play_sector_reloader_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_sector_reloader_state",
+      "godot_symbol": "source_control_play_sector_reloader_state_input.context",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playSector(Sector,Sector,WorldReloader)",
+      "java_expr": "            boolean clearSave = sector.planet.clearSectorOnLose || sector.planet.campaignRules.clearSectorOnLose;",
+      "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) field context.",
+      "tests": [
+        "test_c08_control_play_sector_reloader_registration",
+        "test_all_c08_control_play_sector_reloader_input_evidence_is_exact",
+        "test_control_play_sector_reloader_state",
+        "test_reference_graph_and_actual_c08_control_play_sector_reloader"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorReloaderProof"
+    },
+    "source_control_play_sector_reloader_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_sector_reloader_state",
+      "godot_symbol": "source_control_play_sector_reloader_state_result.ops",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playSector(Sector,Sector,WorldReloader)",
+      "java_expr": "        ui.loadAnd(() -> {",
+      "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) field ops.",
+      "tests": [
+        "test_c08_control_play_sector_reloader_registration",
+        "test_all_c08_control_play_sector_reloader_input_evidence_is_exact",
+        "test_control_play_sector_reloader_state",
+        "test_reference_graph_and_actual_c08_control_play_sector_reloader"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorReloaderProof"
+    },
+    "source_control_play_sector_reloader_state_result.clear_save": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_sector_reloader_state",
+      "godot_symbol": "source_control_play_sector_reloader_state_result.clear_save",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playSector(Sector,Sector,WorldReloader)",
+      "java_expr": "            boolean clearSave = sector.planet.clearSectorOnLose || sector.planet.campaignRules.clearSectorOnLose;",
+      "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) field clear_save.",
+      "tests": [
+        "test_c08_control_play_sector_reloader_registration",
+        "test_all_c08_control_play_sector_reloader_input_evidence_is_exact",
+        "test_control_play_sector_reloader_state",
+        "test_reference_graph_and_actual_c08_control_play_sector_reloader"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorReloaderProof"
+    },
+    "source_control_play_sector_reloader_state_result.branch": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_sector_reloader_state",
+      "godot_symbol": "source_control_play_sector_reloader_state_result.branch",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playSector(Sector,Sector,WorldReloader)",
+      "java_expr": "            if(slot != null && !clearSectors && (!clearSave || sector.info.hasCore)){",
+      "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) field branch.",
+      "tests": [
+        "test_c08_control_play_sector_reloader_registration",
+        "test_all_c08_control_play_sector_reloader_input_evidence_is_exact",
+        "test_control_play_sector_reloader_state",
+        "test_reference_graph_and_actual_c08_control_play_sector_reloader"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorReloaderProof"
+    },
+    "source_control_play_sector_reloader_state_result.sector_save": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_sector_reloader_state",
+      "godot_symbol": "source_control_play_sector_reloader_state_result.sector_save",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playSector(Sector,Sector,WorldReloader)",
+      "java_expr": "                    sector.save = null;",
+      "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) field sector_save.",
+      "tests": [
+        "test_c08_control_play_sector_reloader_registration",
+        "test_all_c08_control_play_sector_reloader_input_evidence_is_exact",
+        "test_control_play_sector_reloader_state",
+        "test_reference_graph_and_actual_c08_control_play_sector_reloader"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorReloaderProof"
+    },
+    "source_control_play_sector_reloader_state_result.returned_early": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameHeadlessState.source_control_play_sector_reloader_state",
+      "godot_symbol": "source_control_play_sector_reloader_state_result.returned_early",
+      "java_source": "core/src/mindustry/core/Control.java",
+      "java_method": "Control.playSector(Sector,Sector,WorldReloader)",
+      "java_expr": "                            if(spawn == null){",
+      "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) field returned_early.",
+      "tests": [
+        "test_c08_control_play_sector_reloader_registration",
+        "test_all_c08_control_play_sector_reloader_input_evidence_is_exact",
+        "test_control_play_sector_reloader_state",
+        "test_reference_graph_and_actual_c08_control_play_sector_reloader"
+      ],
+      "runtime_proof": "/root/C08ControlPlaySectorReloaderProof"
     }
   },
   "version": 1

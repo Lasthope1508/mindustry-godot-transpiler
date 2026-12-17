@@ -166,6 +166,49 @@ static func source_control_set_input_state(old_input: Variant, new_input: Varian
 static func source_control_play_map_state(map: Variant, rules: Variant) -> Dictionary:
 	return {"delegate": "play_map", "map": map, "rules": rules, "playtest": false}
 
+# Control.playMap(Map, Rules, boolean)
+# (Control.java:400-423, N2838): entity/file
+# descriptor frame -- settings, invalid flag,
+# date string and dialog presence precomputed
+# in context; the whole body runs inside the
+# loadAnd lambda. Reset, load, rules assign;
+# playtesting map only for a playtest; sector
+# cleared and editor off always; play; save
+# added only when savecreate and not invalid
+# and not playtest, named map plus formatted
+# date; new-game trigger; invalid playtest
+# resumes the editor and fronts the dialog
+# when one is present. After playMap delegate
+# (396), before playSector single (425).
+static func source_control_play_map_playtest_state(map: Variant, rules: Variant, playtest: bool, context: Dictionary) -> Dictionary:
+	var ops: Array = [["load_and_begin"], ["logic_reset"], ["world_load_map", map, rules], ["rules_set", rules]]
+	var playtesting_map: Variant = null
+	if playtest:
+		playtesting_map = map
+		ops.append(["playtesting_map", map])
+	ops.append(["rules_sector", null])
+	ops.append(["rules_editor", false])
+	ops.append(["logic_play"])
+	var save_added: Variant = null
+	var guard_evaluated: int = 1
+	if context.get("savecreate") == true:
+		guard_evaluated += 1
+		if context.get("invalid_map") != true:
+			guard_evaluated += 1
+			if not playtest:
+				save_added = str(context.get("map_name")) + " " + str(context.get("date_string"))
+				ops.append(["add_save", save_added])
+	ops.append(["save_guard_evaluated", guard_evaluated])
+	ops.append(["fire_new_game"])
+	var resumed: bool = false
+	if context.get("invalid_map") == true and playtest:
+		resumed = true
+		ops.append(["resume_after_playtest", map])
+		if context.get("dialog_present") == true:
+			ops.append(["dialog_to_front"])
+	return {"ops": ops, "playtesting_map": playtesting_map, "sector": null, "editor": false, "save_added": save_added, "resumed": resumed}
+
+
 # Control.playSector(Sector) (Control.java:425-427,
 # N2737): Frame: the sector descriptor is BOTH
 # origin and sector of the two-arg callee, same
@@ -180,6 +223,114 @@ static func source_control_play_sector_single_state(sector: Variant) -> Dictiona
 # three-arg callee. Before playNewSector (565).
 static func source_control_play_sector_state(origin: Variant, sector: Variant) -> Dictionary:
 	return {"delegate": "play_sector_reloader", "origin": origin, "sector": sector, "reloader_new": true}
+
+# Control.playSector(Sector, Sector,
+# WorldReloader) (Control.java:433-563, N2838):
+# entity/file descriptor frame -- origin and
+# reloader by identity, sector/context dicts
+# carry save, preset, clear flags, spawn and
+# previous plans/buildings/derelicts with
+# precomputed placement validity. Current save
+# saved only when present and in game; preset
+# quiet-unlock; planet hidden; clearSave is
+# planet or campaign clear-on-lose with
+# short-circuit; slot branch gated by slot,
+# clearSectors and clearSave/hasCore; loaded
+# slot with cores plays, without cores either
+# fresh sector or the damage-repopulate path
+# (default core at spawn, sector damage 1,
+# derelict/building/plan carry rules, minimap
+# post); spawn tile null returns early and
+# skips the final planet hide; a save
+# exception clears the sector save, schedules
+# the corrupted message, deletes the slot and
+# recurses the two-arg overload; otherwise a
+# fresh sector. After playSector two-arg
+# (429), before playNewSector (565).
+static func source_control_play_sector_reloader_state(origin: Variant, sector: Dictionary, reloader: Variant, context: Dictionary) -> Dictionary:
+	var ops: Array = [["load_and_begin"]]
+	if context.get("current_save_present") == true and context.get("is_game") == true:
+		ops.append(["current_save"])
+		ops.append(["reset_save"])
+	if sector.get("preset_present") == true:
+		ops.append(["preset_quiet_unlock"])
+	ops.append(["planet_hide"])
+	ops.append(["set_last_sector", sector])
+	var clear_evaluated: int = 1
+	var clear_save: bool = sector.get("planet_clear_on_lose") == true
+	if not clear_save:
+		clear_evaluated += 1
+		clear_save = sector.get("campaign_clear_on_lose") == true
+	ops.append(["clear_save_evaluated", clear_evaluated])
+	var sector_save: Variant = sector.get("save")
+	var branch: String = "play_new_sector"
+	var returned_early: bool = false
+	var slot_present: bool = sector_save != null
+	if slot_present and context.get("clear_sectors") != true and (not clear_save or sector.get("info_has_core") == true):
+		if context.get("load_throws") == true:
+			branch = "save_exception"
+			ops.append(["reloader_begin"])
+			ops.append(["slot_load", sector])
+			ops.append(["log_err", context.get("error")])
+			sector_save = null
+			ops.append(["run_task", 10.0, "@save.corrupted"])
+			ops.append(["slot_delete"])
+			ops.append(["play_sector", origin, sector])
+		else:
+			var had_no_core: bool = sector.get("info_has_core") != true
+			ops.append(["reloader_begin"])
+			ops.append(["slot_load", sector])
+			ops.append(["slot_set_autosave", true])
+			ops.append(["rules_sector", sector])
+			ops.append(["cloud_color", sector.get("land_cloud_color")])
+			if context.get("cores_empty") == true or had_no_core:
+				var spawn_position: int = int(sector.get("spawn_position", 0))
+				if clear_save or spawn_position == 0 or sector.get("sector_data_matches") != true:
+					branch = "play_new_sector"
+					ops.append(["play_new_sector", origin, sector, reloader])
+				elif context.get("spawn_tile_present") != true:
+					branch = "play_new_sector"
+					returned_early = true
+					ops.append(["play_new_sector", origin, sector, reloader])
+					return {"ops": ops, "clear_save": clear_save, "branch": branch, "sector_save": sector_save, "returned_early": true}
+				else:
+					branch = "damage_repopulate"
+					ops.append(["spawn_set_block", sector.get("default_core"), spawn_position])
+					ops.append(["sector_damage_apply", 1.0])
+					ops.append(["capture_previous"])
+					ops.append(["logic_reset"])
+					ops.append(["play_new_sector_full", origin, sector, reloader, spawn_position])
+					for generated in context.get("generated_derelicts", []):
+						ops.append(["generated_derelict_remove", generated])
+					for build in context.get("previous_derelicts", []):
+						if build.get("tile_present") == true and build.get("tile_build_present") != true and build.get("valid_place") == true:
+							ops.append(["derelict_set_block", build])
+					for build in context.get("previous_buildings", []):
+						if build.get("power_present") == true:
+							ops.append(["power_graph_reset", build])
+					for build in context.get("previous_buildings", []):
+						if build.get("tile_present") == true and build.get("tile_build_present") != true and build.get("valid_place") == true:
+							ops.append(["building_add_plan", build])
+							ops.append(["building_set_block", build])
+							ops.append(["building_change_team_derelict", build])
+							ops.append(["building_dropped", build])
+					for build in context.get("previous_buildings", []):
+						if build.get("valid") == true:
+							ops.append(["building_update_proximity", build])
+					for plan in context.get("previous_plans", []):
+						var already: bool = plan.get("build_present") == true and plan.get("build_block") == plan.get("block") and int(plan.get("build_tile_x", -1)) == int(plan.get("x", -2)) and int(plan.get("build_tile_y", -1)) == int(plan.get("y", -2)) and plan.get("build_team_is_wave") != true
+						if not already:
+							ops.append(["plan_carry", plan])
+					ops.append(["post_minimap_update_all"])
+			else:
+				branch = "slot_playing"
+				ops.append(["state_playing"])
+				ops.append(["reloader_end"])
+		ops.append(["planet_hide"])
+	else:
+		ops.append(["play_new_sector", origin, sector, reloader])
+	return {"ops": ops, "clear_save": clear_save, "branch": branch, "sector_save": sector_save, "returned_early": returned_early}
+
 
 # Control.playNewSector(Sector, Sector,
 # WorldReloader) (Control.java:565-567, N2737):
@@ -289,3 +440,36 @@ static func source_control_resume_state(state_name: String, was_paused: bool, ba
 		state_set = "playing"
 	result_background = false
 	return {"state_name": result_state, "state_set": state_set, "background_paused": result_background}
+
+# Control.init() (Control.java:631-666, N2838):
+# entity descriptor frame -- the uiscalechanged
+# setting and frame delta precomputed. RPC
+# update unconditional; the scale dialog only
+# when the setting is set, inside a doubly
+# nested app post; countdown starts at 660,
+# the label decrements by delta first, runs
+# the exit runnable at or below zero and still
+# formats truncated seconds; exit resets the
+# scale to 100, clears the flag, hides and
+# exits; cancel button is the exit runnable,
+# ok only clears the flag and hides. After
+# resume (623), Java order; the generic decl
+# line is owned by other slices, not claimed.
+static func source_control_init_state(uiscale_changed: bool, delta: float) -> Dictionary:
+	var exit_ops: Array = [["settings_put", "uiscale", 100], ["settings_put", "uiscalechanged", false], ["dialog_hide"], ["app_exit"]]
+	var ok_ops: Array = [["settings_put", "uiscalechanged", false], ["dialog_hide"]]
+	var ops: Array = [["update_rpc"]]
+	if not uiscale_changed:
+		return {"ops": ops, "dialog_shown": false, "countdown_after": null, "label_seconds": null, "exit_ops": exit_ops, "ok_ops": ok_ops}
+	var countdown_after: float = 660.0 - delta
+	var label_seconds: int = int(countdown_after / 60.0)
+	var dialog_ops: Array = [["dialog_new", "@confirm"], ["dialog_fill_parent", true], ["countdown", 660.0]]
+	if countdown_after <= 0.0:
+		dialog_ops.append(["exit_run"])
+	dialog_ops.append(["label", "uiscale.reset", label_seconds, 10.0])
+	dialog_ops.append(["buttons_defaults", 200.0, 60.0])
+	dialog_ops.append(["button", "@uiscale.cancel", "exit"])
+	dialog_ops.append(["button", "@ok", "ok"])
+	dialog_ops.append(["dialog_show"])
+	ops.append(["post", ["post", dialog_ops]])
+	return {"ops": ops, "dialog_shown": true, "countdown_after": countdown_after, "label_seconds": label_seconds, "exit_ops": exit_ops, "ok_ops": ok_ops}
