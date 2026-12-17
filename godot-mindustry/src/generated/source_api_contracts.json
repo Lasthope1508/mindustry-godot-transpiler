@@ -153548,6 +153548,343 @@
       ],
       "runtime_proof": "/root/C08ErekirGenerateProof",
       "rule": "Source-backed ErekirPlanetGenerator.generate() state."
+    },
+    "SourceNetState.source_net_server_write_block_snapshots_state": {
+      "status": "active",
+      "source_slice": "N2836",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.writeBlockSnapshots()",
+      "params": [
+        {
+          "name": "teams",
+          "type": "Array",
+          "schema": "source_net_server_write_block_snapshots_state_input.teams"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "snapshots",
+        "builds_written",
+        "sent"
+      ],
+      "tests": [
+        "test_c08_net_server_write_block_snapshots_registration",
+        "test_all_c08_net_server_write_block_snapshots_input_evidence_is_exact",
+        "test_net_server_write_block_snapshots_state",
+        "test_reference_graph_and_actual_c08_net_server_write_block_snapshots"
+      ],
+      "runtime_proof": "/root/C08NetServerWriteBlockSnapshotsProof",
+      "rule": "Source-backed NetServer.writeBlockSnapshots() state."
+    },
+    "SourceNetState.source_net_server_admin_request_state": {
+      "status": "active",
+      "source_slice": "N2836",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.adminRequest(Player,Player,AdminAction,Object)",
+      "params": [
+        {
+          "name": "player",
+          "type": "Dictionary",
+          "schema": "source_net_server_admin_request_state_input.player"
+        },
+        {
+          "name": "other",
+          "type": "Variant",
+          "schema": "source_net_server_admin_request_state_input.other"
+        },
+        {
+          "name": "action",
+          "type": "String",
+          "schema": "source_net_server_admin_request_state_input.action"
+        },
+        {
+          "name": "params",
+          "type": "Variant",
+          "schema": "source_net_server_admin_request_state_input.params"
+        },
+        {
+          "name": "stats",
+          "type": "Dictionary",
+          "schema": "source_net_server_admin_request_state_input.stats"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "outcome",
+        "is_local_checked",
+        "throws",
+        "error"
+      ],
+      "tests": [
+        "test_c08_net_server_admin_request_registration",
+        "test_all_c08_net_server_admin_request_input_evidence_is_exact",
+        "test_net_server_admin_request_state",
+        "test_reference_graph_and_actual_c08_net_server_admin_request"
+      ],
+      "runtime_proof": "/root/C08NetServerAdminRequestProof",
+      "rule": "Source-backed NetServer.adminRequest(Player,Player,AdminAction,Object) state."
+    },
+    "SourceNetState.source_net_server_request_assets_state": {
+      "status": "active",
+      "source_slice": "N2836",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.requestAssets(Player,short[])",
+      "params": [
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_server_request_assets_state_input.player"
+        },
+        {
+          "name": "has_begun_connecting",
+          "type": "bool",
+          "schema": "source_net_server_request_assets_state_input.has_begun_connecting"
+        },
+        {
+          "name": "determining_assets",
+          "type": "bool",
+          "schema": "source_net_server_request_assets_state_input.determining_assets"
+        },
+        {
+          "name": "receiving_assets",
+          "type": "bool",
+          "schema": "source_net_server_request_assets_state_input.receiving_assets"
+        },
+        {
+          "name": "has_connected",
+          "type": "bool",
+          "schema": "source_net_server_request_assets_state_input.has_connected"
+        },
+        {
+          "name": "ids",
+          "type": "Array",
+          "schema": "source_net_server_request_assets_state_input.ids"
+        },
+        {
+          "name": "all_assets",
+          "type": "Array",
+          "schema": "source_net_server_request_assets_state_input.all_assets"
+        },
+        {
+          "name": "formatted_size",
+          "type": "String",
+          "schema": "source_net_server_request_assets_state_input.formatted_size"
+        },
+        {
+          "name": "player_name",
+          "type": "String",
+          "schema": "source_net_server_request_assets_state_input.player_name"
+        },
+        {
+          "name": "address",
+          "type": "String",
+          "schema": "source_net_server_request_assets_state_input.address"
+        },
+        {
+          "name": "uuid",
+          "type": "String",
+          "schema": "source_net_server_request_assets_state_input.uuid"
+        },
+        {
+          "name": "write_throws",
+          "type": "bool",
+          "schema": "source_net_server_request_assets_state_input.write_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "requested",
+        "determining_assets",
+        "receiving_assets",
+        "res"
+      ],
+      "tests": [
+        "test_c08_net_server_request_assets_registration",
+        "test_all_c08_net_server_request_assets_input_evidence_is_exact",
+        "test_net_server_request_assets_state",
+        "test_reference_graph_and_actual_c08_net_server_request_assets"
+      ],
+      "runtime_proof": "/root/C08NetServerRequestAssetsProof",
+      "rule": "Source-backed NetServer.requestAssets(Player,short[]) state."
+    },
+    "SourceNetState.source_net_server_sync_state": {
+      "status": "active",
+      "source_slice": "N2836",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.sync()",
+      "params": [
+        {
+          "name": "interval",
+          "type": "int",
+          "schema": "source_net_server_sync_state_input.interval"
+        },
+        {
+          "name": "players",
+          "type": "Array",
+          "schema": "source_net_server_sync_state_input.players"
+        },
+        {
+          "name": "now_millis",
+          "type": "int",
+          "schema": "source_net_server_sync_state_input.now_millis"
+        },
+        {
+          "name": "block_sync_enabled",
+          "type": "bool",
+          "schema": "source_net_server_sync_state_input.block_sync_enabled"
+        },
+        {
+          "name": "block_sync_poll",
+          "type": "bool",
+          "schema": "source_net_server_sync_state_input.block_sync_poll"
+        },
+        {
+          "name": "block_snapshot_throws",
+          "type": "bool",
+          "schema": "source_net_server_sync_state_input.block_snapshot_throws"
+        },
+        {
+          "name": "health_poll",
+          "type": "bool",
+          "schema": "source_net_server_sync_state_input.health_poll"
+        },
+        {
+          "name": "build_health_changed",
+          "type": "Array",
+          "schema": "source_net_server_sync_state_input.build_health_changed"
+        },
+        {
+          "name": "plan_poll",
+          "type": "bool",
+          "schema": "source_net_server_sync_state_input.plan_poll"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_net_server_sync_state_input.headless"
+        },
+        {
+          "name": "local_preview_plans",
+          "type": "Array",
+          "schema": "source_net_server_sync_state_input.local_preview_plans"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "players",
+        "block_sync_checked",
+        "block_poll_checked",
+        "health_poll_checked",
+        "plan_poll_checked",
+        "build_health_cleared"
+      ],
+      "tests": [
+        "test_c08_net_server_sync_registration",
+        "test_all_c08_net_server_sync_input_evidence_is_exact",
+        "test_net_server_sync_state",
+        "test_reference_graph_and_actual_c08_net_server_sync"
+      ],
+      "runtime_proof": "/root/C08NetServerSyncProof",
+      "rule": "Source-backed NetServer.sync() state."
+    },
+    "SourceNetState.source_net_server_write_entity_snapshot_state": {
+      "status": "active",
+      "source_slice": "N2836",
+      "java_source": "core/src/mindustry/core/NetServer.java",
+      "source_method": "NetServer.writeEntitySnapshot(Player)",
+      "params": [
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_net_server_write_entity_snapshot_state_input.player"
+        },
+        {
+          "name": "fps",
+          "type": "int",
+          "schema": "source_net_server_write_entity_snapshot_state_input.fps"
+        },
+        {
+          "name": "teams",
+          "type": "Array",
+          "schema": "source_net_server_write_entity_snapshot_state_input.teams"
+        },
+        {
+          "name": "wavetime",
+          "type": "float",
+          "schema": "source_net_server_write_entity_snapshot_state_input.wavetime"
+        },
+        {
+          "name": "wave",
+          "type": "int",
+          "schema": "source_net_server_write_entity_snapshot_state_input.wave"
+        },
+        {
+          "name": "enemies",
+          "type": "int",
+          "schema": "source_net_server_write_entity_snapshot_state_input.enemies"
+        },
+        {
+          "name": "paused",
+          "type": "bool",
+          "schema": "source_net_server_write_entity_snapshot_state_input.paused"
+        },
+        {
+          "name": "game_over",
+          "type": "bool",
+          "schema": "source_net_server_write_entity_snapshot_state_input.game_over"
+        },
+        {
+          "name": "universe_seconds",
+          "type": "int",
+          "schema": "source_net_server_write_entity_snapshot_state_input.universe_seconds"
+        },
+        {
+          "name": "seed0",
+          "type": "int",
+          "schema": "source_net_server_write_entity_snapshot_state_input.seed0"
+        },
+        {
+          "name": "seed1",
+          "type": "int",
+          "schema": "source_net_server_write_entity_snapshot_state_input.seed1"
+        },
+        {
+          "name": "state_stream_size",
+          "type": "int",
+          "schema": "source_net_server_write_entity_snapshot_state_input.state_stream_size"
+        },
+        {
+          "name": "entities",
+          "type": "Array",
+          "schema": "source_net_server_write_entity_snapshot_state_input.entities"
+        },
+        {
+          "name": "snapshots_sent",
+          "type": "int",
+          "schema": "source_net_server_write_entity_snapshot_state_input.snapshots_sent"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "tps",
+        "active_teams",
+        "hidden_ids",
+        "snapshots_sent",
+        "sent"
+      ],
+      "tests": [
+        "test_c08_net_server_write_entity_snapshot_registration",
+        "test_all_c08_net_server_write_entity_snapshot_input_evidence_is_exact",
+        "test_net_server_write_entity_snapshot_state",
+        "test_reference_graph_and_actual_c08_net_server_write_entity_snapshot"
+      ],
+      "runtime_proof": "/root/C08NetServerWriteEntitySnapshotProof",
+      "rule": "Source-backed NetServer.writeEntitySnapshot(Player) state."
     }
   },
   "policy": {

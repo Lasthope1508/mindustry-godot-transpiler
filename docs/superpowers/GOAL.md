@@ -1075,6 +1075,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2833 `C08SerpuloGetEmissiveColorProof` + `C08SerpuloRoomJoinProof` + `C08SerpuloRoomConnectProof` + `C08SerpuloRoomJoinLiquidProof` + `C08SerpuloRoomConnectLiquidProof` + `C08AsteroidGeneratorGenerateProof` — Linux GREEN 2026-12-17 (8 key each). First commit: df804b22.
 - [ ] N2834 `C08SerpuloGenerateProof` — Linux GREEN 2026-12-17 (8 key). First commit: cdcef0c4.
 - [ ] N2835 `C08ErekirGenerateProof` — Linux GREEN 2026-12-17 (8 key). First commit: fae34d72.
+- [ ] N2836 `C08NetServerAdminRequestProof` + `C08NetServerRequestAssetsProof` + `C08NetServerWriteBlockSnapshotsProof` + `C08NetServerWriteEntitySnapshotProof` + `C08NetServerSyncProof` — Linux GREEN 2026-12-17 (8 key each). First commit: d4229a05.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

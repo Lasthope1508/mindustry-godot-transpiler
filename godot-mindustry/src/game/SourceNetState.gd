@@ -1852,6 +1852,64 @@ static func source_net_server_client_plan_snapshot_send_state(player: Dictionary
 	return {"ops": ops, "recipients": recipients}
 
 
+# NetServer.adminRequest (N2836, NetServer.java:
+# 861-907): stream/entity descriptor. The access
+# guard reads isLocal only for a non-admin, the
+# target guard reads it again only for a non-null
+# admin other who is not the player; the event
+# fires before the switch; ban/trace dereference
+# the other connection and throw when absent;
+# trace falls back to the client leg when the
+# player has no connection; switchTeam only acts
+# on a team params value.
+static func source_net_server_admin_request_state(player: Dictionary, other: Variant, action: String, params: Variant, stats: Dictionary) -> Dictionary:
+	var ops: Array = []
+	var is_local_checked := false
+	if not player.get("admin", false):
+		is_local_checked = true
+		if not player.get("is_local", false):
+			var address: Variant = player.get("con_address") if player.get("con_present", false) else "null"
+			var other_name: Variant = other.get("plain_name") if other != null else null
+			ops.append(["warn", "ACCESS DENIED: Player @ / @ attempted to perform admin action '@' on '@' without proper security access.", player.get("plain_name"), address, action, other_name])
+			return {"ops": ops, "outcome": "denied", "is_local_checked": is_local_checked, "throws": false, "error": null}
+	var invalid := other == null
+	if not invalid and other.get("admin", false):
+		is_local_checked = true
+		if not player.get("is_local", false) and not other.get("is_self", false):
+			invalid = true
+	if invalid:
+		ops.append(["warn", "@ &fi&lk[&lb@&fi&lk]&fb attempted to perform admin action on nonexistant or admin player.", player.get("plain_name"), player.get("uuid")])
+		return {"ops": ops, "outcome": "invalid_target", "is_local_checked": is_local_checked, "throws": false, "error": null}
+	ops.append(["fire_event", "AdminRequestEvent", player, other, action])
+	match action:
+		"wave":
+			ops.append(["skip_wave"])
+			ops.append(["info", "&lc@ &fi&lk[&lb@&fi&lk]&fb has skipped the wave.", player.get("plain_name"), player.get("uuid")])
+		"ban":
+			if not other.get("con_present", false):
+				return {"ops": ops, "outcome": action, "is_local_checked": is_local_checked, "throws": true, "error": "NullPointerException"}
+			ops.append(["ban_player_id", other.get("con_uuid")])
+			ops.append(["ban_player_ip", other.get("con_address")])
+			ops.append(["kick", other, "banned"])
+			ops.append(["info", "&lc@ &fi&lk[&lb@&fi&lk]&fb has banned @ &fi&lk[&lb@&fi&lk]&fb.", player.get("plain_name"), player.get("uuid"), other.get("plain_name"), other.get("uuid")])
+		"kick":
+			ops.append(["kick", other, "kick"])
+			ops.append(["info", "&lc@ &fi&lk[&lb@&fi&lk]&fb has kicked @ &fi&lk[&lb@&fi&lk]&fb.", player.get("plain_name"), player.get("uuid"), other.get("plain_name"), other.get("uuid")])
+		"trace":
+			ops.append(["get_info", other.get("uuid")])
+			if not other.get("con_present", false):
+				return {"ops": ops, "outcome": action, "is_local_checked": is_local_checked, "throws": true, "error": "NullPointerException"}
+			var info := {"address": other.get("con_address"), "uuid": other.get("uuid"), "locale": other.get("locale"), "modclient": other.get("con_modclient"), "mobile": other.get("con_mobile"), "times_joined": stats.get("times_joined"), "times_kicked": stats.get("times_kicked"), "ips": stats.get("ips"), "names": stats.get("names")}
+			if player.get("con_present", false):
+				ops.append(["trace_info_call", player.get("con_address"), other, info])
+			else:
+				ops.append(["trace_info_client", other, info])
+		"switchTeam":
+			if params is Dictionary and params.get("is_team", false):
+				ops.append(["team", other, params.get("team")])
+	return {"ops": ops, "outcome": action, "is_local_checked": is_local_checked, "throws": false, "error": null}
+
+
 # NetServer.requestWorld(Player) (N2756,
 # NetServer.java:910-915): 4-flag guard verbatim
 # (!begun || determining || !receiving ||
@@ -1862,6 +1920,38 @@ static func source_net_server_request_world_state(player: Variant, has_begun_con
 	if not has_begun_connecting or determining_assets or not receiving_assets or has_connected:
 		return {"requested": false, "receiving_assets": receiving_assets, "ops": []}
 	return {"requested": true, "receiving_assets": false, "ops": [["send_world_data", player]]}
+
+
+# NetServer.requestAssets (N2836, NetServer.java:
+# 918-949): stream/entity descriptor. The guard
+# is the requestWorld mirror (determining must be
+# on, receiving off); flags flip before the empty
+# check; valid ids keep order and duplicates,
+# out-of-range ids skip; the pack/send leg is
+# async and a write failure only logs.
+static func source_net_server_request_assets_state(player: Variant, has_begun_connecting: bool, determining_assets: bool, receiving_assets: bool, has_connected: bool, ids: Array, all_assets: Array, formatted_size: String, player_name: String, address: String, uuid: String, write_throws: bool) -> Dictionary:
+	if not has_begun_connecting or not determining_assets or receiving_assets or has_connected:
+		return {"ops": [], "requested": false, "determining_assets": determining_assets, "receiving_assets": receiving_assets, "res": []}
+	determining_assets = false
+	receiving_assets = true
+	var ops: Array = []
+	if ids.is_empty():
+		receiving_assets = false
+		ops.append(["send_world_data", player])
+		return {"ops": ops, "requested": true, "determining_assets": determining_assets, "receiving_assets": receiving_assets, "res": []}
+	var res: Array = []
+	for id in ids:
+		if id >= all_assets.size() or id < 0:
+			continue
+		res.append(all_assets[id])
+	ops.append(["submit_async"])
+	ops.append(["write_assets", "stream", res])
+	if write_throws:
+		ops.append(["log_err"])
+	else:
+		ops.append(["debug", "Packed @ of asset data to @ (@ / @)", formatted_size, player_name, address, uuid])
+		ops.append(["send_stream_async", "AssetStream", "stream"])
+	return {"ops": ops, "requested": true, "determining_assets": determining_assets, "receiving_assets": receiving_assets, "res": res}
 
 
 # NetServer.connectConfirm(Player) (N2815,
@@ -1963,6 +2053,169 @@ static func source_net_server_kick_all_state(connections: Array, reason: Variant
 	for con in connections:
 		ops.append(["kick", con, reason])
 	return {"ops": ops, "kicked": connections.size()}
+
+# NetServer.writeBlockSnapshots (N2836,
+# NetServer.java:1055-1080): stream descriptor.
+# Teams and their synced builds are visited in
+# order; sent is a Java short and wraps; a flush
+# fires only when the stream size passes 800
+# after a build, and the tail flush needs a
+# nonzero sent count.
+static func source_net_server_write_block_snapshots_state(teams: Array) -> Dictionary:
+	var ops: Array = [["sync_stream_reset"]]
+	var sent := 0
+	var snapshots := 0
+	var builds_written := 0
+	var last_size := 0
+	for team in teams:
+		for build in team.get("builds", []):
+			sent = wrapi(sent + 1, -32768, 32768)
+			builds_written += 1
+			ops.append(["write_int", build.get("pos")])
+			ops.append(["write_short", build.get("block_id")])
+			ops.append(["write_sync", build.get("pos")])
+			last_size = build.get("sync_size", 0)
+			if last_size > 800:
+				ops.append(["data_stream_close"])
+				ops.append(["block_snapshot", sent, build.get("sync_size")])
+				snapshots += 1
+				sent = 0
+				ops.append(["sync_stream_reset"])
+	if sent > 0:
+		ops.append(["data_stream_close"])
+		ops.append(["block_snapshot", sent, last_size])
+		snapshots += 1
+		sent = 0
+	return {"ops": ops, "snapshots": snapshots, "builds_written": builds_written, "sent": sent}
+
+
+# NetServer.writeEntitySnapshot (N2836,
+# NetServer.java:1082-1143): stream descriptor.
+# tps and the active-team count narrow through
+# Java byte; only teams with cores write their
+# first core items; hidden entities collect ids
+# without a write; the class id masks to a byte;
+# flushes pass 800 like the block leg.
+static func source_net_server_write_entity_snapshot_state(player: Variant, fps: int, teams: Array, wavetime: float, wave: int, enemies: int, paused: bool, game_over: bool, universe_seconds: int, seed0: int, seed1: int, state_stream_size: int, entities: Array, snapshots_sent: int) -> Dictionary:
+	var tps := wrapi(mini(fps, 255), -128, 128)
+	var ops: Array = [["sync_stream_reset"]]
+	var active := 0
+	for team in teams:
+		if team.get("cores", 0) > 0:
+			active += 1
+	var active_teams := wrapi(active, -128, 128)
+	ops.append(["write_byte", active_teams])
+	for team in teams:
+		if team.get("cores", 0) > 0:
+			ops.append(["write_byte", wrapi(team.get("team_id", 0), -128, 128)])
+			ops.append(["items_write", team.get("items")])
+	ops.append(["data_stream_close"])
+	ops.append(["state_snapshot", player, wavetime, wave, enemies, paused, game_over, universe_seconds, tps, seed0, seed1, state_stream_size])
+	ops.append(["sync_stream_reset"])
+	var hidden_ids: Array = []
+	var sent := 0
+	var last_size := 0
+	for entity in entities:
+		if entity.get("hidden", false):
+			hidden_ids.append(entity.get("id"))
+			continue
+		ops.append(["write_int", entity.get("id")])
+		ops.append(["write_byte", entity.get("class_id", 0) & 0xFF])
+		ops.append(["before_write", entity.get("id")])
+		ops.append(["write_sync", entity.get("id")])
+		sent += 1
+		last_size = entity.get("sync_size", 0)
+		if last_size > 800:
+			ops.append(["data_stream_close"])
+			ops.append(["entity_snapshot", player, wrapi(sent, -32768, 32768), last_size])
+			sent = 0
+			ops.append(["sync_stream_reset"])
+	if sent > 0:
+		ops.append(["data_stream_close"])
+		ops.append(["entity_snapshot", player, wrapi(sent, -32768, 32768), last_size])
+		sent = 0
+	if not hidden_ids.is_empty():
+		ops.append(["hidden_snapshot", player, hidden_ids])
+	return {"ops": ops, "tps": tps, "active_teams": active_teams, "hidden_ids": hidden_ids, "snapshots_sent": snapshots_sent + 1, "sent": sent}
+
+
+# NetServer.sync (N2836, NetServer.java:
+# 1194-1292): stream/entity descriptor. Non-local
+# players disconnect when gone, sync when the
+# interval elapsed and they connected (the
+# connected flag is unread before the interval);
+# block, health and plan legs gate on player
+# count first; a block snapshot failure aborts
+# the remaining legs through the outer catch;
+# health sends at 200 packed ints; plans chunk
+# by 75 with a pre-incremented group id.
+static func source_net_server_sync_state(interval: int, players: Array, now_millis: int, block_sync_enabled: bool, block_sync_poll: bool, block_snapshot_throws: bool, health_poll: bool, build_health_changed: Array, plan_poll: bool, headless: bool, local_preview_plans: Array) -> Dictionary:
+	var ops: Array = []
+	var block_sync_checked := false
+	var block_poll_checked := false
+	var health_poll_checked := false
+	var plan_poll_checked := false
+	var build_health_cleared := false
+	for entry in players:
+		if entry.get("is_local", false):
+			continue
+		if not entry.get("con_present", false) or not entry.get("con_connected", false):
+			ops.append(["on_disconnect", entry.get("player"), "disappeared"])
+			continue
+		entry["has_connected_checked"] = false
+		if now_millis - entry.get("sync_time", 0) < interval:
+			continue
+		entry["has_connected_checked"] = true
+		if not entry.get("has_connected", false):
+			continue
+		entry["sync_time"] = now_millis
+		ops.append(["write_entity_snapshot", entry.get("player")])
+		if entry.get("snapshot_throws", false):
+			ops.append(["log_err"])
+	if not players.is_empty():
+		block_sync_checked = true
+		if block_sync_enabled:
+			block_poll_checked = true
+			if block_sync_poll:
+				ops.append(["write_block_snapshots"])
+				if block_snapshot_throws:
+					ops.append(["log_err"])
+					return {"ops": ops, "players": players, "block_sync_checked": block_sync_checked, "block_poll_checked": block_poll_checked, "health_poll_checked": health_poll_checked, "plan_poll_checked": plan_poll_checked, "build_health_cleared": build_health_cleared}
+	if not players.is_empty() and not build_health_changed.is_empty():
+		health_poll_checked = true
+		if health_poll:
+			var health_seq: Array = []
+			for change in build_health_changed:
+				if change.get("build_present", false):
+					health_seq.append(change.get("pos"))
+					health_seq.append(change.get("health_bits"))
+				if health_seq.size() * 4 >= 800:
+					ops.append(["build_health_update", health_seq.duplicate()])
+					health_seq.clear()
+			if not health_seq.is_empty():
+				ops.append(["build_health_update", health_seq.duplicate()])
+			build_health_cleared = true
+	if not players.is_empty():
+		plan_poll_checked = true
+		if plan_poll:
+			if not headless:
+				ops.append(["preview_clear"])
+				ops.append(["get_synced_plans"])
+				ops.append(["truncate_preview_plans", 1000])
+			for entry in players:
+				entry["last_preview_group"] = entry.get("last_preview_group", 0) + 1
+				var plans: Array = entry.get("preview_plans", [])
+				if plans.is_empty():
+					ops.append(["client_plan_snapshot_send", entry.get("player"), entry.get("last_preview_group"), null])
+				elif plans.size() < 75:
+					ops.append(["client_plan_snapshot_send", entry.get("player"), entry.get("last_preview_group"), plans.duplicate()])
+				else:
+					var i := 0
+					while i < plans.size():
+						ops.append(["client_plan_snapshot_send", entry.get("player"), entry.get("last_preview_group"), plans.slice(i, mini(i + 75, plans.size()))])
+						i += 75
+	return {"ops": ops, "players": players, "block_sync_checked": block_sync_checked, "block_poll_checked": block_poll_checked, "health_poll_checked": health_poll_checked, "plan_poll_checked": plan_poll_checked, "build_health_cleared": build_health_cleared}
+
 
 # NetConnection.kick() (NetConnection.java):
 # public void kick(){

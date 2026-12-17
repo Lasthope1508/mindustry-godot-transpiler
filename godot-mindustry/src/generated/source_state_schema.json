@@ -387010,6 +387010,796 @@
       },
       "runtime_proof": "/root/C08ErekirGenerateProof",
       "rule": "Source-backed ErekirPlanetGenerator.generate() state."
+    },
+    "source_net_server_admin_request_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_admin_request_state",
+      "source_slice": "N2836",
+      "keys": {
+        "player": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void adminRequest(Player player, Player other, AdminAction action, Object params){",
+          "rule": "Source-backed NetServer.adminRequest(Player,Player,AdminAction,Object) field player.",
+          "used_by": [
+            "SourceNetState.source_net_server_admin_request_state"
+          ]
+        },
+        "other": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void adminRequest(Player player, Player other, AdminAction action, Object params){",
+          "rule": "Source-backed NetServer.adminRequest(Player,Player,AdminAction,Object) field other.",
+          "used_by": [
+            "SourceNetState.source_net_server_admin_request_state"
+          ]
+        },
+        "action": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void adminRequest(Player player, Player other, AdminAction action, Object params){",
+          "rule": "Source-backed NetServer.adminRequest(Player,Player,AdminAction,Object) field action.",
+          "used_by": [
+            "SourceNetState.source_net_server_admin_request_state"
+          ]
+        },
+        "params": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void adminRequest(Player player, Player other, AdminAction action, Object params){",
+          "rule": "Source-backed NetServer.adminRequest(Player,Player,AdminAction,Object) field params.",
+          "used_by": [
+            "SourceNetState.source_net_server_admin_request_state"
+          ]
+        },
+        "stats": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                TraceInfo info = new TraceInfo(other.con.address, other.uuid(), other.locale, other.con.modclient, other.con.mobile, stats.timesJoined, stats.timesKicked, stats.ips.toArray(String.class), stats.names.toArray(String.class));",
+          "rule": "Source-backed NetServer.adminRequest(Player,Player,AdminAction,Object) field stats.",
+          "used_by": [
+            "SourceNetState.source_net_server_admin_request_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerAdminRequestProof",
+      "rule": "Source-backed NetServer.adminRequest(Player,Player,AdminAction,Object) state."
+    },
+    "source_net_server_write_block_snapshots_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_write_block_snapshots_state",
+      "source_slice": "N2836",
+      "keys": {
+        "teams": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        for(var team : state.teams.present){",
+          "rule": "Source-backed NetServer.writeBlockSnapshots() field teams.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_block_snapshots_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerWriteBlockSnapshotsProof",
+      "rule": "Source-backed NetServer.writeBlockSnapshots() state."
+    },
+    "source_net_server_write_block_snapshots_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_write_block_snapshots_state",
+      "source_slice": "N2836",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                    Call.blockSnapshot(sent, syncStream.toByteArray());",
+          "rule": "Source-backed NetServer.writeBlockSnapshots() field ops.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_block_snapshots_state"
+          ]
+        },
+        "snapshots": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                    Call.blockSnapshot(sent, syncStream.toByteArray());",
+          "rule": "Source-backed NetServer.writeBlockSnapshots() field snapshots.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_block_snapshots_state"
+          ]
+        },
+        "builds_written": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                sent++;",
+          "rule": "Source-backed NetServer.writeBlockSnapshots() field builds_written.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_block_snapshots_state"
+          ]
+        },
+        "sent": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        short sent = 0;",
+          "rule": "Source-backed NetServer.writeBlockSnapshots() field sent.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_block_snapshots_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerWriteBlockSnapshotsProof",
+      "rule": "Source-backed NetServer.writeBlockSnapshots() state."
+    },
+    "source_net_server_admin_request_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_admin_request_state",
+      "source_slice": "N2836",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                info(\"&lc@ &fi&lk[&lb@&fi&lk]&fb has skipped the wave.\", player.plainName(), player.uuid());",
+          "rule": "Source-backed NetServer.adminRequest(Player,Player,AdminAction,Object) field ops.",
+          "used_by": [
+            "SourceNetState.source_net_server_admin_request_state"
+          ]
+        },
+        "outcome": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        switch(action){",
+          "rule": "Source-backed NetServer.adminRequest(Player,Player,AdminAction,Object) field outcome.",
+          "used_by": [
+            "SourceNetState.source_net_server_admin_request_state"
+          ]
+        },
+        "is_local_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(!player.admin && !player.isLocal()){",
+          "rule": "Source-backed NetServer.adminRequest(Player,Player,AdminAction,Object) field is_local_checked.",
+          "used_by": [
+            "SourceNetState.source_net_server_admin_request_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                other.kick(KickReason.banned);",
+          "rule": "Source-backed NetServer.adminRequest(Player,Player,AdminAction,Object) field throws.",
+          "used_by": [
+            "SourceNetState.source_net_server_admin_request_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                other.kick(KickReason.banned);",
+          "rule": "Source-backed NetServer.adminRequest(Player,Player,AdminAction,Object) field error.",
+          "used_by": [
+            "SourceNetState.source_net_server_admin_request_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerAdminRequestProof",
+      "rule": "Source-backed NetServer.adminRequest(Player,Player,AdminAction,Object) state."
+    },
+    "source_net_server_request_assets_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_request_assets_state",
+      "source_slice": "N2836",
+      "keys": {
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void requestAssets(Player player, short[] ids){",
+          "rule": "Source-backed NetServer.requestAssets(Player,short[]) field player.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_assets_state"
+          ]
+        },
+        "has_begun_connecting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(!player.con.hasBegunConnecting || !player.con.determiningAssets || player.con.receivingAssets || player.con.hasConnected) return;",
+          "rule": "Source-backed NetServer.requestAssets(Player,short[]) field has_begun_connecting.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_assets_state"
+          ]
+        },
+        "determining_assets": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(!player.con.hasBegunConnecting || !player.con.determiningAssets || player.con.receivingAssets || player.con.hasConnected) return;",
+          "rule": "Source-backed NetServer.requestAssets(Player,short[]) field determining_assets.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_assets_state"
+          ]
+        },
+        "receiving_assets": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(!player.con.hasBegunConnecting || !player.con.determiningAssets || player.con.receivingAssets || player.con.hasConnected) return;",
+          "rule": "Source-backed NetServer.requestAssets(Player,short[]) field receiving_assets.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_assets_state"
+          ]
+        },
+        "has_connected": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(!player.con.hasBegunConnecting || !player.con.determiningAssets || player.con.receivingAssets || player.con.hasConnected) return;",
+          "rule": "Source-backed NetServer.requestAssets(Player,short[]) field has_connected.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_assets_state"
+          ]
+        },
+        "ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public static void requestAssets(Player player, short[] ids){",
+          "rule": "Source-backed NetServer.requestAssets(Player,short[]) field ids.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_assets_state"
+          ]
+        },
+        "all_assets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            Seq<DataAsset> allAssets = state.data.getAllExternalAssets();",
+          "rule": "Source-backed NetServer.requestAssets(Player,short[]) field all_assets.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_assets_state"
+          ]
+        },
+        "formatted_size": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                    debug(\"Packed @ of asset data to @ (@ / @)\", Strings.formatByteCount(stream.size()), player.name, player.con.address, player.uuid());",
+          "rule": "Source-backed NetServer.requestAssets(Player,short[]) field formatted_size.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_assets_state"
+          ]
+        },
+        "player_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                    debug(\"Packed @ of asset data to @ (@ / @)\", Strings.formatByteCount(stream.size()), player.name, player.con.address, player.uuid());",
+          "rule": "Source-backed NetServer.requestAssets(Player,short[]) field player_name.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_assets_state"
+          ]
+        },
+        "address": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                    debug(\"Packed @ of asset data to @ (@ / @)\", Strings.formatByteCount(stream.size()), player.name, player.con.address, player.uuid());",
+          "rule": "Source-backed NetServer.requestAssets(Player,short[]) field address.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_assets_state"
+          ]
+        },
+        "uuid": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                    debug(\"Packed @ of asset data to @ (@ / @)\", Strings.formatByteCount(stream.size()), player.name, player.con.address, player.uuid());",
+          "rule": "Source-backed NetServer.requestAssets(Player,short[]) field uuid.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_assets_state"
+          ]
+        },
+        "write_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                }catch(Exception e){",
+          "rule": "Source-backed NetServer.requestAssets(Player,short[]) field write_throws.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerRequestAssetsProof",
+      "rule": "Source-backed NetServer.requestAssets(Player,short[]) state."
+    },
+    "source_net_server_request_assets_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_request_assets_state",
+      "source_slice": "N2836",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            //packing the data and reading it from disk can be async; it shouldn't need to block the main thread.",
+          "rule": "Source-backed NetServer.requestAssets(Player,short[]) field ops.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_assets_state"
+          ]
+        },
+        "requested": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(!player.con.hasBegunConnecting || !player.con.determiningAssets || player.con.receivingAssets || player.con.hasConnected) return;",
+          "rule": "Source-backed NetServer.requestAssets(Player,short[]) field requested.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_assets_state"
+          ]
+        },
+        "determining_assets": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        player.con.determiningAssets = false;",
+          "rule": "Source-backed NetServer.requestAssets(Player,short[]) field determining_assets.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_assets_state"
+          ]
+        },
+        "receiving_assets": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        player.con.receivingAssets = true;",
+          "rule": "Source-backed NetServer.requestAssets(Player,short[]) field receiving_assets.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_assets_state"
+          ]
+        },
+        "res": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            Seq<DataAsset> res = new Seq<>();",
+          "rule": "Source-backed NetServer.requestAssets(Player,short[]) field res.",
+          "used_by": [
+            "SourceNetState.source_net_server_request_assets_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerRequestAssetsProof",
+      "rule": "Source-backed NetServer.requestAssets(Player,short[]) state."
+    },
+    "source_net_server_write_entity_snapshot_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_write_entity_snapshot_state",
+      "source_slice": "N2836",
+      "keys": {
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "    public void writeEntitySnapshot(Player player) throws IOException{",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field player.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        },
+        "fps": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        byte tps = (byte)Math.min(Core.graphics.getFramesPerSecond(), 255);",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field fps.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        },
+        "teams": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        for(TeamData data : state.teams.present){",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field teams.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        },
+        "wavetime": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        Call.stateSnapshot(player.con, state.wavetime, state.wave, state.enemies, state.isPaused(), state.gameOver,",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field wavetime.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        },
+        "wave": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        Call.stateSnapshot(player.con, state.wavetime, state.wave, state.enemies, state.isPaused(), state.gameOver,",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field wave.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        },
+        "enemies": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        Call.stateSnapshot(player.con, state.wavetime, state.wave, state.enemies, state.isPaused(), state.gameOver,",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field enemies.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        },
+        "paused": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        Call.stateSnapshot(player.con, state.wavetime, state.wave, state.enemies, state.isPaused(), state.gameOver,",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field paused.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        },
+        "game_over": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        Call.stateSnapshot(player.con, state.wavetime, state.wave, state.enemies, state.isPaused(), state.gameOver,",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field game_over.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        },
+        "universe_seconds": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        universe.seconds(), tps, GlobalVars.rand.seed0, GlobalVars.rand.seed1, syncStream.toByteArray());",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field universe_seconds.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        },
+        "seed0": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        universe.seconds(), tps, GlobalVars.rand.seed0, GlobalVars.rand.seed1, syncStream.toByteArray());",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field seed0.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        },
+        "seed1": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        universe.seconds(), tps, GlobalVars.rand.seed0, GlobalVars.rand.seed1, syncStream.toByteArray());",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field seed1.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        },
+        "state_stream_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        universe.seconds(), tps, GlobalVars.rand.seed0, GlobalVars.rand.seed1, syncStream.toByteArray());",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field state_stream_size.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        },
+        "entities": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        for(Syncc entity : Groups.sync){",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field entities.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        },
+        "snapshots_sent": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        player.con.snapshotsSent++;",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field snapshots_sent.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerWriteEntitySnapshotProof",
+      "rule": "Source-backed NetServer.writeEntitySnapshot(Player) state."
+    },
+    "source_net_server_sync_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_sync_state",
+      "source_slice": "N2836",
+      "keys": {
+        "interval": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            int interval = Config.snapshotInterval.num();",
+          "rule": "Source-backed NetServer.sync() field interval.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_state"
+          ]
+        },
+        "players": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            Groups.player.each(p -> !p.isLocal(), player -> {",
+          "rule": "Source-backed NetServer.sync() field players.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_state"
+          ]
+        },
+        "now_millis": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                connection.syncTime = Time.millis();",
+          "rule": "Source-backed NetServer.sync() field now_millis.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_state"
+          ]
+        },
+        "block_sync_enabled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                writeBlockSnapshots();",
+          "rule": "Source-backed NetServer.sync() field block_sync_enabled.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_state"
+          ]
+        },
+        "block_sync_poll": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                writeBlockSnapshots();",
+          "rule": "Source-backed NetServer.sync() field block_sync_poll.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_state"
+          ]
+        },
+        "block_snapshot_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            }",
+          "rule": "Source-backed NetServer.sync() field block_snapshot_throws.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_state"
+          ]
+        },
+        "health_poll": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                healthSeq.clear();",
+          "rule": "Source-backed NetServer.sync() field health_poll.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_state"
+          ]
+        },
+        "build_health_changed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                healthSeq.clear();",
+          "rule": "Source-backed NetServer.sync() field build_health_changed.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_state"
+          ]
+        },
+        "plan_poll": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            }",
+          "rule": "Source-backed NetServer.sync() field plan_poll.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            if(Groups.player.size() > 0 && planPreviewSyncTime.poll()){",
+          "rule": "Source-backed NetServer.sync() field headless.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_state"
+          ]
+        },
+        "local_preview_plans": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                    player.previewPlansCurrent.clear();",
+          "rule": "Source-backed NetServer.sync() field local_preview_plans.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerSyncProof",
+      "rule": "Source-backed NetServer.sync() state."
+    },
+    "source_net_server_sync_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_sync_state",
+      "source_slice": "N2836",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                    writeEntitySnapshot(player);",
+          "rule": "Source-backed NetServer.sync() field ops.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_state"
+          ]
+        },
+        "players": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            Groups.player.each(p -> !p.isLocal(), player -> {",
+          "rule": "Source-backed NetServer.sync() field players.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_state"
+          ]
+        },
+        "block_sync_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                writeBlockSnapshots();",
+          "rule": "Source-backed NetServer.sync() field block_sync_checked.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_state"
+          ]
+        },
+        "block_poll_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                writeBlockSnapshots();",
+          "rule": "Source-backed NetServer.sync() field block_poll_checked.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_state"
+          ]
+        },
+        "health_poll_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                healthSeq.clear();",
+          "rule": "Source-backed NetServer.sync() field health_poll_checked.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_state"
+          ]
+        },
+        "plan_poll_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            }",
+          "rule": "Source-backed NetServer.sync() field plan_poll_checked.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_state"
+          ]
+        },
+        "build_health_cleared": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                }",
+          "rule": "Source-backed NetServer.sync() field build_health_cleared.",
+          "used_by": [
+            "SourceNetState.source_net_server_sync_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerSyncProof",
+      "rule": "Source-backed NetServer.sync() state."
+    },
+    "source_net_server_write_entity_snapshot_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_write_entity_snapshot_state",
+      "source_slice": "N2836",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            if(syncStream.size() > maxSnapshotSize){",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field ops.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        },
+        "tps": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        byte tps = (byte)Math.min(Core.graphics.getFramesPerSecond(), 255);",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field tps.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        },
+        "active_teams": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        int activeTeams = (byte)state.teams.present.count(t -> t.cores.size > 0);",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field active_teams.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        },
+        "hidden_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        hiddenIds.clear();",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field hidden_ids.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        },
+        "snapshots_sent": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        player.con.snapshotsSent++;",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field snapshots_sent.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        },
+        "sent": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        hiddenIds.clear();",
+          "rule": "Source-backed NetServer.writeEntitySnapshot(Player) field sent.",
+          "used_by": [
+            "SourceNetState.source_net_server_write_entity_snapshot_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerWriteEntitySnapshotProof",
+      "rule": "Source-backed NetServer.writeEntitySnapshot(Player) state."
     }
   },
   "version": 1
