@@ -1069,6 +1069,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2827 `C08PlanetFillProof` + `C08PlanetRenderSectorsProof` + `C08PlanetSetPlaneProof` + `C08UnitTypeApplyOutlineColorProof` + `C08UnitTypeApplyColorProof` — Linux GREEN 2026-12-17 (8 key each). First commit: e7929cb3.
 - [ ] N2828 `C08SchematicsGetBufferProof` + `C08MapObjectivesLookupRegionProof` + `C08ObjectiveBuildProof` + `C08FilterOptionSliderDisplayProof` + `C08FilterOptionSliderBuildProof` + `C08FilterOptionToggleBuildProof` — Linux GREEN 2026-12-17 (8 key each). First commit: 79087d84.
 - [ ] N2829 `C08GenerateFilterRandomizeProof` + `C08GenerateFilterNoiseOffsetProof` + `C08GenerateFilterNoiseInputProof` + `C08GenerateFilterNoiseInputOctavesProof` + `C08GenerateFilterNoiseXyProof` + `C08GenerateFilterRnoiseProof` — Linux GREEN 2026-12-17 (8 key each). First commit: d02e90e7.
+- [ ] N2830 `C08GenerateFilterRnoiseOctavesProof` + `C08GenerateFilterChanceProof` + `C08BasicGeneratorNoiseSclMagProof` + `C08BasicGeneratorNoiseOctavesSclProof` + `C08PlanetGeneratorGenerateSectorProof` + `C08WorldGeneratorPostGenerateProof` — Linux GREEN 2026-12-17 (8 key each). First commit: d514d01e.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

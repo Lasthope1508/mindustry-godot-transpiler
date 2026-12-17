@@ -337209,6 +337209,694 @@
         "test_reference_graph_and_actual_c08_generate_filter_rnoise"
       ],
       "runtime_proof": "/root/C08GenerateFilterRnoiseProof"
+    },
+    "source_generate_filter_rnoise_octaves_state_input.seed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_rnoise_octaves_state",
+      "godot_symbol": "source_generate_filter_rnoise_octaves_state_input.seed",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.rnoise(float, float, int, float, float, float)",
+      "java_expr": "        return Ridged.noise2d(seed + 1, (int)(x), (int)(y), octaves, falloff, 1f / scl) * mag;",
+      "rule": "Source-backed GenerateFilter.rnoise(float, float, int, float, float, float) input seed.",
+      "tests": [
+        "test_c08_generate_filter_rnoise_octaves_registration",
+        "test_all_c08_generate_filter_rnoise_octaves_input_evidence_is_exact",
+        "test_generate_filter_rnoise_octaves_state",
+        "test_reference_graph_and_actual_c08_generate_filter_rnoise_octaves"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterRnoiseOctavesProof"
+    },
+    "source_generate_filter_rnoise_octaves_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_rnoise_octaves_state",
+      "godot_symbol": "source_generate_filter_rnoise_octaves_state_input.x",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.rnoise(float, float, int, float, float, float)",
+      "java_expr": "    protected float rnoise(float x, float y, int octaves, float scl, float falloff, float mag){",
+      "rule": "Source-backed GenerateFilter.rnoise(float, float, int, float, float, float) input x.",
+      "tests": [
+        "test_c08_generate_filter_rnoise_octaves_registration",
+        "test_all_c08_generate_filter_rnoise_octaves_input_evidence_is_exact",
+        "test_generate_filter_rnoise_octaves_state",
+        "test_reference_graph_and_actual_c08_generate_filter_rnoise_octaves"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterRnoiseOctavesProof"
+    },
+    "source_generate_filter_rnoise_octaves_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_rnoise_octaves_state",
+      "godot_symbol": "source_generate_filter_rnoise_octaves_state_input.y",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.rnoise(float, float, int, float, float, float)",
+      "java_expr": "    protected float rnoise(float x, float y, int octaves, float scl, float falloff, float mag){",
+      "rule": "Source-backed GenerateFilter.rnoise(float, float, int, float, float, float) input y.",
+      "tests": [
+        "test_c08_generate_filter_rnoise_octaves_registration",
+        "test_all_c08_generate_filter_rnoise_octaves_input_evidence_is_exact",
+        "test_generate_filter_rnoise_octaves_state",
+        "test_reference_graph_and_actual_c08_generate_filter_rnoise_octaves"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterRnoiseOctavesProof"
+    },
+    "source_generate_filter_rnoise_octaves_state_input.octaves": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_rnoise_octaves_state",
+      "godot_symbol": "source_generate_filter_rnoise_octaves_state_input.octaves",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.rnoise(float, float, int, float, float, float)",
+      "java_expr": "    protected float rnoise(float x, float y, int octaves, float scl, float falloff, float mag){",
+      "rule": "Source-backed GenerateFilter.rnoise(float, float, int, float, float, float) input octaves.",
+      "tests": [
+        "test_c08_generate_filter_rnoise_octaves_registration",
+        "test_all_c08_generate_filter_rnoise_octaves_input_evidence_is_exact",
+        "test_generate_filter_rnoise_octaves_state",
+        "test_reference_graph_and_actual_c08_generate_filter_rnoise_octaves"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterRnoiseOctavesProof"
+    },
+    "source_generate_filter_rnoise_octaves_state_input.scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_rnoise_octaves_state",
+      "godot_symbol": "source_generate_filter_rnoise_octaves_state_input.scl",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.rnoise(float, float, int, float, float, float)",
+      "java_expr": "    protected float rnoise(float x, float y, int octaves, float scl, float falloff, float mag){",
+      "rule": "Source-backed GenerateFilter.rnoise(float, float, int, float, float, float) input scl.",
+      "tests": [
+        "test_c08_generate_filter_rnoise_octaves_registration",
+        "test_all_c08_generate_filter_rnoise_octaves_input_evidence_is_exact",
+        "test_generate_filter_rnoise_octaves_state",
+        "test_reference_graph_and_actual_c08_generate_filter_rnoise_octaves"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterRnoiseOctavesProof"
+    },
+    "source_generate_filter_rnoise_octaves_state_input.falloff": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_rnoise_octaves_state",
+      "godot_symbol": "source_generate_filter_rnoise_octaves_state_input.falloff",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.rnoise(float, float, int, float, float, float)",
+      "java_expr": "    protected float rnoise(float x, float y, int octaves, float scl, float falloff, float mag){",
+      "rule": "Source-backed GenerateFilter.rnoise(float, float, int, float, float, float) input falloff.",
+      "tests": [
+        "test_c08_generate_filter_rnoise_octaves_registration",
+        "test_all_c08_generate_filter_rnoise_octaves_input_evidence_is_exact",
+        "test_generate_filter_rnoise_octaves_state",
+        "test_reference_graph_and_actual_c08_generate_filter_rnoise_octaves"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterRnoiseOctavesProof"
+    },
+    "source_generate_filter_rnoise_octaves_state_input.mag": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_rnoise_octaves_state",
+      "godot_symbol": "source_generate_filter_rnoise_octaves_state_input.mag",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.rnoise(float, float, int, float, float, float)",
+      "java_expr": "    protected float rnoise(float x, float y, int octaves, float scl, float falloff, float mag){",
+      "rule": "Source-backed GenerateFilter.rnoise(float, float, int, float, float, float) input mag.",
+      "tests": [
+        "test_c08_generate_filter_rnoise_octaves_registration",
+        "test_all_c08_generate_filter_rnoise_octaves_input_evidence_is_exact",
+        "test_generate_filter_rnoise_octaves_state",
+        "test_reference_graph_and_actual_c08_generate_filter_rnoise_octaves"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterRnoiseOctavesProof"
+    },
+    "source_generate_filter_rnoise_octaves_state_input.noise_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_rnoise_octaves_state",
+      "godot_symbol": "source_generate_filter_rnoise_octaves_state_input.noise_value",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.rnoise(float, float, int, float, float, float)",
+      "java_expr": "        return Ridged.noise2d(seed + 1, (int)(x), (int)(y), octaves, falloff, 1f / scl) * mag;",
+      "rule": "Source-backed GenerateFilter.rnoise(float, float, int, float, float, float) input noise_value.",
+      "tests": [
+        "test_c08_generate_filter_rnoise_octaves_registration",
+        "test_all_c08_generate_filter_rnoise_octaves_input_evidence_is_exact",
+        "test_generate_filter_rnoise_octaves_state",
+        "test_reference_graph_and_actual_c08_generate_filter_rnoise_octaves"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterRnoiseOctavesProof"
+    },
+    "source_generate_filter_rnoise_octaves_state_result.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_rnoise_octaves_state",
+      "godot_symbol": "source_generate_filter_rnoise_octaves_state_result.value",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.rnoise(float, float, int, float, float, float)",
+      "java_expr": "        return Ridged.noise2d(seed + 1, (int)(x), (int)(y), octaves, falloff, 1f / scl) * mag;",
+      "rule": "Source-backed GenerateFilter.rnoise(float, float, int, float, float, float) output value.",
+      "tests": [
+        "test_c08_generate_filter_rnoise_octaves_registration",
+        "test_all_c08_generate_filter_rnoise_octaves_input_evidence_is_exact",
+        "test_generate_filter_rnoise_octaves_state",
+        "test_reference_graph_and_actual_c08_generate_filter_rnoise_octaves"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterRnoiseOctavesProof"
+    },
+    "source_generate_filter_rnoise_octaves_state_result.effective_seed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_rnoise_octaves_state",
+      "godot_symbol": "source_generate_filter_rnoise_octaves_state_result.effective_seed",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.rnoise(float, float, int, float, float, float)",
+      "java_expr": "        return Ridged.noise2d(seed + 1, (int)(x), (int)(y), octaves, falloff, 1f / scl) * mag;",
+      "rule": "Source-backed GenerateFilter.rnoise(float, float, int, float, float, float) output effective_seed.",
+      "tests": [
+        "test_c08_generate_filter_rnoise_octaves_registration",
+        "test_all_c08_generate_filter_rnoise_octaves_input_evidence_is_exact",
+        "test_generate_filter_rnoise_octaves_state",
+        "test_reference_graph_and_actual_c08_generate_filter_rnoise_octaves"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterRnoiseOctavesProof"
+    },
+    "source_generate_filter_rnoise_octaves_state_result.octaves": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_rnoise_octaves_state",
+      "godot_symbol": "source_generate_filter_rnoise_octaves_state_result.octaves",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.rnoise(float, float, int, float, float, float)",
+      "java_expr": "        return Ridged.noise2d(seed + 1, (int)(x), (int)(y), octaves, falloff, 1f / scl) * mag;",
+      "rule": "Source-backed GenerateFilter.rnoise(float, float, int, float, float, float) output octaves.",
+      "tests": [
+        "test_c08_generate_filter_rnoise_octaves_registration",
+        "test_all_c08_generate_filter_rnoise_octaves_input_evidence_is_exact",
+        "test_generate_filter_rnoise_octaves_state",
+        "test_reference_graph_and_actual_c08_generate_filter_rnoise_octaves"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterRnoiseOctavesProof"
+    },
+    "source_generate_filter_rnoise_octaves_state_result.falloff": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_rnoise_octaves_state",
+      "godot_symbol": "source_generate_filter_rnoise_octaves_state_result.falloff",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.rnoise(float, float, int, float, float, float)",
+      "java_expr": "        return Ridged.noise2d(seed + 1, (int)(x), (int)(y), octaves, falloff, 1f / scl) * mag;",
+      "rule": "Source-backed GenerateFilter.rnoise(float, float, int, float, float, float) output falloff.",
+      "tests": [
+        "test_c08_generate_filter_rnoise_octaves_registration",
+        "test_all_c08_generate_filter_rnoise_octaves_input_evidence_is_exact",
+        "test_generate_filter_rnoise_octaves_state",
+        "test_reference_graph_and_actual_c08_generate_filter_rnoise_octaves"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterRnoiseOctavesProof"
+    },
+    "source_generate_filter_rnoise_octaves_state_result.frequency": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_rnoise_octaves_state",
+      "godot_symbol": "source_generate_filter_rnoise_octaves_state_result.frequency",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.rnoise(float, float, int, float, float, float)",
+      "java_expr": "        return Ridged.noise2d(seed + 1, (int)(x), (int)(y), octaves, falloff, 1f / scl) * mag;",
+      "rule": "Source-backed GenerateFilter.rnoise(float, float, int, float, float, float) output frequency.",
+      "tests": [
+        "test_c08_generate_filter_rnoise_octaves_registration",
+        "test_all_c08_generate_filter_rnoise_octaves_input_evidence_is_exact",
+        "test_generate_filter_rnoise_octaves_state",
+        "test_reference_graph_and_actual_c08_generate_filter_rnoise_octaves"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterRnoiseOctavesProof"
+    },
+    "source_generate_filter_rnoise_octaves_state_result.sample_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_rnoise_octaves_state",
+      "godot_symbol": "source_generate_filter_rnoise_octaves_state_result.sample_x",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.rnoise(float, float, int, float, float, float)",
+      "java_expr": "        return Ridged.noise2d(seed + 1, (int)(x), (int)(y), octaves, falloff, 1f / scl) * mag;",
+      "rule": "Source-backed GenerateFilter.rnoise(float, float, int, float, float, float) output sample_x.",
+      "tests": [
+        "test_c08_generate_filter_rnoise_octaves_registration",
+        "test_all_c08_generate_filter_rnoise_octaves_input_evidence_is_exact",
+        "test_generate_filter_rnoise_octaves_state",
+        "test_reference_graph_and_actual_c08_generate_filter_rnoise_octaves"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterRnoiseOctavesProof"
+    },
+    "source_generate_filter_rnoise_octaves_state_result.sample_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_rnoise_octaves_state",
+      "godot_symbol": "source_generate_filter_rnoise_octaves_state_result.sample_y",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.rnoise(float, float, int, float, float, float)",
+      "java_expr": "        return Ridged.noise2d(seed + 1, (int)(x), (int)(y), octaves, falloff, 1f / scl) * mag;",
+      "rule": "Source-backed GenerateFilter.rnoise(float, float, int, float, float, float) output sample_y.",
+      "tests": [
+        "test_c08_generate_filter_rnoise_octaves_registration",
+        "test_all_c08_generate_filter_rnoise_octaves_input_evidence_is_exact",
+        "test_generate_filter_rnoise_octaves_state",
+        "test_reference_graph_and_actual_c08_generate_filter_rnoise_octaves"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterRnoiseOctavesProof"
+    },
+    "source_generate_filter_chance_state_input.seed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_chance_state",
+      "godot_symbol": "source_generate_filter_chance_state_input.seed",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.chance(int, int)",
+      "java_expr": "        return Mathf.randomSeed(Pack.longInt(x, y + seed));",
+      "rule": "Source-backed GenerateFilter.chance(int, int) input seed.",
+      "tests": [
+        "test_c08_generate_filter_chance_registration",
+        "test_all_c08_generate_filter_chance_input_evidence_is_exact",
+        "test_generate_filter_chance_state",
+        "test_reference_graph_and_actual_c08_generate_filter_chance"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterChanceProof"
+    },
+    "source_generate_filter_chance_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_chance_state",
+      "godot_symbol": "source_generate_filter_chance_state_input.x",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.chance(int, int)",
+      "java_expr": "    protected float chance(int x, int y){",
+      "rule": "Source-backed GenerateFilter.chance(int, int) input x.",
+      "tests": [
+        "test_c08_generate_filter_chance_registration",
+        "test_all_c08_generate_filter_chance_input_evidence_is_exact",
+        "test_generate_filter_chance_state",
+        "test_reference_graph_and_actual_c08_generate_filter_chance"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterChanceProof"
+    },
+    "source_generate_filter_chance_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_chance_state",
+      "godot_symbol": "source_generate_filter_chance_state_input.y",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.chance(int, int)",
+      "java_expr": "    protected float chance(int x, int y){",
+      "rule": "Source-backed GenerateFilter.chance(int, int) input y.",
+      "tests": [
+        "test_c08_generate_filter_chance_registration",
+        "test_all_c08_generate_filter_chance_input_evidence_is_exact",
+        "test_generate_filter_chance_state",
+        "test_reference_graph_and_actual_c08_generate_filter_chance"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterChanceProof"
+    },
+    "source_generate_filter_chance_state_input.random_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_chance_state",
+      "godot_symbol": "source_generate_filter_chance_state_input.random_value",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.chance(int, int)",
+      "java_expr": "        return Mathf.randomSeed(Pack.longInt(x, y + seed));",
+      "rule": "Source-backed GenerateFilter.chance(int, int) input random_value.",
+      "tests": [
+        "test_c08_generate_filter_chance_registration",
+        "test_all_c08_generate_filter_chance_input_evidence_is_exact",
+        "test_generate_filter_chance_state",
+        "test_reference_graph_and_actual_c08_generate_filter_chance"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterChanceProof"
+    },
+    "source_generate_filter_chance_state_result.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_chance_state",
+      "godot_symbol": "source_generate_filter_chance_state_result.value",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.chance(int, int)",
+      "java_expr": "        return Mathf.randomSeed(Pack.longInt(x, y + seed));",
+      "rule": "Source-backed GenerateFilter.chance(int, int) output value.",
+      "tests": [
+        "test_c08_generate_filter_chance_registration",
+        "test_all_c08_generate_filter_chance_input_evidence_is_exact",
+        "test_generate_filter_chance_state",
+        "test_reference_graph_and_actual_c08_generate_filter_chance"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterChanceProof"
+    },
+    "source_generate_filter_chance_state_result.packed_seed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_chance_state",
+      "godot_symbol": "source_generate_filter_chance_state_result.packed_seed",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.chance(int, int)",
+      "java_expr": "        return Mathf.randomSeed(Pack.longInt(x, y + seed));",
+      "rule": "Source-backed GenerateFilter.chance(int, int) output packed_seed.",
+      "tests": [
+        "test_c08_generate_filter_chance_registration",
+        "test_all_c08_generate_filter_chance_input_evidence_is_exact",
+        "test_generate_filter_chance_state",
+        "test_reference_graph_and_actual_c08_generate_filter_chance"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterChanceProof"
+    },
+    "source_generate_filter_chance_state_result.y_plus_seed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_chance_state",
+      "godot_symbol": "source_generate_filter_chance_state_result.y_plus_seed",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.chance(int, int)",
+      "java_expr": "        return Mathf.randomSeed(Pack.longInt(x, y + seed));",
+      "rule": "Source-backed GenerateFilter.chance(int, int) output y_plus_seed.",
+      "tests": [
+        "test_c08_generate_filter_chance_registration",
+        "test_all_c08_generate_filter_chance_input_evidence_is_exact",
+        "test_generate_filter_chance_state",
+        "test_reference_graph_and_actual_c08_generate_filter_chance"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterChanceProof"
+    },
+    "source_basic_generator_noise_scl_mag_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_noise_scl_mag_state",
+      "godot_symbol": "source_basic_generator_noise_scl_mag_state_input.x",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.noise(float, float, double, double)",
+      "java_expr": "    protected float noise(float x, float y, double scl, double mag){",
+      "rule": "Source-backed BasicGenerator.noise(float, float, double, double) input x.",
+      "tests": [
+        "test_c08_basic_generator_noise_scl_mag_registration",
+        "test_all_c08_basic_generator_noise_scl_mag_input_evidence_is_exact",
+        "test_basic_generator_noise_scl_mag_state",
+        "test_reference_graph_and_actual_c08_basic_generator_noise_scl_mag"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorNoiseSclMagProof"
+    },
+    "source_basic_generator_noise_scl_mag_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_noise_scl_mag_state",
+      "godot_symbol": "source_basic_generator_noise_scl_mag_state_input.y",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.noise(float, float, double, double)",
+      "java_expr": "    protected float noise(float x, float y, double scl, double mag){",
+      "rule": "Source-backed BasicGenerator.noise(float, float, double, double) input y.",
+      "tests": [
+        "test_c08_basic_generator_noise_scl_mag_registration",
+        "test_all_c08_basic_generator_noise_scl_mag_input_evidence_is_exact",
+        "test_basic_generator_noise_scl_mag_state",
+        "test_reference_graph_and_actual_c08_basic_generator_noise_scl_mag"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorNoiseSclMagProof"
+    },
+    "source_basic_generator_noise_scl_mag_state_input.scl": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_noise_scl_mag_state",
+      "godot_symbol": "source_basic_generator_noise_scl_mag_state_input.scl",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.noise(float, float, double, double)",
+      "java_expr": "    protected float noise(float x, float y, double scl, double mag){",
+      "rule": "Source-backed BasicGenerator.noise(float, float, double, double) input scl.",
+      "tests": [
+        "test_c08_basic_generator_noise_scl_mag_registration",
+        "test_all_c08_basic_generator_noise_scl_mag_input_evidence_is_exact",
+        "test_basic_generator_noise_scl_mag_state",
+        "test_reference_graph_and_actual_c08_basic_generator_noise_scl_mag"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorNoiseSclMagProof"
+    },
+    "source_basic_generator_noise_scl_mag_state_input.mag": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_noise_scl_mag_state",
+      "godot_symbol": "source_basic_generator_noise_scl_mag_state_input.mag",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.noise(float, float, double, double)",
+      "java_expr": "    protected float noise(float x, float y, double scl, double mag){",
+      "rule": "Source-backed BasicGenerator.noise(float, float, double, double) input mag.",
+      "tests": [
+        "test_c08_basic_generator_noise_scl_mag_registration",
+        "test_all_c08_basic_generator_noise_scl_mag_input_evidence_is_exact",
+        "test_basic_generator_noise_scl_mag_state",
+        "test_reference_graph_and_actual_c08_basic_generator_noise_scl_mag"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorNoiseSclMagProof"
+    },
+    "source_basic_generator_noise_scl_mag_state_input.delegate_result": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_noise_scl_mag_state",
+      "godot_symbol": "source_basic_generator_noise_scl_mag_state_input.delegate_result",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.noise(float, float, double, double)",
+      "java_expr": "        return noise(x, y, 1, 1, scl, mag);",
+      "rule": "Source-backed BasicGenerator.noise(float, float, double, double) input delegate_result.",
+      "tests": [
+        "test_c08_basic_generator_noise_scl_mag_registration",
+        "test_all_c08_basic_generator_noise_scl_mag_input_evidence_is_exact",
+        "test_basic_generator_noise_scl_mag_state",
+        "test_reference_graph_and_actual_c08_basic_generator_noise_scl_mag"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorNoiseSclMagProof"
+    },
+    "source_basic_generator_noise_scl_mag_state_result.value": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_noise_scl_mag_state",
+      "godot_symbol": "source_basic_generator_noise_scl_mag_state_result.value",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.noise(float, float, double, double)",
+      "java_expr": "        return noise(x, y, 1, 1, scl, mag);",
+      "rule": "Source-backed BasicGenerator.noise(float, float, double, double) output value.",
+      "tests": [
+        "test_c08_basic_generator_noise_scl_mag_registration",
+        "test_all_c08_basic_generator_noise_scl_mag_input_evidence_is_exact",
+        "test_basic_generator_noise_scl_mag_state",
+        "test_reference_graph_and_actual_c08_basic_generator_noise_scl_mag"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorNoiseSclMagProof"
+    },
+    "source_basic_generator_noise_scl_mag_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_noise_scl_mag_state",
+      "godot_symbol": "source_basic_generator_noise_scl_mag_state_result.ops",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.noise(float, float, double, double)",
+      "java_expr": "        return noise(x, y, 1, 1, scl, mag);",
+      "rule": "Source-backed BasicGenerator.noise(float, float, double, double) output ops.",
+      "tests": [
+        "test_c08_basic_generator_noise_scl_mag_registration",
+        "test_all_c08_basic_generator_noise_scl_mag_input_evidence_is_exact",
+        "test_basic_generator_noise_scl_mag_state",
+        "test_reference_graph_and_actual_c08_basic_generator_noise_scl_mag"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorNoiseSclMagProof"
+    },
+    "source_basic_generator_noise_octaves_scl_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_noise_octaves_scl_state",
+      "godot_symbol": "source_basic_generator_noise_octaves_scl_state_input.x",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.noise(float, float, double, double, double)",
+      "java_expr": "    protected float noise(float x, float y, double octaves, double falloff, double scl){",
+      "rule": "Source-backed BasicGenerator.noise(float, float, double, double, double) input x.",
+      "tests": [
+        "test_c08_basic_generator_noise_octaves_scl_registration",
+        "test_all_c08_basic_generator_noise_octaves_scl_input_evidence_is_exact",
+        "test_basic_generator_noise_octaves_scl_state",
+        "test_reference_graph_and_actual_c08_basic_generator_noise_octaves_scl"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorNoiseOctavesSclProof"
+    },
+    "source_basic_generator_noise_octaves_scl_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_noise_octaves_scl_state",
+      "godot_symbol": "source_basic_generator_noise_octaves_scl_state_input.y",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.noise(float, float, double, double, double)",
+      "java_expr": "    protected float noise(float x, float y, double octaves, double falloff, double scl){",
+      "rule": "Source-backed BasicGenerator.noise(float, float, double, double, double) input y.",
+      "tests": [
+        "test_c08_basic_generator_noise_octaves_scl_registration",
+        "test_all_c08_basic_generator_noise_octaves_scl_input_evidence_is_exact",
+        "test_basic_generator_noise_octaves_scl_state",
+        "test_reference_graph_and_actual_c08_basic_generator_noise_octaves_scl"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorNoiseOctavesSclProof"
+    },
+    "source_basic_generator_noise_octaves_scl_state_input.octaves": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_noise_octaves_scl_state",
+      "godot_symbol": "source_basic_generator_noise_octaves_scl_state_input.octaves",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.noise(float, float, double, double, double)",
+      "java_expr": "    protected float noise(float x, float y, double octaves, double falloff, double scl){",
+      "rule": "Source-backed BasicGenerator.noise(float, float, double, double, double) input octaves.",
+      "tests": [
+        "test_c08_basic_generator_noise_octaves_scl_registration",
+        "test_all_c08_basic_generator_noise_octaves_scl_input_evidence_is_exact",
+        "test_basic_generator_noise_octaves_scl_state",
+        "test_reference_graph_and_actual_c08_basic_generator_noise_octaves_scl"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorNoiseOctavesSclProof"
+    },
+    "source_basic_generator_noise_octaves_scl_state_input.falloff": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_noise_octaves_scl_state",
+      "godot_symbol": "source_basic_generator_noise_octaves_scl_state_input.falloff",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.noise(float, float, double, double, double)",
+      "java_expr": "    protected float noise(float x, float y, double octaves, double falloff, double scl){",
+      "rule": "Source-backed BasicGenerator.noise(float, float, double, double, double) input falloff.",
+      "tests": [
+        "test_c08_basic_generator_noise_octaves_scl_registration",
+        "test_all_c08_basic_generator_noise_octaves_scl_input_evidence_is_exact",
+        "test_basic_generator_noise_octaves_scl_state",
+        "test_reference_graph_and_actual_c08_basic_generator_noise_octaves_scl"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorNoiseOctavesSclProof"
+    },
+    "source_basic_generator_noise_octaves_scl_state_input.scl": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_noise_octaves_scl_state",
+      "godot_symbol": "source_basic_generator_noise_octaves_scl_state_input.scl",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.noise(float, float, double, double, double)",
+      "java_expr": "    protected float noise(float x, float y, double octaves, double falloff, double scl){",
+      "rule": "Source-backed BasicGenerator.noise(float, float, double, double, double) input scl.",
+      "tests": [
+        "test_c08_basic_generator_noise_octaves_scl_registration",
+        "test_all_c08_basic_generator_noise_octaves_scl_input_evidence_is_exact",
+        "test_basic_generator_noise_octaves_scl_state",
+        "test_reference_graph_and_actual_c08_basic_generator_noise_octaves_scl"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorNoiseOctavesSclProof"
+    },
+    "source_basic_generator_noise_octaves_scl_state_input.delegate_result": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_noise_octaves_scl_state",
+      "godot_symbol": "source_basic_generator_noise_octaves_scl_state_input.delegate_result",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.noise(float, float, double, double, double)",
+      "java_expr": "        return noise(x, y, octaves, falloff, scl, 1);",
+      "rule": "Source-backed BasicGenerator.noise(float, float, double, double, double) input delegate_result.",
+      "tests": [
+        "test_c08_basic_generator_noise_octaves_scl_registration",
+        "test_all_c08_basic_generator_noise_octaves_scl_input_evidence_is_exact",
+        "test_basic_generator_noise_octaves_scl_state",
+        "test_reference_graph_and_actual_c08_basic_generator_noise_octaves_scl"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorNoiseOctavesSclProof"
+    },
+    "source_basic_generator_noise_octaves_scl_state_result.value": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_noise_octaves_scl_state",
+      "godot_symbol": "source_basic_generator_noise_octaves_scl_state_result.value",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.noise(float, float, double, double, double)",
+      "java_expr": "        return noise(x, y, octaves, falloff, scl, 1);",
+      "rule": "Source-backed BasicGenerator.noise(float, float, double, double, double) output value.",
+      "tests": [
+        "test_c08_basic_generator_noise_octaves_scl_registration",
+        "test_all_c08_basic_generator_noise_octaves_scl_input_evidence_is_exact",
+        "test_basic_generator_noise_octaves_scl_state",
+        "test_reference_graph_and_actual_c08_basic_generator_noise_octaves_scl"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorNoiseOctavesSclProof"
+    },
+    "source_basic_generator_noise_octaves_scl_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_basic_generator_noise_octaves_scl_state",
+      "godot_symbol": "source_basic_generator_noise_octaves_scl_state_result.ops",
+      "java_source": "core/src/mindustry/maps/generators/BasicGenerator.java",
+      "java_method": "BasicGenerator.noise(float, float, double, double, double)",
+      "java_expr": "        return noise(x, y, octaves, falloff, scl, 1);",
+      "rule": "Source-backed BasicGenerator.noise(float, float, double, double, double) output ops.",
+      "tests": [
+        "test_c08_basic_generator_noise_octaves_scl_registration",
+        "test_all_c08_basic_generator_noise_octaves_scl_input_evidence_is_exact",
+        "test_basic_generator_noise_octaves_scl_state",
+        "test_reference_graph_and_actual_c08_basic_generator_noise_octaves_scl"
+      ],
+      "runtime_proof": "/root/C08BasicGeneratorNoiseOctavesSclProof"
+    },
+    "source_planet_generator_generate_sector_state_input.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_sector_state",
+      "godot_symbol": "source_planet_generator_generate_sector_state_input.sector",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generateSector(Sector)",
+      "java_expr": "    public void generateSector(Sector sector){",
+      "rule": "Source-backed PlanetGenerator.generateSector(Sector) input sector.",
+      "tests": [
+        "test_c08_planet_generator_generate_sector_registration",
+        "test_all_c08_planet_generator_generate_sector_input_evidence_is_exact",
+        "test_planet_generator_generate_sector_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateSectorProof"
+    },
+    "source_planet_generator_generate_sector_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_sector_state",
+      "godot_symbol": "source_planet_generator_generate_sector_state_result.ops",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generateSector(Sector)",
+      "java_expr": "    public void generateSector(Sector sector){",
+      "rule": "Source-backed PlanetGenerator.generateSector(Sector) output ops.",
+      "tests": [
+        "test_c08_planet_generator_generate_sector_registration",
+        "test_all_c08_planet_generator_generate_sector_input_evidence_is_exact",
+        "test_planet_generator_generate_sector_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateSectorProof"
+    },
+    "source_planet_generator_generate_sector_state_result.sector": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_planet_generator_generate_sector_state",
+      "godot_symbol": "source_planet_generator_generate_sector_state_result.sector",
+      "java_source": "core/src/mindustry/maps/generators/PlanetGenerator.java",
+      "java_method": "PlanetGenerator.generateSector(Sector)",
+      "java_expr": "    public void generateSector(Sector sector){",
+      "rule": "Source-backed PlanetGenerator.generateSector(Sector) output sector.",
+      "tests": [
+        "test_c08_planet_generator_generate_sector_registration",
+        "test_all_c08_planet_generator_generate_sector_input_evidence_is_exact",
+        "test_planet_generator_generate_sector_state",
+        "test_reference_graph_and_actual_c08_planet_generator_generate_sector"
+      ],
+      "runtime_proof": "/root/C08PlanetGeneratorGenerateSectorProof"
+    },
+    "source_world_generator_post_generate_state_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_world_generator_post_generate_state",
+      "godot_symbol": "source_world_generator_post_generate_state_input.tiles",
+      "java_source": "core/src/mindustry/maps/generators/WorldGenerator.java",
+      "java_method": "WorldGenerator.postGenerate(Tiles)",
+      "java_expr": "    default void postGenerate(Tiles tiles){}",
+      "rule": "Source-backed WorldGenerator.postGenerate(Tiles) input tiles.",
+      "tests": [
+        "test_c08_world_generator_post_generate_registration",
+        "test_all_c08_world_generator_post_generate_input_evidence_is_exact",
+        "test_world_generator_post_generate_state",
+        "test_reference_graph_and_actual_c08_world_generator_post_generate"
+      ],
+      "runtime_proof": "/root/C08WorldGeneratorPostGenerateProof"
+    },
+    "source_world_generator_post_generate_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_world_generator_post_generate_state",
+      "godot_symbol": "source_world_generator_post_generate_state_result.ops",
+      "java_source": "core/src/mindustry/maps/generators/WorldGenerator.java",
+      "java_method": "WorldGenerator.postGenerate(Tiles)",
+      "java_expr": "    default void postGenerate(Tiles tiles){}",
+      "rule": "Source-backed WorldGenerator.postGenerate(Tiles) output ops.",
+      "tests": [
+        "test_c08_world_generator_post_generate_registration",
+        "test_all_c08_world_generator_post_generate_input_evidence_is_exact",
+        "test_world_generator_post_generate_state",
+        "test_reference_graph_and_actual_c08_world_generator_post_generate"
+      ],
+      "runtime_proof": "/root/C08WorldGeneratorPostGenerateProof"
+    },
+    "source_world_generator_post_generate_state_result.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_world_generator_post_generate_state",
+      "godot_symbol": "source_world_generator_post_generate_state_result.tiles",
+      "java_source": "core/src/mindustry/maps/generators/WorldGenerator.java",
+      "java_method": "WorldGenerator.postGenerate(Tiles)",
+      "java_expr": "    default void postGenerate(Tiles tiles){}",
+      "rule": "Source-backed WorldGenerator.postGenerate(Tiles) output tiles.",
+      "tests": [
+        "test_c08_world_generator_post_generate_registration",
+        "test_all_c08_world_generator_post_generate_input_evidence_is_exact",
+        "test_world_generator_post_generate_state",
+        "test_reference_graph_and_actual_c08_world_generator_post_generate"
+      ],
+      "runtime_proof": "/root/C08WorldGeneratorPostGenerateProof"
     }
   },
   "version": 1

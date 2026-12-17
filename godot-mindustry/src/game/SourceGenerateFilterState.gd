@@ -1468,3 +1468,21 @@ static func source_generate_filter_noise_xy_state(seed: int, x: float, y: float,
 # toward zero via the Java (int) cast, and there is NO +10 offset.
 static func source_generate_filter_rnoise_state(seed: int, x: float, y: float, scl: float, mag: float, noise_value: float) -> Dictionary:
 	return {"value": _generate_filter_f32(noise_value * mag), "effective_seed": wrapi(seed + 1, -2147483648, 2147483648), "frequency": _generate_filter_f32(1.0 / scl), "sample_x": int(x), "sample_y": int(y)}
+
+
+# GenerateFilter.rnoise(float, float, int, float, float, float)
+# (GenerateFilter.java:128-130, N2830): Ridged value precomputed;
+# effective seed is seed + 1 (int32 wrap), octaves/falloff pass
+# through, coordinates truncate toward zero, NO +10 offset.
+static func source_generate_filter_rnoise_octaves_state(seed: int, x: float, y: float, octaves: int, scl: float, falloff: float, mag: float, noise_value: float) -> Dictionary:
+	return {"value": _generate_filter_f32(noise_value * mag), "effective_seed": wrapi(seed + 1, -2147483648, 2147483648), "octaves": octaves, "falloff": falloff, "frequency": _generate_filter_f32(1.0 / scl), "sample_x": int(x), "sample_y": int(y)}
+
+
+# GenerateFilter.chance(int, int) (GenerateFilter.java:132-134,
+# N2830): random value precomputed (arc Rand not ported); the
+# packed seed is Pack.longInt(x, y + seed) -- seed folds into y
+# only (int32 wrap), x sign-extends into the high 32 bits, the
+# wrapped y occupies the low 32 bits unsigned.
+static func source_generate_filter_chance_state(seed: int, x: int, y: int, random_value: float) -> Dictionary:
+	var y_plus_seed: int = wrapi(y + seed, -2147483648, 2147483648)
+	return {"value": _generate_filter_f32(random_value), "packed_seed": (x << 32) | (y_plus_seed & 4294967295), "y_plus_seed": y_plus_seed}

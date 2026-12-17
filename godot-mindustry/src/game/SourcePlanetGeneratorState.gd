@@ -1,6 +1,14 @@
 extends RefCounted
 class_name SourcePlanetGeneratorState
 
+# PlanetGenerator.generateSector(Sector) (N2830,
+# PlanetGenerator.java:30-32): empty base hook.
+# Sector identity passthrough (null included),
+# ops always a fresh empty Array. Before
+# onSectorCaptured (Java 34) in Java order.
+static func source_planet_generator_generate_sector_state(sector: Variant) -> Dictionary:
+	return {"ops": [], "sector": sector}
+
 # PlanetGenerator.onSectorCaptured(Sector) (N2767,
 # PlanetGenerator.java:34-36): empty base hook.
 # Sector identity passthrough (null included),
@@ -1184,6 +1192,22 @@ static func source_basic_generator_cells_full_state(width: int, height: int, blo
 		out_block.append(wall[i] if read[i] else air_block)
 	return {"block": out_block}
 
+# BasicGenerator.noise(float, float, double, double) (N2830,
+# BasicGenerator.java:321-323): delegate to the abstract
+# 6-arg noise with octaves and falloff both widened from the
+# int literal 1 to double 1.0; delegate result precomputed,
+# x/y stay float32, scl/mag stay double.
+static func source_basic_generator_noise_scl_mag_state(x: float, y: float, scl: float, mag: float, delegate_result: float) -> Dictionary:
+	return {"value": PackedFloat32Array([delegate_result])[0], "ops": [["noise", PackedFloat32Array([x])[0], PackedFloat32Array([y])[0], 1.0, 1.0, scl, mag]]}
+
+# BasicGenerator.noise(float, float, double, double, double)
+# (N2830, BasicGenerator.java:325-329): delegate to the
+# abstract 6-arg noise with mag widened from int literal 1
+# to double 1.0; fractional octaves pass through as double,
+# delegate result precomputed, x/y stay float32.
+static func source_basic_generator_noise_octaves_scl_state(x: float, y: float, octaves: float, falloff: float, scl: float, delegate_result: float) -> Dictionary:
+	return {"value": PackedFloat32Array([delegate_result])[0], "ops": [["noise", PackedFloat32Array([x])[0], PackedFloat32Array([y])[0], octaves, falloff, scl, 1.0]]}
+
 # BasicGenerator.pass(Intc2) (N2725, BasicGenerator.java:331-340):
 # callback-result tokens applied per tile in row-major
 # order; floor and overlay writes are unconditional, the
@@ -1562,3 +1586,11 @@ static func source_serpulo_planet_generator_post_generate_state(tiles: Variant, 
 			ops.append(["waves_generate", threat, sector_id, attack_mode, true, false])
 			spawns_set = true
 	return {"tiles": tiles, "ops": ops, "spawns_set": spawns_set}
+
+# WorldGenerator.postGenerate(Tiles) (N2830,
+# WorldGenerator.java:9): empty interface default;
+# tiles must not be modified here. Tiles identity
+# passthrough (null included), ops always a fresh
+# empty Array. Appended at end of file.
+static func source_world_generator_post_generate_state(tiles: Variant) -> Dictionary:
+	return {"ops": [], "tiles": tiles}
