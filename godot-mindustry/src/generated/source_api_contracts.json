@@ -153445,6 +153445,109 @@
       ],
       "runtime_proof": "/root/C08SerpuloGenerateProof",
       "rule": "Source-backed SerpuloPlanetGenerator.generate() state."
+    },
+    "SourcePlanetGeneratorState.source_erekir_generate_state": {
+      "status": "active",
+      "source_slice": "N2835",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "source_method": "ErekirPlanetGenerator.generate()",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_erekir_generate_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_erekir_generate_state_input.height"
+        },
+        {
+          "name": "temp",
+          "type": "float",
+          "schema": "source_erekir_generate_state_input.temp"
+        },
+        {
+          "name": "hot_tiles",
+          "type": "Array",
+          "schema": "source_erekir_generate_state_input.hot_tiles"
+        },
+        {
+          "name": "regolith_tiles",
+          "type": "Array",
+          "schema": "source_erekir_generate_state_input.regolith_tiles"
+        },
+        {
+          "name": "angle",
+          "type": "float",
+          "schema": "source_erekir_generate_state_input.angle"
+        },
+        {
+          "name": "ark_tiles",
+          "type": "Array",
+          "schema": "source_erekir_generate_state_input.ark_tiles"
+        },
+        {
+          "name": "detail_tiles",
+          "type": "Array",
+          "schema": "source_erekir_generate_state_input.detail_tiles"
+        },
+        {
+          "name": "ore_tiles",
+          "type": "Array",
+          "schema": "source_erekir_generate_state_input.ore_tiles"
+        },
+        {
+          "name": "vent_tiles",
+          "type": "Array",
+          "schema": "source_erekir_generate_state_input.vent_tiles"
+        },
+        {
+          "name": "min_vents",
+          "type": "int",
+          "schema": "source_erekir_generate_state_input.min_vents"
+        },
+        {
+          "name": "retry_rounds",
+          "type": "Array",
+          "schema": "source_erekir_generate_state_input.retry_rounds"
+        },
+        {
+          "name": "default_env",
+          "type": "int",
+          "schema": "source_erekir_generate_state_input.default_env"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "hot_pass",
+        "hot_results",
+        "regolith_results",
+        "length",
+        "trns",
+        "spawn",
+        "end",
+        "maxd",
+        "ark_results",
+        "detail_results",
+        "ore_results",
+        "vent_count",
+        "iterations",
+        "retry_results",
+        "env",
+        "place_range_check",
+        "waves",
+        "hide_spawns",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() state."
     }
   },
   "policy": {

@@ -341865,6 +341865,518 @@
         "test_reference_graph_and_actual_c08_serpulo_generate"
       ],
       "runtime_proof": "/root/C08SerpuloGenerateProof"
+    },
+    "source_erekir_generate_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_input.width",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "        float length = width/2.6f;",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field width.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_input.height",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "        spawnX = (int)(trns.x + width/2f), spawnY = (int)(trns.y + height/2f),",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field height.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_input.temp": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_input.temp",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "        float temp = rawTemp(sector.tile.v);",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field temp.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_input.hot_tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_input.hot_tiles",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "                    float noise = noise(x + 782, y, 7, 0.8f, 280f, 1f);",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field hot_tiles.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_input.regolith_tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_input.regolith_tiles",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "            if(floor == Blocks.regolith && noise(x, y, 3, 0.4f, 13f, 1f) > 0.59f){",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field regolith_tiles.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_input.angle": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_input.angle",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "        Vec2 trns = Tmp.v1.trns(rand.random(360f), length);",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field angle.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_input.ark_tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_input.ark_tiles",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "            float noise = noise(x + 300, y - x*1.6f + 100, 4, 0.8f, liqScl, 1f);",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field ark_tiles.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_input.detail_tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_input.detail_tiles",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "            if(noise(x, y + 600 + x, 5, 0.86f, 60f, 1f) < 0.41f && floor == Blocks.rhyolite){",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field detail_tiles.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_input.ore_tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_input.ore_tiles",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "                    if(block == Blocks.carbonWall && noise(x + 78, y, 4, 0.7f, 33f, 1f) > 0.52f){",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field ore_tiles.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_input.vent_tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_input.vent_tiles",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "            if((floor == Blocks.rhyolite || floor == Blocks.roughRhyolite) && rand.chance(0.002)){",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field vent_tiles.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_input.min_vents": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_input.min_vents",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "        int minVents = rand.random(6, 9);",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field min_vents.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_input.retry_rounds": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_input.retry_rounds",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "        while(ventCount < minVents && iterations++ < maxIterations){",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field retry_rounds.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_input.default_env": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_input.default_env",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "        state.rules.placeRangeCheck = true;",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field default_env.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_result.hot_pass": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_result.hot_pass",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "        if(temp > 0.7){",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field hot_pass.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_result.hot_results": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_result.hot_results",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "                            floor = Blocks.slag;",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field hot_results.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_result.regolith_results": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_result.regolith_results",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "                block = Blocks.regolithWall;",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field regolith_results.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_result.length": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_result.length",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "        float length = width/2.6f;",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field length.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_result.trns": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_result.trns",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "        Vec2 trns = Tmp.v1.trns(rand.random(360f), length);",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field trns.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_result.spawn": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_result.spawn",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "        erase(spawnX, spawnY, 15);",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field spawn.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_result.end": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_result.end",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "        erase(endX, endY, 15);",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field end.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_result.maxd": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_result.maxd",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "        float maxd = Mathf.dst(width/2f, height/2f);",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field maxd.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_result.ark_results": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_result.ark_results",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "                floor = Blocks.arkyciteFloor;",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field ark_results.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_result.detail_results": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_result.detail_results",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "                floor = Blocks.roughRhyolite;",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field detail_results.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_result.ore_results": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_result.ore_results",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "                        block = Blocks.graphiticWall;",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field ore_results.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_result.vent_count": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_result.vent_count",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "                ventCount ++;",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field vent_count.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_result.iterations": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_result.iterations",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "        int iterations = 0;",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field iterations.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_result.retry_results": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_result.retry_results",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "                    ventCount ++;",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field retry_results.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_result.env": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_result.env",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "        state.rules.placeRangeCheck = true;",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field env.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_result.place_range_check": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_result.place_range_check",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "        state.rules.placeRangeCheck = true;",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field place_range_check.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_result.waves": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_result.waves",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "        Schematics.placeLaunchLoadout(spawnX, spawnY);",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field waves.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_result.hide_spawns": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_result.hide_spawns",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "        Schematics.placeLaunchLoadout(spawnX, spawnY);",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field hide_spawns.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
+    },
+    "source_erekir_generate_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "godot_symbol": "source_erekir_generate_state_result.ops",
+      "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+      "java_method": "ErekirPlanetGenerator.generate()",
+      "java_expr": "        median(3, 0.6, Blocks.slag);",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() field ops.",
+      "tests": [
+        "test_c08_erekir_generate_registration",
+        "test_all_c08_erekir_generate_input_evidence_is_exact",
+        "test_erekir_generate_state",
+        "test_reference_graph_and_actual_c08_erekir_generate"
+      ],
+      "runtime_proof": "/root/C08ErekirGenerateProof"
     }
   },
   "version": 1

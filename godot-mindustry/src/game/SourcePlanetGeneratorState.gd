@@ -509,6 +509,187 @@ static func source_erekir_planet_generator_gen_tile_state(seed: int, position: V
 		floor = "carbon-stone"
 	return {"floor": floor, "block": tile_block, "chance_checked": chance_checked, "ops": ops}
 
+# ErekirPlanetGenerator.generate (N2835,
+# ErekirPlanetGenerator.java:124-433, SLOT-C7
+# part 2): noise/chance-value descriptor;
+# noise/Rand values precomputed, tile passes
+# as descriptor results, ops in Java order.
+static func source_erekir_generate_state(width: int, height: int, temp: float, hot_tiles: Array, regolith_tiles: Array, angle: float, ark_tiles: Array, detail_tiles: Array, ore_tiles: Array, vent_tiles: Array, min_vents: int, retry_rounds: Array, default_env: int) -> Dictionary:
+	var ops: Array = []
+	var hot_pass: bool = temp > 0.7
+	var hot_results: Array = []
+	if hot_pass:
+		ops.append(["hot_pass"])
+		for tile in hot_tiles:
+			var floor: String = tile.get("floor")
+			var ore: String = tile.get("ore")
+			var evaluated: bool = floor != "red-ice"
+			if evaluated:
+				var noise: float = tile.get("noise")
+				if noise > 0.62:
+					floor = "slag" if noise > 0.635 else "yellow-stone"
+					ore = "air"
+				if noise > 0.55 and floor == "beryllic-stone":
+					floor = "yellow-stone"
+			hot_results.append({"floor": floor, "ore": ore, "noise_evaluated": evaluated})
+	ops.append(["cells", 4])
+	ops.append(["regolith_pass"])
+	var regolith_results: Array = []
+	for tile in regolith_tiles:
+		var block: String = tile.get("block")
+		var evaluated: bool = tile.get("floor") == "regolith"
+		if evaluated and tile.get("noise") > 0.59:
+			block = "regolith-wall"
+		regolith_results.append({"block": block, "noise_evaluated": evaluated})
+	var length: float = PackedFloat32Array([float(width) / 2.6])[0]
+	var rad: float = deg_to_rad(angle)
+	var trns: Array = [PackedFloat32Array([cos(rad) * length])[0], PackedFloat32Array([sin(rad) * length])[0]]
+	var spawn: Array = [int(trns[0] + float(width) / 2.0), int(trns[1] + float(height) / 2.0)]
+	var end: Array = [int(-trns[0] + float(width) / 2.0), int(-trns[1] + float(height) / 2.0)]
+	var maxd: float = PackedFloat32Array([sqrt(pow(float(width) / 2.0, 2.0) + pow(float(height) / 2.0, 2.0))])[0]
+	ops.append(["erase", spawn[0], spawn[1], 15])
+	ops.append(["brush_pathfind", spawn.duplicate(), end.duplicate(), 9, maxd])
+	ops.append(["erase", end[0], end[1], 15])
+	ops.append(["ark_pass"])
+	var ark_results: Array = []
+	for tile in ark_tiles:
+		var floor: String = tile.get("floor")
+		var band_evaluated: bool = floor == "beryllic-stone"
+		var liq_evaluated: bool = false
+		if band_evaluated:
+			if absf(PackedFloat32Array([tile.get("band_noise") - 0.5])[0]) < 0.09:
+				floor = "arkyic-stone"
+			if not tile.get("near_wall"):
+				liq_evaluated = true
+				if tile.get("liq_noise") > 0.64:
+					floor = "arkycite-floor"
+		ark_results.append({"floor": floor, "band_evaluated": band_evaluated, "liq_evaluated": liq_evaluated})
+	ops.append(["median", 2, 0.6, "arkycite-floor"])
+	ops.append(["blend", "arkycite-floor", "arkyic-stone", 4])
+	ops.append(["blend", "slag", "yellow-stone-plates", 4])
+	ops.append(["distort", 10.0, 12.0])
+	ops.append(["distort", 5.0, 7.0])
+	ops.append(["median", 2, 0.6, "arkycite-floor"])
+	ops.append(["median", 3, 0.6, "slag"])
+	ops.append(["detail_pass"])
+	var detail_results: Array = []
+	for tile in detail_tiles:
+		var floor: String = tile.get("floor")
+		var block: String = tile.get("block")
+		if tile.get("rough_noise") < 0.41 and floor == "rhyolite":
+			floor = "rough-rhyolite"
+		var within_radius: float = PackedFloat32Array([30.0 + tile.get("slag_noise")])[0]
+		if floor == "slag" and tile.get("dist_to_spawn") < within_radius:
+			floor = "yellow-stone-plates"
+		if (floor == "arkycite-floor" or floor == "arkyic-stone") and tile.get("block_static"):
+			block = "arkyic-wall"
+		if tile.get("darkness_max") > 0.0:
+			block = tile.get("floor_wall")
+			if block == "air":
+				block = "yellow-stone-wall"
+		if floor == "yellow-stone-plates" and tile.get("yellow_noise") > 0.44:
+			floor = "yellow-stone"
+		if floor == "red-stone" and tile.get("red_noise") > 0.63:
+			floor = "dense-red-stone"
+		detail_results.append({"floor": floor, "block": block, "within_radius": within_radius})
+	ops.append(["inverse_flood_fill", spawn.duplicate()])
+	ops.append(["blend", "red-stone-wall", "dense-red-stone", 4])
+	ops.append(["erase", end[0], end[1], 6])
+	ops.append(["spawn_overlay", end.duplicate()])
+	ops.append(["ore_pass"])
+	var ore_results: Array = []
+	for tile in ore_tiles:
+		var floor: String = tile.get("floor")
+		var block: String = tile.get("block")
+		var ore: String = tile.get("ore")
+		if block != "air":
+			if tile.get("near_air"):
+				if block == "carbon-wall" and tile.get("graphitic_noise") > 0.52:
+					block = "graphitic-wall"
+				elif block != "carbon-wall" and tile.get("beryllium_noise") > 0.665:
+					ore = "wall-ore-beryllium"
+		elif not tile.get("near_wall"):
+			if tile.get("tungsten_noise") > 0.76:
+				ore = "ore-tungsten"
+			if tile.get("crystal_thorium_noise") < 0.27 and floor == "crystalline-stone":
+				ore = "ore-crystal-thorium"
+		if tile.get("crystal_floor_noise") < 0.44 and floor == "crystalline-stone":
+			floor = "crystal-floor"
+		var cluster_checked: bool = block == "air" and (floor == "crystalline-stone" or floor == "crystal-floor")
+		if cluster_checked and tile.get("cluster_chance") and tile.get("near_wall") and not tile.get("near_cluster") and not tile.get("near_vibrant"):
+			block = "vibrant-crystal-cluster" if floor == "crystal-floor" else "crystal-cluster"
+			ore = "air"
+		var orbs_checked: bool = block == "arkyic-wall"
+		if orbs_checked and tile.get("orbs_chance") and tile.get("near_air") and not tile.get("near_orbs"):
+			block = "crystal-orbs"
+			ore = "air"
+		var blocks_checked: bool = block == "regolith-wall"
+		if blocks_checked and tile.get("blocks_chance") and tile.get("near_air") and not tile.get("near_blocks"):
+			block = "crystal-blocks"
+			ore = "air"
+		ore_results.append({"floor": floor, "block": block, "ore": ore, "cluster_chance_checked": cluster_checked, "orbs_chance_checked": orbs_checked, "blocks_chance_checked": blocks_checked})
+	ops.append(["remove_props_pass"])
+	ops.append(["trim_dark"])
+	var vent_count: int = 0
+	for tile in vent_tiles:
+		var floor: String = tile.get("floor")
+		if (floor == "rhyolite" or floor == "rough-rhyolite") and tile.get("chance") and tile.get("neighbors_ok"):
+			vent_count += 1
+	ops.append(["vents", min_vents, vent_count])
+	var iterations: int = 0
+	var retry_results: Array = []
+	var round_index: int = 0
+	while vent_count < min_vents and round_index < retry_rounds.size():
+		var entered: bool = iterations < 5
+		iterations += 1
+		if not entered:
+			break
+		for tile in retry_rounds[round_index]:
+			var result: Dictionary = {"placed": false, "chance_factor": PackedFloat32Array([0.00018 * float(1 + iterations)])[0]}
+			if tile.get("chance") and not tile.get("within_spawn"):
+				var tile_floor: String = tile.get("floor")
+				if tile_floor != "crystalline-stone" and tile_floor != "crystal-floor" and tile.get("neighbors_ok"):
+					var floor: String = "rhyolite"
+					var second_floor: String = "rhyolite-crater"
+					var vent: String = "rhyolite-vent"
+					var x_dir: int = 1
+					if tile_floor == "beryllic-stone" or tile_floor == "arkyic-stone":
+						floor = "arkyic-stone"
+						second_floor = "arkyic-stone"
+						vent = "arkyic-vent"
+					elif tile_floor == "yellow-stone" or tile_floor == "yellow-stone-plates" or tile_floor == "regolith":
+						floor = "yellow-stone"
+						second_floor = "yellow-stone-plates"
+						vent = "yellow-stone-vent"
+					elif tile_floor == "red-stone" or tile_floor == "dense-red-stone":
+						floor = "dense-red-stone"
+						second_floor = "dense-red-stone"
+						vent = "red-stone-vent"
+						x_dir = -1
+					elif tile_floor == "carbon-stone":
+						floor = "carbon-stone"
+						second_floor = "carbon-stone"
+						vent = "carbon-vent"
+					vent_count += 1
+					var crad: int = tile.get("crad")
+					var crad2: int = crad * crad
+					var rcy: float = PackedFloat32Array([float(tile.get("cy")) + float(tile.get("cx")) * 0.9])[0]
+					var included: bool = float(tile.get("cx") * tile.get("cx")) + rcy * rcy <= float(crad2) - tile.get("circle_noise")
+					var dest_floor: String = tile.get("dest_floor")
+					var dest_block: String = tile.get("dest_block")
+					if included and tile.get("dest_steam") == 0.0 and dest_floor != "rough-rhyolite" and dest_floor != "arkycite-floor" and dest_floor != "slag":
+						dest_floor = second_floor if tile.get("chance_second") else floor
+						if tile.get("dest_static"):
+							dest_block = tile.get("dest_wall")
+					result = {"placed": true, "chance_factor": result.get("chance_factor"), "floor": floor, "second_floor": second_floor, "vent": vent, "x_dir": x_dir, "crad": crad, "crad2": crad2, "circle_included": included, "dest_floor": dest_floor, "dest_block": dest_block}
+			retry_results.append(result)
+		round_index += 1
+	ops.append(["retry_vents", iterations, vent_count])
+	ops.append(["overlay_cleanup"])
+	ops.append(["decoration", 0.017])
+	ops.append(["place_launch_loadout", spawn.duplicate()])
+	return {"hot_pass": hot_pass, "hot_results": hot_results, "regolith_results": regolith_results, "length": length, "trns": trns, "spawn": spawn, "end": end, "maxd": maxd, "ark_results": ark_results, "detail_results": detail_results, "ore_results": ore_results, "vent_count": vent_count, "iterations": iterations, "retry_results": retry_results, "env": default_env, "place_range_check": true, "waves": false, "hide_spawns": false, "ops": ops}
+
 # SerpuloPlanetGenerator.rawHeight (N2805,
 # SerpuloPlanetGenerator.java:67-69): noise
 # descriptor, pow curve 2.3, water offset

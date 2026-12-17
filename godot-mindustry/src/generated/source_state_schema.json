@@ -386672,6 +386672,344 @@
       },
       "runtime_proof": "/root/C08SerpuloGenerateProof",
       "rule": "Source-backed SerpuloPlanetGenerator.generate() state."
+    },
+    "source_erekir_generate_state_input": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "source_slice": "N2835",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        float length = width/2.6f;",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field width.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        spawnX = (int)(trns.x + width/2f), spawnY = (int)(trns.y + height/2f),",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field height.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "temp": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        float temp = rawTemp(sector.tile.v);",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field temp.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "hot_tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "                    float noise = noise(x + 782, y, 7, 0.8f, 280f, 1f);",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field hot_tiles.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "regolith_tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "            if(floor == Blocks.regolith && noise(x, y, 3, 0.4f, 13f, 1f) > 0.59f){",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field regolith_tiles.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "angle": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        Vec2 trns = Tmp.v1.trns(rand.random(360f), length);",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field angle.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "ark_tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "            float noise = noise(x + 300, y - x*1.6f + 100, 4, 0.8f, liqScl, 1f);",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field ark_tiles.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "detail_tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "            if(noise(x, y + 600 + x, 5, 0.86f, 60f, 1f) < 0.41f && floor == Blocks.rhyolite){",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field detail_tiles.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "ore_tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "                    if(block == Blocks.carbonWall && noise(x + 78, y, 4, 0.7f, 33f, 1f) > 0.52f){",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field ore_tiles.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "vent_tiles": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "            if((floor == Blocks.rhyolite || floor == Blocks.roughRhyolite) && rand.chance(0.002)){",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field vent_tiles.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "min_vents": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        int minVents = rand.random(6, 9);",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field min_vents.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "retry_rounds": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        while(ventCount < minVents && iterations++ < maxIterations){",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field retry_rounds.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "default_env": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        state.rules.placeRangeCheck = true;",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field default_env.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirGenerateProof",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() state."
+    },
+    "source_erekir_generate_state_result": {
+      "status": "active",
+      "owner": "SourcePlanetGeneratorState.source_erekir_generate_state",
+      "source_slice": "N2835",
+      "keys": {
+        "hot_pass": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        if(temp > 0.7){",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field hot_pass.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "hot_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "                            floor = Blocks.slag;",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field hot_results.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "regolith_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "                block = Blocks.regolithWall;",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field regolith_results.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "length": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        float length = width/2.6f;",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field length.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "trns": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        Vec2 trns = Tmp.v1.trns(rand.random(360f), length);",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field trns.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "spawn": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        erase(spawnX, spawnY, 15);",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field spawn.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "end": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        erase(endX, endY, 15);",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field end.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "maxd": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        float maxd = Mathf.dst(width/2f, height/2f);",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field maxd.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "ark_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "                floor = Blocks.arkyciteFloor;",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field ark_results.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "detail_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "                floor = Blocks.roughRhyolite;",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field detail_results.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "ore_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "                        block = Blocks.graphiticWall;",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field ore_results.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "vent_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "                ventCount ++;",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field vent_count.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "iterations": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        int iterations = 0;",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field iterations.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "retry_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "                    ventCount ++;",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field retry_results.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "env": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        state.rules.placeRangeCheck = true;",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field env.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "place_range_check": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        state.rules.placeRangeCheck = true;",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field place_range_check.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "waves": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        Schematics.placeLaunchLoadout(spawnX, spawnY);",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field waves.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "hide_spawns": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        Schematics.placeLaunchLoadout(spawnX, spawnY);",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field hide_spawns.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/planet/ErekirPlanetGenerator.java",
+          "java_expr": "        median(3, 0.6, Blocks.slag);",
+          "rule": "Source-backed ErekirPlanetGenerator.generate() field ops.",
+          "used_by": [
+            "SourcePlanetGeneratorState.source_erekir_generate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirGenerateProof",
+      "rule": "Source-backed ErekirPlanetGenerator.generate() state."
     }
   },
   "version": 1
