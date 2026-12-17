@@ -1418,3 +1418,53 @@ static func source_filter_option_toggle_build_state(name: String, getter_value: 
 	ops.append(["check_set_checked", getter_value])
 	ops.append(["check_changed", "changed"])
 	return {"ops": ops, "getter_evaluations": 1}
+
+
+# GenerateFilter.randomize() (GenerateFilter.java:92-94, N2829):
+# noise/chance-value descriptor; the random value is precomputed
+# (arc Rand is not ported). Mathf.random(int) is nextInt(range + 1),
+# so the bound 999999999 is itself reachable.
+static func source_generate_filter_randomize_state(random_value: int) -> Dictionary:
+	return {"seed": random_value, "random_bound": 999999999}
+
+
+static func _generate_filter_f32(value: float) -> float:
+	return PackedFloat32Array([value])[0]
+
+
+# GenerateFilter.noise(int, GenerateInput, float, float)
+# (GenerateFilter.java:108-110, N2829): Simplex value precomputed;
+# descriptor pins effective seed (seedOffset + seed, int32 wrap),
+# fixed 1 octave / 0 persistence, frequency 1/scl float32, and the
+# +10 sample offset on both input coordinates.
+static func source_generate_filter_noise_offset_state(seed: int, seed_offset: int, in_x: int, in_y: int, scl: float, mag: float, noise_value: float) -> Dictionary:
+	return {"value": _generate_filter_f32(noise_value * mag), "effective_seed": wrapi(seed_offset + seed, -2147483648, 2147483648), "octaves": 1.0, "persistence": 0.0, "frequency": _generate_filter_f32(1.0 / scl), "sample_x": in_x + 10, "sample_y": in_y + 10}
+
+
+# GenerateFilter.noise(GenerateInput, float, float)
+# (GenerateFilter.java:112-114, N2829): same descriptor with the
+# plain seed, fixed 1 octave / 0 persistence, +10 sample offset.
+static func source_generate_filter_noise_input_state(seed: int, in_x: int, in_y: int, scl: float, mag: float, noise_value: float) -> Dictionary:
+	return {"value": _generate_filter_f32(noise_value * mag), "effective_seed": seed, "octaves": 1.0, "persistence": 0.0, "frequency": _generate_filter_f32(1.0 / scl), "sample_x": in_x + 10, "sample_y": in_y + 10}
+
+
+# GenerateFilter.noise(GenerateInput, float, float, float, float)
+# (GenerateFilter.java:116-118, N2829): octaves/persistence pass
+# through as floats (fractional octaves kept), +10 sample offset.
+static func source_generate_filter_noise_input_octaves_state(seed: int, in_x: int, in_y: int, scl: float, mag: float, octaves: float, persistence: float, noise_value: float) -> Dictionary:
+	return {"value": _generate_filter_f32(noise_value * mag), "effective_seed": seed, "octaves": octaves, "persistence": persistence, "frequency": _generate_filter_f32(1.0 / scl), "sample_x": in_x + 10, "sample_y": in_y + 10}
+
+
+# GenerateFilter.noise(float, float, float, float, float, float)
+# (GenerateFilter.java:120-122, N2829): float coordinates keep
+# their fraction through the +10 sample offset.
+static func source_generate_filter_noise_xy_state(seed: int, x: float, y: float, scl: float, mag: float, octaves: float, persistence: float, noise_value: float) -> Dictionary:
+	return {"value": _generate_filter_f32(noise_value * mag), "effective_seed": seed, "octaves": octaves, "persistence": persistence, "frequency": _generate_filter_f32(1.0 / scl), "sample_x": _generate_filter_f32(x + 10.0), "sample_y": _generate_filter_f32(y + 10.0)}
+
+
+# GenerateFilter.rnoise(float, float, float, float)
+# (GenerateFilter.java:124-126, N2829): Ridged value precomputed;
+# effective seed is seed + 1 (int32 wrap), coordinates truncate
+# toward zero via the Java (int) cast, and there is NO +10 offset.
+static func source_generate_filter_rnoise_state(seed: int, x: float, y: float, scl: float, mag: float, noise_value: float) -> Dictionary:
+	return {"value": _generate_filter_f32(noise_value * mag), "effective_seed": wrapi(seed + 1, -2147483648, 2147483648), "frequency": _generate_filter_f32(1.0 / scl), "sample_x": int(x), "sample_y": int(y)}

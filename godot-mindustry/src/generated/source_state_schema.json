@@ -382655,6 +382655,744 @@
       },
       "runtime_proof": "/root/C08FilterOptionToggleBuildProof",
       "rule": "Source-backed FilterOption.ToggleOption.build(Table) state."
+    },
+    "source_generate_filter_randomize_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_randomize_state",
+      "source_slice": "N2829",
+      "keys": {
+        "random_value": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        seed = Mathf.random(999999999);",
+          "rule": "Source-backed GenerateFilter.randomize() input random_value.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_randomize_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterRandomizeProof",
+      "rule": "Source-backed GenerateFilter.randomize() state."
+    },
+    "source_generate_filter_randomize_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_randomize_state",
+      "source_slice": "N2829",
+      "keys": {
+        "seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        seed = Mathf.random(999999999);",
+          "rule": "Source-backed GenerateFilter.randomize() output seed.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_randomize_state"
+          ]
+        },
+        "random_bound": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        seed = Mathf.random(999999999);",
+          "rule": "Source-backed GenerateFilter.randomize() output random_bound.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_randomize_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterRandomizeProof",
+      "rule": "Source-backed GenerateFilter.randomize() state."
+    },
+    "source_generate_filter_noise_offset_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_noise_offset_state",
+      "source_slice": "N2829",
+      "keys": {
+        "seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seedOffset + seed, 1f, 0f, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(int, GenerateInput, float, float) input seed.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_offset_state"
+          ]
+        },
+        "seed_offset": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    protected float noise(int seedOffset, GenerateInput in, float scl, float mag){",
+          "rule": "Source-backed GenerateFilter.noise(int, GenerateInput, float, float) input seed_offset.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_offset_state"
+          ]
+        },
+        "in_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seedOffset + seed, 1f, 0f, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(int, GenerateInput, float, float) input in_x.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_offset_state"
+          ]
+        },
+        "in_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seedOffset + seed, 1f, 0f, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(int, GenerateInput, float, float) input in_y.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_offset_state"
+          ]
+        },
+        "scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    protected float noise(int seedOffset, GenerateInput in, float scl, float mag){",
+          "rule": "Source-backed GenerateFilter.noise(int, GenerateInput, float, float) input scl.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_offset_state"
+          ]
+        },
+        "mag": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    protected float noise(int seedOffset, GenerateInput in, float scl, float mag){",
+          "rule": "Source-backed GenerateFilter.noise(int, GenerateInput, float, float) input mag.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_offset_state"
+          ]
+        },
+        "noise_value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seedOffset + seed, 1f, 0f, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(int, GenerateInput, float, float) input noise_value.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_offset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterNoiseOffsetProof",
+      "rule": "Source-backed GenerateFilter.noise(int, GenerateInput, float, float) state."
+    },
+    "source_generate_filter_noise_offset_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_noise_offset_state",
+      "source_slice": "N2829",
+      "keys": {
+        "value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seedOffset + seed, 1f, 0f, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(int, GenerateInput, float, float) output value.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_offset_state"
+          ]
+        },
+        "effective_seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seedOffset + seed, 1f, 0f, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(int, GenerateInput, float, float) output effective_seed.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_offset_state"
+          ]
+        },
+        "frequency": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seedOffset + seed, 1f, 0f, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(int, GenerateInput, float, float) output frequency.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_offset_state"
+          ]
+        },
+        "sample_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seedOffset + seed, 1f, 0f, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(int, GenerateInput, float, float) output sample_x.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_offset_state"
+          ]
+        },
+        "sample_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seedOffset + seed, 1f, 0f, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(int, GenerateInput, float, float) output sample_y.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_offset_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterNoiseOffsetProof",
+      "rule": "Source-backed GenerateFilter.noise(int, GenerateInput, float, float) state."
+    },
+    "source_generate_filter_noise_input_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_noise_input_state",
+      "source_slice": "N2829",
+      "keys": {
+        "seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, 1f, 0f, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float) input seed.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_state"
+          ]
+        },
+        "in_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, 1f, 0f, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float) input in_x.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_state"
+          ]
+        },
+        "in_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, 1f, 0f, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float) input in_y.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_state"
+          ]
+        },
+        "scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    protected float noise(GenerateInput in, float scl, float mag){",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float) input scl.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_state"
+          ]
+        },
+        "mag": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    protected float noise(GenerateInput in, float scl, float mag){",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float) input mag.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_state"
+          ]
+        },
+        "noise_value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, 1f, 0f, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float) input noise_value.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterNoiseInputProof",
+      "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float) state."
+    },
+    "source_generate_filter_noise_input_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_noise_input_state",
+      "source_slice": "N2829",
+      "keys": {
+        "value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, 1f, 0f, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float) output value.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_state"
+          ]
+        },
+        "effective_seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, 1f, 0f, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float) output effective_seed.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_state"
+          ]
+        },
+        "frequency": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, 1f, 0f, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float) output frequency.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_state"
+          ]
+        },
+        "sample_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, 1f, 0f, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float) output sample_x.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_state"
+          ]
+        },
+        "sample_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, 1f, 0f, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float) output sample_y.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterNoiseInputProof",
+      "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float) state."
+    },
+    "source_generate_filter_noise_input_octaves_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_noise_input_octaves_state",
+      "source_slice": "N2829",
+      "keys": {
+        "seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, octaves, persistence, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float, float, float) input seed.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_octaves_state"
+          ]
+        },
+        "in_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, octaves, persistence, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float, float, float) input in_x.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_octaves_state"
+          ]
+        },
+        "in_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, octaves, persistence, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float, float, float) input in_y.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_octaves_state"
+          ]
+        },
+        "scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    protected float noise(GenerateInput in, float scl, float mag, float octaves, float persistence){",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float, float, float) input scl.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_octaves_state"
+          ]
+        },
+        "mag": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    protected float noise(GenerateInput in, float scl, float mag, float octaves, float persistence){",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float, float, float) input mag.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_octaves_state"
+          ]
+        },
+        "octaves": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    protected float noise(GenerateInput in, float scl, float mag, float octaves, float persistence){",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float, float, float) input octaves.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_octaves_state"
+          ]
+        },
+        "persistence": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    protected float noise(GenerateInput in, float scl, float mag, float octaves, float persistence){",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float, float, float) input persistence.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_octaves_state"
+          ]
+        },
+        "noise_value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, octaves, persistence, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float, float, float) input noise_value.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_octaves_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterNoiseInputOctavesProof",
+      "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float, float, float) state."
+    },
+    "source_generate_filter_noise_input_octaves_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_noise_input_octaves_state",
+      "source_slice": "N2829",
+      "keys": {
+        "value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, octaves, persistence, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float, float, float) output value.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_octaves_state"
+          ]
+        },
+        "effective_seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, octaves, persistence, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float, float, float) output effective_seed.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_octaves_state"
+          ]
+        },
+        "frequency": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, octaves, persistence, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float, float, float) output frequency.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_octaves_state"
+          ]
+        },
+        "sample_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, octaves, persistence, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float, float, float) output sample_x.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_octaves_state"
+          ]
+        },
+        "sample_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, octaves, persistence, 1f / scl, in.x + 10, in.y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float, float, float) output sample_y.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_input_octaves_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterNoiseInputOctavesProof",
+      "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float, float, float) state."
+    },
+    "source_generate_filter_noise_xy_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_noise_xy_state",
+      "source_slice": "N2829",
+      "keys": {
+        "seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, octaves, persistence, 1f / scl, x + 10, y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(float, float, float, float, float, float) input seed.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_xy_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    protected float noise(float x, float y, float scl, float mag, float octaves, float persistence){",
+          "rule": "Source-backed GenerateFilter.noise(float, float, float, float, float, float) input x.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_xy_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    protected float noise(float x, float y, float scl, float mag, float octaves, float persistence){",
+          "rule": "Source-backed GenerateFilter.noise(float, float, float, float, float, float) input y.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_xy_state"
+          ]
+        },
+        "scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    protected float noise(float x, float y, float scl, float mag, float octaves, float persistence){",
+          "rule": "Source-backed GenerateFilter.noise(float, float, float, float, float, float) input scl.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_xy_state"
+          ]
+        },
+        "mag": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    protected float noise(float x, float y, float scl, float mag, float octaves, float persistence){",
+          "rule": "Source-backed GenerateFilter.noise(float, float, float, float, float, float) input mag.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_xy_state"
+          ]
+        },
+        "octaves": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    protected float noise(float x, float y, float scl, float mag, float octaves, float persistence){",
+          "rule": "Source-backed GenerateFilter.noise(float, float, float, float, float, float) input octaves.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_xy_state"
+          ]
+        },
+        "persistence": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    protected float noise(float x, float y, float scl, float mag, float octaves, float persistence){",
+          "rule": "Source-backed GenerateFilter.noise(float, float, float, float, float, float) input persistence.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_xy_state"
+          ]
+        },
+        "noise_value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, octaves, persistence, 1f / scl, x + 10, y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(float, float, float, float, float, float) input noise_value.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_xy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterNoiseXyProof",
+      "rule": "Source-backed GenerateFilter.noise(float, float, float, float, float, float) state."
+    },
+    "source_generate_filter_noise_xy_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_noise_xy_state",
+      "source_slice": "N2829",
+      "keys": {
+        "value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, octaves, persistence, 1f / scl, x + 10, y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(float, float, float, float, float, float) output value.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_xy_state"
+          ]
+        },
+        "effective_seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, octaves, persistence, 1f / scl, x + 10, y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(float, float, float, float, float, float) output effective_seed.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_xy_state"
+          ]
+        },
+        "frequency": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, octaves, persistence, 1f / scl, x + 10, y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(float, float, float, float, float, float) output frequency.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_xy_state"
+          ]
+        },
+        "sample_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, octaves, persistence, 1f / scl, x + 10, y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(float, float, float, float, float, float) output sample_x.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_xy_state"
+          ]
+        },
+        "sample_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Simplex.noise2d(seed, octaves, persistence, 1f / scl, x + 10, y + 10) * mag;",
+          "rule": "Source-backed GenerateFilter.noise(float, float, float, float, float, float) output sample_y.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_noise_xy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterNoiseXyProof",
+      "rule": "Source-backed GenerateFilter.noise(float, float, float, float, float, float) state."
+    },
+    "source_generate_filter_rnoise_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_rnoise_state",
+      "source_slice": "N2829",
+      "keys": {
+        "seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Ridged.noise2d(seed + 1, (int)(x), (int)(y), 1f / scl) * mag;",
+          "rule": "Source-backed GenerateFilter.rnoise(float, float, float, float) input seed.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_rnoise_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    protected float rnoise(float x, float y, float scl, float mag){",
+          "rule": "Source-backed GenerateFilter.rnoise(float, float, float, float) input x.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_rnoise_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    protected float rnoise(float x, float y, float scl, float mag){",
+          "rule": "Source-backed GenerateFilter.rnoise(float, float, float, float) input y.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_rnoise_state"
+          ]
+        },
+        "scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    protected float rnoise(float x, float y, float scl, float mag){",
+          "rule": "Source-backed GenerateFilter.rnoise(float, float, float, float) input scl.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_rnoise_state"
+          ]
+        },
+        "mag": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    protected float rnoise(float x, float y, float scl, float mag){",
+          "rule": "Source-backed GenerateFilter.rnoise(float, float, float, float) input mag.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_rnoise_state"
+          ]
+        },
+        "noise_value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Ridged.noise2d(seed + 1, (int)(x), (int)(y), 1f / scl) * mag;",
+          "rule": "Source-backed GenerateFilter.rnoise(float, float, float, float) input noise_value.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_rnoise_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterRnoiseProof",
+      "rule": "Source-backed GenerateFilter.rnoise(float, float, float, float) state."
+    },
+    "source_generate_filter_rnoise_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_rnoise_state",
+      "source_slice": "N2829",
+      "keys": {
+        "value": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Ridged.noise2d(seed + 1, (int)(x), (int)(y), 1f / scl) * mag;",
+          "rule": "Source-backed GenerateFilter.rnoise(float, float, float, float) output value.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_rnoise_state"
+          ]
+        },
+        "effective_seed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Ridged.noise2d(seed + 1, (int)(x), (int)(y), 1f / scl) * mag;",
+          "rule": "Source-backed GenerateFilter.rnoise(float, float, float, float) output effective_seed.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_rnoise_state"
+          ]
+        },
+        "frequency": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Ridged.noise2d(seed + 1, (int)(x), (int)(y), 1f / scl) * mag;",
+          "rule": "Source-backed GenerateFilter.rnoise(float, float, float, float) output frequency.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_rnoise_state"
+          ]
+        },
+        "sample_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Ridged.noise2d(seed + 1, (int)(x), (int)(y), 1f / scl) * mag;",
+          "rule": "Source-backed GenerateFilter.rnoise(float, float, float, float) output sample_x.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_rnoise_state"
+          ]
+        },
+        "sample_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        return Ridged.noise2d(seed + 1, (int)(x), (int)(y), 1f / scl) * mag;",
+          "rule": "Source-backed GenerateFilter.rnoise(float, float, float, float) output sample_y.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_rnoise_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterRnoiseProof",
+      "rule": "Source-backed GenerateFilter.rnoise(float, float, float, float) state."
     }
   },
   "version": 1

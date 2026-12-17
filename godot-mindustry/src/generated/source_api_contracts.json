@@ -151783,6 +151783,327 @@
       ],
       "runtime_proof": "/root/C08FilterOptionToggleBuildProof",
       "rule": "Source-backed FilterOption.ToggleOption.build(Table) state."
+    },
+    "SourceGenerateFilterState.source_generate_filter_randomize_state": {
+      "status": "active",
+      "source_slice": "N2829",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "source_method": "GenerateFilter.randomize()",
+      "params": [
+        {
+          "name": "random_value",
+          "type": "int",
+          "schema": "source_generate_filter_randomize_state_input.random_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "seed",
+        "random_bound"
+      ],
+      "tests": [
+        "test_c08_generate_filter_randomize_registration",
+        "test_all_c08_generate_filter_randomize_input_evidence_is_exact",
+        "test_generate_filter_randomize_state",
+        "test_reference_graph_and_actual_c08_generate_filter_randomize"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterRandomizeProof",
+      "rule": "Source-backed GenerateFilter.randomize() state."
+    },
+    "SourceGenerateFilterState.source_generate_filter_noise_offset_state": {
+      "status": "active",
+      "source_slice": "N2829",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "source_method": "GenerateFilter.noise(int, GenerateInput, float, float)",
+      "params": [
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_generate_filter_noise_offset_state_input.seed"
+        },
+        {
+          "name": "seed_offset",
+          "type": "int",
+          "schema": "source_generate_filter_noise_offset_state_input.seed_offset"
+        },
+        {
+          "name": "in_x",
+          "type": "int",
+          "schema": "source_generate_filter_noise_offset_state_input.in_x"
+        },
+        {
+          "name": "in_y",
+          "type": "int",
+          "schema": "source_generate_filter_noise_offset_state_input.in_y"
+        },
+        {
+          "name": "scl",
+          "type": "float",
+          "schema": "source_generate_filter_noise_offset_state_input.scl"
+        },
+        {
+          "name": "mag",
+          "type": "float",
+          "schema": "source_generate_filter_noise_offset_state_input.mag"
+        },
+        {
+          "name": "noise_value",
+          "type": "float",
+          "schema": "source_generate_filter_noise_offset_state_input.noise_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "value",
+        "effective_seed",
+        "frequency",
+        "sample_x",
+        "sample_y"
+      ],
+      "tests": [
+        "test_c08_generate_filter_noise_offset_registration",
+        "test_all_c08_generate_filter_noise_offset_input_evidence_is_exact",
+        "test_generate_filter_noise_offset_state",
+        "test_reference_graph_and_actual_c08_generate_filter_noise_offset"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterNoiseOffsetProof",
+      "rule": "Source-backed GenerateFilter.noise(int, GenerateInput, float, float) state."
+    },
+    "SourceGenerateFilterState.source_generate_filter_noise_input_state": {
+      "status": "active",
+      "source_slice": "N2829",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "source_method": "GenerateFilter.noise(GenerateInput, float, float)",
+      "params": [
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_generate_filter_noise_input_state_input.seed"
+        },
+        {
+          "name": "in_x",
+          "type": "int",
+          "schema": "source_generate_filter_noise_input_state_input.in_x"
+        },
+        {
+          "name": "in_y",
+          "type": "int",
+          "schema": "source_generate_filter_noise_input_state_input.in_y"
+        },
+        {
+          "name": "scl",
+          "type": "float",
+          "schema": "source_generate_filter_noise_input_state_input.scl"
+        },
+        {
+          "name": "mag",
+          "type": "float",
+          "schema": "source_generate_filter_noise_input_state_input.mag"
+        },
+        {
+          "name": "noise_value",
+          "type": "float",
+          "schema": "source_generate_filter_noise_input_state_input.noise_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "value",
+        "effective_seed",
+        "frequency",
+        "sample_x",
+        "sample_y"
+      ],
+      "tests": [
+        "test_c08_generate_filter_noise_input_registration",
+        "test_all_c08_generate_filter_noise_input_input_evidence_is_exact",
+        "test_generate_filter_noise_input_state",
+        "test_reference_graph_and_actual_c08_generate_filter_noise_input"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterNoiseInputProof",
+      "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float) state."
+    },
+    "SourceGenerateFilterState.source_generate_filter_noise_input_octaves_state": {
+      "status": "active",
+      "source_slice": "N2829",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "source_method": "GenerateFilter.noise(GenerateInput, float, float, float, float)",
+      "params": [
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_generate_filter_noise_input_octaves_state_input.seed"
+        },
+        {
+          "name": "in_x",
+          "type": "int",
+          "schema": "source_generate_filter_noise_input_octaves_state_input.in_x"
+        },
+        {
+          "name": "in_y",
+          "type": "int",
+          "schema": "source_generate_filter_noise_input_octaves_state_input.in_y"
+        },
+        {
+          "name": "scl",
+          "type": "float",
+          "schema": "source_generate_filter_noise_input_octaves_state_input.scl"
+        },
+        {
+          "name": "mag",
+          "type": "float",
+          "schema": "source_generate_filter_noise_input_octaves_state_input.mag"
+        },
+        {
+          "name": "octaves",
+          "type": "float",
+          "schema": "source_generate_filter_noise_input_octaves_state_input.octaves"
+        },
+        {
+          "name": "persistence",
+          "type": "float",
+          "schema": "source_generate_filter_noise_input_octaves_state_input.persistence"
+        },
+        {
+          "name": "noise_value",
+          "type": "float",
+          "schema": "source_generate_filter_noise_input_octaves_state_input.noise_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "value",
+        "effective_seed",
+        "frequency",
+        "sample_x",
+        "sample_y"
+      ],
+      "tests": [
+        "test_c08_generate_filter_noise_input_octaves_registration",
+        "test_all_c08_generate_filter_noise_input_octaves_input_evidence_is_exact",
+        "test_generate_filter_noise_input_octaves_state",
+        "test_reference_graph_and_actual_c08_generate_filter_noise_input_octaves"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterNoiseInputOctavesProof",
+      "rule": "Source-backed GenerateFilter.noise(GenerateInput, float, float, float, float) state."
+    },
+    "SourceGenerateFilterState.source_generate_filter_noise_xy_state": {
+      "status": "active",
+      "source_slice": "N2829",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "source_method": "GenerateFilter.noise(float, float, float, float, float, float)",
+      "params": [
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_generate_filter_noise_xy_state_input.seed"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_generate_filter_noise_xy_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_generate_filter_noise_xy_state_input.y"
+        },
+        {
+          "name": "scl",
+          "type": "float",
+          "schema": "source_generate_filter_noise_xy_state_input.scl"
+        },
+        {
+          "name": "mag",
+          "type": "float",
+          "schema": "source_generate_filter_noise_xy_state_input.mag"
+        },
+        {
+          "name": "octaves",
+          "type": "float",
+          "schema": "source_generate_filter_noise_xy_state_input.octaves"
+        },
+        {
+          "name": "persistence",
+          "type": "float",
+          "schema": "source_generate_filter_noise_xy_state_input.persistence"
+        },
+        {
+          "name": "noise_value",
+          "type": "float",
+          "schema": "source_generate_filter_noise_xy_state_input.noise_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "value",
+        "effective_seed",
+        "frequency",
+        "sample_x",
+        "sample_y"
+      ],
+      "tests": [
+        "test_c08_generate_filter_noise_xy_registration",
+        "test_all_c08_generate_filter_noise_xy_input_evidence_is_exact",
+        "test_generate_filter_noise_xy_state",
+        "test_reference_graph_and_actual_c08_generate_filter_noise_xy"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterNoiseXyProof",
+      "rule": "Source-backed GenerateFilter.noise(float, float, float, float, float, float) state."
+    },
+    "SourceGenerateFilterState.source_generate_filter_rnoise_state": {
+      "status": "active",
+      "source_slice": "N2829",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "source_method": "GenerateFilter.rnoise(float, float, float, float)",
+      "params": [
+        {
+          "name": "seed",
+          "type": "int",
+          "schema": "source_generate_filter_rnoise_state_input.seed"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_generate_filter_rnoise_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_generate_filter_rnoise_state_input.y"
+        },
+        {
+          "name": "scl",
+          "type": "float",
+          "schema": "source_generate_filter_rnoise_state_input.scl"
+        },
+        {
+          "name": "mag",
+          "type": "float",
+          "schema": "source_generate_filter_rnoise_state_input.mag"
+        },
+        {
+          "name": "noise_value",
+          "type": "float",
+          "schema": "source_generate_filter_rnoise_state_input.noise_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "value",
+        "effective_seed",
+        "frequency",
+        "sample_x",
+        "sample_y"
+      ],
+      "tests": [
+        "test_c08_generate_filter_rnoise_registration",
+        "test_all_c08_generate_filter_rnoise_input_evidence_is_exact",
+        "test_generate_filter_rnoise_state",
+        "test_reference_graph_and_actual_c08_generate_filter_rnoise"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterRnoiseProof",
+      "rule": "Source-backed GenerateFilter.rnoise(float, float, float, float) state."
     }
   },
   "policy": {
