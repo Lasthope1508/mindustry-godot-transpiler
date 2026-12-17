@@ -183,6 +183,160 @@ static func source_net_server_init_state(mods: Array) -> Dictionary:
 	return {"ops": ops, "registered": mods.duplicate()}
 
 
+# NetServer.registerCommands (N2837,
+# NetServer.java:335-513): entity descriptor.
+# Six commands register in Java order with the
+# cooldown map created before votekick; the
+# optional invocation runs the matching handler
+# over descriptor players, with filter/format
+# callee results precomputed in context.
+static func _net_server_parse_int(s: String) -> int:
+	var text := s
+	var negative := false
+	if text.begins_with("-") or text.begins_with("+"):
+		negative = text.begins_with("-")
+		text = text.substr(1)
+	if text.is_empty():
+		return -2147483648
+	for i in text.length():
+		var c := text.unicode_at(i)
+		if c < 48 or c > 57:
+			return -2147483648
+	var value := text.to_int()
+	if negative:
+		return -value if value <= 2147483648 else -2147483648
+	return value if value <= 2147483647 else -2147483648
+
+
+static func source_net_server_register_commands_state(command: String, args: Array, player: Dictionary, players: Array, commands: Array, context: Dictionary) -> Dictionary:
+	var registrations: Array = [["help", "[page]", "Lists all commands."], ["t", "<message...>", "Send a message only to your teammates."], ["a", "<message...>", "Send a message only to admins."], ["votekick", "[player] [reason...]", "Vote to kick a player with a valid reason."], ["vote", "<y/n/c>", "Vote to kick the current player. Admins can cancel the voting with 'c'."], ["sync", "", "Re-synchronize world state."]]
+	var ops: Array = []
+	for i in registrations.size():
+		if i == 3:
+			ops.append(["create_cooldowns"])
+		ops.append(["register", registrations[i][0], registrations[i][1], registrations[i][2]])
+	var currently_kicking: Variant = context.get("currently_kicking")
+	var last_sync_time: int = context.get("last_sync_time", 0)
+	var handled := command in ["help", "t", "a", "votekick", "vote", "sync"]
+	if command == "help":
+		if args.size() > 0 and _net_server_parse_int(str(args[0])) == -2147483648:
+			ops.append(["send_message", player.get("name"), "[scarlet]'page' must be a number."])
+		else:
+			var per_page := 6
+			var page: int = _net_server_parse_int(str(args[0])) if args.size() > 0 else 1
+			var pages := int(ceil(float(commands.size()) / float(per_page)))
+			page -= 1
+			if page >= pages or page < 0:
+				ops.append(["send_message", player.get("name"), "[scarlet]'page' must be a number between[orange] 1[] and[orange] " + str(pages) + "[scarlet]."])
+			else:
+				var result := "[orange]-- Commands Page[lightgray] " + str(page + 1) + "[gray]/[lightgray]" + str(pages) + "[orange] --\n\n"
+				for i in range(per_page * page, mini(per_page * (page + 1), commands.size())):
+					var cmd: Dictionary = commands[i]
+					result += "[orange] /" + str(cmd.get("text")) + "[white] " + str(cmd.get("param_text")) + "[lightgray] - " + str(cmd.get("description")) + "\n"
+				ops.append(["send_message", player.get("name"), result])
+	elif command == "t":
+		ops.append(["filter_message", player.get("name"), args[0]])
+		var message: Variant = context.get("filtered_message")
+		if message != null:
+			var raw := "[#" + str(context.get("team_color")) + "]<T> " + str(context.get("formatted"))
+			for other in players:
+				if other.get("team") == player.get("team"):
+					ops.append(["send_message_from", other.get("name"), raw, player.get("name"), message])
+	elif command == "a":
+		if not player.get("admin", false):
+			ops.append(["send_message", player.get("name"), "[scarlet]You must be an admin to use this command."])
+		else:
+			var raw := "[#" + str(context.get("admin_chat_color")) + "]<A> " + str(context.get("formatted"))
+			for other in players:
+				if other.get("admin", false):
+					ops.append(["send_message_from", other.get("name"), raw, player.get("name"), args[0]])
+	elif command == "votekick":
+		if not context.get("enable_votekick", false):
+			ops.append(["send_message", player.get("name"), "[scarlet]Vote-kick is disabled on this server."])
+		elif players.size() < 3:
+			ops.append(["send_message", player.get("name"), "[scarlet]At least 3 players are needed to start a votekick."])
+		elif player.get("is_local", false):
+			ops.append(["send_message", player.get("name"), "[scarlet]Just kick them yourself if you're the host."])
+		elif currently_kicking != null:
+			ops.append(["send_message", player.get("name"), "[scarlet]A vote is already in progress."])
+		elif args.is_empty():
+			var builder := "[orange]Players to kick: \n"
+			for other in players:
+				if not other.get("admin", false) and other.get("con_present", false) and other.get("name") != player.get("name"):
+					builder += "[lightgray] " + str(other.get("name")) + "[accent] (#" + str(other.get("id")) + ")\n"
+			ops.append(["send_message", player.get("name"), builder])
+		elif args.size() == 1:
+			ops.append(["send_message", player.get("name"), "[orange]You need a valid reason to kick the player. Add a reason after the player name."])
+		else:
+			var found: Variant = null
+			var arg0 := str(args[0])
+			if arg0.length() > 1 and arg0.begins_with("#") and _net_server_parse_int(arg0.substr(1)) != -2147483648:
+				var wanted := _net_server_parse_int(arg0.substr(1))
+				for other in players:
+					if other.get("id") == wanted:
+						found = other
+						break
+			else:
+				for other in players:
+					if str(other.get("name")).to_lower() == arg0.to_lower():
+						found = other
+						break
+			if found == null:
+				ops.append(["send_message", player.get("name"), "[scarlet]No player [orange]'" + arg0 + "'[scarlet] found."])
+			elif found.get("name") == player.get("name"):
+				ops.append(["send_message", player.get("name"), "[scarlet]You can't vote to kick yourself."])
+			elif found.get("admin", false):
+				ops.append(["send_message", player.get("name"), "[scarlet]Did you really expect to be able to kick an admin?"])
+			elif found.get("is_local", false):
+				ops.append(["send_message", player.get("name"), "[scarlet]Local players cannot be kicked."])
+			elif found.get("team") != player.get("team"):
+				ops.append(["send_message", player.get("name"), "[scarlet]Only players on your team can be kicked."])
+			elif not context.get("cooldown_ready", true):
+				ops.append(["send_message", player.get("name"), "[scarlet]You must wait " + str(int(context.get("vote_cooldown", 300)) / 60) + " minutes between votekicks."])
+			else:
+				currently_kicking = {"target": found.get("name")}
+				ops.append(["vote_session_vote", found.get("name"), player.get("name"), 1])
+				ops.append(["broadcast", "[lightgray]Reason:[orange] " + str(args[1]) + "[lightgray]."])
+				ops.append(["cooldown_reset", player.get("uuid")])
+	elif command == "vote":
+		if currently_kicking == null:
+			ops.append(["send_message", player.get("name"), "[scarlet]Nobody is being voted on."])
+		elif player.get("admin", false) and str(args[0]).to_lower() == "c":
+			ops.append(["broadcast", "[lightgray]Vote canceled by admin[orange] " + str(player.get("name")) + "[lightgray]."])
+			ops.append(["task_cancel"])
+			currently_kicking = null
+		elif player.get("is_local", false):
+			ops.append(["send_message", player.get("name"), "[scarlet]Local players can't vote. Kick the player yourself instead."])
+		else:
+			var lowered := str(args[0]).to_lower()
+			var sign := 0
+			if lowered == "y" or lowered == "yes":
+				sign = 1
+			elif lowered == "n" or lowered == "no":
+				sign = -1
+			var voted: Dictionary = currently_kicking.get("voted", {})
+			if int(voted.get(player.get("uuid"), 2)) == sign or int(voted.get(player.get("last_ip"), 2)) == sign:
+				ops.append(["send_message", player.get("name"), "[scarlet]You've already voted " + lowered + ". Sit down."])
+			elif currently_kicking.get("target") == player.get("name"):
+				ops.append(["send_message", player.get("name"), "[scarlet]You can't vote on your own trial."])
+			elif currently_kicking.get("target_team") != player.get("team"):
+				ops.append(["send_message", player.get("name"), "[scarlet]You can't vote for other teams."])
+			elif sign == 0:
+				ops.append(["send_message", player.get("name"), "[scarlet]Vote either 'y' (yes) or 'n' (no)."])
+			else:
+				ops.append(["vote_session_vote", currently_kicking.get("target"), player.get("name"), sign])
+	elif command == "sync":
+		if player.get("is_local", false):
+			ops.append(["send_message", player.get("name"), "[scarlet]Re-synchronizing as the host is pointless."])
+		elif int(context.get("now_millis", 0)) - last_sync_time < 1000 * 5:
+			ops.append(["send_message", player.get("name"), "[scarlet]You may only /sync every 5 seconds."])
+		else:
+			last_sync_time = int(context.get("now_millis", 0))
+			ops.append(["world_data_begin", player.get("name")])
+			ops.append(["send_world_data", player.get("name")])
+	return {"ops": ops, "registrations": registrations, "handled": handled, "currently_kicking": currently_kicking, "last_sync_time": last_sync_time}
+
+
 # NetServer.votesRequired() (NetServer.java:515-516):
 #    public int votesRequired(){
 #        return 2 + (Groups.player.size() > 4 ? 1 : 0);
@@ -1851,6 +2005,148 @@ static func source_net_server_client_plan_snapshot_send_state(player: Dictionary
 			recipients.append(other.get("name", ""))
 	return {"ops": ops, "recipients": recipients}
 
+
+
+# NetServer.clientSnapshot (N2837,
+# NetServer.java:710-858): entity/stream
+# descriptor. Stale snapshots return before any
+# write; invalid floats zero; mech/type gates
+# clear shooting/boosting; builder plans filter
+# in Java order; movement limits by elapsed and
+# speed, verifyPosition decides restore versus
+# correction; the sync buffer writes base
+# rotation only for mechs.
+static func source_net_server_client_snapshot_state(player: Dictionary, snapshot_id: int, unit_id: int, dead: bool, x: float, y: float, pointer_x: float, pointer_y: float, rotation: float, base_rotation: float, x_velocity: float, y_velocity: float, mining: Variant, boosting: bool, shooting: bool, chatting: bool, building: bool, selected_block: Variant, selected_rotation: int, plans: Variant, view_x: float, view_y: float, view_width: float, view_height: float, context: Dictionary) -> Dictionary:
+	var ops: Array = []
+	var con: Variant = player.get("con")
+	if con == null or snapshot_id < int(con.get("last_received_client_snapshot", 0)):
+		return {"ops": ops, "player": player, "returned_early": true, "verify_position": false, "ignore_position": false, "buffer": [], "shooting": shooting, "boosting": boosting}
+	if is_inf(x) or is_nan(x):
+		x = 0.0
+	if is_inf(y) or is_nan(y):
+		y = 0.0
+	if is_inf(x_velocity) or is_nan(x_velocity):
+		x_velocity = 0.0
+	if is_inf(y_velocity) or is_nan(y_velocity):
+		y_velocity = 0.0
+	if is_inf(pointer_x) or is_nan(pointer_x):
+		pointer_x = 0.0
+	if is_inf(pointer_y) or is_nan(pointer_y):
+		pointer_y = 0.0
+	if is_inf(rotation) or is_nan(rotation):
+		rotation = 0.0
+	if is_inf(base_rotation) or is_nan(base_rotation):
+		base_rotation = 0.0
+	x = _net_client_f32(x)
+	y = _net_client_f32(y)
+	pointer_x = _net_client_f32(pointer_x)
+	pointer_y = _net_client_f32(pointer_y)
+	rotation = _net_client_f32(rotation)
+	base_rotation = _net_client_f32(base_rotation)
+	x_velocity = _net_client_f32(x_velocity)
+	y_velocity = _net_client_f32(y_velocity)
+	var verify_position: bool = context.get("strict", false) and context.get("headless", false)
+	var now_millis: int = context.get("now_millis", 0)
+	if int(con.get("last_received_client_time", 0)) == 0:
+		con["last_received_client_time"] = now_millis - 16
+	con["view_x"] = _net_client_f32(view_x)
+	con["view_y"] = _net_client_f32(view_y)
+	con["view_width"] = _net_client_f32(view_width)
+	con["view_height"] = _net_client_f32(view_height)
+	var unit: Dictionary = player.get("unit", {})
+	var player_dead: bool = player.get("dead", false)
+	if not player_dead and unit.get("flying", false) and unit.get("is_mech", false):
+		shooting = false
+	if not player_dead and (unit.get("type_flying", false) or not unit.get("can_boost", false)):
+		boosting = false
+	player["mouse_x"] = pointer_x
+	player["mouse_y"] = pointer_y
+	player["typing"] = chatting
+	player["shooting"] = shooting
+	player["boosting"] = boosting
+	player["selected_block"] = selected_block
+	player["selected_rotation"] = selected_rotation
+	if player.get("is_builder", false):
+		ops.append(["clear_building"])
+		ops.append(["update_building", building])
+		if plans != null:
+			for req in plans:
+				if req == null:
+					continue
+				if not req.get("tile_present", false) or (not req.get("breaking", false) and req.get("block") == null):
+					continue
+				if req.get("breaking", false) and req.get("tile_block") == "air":
+					continue
+				elif not req.get("breaking", false) and req.get("tile_block") == req.get("block") and req.get("tile_team") != "derelict" and (not req.get("block_rotate", false) or (req.get("build_present", false) and req.get("build_rotation") == req.get("rotation"))):
+					continue
+				elif _net_server_rejected_contains(con.get("rejected_requests", []), req):
+					continue
+				elif not req.get("allow_action", true):
+					ops.append(["allow_action", "breakBlock" if req.get("breaking", false) else "placeBlock", req.get("x"), req.get("y"), req.get("block"), req.get("rotation"), req.get("config")])
+					ops.append(["remove_queue_block", req.get("x"), req.get("y"), req.get("breaking", false)])
+					con["rejected_requests"].append(req)
+					continue
+				ops.append(["allow_action", "breakBlock" if req.get("breaking", false) else "placeBlock", req.get("x"), req.get("y"), req.get("block"), req.get("rotation"), req.get("config")])
+				unit["plans"].append(req)
+				ops.append(["plan_add_last", req.get("x"), req.get("y")])
+	con["rejected_requests"] = []
+	var buffer: Array = []
+	var ignore_position := false
+	if not player_dead:
+		ops.append(["control_weapons", shooting, shooting])
+		ops.append(["aim", pointer_x, pointer_y])
+		unit["mine_tile"] = mining
+		var elapsed: int = mini(now_millis - int(con.get("last_received_client_time", 0)), 1500)
+		var max_speed: float = _net_client_f32(unit.get("speed", 0.0))
+		var max_move: float = _net_client_f32(elapsed / 1000.0 * 60.0 * max_speed * 1.1)
+		ignore_position = dead or int(unit.get("id", 0)) != unit_id
+		var newx: float = _net_client_f32(unit.get("x", 0.0))
+		var newy: float = _net_client_f32(unit.get("y", 0.0))
+		if not ignore_position:
+			var vel := Vector2(x_velocity, y_velocity)
+			if vel.length() > max_speed:
+				vel = vel.normalized() * max_speed
+			unit["vel_x"] = _net_client_f32(vel.x)
+			unit["vel_y"] = _net_client_f32(vel.y)
+			var vector := Vector2(x - newx, y - newy)
+			if vector.length() > max_move:
+				vector = vector.normalized() * max_move
+			var prevx := newx
+			var prevy := newy
+			unit["x"] = _net_client_f32(newx + _net_client_f32(vector.x))
+			unit["y"] = _net_client_f32(newy + _net_client_f32(vector.y))
+			ops.append(["trns" if unit.get("flying", false) else "move", _net_client_f32(vector.x), _net_client_f32(vector.y)])
+			newx = unit["x"]
+			newy = unit["y"]
+			if not verify_position:
+				unit["x"] = prevx
+				unit["y"] = prevy
+				newx = x
+				newy = y
+			elif Vector2(x - newx, y - newy).length_squared() >= _net_client_f32(context.get("correct_dist", 112.0)) * _net_client_f32(context.get("correct_dist", 112.0)):
+				ops.append(["set_position", newx, newy])
+		ops.append(["buffer_limit", 20])
+		ops.append(["buffer_position", 0])
+		if unit.get("is_mech", false):
+			buffer.append(base_rotation)
+		buffer.append(rotation)
+		buffer.append(newx)
+		buffer.append(newy)
+		ops.append(["buffer_flip"])
+		ops.append(["read_sync_manual", buffer.duplicate()])
+	else:
+		player["x"] = x
+		player["y"] = y
+	con["last_received_client_snapshot"] = snapshot_id
+	con["last_received_client_time"] = now_millis
+	return {"ops": ops, "player": player, "returned_early": false, "verify_position": verify_position, "ignore_position": ignore_position, "buffer": buffer, "shooting": shooting, "boosting": boosting}
+
+
+static func _net_server_rejected_contains(rejected: Array, req: Dictionary) -> bool:
+	for entry in rejected:
+		if entry.get("breaking", false) == req.get("breaking", false) and entry.get("x") == req.get("x") and entry.get("y") == req.get("y"):
+			return true
+	return false
 
 # NetServer.adminRequest (N2836, NetServer.java:
 # 861-907): stream/entity descriptor. The access

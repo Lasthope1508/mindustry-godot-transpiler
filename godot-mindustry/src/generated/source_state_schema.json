@@ -387800,6 +387800,482 @@
       },
       "runtime_proof": "/root/C08NetServerWriteEntitySnapshotProof",
       "rule": "Source-backed NetServer.writeEntitySnapshot(Player) state."
+    },
+    "source_net_server_register_commands_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_register_commands_state",
+      "source_slice": "N2837",
+      "keys": {
+        "command": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        clientCommands.<Player>register(\"help\", \"[page]\", \"Lists all commands.\", (args, player) -> {",
+          "rule": "Source-backed NetServer.registerCommands() field command.",
+          "used_by": [
+            "SourceNetState.source_net_server_register_commands_state"
+          ]
+        },
+        "args": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            if(args.length > 0 && !Strings.canParseInt(args[0])){",
+          "rule": "Source-backed NetServer.registerCommands() field args.",
+          "used_by": [
+            "SourceNetState.source_net_server_register_commands_state"
+          ]
+        },
+        "player": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            if(args.length > 0 && !Strings.canParseInt(args[0])){",
+          "rule": "Source-backed NetServer.registerCommands() field player.",
+          "used_by": [
+            "SourceNetState.source_net_server_register_commands_state"
+          ]
+        },
+        "players": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                Groups.player.each(p -> p.team() == player.team(), o -> o.sendMessage(raw, player, message));",
+          "rule": "Source-backed NetServer.registerCommands() field players.",
+          "used_by": [
+            "SourceNetState.source_net_server_register_commands_state"
+          ]
+        },
+        "commands": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            int pages = Mathf.ceil((float)clientCommands.getCommandList().size / commandsPerPage);",
+          "rule": "Source-backed NetServer.registerCommands() field commands.",
+          "used_by": [
+            "SourceNetState.source_net_server_register_commands_state"
+          ]
+        },
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            if(!Config.enableVotekick.bool()){",
+          "rule": "Source-backed NetServer.registerCommands() field context.",
+          "used_by": [
+            "SourceNetState.source_net_server_register_commands_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerRegisterCommandsProof",
+      "rule": "Source-backed NetServer.registerCommands() state."
+    },
+    "source_net_server_register_commands_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_register_commands_state",
+      "source_slice": "N2837",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        clientCommands.<Player>register(\"help\", \"[page]\", \"Lists all commands.\", (args, player) -> {",
+          "rule": "Source-backed NetServer.registerCommands() field ops.",
+          "used_by": [
+            "SourceNetState.source_net_server_register_commands_state"
+          ]
+        },
+        "registrations": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        clientCommands.<Player>register(\"help\", \"[page]\", \"Lists all commands.\", (args, player) -> {",
+          "rule": "Source-backed NetServer.registerCommands() field registrations.",
+          "used_by": [
+            "SourceNetState.source_net_server_register_commands_state"
+          ]
+        },
+        "handled": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        clientCommands.<Player>register(\"help\", \"[page]\", \"Lists all commands.\", (args, player) -> {",
+          "rule": "Source-backed NetServer.registerCommands() field handled.",
+          "used_by": [
+            "SourceNetState.source_net_server_register_commands_state"
+          ]
+        },
+        "currently_kicking": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                        vtime.reset();",
+          "rule": "Source-backed NetServer.registerCommands() field currently_kicking.",
+          "used_by": [
+            "SourceNetState.source_net_server_register_commands_state"
+          ]
+        },
+        "last_sync_time": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                if(Time.timeSinceMillis(player.getInfo().lastSyncTime) < 1000 * 5){",
+          "rule": "Source-backed NetServer.registerCommands() field last_sync_time.",
+          "used_by": [
+            "SourceNetState.source_net_server_register_commands_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerRegisterCommandsProof",
+      "rule": "Source-backed NetServer.registerCommands() state."
+    },
+    "source_net_server_client_snapshot_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_client_snapshot_state",
+      "source_slice": "N2837",
+      "keys": {
+        "player": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(con == null || snapshotID < con.lastReceivedClientSnapshot) return;",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field player.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "snapshot_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        int snapshotID,",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field snapshot_id.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "unit_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        int unitID,",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field unit_id.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "dead": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        boolean dead,",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field dead.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        float x, float y,",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field x.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        float x, float y,",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field y.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "pointer_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        float pointerX, float pointerY,",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field pointer_x.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "pointer_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        float pointerX, float pointerY,",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field pointer_y.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        float rotation, float baseRotation,",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field rotation.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "base_rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        float rotation, float baseRotation,",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field base_rotation.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "x_velocity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        float xVelocity, float yVelocity,",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field x_velocity.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "y_velocity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        float xVelocity, float yVelocity,",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field y_velocity.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "mining": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        Tile mining,",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field mining.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "boosting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        boolean boosting, boolean shooting, boolean chatting, boolean building,",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field boosting.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "shooting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        boolean boosting, boolean shooting, boolean chatting, boolean building,",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field shooting.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "chatting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        boolean boosting, boolean shooting, boolean chatting, boolean building,",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field chatting.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "building": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        boolean boosting, boolean shooting, boolean chatting, boolean building,",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field building.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "selected_block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        Block selectedBlock, int selectedRotation, @Nullable Queue<BuildPlan> plans,",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field selected_block.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "selected_rotation": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        Block selectedBlock, int selectedRotation, @Nullable Queue<BuildPlan> plans,",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field selected_rotation.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "plans": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        Block selectedBlock, int selectedRotation, @Nullable Queue<BuildPlan> plans,",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field plans.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "view_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        float viewX, float viewY, float viewWidth, float viewHeight",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field view_x.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "view_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        float viewX, float viewY, float viewWidth, float viewHeight",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field view_y.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "view_width": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        float viewX, float viewY, float viewWidth, float viewHeight",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field view_width.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "view_height": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        float viewX, float viewY, float viewWidth, float viewHeight",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field view_height.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        boolean verifyPosition = netServer.admins.isStrict() && headless;",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field context.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerClientSnapshotProof",
+      "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) state."
+    },
+    "source_net_server_client_snapshot_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_net_server_client_snapshot_state",
+      "source_slice": "N2837",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        NetConnection con = player.con;",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field ops.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "player": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(con == null || snapshotID < con.lastReceivedClientSnapshot) return;",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field player.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "returned_early": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        if(con == null || snapshotID < con.lastReceivedClientSnapshot) return;",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field returned_early.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "verify_position": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "        boolean verifyPosition = netServer.admins.isStrict() && headless;",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field verify_position.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "ignore_position": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "                unit.vel.set(xVelocity, yVelocity).limit(maxSpeed);",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field ignore_position.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "buffer": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            //write sync data to the buffer",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field buffer.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "shooting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            shooting = false;",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field shooting.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        },
+        "boosting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/NetServer.java",
+          "java_expr": "            boosting = false;",
+          "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) field boosting.",
+          "used_by": [
+            "SourceNetState.source_net_server_client_snapshot_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08NetServerClientSnapshotProof",
+      "rule": "Source-backed NetServer.clientSnapshot(Player,int,int,boolean,float,float,float,float,float,float,float,float,Tile,boolean,boolean,boolean,boolean,Block,int,Queue<BuildPlan>,float,float,float,float) state."
     }
   },
   "version": 1
