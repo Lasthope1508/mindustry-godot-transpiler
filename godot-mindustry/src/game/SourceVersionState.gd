@@ -47,6 +47,91 @@ static func _strings_parse_int(value: String, default_value: int) -> int:
 	return -result if negative else result
 
 
+# Version.init() (Version.java:30-56, N2839): Frame:
+# entity/settings descriptor confirmed by main thread
+# at numbering N2839. properties is the loaded
+# ObjectMap descriptor; current holds the static field
+# values before the call. Missing keys model Java
+# map.get nulls, including the partial-assignment
+# NullPointerExceptions. Build lines identical to
+# other classes are descriptor results, not re-claimed.
+static func _version_init_parse_int(value: String) -> Dictionary:
+	if value.is_empty():
+		return {"ok": false, "value": 0}
+	var start: int = 0
+	var negative: bool = false
+	if value[0] == "-" or value[0] == "+":
+		negative = value[0] == "-"
+		start = 1
+		if value.length() == 1:
+			return {"ok": false, "value": 0}
+	var magnitude: int = 0
+	for i in range(start, value.length()):
+		var c: String = value[i]
+		if c < "0" or c > "9":
+			return {"ok": false, "value": 0}
+		magnitude = magnitude * 10 + int(c)
+		if magnitude > 2147483648:
+			return {"ok": false, "value": 0}
+	if not negative and magnitude > 2147483647:
+		return {"ok": false, "value": 0}
+	return {"ok": true, "value": -magnitude if negative else magnitude}
+
+
+static func source_version_init_state(context: Dictionary) -> Dictionary:
+	var current: Dictionary = context.get("current", {})
+	var result: Dictionary = {"type": current.get("type"), "number": current.get("number", 0), "modifier": current.get("modifier"), "commit_hash": current.get("commit_hash"), "build_date": current.get("build_date"), "is_steam": current.get("is_steam", false), "build": current.get("build", 0), "revision": current.get("revision", 0), "throws": false, "file_source": "", "ios_checked": false, "ops": []}
+	if not context.get("enabled", true):
+		return result
+	var ios_checked: bool = false
+	if context.get("is_android", false):
+		result["file_source"] = "core_internal"
+	else:
+		ios_checked = true
+		result["file_source"] = "core_internal" if context.get("is_ios", false) else "fi_internal"
+	result["ios_checked"] = ios_checked
+	result["ops"] = ["load_properties"]
+	var props: Dictionary = context.get("properties", {})
+	result["type"] = props.get("type")
+	var parsed_number: Dictionary = _version_init_parse_int(props.get("number", "4"))
+	if not parsed_number.get("ok"):
+		result["throws"] = true
+		return result
+	result["number"] = parsed_number.get("value")
+	result["modifier"] = props.get("modifier")
+	result["commit_hash"] = props.get("commitHash", "unknown")
+	result["build_date"] = props.get("buildDate", "unknown")
+	if result["modifier"] == null:
+		result["throws"] = true
+		return result
+	result["is_steam"] = String(result["modifier"]).contains("steam")
+	if not props.has("build") or props.get("build") == null:
+		result["throws"] = true
+		return result
+	var build_text: String = props.get("build")
+	if build_text.contains("."):
+		var split: Array = build_text.split(".")
+		while split.size() > 0 and split[split.size() - 1] == "":
+			split.pop_back()
+		var ok: bool = split.size() >= 2
+		var parsed_build: Dictionary = _version_init_parse_int(split[0]) if split.size() > 0 else {"ok": false}
+		if ok and parsed_build.get("ok"):
+			result["build"] = parsed_build.get("value")
+			var parsed_revision: Dictionary = _version_init_parse_int(split[1])
+			if parsed_revision.get("ok"):
+				result["revision"] = parsed_revision.get("value")
+			else:
+				ok = false
+		else:
+			ok = false
+		if not ok:
+			result["ops"].append("print_stack_trace")
+			result["build"] = -1
+	else:
+		result["build"] = _strings_parse_int(build_text, -2147483648) if _strings_parse_int(build_text, -2147483648) != -2147483648 else -1
+	return result
+
+
 # Version.isAtLeast(String) — Version.java:59-61:
 #     /** @return whether the current game version is greater than the specified version string, e.g. "120.1"*/
 #     public static boolean isAtLeast(String str){

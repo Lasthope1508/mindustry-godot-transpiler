@@ -113,6 +113,50 @@ static func source_game_service_check_all_blocks_state(achievement_name: String,
 		return {"achievement": achievement_name, "all_built": true, "missing": missing, "scanned": scanned, "complete_called": true, "completed": done["completed"], "blocked_by_console": done["blocked_by_console"], "throws": done["throws"], "calls": done["calls"]}
 	return {"achievement": achievement_name, "all_built": false, "missing": missing, "scanned": scanned, "complete_called": false, "completed": completed, "blocked_by_console": false, "throws": false, "calls": []}
 
+# GameService.checkUpdate() (GameService.java:554-580,
+# N2839): Frame: entity/settings descriptor confirmed
+# by main thread at numbering N2839. Counts, cores and
+# power graphs are descriptors with precomputed team /
+# planet-item / sample results; achievements complete
+# by name in Java order.
+static func source_game_service_check_update_state(context: Dictionary) -> Dictionary:
+	var completed: Array = []
+	var ops: Array = []
+	var cores_checked: int = 0
+	var graphs_checked: int = 0
+	var samples_checked: int = 0
+	var balances: Array = []
+	if not context.get("campaign", false):
+		return {"completed": completed, "ops": ops, "cores_checked": 0, "graphs_checked": 0, "samples_checked": 0, "balances": balances}
+	ops.append(["max_unit_active_max", context.get("max_unit_active_count", 0)])
+	if context.get("poly_count", 0) >= 10:
+		completed.append("active10Polys")
+	for core in context.get("cores", []):
+		cores_checked += 1
+		var has_room: bool = false
+		for item in core.get("planet_items", []):
+			if core.get("items", {}).get(item, 0) < core.get("item_capacity", 0):
+				has_room = true
+				break
+		if not has_room:
+			completed.append("fillCoreAllCampaign")
+			break
+	for graph in context.get("power_graphs", []):
+		graphs_checked += 1
+		if graph.get("size", 0) > 1 and graph.get("first_team_is_player", false):
+			samples_checked += 1
+			if graph.get("has_samples", false):
+				var balance: float = graph.get("power_balance", 0.0) * 60.0
+				balances.append(balance)
+				if balance < -10000.0:
+					completed.append("negative10kPower")
+				if balance > 100000.0:
+					completed.append("positive100kPower")
+				if graph.get("battery_stored", 0) > 1000000:
+					completed.append("store1milPower")
+	return {"completed": completed, "ops": ops, "cores_checked": cores_checked, "graphs_checked": graphs_checked, "samples_checked": samples_checked, "balances": balances}
+
+
 # GameService.save() (N2739, GameService.java:582-585):
 # both built sets persist as settings JSON, units
 # before blocks, each tagged with the String class.

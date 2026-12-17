@@ -345145,6 +345145,742 @@
         "test_reference_graph_and_actual_c08_control_play_sector_reloader"
       ],
       "runtime_proof": "/root/C08ControlPlaySectorReloaderProof"
+    },
+    "source_fog_control_update_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_update_state",
+      "godot_symbol": "source_fog_control_update_state_input.context",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.update()",
+      "java_expr": "        if(fog == null){",
+      "rule": "Source-backed FogControl.update() field context.",
+      "tests": [
+        "test_c08_fog_control_update_registration",
+        "test_all_c08_fog_control_update_input_evidence_is_exact",
+        "test_fog_control_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_update"
+      ],
+      "runtime_proof": "/root/C08FogControlUpdateProof"
+    },
+    "source_fog_control_update_state_result.fog": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_update_state",
+      "godot_symbol": "source_fog_control_update_state_result.fog",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.update()",
+      "java_expr": "            fog = new FogData[256];",
+      "rule": "Source-backed FogControl.update() field fog.",
+      "tests": [
+        "test_c08_fog_control_update_registration",
+        "test_all_c08_fog_control_update_input_evidence_is_exact",
+        "test_fog_control_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_update"
+      ],
+      "runtime_proof": "/root/C08FogControlUpdateProof"
+    },
+    "source_fog_control_update_state_result.loaded_static": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_update_state",
+      "godot_symbol": "source_fog_control_update_state_result.loaded_static",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.update()",
+      "java_expr": "            loadedStatic = true;",
+      "rule": "Source-backed FogControl.update() field loaded_static.",
+      "tests": [
+        "test_c08_fog_control_update_registration",
+        "test_all_c08_fog_control_update_input_evidence_is_exact",
+        "test_fog_control_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_update"
+      ],
+      "runtime_proof": "/root/C08FogControlUpdateProof"
+    },
+    "source_fog_control_update_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_update_state",
+      "godot_symbol": "source_fog_control_update_state_result.ops",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.update()",
+      "java_expr": "            pushStaticBlocks(false);",
+      "rule": "Source-backed FogControl.update() field ops.",
+      "tests": [
+        "test_c08_fog_control_update_registration",
+        "test_all_c08_fog_control_update_input_evidence_is_exact",
+        "test_fog_control_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_update"
+      ],
+      "runtime_proof": "/root/C08FogControlUpdateProof"
+    },
+    "source_fog_control_update_state_result.visited_builds": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_update_state",
+      "godot_symbol": "source_fog_control_update_state_result.visited_builds",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.update()",
+      "java_expr": "                Groups.build.index(i).updateFogVisibility();",
+      "rule": "Source-backed FogControl.update() field visited_builds.",
+      "tests": [
+        "test_c08_fog_control_update_registration",
+        "test_all_c08_fog_control_update_input_evidence_is_exact",
+        "test_fog_control_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_update"
+      ],
+      "runtime_proof": "/root/C08FogControlUpdateProof"
+    },
+    "source_fog_control_update_state_result.last_entity_update_index": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_update_state",
+      "godot_symbol": "source_fog_control_update_state_result.last_entity_update_index",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.update()",
+      "java_expr": "            lastEntityUpdateIndex = i;",
+      "rule": "Source-backed FogControl.update() field last_entity_update_index.",
+      "tests": [
+        "test_c08_fog_control_update_registration",
+        "test_all_c08_fog_control_update_input_evidence_is_exact",
+        "test_fog_control_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_update"
+      ],
+      "runtime_proof": "/root/C08FogControlUpdateProof"
+    },
+    "source_fog_control_update_state_result.dynamic_event_queue": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_update_state",
+      "godot_symbol": "source_fog_control_update_state_result.dynamic_event_queue",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.update()",
+      "java_expr": "        dynamicEventQueue.clear();",
+      "rule": "Source-backed FogControl.update() field dynamic_event_queue.",
+      "tests": [
+        "test_c08_fog_control_update_registration",
+        "test_all_c08_fog_control_update_input_evidence_is_exact",
+        "test_fog_control_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_update"
+      ],
+      "runtime_proof": "/root/C08FogControlUpdateProof"
+    },
+    "source_fog_control_update_state_result.dynamic_events": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_update_state",
+      "godot_symbol": "source_fog_control_update_state_result.dynamic_events",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.update()",
+      "java_expr": "                dynamicEvents.addAll(dynamicEventQueue);",
+      "rule": "Source-backed FogControl.update() field dynamic_events.",
+      "tests": [
+        "test_c08_fog_control_update_registration",
+        "test_all_c08_fog_control_update_input_evidence_is_exact",
+        "test_fog_control_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_update"
+      ],
+      "runtime_proof": "/root/C08FogControlUpdateProof"
+    },
+    "source_fog_control_update_state_result.static_events": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_update_state",
+      "godot_symbol": "source_fog_control_update_state_result.static_events",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.update()",
+      "java_expr": "                            pushEvent(event, false);",
+      "rule": "Source-backed FogControl.update() field static_events.",
+      "tests": [
+        "test_c08_fog_control_update_registration",
+        "test_all_c08_fog_control_update_input_evidence_is_exact",
+        "test_fog_control_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_update"
+      ],
+      "runtime_proof": "/root/C08FogControlUpdateProof"
+    },
+    "source_fog_control_update_state_result.just_loaded": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_update_state",
+      "godot_symbol": "source_fog_control_update_state_result.just_loaded",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.update()",
+      "java_expr": "                justLoaded = false;",
+      "rule": "Source-backed FogControl.update() field just_loaded.",
+      "tests": [
+        "test_c08_fog_control_update_registration",
+        "test_all_c08_fog_control_update_input_evidence_is_exact",
+        "test_fog_control_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_update"
+      ],
+      "runtime_proof": "/root/C08FogControlUpdateProof"
+    },
+    "source_fog_control_update_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_update_state",
+      "godot_symbol": "source_fog_control_update_state_result.throws",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.update()",
+      "java_expr": "            int i = lastEntityUpdateIndex % size;",
+      "rule": "Source-backed FogControl.update() field throws.",
+      "tests": [
+        "test_c08_fog_control_update_registration",
+        "test_all_c08_fog_control_update_input_evidence_is_exact",
+        "test_fog_control_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_update"
+      ],
+      "runtime_proof": "/root/C08FogControlUpdateProof"
+    },
+    "source_fog_control_static_thread_run_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_static_thread_run_state",
+      "godot_symbol": "source_fog_control_static_thread_run_state_input.context",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.StaticFogThread.run()",
+      "java_expr": "        public void run(){",
+      "rule": "Source-backed FogControl.StaticFogThread.run() field context.",
+      "tests": [
+        "test_c08_fog_control_static_thread_run_registration",
+        "test_all_c08_fog_control_static_thread_run_input_evidence_is_exact",
+        "test_fog_control_static_thread_run_state",
+        "test_reference_graph_and_actual_c08_fog_control_static_thread_run"
+      ],
+      "runtime_proof": "/root/C08FogControlStaticThreadRunProof"
+    },
+    "source_fog_control_static_thread_run_state_result.returned": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_static_thread_run_state",
+      "godot_symbol": "source_fog_control_static_thread_run_state_result.returned",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.StaticFogThread.run()",
+      "java_expr": "                            return;",
+      "rule": "Source-backed FogControl.StaticFogThread.run() field returned.",
+      "tests": [
+        "test_c08_fog_control_static_thread_run_registration",
+        "test_all_c08_fog_control_static_thread_run_input_evidence_is_exact",
+        "test_fog_control_static_thread_run_state",
+        "test_reference_graph_and_actual_c08_fog_control_static_thread_run"
+      ],
+      "runtime_proof": "/root/C08FogControlStaticThreadRunProof"
+    },
+    "source_fog_control_static_thread_run_state_result.updated": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_static_thread_run_state",
+      "godot_symbol": "source_fog_control_static_thread_run_state_result.updated",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.StaticFogThread.run()",
+      "java_expr": "                    updateStatic();",
+      "rule": "Source-backed FogControl.StaticFogThread.run() field updated.",
+      "tests": [
+        "test_c08_fog_control_static_thread_run_registration",
+        "test_all_c08_fog_control_static_thread_run_input_evidence_is_exact",
+        "test_fog_control_static_thread_run_state",
+        "test_reference_graph_and_actual_c08_fog_control_static_thread_run"
+      ],
+      "runtime_proof": "/root/C08FogControlStaticThreadRunProof"
+    },
+    "source_fog_control_static_thread_run_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_static_thread_run_state",
+      "godot_symbol": "source_fog_control_static_thread_run_state_result.ops",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.StaticFogThread.run()",
+      "java_expr": "                            notifyStatic.wait();",
+      "rule": "Source-backed FogControl.StaticFogThread.run() field ops.",
+      "tests": [
+        "test_c08_fog_control_static_thread_run_registration",
+        "test_all_c08_fog_control_static_thread_run_input_evidence_is_exact",
+        "test_fog_control_static_thread_run_state",
+        "test_reference_graph_and_actual_c08_fog_control_static_thread_run"
+      ],
+      "runtime_proof": "/root/C08FogControlStaticThreadRunProof"
+    },
+    "source_fog_control_static_thread_run_state_result.loop_continues": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_static_thread_run_state",
+      "godot_symbol": "source_fog_control_static_thread_run_state_result.loop_continues",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.StaticFogThread.run()",
+      "java_expr": "            while(true){",
+      "rule": "Source-backed FogControl.StaticFogThread.run() field loop_continues.",
+      "tests": [
+        "test_c08_fog_control_static_thread_run_registration",
+        "test_all_c08_fog_control_static_thread_run_input_evidence_is_exact",
+        "test_fog_control_static_thread_run_state",
+        "test_reference_graph_and_actual_c08_fog_control_static_thread_run"
+      ],
+      "runtime_proof": "/root/C08FogControlStaticThreadRunProof"
+    },
+    "source_fog_control_dynamic_thread_run_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_dynamic_thread_run_state",
+      "godot_symbol": "source_fog_control_dynamic_thread_run_state_input.context",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.DynamicFogThread.run()",
+      "java_expr": "        public void run(){",
+      "rule": "Source-backed FogControl.DynamicFogThread.run() field context.",
+      "tests": [
+        "test_c08_fog_control_dynamic_thread_run_registration",
+        "test_all_c08_fog_control_dynamic_thread_run_input_evidence_is_exact",
+        "test_fog_control_dynamic_thread_run_state",
+        "test_reference_graph_and_actual_c08_fog_control_dynamic_thread_run"
+      ],
+      "runtime_proof": "/root/C08FogControlDynamicThreadRunProof"
+    },
+    "source_fog_control_dynamic_thread_run_state_result.returned": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_dynamic_thread_run_state",
+      "godot_symbol": "source_fog_control_dynamic_thread_run_state_result.returned",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.DynamicFogThread.run()",
+      "java_expr": "                            return;",
+      "rule": "Source-backed FogControl.DynamicFogThread.run() field returned.",
+      "tests": [
+        "test_c08_fog_control_dynamic_thread_run_registration",
+        "test_all_c08_fog_control_dynamic_thread_run_input_evidence_is_exact",
+        "test_fog_control_dynamic_thread_run_state",
+        "test_reference_graph_and_actual_c08_fog_control_dynamic_thread_run"
+      ],
+      "runtime_proof": "/root/C08FogControlDynamicThreadRunProof"
+    },
+    "source_fog_control_dynamic_thread_run_state_result.updated": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_dynamic_thread_run_state",
+      "godot_symbol": "source_fog_control_dynamic_thread_run_state_result.updated",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.DynamicFogThread.run()",
+      "java_expr": "                    updateDynamic(cleared);",
+      "rule": "Source-backed FogControl.DynamicFogThread.run() field updated.",
+      "tests": [
+        "test_c08_fog_control_dynamic_thread_run_registration",
+        "test_all_c08_fog_control_dynamic_thread_run_input_evidence_is_exact",
+        "test_fog_control_dynamic_thread_run_state",
+        "test_reference_graph_and_actual_c08_fog_control_dynamic_thread_run"
+      ],
+      "runtime_proof": "/root/C08FogControlDynamicThreadRunProof"
+    },
+    "source_fog_control_dynamic_thread_run_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_dynamic_thread_run_state",
+      "godot_symbol": "source_fog_control_dynamic_thread_run_state_result.ops",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.DynamicFogThread.run()",
+      "java_expr": "                            notifyDynamic.wait();",
+      "rule": "Source-backed FogControl.DynamicFogThread.run() field ops.",
+      "tests": [
+        "test_c08_fog_control_dynamic_thread_run_registration",
+        "test_all_c08_fog_control_dynamic_thread_run_input_evidence_is_exact",
+        "test_fog_control_dynamic_thread_run_state",
+        "test_reference_graph_and_actual_c08_fog_control_dynamic_thread_run"
+      ],
+      "runtime_proof": "/root/C08FogControlDynamicThreadRunProof"
+    },
+    "source_fog_control_dynamic_thread_run_state_result.loop_continues": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_dynamic_thread_run_state",
+      "godot_symbol": "source_fog_control_dynamic_thread_run_state_result.loop_continues",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.DynamicFogThread.run()",
+      "java_expr": "            while(true){",
+      "rule": "Source-backed FogControl.DynamicFogThread.run() field loop_continues.",
+      "tests": [
+        "test_c08_fog_control_dynamic_thread_run_registration",
+        "test_all_c08_fog_control_dynamic_thread_run_input_evidence_is_exact",
+        "test_fog_control_dynamic_thread_run_state",
+        "test_reference_graph_and_actual_c08_fog_control_dynamic_thread_run"
+      ],
+      "runtime_proof": "/root/C08FogControlDynamicThreadRunProof"
+    },
+    "source_fog_control_dynamic_thread_run_state_result.cleared": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameState.source_fog_control_dynamic_thread_run_state",
+      "godot_symbol": "source_fog_control_dynamic_thread_run_state_result.cleared",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "java_method": "FogControl.DynamicFogThread.run()",
+      "java_expr": "                    updateDynamic(cleared);",
+      "rule": "Source-backed FogControl.DynamicFogThread.run() field cleared.",
+      "tests": [
+        "test_c08_fog_control_dynamic_thread_run_registration",
+        "test_all_c08_fog_control_dynamic_thread_run_input_evidence_is_exact",
+        "test_fog_control_dynamic_thread_run_state",
+        "test_reference_graph_and_actual_c08_fog_control_dynamic_thread_run"
+      ],
+      "runtime_proof": "/root/C08FogControlDynamicThreadRunProof"
+    },
+    "source_universe_run_turn_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_run_turn_state",
+      "godot_symbol": "source_universe_run_turn_state_input.context",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.runTurn()",
+      "java_expr": "    public void runTurn(){",
+      "rule": "Source-backed Universe.runTurn() field context.",
+      "tests": [
+        "test_c08_universe_run_turn_registration",
+        "test_all_c08_universe_run_turn_input_evidence_is_exact",
+        "test_universe_run_turn_state",
+        "test_reference_graph_and_actual_c08_universe_run_turn"
+      ],
+      "runtime_proof": "/root/C08UniverseRunTurnProof"
+    },
+    "source_universe_run_turn_state_result.turn": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_run_turn_state",
+      "godot_symbol": "source_universe_run_turn_state_result.turn",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.runTurn()",
+      "java_expr": "        turn++;",
+      "rule": "Source-backed Universe.runTurn() field turn.",
+      "tests": [
+        "test_c08_universe_run_turn_registration",
+        "test_all_c08_universe_run_turn_input_evidence_is_exact",
+        "test_universe_run_turn_state",
+        "test_reference_graph_and_actual_c08_universe_run_turn"
+      ],
+      "runtime_proof": "/root/C08UniverseRunTurnProof"
+    },
+    "source_universe_run_turn_state_result.new_seconds_passed": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_run_turn_state",
+      "godot_symbol": "source_universe_run_turn_state_result.new_seconds_passed",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.runTurn()",
+      "java_expr": "        int newSecondsPassed = (int)(turnDuration / 60);",
+      "rule": "Source-backed Universe.runTurn() field new_seconds_passed.",
+      "tests": [
+        "test_c08_universe_run_turn_registration",
+        "test_all_c08_universe_run_turn_input_evidence_is_exact",
+        "test_universe_run_turn_state",
+        "test_reference_graph_and_actual_c08_universe_run_turn"
+      ],
+      "runtime_proof": "/root/C08UniverseRunTurnProof"
+    },
+    "source_universe_run_turn_state_result.planets": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_run_turn_state",
+      "godot_symbol": "source_universe_run_turn_state_result.planets",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.runTurn()",
+      "java_expr": "            if(current != null && current != planet && !current.updateGroup.contains(planet) && !planet.updateGroup.contains(current)){",
+      "rule": "Source-backed Universe.runTurn() field planets.",
+      "tests": [
+        "test_c08_universe_run_turn_registration",
+        "test_all_c08_universe_run_turn_input_evidence_is_exact",
+        "test_universe_run_turn_state",
+        "test_reference_graph_and_actual_c08_universe_run_turn"
+      ],
+      "runtime_proof": "/root/C08UniverseRunTurnProof"
+    },
+    "source_universe_run_turn_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_run_turn_state",
+      "godot_symbol": "source_universe_run_turn_state_result.ops",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.runTurn()",
+      "java_expr": "                        sector.info.lastImported.clear();",
+      "rule": "Source-backed Universe.runTurn() field ops.",
+      "tests": [
+        "test_c08_universe_run_turn_registration",
+        "test_all_c08_universe_run_turn_input_evidence_is_exact",
+        "test_universe_run_turn_state",
+        "test_reference_graph_and_actual_c08_universe_run_turn"
+      ],
+      "runtime_proof": "/root/C08UniverseRunTurnProof"
+    },
+    "source_universe_run_turn_state_result.events": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_run_turn_state",
+      "godot_symbol": "source_universe_run_turn_state_result.events",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.runTurn()",
+      "java_expr": "        Events.fire(new TurnEvent());",
+      "rule": "Source-backed Universe.runTurn() field events.",
+      "tests": [
+        "test_c08_universe_run_turn_registration",
+        "test_all_c08_universe_run_turn_input_evidence_is_exact",
+        "test_universe_run_turn_state",
+        "test_reference_graph_and_actual_c08_universe_run_turn"
+      ],
+      "runtime_proof": "/root/C08UniverseRunTurnProof"
+    },
+    "source_universe_run_turn_state_result.save_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_run_turn_state",
+      "godot_symbol": "source_universe_run_turn_state_result.save_called",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.runTurn()",
+      "java_expr": "        Events.fire(new TurnEvent());",
+      "rule": "Source-backed Universe.runTurn() field save_called.",
+      "tests": [
+        "test_c08_universe_run_turn_registration",
+        "test_all_c08_universe_run_turn_input_evidence_is_exact",
+        "test_universe_run_turn_state",
+        "test_reference_graph_and_actual_c08_universe_run_turn"
+      ],
+      "runtime_proof": "/root/C08UniverseRunTurnProof"
+    },
+    "source_universe_run_turn_state_result.transfers": {
+      "status": "source-backed",
+      "godot_owner": "SourceUniverseState.source_universe_run_turn_state",
+      "godot_symbol": "source_universe_run_turn_state_result.transfers",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "java_method": "Universe.runTurn()",
+      "java_expr": "                                to.addItems(items);",
+      "rule": "Source-backed Universe.runTurn() field transfers.",
+      "tests": [
+        "test_c08_universe_run_turn_registration",
+        "test_all_c08_universe_run_turn_input_evidence_is_exact",
+        "test_universe_run_turn_state",
+        "test_reference_graph_and_actual_c08_universe_run_turn"
+      ],
+      "runtime_proof": "/root/C08UniverseRunTurnProof"
+    },
+    "source_version_init_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_init_state",
+      "godot_symbol": "source_version_init_state_input.context",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.init()",
+      "java_expr": "    public static void init(){",
+      "rule": "Source-backed Version.init() field context.",
+      "tests": [
+        "test_c08_version_init_registration",
+        "test_all_c08_version_init_input_evidence_is_exact",
+        "test_version_init_state",
+        "test_reference_graph_and_actual_c08_version_init"
+      ],
+      "runtime_proof": "/root/C08VersionInitProof"
+    },
+    "source_version_init_state_result.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_init_state",
+      "godot_symbol": "source_version_init_state_result.type",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.init()",
+      "java_expr": "        type = map.get(\"type\");",
+      "rule": "Source-backed Version.init() field type.",
+      "tests": [
+        "test_c08_version_init_registration",
+        "test_all_c08_version_init_input_evidence_is_exact",
+        "test_version_init_state",
+        "test_reference_graph_and_actual_c08_version_init"
+      ],
+      "runtime_proof": "/root/C08VersionInitProof"
+    },
+    "source_version_init_state_result.number": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_init_state",
+      "godot_symbol": "source_version_init_state_result.number",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.init()",
+      "java_expr": "        number = Integer.parseInt(map.get(\"number\", \"4\"));",
+      "rule": "Source-backed Version.init() field number.",
+      "tests": [
+        "test_c08_version_init_registration",
+        "test_all_c08_version_init_input_evidence_is_exact",
+        "test_version_init_state",
+        "test_reference_graph_and_actual_c08_version_init"
+      ],
+      "runtime_proof": "/root/C08VersionInitProof"
+    },
+    "source_version_init_state_result.modifier": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_init_state",
+      "godot_symbol": "source_version_init_state_result.modifier",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.init()",
+      "java_expr": "        modifier = map.get(\"modifier\");",
+      "rule": "Source-backed Version.init() field modifier.",
+      "tests": [
+        "test_c08_version_init_registration",
+        "test_all_c08_version_init_input_evidence_is_exact",
+        "test_version_init_state",
+        "test_reference_graph_and_actual_c08_version_init"
+      ],
+      "runtime_proof": "/root/C08VersionInitProof"
+    },
+    "source_version_init_state_result.commit_hash": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_init_state",
+      "godot_symbol": "source_version_init_state_result.commit_hash",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.init()",
+      "java_expr": "        commitHash = map.get(\"commitHash\", \"unknown\");",
+      "rule": "Source-backed Version.init() field commit_hash.",
+      "tests": [
+        "test_c08_version_init_registration",
+        "test_all_c08_version_init_input_evidence_is_exact",
+        "test_version_init_state",
+        "test_reference_graph_and_actual_c08_version_init"
+      ],
+      "runtime_proof": "/root/C08VersionInitProof"
+    },
+    "source_version_init_state_result.build_date": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_init_state",
+      "godot_symbol": "source_version_init_state_result.build_date",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.init()",
+      "java_expr": "        buildDate = map.get(\"buildDate\", \"unknown\");",
+      "rule": "Source-backed Version.init() field build_date.",
+      "tests": [
+        "test_c08_version_init_registration",
+        "test_all_c08_version_init_input_evidence_is_exact",
+        "test_version_init_state",
+        "test_reference_graph_and_actual_c08_version_init"
+      ],
+      "runtime_proof": "/root/C08VersionInitProof"
+    },
+    "source_version_init_state_result.is_steam": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_init_state",
+      "godot_symbol": "source_version_init_state_result.is_steam",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.init()",
+      "java_expr": "        isSteam = modifier.contains(\"steam\");",
+      "rule": "Source-backed Version.init() field is_steam.",
+      "tests": [
+        "test_c08_version_init_registration",
+        "test_all_c08_version_init_input_evidence_is_exact",
+        "test_version_init_state",
+        "test_reference_graph_and_actual_c08_version_init"
+      ],
+      "runtime_proof": "/root/C08VersionInitProof"
+    },
+    "source_version_init_state_result.build": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_init_state",
+      "godot_symbol": "source_version_init_state_result.build",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.init()",
+      "java_expr": "                e.printStackTrace();",
+      "rule": "Source-backed Version.init() field build.",
+      "tests": [
+        "test_c08_version_init_registration",
+        "test_all_c08_version_init_input_evidence_is_exact",
+        "test_version_init_state",
+        "test_reference_graph_and_actual_c08_version_init"
+      ],
+      "runtime_proof": "/root/C08VersionInitProof"
+    },
+    "source_version_init_state_result.revision": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_init_state",
+      "godot_symbol": "source_version_init_state_result.revision",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.init()",
+      "java_expr": "                e.printStackTrace();",
+      "rule": "Source-backed Version.init() field revision.",
+      "tests": [
+        "test_c08_version_init_registration",
+        "test_all_c08_version_init_input_evidence_is_exact",
+        "test_version_init_state",
+        "test_reference_graph_and_actual_c08_version_init"
+      ],
+      "runtime_proof": "/root/C08VersionInitProof"
+    },
+    "source_version_init_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_init_state",
+      "godot_symbol": "source_version_init_state_result.throws",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.init()",
+      "java_expr": "        number = Integer.parseInt(map.get(\"number\", \"4\"));",
+      "rule": "Source-backed Version.init() field throws.",
+      "tests": [
+        "test_c08_version_init_registration",
+        "test_all_c08_version_init_input_evidence_is_exact",
+        "test_version_init_state",
+        "test_reference_graph_and_actual_c08_version_init"
+      ],
+      "runtime_proof": "/root/C08VersionInitProof"
+    },
+    "source_version_init_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceVersionState.source_version_init_state",
+      "godot_symbol": "source_version_init_state_result.ops",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "java_method": "Version.init()",
+      "java_expr": "        PropertiesUtils.load(map, file.reader());",
+      "rule": "Source-backed Version.init() field ops.",
+      "tests": [
+        "test_c08_version_init_registration",
+        "test_all_c08_version_init_input_evidence_is_exact",
+        "test_version_init_state",
+        "test_reference_graph_and_actual_c08_version_init"
+      ],
+      "runtime_proof": "/root/C08VersionInitProof"
+    },
+    "source_game_service_check_update_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_update_state",
+      "godot_symbol": "source_game_service_check_update_state_input.context",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkUpdate()",
+      "java_expr": "    private void checkUpdate(){",
+      "rule": "Source-backed GameService.checkUpdate() field context.",
+      "tests": [
+        "test_c08_game_service_check_update_registration",
+        "test_all_c08_game_service_check_update_input_evidence_is_exact",
+        "test_game_service_check_update_state",
+        "test_reference_graph_and_actual_c08_game_service_check_update"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckUpdateProof"
+    },
+    "source_game_service_check_update_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_update_state",
+      "godot_symbol": "source_game_service_check_update_state_result.completed",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkUpdate()",
+      "java_expr": "                active10Polys.complete();",
+      "rule": "Source-backed GameService.checkUpdate() field completed.",
+      "tests": [
+        "test_c08_game_service_check_update_registration",
+        "test_all_c08_game_service_check_update_input_evidence_is_exact",
+        "test_game_service_check_update_state",
+        "test_reference_graph_and_actual_c08_game_service_check_update"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckUpdateProof"
+    },
+    "source_game_service_check_update_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_update_state",
+      "godot_symbol": "source_game_service_check_update_state_result.ops",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkUpdate()",
+      "java_expr": "            SStat.maxUnitActive.max(Groups.unit.count(t -> t.team == player.team()));",
+      "rule": "Source-backed GameService.checkUpdate() field ops.",
+      "tests": [
+        "test_c08_game_service_check_update_registration",
+        "test_all_c08_game_service_check_update_input_evidence_is_exact",
+        "test_game_service_check_update_state",
+        "test_reference_graph_and_actual_c08_game_service_check_update"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckUpdateProof"
+    },
+    "source_game_service_check_update_state_result.cores_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_update_state",
+      "godot_symbol": "source_game_service_check_update_state_result.cores_checked",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkUpdate()",
+      "java_expr": "            for(Building entity : player.team().cores()){",
+      "rule": "Source-backed GameService.checkUpdate() field cores_checked.",
+      "tests": [
+        "test_c08_game_service_check_update_registration",
+        "test_all_c08_game_service_check_update_input_evidence_is_exact",
+        "test_game_service_check_update_state",
+        "test_reference_graph_and_actual_c08_game_service_check_update"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckUpdateProof"
+    },
+    "source_game_service_check_update_state_result.graphs_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceGameServiceState.source_game_service_check_update_state",
+      "godot_symbol": "source_game_service_check_update_state_result.graphs_checked",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "java_method": "GameService.checkUpdate()",
+      "java_expr": "            for(var up : Groups.powerGraph){",
+      "rule": "Source-backed GameService.checkUpdate() field graphs_checked.",
+      "tests": [
+        "test_c08_game_service_check_update_registration",
+        "test_all_c08_game_service_check_update_input_evidence_is_exact",
+        "test_game_service_check_update_state",
+        "test_reference_graph_and_actual_c08_game_service_check_update"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckUpdateProof"
     }
   },
   "version": 1

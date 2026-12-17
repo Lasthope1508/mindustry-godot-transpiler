@@ -439,6 +439,139 @@ static func source_fog_control_force_update_state(team_id: int, build_team_id: i
 	return result
 
 
+# FogControl.update() (FogControl.java:189-316, N2839):
+# Frame: entity/settings descriptor confirmed by main
+# thread at numbering N2839. fog Dictionary team_id ->
+# FogData descriptor, fog_present models fog == null;
+# teams/units/flagged builds are descriptors with
+# precomputed tile/fogRadius/isOnlyAI/time values.
+# Threads are descriptors (priority NORM_PRIORITY-1=4,
+# daemon, started); notify/updateStatic/updateDynamic
+# are ops. Packed FogEvent x16 y16 radius16 team8.
+static func source_fog_control_update_state(context: Dictionary) -> Dictionary:
+	var ops: Array = []
+	var fog_present: bool = context.get("fog_present", false)
+	var fog: Dictionary = context.get("fog", {}).duplicate(true) if fog_present else {}
+	if not fog_present:
+		fog_present = true
+		ops.append("create_fog")
+	var static_fog: bool = context.get("static_fog", false)
+	var loaded_static: bool = context.get("loaded_static", false)
+	if static_fog and not loaded_static:
+		ops.append("push_static_blocks")
+		ops.append("update_static")
+		loaded_static = true
+	var static_thread: Variant = context.get("static_thread")
+	if not context.get("static_thread_present", false):
+		static_thread = {"name": "StaticFogThread", "priority": 4, "daemon": true, "started": true}
+		ops.append("create_static_thread")
+	var dynamic_thread: Variant = context.get("dynamic_thread")
+	if not context.get("dynamic_thread_present", false):
+		dynamic_thread = {"name": "DynamicFogThread", "priority": 4, "daemon": true, "started": true}
+		ops.append("create_dynamic_thread")
+	var dynamic_event_queue: Array = []
+	ops.append("clear_dynamic_event_queue")
+	var static_events: Array = context.get("static_events", []).duplicate()
+	var dynamic_events: Array = context.get("dynamic_events", []).duplicate()
+	var unit_event_queue: Array = context.get("unit_event_queue", []).duplicate()
+	var visited: Array = []
+	var last_index: int = context.get("last_entity_update_index", 0)
+	var headless_checked: bool = false
+	var build_size_checked: bool = false
+	var throws: bool = false
+	if context.get("rules_fog", false):
+		headless_checked = true
+		if not context.get("headless", false):
+			build_size_checked = true
+			var size: int = context.get("build_size", 0)
+			if size > 0:
+				var chunks: int = mini(5, size)
+				var iterated: int = maxi(1, size / chunks)
+				var i: int = last_index - int(last_index / size) * size if last_index >= 0 else -((-last_index) % size)
+				if i < 0:
+					throws = true
+				else:
+					var steps: int = 0
+					while steps < iterated:
+						visited.append(i)
+						steps += 1
+						i += 1
+						if i >= size:
+							i = 0
+					last_index = i
+	var created_teams: Array = []
+	var pushed_events: Array = []
+	var flushed_teams: Array = []
+	var time_checked_teams: Array = []
+	var ww: int = context.get("ww", 0)
+	if not throws:
+		for team in context.get("teams", []):
+			if team.get("only_ai", false):
+				continue
+			unit_event_queue = []
+			var team_id: int = team.get("team_id", 0)
+			if not fog.has(team_id):
+				fog[team_id] = {"static_data": [], "read": [], "write": [], "last_dynamic_ms": 0, "dynamic_updated": true}
+				created_teams.append(team_id)
+			var entry: Dictionary = fog[team_id].duplicate(true)
+			for unit in team.get("units", []):
+				if unit.get("fog_radius", 0.0) <= 0.0:
+					continue
+				var tx: int = unit.get("tile_x", 0)
+				var ty: int = unit.get("tile_y", 0)
+				var pos: int = tx + ty * ww
+				var event: int = (tx & 0xFFFF) | ((ty & 0xFFFF) << 16) | ((int(unit.get("fog_radius", 0.0)) & 0xFFFF) << 32) | ((team_id & 0xFF) << 48)
+				unit_event_queue.append(event)
+				if unit.get("last_fog_pos", 0) != pos:
+					if static_fog:
+						static_events.append(event)
+					pushed_events.append(event)
+					entry["dynamic_updated"] = true
+			if entry.get("dynamic_updated", false):
+				time_checked_teams.append(team_id)
+				if team.get("time_since_ms", 0) > 40:
+					entry["dynamic_updated"] = false
+					entry["last_dynamic_ms"] = team.get("now_ms", 0)
+					for build in team.get("flagged_builds", []):
+						var radius: int = int(floor(build.get("fog_radius", 0.0) + 0.5))
+						dynamic_event_queue.append((build.get("tile_x", 0) & 0xFFFF) | ((build.get("tile_y", 0) & 0xFFFF) << 16) | ((radius & 0xFFFF) << 32) | ((build.get("team_id", team_id) & 0xFF) << 48))
+					dynamic_event_queue.append_array(unit_event_queue)
+					flushed_teams.append(team_id)
+			fog[team_id] = entry
+	var just_loaded: bool = context.get("just_loaded", false)
+	if not throws and dynamic_event_queue.size() > 0:
+		dynamic_events = dynamic_event_queue.duplicate()
+		dynamic_event_queue = []
+		if just_loaded:
+			ops.append("update_dynamic_bits256")
+			just_loaded = false
+		ops.append("notify_dynamic")
+	var static_size_checked: bool = false
+	var static_thread_checked: bool = false
+	if not throws and static_fog:
+		static_size_checked = true
+		if static_events.size() > 0:
+			static_thread_checked = true
+			ops.append("notify_static")
+	return {"fog": fog, "fog_present": fog_present, "loaded_static": loaded_static, "static_thread": static_thread, "dynamic_thread": dynamic_thread, "dynamic_event_queue": dynamic_event_queue, "dynamic_events": dynamic_events, "static_events": static_events, "unit_event_queue": unit_event_queue, "visited_builds": visited, "last_entity_update_index": last_index, "just_loaded": just_loaded, "created_teams": created_teams, "pushed_events": pushed_events, "flushed_teams": flushed_teams, "time_checked_teams": time_checked_teams, "headless_checked": headless_checked, "build_size_checked": build_size_checked, "static_size_checked": static_size_checked, "static_thread_checked": static_thread_checked, "throws": throws, "ops": ops}
+
+
+# FogControl.StaticFogThread.run() (FogControl.java:
+# 325-342, N2839): one descriptor iteration of the
+# thread loop. InterruptedException while waiting
+# returns (thread ends); any other Exception from
+# updateStatic is swallowed silently.
+static func source_fog_control_static_thread_run_state(context: Dictionary) -> Dictionary:
+	var ops: Array = ["wait_notify_static"]
+	if context.get("interrupted", false):
+		ops.append("return")
+		return {"returned": true, "updated": false, "loop_continues": false, "ops": ops}
+	ops.append("update_static")
+	if context.get("update_throws", false):
+		ops.append("swallow_exception")
+	return {"returned": false, "updated": true, "loop_continues": true, "ops": ops}
+
+
 # FogControl.updateStatic() (FogControl.java:345-360):
 # Frame: Bits/stream descriptor confirmed by main thread
 # at numbering 2026-12-16. Packed FogEvent longs are
@@ -461,6 +594,23 @@ static func source_fog_control_update_static_state(fog: Dictionary, fog_present:
 			new_fog[team] = entry
 			applied += 1
 	return {"fog": new_fog, "static_events": [], "applied": applied, "throws": false}
+
+
+# FogControl.DynamicFogThread.run() (FogControl.java:
+# 370-392, N2839): one descriptor iteration of the
+# thread loop. InterruptedException while waiting
+# returns (thread ends); any other Exception from
+# updateDynamic(cleared) printStackTrace, unlike the
+# static thread. cleared identity passthrough.
+static func source_fog_control_dynamic_thread_run_state(context: Dictionary) -> Dictionary:
+	var ops: Array = ["wait_notify_dynamic"]
+	if context.get("interrupted", false):
+		ops.append("return")
+		return {"returned": true, "updated": false, "loop_continues": false, "cleared": context.get("cleared"), "ops": ops}
+	ops.append("update_dynamic")
+	if context.get("update_throws", false):
+		ops.append("print_stack_trace")
+	return {"returned": false, "updated": true, "loop_continues": true, "cleared": context.get("cleared"), "ops": ops}
 
 
 # FogControl.updateDynamic(Bits) (FogControl.java:395-437):

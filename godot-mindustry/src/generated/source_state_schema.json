@@ -388974,6 +388974,574 @@
       },
       "runtime_proof": "/root/C08ControlPlaySectorReloaderProof",
       "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) state."
+    },
+    "source_fog_control_update_state_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_update_state",
+      "source_slice": "N2839",
+      "keys": {
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        if(fog == null){",
+          "rule": "Source-backed FogControl.update() field context.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlUpdateProof",
+      "rule": "Source-backed FogControl.update() state."
+    },
+    "source_fog_control_update_state_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_update_state",
+      "source_slice": "N2839",
+      "keys": {
+        "fog": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            fog = new FogData[256];",
+          "rule": "Source-backed FogControl.update() field fog.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_state"
+          ]
+        },
+        "loaded_static": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            loadedStatic = true;",
+          "rule": "Source-backed FogControl.update() field loaded_static.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            pushStaticBlocks(false);",
+          "rule": "Source-backed FogControl.update() field ops.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_state"
+          ]
+        },
+        "visited_builds": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                Groups.build.index(i).updateFogVisibility();",
+          "rule": "Source-backed FogControl.update() field visited_builds.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_state"
+          ]
+        },
+        "last_entity_update_index": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            lastEntityUpdateIndex = i;",
+          "rule": "Source-backed FogControl.update() field last_entity_update_index.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_state"
+          ]
+        },
+        "dynamic_event_queue": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        dynamicEventQueue.clear();",
+          "rule": "Source-backed FogControl.update() field dynamic_event_queue.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_state"
+          ]
+        },
+        "dynamic_events": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                dynamicEvents.addAll(dynamicEventQueue);",
+          "rule": "Source-backed FogControl.update() field dynamic_events.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_state"
+          ]
+        },
+        "static_events": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                            pushEvent(event, false);",
+          "rule": "Source-backed FogControl.update() field static_events.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_state"
+          ]
+        },
+        "just_loaded": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                justLoaded = false;",
+          "rule": "Source-backed FogControl.update() field just_loaded.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            int i = lastEntityUpdateIndex % size;",
+          "rule": "Source-backed FogControl.update() field throws.",
+          "used_by": [
+            "SourceGameState.source_fog_control_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlUpdateProof",
+      "rule": "Source-backed FogControl.update() state."
+    },
+    "source_fog_control_static_thread_run_state_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_static_thread_run_state",
+      "source_slice": "N2839",
+      "keys": {
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        public void run(){",
+          "rule": "Source-backed FogControl.StaticFogThread.run() field context.",
+          "used_by": [
+            "SourceGameState.source_fog_control_static_thread_run_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlStaticThreadRunProof",
+      "rule": "Source-backed FogControl.StaticFogThread.run() state."
+    },
+    "source_fog_control_static_thread_run_state_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_static_thread_run_state",
+      "source_slice": "N2839",
+      "keys": {
+        "returned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                            return;",
+          "rule": "Source-backed FogControl.StaticFogThread.run() field returned.",
+          "used_by": [
+            "SourceGameState.source_fog_control_static_thread_run_state"
+          ]
+        },
+        "updated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                    updateStatic();",
+          "rule": "Source-backed FogControl.StaticFogThread.run() field updated.",
+          "used_by": [
+            "SourceGameState.source_fog_control_static_thread_run_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                            notifyStatic.wait();",
+          "rule": "Source-backed FogControl.StaticFogThread.run() field ops.",
+          "used_by": [
+            "SourceGameState.source_fog_control_static_thread_run_state"
+          ]
+        },
+        "loop_continues": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            while(true){",
+          "rule": "Source-backed FogControl.StaticFogThread.run() field loop_continues.",
+          "used_by": [
+            "SourceGameState.source_fog_control_static_thread_run_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlStaticThreadRunProof",
+      "rule": "Source-backed FogControl.StaticFogThread.run() state."
+    },
+    "source_fog_control_dynamic_thread_run_state_input": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_dynamic_thread_run_state",
+      "source_slice": "N2839",
+      "keys": {
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "        public void run(){",
+          "rule": "Source-backed FogControl.DynamicFogThread.run() field context.",
+          "used_by": [
+            "SourceGameState.source_fog_control_dynamic_thread_run_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlDynamicThreadRunProof",
+      "rule": "Source-backed FogControl.DynamicFogThread.run() state."
+    },
+    "source_fog_control_dynamic_thread_run_state_result": {
+      "status": "active",
+      "owner": "SourceGameState.source_fog_control_dynamic_thread_run_state",
+      "source_slice": "N2839",
+      "keys": {
+        "returned": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                            return;",
+          "rule": "Source-backed FogControl.DynamicFogThread.run() field returned.",
+          "used_by": [
+            "SourceGameState.source_fog_control_dynamic_thread_run_state"
+          ]
+        },
+        "updated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                    updateDynamic(cleared);",
+          "rule": "Source-backed FogControl.DynamicFogThread.run() field updated.",
+          "used_by": [
+            "SourceGameState.source_fog_control_dynamic_thread_run_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                            notifyDynamic.wait();",
+          "rule": "Source-backed FogControl.DynamicFogThread.run() field ops.",
+          "used_by": [
+            "SourceGameState.source_fog_control_dynamic_thread_run_state"
+          ]
+        },
+        "loop_continues": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "            while(true){",
+          "rule": "Source-backed FogControl.DynamicFogThread.run() field loop_continues.",
+          "used_by": [
+            "SourceGameState.source_fog_control_dynamic_thread_run_state"
+          ]
+        },
+        "cleared": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/FogControl.java",
+          "java_expr": "                    updateDynamic(cleared);",
+          "rule": "Source-backed FogControl.DynamicFogThread.run() field cleared.",
+          "used_by": [
+            "SourceGameState.source_fog_control_dynamic_thread_run_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FogControlDynamicThreadRunProof",
+      "rule": "Source-backed FogControl.DynamicFogThread.run() state."
+    },
+    "source_universe_run_turn_state_input": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_run_turn_state",
+      "source_slice": "N2839",
+      "keys": {
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "    public void runTurn(){",
+          "rule": "Source-backed Universe.runTurn() field context.",
+          "used_by": [
+            "SourceUniverseState.source_universe_run_turn_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseRunTurnProof",
+      "rule": "Source-backed Universe.runTurn() state."
+    },
+    "source_universe_run_turn_state_result": {
+      "status": "active",
+      "owner": "SourceUniverseState.source_universe_run_turn_state",
+      "source_slice": "N2839",
+      "keys": {
+        "turn": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        turn++;",
+          "rule": "Source-backed Universe.runTurn() field turn.",
+          "used_by": [
+            "SourceUniverseState.source_universe_run_turn_state"
+          ]
+        },
+        "new_seconds_passed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        int newSecondsPassed = (int)(turnDuration / 60);",
+          "rule": "Source-backed Universe.runTurn() field new_seconds_passed.",
+          "used_by": [
+            "SourceUniverseState.source_universe_run_turn_state"
+          ]
+        },
+        "planets": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "            if(current != null && current != planet && !current.updateGroup.contains(planet) && !planet.updateGroup.contains(current)){",
+          "rule": "Source-backed Universe.runTurn() field planets.",
+          "used_by": [
+            "SourceUniverseState.source_universe_run_turn_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "                        sector.info.lastImported.clear();",
+          "rule": "Source-backed Universe.runTurn() field ops.",
+          "used_by": [
+            "SourceUniverseState.source_universe_run_turn_state"
+          ]
+        },
+        "events": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        Events.fire(new TurnEvent());",
+          "rule": "Source-backed Universe.runTurn() field events.",
+          "used_by": [
+            "SourceUniverseState.source_universe_run_turn_state"
+          ]
+        },
+        "save_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "        Events.fire(new TurnEvent());",
+          "rule": "Source-backed Universe.runTurn() field save_called.",
+          "used_by": [
+            "SourceUniverseState.source_universe_run_turn_state"
+          ]
+        },
+        "transfers": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Universe.java",
+          "java_expr": "                                to.addItems(items);",
+          "rule": "Source-backed Universe.runTurn() field transfers.",
+          "used_by": [
+            "SourceUniverseState.source_universe_run_turn_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UniverseRunTurnProof",
+      "rule": "Source-backed Universe.runTurn() state."
+    },
+    "source_version_init_state_input": {
+      "status": "active",
+      "owner": "SourceVersionState.source_version_init_state",
+      "source_slice": "N2839",
+      "keys": {
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "    public static void init(){",
+          "rule": "Source-backed Version.init() field context.",
+          "used_by": [
+            "SourceVersionState.source_version_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08VersionInitProof",
+      "rule": "Source-backed Version.init() state."
+    },
+    "source_version_init_state_result": {
+      "status": "active",
+      "owner": "SourceVersionState.source_version_init_state",
+      "source_slice": "N2839",
+      "keys": {
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        type = map.get(\"type\");",
+          "rule": "Source-backed Version.init() field type.",
+          "used_by": [
+            "SourceVersionState.source_version_init_state"
+          ]
+        },
+        "number": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        number = Integer.parseInt(map.get(\"number\", \"4\"));",
+          "rule": "Source-backed Version.init() field number.",
+          "used_by": [
+            "SourceVersionState.source_version_init_state"
+          ]
+        },
+        "modifier": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        modifier = map.get(\"modifier\");",
+          "rule": "Source-backed Version.init() field modifier.",
+          "used_by": [
+            "SourceVersionState.source_version_init_state"
+          ]
+        },
+        "commit_hash": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        commitHash = map.get(\"commitHash\", \"unknown\");",
+          "rule": "Source-backed Version.init() field commit_hash.",
+          "used_by": [
+            "SourceVersionState.source_version_init_state"
+          ]
+        },
+        "build_date": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        buildDate = map.get(\"buildDate\", \"unknown\");",
+          "rule": "Source-backed Version.init() field build_date.",
+          "used_by": [
+            "SourceVersionState.source_version_init_state"
+          ]
+        },
+        "is_steam": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        isSteam = modifier.contains(\"steam\");",
+          "rule": "Source-backed Version.init() field is_steam.",
+          "used_by": [
+            "SourceVersionState.source_version_init_state"
+          ]
+        },
+        "build": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "                e.printStackTrace();",
+          "rule": "Source-backed Version.init() field build.",
+          "used_by": [
+            "SourceVersionState.source_version_init_state"
+          ]
+        },
+        "revision": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "                e.printStackTrace();",
+          "rule": "Source-backed Version.init() field revision.",
+          "used_by": [
+            "SourceVersionState.source_version_init_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        number = Integer.parseInt(map.get(\"number\", \"4\"));",
+          "rule": "Source-backed Version.init() field throws.",
+          "used_by": [
+            "SourceVersionState.source_version_init_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/Version.java",
+          "java_expr": "        PropertiesUtils.load(map, file.reader());",
+          "rule": "Source-backed Version.init() field ops.",
+          "used_by": [
+            "SourceVersionState.source_version_init_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08VersionInitProof",
+      "rule": "Source-backed Version.init() state."
+    },
+    "source_game_service_check_update_state_input": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_check_update_state",
+      "source_slice": "N2839",
+      "keys": {
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "    private void checkUpdate(){",
+          "rule": "Source-backed GameService.checkUpdate() field context.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceCheckUpdateProof",
+      "rule": "Source-backed GameService.checkUpdate() state."
+    },
+    "source_game_service_check_update_state_result": {
+      "status": "active",
+      "owner": "SourceGameServiceState.source_game_service_check_update_state",
+      "source_slice": "N2839",
+      "keys": {
+        "completed": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "                active10Polys.complete();",
+          "rule": "Source-backed GameService.checkUpdate() field completed.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_update_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "            SStat.maxUnitActive.max(Groups.unit.count(t -> t.team == player.team()));",
+          "rule": "Source-backed GameService.checkUpdate() field ops.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_update_state"
+          ]
+        },
+        "cores_checked": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "            for(Building entity : player.team().cores()){",
+          "rule": "Source-backed GameService.checkUpdate() field cores_checked.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_update_state"
+          ]
+        },
+        "graphs_checked": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/service/GameService.java",
+          "java_expr": "            for(var up : Groups.powerGraph){",
+          "rule": "Source-backed GameService.checkUpdate() field graphs_checked.",
+          "used_by": [
+            "SourceGameServiceState.source_game_service_check_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GameServiceCheckUpdateProof",
+      "rule": "Source-backed GameService.checkUpdate() state."
     }
   },
   "version": 1

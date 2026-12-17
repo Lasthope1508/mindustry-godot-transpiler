@@ -170,6 +170,102 @@ static func source_universe_get_loadout_state(schematics_null: bool, core_name: 
 	return {"loadout": null, "settings_key": settings_key, "found": false, "used_first": false}
 
 
+# Universe.runTurn() (Universe.java:151-267, N2839):
+# Frame: entity/settings descriptor confirmed by main
+# thread at numbering N2839. Planets/sectors/items are
+# descriptors; chance/random/callee results precomputed
+# (chance_result, random_2_4). turnDuration, invasion
+# grace 20 and base chance 1/100 are Java constants
+# passed as context values with those defaults.
+static func source_universe_run_turn_state(context: Dictionary) -> Dictionary:
+	var ops: Array = []
+	var events: Array = []
+	var transfers: Array = []
+	var skipped_planets: Array = []
+	var chance_checked: Array = []
+	var turn: int = context.get("turn", 0) + 1
+	var turn_duration: float = context.get("turn_duration", 7200.0)
+	var new_seconds: int = int(turn_duration / 60.0)
+	var current: Variant = context.get("current_planet")
+	var current_group: Array = context.get("current_update_group", [])
+	var planets: Array = context.get("planets", []).duplicate(true)
+	var rules: Dictionary = {}
+	for planet in planets:
+		var pname: String = planet.get("name", "")
+		if current != null and current != pname and not current_group.has(pname) and not planet.get("update_group", []).has(current):
+			skipped_planets.append(pname)
+			continue
+		var sectors: Array = planet.get("sectors", [])
+		if planet.get("legacy_launch_pads", false):
+			for sector in sectors:
+				if sector.get("has_base", false) and not sector.get("being_played", false):
+					sector["last_imported"] = {}
+					ops.append(["clear_last_imported", sector.get("id")])
+			for sector in sectors:
+				if sector.get("has_base", false) and not sector.get("being_played", false) and not sector.get("attacked", false):
+					var dest: Variant = sector.get("destination")
+					if dest != null and dest.get("has_base", false) and dest.get("planet", "") == pname:
+						var items: Dictionary = {}
+						for item in sector.get("export", {}):
+							items[item] = int(sector["export"][item] * new_seconds)
+						for target in sectors:
+							if target.get("id") == dest.get("id"):
+								for item in items:
+									target["items"][item] = target["items"].get(item, 0) + items[item]
+									target["last_imported"][item] = target["last_imported"].get(item, 0) + items[item]
+						transfers.append({"from": sector.get("id"), "to": dest.get("id"), "items": items})
+						ops.append(["export_transfer", sector.get("id"), dest.get("id")])
+		for sector in sectors:
+			if not sector.get("has_base", false):
+				continue
+			if sector.get("import_rate_cache_present", false):
+				ops.append(["refresh_import_rates", sector.get("id")])
+			if sector.get("attacked", false):
+				sector["minutes_captured"] = 0.0
+			else:
+				sector["minutes_captured"] = sector.get("minutes_captured", 0.0) + turn_duration / 60.0 / 60.0
+			if sector.get("attacked", false):
+				continue
+			if not sector.get("being_played", false):
+				for item in sector.get("production", {}):
+					var add: int = mini(int(sector["production"][item] * new_seconds), sector.get("storage_capacity", 0) - sector["items"].get(item, 0))
+					sector["items"][item] = sector["items"].get(item, 0) + add
+				if planet.get("legacy_launch_pads", false):
+					for item in sector.get("export", {}):
+						var prod_mean: float = sector.get("production", {}).get(item, 0.0)
+						if sector["items"].get(item, 0) <= 0 and prod_mean < 0.0 and sector["export"][item] > 0.0:
+							sector["export"][item] = minf(sector["last_imported"].get(item, 0) / float(new_seconds), sector["export"][item])
+				for item in sector["items"]:
+					if sector["items"][item] < 0:
+						sector["items"][item] = 0
+				ops.append(["save_info", sector.get("id")])
+			if planet.get("sector_invasion", false) and sector.get("minutes_captured", 0.0) > 20.0 and sector.get("has_spawns", false):
+				var count: int = 0
+				for near in sector.get("near", []):
+					if near.get("has_enemy_base", false) and not near.get("has_base", false) and (not near.get("preset_present", false) or not near.get("preset_require_unlock", false)):
+						count += 1
+				if count > 0:
+					chance_checked.append(sector.get("id"))
+					ops.append(["invasion_chance", sector.get("id"), 0.01 * (0.8 + (count - 1) * 0.3)])
+					if sector.get("chance_result", false):
+						var wave_max: int = maxi(sector.get("win_wave", 0), sector.get("state_wave", 0) if sector.get("being_played", false) else sector.get("wave", 0)) + sector.get("random_2_4", 0) * 5
+						if sector.get("being_played", false):
+							rules = {"win_wave": wave_max, "waves": true, "attack_mode": false}
+							ops.append("apply_campaign_rules")
+							if sector.get("net_server", false):
+								ops.append("call_set_rules")
+						else:
+							sector["win_wave"] = wave_max
+							sector["waves"] = true
+							sector["attack"] = false
+							ops.append(["save_info", sector.get("id")])
+						events.append("sector_invasion")
+		planet["sectors"] = sectors
+	events.append("turn")
+	ops.append("save")
+	return {"turn": turn, "new_seconds_passed": new_seconds, "planets": planets, "skipped_planets": skipped_planets, "transfers": transfers, "chance_checked": chance_checked, "rules": rules, "events": events, "save_called": true, "ops": ops}
+
+
 # Universe.updateNetSeconds(int) (N2722, Universe.java:269-271):
 # plain assignment of the netSeconds field; GD returns the new
 # field value.

@@ -154344,6 +154344,190 @@
       ],
       "runtime_proof": "/root/C08ControlPlaySectorReloaderProof",
       "rule": "Source-backed Control.playSector(Sector,Sector,WorldReloader) state."
+    },
+    "SourceGameState.source_fog_control_update_state": {
+      "status": "active",
+      "source_slice": "N2839",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "source_method": "FogControl.update()",
+      "params": [
+        {
+          "name": "context",
+          "type": "Dictionary",
+          "schema": "source_fog_control_update_state_input.context"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "fog",
+        "loaded_static",
+        "ops",
+        "visited_builds",
+        "last_entity_update_index",
+        "dynamic_event_queue",
+        "dynamic_events",
+        "static_events",
+        "just_loaded",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_fog_control_update_registration",
+        "test_all_c08_fog_control_update_input_evidence_is_exact",
+        "test_fog_control_update_state",
+        "test_reference_graph_and_actual_c08_fog_control_update"
+      ],
+      "runtime_proof": "/root/C08FogControlUpdateProof",
+      "rule": "Source-backed FogControl.update() state."
+    },
+    "SourceGameState.source_fog_control_static_thread_run_state": {
+      "status": "active",
+      "source_slice": "N2839",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "source_method": "FogControl.StaticFogThread.run()",
+      "params": [
+        {
+          "name": "context",
+          "type": "Dictionary",
+          "schema": "source_fog_control_static_thread_run_state_input.context"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "returned",
+        "updated",
+        "ops",
+        "loop_continues"
+      ],
+      "tests": [
+        "test_c08_fog_control_static_thread_run_registration",
+        "test_all_c08_fog_control_static_thread_run_input_evidence_is_exact",
+        "test_fog_control_static_thread_run_state",
+        "test_reference_graph_and_actual_c08_fog_control_static_thread_run"
+      ],
+      "runtime_proof": "/root/C08FogControlStaticThreadRunProof",
+      "rule": "Source-backed FogControl.StaticFogThread.run() state."
+    },
+    "SourceGameState.source_fog_control_dynamic_thread_run_state": {
+      "status": "active",
+      "source_slice": "N2839",
+      "java_source": "core/src/mindustry/game/FogControl.java",
+      "source_method": "FogControl.DynamicFogThread.run()",
+      "params": [
+        {
+          "name": "context",
+          "type": "Dictionary",
+          "schema": "source_fog_control_dynamic_thread_run_state_input.context"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "returned",
+        "updated",
+        "ops",
+        "loop_continues",
+        "cleared"
+      ],
+      "tests": [
+        "test_c08_fog_control_dynamic_thread_run_registration",
+        "test_all_c08_fog_control_dynamic_thread_run_input_evidence_is_exact",
+        "test_fog_control_dynamic_thread_run_state",
+        "test_reference_graph_and_actual_c08_fog_control_dynamic_thread_run"
+      ],
+      "runtime_proof": "/root/C08FogControlDynamicThreadRunProof",
+      "rule": "Source-backed FogControl.DynamicFogThread.run() state."
+    },
+    "SourceUniverseState.source_universe_run_turn_state": {
+      "status": "active",
+      "source_slice": "N2839",
+      "java_source": "core/src/mindustry/game/Universe.java",
+      "source_method": "Universe.runTurn()",
+      "params": [
+        {
+          "name": "context",
+          "type": "Dictionary",
+          "schema": "source_universe_run_turn_state_input.context"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "turn",
+        "new_seconds_passed",
+        "planets",
+        "ops",
+        "events",
+        "save_called",
+        "transfers"
+      ],
+      "tests": [
+        "test_c08_universe_run_turn_registration",
+        "test_all_c08_universe_run_turn_input_evidence_is_exact",
+        "test_universe_run_turn_state",
+        "test_reference_graph_and_actual_c08_universe_run_turn"
+      ],
+      "runtime_proof": "/root/C08UniverseRunTurnProof",
+      "rule": "Source-backed Universe.runTurn() state."
+    },
+    "SourceVersionState.source_version_init_state": {
+      "status": "active",
+      "source_slice": "N2839",
+      "java_source": "core/src/mindustry/core/Version.java",
+      "source_method": "Version.init()",
+      "params": [
+        {
+          "name": "context",
+          "type": "Dictionary",
+          "schema": "source_version_init_state_input.context"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "type",
+        "number",
+        "modifier",
+        "commit_hash",
+        "build_date",
+        "is_steam",
+        "build",
+        "revision",
+        "throws",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_version_init_registration",
+        "test_all_c08_version_init_input_evidence_is_exact",
+        "test_version_init_state",
+        "test_reference_graph_and_actual_c08_version_init"
+      ],
+      "runtime_proof": "/root/C08VersionInitProof",
+      "rule": "Source-backed Version.init() state."
+    },
+    "SourceGameServiceState.source_game_service_check_update_state": {
+      "status": "active",
+      "source_slice": "N2839",
+      "java_source": "core/src/mindustry/service/GameService.java",
+      "source_method": "GameService.checkUpdate()",
+      "params": [
+        {
+          "name": "context",
+          "type": "Dictionary",
+          "schema": "source_game_service_check_update_state_input.context"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "completed",
+        "ops",
+        "cores_checked",
+        "graphs_checked"
+      ],
+      "tests": [
+        "test_c08_game_service_check_update_registration",
+        "test_all_c08_game_service_check_update_input_evidence_is_exact",
+        "test_game_service_check_update_state",
+        "test_reference_graph_and_actual_c08_game_service_check_update"
+      ],
+      "runtime_proof": "/root/C08GameServiceCheckUpdateProof",
+      "rule": "Source-backed GameService.checkUpdate() state."
     }
   },
   "policy": {
