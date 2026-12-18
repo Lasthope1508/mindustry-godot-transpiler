@@ -347225,6 +347225,262 @@
         "test_reference_graph_and_actual_c08_sector_presets_load"
       ],
       "runtime_proof": "/root/C08SectorPresetsLoadProof"
+    },
+    "source_erekir_tech_tree_load_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_load_state",
+      "godot_symbol": "source_erekir_tech_tree_load_state_input.throw_at",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed ErekirTechTree.load() input throw_at.",
+      "tests": [
+        "test_c08_erekir_tech_tree_load_registration",
+        "test_all_c08_erekir_tech_tree_load_input_evidence_is_exact",
+        "test_erekir_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeLoadProof"
+    },
+    "source_erekir_tech_tree_load_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_load_state",
+      "godot_symbol": "source_erekir_tech_tree_load_state_input.error",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed ErekirTechTree.load() input error.",
+      "tests": [
+        "test_c08_erekir_tech_tree_load_registration",
+        "test_all_c08_erekir_tech_tree_load_input_evidence_is_exact",
+        "test_erekir_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeLoadProof"
+    },
+    "source_erekir_tech_tree_load_state_result.assignments": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_load_state",
+      "godot_symbol": "source_erekir_tech_tree_load_state_result.assignments",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.load()",
+      "java_expr": "        Planets.erekir.techTree = nodeRoot(\"erekir\", coreBastion, true, () -> {",
+      "rule": "Source-backed ErekirTechTree.load() output assignments.",
+      "tests": [
+        "test_c08_erekir_tech_tree_load_registration",
+        "test_all_c08_erekir_tech_tree_load_input_evidence_is_exact",
+        "test_erekir_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeLoadProof"
+    },
+    "source_erekir_tech_tree_load_state_result.kinds": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_load_state",
+      "godot_symbol": "source_erekir_tech_tree_load_state_result.kinds",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.load()",
+      "java_expr": "            nodeProduce(Items.beryllium, () -> {",
+      "rule": "Source-backed ErekirTechTree.load() output kinds.",
+      "tests": [
+        "test_c08_erekir_tech_tree_load_registration",
+        "test_all_c08_erekir_tech_tree_load_input_evidence_is_exact",
+        "test_erekir_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeLoadProof"
+    },
+    "source_erekir_tech_tree_load_state_result.parents": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_load_state",
+      "godot_symbol": "source_erekir_tech_tree_load_state_result.parents",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.load()",
+      "java_expr": "            node(duct, erekirSector, () -> {",
+      "rule": "Source-backed ErekirTechTree.load() output parents.",
+      "tests": [
+        "test_c08_erekir_tech_tree_load_registration",
+        "test_all_c08_erekir_tech_tree_load_input_evidence_is_exact",
+        "test_erekir_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeLoadProof"
+    },
+    "source_erekir_tech_tree_load_state_result.objectives": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_load_state",
+      "godot_symbol": "source_erekir_tech_tree_load_state_result.objectives",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.load()",
+      "java_expr": "        Seq<Objective> erekirSector = Seq.with(new OnPlanet(Planets.erekir));",
+      "rule": "Source-backed ErekirTechTree.load() output objectives.",
+      "tests": [
+        "test_c08_erekir_tech_tree_load_registration",
+        "test_all_c08_erekir_tech_tree_load_input_evidence_is_exact",
+        "test_erekir_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeLoadProof"
+    },
+    "source_erekir_tech_tree_load_state_result.root_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_load_state",
+      "godot_symbol": "source_erekir_tech_tree_load_state_result.root_name",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.load()",
+      "java_expr": "        Planets.erekir.techTree = nodeRoot(\"erekir\", coreBastion, true, () -> {",
+      "rule": "Source-backed ErekirTechTree.load() output root_name.",
+      "tests": [
+        "test_c08_erekir_tech_tree_load_registration",
+        "test_all_c08_erekir_tech_tree_load_input_evidence_is_exact",
+        "test_erekir_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeLoadProof"
+    },
+    "source_erekir_tech_tree_load_state_result.root_content": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_load_state",
+      "godot_symbol": "source_erekir_tech_tree_load_state_result.root_content",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.load()",
+      "java_expr": "        Planets.erekir.techTree = nodeRoot(\"erekir\", coreBastion, true, () -> {",
+      "rule": "Source-backed ErekirTechTree.load() output root_content.",
+      "tests": [
+        "test_c08_erekir_tech_tree_load_registration",
+        "test_all_c08_erekir_tech_tree_load_input_evidence_is_exact",
+        "test_erekir_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeLoadProof"
+    },
+    "source_erekir_tech_tree_load_state_result.root_flag": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_load_state",
+      "godot_symbol": "source_erekir_tech_tree_load_state_result.root_flag",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.load()",
+      "java_expr": "        Planets.erekir.techTree = nodeRoot(\"erekir\", coreBastion, true, () -> {",
+      "rule": "Source-backed ErekirTechTree.load() output root_flag.",
+      "tests": [
+        "test_c08_erekir_tech_tree_load_registration",
+        "test_all_c08_erekir_tech_tree_load_input_evidence_is_exact",
+        "test_erekir_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeLoadProof"
+    },
+    "source_erekir_tech_tree_load_state_result.rebalance_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_load_state",
+      "godot_symbol": "source_erekir_tech_tree_load_state_result.rebalance_called",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.load()",
+      "java_expr": "        rebalance();",
+      "rule": "Source-backed ErekirTechTree.load() output rebalance_called.",
+      "tests": [
+        "test_c08_erekir_tech_tree_load_registration",
+        "test_all_c08_erekir_tech_tree_load_input_evidence_is_exact",
+        "test_erekir_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeLoadProof"
+    },
+    "source_erekir_tech_tree_load_state_result.cost_default": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_load_state",
+      "godot_symbol": "source_erekir_tech_tree_load_state_result.cost_default",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.load()",
+      "java_expr": "        for(var item : content.items()) costMultipliers.put(item, 0.9f);",
+      "rule": "Source-backed ErekirTechTree.load() output cost_default.",
+      "tests": [
+        "test_c08_erekir_tech_tree_load_registration",
+        "test_all_c08_erekir_tech_tree_load_input_evidence_is_exact",
+        "test_erekir_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeLoadProof"
+    },
+    "source_erekir_tech_tree_load_state_result.cost_overrides": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_load_state",
+      "godot_symbol": "source_erekir_tech_tree_load_state_result.cost_overrides",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.load()",
+      "java_expr": "        costMultipliers.put(Items.oxide, 0.5f);",
+      "rule": "Source-backed ErekirTechTree.load() output cost_overrides.",
+      "tests": [
+        "test_c08_erekir_tech_tree_load_registration",
+        "test_all_c08_erekir_tech_tree_load_input_evidence_is_exact",
+        "test_erekir_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeLoadProof"
+    },
+    "source_erekir_tech_tree_load_state_result.context_cost_assigned": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_load_state",
+      "godot_symbol": "source_erekir_tech_tree_load_state_result.context_cost_assigned",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.load()",
+      "java_expr": "            context().researchCostMultipliers = costMultipliers;",
+      "rule": "Source-backed ErekirTechTree.load() output context_cost_assigned.",
+      "tests": [
+        "test_c08_erekir_tech_tree_load_registration",
+        "test_all_c08_erekir_tech_tree_load_input_evidence_is_exact",
+        "test_erekir_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeLoadProof"
+    },
+    "source_erekir_tech_tree_load_state_result.tech_tree_assigned": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_load_state",
+      "godot_symbol": "source_erekir_tech_tree_load_state_result.tech_tree_assigned",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.load()",
+      "java_expr": "        Planets.erekir.techTree = nodeRoot(\"erekir\", coreBastion, true, () -> {",
+      "rule": "Source-backed ErekirTechTree.load() output tech_tree_assigned.",
+      "tests": [
+        "test_c08_erekir_tech_tree_load_registration",
+        "test_all_c08_erekir_tech_tree_load_input_evidence_is_exact",
+        "test_erekir_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeLoadProof"
+    },
+    "source_erekir_tech_tree_load_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_load_state",
+      "godot_symbol": "source_erekir_tech_tree_load_state_result.throws",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed ErekirTechTree.load() output throws.",
+      "tests": [
+        "test_c08_erekir_tech_tree_load_registration",
+        "test_all_c08_erekir_tech_tree_load_input_evidence_is_exact",
+        "test_erekir_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeLoadProof"
+    },
+    "source_erekir_tech_tree_load_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_load_state",
+      "godot_symbol": "source_erekir_tech_tree_load_state_result.completed",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_method": "ErekirTechTree.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed ErekirTechTree.load() output completed.",
+      "tests": [
+        "test_c08_erekir_tech_tree_load_registration",
+        "test_all_c08_erekir_tech_tree_load_input_evidence_is_exact",
+        "test_erekir_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeLoadProof"
     }
   },
   "version": 1

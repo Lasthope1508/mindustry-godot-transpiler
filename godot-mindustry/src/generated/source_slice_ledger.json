@@ -161920,6 +161920,60 @@
         "Canonical-only: java_source has no /type/, mirror JSONs untouched.",
         "SectorPresets.load() live side effects are descriptor values only."
       ]
+    },
+    "N2845": {
+      "status": "done",
+      "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+      "java_class": "mindustry.content.ErekirTechTree",
+      "java_method": "ErekirTechTree.load()",
+      "godot_owner": "SourceTechTreeState.source_erekir_tech_tree_load_state",
+      "exact_exprs": [
+        "    public static void load(){",
+        "        rebalance();",
+        "        Seq<Objective> erekirSector = Seq.with(new OnPlanet(Planets.erekir));",
+        "        for(var item : content.items()) costMultipliers.put(item, 0.9f);",
+        "        costMultipliers.put(Items.oxide, 0.5f);",
+        "        costMultipliers.put(Items.phaseFabric, 0.2f);",
+        "        Planets.erekir.techTree = nodeRoot(\"erekir\", coreBastion, true, () -> {",
+        "            context().researchCostMultipliers = costMultipliers;",
+        "            node(duct, erekirSector, () -> {",
+        "            node(onset, () -> {",
+        "            nodeProduce(Items.beryllium, () -> {"
+      ],
+      "source_symbols": [
+        "source_erekir_tech_tree_load_state_input.throw_at",
+        "source_erekir_tech_tree_load_state_input.error",
+        "source_erekir_tech_tree_load_state_result.assignments",
+        "source_erekir_tech_tree_load_state_result.kinds",
+        "source_erekir_tech_tree_load_state_result.parents",
+        "source_erekir_tech_tree_load_state_result.objectives",
+        "source_erekir_tech_tree_load_state_result.root_name",
+        "source_erekir_tech_tree_load_state_result.root_content",
+        "source_erekir_tech_tree_load_state_result.root_flag",
+        "source_erekir_tech_tree_load_state_result.rebalance_called",
+        "source_erekir_tech_tree_load_state_result.cost_default",
+        "source_erekir_tech_tree_load_state_result.cost_overrides",
+        "source_erekir_tech_tree_load_state_result.context_cost_assigned",
+        "source_erekir_tech_tree_load_state_result.tech_tree_assigned",
+        "source_erekir_tech_tree_load_state_result.throws",
+        "source_erekir_tech_tree_load_state_result.completed"
+      ],
+      "tests": [
+        "test_c08_erekir_tech_tree_load_registration",
+        "test_all_c08_erekir_tech_tree_load_input_evidence_is_exact",
+        "test_erekir_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_erekir_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08ErekirTechTreeLoadProof",
+      "deferred_exprs": [
+        "ErekirTechTree.load() Windows Godot proof -- debt in GOAL.md section 5: the N2845 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "ErekirTechTree.load() FREE-check 6 steps at HEAD aec414dc (2026-12-18): java_method exact + prefix ErekirTechTree.load( + shorthand/bare 0-hit (rebalance/rebalanceBullet are separate methods owned by N2802/N2724, only the rebalance() call line here), distinctive body lines 0-hit in ledger exact_exprs (generic decl shared, decl+body pair decides, not a twin), registry stem source_erekir_tech_tree_load 0-hit, planned files absent, GD symbol absent, N2845 free, ledger 2308 / registry 22161 before slice. No twin, no shorthand-credit.",
+        "Dependency evidence not re-claimed: call-site ErekirTechTree.load(); owned by N2812 createBaseContent; rebalance() declaration/body owned by N2802, only its call line inside this body is claimed here.",
+        "Frame: assign-list descriptor confirmed by main thread at numbering N2845 per createBaseContent precedent (N2812), B20 N2843 and C10 part 1 N2845; TechTree traversal approved 2026-12-11 (N2705); 152 nodes in exact Java preorder with kind/parent/objective descriptor pairs, node/objective lambda bodies descriptor-result only, no gameplay body ported; no F1-F6, no twin-register.",
+        "SLOT-C10 split by main thread: N2845 SectorPresets.load() done, N2845 ErekirTechTree.load() only; SerpuloTechTree/UnitTypes load are C11, not here.",
+        "Canonical-only: java_source has no /type/, mirror JSONs untouched.",
+        "ErekirTechTree.load() live side effects are descriptor values only; a throw at a node leg skips later legs and the techTree assignment."
+      ]
     }
   },
   "version": 1

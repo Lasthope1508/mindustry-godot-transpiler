@@ -390598,6 +390598,184 @@
       },
       "runtime_proof": "/root/C08SectorPresetsLoadProof",
       "rule": "Source-backed SectorPresets.load() state."
+    },
+    "source_erekir_tech_tree_load_state_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_erekir_tech_tree_load_state",
+      "source_slice": "N2845",
+      "keys": {
+        "throw_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed ErekirTechTree.load() input throw_at.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_load_state"
+          ]
+        },
+        "error": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed ErekirTechTree.load() input error.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirTechTreeLoadProof",
+      "rule": "Source-backed ErekirTechTree.load() state."
+    },
+    "source_erekir_tech_tree_load_state_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_erekir_tech_tree_load_state",
+      "source_slice": "N2845",
+      "keys": {
+        "assignments": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "        Planets.erekir.techTree = nodeRoot(\"erekir\", coreBastion, true, () -> {",
+          "rule": "Source-backed ErekirTechTree.load() output assignments.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_load_state"
+          ]
+        },
+        "kinds": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "            nodeProduce(Items.beryllium, () -> {",
+          "rule": "Source-backed ErekirTechTree.load() output kinds.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_load_state"
+          ]
+        },
+        "parents": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "            node(duct, erekirSector, () -> {",
+          "rule": "Source-backed ErekirTechTree.load() output parents.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_load_state"
+          ]
+        },
+        "objectives": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "        Seq<Objective> erekirSector = Seq.with(new OnPlanet(Planets.erekir));",
+          "rule": "Source-backed ErekirTechTree.load() output objectives.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_load_state"
+          ]
+        },
+        "root_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "        Planets.erekir.techTree = nodeRoot(\"erekir\", coreBastion, true, () -> {",
+          "rule": "Source-backed ErekirTechTree.load() output root_name.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_load_state"
+          ]
+        },
+        "root_content": {
+          "type": "UnlockableContent",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "        Planets.erekir.techTree = nodeRoot(\"erekir\", coreBastion, true, () -> {",
+          "rule": "Source-backed ErekirTechTree.load() output root_content.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_load_state"
+          ]
+        },
+        "root_flag": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "        Planets.erekir.techTree = nodeRoot(\"erekir\", coreBastion, true, () -> {",
+          "rule": "Source-backed ErekirTechTree.load() output root_flag.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_load_state"
+          ]
+        },
+        "rebalance_called": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "        rebalance();",
+          "rule": "Source-backed ErekirTechTree.load() output rebalance_called.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_load_state"
+          ]
+        },
+        "cost_default": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "        for(var item : content.items()) costMultipliers.put(item, 0.9f);",
+          "rule": "Source-backed ErekirTechTree.load() output cost_default.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_load_state"
+          ]
+        },
+        "cost_overrides": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "        costMultipliers.put(Items.oxide, 0.5f);",
+          "rule": "Source-backed ErekirTechTree.load() output cost_overrides.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_load_state"
+          ]
+        },
+        "context_cost_assigned": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "            context().researchCostMultipliers = costMultipliers;",
+          "rule": "Source-backed ErekirTechTree.load() output context_cost_assigned.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_load_state"
+          ]
+        },
+        "tech_tree_assigned": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "        Planets.erekir.techTree = nodeRoot(\"erekir\", coreBastion, true, () -> {",
+          "rule": "Source-backed ErekirTechTree.load() output tech_tree_assigned.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_load_state"
+          ]
+        },
+        "throws": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed ErekirTechTree.load() output throws.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_load_state"
+          ]
+        },
+        "completed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/ErekirTechTree.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed ErekirTechTree.load() output completed.",
+          "used_by": [
+            "SourceTechTreeState.source_erekir_tech_tree_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ErekirTechTreeLoadProof",
+      "rule": "Source-backed ErekirTechTree.load() state."
     }
   },
   "version": 1
