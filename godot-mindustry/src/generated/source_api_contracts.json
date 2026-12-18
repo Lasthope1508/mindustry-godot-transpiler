@@ -155768,6 +155768,154 @@
       ],
       "runtime_proof": "/root/C08LogicFilterBuildProof",
       "rule": "Source-backed LogicFilter.build(Table) state."
+    },
+    "SourceContentParserState.source_content_parser_internal_read_state": {
+      "status": "active",
+      "source_slice": "N2851",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.internalRead(Class<T>,Class,JsonValue,Class)",
+      "params": [
+        {
+          "name": "type_name",
+          "type": "Variant",
+          "schema": "source_content_parser_internal_read_state_input.type_name"
+        },
+        {
+          "name": "element_type_name",
+          "type": "Variant",
+          "schema": "source_content_parser_internal_read_state_input.element_type_name"
+        },
+        {
+          "name": "key_type_name",
+          "type": "Variant",
+          "schema": "source_content_parser_internal_read_state_input.key_type_name"
+        },
+        {
+          "name": "json_is_array",
+          "type": "bool",
+          "schema": "source_content_parser_internal_read_state_input.json_is_array"
+        },
+        {
+          "name": "json_is_string",
+          "type": "bool",
+          "schema": "source_content_parser_internal_read_state_input.json_is_string"
+        },
+        {
+          "name": "json_string",
+          "type": "String",
+          "schema": "source_content_parser_internal_read_state_input.json_string"
+        },
+        {
+          "name": "json_name",
+          "type": "Variant",
+          "schema": "source_content_parser_internal_read_state_input.json_name"
+        },
+        {
+          "name": "json_size",
+          "type": "int",
+          "schema": "source_content_parser_internal_read_state_input.json_size"
+        },
+        {
+          "name": "json_children",
+          "type": "Array",
+          "schema": "source_content_parser_internal_read_state_input.json_children"
+        },
+        {
+          "name": "json_floats",
+          "type": "Array",
+          "schema": "source_content_parser_internal_read_state_input.json_floats"
+        },
+        {
+          "name": "has_class_parser",
+          "type": "bool",
+          "schema": "source_content_parser_internal_read_state_input.has_class_parser"
+        },
+        {
+          "name": "class_parser_result",
+          "type": "Variant",
+          "schema": "source_content_parser_internal_read_state_input.class_parser_result"
+        },
+        {
+          "name": "class_parser_error",
+          "type": "Variant",
+          "schema": "source_content_parser_internal_read_state_input.class_parser_error"
+        },
+        {
+          "name": "env_values",
+          "type": "Dictionary",
+          "schema": "source_content_parser_internal_read_state_input.env_values"
+        },
+        {
+          "name": "from_json_result",
+          "type": "Variant",
+          "schema": "source_content_parser_internal_read_state_input.from_json_result"
+        },
+        {
+          "name": "payload_unit",
+          "type": "Variant",
+          "schema": "source_content_parser_internal_read_state_input.payload_unit"
+        },
+        {
+          "name": "payload_block",
+          "type": "Variant",
+          "schema": "source_content_parser_internal_read_state_input.payload_block"
+        },
+        {
+          "name": "locate_results",
+          "type": "Dictionary",
+          "schema": "source_content_parser_internal_read_state_input.locate_results"
+        },
+        {
+          "name": "is_content_assignable",
+          "type": "bool",
+          "schema": "source_content_parser_internal_read_state_input.is_content_assignable"
+        },
+        {
+          "name": "content_type",
+          "type": "Variant",
+          "schema": "source_content_parser_internal_read_state_input.content_type"
+        },
+        {
+          "name": "type_simple_name",
+          "type": "String",
+          "schema": "source_content_parser_internal_read_state_input.type_simple_name"
+        },
+        {
+          "name": "current_mod_name",
+          "type": "Variant",
+          "schema": "source_content_parser_internal_read_state_input.current_mod_name"
+        },
+        {
+          "name": "content_by_name",
+          "type": "Dictionary",
+          "schema": "source_content_parser_internal_read_state_input.content_by_name"
+        },
+        {
+          "name": "super_result",
+          "type": "Variant",
+          "schema": "source_content_parser_internal_read_state_input.super_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "result",
+        "branch",
+        "throws",
+        "error_kind",
+        "error_message",
+        "ops",
+        "payload_block_checked",
+        "array_checked",
+        "string_checked"
+      ],
+      "tests": [
+        "test_c08_content_parser_internal_read_registration",
+        "test_all_c08_content_parser_internal_read_input_evidence_is_exact",
+        "test_content_parser_internal_read_state",
+        "test_reference_graph_and_actual_c08_content_parser_internal_read"
+      ],
+      "runtime_proof": "/root/C08ContentParserInternalReadProof",
+      "rule": "Source-backed ContentParser.internalRead(Class<T>,Class,JsonValue,Class) state from ContentParser.java."
     }
   },
   "policy": {

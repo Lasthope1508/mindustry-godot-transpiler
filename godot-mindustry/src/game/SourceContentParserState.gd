@@ -62,6 +62,134 @@ static func source_content_parser_read_value_state(type_name: Variant, element_t
 					ops.append(["listeners_parsed", type_name, t])
 	return {"result": t, "check_null_fields": check_null_fields, "listeners_parsed": listeners_parsed, "wrapper_checked": wrapper_checked, "primitive_checked": primitive_checked, "object_checked": object_checked, "ops": ops}
 
+# Java String.split("/") mirror: trailing
+# empty parts are dropped, interior and
+# leading empties are kept.
+static func _content_parser_split_slash(text: String) -> Array:
+	var parts: Array = text.split("/")
+	while parts.size() > 0 and parts[parts.size() - 1] == "":
+		parts.remove_at(parts.size() - 1)
+	return parts
+
+
+# arc Strings.parseInt(String, int) mirror:
+# Integer.parseInt or the default on failure.
+static func _content_parser_parse_int_default(text: String, default_value: int) -> int:
+	if text.is_empty():
+		return default_value
+	var start: int = 0
+	if text[0] == "+" or text[0] == "-":
+		start = 1
+	if start >= text.length():
+		return default_value
+	for i in range(start, text.length()):
+		var c: String = text[i]
+		if c < "0" or c > "9":
+			return default_value
+	var value: int = text.to_int()
+	if value < -2147483648 or value > 2147483647:
+		return default_value
+	return value
+
+
+# ContentParser parser internalRead(Class,
+# Class, JsonValue, Class) override (N2851,
+# ContentParser.java:441-521): branch order
+# is exact Java order -- class parser, Env
+# bitfield, item/payload/liquid slash syntax,
+# Rect array, UnlockableContent locate across
+# typesToSearch, Content by-name lookup with
+# mod prefix, then the Json superclass result
+# descriptor. Callee results (class parser,
+# Env fields, fromJson, content lookups,
+# locate, super) arrive as descriptors; ops
+# pin evaluation order and short-circuits.
+static func source_content_parser_internal_read_state(type_name: Variant, element_type_name: Variant, key_type_name: Variant, json_is_array: bool, json_is_string: bool, json_string: String, json_name: Variant, json_size: int, json_children: Array, json_floats: Array, has_class_parser: bool, class_parser_result: Variant, class_parser_error: Variant, env_values: Dictionary, from_json_result: Variant, payload_unit: Variant, payload_block: Variant, locate_results: Dictionary, is_content_assignable: bool, content_type: Variant, type_simple_name: String, current_mod_name: Variant, content_by_name: Dictionary, super_result: Variant) -> Dictionary:
+	var ops: Array = []
+	var array_checked: bool = false
+	var string_checked: bool = false
+	var payload_block_checked: bool = false
+	if type_name != null:
+		ops.append(["class_parsers_contains", type_name])
+		if has_class_parser:
+			ops.append(["class_parser_parse", type_name])
+			if class_parser_error != null:
+				if class_parser_error.get("runtime", false):
+					return {"result": null, "branch": "class_parser", "throws": true, "error_kind": "runtime", "error_message": class_parser_error.get("message"), "ops": ops, "payload_block_checked": payload_block_checked, "array_checked": array_checked, "string_checked": string_checked}
+				return {"result": null, "branch": "class_parser", "throws": true, "error_kind": "runtime_wrapped", "error_message": class_parser_error.get("message"), "ops": ops, "payload_block_checked": payload_block_checked, "array_checked": array_checked, "string_checked": string_checked}
+			return {"result": class_parser_result, "branch": "class_parser", "throws": false, "error_kind": null, "error_message": null, "ops": ops, "payload_block_checked": payload_block_checked, "array_checked": array_checked, "string_checked": string_checked}
+		if type_name == "int" or type_name == "Integer":
+			array_checked = true
+			if json_is_array:
+				var value: int = 0
+				for child in json_children:
+					if not child[0]:
+						return {"result": null, "branch": "env_bits", "throws": true, "error_kind": "serialization", "error_message": "Integer bitfield values must all be strings. Found: " + str(child[2]), "ops": ops, "payload_block_checked": payload_block_checked, "array_checked": array_checked, "string_checked": string_checked}
+					ops.append(["env_get", child[1]])
+					value = value | int(env_values.get(child[1], 0))
+				return {"result": value, "branch": "env_bits", "throws": false, "error_kind": null, "error_message": null, "ops": ops, "payload_block_checked": payload_block_checked, "array_checked": array_checked, "string_checked": string_checked}
+		if type_name == "ItemStack":
+			string_checked = true
+			if json_is_string and json_string.contains("/"):
+				var split: Array = _content_parser_split_slash(json_string)
+				if split.size() < 2:
+					return {"result": null, "branch": "item_stack", "throws": true, "error_kind": "index_out_of_bounds", "error_message": "1", "ops": ops, "payload_block_checked": payload_block_checked, "array_checked": array_checked, "string_checked": string_checked}
+				ops.append(["from_json", "ItemStack", "{item: " + split[0] + ", amount: " + split[1] + "}"])
+				return {"result": from_json_result, "branch": "item_stack", "throws": false, "error_kind": null, "error_message": null, "ops": ops, "payload_block_checked": payload_block_checked, "array_checked": array_checked, "string_checked": string_checked}
+		if type_name == "PayloadStack":
+			string_checked = true
+			if json_is_string and json_string.contains("/"):
+				var split: Array = _content_parser_split_slash(json_string)
+				if split.size() < 2:
+					return {"result": null, "branch": "payload_stack", "throws": true, "error_kind": "index_out_of_bounds", "error_message": "1", "ops": ops, "payload_block_checked": payload_block_checked, "array_checked": array_checked, "string_checked": string_checked}
+				var number: int = _content_parser_parse_int_default(split[1], 1)
+				ops.append(["content_unit", split[0]])
+				var cont: Variant = payload_unit
+				if cont == null:
+					payload_block_checked = true
+					ops.append(["content_block", split[0]])
+					cont = payload_block
+				if cont == null:
+					cont = "router"
+				return {"result": {"kind": "PayloadStack", "content": cont, "amount": number}, "branch": "payload_stack", "throws": false, "error_kind": null, "error_message": null, "ops": ops, "payload_block_checked": payload_block_checked, "array_checked": array_checked, "string_checked": string_checked}
+		string_checked = true
+		if json_is_string and json_string.contains("/"):
+			var split: Array = _content_parser_split_slash(json_string)
+			if type_name == "LiquidStack" or type_name == "ConsumeLiquid":
+				if split.size() < 2:
+					return {"result": null, "branch": "liquid_stack" if type_name == "LiquidStack" else "consume_liquid", "throws": true, "error_kind": "index_out_of_bounds", "error_message": "1", "ops": ops, "payload_block_checked": payload_block_checked, "array_checked": array_checked, "string_checked": string_checked}
+				ops.append(["from_json", type_name, "{liquid: " + split[0] + ", amount: " + split[1] + "}"])
+				return {"result": from_json_result, "branch": "liquid_stack" if type_name == "LiquidStack" else "consume_liquid", "throws": false, "error_kind": null, "error_message": null, "ops": ops, "payload_block_checked": payload_block_checked, "array_checked": array_checked, "string_checked": string_checked}
+		if type_name == "Rect":
+			array_checked = true
+			if json_is_array and json_size == 4:
+				return {"result": {"kind": "Rect", "x": json_floats[0], "y": json_floats[1], "width": json_floats[2], "height": json_floats[3]}, "branch": "rect", "throws": false, "error_kind": null, "error_message": null, "ops": ops, "payload_block_checked": payload_block_checked, "array_checked": array_checked, "string_checked": string_checked}
+		if type_name == "UnlockableContent":
+			for ctype in ["block", "item", "unit", "liquid", "planet"]:
+				ops.append(["locate", ctype, json_string])
+				var found: Variant = locate_results.get(ctype)
+				if found != null:
+					return {"result": found, "branch": "unlockable_content", "throws": false, "error_kind": null, "error_message": null, "ops": ops, "payload_block_checked": payload_block_checked, "array_checked": array_checked, "string_checked": string_checked}
+			var name_text: String = "null" if json_name == null else str(json_name)
+			return {"result": null, "branch": "unlockable_content", "throws": true, "error_kind": "illegal_argument", "error_message": "\"" + name_text + "\": No content found with name '" + json_string + "'.", "ops": ops, "payload_block_checked": payload_block_checked, "array_checked": array_checked, "string_checked": string_checked}
+		if is_content_assignable:
+			if content_type == null:
+				return {"result": null, "branch": "content", "throws": true, "error_kind": "illegal_argument", "error_message": "No content type for class: " + type_simple_name, "ops": ops, "payload_block_checked": payload_block_checked, "array_checked": array_checked, "string_checked": string_checked}
+			var prefix: String = "" if current_mod_name == null else str(current_mod_name) + "-"
+			ops.append(["get_by_name", content_type, prefix + json_string])
+			var one: Variant = content_by_name.get(prefix + json_string)
+			if one != null:
+				return {"result": one, "branch": "content", "throws": false, "error_kind": null, "error_message": null, "ops": ops, "payload_block_checked": payload_block_checked, "array_checked": array_checked, "string_checked": string_checked}
+			ops.append(["get_by_name", content_type, json_string])
+			var two: Variant = content_by_name.get(json_string)
+			if two != null:
+				return {"result": two, "branch": "content", "throws": false, "error_kind": null, "error_message": null, "ops": ops, "payload_block_checked": payload_block_checked, "array_checked": array_checked, "string_checked": string_checked}
+			var name_prefix: String = "" if json_name == null else "\"" + str(json_name) + "\": "
+			return {"result": null, "branch": "content", "throws": true, "error_kind": "illegal_argument", "error_message": name_prefix + "No " + str(content_type) + " found with name '" + json_string + "'.\nMake sure '" + json_string + "' is spelled correctly, and that it really exists!\nThis may also occur because its file failed to parse.", "ops": ops, "payload_block_checked": payload_block_checked, "array_checked": array_checked, "string_checked": string_checked}
+	ops.append(["super_read_value", type_name, element_type_name, key_type_name])
+	return {"result": super_result, "branch": "super", "throws": false, "error_kind": null, "error_message": null, "ops": ops, "payload_block_checked": payload_block_checked, "array_checked": array_checked, "string_checked": string_checked}
+
+
 # arc Strings.capitalize mirror for the
 # readBlockConsumers remove case: underscore
 # and hyphen become spaces, the following
