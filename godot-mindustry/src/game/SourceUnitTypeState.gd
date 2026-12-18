@@ -1001,6 +1001,135 @@ static func source_unit_type_cell_color_state(healthf: float, team_color: Color,
 	var color: Color = Color(NAN, NAN, NAN, NAN) if is_nan(amount) else Color.BLACK.lerp(team_color, amount)
 	return {"color": color, "f": f, "absin": absin, "amount": amount, "scl": scl}
 
+# UnitType.setStats/load/getRegionsToOutline
+# (N2848, UnitType.java:788-851/1149-1215):
+# entity/atlas descriptor frame confirmed at
+# numbering; stats/atlas side effects are ops in
+# exact Java order, conditional branches keep
+# short-circuit evaluated flags. After cellColor
+# in this home, before the generated bridges.
+static func source_unit_type_set_stats_state(type_desc: Dictionary, tilesize: float) -> Dictionary:
+	var ops: Array = []
+	ops.append(["health", type_desc.get("health")])
+	ops.append(["armor", type_desc.get("armor")])
+	ops.append(["speed", type_desc.get("speed") * 60.0 / tilesize, "tilesSecond"])
+	ops.append(["size", ["squared", type_desc.get("hit_size") / tilesize, "blocks"]])
+	ops.append(["itemCapacity", type_desc.get("item_capacity")])
+	ops.append(["range", type_desc.get("range_text"), "blocks"])
+	if type_desc.get("crush_damage") > 0.0:
+		ops.append(["crushDamage", type_desc.get("crush_damage") * 60.0 * 5.0, "perSecond"])
+	var leg_splash_range_checked := false
+	if type_desc.get("leg_splash_damage") > 0.0:
+		leg_splash_range_checked = true
+		if type_desc.get("leg_splash_range") > 0.0:
+			ops.append(["legSplashDamage", type_desc.get("leg_splash_text").replace("[stat]", "[white]") + " " + type_desc.get("per_leg_localized")])
+	ops.append(["targetsAir", type_desc.get("target_air")])
+	ops.append(["targetsGround", type_desc.get("target_ground")])
+	if type_desc.get("abilities_any"):
+		ops.append(["abilities", type_desc.get("abilities_value")])
+	ops.append(["flying", type_desc.get("flying")])
+	var can_boost_checked := false
+	var boosting_checked := false
+	if not type_desc.get("flying"):
+		can_boost_checked = true
+		ops.append(["canBoost", type_desc.get("can_boost")])
+		if type_desc.get("can_boost"):
+			boosting_checked = true
+			ops.append(["boostingSpeed", type_desc.get("boost_multiplier") * type_desc.get("speed") * 60.0 / tilesize, "tilesSecond"])
+	if type_desc.get("mine_tier") >= 1:
+		ops.append(["mineSpeed", type_desc.get("mine_speed"), "percent"])
+		ops.append(["mineTier", type_desc.get("drillables_value")])
+	if type_desc.get("build_speed") > 0.0:
+		ops.append(["buildSpeed", type_desc.get("build_speed"), "percent"])
+	if type_desc.get("sample_is_payloadc"):
+		ops.append(["payloadCapacity", ["squared", sqrt(type_desc.get("payload_capacity") / (tilesize * tilesize)), "blocks"]])
+	if type_desc.get("reqs") != null:
+		ops.append(["buildCost", type_desc.get("reqs")])
+	if type_desc.get("weapons_any"):
+		ops.append(["weapons", type_desc.get("weapons_value")])
+	if type_desc.get("immunities_size") > 0:
+		ops.append(["immunities", type_desc.get("immunities_value")])
+	return {"ops": ops, "leg_splash_range_checked": leg_splash_range_checked, "can_boost_checked": can_boost_checked, "boosting_checked": boosting_checked}
+
+
+static func source_unit_type_load_state(type_desc: Dictionary, name: String) -> Dictionary:
+	var ops: Array = [["super_load"]]
+	for part in type_desc.get("parts"):
+		ops.append(["part_load", part, name])
+	for weapon in type_desc.get("weapons"):
+		ops.append(["weapon_load", weapon])
+	var regions: Dictionary = {}
+	regions["region"] = name
+	regions["preview_region"] = ["find", name + "-preview", name]
+	regions["leg_region"] = name + "-leg"
+	regions["joint_region"] = name + "-joint"
+	regions["base_joint_region"] = name + "-joint-base"
+	regions["foot_region"] = name + "-foot"
+	regions["tread_region"] = name + "-treads"
+	regions["item_circle_region"] = "ring-item"
+	if type_desc.get("tread_found"):
+		var tread_regions: Array = []
+		for r in range(type_desc.get("tread_rects_length")):
+			var row: Array = []
+			for i in range(type_desc.get("tread_frames")):
+				row.append(name + "-treads" + str(r) + "-" + str(i))
+			tread_regions.append(row)
+		regions["tread_regions"] = tread_regions
+	else:
+		regions["tread_regions"] = null
+	regions["leg_base_region"] = ["find", name + "-leg-base", name + "-leg"]
+	regions["base_region"] = name + "-base"
+	regions["cell_region"] = ["find", name + "-cell", ["find", "power-cell"]]
+	regions["mine_laser_region"] = "minelaser"
+	regions["mine_laser_end_region"] = "minelaser-end"
+	var settings_checked := false
+	var linear_checked := false
+	if type_desc.get("square_shape"):
+		regions["soft_shadow_region"] = "square-shadow"
+	elif type_desc.get("hit_size") <= 10.0:
+		regions["soft_shadow_region"] = "particle"
+	else:
+		settings_checked = true
+		if type_desc.get("settings_present"):
+			linear_checked = true
+			regions["soft_shadow_region"] = "particle" if type_desc.get("linear_setting") else "circle-shadow"
+		else:
+			regions["soft_shadow_region"] = "circle-shadow"
+	regions["outline_region"] = name + "-outline"
+	regions["shadow_region"] = type_desc.get("full_icon")
+	var wreck_regions: Array = []
+	for i in range(3):
+		wreck_regions.append(name + "-wreck" + str(i))
+	regions["wreck_regions"] = wreck_regions
+	var segment_regions: Array = []
+	var segment_outline_regions: Array = []
+	var segment_cell_regions: Array = []
+	for i in range(type_desc.get("segments")):
+		segment_regions.append(name + "-segment" + str(i))
+		segment_outline_regions.append(name + "-segment-outline" + str(i))
+		segment_cell_regions.append(name + "-segment-cell" + str(i))
+	regions["segment_regions"] = segment_regions
+	regions["segment_outline_regions"] = segment_outline_regions
+	regions["segment_cell_regions"] = segment_cell_regions
+	var clip_size: float = NAN if is_nan(type_desc.get("region_width")) or is_nan(type_desc.get("clip_size")) else maxf(type_desc.get("region_width") * 2.0, type_desc.get("clip_size"))
+	return {"ops": ops, "regions": regions, "clip_size": clip_size, "settings_checked": settings_checked, "linear_checked": linear_checked}
+
+
+static func source_unit_type_get_regions_to_outline_state(weapons: Array, parts: Array, out: Array) -> Dictionary:
+	var weapon_part_count := 0
+	for weapon in weapons:
+		for part in weapon.get("parts"):
+			weapon_part_count += 1
+			for outline in part.get("outlines"):
+				out.append(outline)
+	var part_count := 0
+	for part in parts:
+		part_count += 1
+		for outline in part.get("outlines"):
+			out.append(outline)
+	return {"out": out, "weapon_part_count": weapon_part_count, "part_count": part_count}
+
+
 static func generated_create_controller_bridge_state(controller_get: Callable, unit: Variant) -> Dictionary:
 	var result: Variant = _generated_call(source_text.SOURCE_UNIT_TYPE_CREATE_CONTROLLER_GENERATED_METHOD, [controller_get, unit])
 	var canonical := create_controller_state(controller_get, unit)

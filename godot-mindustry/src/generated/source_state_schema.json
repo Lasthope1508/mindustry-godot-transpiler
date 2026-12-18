@@ -391012,6 +391012,474 @@
       },
       "runtime_proof": "/root/C08UnitTypesLoadProof",
       "rule": "Source-backed UnitTypes.load() state."
+    },
+    "source_unit_type_set_stats_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_set_stats_state",
+      "source_slice": "N2848",
+      "keys": {
+        "type_desc": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        stats.add(Stat.health, health);",
+          "rule": "Source-backed UnitType.setStats() input type_desc.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_set_stats_state"
+          ]
+        },
+        "tilesize": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        stats.add(Stat.speed, speed * 60f / tilesize, StatUnit.tilesSecond);",
+          "rule": "Source-backed UnitType.setStats() input tilesize.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_set_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSetStatsProof",
+      "rule": "Source-backed UnitType.setStats() state."
+    },
+    "source_unit_type_set_stats_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_set_stats_state",
+      "source_slice": "N2848",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        stats.add(Stat.health, health);",
+          "rule": "Source-backed UnitType.setStats() output ops.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_set_stats_state"
+          ]
+        },
+        "leg_splash_range_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(legSplashDamage > 0 && legSplashRange > 0){",
+          "rule": "Source-backed UnitType.setStats() output leg_splash_range_checked.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_set_stats_state"
+          ]
+        },
+        "can_boost_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(!flying){",
+          "rule": "Source-backed UnitType.setStats() output can_boost_checked.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_set_stats_state"
+          ]
+        },
+        "boosting_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(!flying){",
+          "rule": "Source-backed UnitType.setStats() output boosting_checked.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_set_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeSetStatsProof",
+      "rule": "Source-backed UnitType.setStats() state."
+    },
+    "source_unit_type_load_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_load_state",
+      "source_slice": "N2848",
+      "keys": {
+        "type_desc": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        region = Core.atlas.find(name);",
+          "rule": "Source-backed UnitType.load() input type_desc.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_load_state"
+          ]
+        },
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        region = Core.atlas.find(name);",
+          "rule": "Source-backed UnitType.load() input name.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeLoadProof",
+      "rule": "Source-backed UnitType.load() state."
+    },
+    "source_unit_type_load_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_load_state",
+      "source_slice": "N2848",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        weapons.each(Weapon::load);",
+          "rule": "Source-backed UnitType.load() output ops.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_load_state"
+          ]
+        },
+        "regions": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        region = Core.atlas.find(name);",
+          "rule": "Source-backed UnitType.load() output regions.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_load_state"
+          ]
+        },
+        "clip_size": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        clipSize = Math.max(region.width * 2f, clipSize);",
+          "rule": "Source-backed UnitType.load() output clip_size.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_load_state"
+          ]
+        },
+        "settings_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(treadRegion.found()){",
+          "rule": "Source-backed UnitType.load() output settings_checked.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_load_state"
+          ]
+        },
+        "linear_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(treadRegion.found()){",
+          "rule": "Source-backed UnitType.load() output linear_checked.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeLoadProof",
+      "rule": "Source-backed UnitType.load() state."
+    },
+    "source_unit_type_get_regions_to_outline_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_get_regions_to_outline_state",
+      "source_slice": "N2848",
+      "keys": {
+        "weapons": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        for(Weapon weapon : weapons){",
+          "rule": "Source-backed UnitType.getRegionsToOutline(Seq<TextureRegion>) input weapons.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_regions_to_outline_state"
+          ]
+        },
+        "parts": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        for(var part : parts){",
+          "rule": "Source-backed UnitType.getRegionsToOutline(Seq<TextureRegion>) input parts.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_regions_to_outline_state"
+          ]
+        },
+        "out": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "    public void getRegionsToOutline(Seq<TextureRegion> out){",
+          "rule": "Source-backed UnitType.getRegionsToOutline(Seq<TextureRegion>) input out.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_regions_to_outline_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeGetRegionsToOutlineProof",
+      "rule": "Source-backed UnitType.getRegionsToOutline(Seq<TextureRegion>) state."
+    },
+    "source_unit_type_get_regions_to_outline_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_get_regions_to_outline_state",
+      "source_slice": "N2848",
+      "keys": {
+        "out": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                part.getOutlines(out);",
+          "rule": "Source-backed UnitType.getRegionsToOutline(Seq<TextureRegion>) output out.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_regions_to_outline_state"
+          ]
+        },
+        "weapon_part_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            for(var part : weapon.parts){",
+          "rule": "Source-backed UnitType.getRegionsToOutline(Seq<TextureRegion>) output weapon_part_count.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_regions_to_outline_state"
+          ]
+        },
+        "part_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        for(var part : parts){",
+          "rule": "Source-backed UnitType.getRegionsToOutline(Seq<TextureRegion>) output part_count.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_regions_to_outline_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeGetRegionsToOutlineProof",
+      "rule": "Source-backed UnitType.getRegionsToOutline(Seq<TextureRegion>) state."
+    },
+    "source_particle_weather_load_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_particle_weather_load_state",
+      "source_slice": "N2848",
+      "keys": {
+        "weather_desc": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "        region = Core.atlas.find(particleRegion);",
+          "rule": "Source-backed ParticleWeather.load() input weather_desc.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ParticleWeatherLoadProof",
+      "rule": "Source-backed ParticleWeather.load() state."
+    },
+    "source_particle_weather_load_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_particle_weather_load_state",
+      "source_slice": "N2848",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "        region = Core.atlas.find(particleRegion);",
+          "rule": "Source-backed ParticleWeather.load() output ops.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_load_state"
+          ]
+        },
+        "region": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "        region = Core.atlas.find(particleRegion);",
+          "rule": "Source-backed ParticleWeather.load() output region.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_load_state"
+          ]
+        },
+        "assets_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "        if(drawNoise && Core.assets != null){",
+          "rule": "Source-backed ParticleWeather.load() output assets_checked.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ParticleWeatherLoadProof",
+      "rule": "Source-backed ParticleWeather.load() state."
+    },
+    "source_particle_weather_update_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_particle_weather_update_state",
+      "source_slice": "N2848",
+      "keys": {
+        "force": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "        float speed = force * state.intensity * Time.delta;",
+          "rule": "Source-backed ParticleWeather.update(WeatherState) input force.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_update_state"
+          ]
+        },
+        "intensity": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "        float speed = force * state.intensity * Time.delta;",
+          "rule": "Source-backed ParticleWeather.update(WeatherState) input intensity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_update_state"
+          ]
+        },
+        "time_delta": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "        float speed = force * state.intensity * Time.delta;",
+          "rule": "Source-backed ParticleWeather.update(WeatherState) input time_delta.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_update_state"
+          ]
+        },
+        "wind_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            float windx = state.windVector.x * speed, windy = state.windVector.y * speed;",
+          "rule": "Source-backed ParticleWeather.update(WeatherState) input wind_x.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_update_state"
+          ]
+        },
+        "wind_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            float windx = state.windVector.x * speed, windy = state.windVector.y * speed;",
+          "rule": "Source-backed ParticleWeather.update(WeatherState) input wind_y.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_update_state"
+          ]
+        },
+        "units": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                unit.impulse(windx, windy);",
+          "rule": "Source-backed ParticleWeather.update(WeatherState) input units.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ParticleWeatherUpdateProof",
+      "rule": "Source-backed ParticleWeather.update(WeatherState) state."
+    },
+    "source_particle_weather_update_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_particle_weather_update_state",
+      "source_slice": "N2848",
+      "keys": {
+        "speed": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "        float speed = force * state.intensity * Time.delta;",
+          "rule": "Source-backed ParticleWeather.update(WeatherState) output speed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_update_state"
+          ]
+        },
+        "windx": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            float windx = state.windVector.x * speed, windy = state.windVector.y * speed;",
+          "rule": "Source-backed ParticleWeather.update(WeatherState) output windx.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_update_state"
+          ]
+        },
+        "windy": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "            float windx = state.windVector.x * speed, windy = state.windVector.y * speed;",
+          "rule": "Source-backed ParticleWeather.update(WeatherState) output windy.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_update_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+          "java_expr": "                unit.impulse(windx, windy);",
+          "rule": "Source-backed ParticleWeather.update(WeatherState) output ops.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_particle_weather_update_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ParticleWeatherUpdateProof",
+      "rule": "Source-backed ParticleWeather.update(WeatherState) state."
+    },
+    "source_rain_weather_load_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_rain_weather_load_state",
+      "source_slice": "N2848",
+      "keys": {
+        "splashes_length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "        for(int i = 0; i < splashes.length; i++){",
+          "rule": "Source-backed RainWeather.load() input splashes_length.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RainWeatherLoadProof",
+      "rule": "Source-backed RainWeather.load() state."
+    },
+    "source_rain_weather_load_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_rain_weather_load_state",
+      "source_slice": "N2848",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "            splashes[i] = Core.atlas.find(\"splash-\" + i);",
+          "rule": "Source-backed RainWeather.load() output ops.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_load_state"
+          ]
+        },
+        "splashes": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+          "java_expr": "            splashes[i] = Core.atlas.find(\"splash-\" + i);",
+          "rule": "Source-backed RainWeather.load() output splashes.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_rain_weather_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08RainWeatherLoadProof",
+      "rule": "Source-backed RainWeather.load() state."
     }
   },
   "version": 1

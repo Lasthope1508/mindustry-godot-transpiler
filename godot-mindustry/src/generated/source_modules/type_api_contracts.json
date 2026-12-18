@@ -10604,6 +10604,142 @@
       "rule": "Source-backed UnitType.getTotalRequirements()/UnitType.getRequirements(UnitType[], float[]) state from UnitType.java (N2662 bundled).",
       "return_type": "Dictionary"
     },
+    "SourceUnitTypeState.source_unit_type_set_stats_state; SourceUnitTypeState.source_unit_type_load_state; SourceUnitTypeState.source_unit_type_get_regions_to_outline_state; SourceContentRegistryRuntimeState.source_particle_weather_load_state; SourceContentRegistryRuntimeState.source_particle_weather_update_state; SourceContentRegistryRuntimeState.source_rain_weather_load_state": {
+      "canonical_contract": "source_api_contracts.SourceUnitTypeState.source_unit_type_set_stats_state; SourceUnitTypeState.source_unit_type_load_state; SourceUnitTypeState.source_unit_type_get_regions_to_outline_state; SourceContentRegistryRuntimeState.source_particle_weather_load_state; SourceContentRegistryRuntimeState.source_particle_weather_update_state; SourceContentRegistryRuntimeState.source_rain_weather_load_state",
+      "status": "active",
+      "source_slice": "N2848",
+      "java_source": "core/src/mindustry/type/UnitType.java; core/src/mindustry/type/weather/ParticleWeather.java; core/src/mindustry/type/weather/RainWeather.java",
+      "source_method": "UnitType.setStats(); UnitType.load(); UnitType.getRegionsToOutline(Seq<TextureRegion>); ParticleWeather.load(); ParticleWeather.update(WeatherState); RainWeather.load()",
+      "params": [
+        {
+          "name": "type_desc",
+          "type": "Dictionary",
+          "schema": "source_unit_type_set_stats_state_input.type_desc"
+        },
+        {
+          "name": "tilesize",
+          "type": "float",
+          "schema": "source_unit_type_set_stats_state_input.tilesize"
+        },
+        {
+          "name": "type_desc",
+          "type": "Dictionary",
+          "schema": "source_unit_type_load_state_input.type_desc"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_unit_type_load_state_input.name"
+        },
+        {
+          "name": "weapons",
+          "type": "Array",
+          "schema": "source_unit_type_get_regions_to_outline_state_input.weapons"
+        },
+        {
+          "name": "parts",
+          "type": "Array",
+          "schema": "source_unit_type_get_regions_to_outline_state_input.parts"
+        },
+        {
+          "name": "out",
+          "type": "Array",
+          "schema": "source_unit_type_get_regions_to_outline_state_input.out"
+        },
+        {
+          "name": "weather_desc",
+          "type": "Dictionary",
+          "schema": "source_particle_weather_load_state_input.weather_desc"
+        },
+        {
+          "name": "force",
+          "type": "float",
+          "schema": "source_particle_weather_update_state_input.force"
+        },
+        {
+          "name": "intensity",
+          "type": "float",
+          "schema": "source_particle_weather_update_state_input.intensity"
+        },
+        {
+          "name": "time_delta",
+          "type": "float",
+          "schema": "source_particle_weather_update_state_input.time_delta"
+        },
+        {
+          "name": "wind_x",
+          "type": "float",
+          "schema": "source_particle_weather_update_state_input.wind_x"
+        },
+        {
+          "name": "wind_y",
+          "type": "float",
+          "schema": "source_particle_weather_update_state_input.wind_y"
+        },
+        {
+          "name": "units",
+          "type": "Array",
+          "schema": "source_particle_weather_update_state_input.units"
+        },
+        {
+          "name": "splashes_length",
+          "type": "int",
+          "schema": "source_rain_weather_load_state_input.splashes_length"
+        }
+      ],
+      "return_keys": [
+        "ops",
+        "leg_splash_range_checked",
+        "can_boost_checked",
+        "boosting_checked",
+        "ops",
+        "regions",
+        "clip_size",
+        "settings_checked",
+        "linear_checked",
+        "out",
+        "weapon_part_count",
+        "part_count",
+        "ops",
+        "region",
+        "assets_checked",
+        "speed",
+        "windx",
+        "windy",
+        "ops",
+        "ops",
+        "splashes"
+      ],
+      "tests": [
+        "test_c08_unit_type_set_stats_registration",
+        "test_all_c08_unit_type_set_stats_input_evidence_is_exact",
+        "test_unit_type_set_stats_state",
+        "test_reference_graph_and_actual_c08_unit_type_set_stats",
+        "test_c08_unit_type_load_registration",
+        "test_all_c08_unit_type_load_input_evidence_is_exact",
+        "test_unit_type_load_state",
+        "test_reference_graph_and_actual_c08_unit_type_load",
+        "test_c08_unit_type_get_regions_to_outline_registration",
+        "test_all_c08_unit_type_get_regions_to_outline_input_evidence_is_exact",
+        "test_unit_type_get_regions_to_outline_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_regions_to_outline",
+        "test_c08_particle_weather_load_registration",
+        "test_all_c08_particle_weather_load_input_evidence_is_exact",
+        "test_particle_weather_load_state",
+        "test_reference_graph_and_actual_c08_particle_weather_load",
+        "test_c08_particle_weather_update_registration",
+        "test_all_c08_particle_weather_update_input_evidence_is_exact",
+        "test_particle_weather_update_state",
+        "test_reference_graph_and_actual_c08_particle_weather_update",
+        "test_c08_rain_weather_load_registration",
+        "test_all_c08_rain_weather_load_input_evidence_is_exact",
+        "test_rain_weather_load_state",
+        "test_reference_graph_and_actual_c08_rain_weather_load"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSetStatsProof; /root/C08UnitTypeLoadProof; /root/C08UnitTypeGetRegionsToOutlineProof; /root/C08ParticleWeatherLoadProof; /root/C08ParticleWeatherUpdateProof; /root/C08RainWeatherLoadProof",
+      "rule": "Source-backed N2848 bundled descriptor state.",
+      "return_type": "Dictionary"
+    },
     "SourceUnitTypeState.source_unit_type_weapons_dps_sum_state": {
       "canonical_contract": "source_api_contracts.SourceUnitTypeState.source_unit_type_weapons_dps_sum_state",
       "status": "active",

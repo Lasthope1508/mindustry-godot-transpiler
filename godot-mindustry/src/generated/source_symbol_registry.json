@@ -347801,6 +347801,582 @@
         "test_reference_graph_and_actual_c08_unit_types_load"
       ],
       "runtime_proof": "/root/C08UnitTypesLoadProof"
+    },
+    "source_unit_type_set_stats_state_input.type_desc": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_set_stats_state",
+      "godot_symbol": "source_unit_type_set_stats_state_input.type_desc",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.setStats()",
+      "java_expr": "        stats.add(Stat.health, health);",
+      "rule": "Source-backed UnitType.setStats() input type_desc.",
+      "tests": [
+        "test_c08_unit_type_set_stats_registration",
+        "test_all_c08_unit_type_set_stats_input_evidence_is_exact",
+        "test_unit_type_set_stats_state",
+        "test_reference_graph_and_actual_c08_unit_type_set_stats"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSetStatsProof"
+    },
+    "source_unit_type_set_stats_state_input.tilesize": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_set_stats_state",
+      "godot_symbol": "source_unit_type_set_stats_state_input.tilesize",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.setStats()",
+      "java_expr": "        stats.add(Stat.speed, speed * 60f / tilesize, StatUnit.tilesSecond);",
+      "rule": "Source-backed UnitType.setStats() input tilesize.",
+      "tests": [
+        "test_c08_unit_type_set_stats_registration",
+        "test_all_c08_unit_type_set_stats_input_evidence_is_exact",
+        "test_unit_type_set_stats_state",
+        "test_reference_graph_and_actual_c08_unit_type_set_stats"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSetStatsProof"
+    },
+    "source_unit_type_set_stats_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_set_stats_state",
+      "godot_symbol": "source_unit_type_set_stats_state_result.ops",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.setStats()",
+      "java_expr": "        stats.add(Stat.health, health);",
+      "rule": "Source-backed UnitType.setStats() output ops.",
+      "tests": [
+        "test_c08_unit_type_set_stats_registration",
+        "test_all_c08_unit_type_set_stats_input_evidence_is_exact",
+        "test_unit_type_set_stats_state",
+        "test_reference_graph_and_actual_c08_unit_type_set_stats"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSetStatsProof"
+    },
+    "source_unit_type_set_stats_state_result.leg_splash_range_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_set_stats_state",
+      "godot_symbol": "source_unit_type_set_stats_state_result.leg_splash_range_checked",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.setStats()",
+      "java_expr": "        if(legSplashDamage > 0 && legSplashRange > 0){",
+      "rule": "Source-backed UnitType.setStats() output leg_splash_range_checked.",
+      "tests": [
+        "test_c08_unit_type_set_stats_registration",
+        "test_all_c08_unit_type_set_stats_input_evidence_is_exact",
+        "test_unit_type_set_stats_state",
+        "test_reference_graph_and_actual_c08_unit_type_set_stats"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSetStatsProof"
+    },
+    "source_unit_type_set_stats_state_result.can_boost_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_set_stats_state",
+      "godot_symbol": "source_unit_type_set_stats_state_result.can_boost_checked",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.setStats()",
+      "java_expr": "        if(!flying){",
+      "rule": "Source-backed UnitType.setStats() output can_boost_checked.",
+      "tests": [
+        "test_c08_unit_type_set_stats_registration",
+        "test_all_c08_unit_type_set_stats_input_evidence_is_exact",
+        "test_unit_type_set_stats_state",
+        "test_reference_graph_and_actual_c08_unit_type_set_stats"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSetStatsProof"
+    },
+    "source_unit_type_set_stats_state_result.boosting_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_set_stats_state",
+      "godot_symbol": "source_unit_type_set_stats_state_result.boosting_checked",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.setStats()",
+      "java_expr": "        if(!flying){",
+      "rule": "Source-backed UnitType.setStats() output boosting_checked.",
+      "tests": [
+        "test_c08_unit_type_set_stats_registration",
+        "test_all_c08_unit_type_set_stats_input_evidence_is_exact",
+        "test_unit_type_set_stats_state",
+        "test_reference_graph_and_actual_c08_unit_type_set_stats"
+      ],
+      "runtime_proof": "/root/C08UnitTypeSetStatsProof"
+    },
+    "source_unit_type_load_state_input.type_desc": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_load_state",
+      "godot_symbol": "source_unit_type_load_state_input.type_desc",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.load()",
+      "java_expr": "        region = Core.atlas.find(name);",
+      "rule": "Source-backed UnitType.load() input type_desc.",
+      "tests": [
+        "test_c08_unit_type_load_registration",
+        "test_all_c08_unit_type_load_input_evidence_is_exact",
+        "test_unit_type_load_state",
+        "test_reference_graph_and_actual_c08_unit_type_load"
+      ],
+      "runtime_proof": "/root/C08UnitTypeLoadProof"
+    },
+    "source_unit_type_load_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_load_state",
+      "godot_symbol": "source_unit_type_load_state_input.name",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.load()",
+      "java_expr": "        region = Core.atlas.find(name);",
+      "rule": "Source-backed UnitType.load() input name.",
+      "tests": [
+        "test_c08_unit_type_load_registration",
+        "test_all_c08_unit_type_load_input_evidence_is_exact",
+        "test_unit_type_load_state",
+        "test_reference_graph_and_actual_c08_unit_type_load"
+      ],
+      "runtime_proof": "/root/C08UnitTypeLoadProof"
+    },
+    "source_unit_type_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_load_state",
+      "godot_symbol": "source_unit_type_load_state_result.ops",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.load()",
+      "java_expr": "        weapons.each(Weapon::load);",
+      "rule": "Source-backed UnitType.load() output ops.",
+      "tests": [
+        "test_c08_unit_type_load_registration",
+        "test_all_c08_unit_type_load_input_evidence_is_exact",
+        "test_unit_type_load_state",
+        "test_reference_graph_and_actual_c08_unit_type_load"
+      ],
+      "runtime_proof": "/root/C08UnitTypeLoadProof"
+    },
+    "source_unit_type_load_state_result.regions": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_load_state",
+      "godot_symbol": "source_unit_type_load_state_result.regions",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.load()",
+      "java_expr": "        region = Core.atlas.find(name);",
+      "rule": "Source-backed UnitType.load() output regions.",
+      "tests": [
+        "test_c08_unit_type_load_registration",
+        "test_all_c08_unit_type_load_input_evidence_is_exact",
+        "test_unit_type_load_state",
+        "test_reference_graph_and_actual_c08_unit_type_load"
+      ],
+      "runtime_proof": "/root/C08UnitTypeLoadProof"
+    },
+    "source_unit_type_load_state_result.clip_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_load_state",
+      "godot_symbol": "source_unit_type_load_state_result.clip_size",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.load()",
+      "java_expr": "        clipSize = Math.max(region.width * 2f, clipSize);",
+      "rule": "Source-backed UnitType.load() output clip_size.",
+      "tests": [
+        "test_c08_unit_type_load_registration",
+        "test_all_c08_unit_type_load_input_evidence_is_exact",
+        "test_unit_type_load_state",
+        "test_reference_graph_and_actual_c08_unit_type_load"
+      ],
+      "runtime_proof": "/root/C08UnitTypeLoadProof"
+    },
+    "source_unit_type_load_state_result.settings_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_load_state",
+      "godot_symbol": "source_unit_type_load_state_result.settings_checked",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.load()",
+      "java_expr": "        if(treadRegion.found()){",
+      "rule": "Source-backed UnitType.load() output settings_checked.",
+      "tests": [
+        "test_c08_unit_type_load_registration",
+        "test_all_c08_unit_type_load_input_evidence_is_exact",
+        "test_unit_type_load_state",
+        "test_reference_graph_and_actual_c08_unit_type_load"
+      ],
+      "runtime_proof": "/root/C08UnitTypeLoadProof"
+    },
+    "source_unit_type_load_state_result.linear_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_load_state",
+      "godot_symbol": "source_unit_type_load_state_result.linear_checked",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.load()",
+      "java_expr": "        if(treadRegion.found()){",
+      "rule": "Source-backed UnitType.load() output linear_checked.",
+      "tests": [
+        "test_c08_unit_type_load_registration",
+        "test_all_c08_unit_type_load_input_evidence_is_exact",
+        "test_unit_type_load_state",
+        "test_reference_graph_and_actual_c08_unit_type_load"
+      ],
+      "runtime_proof": "/root/C08UnitTypeLoadProof"
+    },
+    "source_unit_type_get_regions_to_outline_state_input.weapons": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_regions_to_outline_state",
+      "godot_symbol": "source_unit_type_get_regions_to_outline_state_input.weapons",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getRegionsToOutline(Seq<TextureRegion>)",
+      "java_expr": "        for(Weapon weapon : weapons){",
+      "rule": "Source-backed UnitType.getRegionsToOutline(Seq<TextureRegion>) input weapons.",
+      "tests": [
+        "test_c08_unit_type_get_regions_to_outline_registration",
+        "test_all_c08_unit_type_get_regions_to_outline_input_evidence_is_exact",
+        "test_unit_type_get_regions_to_outline_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_regions_to_outline"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetRegionsToOutlineProof"
+    },
+    "source_unit_type_get_regions_to_outline_state_input.parts": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_regions_to_outline_state",
+      "godot_symbol": "source_unit_type_get_regions_to_outline_state_input.parts",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getRegionsToOutline(Seq<TextureRegion>)",
+      "java_expr": "        for(var part : parts){",
+      "rule": "Source-backed UnitType.getRegionsToOutline(Seq<TextureRegion>) input parts.",
+      "tests": [
+        "test_c08_unit_type_get_regions_to_outline_registration",
+        "test_all_c08_unit_type_get_regions_to_outline_input_evidence_is_exact",
+        "test_unit_type_get_regions_to_outline_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_regions_to_outline"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetRegionsToOutlineProof"
+    },
+    "source_unit_type_get_regions_to_outline_state_input.out": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_regions_to_outline_state",
+      "godot_symbol": "source_unit_type_get_regions_to_outline_state_input.out",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getRegionsToOutline(Seq<TextureRegion>)",
+      "java_expr": "    public void getRegionsToOutline(Seq<TextureRegion> out){",
+      "rule": "Source-backed UnitType.getRegionsToOutline(Seq<TextureRegion>) input out.",
+      "tests": [
+        "test_c08_unit_type_get_regions_to_outline_registration",
+        "test_all_c08_unit_type_get_regions_to_outline_input_evidence_is_exact",
+        "test_unit_type_get_regions_to_outline_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_regions_to_outline"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetRegionsToOutlineProof"
+    },
+    "source_unit_type_get_regions_to_outline_state_result.out": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_regions_to_outline_state",
+      "godot_symbol": "source_unit_type_get_regions_to_outline_state_result.out",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getRegionsToOutline(Seq<TextureRegion>)",
+      "java_expr": "                part.getOutlines(out);",
+      "rule": "Source-backed UnitType.getRegionsToOutline(Seq<TextureRegion>) output out.",
+      "tests": [
+        "test_c08_unit_type_get_regions_to_outline_registration",
+        "test_all_c08_unit_type_get_regions_to_outline_input_evidence_is_exact",
+        "test_unit_type_get_regions_to_outline_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_regions_to_outline"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetRegionsToOutlineProof"
+    },
+    "source_unit_type_get_regions_to_outline_state_result.weapon_part_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_regions_to_outline_state",
+      "godot_symbol": "source_unit_type_get_regions_to_outline_state_result.weapon_part_count",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getRegionsToOutline(Seq<TextureRegion>)",
+      "java_expr": "            for(var part : weapon.parts){",
+      "rule": "Source-backed UnitType.getRegionsToOutline(Seq<TextureRegion>) output weapon_part_count.",
+      "tests": [
+        "test_c08_unit_type_get_regions_to_outline_registration",
+        "test_all_c08_unit_type_get_regions_to_outline_input_evidence_is_exact",
+        "test_unit_type_get_regions_to_outline_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_regions_to_outline"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetRegionsToOutlineProof"
+    },
+    "source_unit_type_get_regions_to_outline_state_result.part_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_regions_to_outline_state",
+      "godot_symbol": "source_unit_type_get_regions_to_outline_state_result.part_count",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getRegionsToOutline(Seq<TextureRegion>)",
+      "java_expr": "        for(var part : parts){",
+      "rule": "Source-backed UnitType.getRegionsToOutline(Seq<TextureRegion>) output part_count.",
+      "tests": [
+        "test_c08_unit_type_get_regions_to_outline_registration",
+        "test_all_c08_unit_type_get_regions_to_outline_input_evidence_is_exact",
+        "test_unit_type_get_regions_to_outline_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_regions_to_outline"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetRegionsToOutlineProof"
+    },
+    "source_particle_weather_load_state_input.weather_desc": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_load_state",
+      "godot_symbol": "source_particle_weather_load_state_input.weather_desc",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.load()",
+      "java_expr": "        region = Core.atlas.find(particleRegion);",
+      "rule": "Source-backed ParticleWeather.load() input weather_desc.",
+      "tests": [
+        "test_c08_particle_weather_load_registration",
+        "test_all_c08_particle_weather_load_input_evidence_is_exact",
+        "test_particle_weather_load_state",
+        "test_reference_graph_and_actual_c08_particle_weather_load"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherLoadProof"
+    },
+    "source_particle_weather_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_load_state",
+      "godot_symbol": "source_particle_weather_load_state_result.ops",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.load()",
+      "java_expr": "        region = Core.atlas.find(particleRegion);",
+      "rule": "Source-backed ParticleWeather.load() output ops.",
+      "tests": [
+        "test_c08_particle_weather_load_registration",
+        "test_all_c08_particle_weather_load_input_evidence_is_exact",
+        "test_particle_weather_load_state",
+        "test_reference_graph_and_actual_c08_particle_weather_load"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherLoadProof"
+    },
+    "source_particle_weather_load_state_result.region": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_load_state",
+      "godot_symbol": "source_particle_weather_load_state_result.region",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.load()",
+      "java_expr": "        region = Core.atlas.find(particleRegion);",
+      "rule": "Source-backed ParticleWeather.load() output region.",
+      "tests": [
+        "test_c08_particle_weather_load_registration",
+        "test_all_c08_particle_weather_load_input_evidence_is_exact",
+        "test_particle_weather_load_state",
+        "test_reference_graph_and_actual_c08_particle_weather_load"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherLoadProof"
+    },
+    "source_particle_weather_load_state_result.assets_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_load_state",
+      "godot_symbol": "source_particle_weather_load_state_result.assets_checked",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.load()",
+      "java_expr": "        if(drawNoise && Core.assets != null){",
+      "rule": "Source-backed ParticleWeather.load() output assets_checked.",
+      "tests": [
+        "test_c08_particle_weather_load_registration",
+        "test_all_c08_particle_weather_load_input_evidence_is_exact",
+        "test_particle_weather_load_state",
+        "test_reference_graph_and_actual_c08_particle_weather_load"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherLoadProof"
+    },
+    "source_particle_weather_update_state_input.force": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_update_state",
+      "godot_symbol": "source_particle_weather_update_state_input.force",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.update(WeatherState)",
+      "java_expr": "        float speed = force * state.intensity * Time.delta;",
+      "rule": "Source-backed ParticleWeather.update(WeatherState) input force.",
+      "tests": [
+        "test_c08_particle_weather_update_registration",
+        "test_all_c08_particle_weather_update_input_evidence_is_exact",
+        "test_particle_weather_update_state",
+        "test_reference_graph_and_actual_c08_particle_weather_update"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherUpdateProof"
+    },
+    "source_particle_weather_update_state_input.intensity": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_update_state",
+      "godot_symbol": "source_particle_weather_update_state_input.intensity",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.update(WeatherState)",
+      "java_expr": "        float speed = force * state.intensity * Time.delta;",
+      "rule": "Source-backed ParticleWeather.update(WeatherState) input intensity.",
+      "tests": [
+        "test_c08_particle_weather_update_registration",
+        "test_all_c08_particle_weather_update_input_evidence_is_exact",
+        "test_particle_weather_update_state",
+        "test_reference_graph_and_actual_c08_particle_weather_update"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherUpdateProof"
+    },
+    "source_particle_weather_update_state_input.time_delta": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_update_state",
+      "godot_symbol": "source_particle_weather_update_state_input.time_delta",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.update(WeatherState)",
+      "java_expr": "        float speed = force * state.intensity * Time.delta;",
+      "rule": "Source-backed ParticleWeather.update(WeatherState) input time_delta.",
+      "tests": [
+        "test_c08_particle_weather_update_registration",
+        "test_all_c08_particle_weather_update_input_evidence_is_exact",
+        "test_particle_weather_update_state",
+        "test_reference_graph_and_actual_c08_particle_weather_update"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherUpdateProof"
+    },
+    "source_particle_weather_update_state_input.wind_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_update_state",
+      "godot_symbol": "source_particle_weather_update_state_input.wind_x",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.update(WeatherState)",
+      "java_expr": "            float windx = state.windVector.x * speed, windy = state.windVector.y * speed;",
+      "rule": "Source-backed ParticleWeather.update(WeatherState) input wind_x.",
+      "tests": [
+        "test_c08_particle_weather_update_registration",
+        "test_all_c08_particle_weather_update_input_evidence_is_exact",
+        "test_particle_weather_update_state",
+        "test_reference_graph_and_actual_c08_particle_weather_update"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherUpdateProof"
+    },
+    "source_particle_weather_update_state_input.wind_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_update_state",
+      "godot_symbol": "source_particle_weather_update_state_input.wind_y",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.update(WeatherState)",
+      "java_expr": "            float windx = state.windVector.x * speed, windy = state.windVector.y * speed;",
+      "rule": "Source-backed ParticleWeather.update(WeatherState) input wind_y.",
+      "tests": [
+        "test_c08_particle_weather_update_registration",
+        "test_all_c08_particle_weather_update_input_evidence_is_exact",
+        "test_particle_weather_update_state",
+        "test_reference_graph_and_actual_c08_particle_weather_update"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherUpdateProof"
+    },
+    "source_particle_weather_update_state_input.units": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_update_state",
+      "godot_symbol": "source_particle_weather_update_state_input.units",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.update(WeatherState)",
+      "java_expr": "                unit.impulse(windx, windy);",
+      "rule": "Source-backed ParticleWeather.update(WeatherState) input units.",
+      "tests": [
+        "test_c08_particle_weather_update_registration",
+        "test_all_c08_particle_weather_update_input_evidence_is_exact",
+        "test_particle_weather_update_state",
+        "test_reference_graph_and_actual_c08_particle_weather_update"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherUpdateProof"
+    },
+    "source_particle_weather_update_state_result.speed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_update_state",
+      "godot_symbol": "source_particle_weather_update_state_result.speed",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.update(WeatherState)",
+      "java_expr": "        float speed = force * state.intensity * Time.delta;",
+      "rule": "Source-backed ParticleWeather.update(WeatherState) output speed.",
+      "tests": [
+        "test_c08_particle_weather_update_registration",
+        "test_all_c08_particle_weather_update_input_evidence_is_exact",
+        "test_particle_weather_update_state",
+        "test_reference_graph_and_actual_c08_particle_weather_update"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherUpdateProof"
+    },
+    "source_particle_weather_update_state_result.windx": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_update_state",
+      "godot_symbol": "source_particle_weather_update_state_result.windx",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.update(WeatherState)",
+      "java_expr": "            float windx = state.windVector.x * speed, windy = state.windVector.y * speed;",
+      "rule": "Source-backed ParticleWeather.update(WeatherState) output windx.",
+      "tests": [
+        "test_c08_particle_weather_update_registration",
+        "test_all_c08_particle_weather_update_input_evidence_is_exact",
+        "test_particle_weather_update_state",
+        "test_reference_graph_and_actual_c08_particle_weather_update"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherUpdateProof"
+    },
+    "source_particle_weather_update_state_result.windy": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_update_state",
+      "godot_symbol": "source_particle_weather_update_state_result.windy",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.update(WeatherState)",
+      "java_expr": "            float windx = state.windVector.x * speed, windy = state.windVector.y * speed;",
+      "rule": "Source-backed ParticleWeather.update(WeatherState) output windy.",
+      "tests": [
+        "test_c08_particle_weather_update_registration",
+        "test_all_c08_particle_weather_update_input_evidence_is_exact",
+        "test_particle_weather_update_state",
+        "test_reference_graph_and_actual_c08_particle_weather_update"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherUpdateProof"
+    },
+    "source_particle_weather_update_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_particle_weather_update_state",
+      "godot_symbol": "source_particle_weather_update_state_result.ops",
+      "java_source": "core/src/mindustry/type/weather/ParticleWeather.java",
+      "java_method": "ParticleWeather.update(WeatherState)",
+      "java_expr": "                unit.impulse(windx, windy);",
+      "rule": "Source-backed ParticleWeather.update(WeatherState) output ops.",
+      "tests": [
+        "test_c08_particle_weather_update_registration",
+        "test_all_c08_particle_weather_update_input_evidence_is_exact",
+        "test_particle_weather_update_state",
+        "test_reference_graph_and_actual_c08_particle_weather_update"
+      ],
+      "runtime_proof": "/root/C08ParticleWeatherUpdateProof"
+    },
+    "source_rain_weather_load_state_input.splashes_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_load_state",
+      "godot_symbol": "source_rain_weather_load_state_input.splashes_length",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.load()",
+      "java_expr": "        for(int i = 0; i < splashes.length; i++){",
+      "rule": "Source-backed RainWeather.load() input splashes_length.",
+      "tests": [
+        "test_c08_rain_weather_load_registration",
+        "test_all_c08_rain_weather_load_input_evidence_is_exact",
+        "test_rain_weather_load_state",
+        "test_reference_graph_and_actual_c08_rain_weather_load"
+      ],
+      "runtime_proof": "/root/C08RainWeatherLoadProof"
+    },
+    "source_rain_weather_load_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_load_state",
+      "godot_symbol": "source_rain_weather_load_state_result.ops",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.load()",
+      "java_expr": "            splashes[i] = Core.atlas.find(\"splash-\" + i);",
+      "rule": "Source-backed RainWeather.load() output ops.",
+      "tests": [
+        "test_c08_rain_weather_load_registration",
+        "test_all_c08_rain_weather_load_input_evidence_is_exact",
+        "test_rain_weather_load_state",
+        "test_reference_graph_and_actual_c08_rain_weather_load"
+      ],
+      "runtime_proof": "/root/C08RainWeatherLoadProof"
+    },
+    "source_rain_weather_load_state_result.splashes": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_rain_weather_load_state",
+      "godot_symbol": "source_rain_weather_load_state_result.splashes",
+      "java_source": "core/src/mindustry/type/weather/RainWeather.java",
+      "java_method": "RainWeather.load()",
+      "java_expr": "            splashes[i] = Core.atlas.find(\"splash-\" + i);",
+      "rule": "Source-backed RainWeather.load() output splashes.",
+      "tests": [
+        "test_c08_rain_weather_load_registration",
+        "test_all_c08_rain_weather_load_input_evidence_is_exact",
+        "test_rain_weather_load_state",
+        "test_reference_graph_and_actual_c08_rain_weather_load"
+      ],
+      "runtime_proof": "/root/C08RainWeatherLoadProof"
     }
   },
   "version": 1

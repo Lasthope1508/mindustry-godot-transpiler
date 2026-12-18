@@ -799,6 +799,45 @@ static func source_weather_weather_state_comp_update_state(entity: Dictionary, t
 		ops.append({"op": "remove"})
 	return {"entity": entity, "ops": ops, "removed": removed, "throws": null}
 
+# ParticleWeather.load/update + RainWeather.load
+# (N2848, ParticleWeather.java:30-51,
+# RainWeather.java:21-27): entity/atlas descriptor
+# frame confirmed at numbering; atlas/assets and
+# impulse side effects are ops in exact Java
+# order, short-circuit flags pin assets check,
+# impulse threshold is strict > 0.001.
+static func source_particle_weather_load_state(weather_desc: Dictionary) -> Dictionary:
+	var ops: Array = [["super_load"], ["atlas_find", weather_desc.get("particle_region")]]
+	var assets_checked := false
+	if weather_desc.get("draw_noise"):
+		assets_checked = true
+		if weather_desc.get("assets_present"):
+			ops.append(["assets_load", "sprites/" + weather_desc.get("noise_path") + ".png", "Texture"])
+	return {"ops": ops, "region": weather_desc.get("particle_region"), "assets_checked": assets_checked}
+
+
+static func source_particle_weather_update_state(force: float, intensity: float, time_delta: float, wind_x: float, wind_y: float, units: Array) -> Dictionary:
+	var speed: float = force * intensity * time_delta
+	var ops: Array = []
+	var windx: Variant = null
+	var windy: Variant = null
+	if speed > 0.001:
+		windx = wind_x * speed
+		windy = wind_y * speed
+		for unit in units:
+			ops.append(["impulse", unit, windx, windy])
+	return {"speed": speed, "windx": windx, "windy": windy, "ops": ops}
+
+
+static func source_rain_weather_load_state(splashes_length: int) -> Dictionary:
+	var ops: Array = [["super_load"]]
+	var splashes: Array = []
+	for i in range(splashes_length):
+		splashes.append("splash-" + str(i))
+		ops.append(["atlas_find", "splash-" + str(i)])
+	return {"ops": ops, "splashes": splashes}
+
+
 # SectorPreset.isHidden() (N2583, SectorPreset.java:123-125):
 #     @Override
 #     public boolean isHidden(){
