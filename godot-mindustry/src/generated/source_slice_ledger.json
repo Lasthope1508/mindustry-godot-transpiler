@@ -161974,6 +161974,54 @@
         "Canonical-only: java_source has no /type/, mirror JSONs untouched.",
         "ErekirTechTree.load() live side effects are descriptor values only; a throw at a node leg skips later legs and the techTree assignment."
       ]
+    },
+    "N2846": {
+      "status": "done",
+      "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+      "java_class": "mindustry.content.SerpuloTechTree",
+      "java_method": "SerpuloTechTree.load()",
+      "godot_owner": "SourceTechTreeState.source_serpulo_tech_tree_load_state",
+      "exact_exprs": [
+        "    public static void load(){",
+        "        Planets.serpulo.techTree = nodeRoot(\"serpulo\", coreShard, () -> {",
+        "            node(conveyor, () -> {",
+        "                        node(advancedLaunchPad, Seq.with(new SectorComplete(extractionOutpost)), () -> {",
+        "            node(coreFoundation, () -> {",
+        "            node(mechanicalDrill, () -> {",
+        "            node(duo, () -> {",
+        "            node(groundFactory, () -> {",
+        "            node(groundZero, () -> {",
+        "            nodeProduce(Items.copper, () -> {"
+      ],
+      "source_symbols": [
+        "source_serpulo_tech_tree_load_state_input.throw_at",
+        "source_serpulo_tech_tree_load_state_input.error",
+        "source_serpulo_tech_tree_load_state_result.assignments",
+        "source_serpulo_tech_tree_load_state_result.kinds",
+        "source_serpulo_tech_tree_load_state_result.parents",
+        "source_serpulo_tech_tree_load_state_result.objectives",
+        "source_serpulo_tech_tree_load_state_result.root_name",
+        "source_serpulo_tech_tree_load_state_result.root_content",
+        "source_serpulo_tech_tree_load_state_result.tech_tree_assigned",
+        "source_serpulo_tech_tree_load_state_result.throws",
+        "source_serpulo_tech_tree_load_state_result.completed"
+      ],
+      "tests": [
+        "test_c08_serpulo_tech_tree_load_registration",
+        "test_all_c08_serpulo_tech_tree_load_input_evidence_is_exact",
+        "test_serpulo_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_serpulo_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08SerpuloTechTreeLoadProof",
+      "deferred_exprs": [
+        "SerpuloTechTree.load() Windows Godot proof -- debt in GOAL.md section 5: the N2846 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "SerpuloTechTree.load() FREE-check 6 steps at HEAD a5598701 (2026-12-18): java_method exact + prefix SerpuloTechTree.load( + shorthand/bare 0-hit, distinctive body lines 0-hit in ledger exact_exprs (generic decl shared, decl+body pair decides, not a twin), registry stem source_serpulo_tech_tree_load 0-hit, planned files absent, GD symbol absent, N2846 free, ledger 2309 / registry 22177 before slice. No twin, no shorthand-credit.",
+        "Dependency evidence not re-claimed: call-site SerpuloTechTree.load(); owned by N2812 createBaseContent.",
+        "Frame: assign-list descriptor confirmed by main thread at numbering N2846 per B20 N2843 and C10 N2844/N2845 precedent; TechTree traversal approved 2026-12-11 (N2705); 223 nodes in exact Java preorder with kind/parent/objective descriptor pairs, node/objective lambda bodies descriptor-result only, no gameplay body ported; no F1-F6, no twin-register.",
+        "SLOT-C11 split by main thread: N2846 SerpuloTechTree.load() only; UnitTypes.load() is the next slice, not here.",
+        "Canonical-only: java_source has no /type/, mirror JSONs untouched.",
+        "SerpuloTechTree.load() live side effects are descriptor values only; a throw at a node leg skips later legs and the techTree assignment (assigned only after nodeRoot returns)."
+      ]
     }
   },
   "version": 1

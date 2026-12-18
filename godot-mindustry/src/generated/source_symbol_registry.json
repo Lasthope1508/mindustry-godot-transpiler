@@ -347481,6 +347481,182 @@
         "test_reference_graph_and_actual_c08_erekir_tech_tree_load"
       ],
       "runtime_proof": "/root/C08ErekirTechTreeLoadProof"
+    },
+    "source_serpulo_tech_tree_load_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_serpulo_tech_tree_load_state",
+      "godot_symbol": "source_serpulo_tech_tree_load_state_input.throw_at",
+      "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+      "java_method": "SerpuloTechTree.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed SerpuloTechTree.load() input throw_at.",
+      "tests": [
+        "test_c08_serpulo_tech_tree_load_registration",
+        "test_all_c08_serpulo_tech_tree_load_input_evidence_is_exact",
+        "test_serpulo_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_serpulo_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08SerpuloTechTreeLoadProof"
+    },
+    "source_serpulo_tech_tree_load_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_serpulo_tech_tree_load_state",
+      "godot_symbol": "source_serpulo_tech_tree_load_state_input.error",
+      "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+      "java_method": "SerpuloTechTree.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed SerpuloTechTree.load() input error.",
+      "tests": [
+        "test_c08_serpulo_tech_tree_load_registration",
+        "test_all_c08_serpulo_tech_tree_load_input_evidence_is_exact",
+        "test_serpulo_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_serpulo_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08SerpuloTechTreeLoadProof"
+    },
+    "source_serpulo_tech_tree_load_state_result.assignments": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_serpulo_tech_tree_load_state",
+      "godot_symbol": "source_serpulo_tech_tree_load_state_result.assignments",
+      "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+      "java_method": "SerpuloTechTree.load()",
+      "java_expr": "        Planets.serpulo.techTree = nodeRoot(\"serpulo\", coreShard, () -> {",
+      "rule": "Source-backed SerpuloTechTree.load() output assignments.",
+      "tests": [
+        "test_c08_serpulo_tech_tree_load_registration",
+        "test_all_c08_serpulo_tech_tree_load_input_evidence_is_exact",
+        "test_serpulo_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_serpulo_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08SerpuloTechTreeLoadProof"
+    },
+    "source_serpulo_tech_tree_load_state_result.kinds": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_serpulo_tech_tree_load_state",
+      "godot_symbol": "source_serpulo_tech_tree_load_state_result.kinds",
+      "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+      "java_method": "SerpuloTechTree.load()",
+      "java_expr": "            nodeProduce(Items.copper, () -> {",
+      "rule": "Source-backed SerpuloTechTree.load() output kinds.",
+      "tests": [
+        "test_c08_serpulo_tech_tree_load_registration",
+        "test_all_c08_serpulo_tech_tree_load_input_evidence_is_exact",
+        "test_serpulo_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_serpulo_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08SerpuloTechTreeLoadProof"
+    },
+    "source_serpulo_tech_tree_load_state_result.parents": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_serpulo_tech_tree_load_state",
+      "godot_symbol": "source_serpulo_tech_tree_load_state_result.parents",
+      "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+      "java_method": "SerpuloTechTree.load()",
+      "java_expr": "            node(conveyor, () -> {",
+      "rule": "Source-backed SerpuloTechTree.load() output parents.",
+      "tests": [
+        "test_c08_serpulo_tech_tree_load_registration",
+        "test_all_c08_serpulo_tech_tree_load_input_evidence_is_exact",
+        "test_serpulo_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_serpulo_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08SerpuloTechTreeLoadProof"
+    },
+    "source_serpulo_tech_tree_load_state_result.objectives": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_serpulo_tech_tree_load_state",
+      "godot_symbol": "source_serpulo_tech_tree_load_state_result.objectives",
+      "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+      "java_method": "SerpuloTechTree.load()",
+      "java_expr": "                        node(advancedLaunchPad, Seq.with(new SectorComplete(extractionOutpost)), () -> {",
+      "rule": "Source-backed SerpuloTechTree.load() output objectives.",
+      "tests": [
+        "test_c08_serpulo_tech_tree_load_registration",
+        "test_all_c08_serpulo_tech_tree_load_input_evidence_is_exact",
+        "test_serpulo_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_serpulo_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08SerpuloTechTreeLoadProof"
+    },
+    "source_serpulo_tech_tree_load_state_result.root_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_serpulo_tech_tree_load_state",
+      "godot_symbol": "source_serpulo_tech_tree_load_state_result.root_name",
+      "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+      "java_method": "SerpuloTechTree.load()",
+      "java_expr": "        Planets.serpulo.techTree = nodeRoot(\"serpulo\", coreShard, () -> {",
+      "rule": "Source-backed SerpuloTechTree.load() output root_name.",
+      "tests": [
+        "test_c08_serpulo_tech_tree_load_registration",
+        "test_all_c08_serpulo_tech_tree_load_input_evidence_is_exact",
+        "test_serpulo_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_serpulo_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08SerpuloTechTreeLoadProof"
+    },
+    "source_serpulo_tech_tree_load_state_result.root_content": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_serpulo_tech_tree_load_state",
+      "godot_symbol": "source_serpulo_tech_tree_load_state_result.root_content",
+      "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+      "java_method": "SerpuloTechTree.load()",
+      "java_expr": "        Planets.serpulo.techTree = nodeRoot(\"serpulo\", coreShard, () -> {",
+      "rule": "Source-backed SerpuloTechTree.load() output root_content.",
+      "tests": [
+        "test_c08_serpulo_tech_tree_load_registration",
+        "test_all_c08_serpulo_tech_tree_load_input_evidence_is_exact",
+        "test_serpulo_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_serpulo_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08SerpuloTechTreeLoadProof"
+    },
+    "source_serpulo_tech_tree_load_state_result.tech_tree_assigned": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_serpulo_tech_tree_load_state",
+      "godot_symbol": "source_serpulo_tech_tree_load_state_result.tech_tree_assigned",
+      "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+      "java_method": "SerpuloTechTree.load()",
+      "java_expr": "        Planets.serpulo.techTree = nodeRoot(\"serpulo\", coreShard, () -> {",
+      "rule": "Source-backed SerpuloTechTree.load() output tech_tree_assigned.",
+      "tests": [
+        "test_c08_serpulo_tech_tree_load_registration",
+        "test_all_c08_serpulo_tech_tree_load_input_evidence_is_exact",
+        "test_serpulo_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_serpulo_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08SerpuloTechTreeLoadProof"
+    },
+    "source_serpulo_tech_tree_load_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_serpulo_tech_tree_load_state",
+      "godot_symbol": "source_serpulo_tech_tree_load_state_result.throws",
+      "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+      "java_method": "SerpuloTechTree.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed SerpuloTechTree.load() output throws.",
+      "tests": [
+        "test_c08_serpulo_tech_tree_load_registration",
+        "test_all_c08_serpulo_tech_tree_load_input_evidence_is_exact",
+        "test_serpulo_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_serpulo_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08SerpuloTechTreeLoadProof"
+    },
+    "source_serpulo_tech_tree_load_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceTechTreeState.source_serpulo_tech_tree_load_state",
+      "godot_symbol": "source_serpulo_tech_tree_load_state_result.completed",
+      "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+      "java_method": "SerpuloTechTree.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed SerpuloTechTree.load() output completed.",
+      "tests": [
+        "test_c08_serpulo_tech_tree_load_registration",
+        "test_all_c08_serpulo_tech_tree_load_input_evidence_is_exact",
+        "test_serpulo_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_serpulo_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08SerpuloTechTreeLoadProof"
     }
   },
   "version": 1

@@ -155050,6 +155050,44 @@
       ],
       "runtime_proof": "/root/C08ErekirTechTreeLoadProof",
       "rule": "Source-backed ErekirTechTree.load() state."
+    },
+    "SourceTechTreeState.source_serpulo_tech_tree_load_state": {
+      "status": "active",
+      "source_slice": "N2846",
+      "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+      "source_method": "SerpuloTechTree.load()",
+      "params": [
+        {
+          "name": "throw_at",
+          "type": "int",
+          "schema": "source_serpulo_tech_tree_load_state_input.throw_at"
+        },
+        {
+          "name": "error",
+          "type": "Object",
+          "schema": "source_serpulo_tech_tree_load_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "assignments",
+        "kinds",
+        "parents",
+        "objectives",
+        "root_name",
+        "root_content",
+        "tech_tree_assigned",
+        "throws",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_serpulo_tech_tree_load_registration",
+        "test_all_c08_serpulo_tech_tree_load_input_evidence_is_exact",
+        "test_serpulo_tech_tree_load_state",
+        "test_reference_graph_and_actual_c08_serpulo_tech_tree_load"
+      ],
+      "runtime_proof": "/root/C08SerpuloTechTreeLoadProof",
+      "rule": "Source-backed SerpuloTechTree.load() state."
     }
   },
   "policy": {

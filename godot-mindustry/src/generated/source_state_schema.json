@@ -390776,6 +390776,134 @@
       },
       "runtime_proof": "/root/C08ErekirTechTreeLoadProof",
       "rule": "Source-backed ErekirTechTree.load() state."
+    },
+    "source_serpulo_tech_tree_load_state_input": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_serpulo_tech_tree_load_state",
+      "source_slice": "N2846",
+      "keys": {
+        "throw_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed SerpuloTechTree.load() input throw_at.",
+          "used_by": [
+            "SourceTechTreeState.source_serpulo_tech_tree_load_state"
+          ]
+        },
+        "error": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed SerpuloTechTree.load() input error.",
+          "used_by": [
+            "SourceTechTreeState.source_serpulo_tech_tree_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloTechTreeLoadProof",
+      "rule": "Source-backed SerpuloTechTree.load() state."
+    },
+    "source_serpulo_tech_tree_load_state_result": {
+      "status": "active",
+      "owner": "SourceTechTreeState.source_serpulo_tech_tree_load_state",
+      "source_slice": "N2846",
+      "keys": {
+        "assignments": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+          "java_expr": "        Planets.serpulo.techTree = nodeRoot(\"serpulo\", coreShard, () -> {",
+          "rule": "Source-backed SerpuloTechTree.load() output assignments.",
+          "used_by": [
+            "SourceTechTreeState.source_serpulo_tech_tree_load_state"
+          ]
+        },
+        "kinds": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+          "java_expr": "            nodeProduce(Items.copper, () -> {",
+          "rule": "Source-backed SerpuloTechTree.load() output kinds.",
+          "used_by": [
+            "SourceTechTreeState.source_serpulo_tech_tree_load_state"
+          ]
+        },
+        "parents": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+          "java_expr": "            node(conveyor, () -> {",
+          "rule": "Source-backed SerpuloTechTree.load() output parents.",
+          "used_by": [
+            "SourceTechTreeState.source_serpulo_tech_tree_load_state"
+          ]
+        },
+        "objectives": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+          "java_expr": "                        node(advancedLaunchPad, Seq.with(new SectorComplete(extractionOutpost)), () -> {",
+          "rule": "Source-backed SerpuloTechTree.load() output objectives.",
+          "used_by": [
+            "SourceTechTreeState.source_serpulo_tech_tree_load_state"
+          ]
+        },
+        "root_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+          "java_expr": "        Planets.serpulo.techTree = nodeRoot(\"serpulo\", coreShard, () -> {",
+          "rule": "Source-backed SerpuloTechTree.load() output root_name.",
+          "used_by": [
+            "SourceTechTreeState.source_serpulo_tech_tree_load_state"
+          ]
+        },
+        "root_content": {
+          "type": "UnlockableContent",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+          "java_expr": "        Planets.serpulo.techTree = nodeRoot(\"serpulo\", coreShard, () -> {",
+          "rule": "Source-backed SerpuloTechTree.load() output root_content.",
+          "used_by": [
+            "SourceTechTreeState.source_serpulo_tech_tree_load_state"
+          ]
+        },
+        "tech_tree_assigned": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+          "java_expr": "        Planets.serpulo.techTree = nodeRoot(\"serpulo\", coreShard, () -> {",
+          "rule": "Source-backed SerpuloTechTree.load() output tech_tree_assigned.",
+          "used_by": [
+            "SourceTechTreeState.source_serpulo_tech_tree_load_state"
+          ]
+        },
+        "throws": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed SerpuloTechTree.load() output throws.",
+          "used_by": [
+            "SourceTechTreeState.source_serpulo_tech_tree_load_state"
+          ]
+        },
+        "completed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SerpuloTechTree.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed SerpuloTechTree.load() output completed.",
+          "used_by": [
+            "SourceTechTreeState.source_serpulo_tech_tree_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SerpuloTechTreeLoadProof",
+      "rule": "Source-backed SerpuloTechTree.load() state."
     }
   },
   "version": 1
