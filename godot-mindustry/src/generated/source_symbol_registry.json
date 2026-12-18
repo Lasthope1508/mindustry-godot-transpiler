@@ -350041,6 +350041,598 @@
         "test_reference_graph_and_actual_c08_content_parser_internal_read"
       ],
       "runtime_proof": "/root/C08ContentParserInternalReadProof"
+    },
+    "source_content_parser_read_fields_state_input.object_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.object_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "    void readFields(Object object, JsonValue jsonMap){",
+      "rule": "Object descriptor token.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.type_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.type_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "        var type = object.getClass();",
+      "rule": "object.getClass().getName() result.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.type_simple_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.type_simple_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                    warn(\"@Unknown field '@' for class '@'\", currentContent == null ? \"\" : \"[\" + currentContent.minfo.sourceFile.name() + \"]: \", child.name, type.getSimpleName());",
+      "rule": "type.getSimpleName() result.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.json_is_object": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.json_is_object",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "        if(!jsonMap.isObject()) throw new SerializationException(\"Expecting an object, but found: '\" + jsonMap + \"'\");",
+      "rule": "jsonMap.isObject() result.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.json_repr": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.json_repr",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "        if(!jsonMap.isObject()) throw new SerializationException(\"Expecting an object, but found: '\" + jsonMap + \"'\");",
+      "rule": "jsonMap toString for the exact throw message.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.research": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.research",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "        JsonValue research = jsonMap.remove(\"research\");",
+      "rule": "Removed research JsonValue descriptor, null when absent.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.children": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.children",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "        for(JsonValue child = jsonMap.child; child != null; child = child.next){",
+      "rule": "JsonValue children with field metadata descriptors in Java order.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.ignore_unknown_fields": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.ignore_unknown_fields",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                if(ignoreUnknownFields){",
+      "rule": "ignoreUnknownFields field.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.current_content_source": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.current_content_source",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                    warn(\"@Unknown field '@' for class '@'\", currentContent == null ? \"\" : \"[\" + currentContent.minfo.sourceFile.name() + \"]: \", child.name, type.getSimpleName());",
+      "rule": "currentContent.minfo.sourceFile.name(), null when currentContent is null.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.allow_patching": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.allow_patching",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "            if(!allowPatching){",
+      "rule": "allowPatching field.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.current_file": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.current_file",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                warn(\"Modifying the tech tree is not allowed (@)\", currentFile);",
+      "rule": "currentFile descriptor, null allowed.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.is_unlockable": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.is_unlockable",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "        if(object instanceof UnlockableContent unlock && research != null){",
+      "rule": "object instanceof UnlockableContent result.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.unlock_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.unlock_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                        warn(unlock.name + \" is not a root node, and does not have a `parent: ` property. Ignoring.\");",
+      "rule": "unlock.name when unlockable.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.unlock_kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.unlock_kind",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                if((unlock instanceof Item || unlock instanceof Liquid) && !node.objectives.contains(o -> o instanceof Produce p && p.content == unlock)){",
+      "rule": "UnlockableContent kind name for the Produce check.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.current_mod_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.current_mod_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                        TechNode parent = TechTree.all.find(t -> t.content.name.equals(researchName) || t.content.name.equals(currentMod.name + \"-\" + researchName) || t.content.name.equals(SaveVersion.mapFallback(researchName)));",
+      "rule": "currentMod.name at postread time, null allowed.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.current_mod": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.current_mod",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "            LoadedMod cur = currentMod;",
+      "rule": "currentMod descriptor captured by the postread.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.last_node": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.last_node",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "            TechNode lastNode = TechTree.all.find(t -> t.content == unlock);",
+      "rule": "Existing TechNode for the content, null when none.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.node_parent": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.node_parent",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                if(node.parent != null){",
+      "rule": "node.parent at postread time, null allowed.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.node_objectives_contains_produce": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.node_objectives_contains_produce",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                if((unlock instanceof Item || unlock instanceof Liquid) && !node.objectives.contains(o -> o instanceof Produce p && p.content == unlock)){",
+      "rule": "Produce objective already present at postread time.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.parent_found": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.parent_found",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                        TechNode parent = TechTree.all.find(t -> t.content.name.equals(researchName) || t.content.name.equals(currentMod.name + \"-\" + researchName) || t.content.name.equals(SaveVersion.mapFallback(researchName)));",
+      "rule": "Parent TechNode found by the three name forms, null when none.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.parent_planet": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.parent_planet",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                            node.planet = parent.planet;",
+      "rule": "parent.planet descriptor.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.parent_children_contains": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.parent_children_contains",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                            if(!parent.children.contains(node)){",
+      "rule": "Parent already contains the node.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.research_requirements_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.research_requirements_result",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                    node.setupRequirements(unlock.researchRequirements());",
+      "rule": "unlock.researchRequirements() callee-result.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.planet_find_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.planet_find_result",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                    node.planet = find(ContentType.planet, research.getString(\"planet\"));",
+      "rule": "find(ContentType.planet, name) callee-result.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_input.map_fallback_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_input.map_fallback_name",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                        TechNode parent = TechTree.all.find(t -> t.content.name.equals(researchName) || t.content.name.equals(currentMod.name + \"-\" + researchName) || t.content.name.equals(SaveVersion.mapFallback(researchName)));",
+      "rule": "SaveVersion.mapFallback(researchName) callee-result.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_result.throws",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "        if(!jsonMap.isObject()) throw new SerializationException(\"Expecting an object, but found: '\" + jsonMap + \"'\");",
+      "rule": "True when the Java body throws.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_result.error_kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_result.error_kind",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                    SerializationException ex = new SerializationException(\"Field not found: \" + child.name + \" (\" + type.getName() + \")\");",
+      "rule": "serialization or null.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_result.error_message": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_result.error_message",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                    SerializationException ex = new SerializationException(\"Field not found: \" + child.name + \" (\" + type.getName() + \")\");",
+      "rule": "Exact Java exception message; null when no throw.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_result.error_traces": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_result.error_traces",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                    ex.addTrace(child.trace());",
+      "rule": "addTrace arguments in Java order.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_result.ops",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "        var fields = parser.getFields(type);",
+      "rule": "Callee and warn ops in Java evaluation order.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_result.applied": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_result.applied",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                        field.set(object, readField);",
+      "rule": "Field mutations applied before any throw, in Java order.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_result.research_removed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_result.research_removed",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "        JsonValue research = jsonMap.remove(\"research\");",
+      "rule": "Research key removed from jsonMap.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_result.to_be_parsed_removed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_result.to_be_parsed_removed",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "        toBeParsed.remove(object);",
+      "rule": "toBeParsed.remove(object) reached.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_result.returned_early": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_result.returned_early",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "                warn(\"Modifying the tech tree is not allowed (@)\", currentFile);",
+      "rule": "allowPatching false return taken.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_result.postread_added": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_result.postread_added",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "            postreads.add(() -> {",
+      "rule": "Postread lambda queued.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_result.node": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_result.node",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "            TechNode node = new TechNode(null, unlock, customRequirements == null ? ItemStack.empty : customRequirements);",
+      "rule": "Created TechNode descriptor, null when none.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_content_parser_read_fields_state_result.postread_ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "godot_symbol": "source_content_parser_read_fields_state_result.postread_ops",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "java_method": "ContentParser.readFields(Object,JsonValue)",
+      "java_expr": "            postreads.add(() -> {",
+      "rule": "Ops the queued lambda performs, in Java order.",
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof"
     }
   },
   "version": 1

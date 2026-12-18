@@ -935,6 +935,129 @@ static func source_content_parser_read_fields_strip_state(object: Variant, json_
 	return {"result": result, "keys": keys, "ops": ops}
 
 
+# ContentParser.readFields(Object, JsonValue)
+# (N2852, ContentParser.java:1270-1422): a
+# non-object map throws before anything is
+# removed; the research key is removed and
+# the object leaves toBeParsed before fields
+# are read; unknown fields warn or throw by
+# ignoreUnknownFields; add-object children
+# merge into Seq/ObjectSet fields, add:true
+# merges into map fields (field.get repeats
+# per instanceof leg), everything else sets;
+# field errors wrap with exact traces; an
+# unlockable research entry queues the tech
+# node postread modeled as postread_ops.
+# Frame: child/metadata/research descriptors
+# and callee results precomputed.
+static func source_content_parser_read_fields_state(object_name: Variant, type_name: String, type_simple_name: String, json_is_object: bool, json_repr: String, research: Variant, children: Array, ignore_unknown_fields: bool, current_content_source: Variant, allow_patching: bool, current_file: Variant, is_unlockable: bool, unlock_name: Variant, unlock_kind: Variant, current_mod_name: Variant, current_mod: Variant, last_node: Variant, node_parent: Variant, node_objectives_contains_produce: bool, parent_found: Variant, parent_planet: Variant, parent_children_contains: bool, research_requirements_result: Variant, planet_find_result: Variant, map_fallback_name: Variant) -> Dictionary:
+	var ops: Array = []
+	var applied: Array = []
+	if not json_is_object:
+		return {"throws": true, "error_kind": "serialization", "error_message": "Expecting an object, but found: '" + json_repr + "'", "error_traces": [], "ops": ops, "applied": applied, "research_removed": false, "to_be_parsed_removed": false, "returned_early": false, "postread_added": false, "node": null, "postread_ops": []}
+	ops.append(["remove", "research"])
+	ops.append(["to_be_parsed_remove", object_name])
+	ops.append(["get_fields", type_name])
+	for child in children:
+		var child_name: String = String(child.get("name"))
+		ops.append(["fields_get", child_name.replace(" ", "_")])
+		var metadata: Variant = child.get("metadata")
+		if metadata == null:
+			if ignore_unknown_fields:
+				var prefix: String = "" if current_content_source == null else "[" + String(current_content_source) + "]: "
+				ops.append(["warn", prefix + "Unknown field '" + child_name + "' for class '" + type_simple_name + "'"])
+				continue
+			return {"throws": true, "error_kind": "serialization", "error_message": "Field not found: " + child_name + " (" + type_name + ")", "error_traces": [child.get("trace")], "ops": ops, "applied": applied, "research_removed": true, "to_be_parsed_removed": true, "returned_early": false, "postread_added": false, "node": null, "postread_ops": []}
+		var field_name: String = String(metadata.get("field_name"))
+		var field_type: String = String(metadata.get("field_type"))
+		var read_result: Variant = metadata.get("read_result")
+		var field_error: Variant = metadata.get("error")
+		var add_branch: bool = child.get("is_object", false) and child.get("has_add", false) and (metadata.get("seq_assignable", false) or metadata.get("object_set_assignable", false))
+		if add_branch:
+			ops.append(["read_value", field_type, metadata.get("element_type"), "add", metadata.get("key_type")])
+		else:
+			var merge_map: bool = metadata.get("map_assignable", false) and child.get("has_add", false) and child.get("add_is_boolean", false) and child.get("add_boolean", false)
+			if merge_map:
+				ops.append(["remove", "add"])
+			ops.append(["read_value", field_type, metadata.get("element_type"), child_name, metadata.get("key_type")])
+		if field_error != null:
+			var kind: String = String(field_error.get("kind"))
+			if kind == "illegal_access":
+				return {"throws": true, "error_kind": "serialization", "error_message": "Error accessing field: " + field_name + " (" + type_name + ")", "error_traces": [], "ops": ops, "applied": applied, "research_removed": true, "to_be_parsed_removed": true, "returned_early": false, "postread_added": false, "node": null, "postread_ops": []}
+			if kind == "serialization":
+				return {"throws": true, "error_kind": "serialization", "error_message": field_error.get("message"), "error_traces": [field_name + " (" + type_name + ")"], "ops": ops, "applied": applied, "research_removed": true, "to_be_parsed_removed": true, "returned_early": false, "postread_added": false, "node": null, "postread_ops": []}
+			return {"throws": true, "error_kind": "serialization", "error_message": field_error.get("message"), "error_traces": [child.get("trace"), field_name + " (" + type_name + ")"], "ops": ops, "applied": applied, "research_removed": true, "to_be_parsed_removed": true, "returned_early": false, "postread_added": false, "node": null, "postread_ops": []}
+		ops.append(["get_field", field_name])
+		var field_obj_kind: Variant = metadata.get("field_obj_kind")
+		if add_branch:
+			if field_obj_kind == "ObjectSet" or field_obj_kind == "Seq":
+				applied.append(["add_all", field_obj_kind, field_name, read_result])
+			else:
+				return {"throws": true, "error_kind": "serialization", "error_message": "This should be impossible", "error_traces": [field_name + " (" + type_name + ")"], "ops": ops, "applied": applied, "research_removed": true, "to_be_parsed_removed": true, "returned_early": false, "postread_added": false, "node": null, "postread_ops": []}
+		else:
+			var merge_map2: bool = metadata.get("map_assignable", false) and child.get("has_add", false) and child.get("add_is_boolean", false) and child.get("add_boolean", false)
+			if merge_map2 and (field_obj_kind == "ObjectMap" or field_obj_kind == "ObjectIntMap" or field_obj_kind == "ObjectFloatMap"):
+				ops.append(["get_field", field_name])
+				if field_obj_kind != "ObjectMap":
+					ops.append(["get_field", field_name])
+					if field_obj_kind != "ObjectIntMap":
+						ops.append(["get_field", field_name])
+				applied.append(["put_all", field_obj_kind, field_name, read_result])
+			else:
+				applied.append(["set", field_name, read_result])
+	if is_unlockable and research != null:
+		if not allow_patching:
+			var file_text: String = "null" if current_file == null else String(current_file)
+			ops.append(["warn", "Modifying the tech tree is not allowed (" + file_text + ")"])
+			return {"throws": false, "error_kind": null, "error_message": null, "error_traces": [], "ops": ops, "applied": applied, "research_removed": true, "to_be_parsed_removed": true, "returned_early": true, "postread_added": false, "node": null, "postread_ops": []}
+		var research_name: Variant = null
+		var custom_requirements: Variant = null
+		if research.get("is_string", false):
+			research_name = research.get("as_string")
+		else:
+			research_name = research.get("parent")
+			if research.get("has_requirements", false):
+				ops.append(["read_value", "ItemStack[]", "requirements"])
+				custom_requirements = research.get("requirements_result")
+		ops.append(["find_last_node", unlock_name])
+		if last_node != null:
+			ops.append(["remove_node", last_node])
+		var node: Dictionary = {"parent": null, "content": unlock_name, "requirements": "empty" if custom_requirements == null else custom_requirements, "research_name": research_name, "custom_requirements": custom_requirements}
+		ops.append(["new_tech_node", unlock_name, node.get("requirements")])
+		ops.append(["postreads_add", unlock_name, current_mod, current_file])
+		var postread_ops: Array = [["set_current", unlock_name, current_mod, current_file]]
+		if research.get("has_objectives", false):
+			postread_ops.append(["read_value", "Objective[]", "objectives"])
+			postread_ops.append(["objectives_add_all", research.get("objectives_result")])
+		if (unlock_kind == "Item" or unlock_kind == "Liquid") and not node_objectives_contains_produce:
+			postread_ops.append(["objectives_add_produce", unlock_name])
+		if node_parent != null:
+			postread_ops.append(["parent_children_remove", node_parent])
+		if custom_requirements == null:
+			postread_ops.append(["setup_requirements", research_requirements_result])
+		if research.get("has_planet", false):
+			postread_ops.append(["find", "planet", research.get("planet")])
+			postread_ops.append(["set_planet", planet_find_result])
+		if research.get("root", false):
+			var root_name: Variant = research.get("name") if research.get("name") != null else unlock_name
+			postread_ops.append(["set_root", root_name, research.get("requires_unlock", false)])
+			postread_ops.append(["roots_add", unlock_name])
+		elif research_name != null:
+			var mod_text: String = "null" if current_mod_name == null else String(current_mod_name)
+			postread_ops.append(["find_parent", [research_name, mod_text + "-" + String(research_name), map_fallback_name]])
+			if parent_found == null:
+				postread_ops.append(["warn", "Content '" + String(research_name) + "' isn't in the tech tree, but '" + String(unlock_name) + "' requires it to be researched."])
+			else:
+				if not parent_children_contains:
+					postread_ops.append(["parent_children_add", parent_found])
+				postread_ops.append(["set_parent", parent_found])
+				postread_ops.append(["set_planet", parent_planet])
+		else:
+			postread_ops.append(["warn", String(unlock_name) + " is not a root node, and does not have a `parent: ` property. Ignoring."])
+		return {"throws": false, "error_kind": null, "error_message": null, "error_traces": [], "ops": ops, "applied": applied, "research_removed": true, "to_be_parsed_removed": true, "returned_early": false, "postread_added": true, "node": node, "postread_ops": postread_ops}
+	return {"throws": false, "error_kind": null, "error_message": null, "error_traces": [], "ops": ops, "applied": applied, "research_removed": true, "to_be_parsed_removed": true, "returned_early": false, "postread_added": false, "node": null, "postread_ops": []}
+
+
 # ContentParser.resolve(String, Class<T>) (N2807,
 # ContentParser.java:1430-1432): delegate to the
 # three-argument sibling with warn pinned true;

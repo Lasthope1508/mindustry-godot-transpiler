@@ -392628,6 +392628,394 @@
       },
       "runtime_proof": "/root/C08ContentParserInternalReadProof",
       "rule": "Source-backed ContentParser.internalRead(Class<T>,Class,JsonValue,Class) state from ContentParser.java."
+    },
+    "source_content_parser_read_fields_state_input": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "source_slice": "N2852",
+      "keys": {
+        "object_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "    void readFields(Object object, JsonValue jsonMap){",
+          "rule": "Object descriptor token.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "type_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        var type = object.getClass();",
+          "rule": "object.getClass().getName() result.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "type_simple_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                    warn(\"@Unknown field '@' for class '@'\", currentContent == null ? \"\" : \"[\" + currentContent.minfo.sourceFile.name() + \"]: \", child.name, type.getSimpleName());",
+          "rule": "type.getSimpleName() result.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "json_is_object": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if(!jsonMap.isObject()) throw new SerializationException(\"Expecting an object, but found: '\" + jsonMap + \"'\");",
+          "rule": "jsonMap.isObject() result.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "json_repr": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if(!jsonMap.isObject()) throw new SerializationException(\"Expecting an object, but found: '\" + jsonMap + \"'\");",
+          "rule": "jsonMap toString for the exact throw message.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "research": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        JsonValue research = jsonMap.remove(\"research\");",
+          "rule": "Removed research JsonValue descriptor, null when absent.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "children": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        for(JsonValue child = jsonMap.child; child != null; child = child.next){",
+          "rule": "JsonValue children with field metadata descriptors in Java order.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "ignore_unknown_fields": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                if(ignoreUnknownFields){",
+          "rule": "ignoreUnknownFields field.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "current_content_source": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                    warn(\"@Unknown field '@' for class '@'\", currentContent == null ? \"\" : \"[\" + currentContent.minfo.sourceFile.name() + \"]: \", child.name, type.getSimpleName());",
+          "rule": "currentContent.minfo.sourceFile.name(), null when currentContent is null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "allow_patching": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            if(!allowPatching){",
+          "rule": "allowPatching field.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "current_file": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                warn(\"Modifying the tech tree is not allowed (@)\", currentFile);",
+          "rule": "currentFile descriptor, null allowed.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "is_unlockable": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if(object instanceof UnlockableContent unlock && research != null){",
+          "rule": "object instanceof UnlockableContent result.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "unlock_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                        warn(unlock.name + \" is not a root node, and does not have a `parent: ` property. Ignoring.\");",
+          "rule": "unlock.name when unlockable.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "unlock_kind": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                if((unlock instanceof Item || unlock instanceof Liquid) && !node.objectives.contains(o -> o instanceof Produce p && p.content == unlock)){",
+          "rule": "UnlockableContent kind name for the Produce check.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "current_mod_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                        TechNode parent = TechTree.all.find(t -> t.content.name.equals(researchName) || t.content.name.equals(currentMod.name + \"-\" + researchName) || t.content.name.equals(SaveVersion.mapFallback(researchName)));",
+          "rule": "currentMod.name at postread time, null allowed.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "current_mod": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            LoadedMod cur = currentMod;",
+          "rule": "currentMod descriptor captured by the postread.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "last_node": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            TechNode lastNode = TechTree.all.find(t -> t.content == unlock);",
+          "rule": "Existing TechNode for the content, null when none.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "node_parent": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                if(node.parent != null){",
+          "rule": "node.parent at postread time, null allowed.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "node_objectives_contains_produce": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                if((unlock instanceof Item || unlock instanceof Liquid) && !node.objectives.contains(o -> o instanceof Produce p && p.content == unlock)){",
+          "rule": "Produce objective already present at postread time.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "parent_found": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                        TechNode parent = TechTree.all.find(t -> t.content.name.equals(researchName) || t.content.name.equals(currentMod.name + \"-\" + researchName) || t.content.name.equals(SaveVersion.mapFallback(researchName)));",
+          "rule": "Parent TechNode found by the three name forms, null when none.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "parent_planet": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                            node.planet = parent.planet;",
+          "rule": "parent.planet descriptor.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "parent_children_contains": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                            if(!parent.children.contains(node)){",
+          "rule": "Parent already contains the node.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "research_requirements_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                    node.setupRequirements(unlock.researchRequirements());",
+          "rule": "unlock.researchRequirements() callee-result.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "planet_find_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                    node.planet = find(ContentType.planet, research.getString(\"planet\"));",
+          "rule": "find(ContentType.planet, name) callee-result.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "map_fallback_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                        TechNode parent = TechTree.all.find(t -> t.content.name.equals(researchName) || t.content.name.equals(currentMod.name + \"-\" + researchName) || t.content.name.equals(SaveVersion.mapFallback(researchName)));",
+          "rule": "SaveVersion.mapFallback(researchName) callee-result.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof",
+      "rule": "Source-backed ContentParser.readFields(Object,JsonValue) state from ContentParser.java."
+    },
+    "source_content_parser_read_fields_state_result": {
+      "status": "active",
+      "owner": "SourceContentParserState.source_content_parser_read_fields_state",
+      "source_slice": "N2852",
+      "keys": {
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        if(!jsonMap.isObject()) throw new SerializationException(\"Expecting an object, but found: '\" + jsonMap + \"'\");",
+          "rule": "True when the Java body throws.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "error_kind": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                    SerializationException ex = new SerializationException(\"Field not found: \" + child.name + \" (\" + type.getName() + \")\");",
+          "rule": "serialization or null.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "error_message": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                    SerializationException ex = new SerializationException(\"Field not found: \" + child.name + \" (\" + type.getName() + \")\");",
+          "rule": "Exact Java exception message; null when no throw.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "error_traces": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                    ex.addTrace(child.trace());",
+          "rule": "addTrace arguments in Java order.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        var fields = parser.getFields(type);",
+          "rule": "Callee and warn ops in Java evaluation order.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "applied": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                        field.set(object, readField);",
+          "rule": "Field mutations applied before any throw, in Java order.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "research_removed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        JsonValue research = jsonMap.remove(\"research\");",
+          "rule": "Research key removed from jsonMap.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "to_be_parsed_removed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "        toBeParsed.remove(object);",
+          "rule": "toBeParsed.remove(object) reached.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "returned_early": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "                warn(\"Modifying the tech tree is not allowed (@)\", currentFile);",
+          "rule": "allowPatching false return taken.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "postread_added": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            postreads.add(() -> {",
+          "rule": "Postread lambda queued.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "node": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            TechNode node = new TechNode(null, unlock, customRequirements == null ? ItemStack.empty : customRequirements);",
+          "rule": "Created TechNode descriptor, null when none.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        },
+        "postread_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/ContentParser.java",
+          "java_expr": "            postreads.add(() -> {",
+          "rule": "Ops the queued lambda performs, in Java order.",
+          "used_by": [
+            "SourceContentParserState.source_content_parser_read_fields_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof",
+      "rule": "Source-backed ContentParser.readFields(Object,JsonValue) state from ContentParser.java."
     }
   },
   "version": 1

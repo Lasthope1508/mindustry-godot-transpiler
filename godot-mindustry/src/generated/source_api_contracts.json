@@ -155916,6 +155916,162 @@
       ],
       "runtime_proof": "/root/C08ContentParserInternalReadProof",
       "rule": "Source-backed ContentParser.internalRead(Class<T>,Class,JsonValue,Class) state from ContentParser.java."
+    },
+    "SourceContentParserState.source_content_parser_read_fields_state": {
+      "status": "active",
+      "source_slice": "N2852",
+      "java_source": "core/src/mindustry/mod/ContentParser.java",
+      "source_method": "ContentParser.readFields(Object,JsonValue)",
+      "params": [
+        {
+          "name": "object_name",
+          "type": "Variant",
+          "schema": "source_content_parser_read_fields_state_input.object_name"
+        },
+        {
+          "name": "type_name",
+          "type": "String",
+          "schema": "source_content_parser_read_fields_state_input.type_name"
+        },
+        {
+          "name": "type_simple_name",
+          "type": "String",
+          "schema": "source_content_parser_read_fields_state_input.type_simple_name"
+        },
+        {
+          "name": "json_is_object",
+          "type": "bool",
+          "schema": "source_content_parser_read_fields_state_input.json_is_object"
+        },
+        {
+          "name": "json_repr",
+          "type": "String",
+          "schema": "source_content_parser_read_fields_state_input.json_repr"
+        },
+        {
+          "name": "research",
+          "type": "Variant",
+          "schema": "source_content_parser_read_fields_state_input.research"
+        },
+        {
+          "name": "children",
+          "type": "Array",
+          "schema": "source_content_parser_read_fields_state_input.children"
+        },
+        {
+          "name": "ignore_unknown_fields",
+          "type": "bool",
+          "schema": "source_content_parser_read_fields_state_input.ignore_unknown_fields"
+        },
+        {
+          "name": "current_content_source",
+          "type": "Variant",
+          "schema": "source_content_parser_read_fields_state_input.current_content_source"
+        },
+        {
+          "name": "allow_patching",
+          "type": "bool",
+          "schema": "source_content_parser_read_fields_state_input.allow_patching"
+        },
+        {
+          "name": "current_file",
+          "type": "Variant",
+          "schema": "source_content_parser_read_fields_state_input.current_file"
+        },
+        {
+          "name": "is_unlockable",
+          "type": "bool",
+          "schema": "source_content_parser_read_fields_state_input.is_unlockable"
+        },
+        {
+          "name": "unlock_name",
+          "type": "Variant",
+          "schema": "source_content_parser_read_fields_state_input.unlock_name"
+        },
+        {
+          "name": "unlock_kind",
+          "type": "Variant",
+          "schema": "source_content_parser_read_fields_state_input.unlock_kind"
+        },
+        {
+          "name": "current_mod_name",
+          "type": "Variant",
+          "schema": "source_content_parser_read_fields_state_input.current_mod_name"
+        },
+        {
+          "name": "current_mod",
+          "type": "Variant",
+          "schema": "source_content_parser_read_fields_state_input.current_mod"
+        },
+        {
+          "name": "last_node",
+          "type": "Variant",
+          "schema": "source_content_parser_read_fields_state_input.last_node"
+        },
+        {
+          "name": "node_parent",
+          "type": "Variant",
+          "schema": "source_content_parser_read_fields_state_input.node_parent"
+        },
+        {
+          "name": "node_objectives_contains_produce",
+          "type": "bool",
+          "schema": "source_content_parser_read_fields_state_input.node_objectives_contains_produce"
+        },
+        {
+          "name": "parent_found",
+          "type": "Variant",
+          "schema": "source_content_parser_read_fields_state_input.parent_found"
+        },
+        {
+          "name": "parent_planet",
+          "type": "Variant",
+          "schema": "source_content_parser_read_fields_state_input.parent_planet"
+        },
+        {
+          "name": "parent_children_contains",
+          "type": "bool",
+          "schema": "source_content_parser_read_fields_state_input.parent_children_contains"
+        },
+        {
+          "name": "research_requirements_result",
+          "type": "Variant",
+          "schema": "source_content_parser_read_fields_state_input.research_requirements_result"
+        },
+        {
+          "name": "planet_find_result",
+          "type": "Variant",
+          "schema": "source_content_parser_read_fields_state_input.planet_find_result"
+        },
+        {
+          "name": "map_fallback_name",
+          "type": "Variant",
+          "schema": "source_content_parser_read_fields_state_input.map_fallback_name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "throws",
+        "error_kind",
+        "error_message",
+        "error_traces",
+        "ops",
+        "applied",
+        "research_removed",
+        "to_be_parsed_removed",
+        "returned_early",
+        "postread_added",
+        "node",
+        "postread_ops"
+      ],
+      "tests": [
+        "test_c08_content_parser_read_fields_registration",
+        "test_all_c08_content_parser_read_fields_input_evidence_is_exact",
+        "test_content_parser_read_fields_state",
+        "test_reference_graph_and_actual_c08_content_parser_read_fields"
+      ],
+      "runtime_proof": "/root/C08ContentParserReadFieldsProof",
+      "rule": "Source-backed ContentParser.readFields(Object,JsonValue) state from ContentParser.java."
     }
   },
   "policy": {
