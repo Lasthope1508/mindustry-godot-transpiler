@@ -393016,6 +393016,384 @@
       },
       "runtime_proof": "/root/C08ContentParserReadFieldsProof",
       "rule": "Source-backed ContentParser.readFields(Object,JsonValue) state from ContentParser.java."
+    },
+    "source_data_patcher_assign_state_input": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "source_slice": "N2853",
+      "keys": {
+        "object_kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            }else if(object instanceof Seq<?> || object.getClass().isArray()){",
+          "rule": "Object branch kind: root/seq/array/object_set/object_map/object_float_map/attributes/unit_type/block/other.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "object_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            visit(object);",
+          "rule": "Object descriptor token (toString form).",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "field": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(field == null || field.isEmpty()) return;",
+          "rule": "Field name, null allowed.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "value": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                if(value instanceof JsonValue jval && jval.isObject()){",
+          "rule": "Value descriptor {kind, text, children, number}.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "metadata": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void assign(Object object, String field, Object value, @Nullable FieldData metadata, @Nullable Object parentObject, @Nullable String parentField) throws Exception{",
+          "rule": "FieldData descriptor or null.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "parent_object": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void assign(Object object, String field, Object value, @Nullable FieldData metadata, @Nullable Object parentObject, @Nullable String parentField) throws Exception{",
+          "rule": "Parent object token, null allowed.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "parent_field": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void assign(Object object, String field, Object value, @Nullable FieldData metadata, @Nullable Object parentObject, @Nullable String parentField) throws Exception{",
+          "rule": "Parent field name, null allowed.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "visit_stack_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        int oldLength = visitStack.size;",
+          "rule": "visitStack.size before the try.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "nested_steps": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    Object[] result = resolve(object, path[i], metadata);",
+          "rule": "Resolve results for nested path legs in Java order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    int length = object instanceof Seq s ? s.size : Array.getLength(object);",
+          "rule": "Seq size or array length of the final object.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "other_length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                                    int otherLen = Array.getLength(val);",
+          "rule": "Length of the multi-add array value.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "converted_key": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                Object key = convertKeyType(field, metadata.keyType);",
+          "rule": "convertKeyType callee-result, null allowed.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "attribute_key": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                Attribute key = Attribute.getOrNull(field);",
+          "rule": "Attribute.getOrNull result, null when unknown.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "attribute_prev": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                float prev = map.get(key);",
+          "rule": "Previous attribute value.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "actual_type_simple_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                Class<?> actualType = object.getClass();",
+          "rule": "object.getClass().getSimpleName().",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "actual_is_anonymous": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                if(actualType.isAnonymousClass()) actualType = actualType.getSuperclass();",
+          "rule": "actualType.isAnonymousClass() result.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "superclass_simple_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                if(actualType.isAnonymousClass()) actualType = actualType.getSuperclass();",
+          "rule": "Superclass simple name for anonymous classes.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "fields": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                var fields = parser.getJson().getFields(actualType);",
+          "rule": "Field metadata descriptors by field name.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "check_field_result": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    if(checkField(fdata.field)) return;",
+          "rule": "checkField callee-result.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                        if(fv == null && !fdata.field.isAnnotationPresent(Nullable.class) && !(Vars.headless && ContentParser.implicitNullable.contains(fdata.field.getType()))){",
+          "rule": "Vars.headless flag.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "implicit_nullable_contains": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                        if(fv == null && !fdata.field.isAnnotationPresent(Nullable.class) && !(Vars.headless && ContentParser.implicitNullable.contains(fdata.field.getType()))){",
+          "rule": "ContentParser.implicitNullable.contains(field type) result.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "consumes": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    Seq<Consume> prevBuilder = Reflect.<Seq<Consume>>get(Block.class, bl, \"consumeBuilder\").copy();",
+          "rule": "Consume-builder snapshot and readBlockConsumers outcome descriptor.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "resolve_controller_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    assignValue(object, \"aiController\", new FieldData(fmeta), () -> Reflect.get(fobj, fmeta.field), val -> Reflect.set(fobj, fmeta.field, val), parser.resolveController(jsv.asString()), true);",
+          "rule": "parser.resolveController callee-result.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "unit_type_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    assignValue(object, \"constructor\", new FieldData(fmeta), () -> Reflect.get(fobj, fmeta.field), val -> Reflect.set(fobj, fmeta.field, val), parser.unitType(jsv), true);",
+          "rule": "parser.unitType callee-result.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherAssignProof",
+      "rule": "Source-backed DataPatcher.assign(Object,String,Object,FieldData,Object,String) state from DataPatcher.java."
+    },
+    "source_data_patcher_assign_state_result": {
+      "status": "active",
+      "owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "source_slice": "N2853",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            visit(object);",
+          "rule": "Callee and warn ops in Java evaluation order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "warnings": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    warn(\"Content '@' cannot be assigned.\", field);",
+          "rule": "Formatted warn messages in Java order.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "returned_early": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "        if(field == null || field.isEmpty()) return;",
+          "rule": "True when a Java return leg is taken.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "branch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            if(object == root){",
+          "rule": "Branch taken.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "final_field": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                field = path[path.length - 1];",
+          "rule": "Field after nested path resolution.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "parent_object": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    parentObject = object;",
+          "rule": "Parent object after nested resolution.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "parent_field": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    parentField = path[i];",
+          "rule": "Parent field after nested resolution.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "visit_truncate_to": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "            visitStack.truncate(oldLength);",
+          "rule": "Finally truncate target; null when return precedes the try.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "multi_add": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    boolean multiAdd;",
+          "rule": "Multi-add flag for + legs, null otherwise.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "meta_used": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "                    var meta = new FieldData(metadata.type.isArray() ? metadata.type.getComponentType() : metadata.elementType, null, null);",
+          "rule": "FieldData descriptor handed to assignValue.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void assign(Object object, String field, Object value, @Nullable FieldData metadata, @Nullable Object parentObject, @Nullable String parentField) throws Exception{",
+          "rule": "True when the Java body throws (null metadata deref, empty split path).",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        },
+        "error_kind": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataPatcher.java",
+          "java_expr": "    void assign(Object object, String field, Object value, @Nullable FieldData metadata, @Nullable Object parentObject, @Nullable String parentField) throws Exception{",
+          "rule": "null_pointer / array_index_out_of_bounds / null.",
+          "used_by": [
+            "SourceDataPatcherState.source_data_patcher_assign_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataPatcherAssignProof",
+      "rule": "Source-backed DataPatcher.assign(Object,String,Object,FieldData,Object,String) state from DataPatcher.java."
     }
   },
   "version": 1

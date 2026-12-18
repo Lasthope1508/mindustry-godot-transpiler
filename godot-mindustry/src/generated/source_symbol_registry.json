@@ -350633,6 +350633,582 @@
         "test_reference_graph_and_actual_c08_content_parser_read_fields"
       ],
       "runtime_proof": "/root/C08ContentParserReadFieldsProof"
+    },
+    "source_data_patcher_assign_state_input.object_kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.object_kind",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "            }else if(object instanceof Seq<?> || object.getClass().isArray()){",
+      "rule": "Object branch kind: root/seq/array/object_set/object_map/object_float_map/attributes/unit_type/block/other.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.object_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.object_name",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "            visit(object);",
+      "rule": "Object descriptor token (toString form).",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.field": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.field",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "        if(field == null || field.isEmpty()) return;",
+      "rule": "Field name, null allowed.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.value",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                if(value instanceof JsonValue jval && jval.isObject()){",
+      "rule": "Value descriptor {kind, text, children, number}.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.metadata": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.metadata",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "    void assign(Object object, String field, Object value, @Nullable FieldData metadata, @Nullable Object parentObject, @Nullable String parentField) throws Exception{",
+      "rule": "FieldData descriptor or null.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.parent_object": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.parent_object",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "    void assign(Object object, String field, Object value, @Nullable FieldData metadata, @Nullable Object parentObject, @Nullable String parentField) throws Exception{",
+      "rule": "Parent object token, null allowed.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.parent_field": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.parent_field",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "    void assign(Object object, String field, Object value, @Nullable FieldData metadata, @Nullable Object parentObject, @Nullable String parentField) throws Exception{",
+      "rule": "Parent field name, null allowed.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.visit_stack_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.visit_stack_size",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "        int oldLength = visitStack.size;",
+      "rule": "visitStack.size before the try.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.nested_steps": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.nested_steps",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                    Object[] result = resolve(object, path[i], metadata);",
+      "rule": "Resolve results for nested path legs in Java order.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.length": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.length",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                    int length = object instanceof Seq s ? s.size : Array.getLength(object);",
+      "rule": "Seq size or array length of the final object.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.other_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.other_length",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                                    int otherLen = Array.getLength(val);",
+      "rule": "Length of the multi-add array value.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.converted_key": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.converted_key",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                Object key = convertKeyType(field, metadata.keyType);",
+      "rule": "convertKeyType callee-result, null allowed.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.attribute_key": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.attribute_key",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                Attribute key = Attribute.getOrNull(field);",
+      "rule": "Attribute.getOrNull result, null when unknown.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.attribute_prev": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.attribute_prev",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                float prev = map.get(key);",
+      "rule": "Previous attribute value.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.actual_type_simple_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.actual_type_simple_name",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                Class<?> actualType = object.getClass();",
+      "rule": "object.getClass().getSimpleName().",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.actual_is_anonymous": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.actual_is_anonymous",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                if(actualType.isAnonymousClass()) actualType = actualType.getSuperclass();",
+      "rule": "actualType.isAnonymousClass() result.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.superclass_simple_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.superclass_simple_name",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                if(actualType.isAnonymousClass()) actualType = actualType.getSuperclass();",
+      "rule": "Superclass simple name for anonymous classes.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.fields": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.fields",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                var fields = parser.getJson().getFields(actualType);",
+      "rule": "Field metadata descriptors by field name.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.check_field_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.check_field_result",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                    if(checkField(fdata.field)) return;",
+      "rule": "checkField callee-result.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.headless",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                        if(fv == null && !fdata.field.isAnnotationPresent(Nullable.class) && !(Vars.headless && ContentParser.implicitNullable.contains(fdata.field.getType()))){",
+      "rule": "Vars.headless flag.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.implicit_nullable_contains": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.implicit_nullable_contains",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                        if(fv == null && !fdata.field.isAnnotationPresent(Nullable.class) && !(Vars.headless && ContentParser.implicitNullable.contains(fdata.field.getType()))){",
+      "rule": "ContentParser.implicitNullable.contains(field type) result.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.consumes": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.consumes",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                    Seq<Consume> prevBuilder = Reflect.<Seq<Consume>>get(Block.class, bl, \"consumeBuilder\").copy();",
+      "rule": "Consume-builder snapshot and readBlockConsumers outcome descriptor.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.resolve_controller_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.resolve_controller_result",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                    assignValue(object, \"aiController\", new FieldData(fmeta), () -> Reflect.get(fobj, fmeta.field), val -> Reflect.set(fobj, fmeta.field, val), parser.resolveController(jsv.asString()), true);",
+      "rule": "parser.resolveController callee-result.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_input.unit_type_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_input.unit_type_result",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                    assignValue(object, \"constructor\", new FieldData(fmeta), () -> Reflect.get(fobj, fmeta.field), val -> Reflect.set(fobj, fmeta.field, val), parser.unitType(jsv), true);",
+      "rule": "parser.unitType callee-result.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "            visit(object);",
+      "rule": "Callee and warn ops in Java evaluation order.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_result.warnings": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_result.warnings",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                    warn(\"Content '@' cannot be assigned.\", field);",
+      "rule": "Formatted warn messages in Java order.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_result.returned_early": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_result.returned_early",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "        if(field == null || field.isEmpty()) return;",
+      "rule": "True when a Java return leg is taken.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_result.branch": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_result.branch",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "            if(object == root){",
+      "rule": "Branch taken.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_result.final_field": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_result.final_field",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                field = path[path.length - 1];",
+      "rule": "Field after nested path resolution.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_result.parent_object": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_result.parent_object",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                    parentObject = object;",
+      "rule": "Parent object after nested resolution.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_result.parent_field": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_result.parent_field",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                    parentField = path[i];",
+      "rule": "Parent field after nested resolution.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_result.visit_truncate_to": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_result.visit_truncate_to",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "            visitStack.truncate(oldLength);",
+      "rule": "Finally truncate target; null when return precedes the try.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_result.multi_add": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_result.multi_add",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                    boolean multiAdd;",
+      "rule": "Multi-add flag for + legs, null otherwise.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_result.meta_used": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_result.meta_used",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "                    var meta = new FieldData(metadata.type.isArray() ? metadata.type.getComponentType() : metadata.elementType, null, null);",
+      "rule": "FieldData descriptor handed to assignValue.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_result.throws",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "    void assign(Object object, String field, Object value, @Nullable FieldData metadata, @Nullable Object parentObject, @Nullable String parentField) throws Exception{",
+      "rule": "True when the Java body throws (null metadata deref, empty split path).",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_data_patcher_assign_state_result.error_kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataPatcherState.source_data_patcher_assign_state",
+      "godot_symbol": "source_data_patcher_assign_state_result.error_kind",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "java_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "java_expr": "    void assign(Object object, String field, Object value, @Nullable FieldData metadata, @Nullable Object parentObject, @Nullable String parentField) throws Exception{",
+      "rule": "null_pointer / array_index_out_of_bounds / null.",
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof"
     }
   },
   "version": 1

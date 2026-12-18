@@ -402,6 +402,227 @@ static func source_data_patcher_created_state(object: Dictionary, headless: bool
 		ops.append(["load", object.get("token")])
 	return {"ops": ops, "parent": null if parent == null else parent.get("token"), "parent_search_evaluated": true}
 
+# DataPatcher.assign(Object,String,Object,FieldData,
+# Object,String) (N2853, DataPatcher.java:379-631):
+# descriptor frame (JsonValue/file). object arrives
+# as kind/name, value as {kind, text, children,
+# number}, metadata as {type_name, type_is_array,
+# component_type, element_type, key_type} or null,
+# nested resolve results as nested_steps. Callee
+# legs (resolve/visit/assignValue/modifiedField/
+# reset/convertKeyType/checkField/readBlockConsumers)
+# are emitted as ops in Java evaluation order, never
+# executed against live content. After created
+# (347), before assignValue (633), Java order.
+static func source_data_patcher_assign_state(object_kind: String, object_name: String, field: Variant, value: Dictionary, metadata: Variant, parent_object: Variant, parent_field: Variant, visit_stack_size: int, nested_steps: Array, length: int, other_length: int, converted_key: Variant, attribute_key: Variant, attribute_prev: float, actual_type_simple_name: String, actual_is_anonymous: bool, superclass_simple_name: String, fields: Dictionary, check_field_result: bool, headless: bool, implicit_nullable_contains: bool, consumes: Dictionary, resolve_controller_result: Variant, unit_type_result: Variant) -> Dictionary:
+	var ops: Array = []
+	var warnings: Array = []
+	var result: Dictionary = {"ops": ops, "warnings": warnings, "returned_early": false, "branch": "", "final_field": field, "parent_object": parent_object, "parent_field": parent_field, "visit_truncate_to": null, "multi_add": null, "meta_used": null, "throws": false, "error_kind": null}
+	if field == null or field == "":
+		result["returned_early"] = true
+		result["branch"] = "empty_field"
+		return result
+	result["visit_truncate_to"] = visit_stack_size
+	var cur_kind: String = object_kind
+	var cur_name: String = object_name
+	var cur_metadata: Variant = metadata
+	var cur_field: String = field
+	if cur_field.contains("."):
+		var path: Array = cur_field.split(".")
+		while not path.is_empty() and path[path.size() - 1] == "":
+			path.remove_at(path.size() - 1)
+		if path.is_empty():
+			result["throws"] = true
+			result["error_kind"] = "array_index_out_of_bounds"
+			result["branch"] = "nested_path"
+			return result
+		for i in range(path.size() - 1):
+			result["parent_object"] = cur_name
+			result["parent_field"] = path[i]
+			ops.append(["resolve", cur_name, path[i], cur_metadata])
+			var step: Dictionary = nested_steps[i] if i < nested_steps.size() else {}
+			if step.get("resolve_null", false):
+				var msg: String = "Failed to resolve " + cur_name + "." + path[i]
+				ops.append(["warn", msg])
+				warnings.append(msg)
+				result["returned_early"] = true
+				result["branch"] = "nested_unresolved"
+				result["final_field"] = cur_field
+				return result
+			cur_kind = step.get("object_kind", "other")
+			cur_name = step.get("object_name", cur_name)
+			cur_metadata = step.get("metadata", null)
+			if i < path.size() - 2:
+				ops.append(["visit", cur_name])
+		cur_field = path[path.size() - 1]
+	result["final_field"] = cur_field
+	ops.append(["visit", cur_name])
+	var value_kind: String = value.get("kind", "raw")
+	var is_json: bool = value_kind.begins_with("json")
+	if cur_kind == "root":
+		result["branch"] = "root"
+		if value_kind == "json_object":
+			for child in value.get("children", []):
+				ops.append(["assign_recursive", "root", cur_field + "." + child, child])
+		else:
+			var msg: String = "Content '" + cur_field + "' cannot be assigned."
+			ops.append(["warn", msg])
+			warnings.append(msg)
+	elif cur_kind == "seq" or cur_kind == "array":
+		if cur_field == "+":
+			result["branch"] = cur_kind + "_add"
+			if cur_metadata == null:
+				result["throws"] = true
+				result["error_kind"] = "null_pointer"
+				return result
+			var meta_type: Variant = cur_metadata.get("component_type") if cur_metadata.get("type_is_array", false) else cur_metadata.get("element_type")
+			var multi_add: bool = value_kind == "json_array"
+			result["multi_add"] = multi_add
+			var meta_used: Variant = cur_metadata if multi_add else {"type_name": meta_type, "type_is_array": false, "component_type": null, "element_type": null, "key_type": null}
+			result["meta_used"] = meta_used
+			if cur_kind == "seq":
+				ops.append(["modified_field", result["parent_object"], result["parent_field"], "seq_copy"])
+				ops.append(["assign_value", cur_name, cur_field, meta_used, "getter_null", ["seq_add_all" if multi_add else "seq_add"], value_kind, false])
+			else:
+				ops.append(["modified_field", result["parent_object"], result["parent_field"], "array_copy"])
+				var lambda_ops: Array = []
+				if multi_add:
+					lambda_ops = [["new_array", cur_metadata.get("component_type"), length + other_length], ["arraycopy", "val", 0, "copy", length, other_length], ["arraycopy", cur_name, 0, "copy", 0, length]]
+				else:
+					lambda_ops = [["new_array", cur_metadata.get("component_type"), length + 1], ["array_set", "copy", length, "val"], ["arraycopy", cur_name, 0, "copy", 0, length]]
+				lambda_ops.append(["assign_recursive", result["parent_object"], result["parent_field"], "copy"])
+				ops.append(["assign_value", result["parent_object"], result["parent_field"], meta_used, "getter_null", ["array_append", lambda_ops], value_kind, false])
+		else:
+			result["branch"] = cur_kind + "_index"
+			if cur_metadata != null:
+				var meta_type: Variant = cur_metadata.get("component_type") if cur_metadata.get("type_is_array", false) else cur_metadata.get("element_type")
+				if meta_type != null:
+					cur_metadata = {"type_name": meta_type, "type_is_array": false, "component_type": null, "element_type": null, "key_type": null}
+			result["meta_used"] = cur_metadata
+			var parsed: Dictionary = _data_patcher_parse_int(cur_field)
+			var index: int = parsed.get("value", -2147483648) if parsed.get("ok", false) else -2147483648
+			if index == -2147483648:
+				var msg: String = "Invalid number for array access: '" + cur_field + "'"
+				ops.append(["warn", msg])
+				warnings.append(msg)
+				result["returned_early"] = true
+				return result
+			if index < 0 or index >= length:
+				var msg: String = "Number outside of array bounds: '" + cur_field + "' (length is " + str(length) + ")"
+				ops.append(["warn", msg])
+				warnings.append(msg)
+				result["returned_early"] = true
+				return result
+			if cur_kind == "seq":
+				ops.append(["modified_field", result["parent_object"], result["parent_field"], "seq_copy"])
+				ops.append(["assign_value", cur_name, cur_field, cur_metadata, ["seq_get", index], ["seq_set", index], value_kind, true])
+			else:
+				ops.append(["modified_field", result["parent_object"], result["parent_field"], "array_copy"])
+				ops.append(["assign_value", cur_name, cur_field, cur_metadata, ["array_get", index], ["array_set", index], value_kind, true])
+	elif cur_kind == "object_set" and cur_field == "+":
+		result["branch"] = "object_set_add"
+		if cur_metadata == null:
+			result["throws"] = true
+			result["error_kind"] = "null_pointer"
+			return result
+		ops.append(["modified_field", result["parent_object"], result["parent_field"], "set_copy"])
+		var meta: Dictionary = {"type_name": cur_metadata.get("element_type"), "type_is_array": false, "component_type": null, "element_type": null, "key_type": null}
+		var multi_add: bool = value_kind == "json_array"
+		result["multi_add"] = multi_add
+		var meta_used: Variant = meta if multi_add else cur_metadata
+		result["meta_used"] = meta_used
+		ops.append(["assign_value", cur_name, cur_field, meta_used, "getter_null", ["set_add_all" if multi_add else "set_add"], value_kind, false])
+	elif cur_kind == "object_map" or cur_kind == "object_float_map":
+		var float_map: bool = cur_kind == "object_float_map"
+		result["branch"] = cur_kind
+		if cur_metadata == null:
+			var msg: String = ("ObjectFloatMap" if float_map else "ObjectMap") + " cannot be parsed without metadata: " + str(result["parent_object"]) + "." + str(result["parent_field"])
+			ops.append(["warn", msg])
+			warnings.append(msg)
+			result["returned_early"] = true
+			return result
+		ops.append(["convert_key", cur_field, cur_metadata.get("element_type") if float_map else cur_metadata.get("key_type")])
+		if converted_key == null:
+			var msg: String = "Null key: '" + cur_field + "'"
+			ops.append(["warn", msg])
+			warnings.append(msg)
+			result["returned_early"] = true
+			return result
+		ops.append(["reset", ["map_set_copy", cur_name]])
+		if value_kind == "json_string" and value.get("text", "") == "-":
+			if float_map:
+				ops.append(["map_remove", converted_key, 0.0])
+			else:
+				ops.append(["map_remove", converted_key])
+		else:
+			var meta_used: Dictionary = {"type_name": "float" if float_map else cur_metadata.get("element_type"), "type_is_array": false, "component_type": null, "element_type": null, "key_type": null}
+			result["meta_used"] = meta_used
+			if float_map:
+				ops.append(["assign_value", cur_name, cur_field, meta_used, ["map_get", converted_key, 0.0], ["map_put_float", converted_key], value_kind, false])
+			else:
+				ops.append(["assign_value", cur_name, cur_field, meta_used, ["map_get", converted_key], ["map_put", converted_key], value_kind, false])
+	elif cur_kind == "attributes" and is_json:
+		result["branch"] = "attributes"
+		if attribute_key == null:
+			var msg: String = "Unknown attribute: '" + cur_field + "'"
+			ops.append(["warn", msg])
+			warnings.append(msg)
+			result["returned_early"] = true
+			return result
+		if value_kind != "json_number":
+			var msg: String = "Attribute value must be a number: '" + str(value.get("text", "")) + "'"
+			ops.append(["warn", msg])
+			warnings.append(msg)
+			result["returned_early"] = true
+			return result
+		ops.append(["reset", ["attributes_set", attribute_key, attribute_prev]])
+		ops.append(["attributes_set", attribute_key, value.get("number", 0.0)])
+	else:
+		var actual_simple: String = superclass_simple_name if actual_is_anonymous else actual_type_simple_name
+		ops.append(["get_fields", actual_simple])
+		var fdata: Variant = fields.get(cur_field, null)
+		if is_json and cur_kind == "unit_type" and cur_field == "controller":
+			result["branch"] = "controller"
+			ops.append(["resolve_controller", value.get("text", "")])
+			ops.append(["assign_value", cur_name, "controller", fields.get("controller", null), ["reflect_get", "controller"], ["reflect_set", "controller"], ["controller_func", resolve_controller_result], true])
+		elif is_json and cur_kind == "unit_type" and cur_field == "aiController":
+			result["branch"] = "ai_controller"
+			ops.append(["resolve_controller", value.get("text", "")])
+			ops.append(["assign_value", cur_name, "aiController", fields.get("aiController", null), ["reflect_get", "aiController"], ["reflect_set", "aiController"], resolve_controller_result, true])
+		elif fdata != null:
+			result["branch"] = "field"
+			ops.append(["check_field", fdata.get("field_repr")])
+			if check_field_result:
+				result["returned_early"] = true
+				result["branch"] = "check_field"
+				return result
+			ops.append(["assign_value", cur_name, cur_field, fdata, ["reflect_get", cur_field], ["field_set_nullable_guard", fdata.get("field_repr"), fdata.get("nullable", false), headless, implicit_nullable_contains, "Field '" + str(fdata.get("field_repr")) + "' cannot be null."], value_kind, true])
+		elif value_kind == "json_object" and cur_kind == "block" and cur_field == "consumes":
+			result["branch"] = "consumes"
+			var reset_ops: Array = [["reflect_set", "consumeBuilder", consumes.get("prev_builder")], ["reinitialize_consumers"], ["restore_consume_flags", consumes.get("had_items"), consumes.get("had_liquids"), consumes.get("had_power"), consumes.get("accepted_items")]]
+			ops.append(["reset", reset_ops])
+			ops.append(["set_has_power", false])
+			ops.append(["read_block_consumers", cur_name])
+			if consumes.get("read_error", null) != null:
+				ops.append(["reset_cons_run", reset_ops])
+				ops.append(["log_err", consumes.get("read_error")])
+				var msg: String = "Failed to read consumers for '" + str(consumes.get("block_name")) + "': " + str(consumes.get("read_error"))
+				ops.append(["warn", msg])
+				warnings.append(msg)
+			else:
+				ops.append(["reinitialize_consumers"])
+		elif is_json and cur_kind == "unit_type" and cur_field == "type":
+			result["branch"] = "unit_type_type"
+			ops.append(["unit_type", value.get("text", "")])
+			ops.append(["assign_value", cur_name, "constructor", fields.get("constructor", null), ["reflect_get", "constructor"], ["reflect_set", "constructor"], unit_type_result, true])
+		else:
+			result["branch"] = "unknown_field"
+			var msg: String = "Unknown field '" + cur_field + "' for class '" + actual_simple + "'"
+			ops.append(["warn", msg])
+			warnings.append(msg)
+	return result
+
+
 # DataPatcher.assignValue(...) (N2809,
 # DataPatcher.java:633-678): JsonValue descriptor
 # frame. metadata arrives as {type, element_type,

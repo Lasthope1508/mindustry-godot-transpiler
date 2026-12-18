@@ -1092,6 +1092,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2850 `C08ObjectiveMarkerSetTextProof`/`C08ObjectiveMarkerSetTextureProof`/`C08FilterOptionBlockBuildProof`/`C08LogicFilterBuildProof` — Linux GREEN 2026-12-18 (8 key each). First commit: 6c57b16d.
 - [ ] N2851 `C08ContentParserInternalReadProof` — Linux GREEN 2026-12-18 (8 key). First commit: e01d17ca.
 - [ ] N2852 `C08ContentParserReadFieldsProof` — Linux GREEN 2026-12-18 (8 key). First commit: dd74fcd8.
+- [ ] N2853 `C08DataPatcherAssignProof` — Linux GREEN 2026-12-18 (8 key). First commit: 89986803.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

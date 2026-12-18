@@ -156072,6 +156072,157 @@
       ],
       "runtime_proof": "/root/C08ContentParserReadFieldsProof",
       "rule": "Source-backed ContentParser.readFields(Object,JsonValue) state from ContentParser.java."
+    },
+    "SourceDataPatcherState.source_data_patcher_assign_state": {
+      "status": "active",
+      "source_slice": "N2853",
+      "java_source": "core/src/mindustry/mod/DataPatcher.java",
+      "source_method": "DataPatcher.assign(Object,String,Object,FieldData,Object,String)",
+      "params": [
+        {
+          "name": "object_kind",
+          "type": "String",
+          "schema": "source_data_patcher_assign_state_input.object_kind"
+        },
+        {
+          "name": "object_name",
+          "type": "String",
+          "schema": "source_data_patcher_assign_state_input.object_name"
+        },
+        {
+          "name": "field",
+          "type": "Variant",
+          "schema": "source_data_patcher_assign_state_input.field"
+        },
+        {
+          "name": "value",
+          "type": "Dictionary",
+          "schema": "source_data_patcher_assign_state_input.value"
+        },
+        {
+          "name": "metadata",
+          "type": "Variant",
+          "schema": "source_data_patcher_assign_state_input.metadata"
+        },
+        {
+          "name": "parent_object",
+          "type": "Variant",
+          "schema": "source_data_patcher_assign_state_input.parent_object"
+        },
+        {
+          "name": "parent_field",
+          "type": "Variant",
+          "schema": "source_data_patcher_assign_state_input.parent_field"
+        },
+        {
+          "name": "visit_stack_size",
+          "type": "int",
+          "schema": "source_data_patcher_assign_state_input.visit_stack_size"
+        },
+        {
+          "name": "nested_steps",
+          "type": "Array",
+          "schema": "source_data_patcher_assign_state_input.nested_steps"
+        },
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_data_patcher_assign_state_input.length"
+        },
+        {
+          "name": "other_length",
+          "type": "int",
+          "schema": "source_data_patcher_assign_state_input.other_length"
+        },
+        {
+          "name": "converted_key",
+          "type": "Variant",
+          "schema": "source_data_patcher_assign_state_input.converted_key"
+        },
+        {
+          "name": "attribute_key",
+          "type": "Variant",
+          "schema": "source_data_patcher_assign_state_input.attribute_key"
+        },
+        {
+          "name": "attribute_prev",
+          "type": "float",
+          "schema": "source_data_patcher_assign_state_input.attribute_prev"
+        },
+        {
+          "name": "actual_type_simple_name",
+          "type": "String",
+          "schema": "source_data_patcher_assign_state_input.actual_type_simple_name"
+        },
+        {
+          "name": "actual_is_anonymous",
+          "type": "bool",
+          "schema": "source_data_patcher_assign_state_input.actual_is_anonymous"
+        },
+        {
+          "name": "superclass_simple_name",
+          "type": "String",
+          "schema": "source_data_patcher_assign_state_input.superclass_simple_name"
+        },
+        {
+          "name": "fields",
+          "type": "Dictionary",
+          "schema": "source_data_patcher_assign_state_input.fields"
+        },
+        {
+          "name": "check_field_result",
+          "type": "bool",
+          "schema": "source_data_patcher_assign_state_input.check_field_result"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_data_patcher_assign_state_input.headless"
+        },
+        {
+          "name": "implicit_nullable_contains",
+          "type": "bool",
+          "schema": "source_data_patcher_assign_state_input.implicit_nullable_contains"
+        },
+        {
+          "name": "consumes",
+          "type": "Dictionary",
+          "schema": "source_data_patcher_assign_state_input.consumes"
+        },
+        {
+          "name": "resolve_controller_result",
+          "type": "Variant",
+          "schema": "source_data_patcher_assign_state_input.resolve_controller_result"
+        },
+        {
+          "name": "unit_type_result",
+          "type": "Variant",
+          "schema": "source_data_patcher_assign_state_input.unit_type_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "warnings",
+        "returned_early",
+        "branch",
+        "final_field",
+        "parent_object",
+        "parent_field",
+        "visit_truncate_to",
+        "multi_add",
+        "meta_used",
+        "throws",
+        "error_kind"
+      ],
+      "tests": [
+        "test_c08_data_patcher_assign_registration",
+        "test_all_c08_data_patcher_assign_input_evidence_is_exact",
+        "test_data_patcher_assign_state",
+        "test_reference_graph_and_actual_c08_data_patcher_assign"
+      ],
+      "runtime_proof": "/root/C08DataPatcherAssignProof",
+      "rule": "Source-backed DataPatcher.assign(Object,String,Object,FieldData,Object,String) state from DataPatcher.java."
     }
   },
   "policy": {
