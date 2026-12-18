@@ -347017,6 +347017,214 @@
         "test_reference_graph_and_actual_c08_planets_load"
       ],
       "runtime_proof": "/root/C08PlanetsLoadProof"
+    },
+    "source_sector_presets_load_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_presets_load_state",
+      "godot_symbol": "source_sector_presets_load_state_input.throw_at",
+      "java_source": "core/src/mindustry/content/SectorPresets.java",
+      "java_method": "SectorPresets.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed SectorPresets.load() input throw_at.",
+      "tests": [
+        "test_c08_sector_presets_load_registration",
+        "test_all_c08_sector_presets_load_input_evidence_is_exact",
+        "test_sector_presets_load_state",
+        "test_reference_graph_and_actual_c08_sector_presets_load"
+      ],
+      "runtime_proof": "/root/C08SectorPresetsLoadProof"
+    },
+    "source_sector_presets_load_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_presets_load_state",
+      "godot_symbol": "source_sector_presets_load_state_input.error",
+      "java_source": "core/src/mindustry/content/SectorPresets.java",
+      "java_method": "SectorPresets.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed SectorPresets.load() input error.",
+      "tests": [
+        "test_c08_sector_presets_load_registration",
+        "test_all_c08_sector_presets_load_input_evidence_is_exact",
+        "test_sector_presets_load_state",
+        "test_reference_graph_and_actual_c08_sector_presets_load"
+      ],
+      "runtime_proof": "/root/C08SectorPresetsLoadProof"
+    },
+    "source_sector_presets_load_state_result.assignments": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_presets_load_state",
+      "godot_symbol": "source_sector_presets_load_state_result.assignments",
+      "java_source": "core/src/mindustry/content/SectorPresets.java",
+      "java_method": "SectorPresets.load()",
+      "java_expr": "        groundZero = new SectorPreset(\"groundZero\", serpulo, 15){{",
+      "rule": "Source-backed SectorPresets.load() output assignments.",
+      "tests": [
+        "test_c08_sector_presets_load_registration",
+        "test_all_c08_sector_presets_load_input_evidence_is_exact",
+        "test_sector_presets_load_state",
+        "test_reference_graph_and_actual_c08_sector_presets_load"
+      ],
+      "runtime_proof": "/root/C08SectorPresetsLoadProof"
+    },
+    "source_sector_presets_load_state_result.content_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_presets_load_state",
+      "godot_symbol": "source_sector_presets_load_state_result.content_names",
+      "java_source": "core/src/mindustry/content/SectorPresets.java",
+      "java_method": "SectorPresets.load()",
+      "java_expr": "        caldera = new SectorPreset(\"caldera-erekir\", erekir, 43){{",
+      "rule": "Source-backed SectorPresets.load() output content_names.",
+      "tests": [
+        "test_c08_sector_presets_load_registration",
+        "test_all_c08_sector_presets_load_input_evidence_is_exact",
+        "test_sector_presets_load_state",
+        "test_reference_graph_and_actual_c08_sector_presets_load"
+      ],
+      "runtime_proof": "/root/C08SectorPresetsLoadProof"
+    },
+    "source_sector_presets_load_state_result.planets": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_presets_load_state",
+      "godot_symbol": "source_sector_presets_load_state_result.planets",
+      "java_source": "core/src/mindustry/content/SectorPresets.java",
+      "java_method": "SectorPresets.load()",
+      "java_expr": "        onset = new SectorPreset(\"onset\", erekir, 10){{",
+      "rule": "Source-backed SectorPresets.load() output planets.",
+      "tests": [
+        "test_c08_sector_presets_load_registration",
+        "test_all_c08_sector_presets_load_input_evidence_is_exact",
+        "test_sector_presets_load_state",
+        "test_reference_graph_and_actual_c08_sector_presets_load"
+      ],
+      "runtime_proof": "/root/C08SectorPresetsLoadProof"
+    },
+    "source_sector_presets_load_state_result.sector_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_presets_load_state",
+      "godot_symbol": "source_sector_presets_load_state_result.sector_ids",
+      "java_source": "core/src/mindustry/content/SectorPresets.java",
+      "java_method": "SectorPresets.load()",
+      "java_expr": "        sunkenPier = new SectorPreset(\"sunkenPier\", serpulo, -1){{",
+      "rule": "Source-backed SectorPresets.load() output sector_ids.",
+      "tests": [
+        "test_c08_sector_presets_load_registration",
+        "test_all_c08_sector_presets_load_input_evidence_is_exact",
+        "test_sector_presets_load_state",
+        "test_reference_graph_and_actual_c08_sector_presets_load"
+      ],
+      "runtime_proof": "/root/C08SectorPresetsLoadProof"
+    },
+    "source_sector_presets_load_state_result.difficulties": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_presets_load_state",
+      "godot_symbol": "source_sector_presets_load_state_result.difficulties",
+      "java_source": "core/src/mindustry/content/SectorPresets.java",
+      "java_method": "SectorPresets.load()",
+      "java_expr": "        planetaryTerminal = new SectorPreset(\"planetaryTerminal\", serpulo, 93){{",
+      "rule": "Source-backed SectorPresets.load() output difficulties.",
+      "tests": [
+        "test_c08_sector_presets_load_registration",
+        "test_all_c08_sector_presets_load_input_evidence_is_exact",
+        "test_sector_presets_load_state",
+        "test_reference_graph_and_actual_c08_sector_presets_load"
+      ],
+      "runtime_proof": "/root/C08SectorPresetsLoadProof"
+    },
+    "source_sector_presets_load_state_result.capture_waves": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_presets_load_state",
+      "godot_symbol": "source_sector_presets_load_state_result.capture_waves",
+      "java_source": "core/src/mindustry/content/SectorPresets.java",
+      "java_method": "SectorPresets.load()",
+      "java_expr": "        intersect = new SectorPreset(\"intersect\", erekir, 36){{",
+      "rule": "Source-backed SectorPresets.load() output capture_waves.",
+      "tests": [
+        "test_c08_sector_presets_load_registration",
+        "test_all_c08_sector_presets_load_input_evidence_is_exact",
+        "test_sector_presets_load_state",
+        "test_reference_graph_and_actual_c08_sector_presets_load"
+      ],
+      "runtime_proof": "/root/C08SectorPresetsLoadProof"
+    },
+    "source_sector_presets_load_state_result.special_fields": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_presets_load_state",
+      "godot_symbol": "source_sector_presets_load_state_result.special_fields",
+      "java_source": "core/src/mindustry/content/SectorPresets.java",
+      "java_method": "SectorPresets.load()",
+      "java_expr": "        groundZero = new SectorPreset(\"groundZero\", serpulo, 15){{",
+      "rule": "Source-backed SectorPresets.load() output special_fields.",
+      "tests": [
+        "test_c08_sector_presets_load_registration",
+        "test_all_c08_sector_presets_load_input_evidence_is_exact",
+        "test_sector_presets_load_state",
+        "test_reference_graph_and_actual_c08_sector_presets_load"
+      ],
+      "runtime_proof": "/root/C08SectorPresetsLoadProof"
+    },
+    "source_sector_presets_load_state_result.register_sectors_after": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_presets_load_state",
+      "godot_symbol": "source_sector_presets_load_state_result.register_sectors_after",
+      "java_source": "core/src/mindustry/content/SectorPresets.java",
+      "java_method": "SectorPresets.load()",
+      "java_expr": "        SectorSubmissions.registerSectors();",
+      "rule": "Source-backed SectorPresets.load() output register_sectors_after.",
+      "tests": [
+        "test_c08_sector_presets_load_registration",
+        "test_all_c08_sector_presets_load_input_evidence_is_exact",
+        "test_sector_presets_load_state",
+        "test_reference_graph_and_actual_c08_sector_presets_load"
+      ],
+      "runtime_proof": "/root/C08SectorPresetsLoadProof"
+    },
+    "source_sector_presets_load_state_result.register_sectors_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_presets_load_state",
+      "godot_symbol": "source_sector_presets_load_state_result.register_sectors_called",
+      "java_source": "core/src/mindustry/content/SectorPresets.java",
+      "java_method": "SectorPresets.load()",
+      "java_expr": "        SectorSubmissions.registerSectors();",
+      "rule": "Source-backed SectorPresets.load() output register_sectors_called.",
+      "tests": [
+        "test_c08_sector_presets_load_registration",
+        "test_all_c08_sector_presets_load_input_evidence_is_exact",
+        "test_sector_presets_load_state",
+        "test_reference_graph_and_actual_c08_sector_presets_load"
+      ],
+      "runtime_proof": "/root/C08SectorPresetsLoadProof"
+    },
+    "source_sector_presets_load_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_presets_load_state",
+      "godot_symbol": "source_sector_presets_load_state_result.throws",
+      "java_source": "core/src/mindustry/content/SectorPresets.java",
+      "java_method": "SectorPresets.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed SectorPresets.load() output throws.",
+      "tests": [
+        "test_c08_sector_presets_load_registration",
+        "test_all_c08_sector_presets_load_input_evidence_is_exact",
+        "test_sector_presets_load_state",
+        "test_reference_graph_and_actual_c08_sector_presets_load"
+      ],
+      "runtime_proof": "/root/C08SectorPresetsLoadProof"
+    },
+    "source_sector_presets_load_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_presets_load_state",
+      "godot_symbol": "source_sector_presets_load_state_result.completed",
+      "java_source": "core/src/mindustry/content/SectorPresets.java",
+      "java_method": "SectorPresets.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed SectorPresets.load() output completed.",
+      "tests": [
+        "test_c08_sector_presets_load_registration",
+        "test_all_c08_sector_presets_load_input_evidence_is_exact",
+        "test_sector_presets_load_state",
+        "test_reference_graph_and_actual_c08_sector_presets_load"
+      ],
+      "runtime_proof": "/root/C08SectorPresetsLoadProof"
     }
   },
   "version": 1

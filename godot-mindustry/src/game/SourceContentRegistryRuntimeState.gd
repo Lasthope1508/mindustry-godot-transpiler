@@ -6329,3 +6329,21 @@ static func source_planets_load_state(throw_at: int, error: Variant) -> Dictiona
 		if i == throw_at:
 			return {"assignments": done, "content_names": done_names, "parents": [], "throws": true, "error": error, "completed": i}
 	return {"assignments": done, "content_names": done_names, "parents": [null, "sun", "erekir", "sun", "sun", "sun", "sun"], "throws": false, "error": null, "completed": assignments.size()}
+
+
+# SectorPresets.load() (content/SectorPresets.java:19-242, N2844):
+# assign-list descriptor in exact Java order (46 presets, serpulo
+# block then erekir block); a throw at one leg skips every later
+# leg, completed counts legs before it. The submissions call
+# between the two blocks is a descriptor flag only.
+static func source_sector_presets_load_state(throw_at: int, error: Variant) -> Dictionary:
+	var assignments: Array = ["groundZero", "saltFlats", "testingGrounds", "frozenForest", "biomassFacility", "taintedWoods", "crateredBattleground", "ruinousShores", "perilousHarbor", "facility32m", "windsweptIslands", "stainedMountains", "extractionOutpost", "coastline", "weatheredChannels", "navalFortress", "frontier", "fungalPass", "infestedCanyons", "atolls", "sunkenPier", "mycelialBastion", "overgrowth", "tarFields", "impact0078", "desolateRift", "nuclearComplex", "littoralShipyard", "planetaryTerminal", "onset", "aegis", "lake", "intersect", "atlas", "split", "basin", "marsh", "peaks", "ravine", "caldera", "stronghold", "crevice", "siege", "crossroads", "karst", "origin"]
+	var content_names: Array = ["groundZero", "saltFlats", "testingGrounds", "frozenForest", "biomassFacility", "taintedWoods", "crateredBattleground", "ruinousShores", "perilousHarbor", "facility32m", "windsweptIslands", "stainedMountains", "extractionOutpost", "coastline", "weatheredChannels", "navalFortress", "frontier", "fungalPass", "infestedCanyons", "atolls", "sunkenPier", "mycelialBastion", "overgrowth", "tarFields", "impact0078", "desolateRift", "nuclearComplex", "littoralShipyard", "planetaryTerminal", "onset", "aegis", "lake", "intersect", "atlas", "split", "basin", "marsh", "peaks", "ravine", "caldera-erekir", "stronghold", "crevice", "siege", "crossroads", "karst", "origin"]
+	var done: Array = []
+	var done_names: Array = []
+	for i in range(assignments.size()):
+		done.append(assignments[i])
+		done_names.append(content_names[i])
+		if i == throw_at:
+			return {"assignments": done, "content_names": done_names, "planets": [], "sector_ids": [], "difficulties": [], "capture_waves": [], "special_fields": [], "register_sectors_after": 28, "register_sectors_called": i > 28, "throws": true, "error": error, "completed": i}
+	return {"assignments": done, "content_names": done_names, "planets": ["serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "serpulo", "erekir", "erekir", "erekir", "erekir", "erekir", "erekir", "erekir", "erekir", "erekir", "erekir", "erekir", "erekir", "erekir", "erekir", "erekir", "erekir", "erekir"], "sector_ids": [15, 101, 3, 86, 81, 221, 18, 213, 47, 64, 246, 20, 165, 108, 39, 216, 50, 21, 210, 1, -1, 260, 134, 23, 227, 123, 130, 204, 93, 10, 88, 41, 36, 14, 19, 29, 25, 30, 39, 43, 18, 3, 58, 37, 5, 12], "difficulties": [1, 5, 7, 2, 3, 5, 2, 3, 4, 4, 4, 3, 5, 5, 9, 8, 4, 2, 4, 7, 8, 8, 5, 5, 7, 8, 7, 9, 10, 1, 3, 4, 5, 5, 2, 6, 4, 3, 4, 4, 7, 6, 8, 7, 9, 10], "capture_waves": [10, 0, 33, 15, 20, 33, 20, 30, 0, 25, 30, 30, 0, 30, 40, 0, 0, 0, 0, 0, 50, 0, 0, 40, 45, 18, 50, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 0, 24, 0, 0, 46, 0, 0, 10, 0], "special_fields": [["groundZero", "alwaysUnlocked", true], ["groundZero", "addStartingItems", true], ["groundZero", "overrideLaunchDefaults", true], ["groundZero", "noLighting", true], ["groundZero", "startWaveTimeMultiplier", 3.0], ["planetaryTerminal", "isLastSector", true], ["onset", "alwaysUnlocked", true], ["intersect", "attackAfterWaves", true], ["origin", "isLastSector", true]], "register_sectors_after": 28, "register_sectors_called": true, "throws": false, "error": null, "completed": assignments.size()}

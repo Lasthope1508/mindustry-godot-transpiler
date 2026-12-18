@@ -390450,6 +390450,154 @@
       },
       "runtime_proof": "/root/C08PlanetsLoadProof",
       "rule": "Source-backed Planets.load() state."
+    },
+    "source_sector_presets_load_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_presets_load_state",
+      "source_slice": "N2844",
+      "keys": {
+        "throw_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SectorPresets.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed SectorPresets.load() input throw_at.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_presets_load_state"
+          ]
+        },
+        "error": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SectorPresets.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed SectorPresets.load() input error.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_presets_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorPresetsLoadProof",
+      "rule": "Source-backed SectorPresets.load() state."
+    },
+    "source_sector_presets_load_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_sector_presets_load_state",
+      "source_slice": "N2844",
+      "keys": {
+        "assignments": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SectorPresets.java",
+          "java_expr": "        groundZero = new SectorPreset(\"groundZero\", serpulo, 15){{",
+          "rule": "Source-backed SectorPresets.load() output assignments.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_presets_load_state"
+          ]
+        },
+        "content_names": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SectorPresets.java",
+          "java_expr": "        caldera = new SectorPreset(\"caldera-erekir\", erekir, 43){{",
+          "rule": "Source-backed SectorPresets.load() output content_names.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_presets_load_state"
+          ]
+        },
+        "planets": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SectorPresets.java",
+          "java_expr": "        onset = new SectorPreset(\"onset\", erekir, 10){{",
+          "rule": "Source-backed SectorPresets.load() output planets.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_presets_load_state"
+          ]
+        },
+        "sector_ids": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SectorPresets.java",
+          "java_expr": "        sunkenPier = new SectorPreset(\"sunkenPier\", serpulo, -1){{",
+          "rule": "Source-backed SectorPresets.load() output sector_ids.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_presets_load_state"
+          ]
+        },
+        "difficulties": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SectorPresets.java",
+          "java_expr": "        planetaryTerminal = new SectorPreset(\"planetaryTerminal\", serpulo, 93){{",
+          "rule": "Source-backed SectorPresets.load() output difficulties.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_presets_load_state"
+          ]
+        },
+        "capture_waves": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SectorPresets.java",
+          "java_expr": "        intersect = new SectorPreset(\"intersect\", erekir, 36){{",
+          "rule": "Source-backed SectorPresets.load() output capture_waves.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_presets_load_state"
+          ]
+        },
+        "special_fields": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SectorPresets.java",
+          "java_expr": "        groundZero = new SectorPreset(\"groundZero\", serpulo, 15){{",
+          "rule": "Source-backed SectorPresets.load() output special_fields.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_presets_load_state"
+          ]
+        },
+        "register_sectors_after": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SectorPresets.java",
+          "java_expr": "        SectorSubmissions.registerSectors();",
+          "rule": "Source-backed SectorPresets.load() output register_sectors_after.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_presets_load_state"
+          ]
+        },
+        "register_sectors_called": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SectorPresets.java",
+          "java_expr": "        SectorSubmissions.registerSectors();",
+          "rule": "Source-backed SectorPresets.load() output register_sectors_called.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_presets_load_state"
+          ]
+        },
+        "throws": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SectorPresets.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed SectorPresets.load() output throws.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_presets_load_state"
+          ]
+        },
+        "completed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/SectorPresets.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed SectorPresets.load() output completed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_sector_presets_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SectorPresetsLoadProof",
+      "rule": "Source-backed SectorPresets.load() state."
     }
   },
   "version": 1

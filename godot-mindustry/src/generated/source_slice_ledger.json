@@ -161870,6 +161870,56 @@
         "Planets.load() FREE-check 6 steps at HEAD f4849136 (2026-12-18): java_method exact + prefix Planets.load( + shorthand/bare 0-hit, distinctive assignment lines 0-hit in ledger exact_exprs (generic decl line shared with other load slices N2802/N3001, decl+body pair decides, not a twin), registry stem 0-hit, planned files absent, GD symbol 0-hit, N2843 free, ledger 2306 / registry 22106 before slice. No twin, no shorthand-credit.",
         "Planets.load() live side effects are descriptor values only."
       ]
+    },
+    "N2844": {
+      "status": "done",
+      "java_source": "core/src/mindustry/content/SectorPresets.java",
+      "java_class": "mindustry.content.SectorPresets",
+      "java_method": "SectorPresets.load()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_sector_presets_load_state",
+      "exact_exprs": [
+        "    public static void load(){",
+        "        groundZero = new SectorPreset(\"groundZero\", serpulo, 15){{",
+        "        saltFlats = new SectorPreset(\"saltFlats\", serpulo, 101){{",
+        "        sunkenPier = new SectorPreset(\"sunkenPier\", serpulo, -1){{",
+        "        planetaryTerminal = new SectorPreset(\"planetaryTerminal\", serpulo, 93){{",
+        "        SectorSubmissions.registerSectors();",
+        "        onset = new SectorPreset(\"onset\", erekir, 10){{",
+        "        intersect = new SectorPreset(\"intersect\", erekir, 36){{",
+        "        caldera = new SectorPreset(\"caldera-erekir\", erekir, 43){{",
+        "        origin = new SectorPreset(\"origin\", erekir, 12){{"
+      ],
+      "source_symbols": [
+        "source_sector_presets_load_state_input.throw_at",
+        "source_sector_presets_load_state_input.error",
+        "source_sector_presets_load_state_result.assignments",
+        "source_sector_presets_load_state_result.content_names",
+        "source_sector_presets_load_state_result.planets",
+        "source_sector_presets_load_state_result.sector_ids",
+        "source_sector_presets_load_state_result.difficulties",
+        "source_sector_presets_load_state_result.capture_waves",
+        "source_sector_presets_load_state_result.special_fields",
+        "source_sector_presets_load_state_result.register_sectors_after",
+        "source_sector_presets_load_state_result.register_sectors_called",
+        "source_sector_presets_load_state_result.throws",
+        "source_sector_presets_load_state_result.completed"
+      ],
+      "tests": [
+        "test_c08_sector_presets_load_registration",
+        "test_all_c08_sector_presets_load_input_evidence_is_exact",
+        "test_sector_presets_load_state",
+        "test_reference_graph_and_actual_c08_sector_presets_load"
+      ],
+      "runtime_proof": "/root/C08SectorPresetsLoadProof",
+      "deferred_exprs": [
+        "SectorPresets.load() Windows Godot proof -- debt in GOAL.md section 5: the N2844 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "SectorPresets.load() FREE-check 6 steps at HEAD eb2daa56 (2026-12-18): java_method exact + prefix SectorPresets.load( + shorthand/bare 0-hit, distinctive assignment lines 0-hit in ledger exact_exprs (generic decl shared, decl+body pair decides, not a twin), registry stem 0-hit, planned files absent, GD symbol absent, N2844 free, ledger 2307 / registry 22148 before slice. No twin, no shorthand-credit.",
+        "Dependency evidence not re-claimed: call-site SectorPresets.load(); owned by N2812 createBaseContent; SectorSubmissions.registerSectors() declaration/body owned by N2831, only its call line inside this body is claimed here.",
+        "Frame: assign-list descriptor confirmed by main thread at numbering N2844 per createBaseContent precedent (N2812) and B20 N2843; assignment order/names/planet/sector id/difficulty/captureWave/special fields as descriptor values, lambda/objective bodies descriptor-result only; no F1-F6, no twin-register.",
+        "SLOT-C10 split by main thread: N2844 SectorPresets.load() only, ErekirTechTree.load() later slice.",
+        "Canonical-only: java_source has no /type/, mirror JSONs untouched.",
+        "SectorPresets.load() live side effects are descriptor values only."
+      ]
     }
   },
   "version": 1

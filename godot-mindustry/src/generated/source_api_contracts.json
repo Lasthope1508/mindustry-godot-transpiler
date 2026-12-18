@@ -154967,6 +154967,46 @@
       ],
       "runtime_proof": "/root/C08PlanetsLoadProof",
       "rule": "Source-backed Planets.load() state."
+    },
+    "SourceContentRegistryRuntimeState.source_sector_presets_load_state": {
+      "status": "active",
+      "source_slice": "N2844",
+      "java_source": "core/src/mindustry/content/SectorPresets.java",
+      "source_method": "SectorPresets.load()",
+      "params": [
+        {
+          "name": "throw_at",
+          "type": "int",
+          "schema": "source_sector_presets_load_state_input.throw_at"
+        },
+        {
+          "name": "error",
+          "type": "Object",
+          "schema": "source_sector_presets_load_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "assignments",
+        "content_names",
+        "planets",
+        "sector_ids",
+        "difficulties",
+        "capture_waves",
+        "special_fields",
+        "register_sectors_after",
+        "register_sectors_called",
+        "throws",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_sector_presets_load_registration",
+        "test_all_c08_sector_presets_load_input_evidence_is_exact",
+        "test_sector_presets_load_state",
+        "test_reference_graph_and_actual_c08_sector_presets_load"
+      ],
+      "runtime_proof": "/root/C08SectorPresetsLoadProof",
+      "rule": "Source-backed SectorPresets.load() state."
     }
   },
   "policy": {
