@@ -389678,6 +389678,250 @@
       },
       "runtime_proof": "/root/C08DataImagePackerPackProof",
       "rule": "Source-backed DataImagePacker.pack(Seq<ImageAsset>) state."
+    },
+    "source_data_image_packer_print_stats_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_image_packer_print_stats_state",
+      "source_slice": "N2842",
+      "keys": {
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+          "java_expr": "    public void printStats(PixmapPacker mainPacker, PixmapPacker envPacker){",
+          "rule": "Source-backed DataImagePacker.printStats(PixmapPacker,PixmapPacker) input context.",
+          "used_by": [
+            "SourceDataManagerState.source_data_image_packer_print_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataImagePackerPrintStatsProof",
+      "rule": "Source-backed DataImagePacker.printStats(PixmapPacker,PixmapPacker) state."
+    },
+    "source_data_image_packer_print_stats_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_image_packer_print_stats_state",
+      "source_slice": "N2842",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+          "java_expr": "            int total = packer.getPages().sum(p -> p.rects.size);",
+          "rule": "Source-backed DataImagePacker.printStats(PixmapPacker,PixmapPacker) output ops.",
+          "used_by": [
+            "SourceDataManagerState.source_data_image_packer_print_stats_state"
+          ]
+        },
+        "logs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+          "java_expr": "                Log.debug(\"[Patch Atlas] - [@] @x@ (&lk@% used&fr)\", i, page.getPixmap().width, page.getPixmap().height, (int)(totalArea / (page.getPixmap().width * page.getPixmap().height) * 100f));",
+          "rule": "Source-backed DataImagePacker.printStats(PixmapPacker,PixmapPacker) output logs.",
+          "used_by": [
+            "SourceDataManagerState.source_data_image_packer_print_stats_state"
+          ]
+        },
+        "early_return": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+          "java_expr": "        if(Log.level != LogLevel.debug) return;",
+          "rule": "Source-backed DataImagePacker.printStats(PixmapPacker,PixmapPacker) output early_return.",
+          "used_by": [
+            "SourceDataManagerState.source_data_image_packer_print_stats_state"
+          ]
+        },
+        "packers_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+          "java_expr": "        for(PixmapPacker packer : new PixmapPacker[]{mainPacker, envPacker}){",
+          "rule": "Source-backed DataImagePacker.printStats(PixmapPacker,PixmapPacker) output packers_checked.",
+          "used_by": [
+            "SourceDataManagerState.source_data_image_packer_print_stats_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataImagePackerPrintStatsProof",
+      "rule": "Source-backed DataImagePacker.printStats(PixmapPacker,PixmapPacker) state."
+    },
+    "source_map_objectives_texture_holder_read_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_texture_holder_read_state",
+      "source_slice": "N2842",
+      "keys": {
+        "json_data": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void read(Json json, JsonValue jsonData){",
+          "rule": "Source-backed MapObjectives.TextureHolder.read(Json,JsonValue) input json_data.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_texture_holder_read_state"
+          ]
+        },
+        "content_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                value = content.byName(jsonData.get(\"content\").asString());",
+          "rule": "Source-backed MapObjectives.TextureHolder.read(Json,JsonValue) input content_result.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_texture_holder_read_state"
+          ]
+        },
+        "building_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                value = world.build(jsonData.get(\"building\").asInt());",
+          "rule": "Source-backed MapObjectives.TextureHolder.read(Json,JsonValue) input building_result.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_texture_holder_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TextureHolderReadProof",
+      "rule": "Source-backed MapObjectives.TextureHolder.read(Json,JsonValue) state."
+    },
+    "source_map_objectives_texture_holder_read_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_texture_holder_read_state",
+      "source_slice": "N2842",
+      "keys": {
+        "value": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "                value = \"white\";",
+          "rule": "Source-backed MapObjectives.TextureHolder.read(Json,JsonValue) output value.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_texture_holder_read_state"
+          ]
+        },
+        "branch": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            if(jsonData.has(\"string\")){",
+          "rule": "Source-backed MapObjectives.TextureHolder.read(Json,JsonValue) output branch.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_texture_holder_read_state"
+          ]
+        },
+        "content_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            }else if(jsonData.has(\"content\")){",
+          "rule": "Source-backed MapObjectives.TextureHolder.read(Json,JsonValue) output content_checked.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_texture_holder_read_state"
+          ]
+        },
+        "building_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "            }else if(jsonData.has(\"building\")){",
+          "rule": "Source-backed MapObjectives.TextureHolder.read(Json,JsonValue) output building_checked.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_texture_holder_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TextureHolderReadProof",
+      "rule": "Source-backed MapObjectives.TextureHolder.read(Json,JsonValue) state."
+    },
+    "source_unit_type_cell_color_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_cell_color_state",
+      "source_slice": "N2842",
+      "keys": {
+        "healthf": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float f = Mathf.clamp(unit.healthf());",
+          "rule": "Source-backed UnitType.cellColor(Unit) input healthf.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_cell_color_state"
+          ]
+        },
+        "team_color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return Tmp.c1.set(Color.black).lerp(unit.team.color, f + Mathf.absin(Time.time, Math.max(f * 5f, 1f), 1f - f));",
+          "rule": "Source-backed UnitType.cellColor(Unit) input team_color.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_cell_color_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return Tmp.c1.set(Color.black).lerp(unit.team.color, f + Mathf.absin(Time.time, Math.max(f * 5f, 1f), 1f - f));",
+          "rule": "Source-backed UnitType.cellColor(Unit) input time.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_cell_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeCellColorProof",
+      "rule": "Source-backed UnitType.cellColor(Unit) state."
+    },
+    "source_unit_type_cell_color_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_cell_color_state",
+      "source_slice": "N2842",
+      "keys": {
+        "color": {
+          "type": "Color",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return Tmp.c1.set(Color.black).lerp(unit.team.color, f + Mathf.absin(Time.time, Math.max(f * 5f, 1f), 1f - f));",
+          "rule": "Source-backed UnitType.cellColor(Unit) output color.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_cell_color_state"
+          ]
+        },
+        "f": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        float f = Mathf.clamp(unit.healthf());",
+          "rule": "Source-backed UnitType.cellColor(Unit) output f.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_cell_color_state"
+          ]
+        },
+        "amount": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return Tmp.c1.set(Color.black).lerp(unit.team.color, f + Mathf.absin(Time.time, Math.max(f * 5f, 1f), 1f - f));",
+          "rule": "Source-backed UnitType.cellColor(Unit) output amount.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_cell_color_state"
+          ]
+        },
+        "scl": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        return Tmp.c1.set(Color.black).lerp(unit.team.color, f + Mathf.absin(Time.time, Math.max(f * 5f, 1f), 1f - f));",
+          "rule": "Source-backed UnitType.cellColor(Unit) output scl.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_cell_color_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeCellColorProof",
+      "rule": "Source-backed UnitType.cellColor(Unit) state."
     }
   },
   "version": 1

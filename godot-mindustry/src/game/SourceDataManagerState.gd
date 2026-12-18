@@ -505,6 +505,45 @@ static func source_data_image_packer_unload_state(patch_atlas: Variant) -> Dicti
 		region_map.erase(region_name)
 	return {"patch_atlas": null, "removed_textures": patch_atlas.get("textures", []).duplicate(), "removed_regions": removed_regions, "region_map": region_map, "ops": [["dispose_patch_atlas"]]}
 
+# DataImagePacker.printStats(PixmapPacker,
+# PixmapPacker) (N2842, DataImagePacker.java:
+# 185-204): Pixmap descriptor frame confirmed by
+# main thread at numbering (precedents N2761,
+# N2801). Packer descriptors carry pages with
+# rects_size, rect_areas and pixmap width/height;
+# Log.debug calls are descriptor logs with the
+# Java format string and args verbatim. Non-debug
+# level returns before packers are evaluated;
+# null packers skip; label is identity-based, so
+# the same packer in both slots labels Main twice.
+static func source_data_image_packer_print_stats_state(context: Dictionary) -> Dictionary:
+	var logs: Array = []
+	var totals: Array = []
+	if not context.get("log_level_debug", false):
+		return {"ops": [], "logs": logs, "totals": totals, "early_return": true, "packers_checked": false}
+	var main_packer: Variant = context.get("main_packer")
+	for packer in [main_packer, context.get("env_packer")]:
+		if packer == null:
+			continue
+		var pages: Array = packer.get("pages", [])
+		var total: int = 0
+		for page in pages:
+			total += int(page.get("rects_size", 0))
+		totals.append(total)
+		var label: String = "Main: " if is_same(packer, main_packer) else "Env: "
+		var marker: String = "&fb&lr" if pages.size() > 1 else "&lg"
+		logs.append(["debug", "[Patch Atlas] " + label + marker + "@ page@&lc (" + str(total) + " sprites)", pages.size(), "s" if pages.size() > 1 else ""])
+		var i: int = 0
+		for page in pages:
+			var total_area: float = 0.0
+			for area in page.get("rect_areas", []):
+				total_area += float(area)
+			var w: int = int(page.get("width", 0))
+			var h: int = int(page.get("height", 0))
+			logs.append(["debug", "[Patch Atlas] - [@] @x@ (&lk@% used&fr)", i, w, h, int(total_area / float(w * h) * 100.0)])
+			i += 1
+	return {"ops": [], "logs": logs, "totals": totals, "early_return": false, "packers_checked": true}
+
 # DataAudioLoader.load(Seq<SoundAsset>,
 # Seq<MusicAsset>) (N2793, DataAudioLoader.java:
 # 19-46): sound/music asset list descriptor in

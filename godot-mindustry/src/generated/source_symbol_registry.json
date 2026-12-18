@@ -346041,6 +346041,310 @@
         "test_reference_graph_and_actual_c08_data_image_packer_pack"
       ],
       "runtime_proof": "/root/C08DataImagePackerPackProof"
+    },
+    "source_data_image_packer_print_stats_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_image_packer_print_stats_state",
+      "godot_symbol": "source_data_image_packer_print_stats_state_input.context",
+      "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+      "java_method": "DataImagePacker.printStats(PixmapPacker,PixmapPacker)",
+      "java_expr": "    public void printStats(PixmapPacker mainPacker, PixmapPacker envPacker){",
+      "rule": "Source-backed DataImagePacker.printStats(PixmapPacker,PixmapPacker) input context.",
+      "tests": [
+        "test_c08_data_image_packer_print_stats_registration",
+        "test_all_c08_data_image_packer_print_stats_input_evidence_is_exact",
+        "test_data_image_packer_print_stats_state",
+        "test_reference_graph_and_actual_c08_data_image_packer_print_stats"
+      ],
+      "runtime_proof": "/root/C08DataImagePackerPrintStatsProof"
+    },
+    "source_data_image_packer_print_stats_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_image_packer_print_stats_state",
+      "godot_symbol": "source_data_image_packer_print_stats_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+      "java_method": "DataImagePacker.printStats(PixmapPacker,PixmapPacker)",
+      "java_expr": "            int total = packer.getPages().sum(p -> p.rects.size);",
+      "rule": "Source-backed DataImagePacker.printStats(PixmapPacker,PixmapPacker) output ops.",
+      "tests": [
+        "test_c08_data_image_packer_print_stats_registration",
+        "test_all_c08_data_image_packer_print_stats_input_evidence_is_exact",
+        "test_data_image_packer_print_stats_state",
+        "test_reference_graph_and_actual_c08_data_image_packer_print_stats"
+      ],
+      "runtime_proof": "/root/C08DataImagePackerPrintStatsProof"
+    },
+    "source_data_image_packer_print_stats_state_result.logs": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_image_packer_print_stats_state",
+      "godot_symbol": "source_data_image_packer_print_stats_state_result.logs",
+      "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+      "java_method": "DataImagePacker.printStats(PixmapPacker,PixmapPacker)",
+      "java_expr": "                Log.debug(\"[Patch Atlas] - [@] @x@ (&lk@% used&fr)\", i, page.getPixmap().width, page.getPixmap().height, (int)(totalArea / (page.getPixmap().width * page.getPixmap().height) * 100f));",
+      "rule": "Source-backed DataImagePacker.printStats(PixmapPacker,PixmapPacker) output logs.",
+      "tests": [
+        "test_c08_data_image_packer_print_stats_registration",
+        "test_all_c08_data_image_packer_print_stats_input_evidence_is_exact",
+        "test_data_image_packer_print_stats_state",
+        "test_reference_graph_and_actual_c08_data_image_packer_print_stats"
+      ],
+      "runtime_proof": "/root/C08DataImagePackerPrintStatsProof"
+    },
+    "source_data_image_packer_print_stats_state_result.early_return": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_image_packer_print_stats_state",
+      "godot_symbol": "source_data_image_packer_print_stats_state_result.early_return",
+      "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+      "java_method": "DataImagePacker.printStats(PixmapPacker,PixmapPacker)",
+      "java_expr": "        if(Log.level != LogLevel.debug) return;",
+      "rule": "Source-backed DataImagePacker.printStats(PixmapPacker,PixmapPacker) output early_return.",
+      "tests": [
+        "test_c08_data_image_packer_print_stats_registration",
+        "test_all_c08_data_image_packer_print_stats_input_evidence_is_exact",
+        "test_data_image_packer_print_stats_state",
+        "test_reference_graph_and_actual_c08_data_image_packer_print_stats"
+      ],
+      "runtime_proof": "/root/C08DataImagePackerPrintStatsProof"
+    },
+    "source_data_image_packer_print_stats_state_result.packers_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_image_packer_print_stats_state",
+      "godot_symbol": "source_data_image_packer_print_stats_state_result.packers_checked",
+      "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+      "java_method": "DataImagePacker.printStats(PixmapPacker,PixmapPacker)",
+      "java_expr": "        for(PixmapPacker packer : new PixmapPacker[]{mainPacker, envPacker}){",
+      "rule": "Source-backed DataImagePacker.printStats(PixmapPacker,PixmapPacker) output packers_checked.",
+      "tests": [
+        "test_c08_data_image_packer_print_stats_registration",
+        "test_all_c08_data_image_packer_print_stats_input_evidence_is_exact",
+        "test_data_image_packer_print_stats_state",
+        "test_reference_graph_and_actual_c08_data_image_packer_print_stats"
+      ],
+      "runtime_proof": "/root/C08DataImagePackerPrintStatsProof"
+    },
+    "source_map_objectives_texture_holder_read_state_input.json_data": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_holder_read_state",
+      "godot_symbol": "source_map_objectives_texture_holder_read_state_input.json_data",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureHolder.read(Json,JsonValue)",
+      "java_expr": "        public void read(Json json, JsonValue jsonData){",
+      "rule": "Source-backed MapObjectives.TextureHolder.read(Json,JsonValue) input json_data.",
+      "tests": [
+        "test_c08_texture_holder_read_registration",
+        "test_all_c08_texture_holder_read_input_evidence_is_exact",
+        "test_texture_holder_read_state",
+        "test_reference_graph_and_actual_c08_texture_holder_read"
+      ],
+      "runtime_proof": "/root/C08TextureHolderReadProof"
+    },
+    "source_map_objectives_texture_holder_read_state_input.content_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_holder_read_state",
+      "godot_symbol": "source_map_objectives_texture_holder_read_state_input.content_result",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureHolder.read(Json,JsonValue)",
+      "java_expr": "                value = content.byName(jsonData.get(\"content\").asString());",
+      "rule": "Source-backed MapObjectives.TextureHolder.read(Json,JsonValue) input content_result.",
+      "tests": [
+        "test_c08_texture_holder_read_registration",
+        "test_all_c08_texture_holder_read_input_evidence_is_exact",
+        "test_texture_holder_read_state",
+        "test_reference_graph_and_actual_c08_texture_holder_read"
+      ],
+      "runtime_proof": "/root/C08TextureHolderReadProof"
+    },
+    "source_map_objectives_texture_holder_read_state_input.building_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_holder_read_state",
+      "godot_symbol": "source_map_objectives_texture_holder_read_state_input.building_result",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureHolder.read(Json,JsonValue)",
+      "java_expr": "                value = world.build(jsonData.get(\"building\").asInt());",
+      "rule": "Source-backed MapObjectives.TextureHolder.read(Json,JsonValue) input building_result.",
+      "tests": [
+        "test_c08_texture_holder_read_registration",
+        "test_all_c08_texture_holder_read_input_evidence_is_exact",
+        "test_texture_holder_read_state",
+        "test_reference_graph_and_actual_c08_texture_holder_read"
+      ],
+      "runtime_proof": "/root/C08TextureHolderReadProof"
+    },
+    "source_map_objectives_texture_holder_read_state_result.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_holder_read_state",
+      "godot_symbol": "source_map_objectives_texture_holder_read_state_result.value",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureHolder.read(Json,JsonValue)",
+      "java_expr": "                value = \"white\";",
+      "rule": "Source-backed MapObjectives.TextureHolder.read(Json,JsonValue) output value.",
+      "tests": [
+        "test_c08_texture_holder_read_registration",
+        "test_all_c08_texture_holder_read_input_evidence_is_exact",
+        "test_texture_holder_read_state",
+        "test_reference_graph_and_actual_c08_texture_holder_read"
+      ],
+      "runtime_proof": "/root/C08TextureHolderReadProof"
+    },
+    "source_map_objectives_texture_holder_read_state_result.branch": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_holder_read_state",
+      "godot_symbol": "source_map_objectives_texture_holder_read_state_result.branch",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureHolder.read(Json,JsonValue)",
+      "java_expr": "            if(jsonData.has(\"string\")){",
+      "rule": "Source-backed MapObjectives.TextureHolder.read(Json,JsonValue) output branch.",
+      "tests": [
+        "test_c08_texture_holder_read_registration",
+        "test_all_c08_texture_holder_read_input_evidence_is_exact",
+        "test_texture_holder_read_state",
+        "test_reference_graph_and_actual_c08_texture_holder_read"
+      ],
+      "runtime_proof": "/root/C08TextureHolderReadProof"
+    },
+    "source_map_objectives_texture_holder_read_state_result.content_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_holder_read_state",
+      "godot_symbol": "source_map_objectives_texture_holder_read_state_result.content_checked",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureHolder.read(Json,JsonValue)",
+      "java_expr": "            }else if(jsonData.has(\"content\")){",
+      "rule": "Source-backed MapObjectives.TextureHolder.read(Json,JsonValue) output content_checked.",
+      "tests": [
+        "test_c08_texture_holder_read_registration",
+        "test_all_c08_texture_holder_read_input_evidence_is_exact",
+        "test_texture_holder_read_state",
+        "test_reference_graph_and_actual_c08_texture_holder_read"
+      ],
+      "runtime_proof": "/root/C08TextureHolderReadProof"
+    },
+    "source_map_objectives_texture_holder_read_state_result.building_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_texture_holder_read_state",
+      "godot_symbol": "source_map_objectives_texture_holder_read_state_result.building_checked",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.TextureHolder.read(Json,JsonValue)",
+      "java_expr": "            }else if(jsonData.has(\"building\")){",
+      "rule": "Source-backed MapObjectives.TextureHolder.read(Json,JsonValue) output building_checked.",
+      "tests": [
+        "test_c08_texture_holder_read_registration",
+        "test_all_c08_texture_holder_read_input_evidence_is_exact",
+        "test_texture_holder_read_state",
+        "test_reference_graph_and_actual_c08_texture_holder_read"
+      ],
+      "runtime_proof": "/root/C08TextureHolderReadProof"
+    },
+    "source_unit_type_cell_color_state_input.healthf": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_cell_color_state",
+      "godot_symbol": "source_unit_type_cell_color_state_input.healthf",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.cellColor(Unit)",
+      "java_expr": "        float f = Mathf.clamp(unit.healthf());",
+      "rule": "Source-backed UnitType.cellColor(Unit) input healthf.",
+      "tests": [
+        "test_c08_unit_type_cell_color_registration",
+        "test_all_c08_unit_type_cell_color_input_evidence_is_exact",
+        "test_unit_type_cell_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_cell_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCellColorProof"
+    },
+    "source_unit_type_cell_color_state_input.team_color": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_cell_color_state",
+      "godot_symbol": "source_unit_type_cell_color_state_input.team_color",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.cellColor(Unit)",
+      "java_expr": "        return Tmp.c1.set(Color.black).lerp(unit.team.color, f + Mathf.absin(Time.time, Math.max(f * 5f, 1f), 1f - f));",
+      "rule": "Source-backed UnitType.cellColor(Unit) input team_color.",
+      "tests": [
+        "test_c08_unit_type_cell_color_registration",
+        "test_all_c08_unit_type_cell_color_input_evidence_is_exact",
+        "test_unit_type_cell_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_cell_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCellColorProof"
+    },
+    "source_unit_type_cell_color_state_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_cell_color_state",
+      "godot_symbol": "source_unit_type_cell_color_state_input.time",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.cellColor(Unit)",
+      "java_expr": "        return Tmp.c1.set(Color.black).lerp(unit.team.color, f + Mathf.absin(Time.time, Math.max(f * 5f, 1f), 1f - f));",
+      "rule": "Source-backed UnitType.cellColor(Unit) input time.",
+      "tests": [
+        "test_c08_unit_type_cell_color_registration",
+        "test_all_c08_unit_type_cell_color_input_evidence_is_exact",
+        "test_unit_type_cell_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_cell_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCellColorProof"
+    },
+    "source_unit_type_cell_color_state_result.color": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_cell_color_state",
+      "godot_symbol": "source_unit_type_cell_color_state_result.color",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.cellColor(Unit)",
+      "java_expr": "        return Tmp.c1.set(Color.black).lerp(unit.team.color, f + Mathf.absin(Time.time, Math.max(f * 5f, 1f), 1f - f));",
+      "rule": "Source-backed UnitType.cellColor(Unit) output color.",
+      "tests": [
+        "test_c08_unit_type_cell_color_registration",
+        "test_all_c08_unit_type_cell_color_input_evidence_is_exact",
+        "test_unit_type_cell_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_cell_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCellColorProof"
+    },
+    "source_unit_type_cell_color_state_result.f": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_cell_color_state",
+      "godot_symbol": "source_unit_type_cell_color_state_result.f",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.cellColor(Unit)",
+      "java_expr": "        float f = Mathf.clamp(unit.healthf());",
+      "rule": "Source-backed UnitType.cellColor(Unit) output f.",
+      "tests": [
+        "test_c08_unit_type_cell_color_registration",
+        "test_all_c08_unit_type_cell_color_input_evidence_is_exact",
+        "test_unit_type_cell_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_cell_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCellColorProof"
+    },
+    "source_unit_type_cell_color_state_result.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_cell_color_state",
+      "godot_symbol": "source_unit_type_cell_color_state_result.amount",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.cellColor(Unit)",
+      "java_expr": "        return Tmp.c1.set(Color.black).lerp(unit.team.color, f + Mathf.absin(Time.time, Math.max(f * 5f, 1f), 1f - f));",
+      "rule": "Source-backed UnitType.cellColor(Unit) output amount.",
+      "tests": [
+        "test_c08_unit_type_cell_color_registration",
+        "test_all_c08_unit_type_cell_color_input_evidence_is_exact",
+        "test_unit_type_cell_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_cell_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCellColorProof"
+    },
+    "source_unit_type_cell_color_state_result.scl": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_cell_color_state",
+      "godot_symbol": "source_unit_type_cell_color_state_result.scl",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.cellColor(Unit)",
+      "java_expr": "        return Tmp.c1.set(Color.black).lerp(unit.team.color, f + Mathf.absin(Time.time, Math.max(f * 5f, 1f), 1f - f));",
+      "rule": "Source-backed UnitType.cellColor(Unit) output scl.",
+      "tests": [
+        "test_c08_unit_type_cell_color_registration",
+        "test_all_c08_unit_type_cell_color_input_evidence_is_exact",
+        "test_unit_type_cell_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_cell_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCellColorProof"
     }
   },
   "version": 1

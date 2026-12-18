@@ -154584,6 +154584,185 @@
       ],
       "runtime_proof": "/root/C08DataImagePackerPackProof",
       "rule": "Source-backed DataImagePacker.pack(Seq<ImageAsset>) state."
+    },
+    "SourceDataManagerState.source_data_image_packer_print_stats_state": {
+      "status": "active",
+      "source_slice": "N2842",
+      "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+      "source_method": "DataImagePacker.printStats(PixmapPacker,PixmapPacker)",
+      "params": [
+        {
+          "name": "context",
+          "type": "Dictionary",
+          "schema": "source_data_image_packer_print_stats_state_input.context"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "logs",
+        "early_return",
+        "packers_checked"
+      ],
+      "tests": [
+        "test_c08_data_image_packer_print_stats_registration",
+        "test_all_c08_data_image_packer_print_stats_input_evidence_is_exact",
+        "test_data_image_packer_print_stats_state",
+        "test_reference_graph_and_actual_c08_data_image_packer_print_stats"
+      ],
+      "runtime_proof": "/root/C08DataImagePackerPrintStatsProof",
+      "rule": "Source-backed DataImagePacker.printStats(PixmapPacker,PixmapPacker) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_texture_holder_read_state": {
+      "status": "active",
+      "source_slice": "N2842",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.TextureHolder.read(Json,JsonValue)",
+      "params": [
+        {
+          "name": "json_data",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_texture_holder_read_state_input.json_data"
+        },
+        {
+          "name": "content_result",
+          "type": "Variant",
+          "schema": "source_map_objectives_texture_holder_read_state_input.content_result"
+        },
+        {
+          "name": "building_result",
+          "type": "Variant",
+          "schema": "source_map_objectives_texture_holder_read_state_input.building_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "value",
+        "branch",
+        "content_checked",
+        "building_checked"
+      ],
+      "tests": [
+        "test_c08_texture_holder_read_registration",
+        "test_all_c08_texture_holder_read_input_evidence_is_exact",
+        "test_texture_holder_read_state",
+        "test_reference_graph_and_actual_c08_texture_holder_read"
+      ],
+      "runtime_proof": "/root/C08TextureHolderReadProof",
+      "rule": "Source-backed MapObjectives.TextureHolder.read(Json,JsonValue) state."
+    },
+    "SourceUnitTypeState.source_unit_type_cell_color_state": {
+      "status": "active",
+      "source_slice": "N2842",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "source_method": "UnitType.cellColor(Unit)",
+      "params": [
+        {
+          "name": "healthf",
+          "type": "float",
+          "schema": "source_unit_type_cell_color_state_input.healthf"
+        },
+        {
+          "name": "team_color",
+          "type": "Color",
+          "schema": "source_unit_type_cell_color_state_input.team_color"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_unit_type_cell_color_state_input.time"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "color",
+        "f",
+        "amount",
+        "scl"
+      ],
+      "tests": [
+        "test_c08_unit_type_cell_color_registration",
+        "test_all_c08_unit_type_cell_color_input_evidence_is_exact",
+        "test_unit_type_cell_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_cell_color"
+      ],
+      "runtime_proof": "/root/C08UnitTypeCellColorProof",
+      "rule": "Source-backed UnitType.cellColor(Unit) state."
+    },
+    "SourceDataManagerState.source_data_image_packer_print_stats_state; SourceMapObjectivesState.source_map_objectives_texture_holder_read_state; SourceUnitTypeState.source_unit_type_cell_color_state": {
+      "canonical_contract": "source_api_contracts.SourceDataManagerState.source_data_image_packer_print_stats_state; SourceMapObjectivesState.source_map_objectives_texture_holder_read_state; SourceUnitTypeState.source_unit_type_cell_color_state",
+      "status": "active",
+      "source_slice": "N2842",
+      "java_source": "core/src/mindustry/mod/DataImagePacker.java; core/src/mindustry/game/MapObjectives.java; core/src/mindustry/type/UnitType.java",
+      "source_method": "DataImagePacker.printStats(PixmapPacker,PixmapPacker); MapObjectives.TextureHolder.read(Json,JsonValue); UnitType.cellColor(Unit)",
+      "params": [
+        {
+          "name": "context",
+          "type": "Dictionary",
+          "schema": "source_data_image_packer_print_stats_state_input.context"
+        },
+        {
+          "name": "json_data",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_texture_holder_read_state_input.json_data"
+        },
+        {
+          "name": "content_result",
+          "type": "Variant",
+          "schema": "source_map_objectives_texture_holder_read_state_input.content_result"
+        },
+        {
+          "name": "building_result",
+          "type": "Variant",
+          "schema": "source_map_objectives_texture_holder_read_state_input.building_result"
+        },
+        {
+          "name": "healthf",
+          "type": "float",
+          "schema": "source_unit_type_cell_color_state_input.healthf"
+        },
+        {
+          "name": "team_color",
+          "type": "Color",
+          "schema": "source_unit_type_cell_color_state_input.team_color"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_unit_type_cell_color_state_input.time"
+        }
+      ],
+      "return_keys": [
+        "ops",
+        "logs",
+        "early_return",
+        "packers_checked",
+        "value",
+        "branch",
+        "content_checked",
+        "building_checked",
+        "color",
+        "f",
+        "amount",
+        "scl"
+      ],
+      "tests": [
+        "test_c08_data_image_packer_print_stats_registration",
+        "test_all_c08_data_image_packer_print_stats_input_evidence_is_exact",
+        "test_data_image_packer_print_stats_state",
+        "test_reference_graph_and_actual_c08_data_image_packer_print_stats",
+        "test_c08_texture_holder_read_registration",
+        "test_all_c08_texture_holder_read_input_evidence_is_exact",
+        "test_texture_holder_read_state",
+        "test_reference_graph_and_actual_c08_texture_holder_read",
+        "test_c08_unit_type_cell_color_registration",
+        "test_all_c08_unit_type_cell_color_input_evidence_is_exact",
+        "test_unit_type_cell_color_state",
+        "test_reference_graph_and_actual_c08_unit_type_cell_color"
+      ],
+      "runtime_proof": "/root/C08DataImagePackerPrintStatsProof; /root/C08TextureHolderReadProof; /root/C08UnitTypeCellColorProof",
+      "rule": "Source-backed N2842 bundled descriptor state.",
+      "return_type": "Dictionary"
     }
   },
   "policy": {

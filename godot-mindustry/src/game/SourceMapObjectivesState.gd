@@ -1545,3 +1545,22 @@ static func source_map_objectives_texture_holder_write_state(value: Dictionary) 
 		var pos: Variant = value.get("pos")
 		return {"calls": [["json_write_value", "building", pos]], "written": true, "key": "building", "value": pos}
 	return {"calls": [], "written": false, "key": "", "value": null}
+
+# MapObjectives.TextureHolder.read(Json, JsonValue)
+# (N2842, MapObjectives.java:1445-1456): Json
+# descriptor frame confirmed by main thread at
+# numbering (precedents N2817, N2822, N2831).
+# jsonData is a descriptor of present keys; the
+# byName/world.build results are descriptor values
+# (either may be null, value then null with no
+# fallback). Branch order string, content,
+# building, else the white string; has() checks
+# short-circuit. The Json parameter is unused.
+static func source_map_objectives_texture_holder_read_state(json_data: Dictionary, content_result: Variant, building_result: Variant) -> Dictionary:
+	if json_data.has("string"):
+		return {"value": {"kind": "string", "text": json_data.get("string")}, "branch": "string", "content_checked": false, "building_checked": false, "content_name": null, "building_pos": null}
+	elif json_data.has("content"):
+		return {"value": content_result, "branch": "content", "content_checked": true, "building_checked": false, "content_name": json_data.get("content"), "building_pos": null}
+	elif json_data.has("building"):
+		return {"value": building_result, "branch": "building", "content_checked": true, "building_checked": true, "content_name": null, "building_pos": json_data.get("building")}
+	return {"value": {"kind": "string", "text": "white"}, "branch": "default", "content_checked": true, "building_checked": true, "content_name": null, "building_pos": null}

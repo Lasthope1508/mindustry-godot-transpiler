@@ -982,6 +982,25 @@ static func source_unit_type_apply_color_state(heal_flash: bool, heal_color: Col
 			ops.append(["check_apply_selection"])
 	return {"ops": ops, "tmp_c1": c1, "mixcol_alpha": mixcol_alpha, "floor_checked": floor_checked, "overlays_checked": overlays_checked}
 
+# UnitType.cellColor(Unit) (N2842, UnitType.java:
+# 1797-1800): entity-descriptor frame confirmed by
+# main thread at numbering. f is healthf clamped
+# to [0,1] with Java NaN propagation; amount is
+# f + absin(time, max(f*5, 1), 1-f) where arc
+# absin(in, scl, mag) = (sin(in/(scl*2))*mag+mag)/2;
+# color lerps black toward the team color, alpha
+# included. After applyColor in this home (Java
+# cellColor 1797 precedes applyColor 1982, kept
+# with the N2827 color family), before the
+# generated bridges.
+static func source_unit_type_cell_color_state(healthf: float, team_color: Color, time: float) -> Dictionary:
+	var f: float = NAN if is_nan(healthf) else clampf(healthf, 0.0, 1.0)
+	var scl: float = NAN if is_nan(f) else maxf(f * 5.0, 1.0)
+	var absin: float = (sin(time / (scl * 2.0)) * (1.0 - f) + (1.0 - f)) / 2.0
+	var amount: float = f + absin
+	var color: Color = Color(NAN, NAN, NAN, NAN) if is_nan(amount) else Color.BLACK.lerp(team_color, amount)
+	return {"color": color, "f": f, "absin": absin, "amount": amount, "scl": scl}
+
 static func generated_create_controller_bridge_state(controller_get: Callable, unit: Variant) -> Dictionary:
 	var result: Variant = _generated_call(source_text.SOURCE_UNIT_TYPE_CREATE_CONTROLLER_GENERATED_METHOD, [controller_get, unit])
 	var canonical := create_controller_state(controller_get, unit)
