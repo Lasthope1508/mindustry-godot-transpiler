@@ -389610,6 +389610,74 @@
       },
       "runtime_proof": "/root/C08GameServiceRegisterEventsProof",
       "rule": "Source-backed GameService.registerEvents() state."
+    },
+    "source_data_image_packer_pack_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_image_packer_pack_state",
+      "source_slice": "N2841",
+      "keys": {
+        "context": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+          "java_expr": "    public void pack(Seq<ImageAsset> images){",
+          "rule": "Source-backed DataImagePacker.pack(Seq<ImageAsset>) field context.",
+          "used_by": [
+            "SourceDataManagerState.source_data_image_packer_pack_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataImagePackerPackProof",
+      "rule": "Source-backed DataImagePacker.pack(Seq<ImageAsset>) state."
+    },
+    "source_data_image_packer_pack_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_image_packer_pack_state",
+      "source_slice": "N2841",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+          "java_expr": "        Time.mark();",
+          "rule": "Source-backed DataImagePacker.pack(Seq<ImageAsset>) field ops.",
+          "used_by": [
+            "SourceDataManagerState.source_data_image_packer_pack_state"
+          ]
+        },
+        "patch_atlas": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+          "java_expr": "        patchAtlas = packer.generateTextureAtlas(filter, filter, false);",
+          "rule": "Source-backed DataImagePacker.pack(Seq<ImageAsset>) field patch_atlas.",
+          "used_by": [
+            "SourceDataManagerState.source_data_image_packer_pack_state"
+          ]
+        },
+        "to_pack": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+          "java_expr": "        Seq<ImageAsset> toPack = new Seq<>(), pending = new Seq<>();",
+          "rule": "Source-backed DataImagePacker.pack(Seq<ImageAsset>) field to_pack.",
+          "used_by": [
+            "SourceDataManagerState.source_data_image_packer_pack_state"
+          ]
+        },
+        "failed_env": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+          "java_expr": "                        failedEnv.set(true);",
+          "rule": "Source-backed DataImagePacker.pack(Seq<ImageAsset>) field failed_env.",
+          "used_by": [
+            "SourceDataManagerState.source_data_image_packer_pack_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataImagePackerPackProof",
+      "rule": "Source-backed DataImagePacker.pack(Seq<ImageAsset>) state."
     }
   },
   "version": 1

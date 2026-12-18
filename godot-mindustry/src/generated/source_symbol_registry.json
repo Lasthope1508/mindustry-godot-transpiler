@@ -345961,6 +345961,86 @@
         "test_reference_graph_and_actual_c08_game_service_register_events"
       ],
       "runtime_proof": "/root/C08GameServiceRegisterEventsProof"
+    },
+    "source_data_image_packer_pack_state_input.context": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_image_packer_pack_state",
+      "godot_symbol": "source_data_image_packer_pack_state_input.context",
+      "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+      "java_method": "DataImagePacker.pack(Seq<ImageAsset>)",
+      "java_expr": "    public void pack(Seq<ImageAsset> images){",
+      "rule": "Source-backed DataImagePacker.pack(Seq<ImageAsset>) field context.",
+      "tests": [
+        "test_c08_data_image_packer_pack_registration",
+        "test_all_c08_data_image_packer_pack_input_evidence_is_exact",
+        "test_data_image_packer_pack_state",
+        "test_reference_graph_and_actual_c08_data_image_packer_pack"
+      ],
+      "runtime_proof": "/root/C08DataImagePackerPackProof"
+    },
+    "source_data_image_packer_pack_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_image_packer_pack_state",
+      "godot_symbol": "source_data_image_packer_pack_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+      "java_method": "DataImagePacker.pack(Seq<ImageAsset>)",
+      "java_expr": "        Time.mark();",
+      "rule": "Source-backed DataImagePacker.pack(Seq<ImageAsset>) field ops.",
+      "tests": [
+        "test_c08_data_image_packer_pack_registration",
+        "test_all_c08_data_image_packer_pack_input_evidence_is_exact",
+        "test_data_image_packer_pack_state",
+        "test_reference_graph_and_actual_c08_data_image_packer_pack"
+      ],
+      "runtime_proof": "/root/C08DataImagePackerPackProof"
+    },
+    "source_data_image_packer_pack_state_result.patch_atlas": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_image_packer_pack_state",
+      "godot_symbol": "source_data_image_packer_pack_state_result.patch_atlas",
+      "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+      "java_method": "DataImagePacker.pack(Seq<ImageAsset>)",
+      "java_expr": "        patchAtlas = packer.generateTextureAtlas(filter, filter, false);",
+      "rule": "Source-backed DataImagePacker.pack(Seq<ImageAsset>) field patch_atlas.",
+      "tests": [
+        "test_c08_data_image_packer_pack_registration",
+        "test_all_c08_data_image_packer_pack_input_evidence_is_exact",
+        "test_data_image_packer_pack_state",
+        "test_reference_graph_and_actual_c08_data_image_packer_pack"
+      ],
+      "runtime_proof": "/root/C08DataImagePackerPackProof"
+    },
+    "source_data_image_packer_pack_state_result.to_pack": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_image_packer_pack_state",
+      "godot_symbol": "source_data_image_packer_pack_state_result.to_pack",
+      "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+      "java_method": "DataImagePacker.pack(Seq<ImageAsset>)",
+      "java_expr": "        Seq<ImageAsset> toPack = new Seq<>(), pending = new Seq<>();",
+      "rule": "Source-backed DataImagePacker.pack(Seq<ImageAsset>) field to_pack.",
+      "tests": [
+        "test_c08_data_image_packer_pack_registration",
+        "test_all_c08_data_image_packer_pack_input_evidence_is_exact",
+        "test_data_image_packer_pack_state",
+        "test_reference_graph_and_actual_c08_data_image_packer_pack"
+      ],
+      "runtime_proof": "/root/C08DataImagePackerPackProof"
+    },
+    "source_data_image_packer_pack_state_result.failed_env": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_image_packer_pack_state",
+      "godot_symbol": "source_data_image_packer_pack_state_result.failed_env",
+      "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+      "java_method": "DataImagePacker.pack(Seq<ImageAsset>)",
+      "java_expr": "                        failedEnv.set(true);",
+      "rule": "Source-backed DataImagePacker.pack(Seq<ImageAsset>) field failed_env.",
+      "tests": [
+        "test_c08_data_image_packer_pack_registration",
+        "test_all_c08_data_image_packer_pack_input_evidence_is_exact",
+        "test_data_image_packer_pack_state",
+        "test_reference_graph_and_actual_c08_data_image_packer_pack"
+      ],
+      "runtime_proof": "/root/C08DataImagePackerPackProof"
     }
   },
   "version": 1

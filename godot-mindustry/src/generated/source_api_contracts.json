@@ -154556,6 +154556,34 @@
       ],
       "runtime_proof": "/root/C08GameServiceRegisterEventsProof",
       "rule": "Source-backed GameService.registerEvents() state."
+    },
+    "SourceDataManagerState.source_data_image_packer_pack_state": {
+      "status": "active",
+      "source_slice": "N2841",
+      "java_source": "core/src/mindustry/mod/DataImagePacker.java",
+      "source_method": "DataImagePacker.pack(Seq<ImageAsset>)",
+      "params": [
+        {
+          "name": "context",
+          "type": "Dictionary",
+          "schema": "source_data_image_packer_pack_state_input.context"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "patch_atlas",
+        "to_pack",
+        "failed_env"
+      ],
+      "tests": [
+        "test_c08_data_image_packer_pack_registration",
+        "test_all_c08_data_image_packer_pack_input_evidence_is_exact",
+        "test_data_image_packer_pack_state",
+        "test_reference_graph_and_actual_c08_data_image_packer_pack"
+      ],
+      "runtime_proof": "/root/C08DataImagePackerPackProof",
+      "rule": "Source-backed DataImagePacker.pack(Seq<ImageAsset>) state."
     }
   },
   "policy": {

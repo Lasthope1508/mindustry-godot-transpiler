@@ -1080,6 +1080,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2838 `C08WorldSetSectorRulesProof` + `C08WorldLoadMapRulesProof` + `C08WorldGetDarknessProof` + `C08ControlInitProof` + `C08ControlPlayMapPlaytestProof` + `C08ControlPlaySectorReloaderProof` — Linux GREEN 2026-12-17 (8 key each). First commit: 2dec52fd.
 - [ ] N2839 `C08FogControlUpdateProof` + `C08FogControlStaticThreadRunProof` + `C08FogControlDynamicThreadRunProof` + `C08UniverseRunTurnProof` + `C08VersionInitProof` + `C08GameServiceCheckUpdateProof` — Linux GREEN 2026-12-17 (8 key each). First commit: ea510644.
 - [ ] N2840 `C08GameServiceRegisterEventsProof` — Linux GREEN 2026-12-17 (8 key). First commit: d3d0108d.
+- [ ] N2841 `C08DataImagePackerPackProof` — Linux GREEN 2026-12-18 (8 key). First commit: 8b4cb575.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

@@ -308,6 +308,181 @@ static func source_data_manager_get_bundles_state(type_assets: Array) -> Diction
 static func source_data_manager_get_content_state(type_assets: Array) -> Dictionary:
 	return source_data_manager_get_assets_state(type_assets)
 
+# DataImagePacker.pack(Seq<ImageAsset>) (N2841,
+# DataImagePacker.java:27-169): Pixmap descriptor
+# frame confirmed by main thread at numbering
+# (precedents N2761/N2773/N2801/N2812). Image
+# descriptors carry name/path/generated/cache_file
+# plus PNG size-probe fields (header/type/width/
+# height/size_error) and pixmap/pack error
+# descriptors; packer/atlas/reserve are descriptor
+# values, no live Pixmap/Texture is ported. Task
+# bodies run in supplied order (executor/await are
+# ops). The patchAtlas null-check line is owned by
+# N2775 and not re-claimed in the register.
+static func source_data_image_packer_pack_state(context: Dictionary) -> Dictionary:
+	var ops: Array = []
+	var logs: Array = []
+	var patch_atlas: Variant = context.get("patch_atlas")
+	var unload_called: bool = false
+	if patch_atlas != null:
+		unload_called = true
+		ops.append(["unload"])
+		patch_atlas = null
+	var images: Array = context.get("images", [])
+	if images.is_empty():
+		return {"ops": ops, "logs": logs, "patch_atlas": patch_atlas, "unload_called": unload_called, "early_return": true, "thrown": null, "total_sum_area": 0, "max_size": 0, "target_power": 0, "target_size": 0, "any_env": false, "env_checked": 0, "to_pack": [], "size_results": [], "pack_results": [], "failed_env": false, "filter": null, "env_regions": [], "atlas_textures_added": [], "atlas_region_map_added": {}}
+	ops.append(["time_mark"])
+	var total_sum_area: int = 0
+	var max_size: int = 0
+	var size_results: Array = []
+	for image in images:
+		ops.append(["submit_size_task", image.get("name")])
+		var res: Dictionary = {"name": image.get("name"), "outcome": "ignored", "header_checked": false, "type_checked": false, "width_checked": false, "height_checked": false}
+		if image.get("cache_file") != null and not image.get("size_error", false):
+			res["header_checked"] = true
+			if image.get("header_ok", false):
+				res["type_checked"] = true
+				if image.get("type_ok", false):
+					var w: int = int(image.get("width", 0))
+					var h: int = int(image.get("height", 0))
+					res["width_checked"] = true
+					var bad: bool = w <= 0
+					if not bad:
+						res["height_checked"] = true
+						bad = h <= 0
+					if not bad:
+						total_sum_area = wrapi(total_sum_area + wrapi(w * h, -2147483648, 2147483648), -2147483648, 2147483648)
+						max_size = maxi(max_size, maxi(w, h))
+						res["outcome"] = "counted"
+		size_results.append(res)
+	ops.append(["await_all", "size_tasks"])
+	var scaled: int = int(sqrt(float(total_sum_area)) * 1.35)
+	var target_power: int = 1
+	if scaled != 0:
+		var v: int = scaled - 1
+		v = v | (v >> 1)
+		v = v | (v >> 2)
+		v = v | (v >> 4)
+		v = v | (v >> 8)
+		v = v | (v >> 16)
+		target_power = v + 1
+	var cap: int = mini(4096, int(context.get("max_texture_size", 2048)))
+	var target_size: int = maxi(mini(maxi(target_power, max_size), cap), 128)
+	ops.append(["new_packer", target_size, target_size, 2, true])
+	var any_env: bool = false
+	var env_checked: int = 0
+	for image in images:
+		env_checked += 1
+		if str(image.get("path", "")).contains("blocks/environment/"):
+			any_env = true
+			break
+	var reserve: Variant = context.get("env_reserve")
+	ops.append(["atlas_find", "data-patch-reserved-env"])
+	var env_packer: Variant = null
+	if any_env:
+		if reserve == null:
+			return {"ops": ops, "logs": logs, "patch_atlas": patch_atlas, "unload_called": unload_called, "early_return": false, "thrown": "NullPointerException", "total_sum_area": total_sum_area, "max_size": max_size, "target_power": target_power, "target_size": target_size, "any_env": any_env, "env_checked": env_checked, "to_pack": [], "size_results": size_results, "pack_results": [], "failed_env": false, "filter": null, "env_regions": [], "atlas_textures_added": [], "atlas_region_map_added": {}}
+		env_packer = {"width": int(reserve.get("width", 0)), "height": int(reserve.get("height", 0)), "padding": 2, "duplicate_border": true}
+		ops.append(["new_env_packer", env_packer.get("width"), env_packer.get("height"), 2, true])
+	var to_pack: Array = []
+	var pending: Array = []
+	var generated_names: Array = []
+	for image in images:
+		if image.get("generated", false):
+			if not generated_names.has(image.get("name")):
+				generated_names.append(image.get("name"))
+			to_pack.append(image)
+		else:
+			pending.append(image)
+	for image in pending:
+		if not generated_names.has(image.get("name")):
+			to_pack.append(image)
+	var failed_env: bool = false
+	var pack_results: Array = []
+	var main_packed: Array = []
+	var env_packed: Array = []
+	for image in to_pack:
+		ops.append(["submit_pack_task", image.get("name")])
+		var pres: Dictionary = {"name": image.get("name"), "outcome": "skipped_no_cache", "env_path_checked": false, "disposed": false}
+		if image.get("cache_file") != null:
+			var err: Variant = image.get("pixmap_error")
+			var region_name: String = "dp-" + str(image.get("name"))
+			pres["region_name"] = region_name
+			if err == null:
+				var is_env: bool = false
+				if any_env:
+					pres["env_path_checked"] = true
+					is_env = str(image.get("path", "")).contains("blocks/environment/")
+				var pack_err: Variant = image.get("pack_error")
+				if is_env:
+					if failed_env:
+						pres["outcome"] = "env_skipped_failed"
+						pres["disposed"] = true
+						ops.append(["dispose_pixmap", region_name])
+					elif pack_err != null:
+						err = pack_err
+					else:
+						env_packed.append(region_name)
+						pres["outcome"] = "env_packed"
+						pres["disposed"] = true
+						ops.append(["env_pack", region_name])
+						ops.append(["dispose_pixmap", region_name])
+				else:
+					if pack_err != null:
+						err = pack_err
+					else:
+						main_packed.append(region_name)
+						pres["outcome"] = "packed"
+						pres["disposed"] = true
+						ops.append(["pack", region_name])
+						ops.append(["dispose_pixmap", region_name])
+			if err != null:
+				if err.get("kind") == "arc_runtime" and err.get("message") == null:
+					return {"ops": ops, "logs": logs, "patch_atlas": patch_atlas, "unload_called": unload_called, "early_return": false, "thrown": "NullPointerException", "total_sum_area": total_sum_area, "max_size": max_size, "target_power": target_power, "target_size": target_size, "any_env": any_env, "env_checked": env_checked, "to_pack": to_pack.map(func(i): return i.get("name")), "size_results": size_results, "pack_results": pack_results, "failed_env": failed_env, "filter": null, "env_regions": [], "atlas_textures_added": [], "atlas_region_map_added": {}}
+				if err.get("kind") == "arc_runtime" and str(err.get("message", "")).contains("one page"):
+					failed_env = true
+					pres["outcome"] = "failed_one_page"
+				else:
+					logs.append(["err", "Invalid patch image: " + str(image.get("path", "")), err.get("message")])
+					pres["outcome"] = "logged_error"
+		pack_results.append(pres)
+	ops.append(["await_all", "tasks"])
+	if env_packer != null and failed_env:
+		logs.append(["warn", "[Patch Atlas] Unable to fit all environment images into a " + str(env_packer.get("width")) + "x" + str(env_packer.get("height")) + " page. Reduce the size or number of images."])
+	var linear: bool = context.get("linear_setting", not context.get("mobile", false))
+	var filter_name: String = "linear" if linear else "nearest"
+	var patch_regions: Array = []
+	var patch_region_map: Dictionary = {}
+	for n in main_packed:
+		patch_regions.append({"name": n})
+		patch_region_map[n] = {"name": n}
+	patch_atlas = {"textures": context.get("patch_textures", ["patch_texture"]), "regions": patch_regions, "region_map": patch_region_map}
+	ops.append(["generate_texture_atlas", filter_name, filter_name, false])
+	var env_regions: Array = []
+	var env_pages: Array = context.get("env_pages", [])
+	if env_packer != null and env_pages.size() > 0:
+		var page: Dictionary = env_pages[0]
+		ops.append(["draw_reserve", page.get("pixmap"), int(reserve.get("x", 0)), int(reserve.get("y", 0))])
+		for rect_name in page.get("added_rects", []):
+			var rect: Dictionary = page.get("rects", {}).get(rect_name, {})
+			var region: Dictionary = {"texture": reserve.get("texture"), "x": int(rect.get("x", 0.0)) + int(reserve.get("x", 0)), "y": int(rect.get("y", 0.0)) + int(reserve.get("y", 0)), "width": int(rect.get("width", 0.0)), "height": int(rect.get("height", 0.0)), "name": rect_name, "offset_x": rect.get("offset_x", 0), "offset_y": int(int(rect.get("original_height", 0)) - rect.get("height", 0.0) - rect.get("offset_y", 0.0)), "original_width": rect.get("original_width", 0), "original_height": rect.get("original_height", 0)}
+			if rect.get("splits") != null:
+				region["splits"] = rect.get("splits")
+				region["pads"] = rect.get("pads")
+			env_regions.append(region)
+			patch_regions.append(region)
+			patch_region_map[rect_name] = region
+	ops.append(["print_stats", env_packer != null])
+	ops.append(["force_dispose_packer"])
+	if env_packer != null:
+		ops.append(["force_dispose_env_packer"])
+	ops.append(["atlas_add_textures", patch_atlas.get("textures")])
+	ops.append(["atlas_put_region_map", patch_region_map.keys()])
+	logs.append(["debug", "[Patch Atlas] Time to pack: @ms", context.get("elapsed_ms", 0)])
+	return {"ops": ops, "logs": logs, "patch_atlas": patch_atlas, "unload_called": unload_called, "early_return": false, "thrown": null, "total_sum_area": total_sum_area, "max_size": max_size, "target_power": target_power, "target_size": target_size, "any_env": any_env, "env_checked": env_checked, "to_pack": to_pack.map(func(i): return i.get("name")), "generated_names": generated_names, "size_results": size_results, "pack_results": pack_results, "main_packed": main_packed, "env_packed": env_packed, "failed_env": failed_env, "filter": filter_name, "env_packer": env_packer, "env_regions": env_regions, "atlas_textures_added": patch_atlas.get("textures"), "atlas_region_map_added": patch_region_map}
+
+
 # DataImagePacker.unload() (N2775,
 # DataImagePacker.java:171-183): null patchAtlas
 # is a no-op; a present atlas descriptor
