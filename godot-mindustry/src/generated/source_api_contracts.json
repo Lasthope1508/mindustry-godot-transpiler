@@ -156377,6 +156377,44 @@
       ],
       "runtime_proof": "/root/C08ModsLoadAllProof",
       "rule": "Source-backed Mods.load() state from Mods.java."
+    },
+    "SourceModsState.source_mods_load_content_all_state": {
+      "status": "active",
+      "source_slice": "N2856",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.loadContent()",
+      "params": [
+        {
+          "name": "ordered_mods",
+          "type": "Array",
+          "schema": "source_mods_load_content_all_state_input.ordered_mods"
+        },
+        {
+          "name": "content_types",
+          "type": "Array",
+          "schema": "source_mods_load_content_all_state_input.content_types"
+        },
+        {
+          "name": "initial_last_added",
+          "type": "Variant",
+          "schema": "source_mods_load_content_all_state_input.initial_last_added"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "runs",
+        "thrown",
+        "current_mod"
+      ],
+      "tests": [
+        "test_c08_mods_load_content_all_registration",
+        "test_all_c08_mods_load_content_all_input_evidence_is_exact",
+        "test_mods_load_content_all_state",
+        "test_reference_graph_and_actual_c08_mods_load_content_all"
+      ],
+      "runtime_proof": "/root/C08ModsLoadContentAllProof",
+      "rule": "Source-backed Mods.loadContent() state from Mods.java."
     }
   },
   "policy": {

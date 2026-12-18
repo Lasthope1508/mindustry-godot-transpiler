@@ -393790,6 +393790,94 @@
       },
       "runtime_proof": "/root/C08ModsLoadAllProof",
       "rule": "Source-backed Mods.load() state from Mods.java."
+    },
+    "source_mods_load_content_all_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_load_content_all_state",
+      "source_slice": "N2856",
+      "keys": {
+        "ordered_mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        for(LoadedMod mod : orderedMods()){",
+          "rule": "orderedMods() descriptors {name, meta_name, has_main, hidden, main_throws, content_order, content_root_exists, folders}.",
+          "used_by": [
+            "SourceModsState.source_mods_load_content_all_state"
+          ]
+        },
+        "content_types": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                for(ContentType type : ContentType.all){",
+          "rule": "ContentType.all enum names in declaration order; folder is lowercased name plus s unless it already ends with s.",
+          "used_by": [
+            "SourceModsState.source_mods_load_content_all_state"
+          ]
+        },
+        "initial_last_added": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            Content current = content.getLastAdded();",
+          "rule": "content.getLastAdded() identity descriptor before the parse loop, null when none.",
+          "used_by": [
+            "SourceModsState.source_mods_load_content_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsLoadContentAllProof",
+      "rule": "Source-backed Mods.loadContent() state from Mods.java."
+    },
+    "source_mods_load_content_all_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_load_content_all_state",
+      "source_slice": "N2856",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        //load class mod content first",
+          "rule": "Class-mod, scan, ordering, parse, log and event ops in Java evaluation order.",
+          "used_by": [
+            "SourceModsState.source_mods_load_content_all_state"
+          ]
+        },
+        "runs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        Seq<LoadRun> runs = new Seq<>();",
+          "rule": "Final LoadRun list as [mod name, type, file name], ordered content before per-mod sorted unordered.",
+          "used_by": [
+            "SourceModsState.source_mods_load_content_all_state"
+          ]
+        },
+        "thrown": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                mod.main.loadContent();",
+          "rule": "Uncaught main.loadContent() throw descriptor, null otherwise; aborts before setCurrentMod(null).",
+          "used_by": [
+            "SourceModsState.source_mods_load_content_all_state"
+          ]
+        },
+        "current_mod": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        content.setCurrentMod(null);",
+          "rule": "Current mod name after the call, null on success, the throwing mod on abort.",
+          "used_by": [
+            "SourceModsState.source_mods_load_content_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsLoadContentAllProof",
+      "rule": "Source-backed Mods.loadContent() state from Mods.java."
     }
   },
   "version": 1

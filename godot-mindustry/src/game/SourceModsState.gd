@@ -1018,6 +1018,120 @@ static func source_mods_load_scripts_state(skip_mod_code: bool, mods: Array, scr
 	return {"ops": ops, "scripts_present": present, "current_mod_cleared": true}
 
 
+# Mods.loadContent() (Mods.java:883-978, N2856):
+# file/class-map descriptor frame; orderedMods,
+# content folders/files and parser outcomes are
+# descriptors, callee legs are ops in Java order.
+# Stem mods_load_content_all avoids the plain
+# loadContent symbol. After loadScripts (850),
+# before handleContentError (980) in Java order.
+# LoadRun.compareTo is already owned by N2671 and
+# is only applied here as the unordered sort key
+# (mod name, then file name); the generic decl
+# line is owned by N2816 (Mod.loadContent).
+static func source_mods_load_content_all_state(ordered_mods: Array, content_types: Array, initial_last_added: Variant) -> Dictionary:
+	var ops: Array = []
+	var runs: Array = []
+	var thrown: Variant = null
+	var current_mod: Variant = null
+	var last_added: Variant = initial_last_added
+	ops.append(["ordered_mods", 1])
+	for mod in ordered_mods:
+		var hidden_checked: bool = mod.get("has_main", false)
+		ops.append(["hidden_checked", mod.get("name"), hidden_checked])
+		if hidden_checked and not mod.get("hidden", false):
+			current_mod = mod.get("name")
+			ops.append(["set_current_mod", current_mod])
+			ops.append(["main_load_content", mod.get("name")])
+			if mod.get("main_throws") != null:
+				thrown = mod.get("main_throws")
+				return {"ops": ops, "runs": runs, "thrown": thrown, "current_mod": current_mod}
+	current_mod = null
+	ops.append(["set_current_mod", null])
+	ops.append(["ordered_mods", 2])
+	for mod in ordered_mods:
+		var unordered: Array = []
+		var ordered: Dictionary = {}
+		var content_order: Variant = mod.get("content_order")
+		var order_set: Variant = null
+		if content_order != null:
+			order_set = []
+			for entry in content_order:
+				if entry not in order_set:
+					order_set.append(entry)
+		var root_exists: bool = mod.get("content_root_exists", false)
+		ops.append(["content_root_exists", mod.get("name"), root_exists])
+		if root_exists:
+			for type_name in content_types:
+				var lower: String = str(type_name).to_lower()
+				var folder: String = lower + ("" if lower.ends_with("s") else "s")
+				var files: Variant = mod.get("folders", {}).get(folder)
+				ops.append(["folder_checked", mod.get("name"), folder, files != null])
+				if files != null:
+					for file in files:
+						var kept: bool = file.get("extension") == "json" or file.get("extension") == "hjson"
+						ops.append(["file_seen", mod.get("name"), folder, file.get("name"), file.get("extension"), kept])
+						if not kept:
+							continue
+						var run: Dictionary = {"mod": mod, "type": type_name, "file": file}
+						if order_set != null and file.get("name_without_extension") in order_set:
+							ordered[file.get("name_without_extension")] = run
+							ops.append(["ordered_put", mod.get("name"), type_name, file.get("name")])
+						else:
+							unordered.append(run)
+							ops.append(["unordered_add", mod.get("name"), type_name, file.get("name")])
+		if content_order != null:
+			for content_name in content_order:
+				var run: Variant = ordered.get(content_name)
+				if run != null:
+					runs.append(run)
+					ops.append(["runs_add", mod.get("name"), run.get("type"), run.get("file").get("name"), "ordered"])
+				else:
+					ops.append(["log_warn", "Cannot find content defined in contentOrder: " + str(content_name)])
+		var sorted_unordered: Array = []
+		for run in unordered:
+			var at: int = sorted_unordered.size()
+			while at > 0 and str(run.get("file").get("name")) < str(sorted_unordered[at - 1].get("file").get("name")):
+				at -= 1
+			sorted_unordered.insert(at, run)
+		for run in sorted_unordered:
+			runs.append(run)
+			ops.append(["runs_add", mod.get("name"), run.get("type"), run.get("file").get("name"), "unordered"])
+	var out_runs: Array = []
+	for run in runs:
+		out_runs.append([run.get("mod").get("name"), run.get("type"), run.get("file").get("name")])
+	for run in runs:
+		var mod: Dictionary = run.get("mod")
+		var file: Dictionary = run.get("file")
+		var current: Variant = last_added
+		ops.append(["get_last_added", current])
+		ops.append(["read_string", file.get("name"), "UTF-8"])
+		var failure: Variant = file.get("read_throws")
+		if failure == null:
+			ops.append(["parse", mod.get("name"), file.get("name_without_extension"), run.get("type")])
+			failure = file.get("parse_throws")
+		if file.has("last_added_after"):
+			last_added = file.get("last_added_after")
+		if failure == null:
+			var shown: String
+			if file.get("loaded_null", false):
+				shown = "null"
+			elif file.get("loaded_unlockable", false):
+				shown = str(file.get("loaded_localized_name"))
+			else:
+				shown = str(file.get("loaded_text"))
+			ops.append(["log_debug", "[" + str(mod.get("meta_name")) + "] Loaded '" + shown + "'."])
+		else:
+			ops.append(["get_last_added", last_added])
+			if current != last_added and last_added != null:
+				ops.append(["mark_error", last_added, mod.get("name"), file.get("name"), failure.get("type")])
+			else:
+				ops.append(["mark_error", "ErrorContent:new", mod.get("name"), file.get("name"), failure.get("type")])
+	ops.append(["finish_parsing"])
+	ops.append(["fire_event", "ModContentLoadEvent"])
+	return {"ops": ops, "runs": out_runs, "thrown": thrown, "current_mod": current_mod}
+
+
 static func source_mods_handle_content_error_state(content: Dictionary, error: Dictionary) -> Dictionary:
 	return _content_parser_state.source_content_parser_mark_error_content_state(content, error)
 

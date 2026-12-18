@@ -351785,6 +351785,118 @@
         "test_reference_graph_and_actual_c08_mods_load_all"
       ],
       "runtime_proof": "/root/C08ModsLoadAllProof"
+    },
+    "source_mods_load_content_all_state_input.ordered_mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_content_all_state",
+      "godot_symbol": "source_mods_load_content_all_state_input.ordered_mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadContent()",
+      "java_expr": "        for(LoadedMod mod : orderedMods()){",
+      "rule": "orderedMods() descriptors {name, meta_name, has_main, hidden, main_throws, content_order, content_root_exists, folders}.",
+      "tests": [
+        "test_c08_mods_load_content_all_registration",
+        "test_all_c08_mods_load_content_all_input_evidence_is_exact",
+        "test_mods_load_content_all_state",
+        "test_reference_graph_and_actual_c08_mods_load_content_all"
+      ],
+      "runtime_proof": "/root/C08ModsLoadContentAllProof"
+    },
+    "source_mods_load_content_all_state_input.content_types": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_content_all_state",
+      "godot_symbol": "source_mods_load_content_all_state_input.content_types",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadContent()",
+      "java_expr": "                for(ContentType type : ContentType.all){",
+      "rule": "ContentType.all enum names in declaration order; folder is lowercased name plus s unless it already ends with s.",
+      "tests": [
+        "test_c08_mods_load_content_all_registration",
+        "test_all_c08_mods_load_content_all_input_evidence_is_exact",
+        "test_mods_load_content_all_state",
+        "test_reference_graph_and_actual_c08_mods_load_content_all"
+      ],
+      "runtime_proof": "/root/C08ModsLoadContentAllProof"
+    },
+    "source_mods_load_content_all_state_input.initial_last_added": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_content_all_state",
+      "godot_symbol": "source_mods_load_content_all_state_input.initial_last_added",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadContent()",
+      "java_expr": "            Content current = content.getLastAdded();",
+      "rule": "content.getLastAdded() identity descriptor before the parse loop, null when none.",
+      "tests": [
+        "test_c08_mods_load_content_all_registration",
+        "test_all_c08_mods_load_content_all_input_evidence_is_exact",
+        "test_mods_load_content_all_state",
+        "test_reference_graph_and_actual_c08_mods_load_content_all"
+      ],
+      "runtime_proof": "/root/C08ModsLoadContentAllProof"
+    },
+    "source_mods_load_content_all_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_content_all_state",
+      "godot_symbol": "source_mods_load_content_all_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadContent()",
+      "java_expr": "        //load class mod content first",
+      "rule": "Class-mod, scan, ordering, parse, log and event ops in Java evaluation order.",
+      "tests": [
+        "test_c08_mods_load_content_all_registration",
+        "test_all_c08_mods_load_content_all_input_evidence_is_exact",
+        "test_mods_load_content_all_state",
+        "test_reference_graph_and_actual_c08_mods_load_content_all"
+      ],
+      "runtime_proof": "/root/C08ModsLoadContentAllProof"
+    },
+    "source_mods_load_content_all_state_result.runs": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_content_all_state",
+      "godot_symbol": "source_mods_load_content_all_state_result.runs",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadContent()",
+      "java_expr": "        Seq<LoadRun> runs = new Seq<>();",
+      "rule": "Final LoadRun list as [mod name, type, file name], ordered content before per-mod sorted unordered.",
+      "tests": [
+        "test_c08_mods_load_content_all_registration",
+        "test_all_c08_mods_load_content_all_input_evidence_is_exact",
+        "test_mods_load_content_all_state",
+        "test_reference_graph_and_actual_c08_mods_load_content_all"
+      ],
+      "runtime_proof": "/root/C08ModsLoadContentAllProof"
+    },
+    "source_mods_load_content_all_state_result.thrown": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_content_all_state",
+      "godot_symbol": "source_mods_load_content_all_state_result.thrown",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadContent()",
+      "java_expr": "                mod.main.loadContent();",
+      "rule": "Uncaught main.loadContent() throw descriptor, null otherwise; aborts before setCurrentMod(null).",
+      "tests": [
+        "test_c08_mods_load_content_all_registration",
+        "test_all_c08_mods_load_content_all_input_evidence_is_exact",
+        "test_mods_load_content_all_state",
+        "test_reference_graph_and_actual_c08_mods_load_content_all"
+      ],
+      "runtime_proof": "/root/C08ModsLoadContentAllProof"
+    },
+    "source_mods_load_content_all_state_result.current_mod": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_content_all_state",
+      "godot_symbol": "source_mods_load_content_all_state_result.current_mod",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadContent()",
+      "java_expr": "        content.setCurrentMod(null);",
+      "rule": "Current mod name after the call, null on success, the throwing mod on abort.",
+      "tests": [
+        "test_c08_mods_load_content_all_registration",
+        "test_all_c08_mods_load_content_all_input_evidence_is_exact",
+        "test_mods_load_content_all_state",
+        "test_reference_graph_and_actual_c08_mods_load_content_all"
+      ],
+      "runtime_proof": "/root/C08ModsLoadContentAllProof"
     }
   },
   "version": 1
