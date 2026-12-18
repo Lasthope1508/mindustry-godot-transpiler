@@ -389922,6 +389922,534 @@
       },
       "runtime_proof": "/root/C08UnitTypeCellColorProof",
       "rule": "Source-backed UnitType.cellColor(Unit) state."
+    },
+    "source_bullets_load_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_bullets_load_state",
+      "source_slice": "N2843",
+      "keys": {
+        "throw_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Bullets.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Bullets.load() input throw_at.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_bullets_load_state"
+          ]
+        },
+        "error": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Bullets.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Bullets.load() input error.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_bullets_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BulletsLoadProof",
+      "rule": "Source-backed Bullets.load() state."
+    },
+    "source_bullets_load_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_bullets_load_state",
+      "source_slice": "N2843",
+      "keys": {
+        "assignments": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Bullets.java",
+          "java_expr": "        placeholder = new BasicBulletType(2.5f, 9, \"ohno\"){{",
+          "rule": "Source-backed Bullets.load() output assignments.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_bullets_load_state"
+          ]
+        },
+        "content_names": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Bullets.java",
+          "java_expr": "        placeholder = new BasicBulletType(2.5f, 9, \"ohno\"){{",
+          "rule": "Source-backed Bullets.load() output content_names.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_bullets_load_state"
+          ]
+        },
+        "types": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Bullets.java",
+          "java_expr": "        placeholder = new BasicBulletType(2.5f, 9, \"ohno\"){{",
+          "rule": "Source-backed Bullets.load() output types.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_bullets_load_state"
+          ]
+        },
+        "throws": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Bullets.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Bullets.load() output throws.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_bullets_load_state"
+          ]
+        },
+        "completed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Bullets.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Bullets.load() output completed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_bullets_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08BulletsLoadProof",
+      "rule": "Source-backed Bullets.load() state."
+    },
+    "source_items_load_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_items_load_state",
+      "source_slice": "N2843",
+      "keys": {
+        "throw_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Items.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Items.load() input throw_at.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_items_load_state"
+          ]
+        },
+        "error": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Items.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Items.load() input error.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_items_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemsLoadProof",
+      "rule": "Source-backed Items.load() state."
+    },
+    "source_items_load_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_items_load_state",
+      "source_slice": "N2843",
+      "keys": {
+        "assignments": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Items.java",
+          "java_expr": "        copper = new Item(\"copper\", Color.valueOf(\"d99d73\")){{",
+          "rule": "Source-backed Items.load() output assignments.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_items_load_state"
+          ]
+        },
+        "content_names": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Items.java",
+          "java_expr": "        copper = new Item(\"copper\", Color.valueOf(\"d99d73\")){{",
+          "rule": "Source-backed Items.load() output content_names.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_items_load_state"
+          ]
+        },
+        "serpulo_items": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Items.java",
+          "java_expr": "        serpuloItems.addAll(",
+          "rule": "Source-backed Items.load() output serpulo_items.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_items_load_state"
+          ]
+        },
+        "throws": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Items.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Items.load() output throws.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_items_load_state"
+          ]
+        },
+        "completed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Items.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Items.load() output completed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_items_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ItemsLoadProof",
+      "rule": "Source-backed Items.load() state."
+    },
+    "source_liquids_load_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquids_load_state",
+      "source_slice": "N2843",
+      "keys": {
+        "throw_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Liquids.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Liquids.load() input throw_at.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquids_load_state"
+          ]
+        },
+        "error": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Liquids.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Liquids.load() input error.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquids_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidsLoadProof",
+      "rule": "Source-backed Liquids.load() state."
+    },
+    "source_liquids_load_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_liquids_load_state",
+      "source_slice": "N2843",
+      "keys": {
+        "assignments": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Liquids.java",
+          "java_expr": "        water = new Liquid(\"water\", Color.valueOf(\"596ab8\")){{",
+          "rule": "Source-backed Liquids.load() output assignments.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquids_load_state"
+          ]
+        },
+        "content_names": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Liquids.java",
+          "java_expr": "        water = new Liquid(\"water\", Color.valueOf(\"596ab8\")){{",
+          "rule": "Source-backed Liquids.load() output content_names.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquids_load_state"
+          ]
+        },
+        "can_stay_on": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Liquids.java",
+          "java_expr": "            canStayOn.add(water);",
+          "rule": "Source-backed Liquids.load() output can_stay_on.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquids_load_state"
+          ]
+        },
+        "throws": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Liquids.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Liquids.load() output throws.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquids_load_state"
+          ]
+        },
+        "completed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Liquids.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Liquids.load() output completed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_liquids_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LiquidsLoadProof",
+      "rule": "Source-backed Liquids.load() state."
+    },
+    "source_weathers_load_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weathers_load_state",
+      "source_slice": "N2843",
+      "keys": {
+        "throw_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Weathers.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Weathers.load() input throw_at.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weathers_load_state"
+          ]
+        },
+        "error": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Weathers.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Weathers.load() input error.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weathers_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeathersLoadProof",
+      "rule": "Source-backed Weathers.load() state."
+    },
+    "source_weathers_load_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_weathers_load_state",
+      "source_slice": "N2843",
+      "keys": {
+        "assignments": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Weathers.java",
+          "java_expr": "        snow = new ParticleWeather(\"snowing\"){{",
+          "rule": "Source-backed Weathers.load() output assignments.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weathers_load_state"
+          ]
+        },
+        "content_names": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Weathers.java",
+          "java_expr": "        snow = new ParticleWeather(\"snowing\"){{",
+          "rule": "Source-backed Weathers.load() output content_names.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weathers_load_state"
+          ]
+        },
+        "overwrites": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Weathers.java",
+          "java_expr": "            noiseLayerSclM = 0.6f;",
+          "rule": "Source-backed Weathers.load() output overwrites.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weathers_load_state"
+          ]
+        },
+        "throws": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Weathers.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Weathers.load() output throws.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weathers_load_state"
+          ]
+        },
+        "completed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Weathers.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Weathers.load() output completed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_weathers_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WeathersLoadProof",
+      "rule": "Source-backed Weathers.load() state."
+    },
+    "source_status_effects_load_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effects_load_state",
+      "source_slice": "N2843",
+      "keys": {
+        "throw_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/StatusEffects.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed StatusEffects.load() input throw_at.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effects_load_state"
+          ]
+        },
+        "error": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/StatusEffects.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed StatusEffects.load() input error.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effects_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectsLoadProof",
+      "rule": "Source-backed StatusEffects.load() state."
+    },
+    "source_status_effects_load_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effects_load_state",
+      "source_slice": "N2843",
+      "keys": {
+        "assignments": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/StatusEffects.java",
+          "java_expr": "        none = new StatusEffect(\"none\");",
+          "rule": "Source-backed StatusEffects.load() output assignments.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effects_load_state"
+          ]
+        },
+        "content_names": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/StatusEffects.java",
+          "java_expr": "        none = new StatusEffect(\"none\");",
+          "rule": "Source-backed StatusEffects.load() output content_names.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effects_load_state"
+          ]
+        },
+        "init_pairs": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/StatusEffects.java",
+          "java_expr": "                opposite(wet, freezing);",
+          "rule": "Source-backed StatusEffects.load() output init_pairs.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effects_load_state"
+          ]
+        },
+        "throws": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/StatusEffects.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed StatusEffects.load() output throws.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effects_load_state"
+          ]
+        },
+        "completed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/StatusEffects.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed StatusEffects.load() output completed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effects_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectsLoadProof",
+      "rule": "Source-backed StatusEffects.load() state."
+    },
+    "source_planets_load_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planets_load_state",
+      "source_slice": "N2843",
+      "keys": {
+        "throw_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Planets.load() input throw_at.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planets_load_state"
+          ]
+        },
+        "error": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Planets.load() input error.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planets_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetsLoadProof",
+      "rule": "Source-backed Planets.load() state."
+    },
+    "source_planets_load_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planets_load_state",
+      "source_slice": "N2843",
+      "keys": {
+        "assignments": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "        sun = new Planet(\"sun\", null, 4f){{",
+          "rule": "Source-backed Planets.load() output assignments.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planets_load_state"
+          ]
+        },
+        "content_names": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "        sun = new Planet(\"sun\", null, 4f){{",
+          "rule": "Source-backed Planets.load() output content_names.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planets_load_state"
+          ]
+        },
+        "parents": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "        sun = new Planet(\"sun\", null, 4f){{",
+          "rule": "Source-backed Planets.load() output parents.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planets_load_state"
+          ]
+        },
+        "throws": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Planets.load() output throws.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planets_load_state"
+          ]
+        },
+        "completed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/Planets.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed Planets.load() output completed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planets_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetsLoadProof",
+      "rule": "Source-backed Planets.load() state."
     }
   },
   "version": 1

@@ -154763,6 +154763,210 @@
       "runtime_proof": "/root/C08DataImagePackerPrintStatsProof; /root/C08TextureHolderReadProof; /root/C08UnitTypeCellColorProof",
       "rule": "Source-backed N2842 bundled descriptor state.",
       "return_type": "Dictionary"
+    },
+    "SourceContentRegistryRuntimeState.source_bullets_load_state": {
+      "status": "active",
+      "source_slice": "N2843",
+      "java_source": "core/src/mindustry/content/Bullets.java",
+      "source_method": "Bullets.load()",
+      "params": [
+        {
+          "name": "throw_at",
+          "type": "int",
+          "schema": "source_bullets_load_state_input.throw_at"
+        },
+        {
+          "name": "error",
+          "type": "Object",
+          "schema": "source_bullets_load_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "assignments",
+        "content_names",
+        "types",
+        "throws",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_bullets_load_registration",
+        "test_all_c08_bullets_load_input_evidence_is_exact",
+        "test_bullets_load_state",
+        "test_reference_graph_and_actual_c08_bullets_load"
+      ],
+      "runtime_proof": "/root/C08BulletsLoadProof",
+      "rule": "Source-backed Bullets.load() state."
+    },
+    "SourceContentRegistryRuntimeState.source_items_load_state": {
+      "status": "active",
+      "source_slice": "N2843",
+      "java_source": "core/src/mindustry/content/Items.java",
+      "source_method": "Items.load()",
+      "params": [
+        {
+          "name": "throw_at",
+          "type": "int",
+          "schema": "source_items_load_state_input.throw_at"
+        },
+        {
+          "name": "error",
+          "type": "Object",
+          "schema": "source_items_load_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "assignments",
+        "content_names",
+        "serpulo_items",
+        "throws",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_items_load_registration",
+        "test_all_c08_items_load_input_evidence_is_exact",
+        "test_items_load_state",
+        "test_reference_graph_and_actual_c08_items_load"
+      ],
+      "runtime_proof": "/root/C08ItemsLoadProof",
+      "rule": "Source-backed Items.load() state."
+    },
+    "SourceContentRegistryRuntimeState.source_liquids_load_state": {
+      "status": "active",
+      "source_slice": "N2843",
+      "java_source": "core/src/mindustry/content/Liquids.java",
+      "source_method": "Liquids.load()",
+      "params": [
+        {
+          "name": "throw_at",
+          "type": "int",
+          "schema": "source_liquids_load_state_input.throw_at"
+        },
+        {
+          "name": "error",
+          "type": "Object",
+          "schema": "source_liquids_load_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "assignments",
+        "content_names",
+        "can_stay_on",
+        "throws",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_liquids_load_registration",
+        "test_all_c08_liquids_load_input_evidence_is_exact",
+        "test_liquids_load_state",
+        "test_reference_graph_and_actual_c08_liquids_load"
+      ],
+      "runtime_proof": "/root/C08LiquidsLoadProof",
+      "rule": "Source-backed Liquids.load() state."
+    },
+    "SourceContentRegistryRuntimeState.source_weathers_load_state": {
+      "status": "active",
+      "source_slice": "N2843",
+      "java_source": "core/src/mindustry/content/Weathers.java",
+      "source_method": "Weathers.load()",
+      "params": [
+        {
+          "name": "throw_at",
+          "type": "int",
+          "schema": "source_weathers_load_state_input.throw_at"
+        },
+        {
+          "name": "error",
+          "type": "Object",
+          "schema": "source_weathers_load_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "assignments",
+        "content_names",
+        "overwrites",
+        "throws",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_weathers_load_registration",
+        "test_all_c08_weathers_load_input_evidence_is_exact",
+        "test_weathers_load_state",
+        "test_reference_graph_and_actual_c08_weathers_load"
+      ],
+      "runtime_proof": "/root/C08WeathersLoadProof",
+      "rule": "Source-backed Weathers.load() state."
+    },
+    "SourceContentRegistryRuntimeState.source_status_effects_load_state": {
+      "status": "active",
+      "source_slice": "N2843",
+      "java_source": "core/src/mindustry/content/StatusEffects.java",
+      "source_method": "StatusEffects.load()",
+      "params": [
+        {
+          "name": "throw_at",
+          "type": "int",
+          "schema": "source_status_effects_load_state_input.throw_at"
+        },
+        {
+          "name": "error",
+          "type": "Object",
+          "schema": "source_status_effects_load_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "assignments",
+        "content_names",
+        "init_pairs",
+        "throws",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_status_effects_load_registration",
+        "test_all_c08_status_effects_load_input_evidence_is_exact",
+        "test_status_effects_load_state",
+        "test_reference_graph_and_actual_c08_status_effects_load"
+      ],
+      "runtime_proof": "/root/C08StatusEffectsLoadProof",
+      "rule": "Source-backed StatusEffects.load() state."
+    },
+    "SourceContentRegistryRuntimeState.source_planets_load_state": {
+      "status": "active",
+      "source_slice": "N2843",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "source_method": "Planets.load()",
+      "params": [
+        {
+          "name": "throw_at",
+          "type": "int",
+          "schema": "source_planets_load_state_input.throw_at"
+        },
+        {
+          "name": "error",
+          "type": "Object",
+          "schema": "source_planets_load_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "assignments",
+        "content_names",
+        "parents",
+        "throws",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_planets_load_registration",
+        "test_all_c08_planets_load_input_evidence_is_exact",
+        "test_planets_load_state",
+        "test_reference_graph_and_actual_c08_planets_load"
+      ],
+      "runtime_proof": "/root/C08PlanetsLoadProof",
+      "rule": "Source-backed Planets.load() state."
     }
   },
   "policy": {

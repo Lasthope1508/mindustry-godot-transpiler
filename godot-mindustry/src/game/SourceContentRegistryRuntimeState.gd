@@ -6228,3 +6228,104 @@ static func load_selected_generated_scripts(game: Object) -> void:
 		push_error("Generated class script failed to load: " + str(java_name))
 	for java_name in selected_state.get("instance_failures", []):
 		push_error("Generated class script failed to instantiate: " + str(java_name))
+
+# Bullets.load() (content/Bullets.java:15-52, N2843): assign-list
+# descriptor in exact Java order; a throw at one leg skips
+# every later leg, completed counts legs before it. Lambda
+# bodies are descriptor results only, never ported.
+static func source_bullets_load_state(throw_at: int, error: Variant) -> Dictionary:
+	var assignments: Array = ["placeholder", "damageLightning", "damageLightningGround", "damageLightningAir", "fireball", "spaceLiquid"]
+	var content_names: Array = ["ohno", null, null, null, null, null]
+	var done: Array = []
+	var done_names: Array = []
+	for i in range(assignments.size()):
+		done.append(assignments[i])
+		done_names.append(content_names[i])
+		if i == throw_at:
+			return {"assignments": done, "content_names": done_names, "types": [], "throws": true, "error": error, "completed": i}
+	return {"assignments": done, "content_names": done_names, "types": ["BasicBulletType", "BulletType", "copy:damageLightning", "copy:damageLightning", "FireBulletType", "SpaceLiquidBulletType"], "throws": false, "error": null, "completed": assignments.size()}
+
+
+# Items.load() (content/Items.java:15-150, N2843): assign-list
+# descriptor in exact Java order; a throw at one leg skips
+# every later leg, completed counts legs before it. Lambda
+# bodies are descriptor results only, never ported.
+static func source_items_load_state(throw_at: int, error: Variant) -> Dictionary:
+	var assignments: Array = ["copper", "lead", "metaglass", "graphite", "sand", "coal", "titanium", "thorium", "scrap", "silicon", "plastanium", "phaseFabric", "surgeAlloy", "sporePod", "blastCompound", "pyratite", "beryllium", "tungsten", "oxide", "carbide", "fissileMatter", "dormantCyst"]
+	var content_names: Array = ["copper", "lead", "metaglass", "graphite", "sand", "coal", "titanium", "thorium", "scrap", "silicon", "plastanium", "phase-fabric", "surge-alloy", "spore-pod", "blast-compound", "pyratite", "beryllium", "tungsten", "oxide", "carbide", "fissile-matter", "dormant-cyst"]
+	var done: Array = []
+	var done_names: Array = []
+	for i in range(assignments.size()):
+		done.append(assignments[i])
+		done_names.append(content_names[i])
+		if i == throw_at:
+			return {"assignments": done, "content_names": done_names, "serpulo_items": [], "throws": true, "error": error, "completed": i}
+	return {"assignments": done, "content_names": done_names, "serpulo_items": ["scrap", "copper", "lead", "graphite", "coal", "titanium", "thorium", "silicon", "plastanium", "phaseFabric", "surgeAlloy", "sporePod", "sand", "blastCompound", "pyratite", "metaglass"], "throws": false, "error": null, "completed": assignments.size()}
+
+
+# Liquids.load() (content/Liquids.java:11-96, N2843): assign-list
+# descriptor in exact Java order; a throw at one leg skips
+# every later leg, completed counts legs before it. Lambda
+# bodies are descriptor results only, never ported.
+static func source_liquids_load_state(throw_at: int, error: Variant) -> Dictionary:
+	var assignments: Array = ["water", "slag", "oil", "cryofluid", "neoplasm", "arkycite", "gallium", "ozone", "hydrogen", "nitrogen", "cyanogen"]
+	var content_names: Array = ["water", "slag", "oil", "cryofluid", "neoplasm", "arkycite", "gallium", "ozone", "hydrogen", "nitrogen", "cyanogen"]
+	var done: Array = []
+	var done_names: Array = []
+	for i in range(assignments.size()):
+		done.append(assignments[i])
+		done_names.append(content_names[i])
+		if i == throw_at:
+			return {"assignments": done, "content_names": done_names, "can_stay_on": {}, "throws": true, "error": error, "completed": i}
+	return {"assignments": done, "content_names": done_names, "can_stay_on": {"oil": ["water"], "neoplasm": ["water", "oil", "cryofluid", "arkycite"]}, "throws": false, "error": null, "completed": assignments.size()}
+
+
+# Weathers.load() (content/Weathers.java:19-118, N2843): assign-list
+# descriptor in exact Java order; a throw at one leg skips
+# every later leg, completed counts legs before it. Lambda
+# bodies are descriptor results only, never ported.
+static func source_weathers_load_state(throw_at: int, error: Variant) -> Dictionary:
+	var assignments: Array = ["snow", "rain", "sandstorm", "sporestorm", "fog", "suspendParticles"]
+	var content_names: Array = ["snowing", "rain", "sandstorm", "sporestorm", "fog", "suspend-particles"]
+	var done: Array = []
+	var done_names: Array = []
+	for i in range(assignments.size()):
+		done.append(assignments[i])
+		done_names.append(content_names[i])
+		if i == throw_at:
+			return {"assignments": done, "content_names": done_names, "overwrites": [], "throws": true, "error": error, "completed": i}
+	return {"assignments": done, "content_names": done_names, "overwrites": [["fog", "noiseLayerSclM", 0.8, 0.6]], "throws": false, "error": null, "completed": assignments.size()}
+
+
+# StatusEffects.load() (content/StatusEffects.java:16-220, N2843): assign-list
+# descriptor in exact Java order; a throw at one leg skips
+# every later leg, completed counts legs before it. Lambda
+# bodies are descriptor results only, never ported.
+static func source_status_effects_load_state(throw_at: int, error: Variant) -> Dictionary:
+	var assignments: Array = ["none", "burning", "freezing", "unmoving", "slow", "fast", "wet", "muddy", "melting", "sapped", "electrified", "sporeSlowed", "tarred", "overdrive", "overclock", "shielded", "boss", "shocked", "blasted", "corroded", "disarmed", "invincible", "dynamic"]
+	var content_names: Array = ["none", "burning", "freezing", "unmoving", "slow", "fast", "wet", "muddy", "melting", "sapped", "electrified", "spore-slowed", "tarred", "overdrive", "overclock", "shielded", "boss", "shocked", "blasted", "corroded", "disarmed", "invincible", "dynamic"]
+	var done: Array = []
+	var done_names: Array = []
+	for i in range(assignments.size()):
+		done.append(assignments[i])
+		done_names.append(content_names[i])
+		if i == throw_at:
+			return {"assignments": done, "content_names": done_names, "init_pairs": [], "throws": true, "error": error, "completed": i}
+	return {"assignments": done, "content_names": done_names, "init_pairs": [["burning", "opposite", ["wet", "freezing"]], ["burning", "affinity", ["tarred"]], ["freezing", "opposite", ["melting", "burning"]], ["freezing", "affinity", ["blasted"]], ["slow", "opposite", ["fast"]], ["fast", "opposite", ["slow"]], ["wet", "affinity", ["shocked"]], ["wet", "opposite", ["burning", "melting"]], ["melting", "opposite", ["wet", "freezing"]], ["melting", "affinity", ["tarred"]], ["tarred", "affinity", ["melting", "burning"]]], "throws": false, "error": null, "completed": assignments.size()}
+
+
+# Planets.load() (content/Planets.java:28-170, N2843): assign-list
+# descriptor in exact Java order; a throw at one leg skips
+# every later leg, completed counts legs before it. Lambda
+# bodies are descriptor results only, never ported.
+static func source_planets_load_state(throw_at: int, error: Variant) -> Dictionary:
+	var assignments: Array = ["sun", "erekir", "gier", "notva", "tantros", "serpulo", "verilus"]
+	var content_names: Array = ["sun", "erekir", "gier", "notva", "tantros", "serpulo", "verilus"]
+	var done: Array = []
+	var done_names: Array = []
+	for i in range(assignments.size()):
+		done.append(assignments[i])
+		done_names.append(content_names[i])
+		if i == throw_at:
+			return {"assignments": done, "content_names": done_names, "parents": [], "throws": true, "error": error, "completed": i}
+	return {"assignments": done, "content_names": done_names, "parents": [null, "sun", "erekir", "sun", "sun", "sun", "sun"], "throws": false, "error": null, "completed": assignments.size()}

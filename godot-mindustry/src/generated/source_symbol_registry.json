@@ -346345,6 +346345,678 @@
         "test_reference_graph_and_actual_c08_unit_type_cell_color"
       ],
       "runtime_proof": "/root/C08UnitTypeCellColorProof"
+    },
+    "source_bullets_load_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_bullets_load_state",
+      "godot_symbol": "source_bullets_load_state_input.throw_at",
+      "java_source": "core/src/mindustry/content/Bullets.java",
+      "java_method": "Bullets.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Bullets.load() input throw_at.",
+      "tests": [
+        "test_c08_bullets_load_registration",
+        "test_all_c08_bullets_load_input_evidence_is_exact",
+        "test_bullets_load_state",
+        "test_reference_graph_and_actual_c08_bullets_load"
+      ],
+      "runtime_proof": "/root/C08BulletsLoadProof"
+    },
+    "source_bullets_load_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_bullets_load_state",
+      "godot_symbol": "source_bullets_load_state_input.error",
+      "java_source": "core/src/mindustry/content/Bullets.java",
+      "java_method": "Bullets.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Bullets.load() input error.",
+      "tests": [
+        "test_c08_bullets_load_registration",
+        "test_all_c08_bullets_load_input_evidence_is_exact",
+        "test_bullets_load_state",
+        "test_reference_graph_and_actual_c08_bullets_load"
+      ],
+      "runtime_proof": "/root/C08BulletsLoadProof"
+    },
+    "source_bullets_load_state_result.assignments": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_bullets_load_state",
+      "godot_symbol": "source_bullets_load_state_result.assignments",
+      "java_source": "core/src/mindustry/content/Bullets.java",
+      "java_method": "Bullets.load()",
+      "java_expr": "        placeholder = new BasicBulletType(2.5f, 9, \"ohno\"){{",
+      "rule": "Source-backed Bullets.load() output assignments.",
+      "tests": [
+        "test_c08_bullets_load_registration",
+        "test_all_c08_bullets_load_input_evidence_is_exact",
+        "test_bullets_load_state",
+        "test_reference_graph_and_actual_c08_bullets_load"
+      ],
+      "runtime_proof": "/root/C08BulletsLoadProof"
+    },
+    "source_bullets_load_state_result.content_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_bullets_load_state",
+      "godot_symbol": "source_bullets_load_state_result.content_names",
+      "java_source": "core/src/mindustry/content/Bullets.java",
+      "java_method": "Bullets.load()",
+      "java_expr": "        placeholder = new BasicBulletType(2.5f, 9, \"ohno\"){{",
+      "rule": "Source-backed Bullets.load() output content_names.",
+      "tests": [
+        "test_c08_bullets_load_registration",
+        "test_all_c08_bullets_load_input_evidence_is_exact",
+        "test_bullets_load_state",
+        "test_reference_graph_and_actual_c08_bullets_load"
+      ],
+      "runtime_proof": "/root/C08BulletsLoadProof"
+    },
+    "source_bullets_load_state_result.types": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_bullets_load_state",
+      "godot_symbol": "source_bullets_load_state_result.types",
+      "java_source": "core/src/mindustry/content/Bullets.java",
+      "java_method": "Bullets.load()",
+      "java_expr": "        placeholder = new BasicBulletType(2.5f, 9, \"ohno\"){{",
+      "rule": "Source-backed Bullets.load() output types.",
+      "tests": [
+        "test_c08_bullets_load_registration",
+        "test_all_c08_bullets_load_input_evidence_is_exact",
+        "test_bullets_load_state",
+        "test_reference_graph_and_actual_c08_bullets_load"
+      ],
+      "runtime_proof": "/root/C08BulletsLoadProof"
+    },
+    "source_bullets_load_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_bullets_load_state",
+      "godot_symbol": "source_bullets_load_state_result.throws",
+      "java_source": "core/src/mindustry/content/Bullets.java",
+      "java_method": "Bullets.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Bullets.load() output throws.",
+      "tests": [
+        "test_c08_bullets_load_registration",
+        "test_all_c08_bullets_load_input_evidence_is_exact",
+        "test_bullets_load_state",
+        "test_reference_graph_and_actual_c08_bullets_load"
+      ],
+      "runtime_proof": "/root/C08BulletsLoadProof"
+    },
+    "source_bullets_load_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_bullets_load_state",
+      "godot_symbol": "source_bullets_load_state_result.completed",
+      "java_source": "core/src/mindustry/content/Bullets.java",
+      "java_method": "Bullets.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Bullets.load() output completed.",
+      "tests": [
+        "test_c08_bullets_load_registration",
+        "test_all_c08_bullets_load_input_evidence_is_exact",
+        "test_bullets_load_state",
+        "test_reference_graph_and_actual_c08_bullets_load"
+      ],
+      "runtime_proof": "/root/C08BulletsLoadProof"
+    },
+    "source_items_load_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_items_load_state",
+      "godot_symbol": "source_items_load_state_input.throw_at",
+      "java_source": "core/src/mindustry/content/Items.java",
+      "java_method": "Items.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Items.load() input throw_at.",
+      "tests": [
+        "test_c08_items_load_registration",
+        "test_all_c08_items_load_input_evidence_is_exact",
+        "test_items_load_state",
+        "test_reference_graph_and_actual_c08_items_load"
+      ],
+      "runtime_proof": "/root/C08ItemsLoadProof"
+    },
+    "source_items_load_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_items_load_state",
+      "godot_symbol": "source_items_load_state_input.error",
+      "java_source": "core/src/mindustry/content/Items.java",
+      "java_method": "Items.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Items.load() input error.",
+      "tests": [
+        "test_c08_items_load_registration",
+        "test_all_c08_items_load_input_evidence_is_exact",
+        "test_items_load_state",
+        "test_reference_graph_and_actual_c08_items_load"
+      ],
+      "runtime_proof": "/root/C08ItemsLoadProof"
+    },
+    "source_items_load_state_result.assignments": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_items_load_state",
+      "godot_symbol": "source_items_load_state_result.assignments",
+      "java_source": "core/src/mindustry/content/Items.java",
+      "java_method": "Items.load()",
+      "java_expr": "        copper = new Item(\"copper\", Color.valueOf(\"d99d73\")){{",
+      "rule": "Source-backed Items.load() output assignments.",
+      "tests": [
+        "test_c08_items_load_registration",
+        "test_all_c08_items_load_input_evidence_is_exact",
+        "test_items_load_state",
+        "test_reference_graph_and_actual_c08_items_load"
+      ],
+      "runtime_proof": "/root/C08ItemsLoadProof"
+    },
+    "source_items_load_state_result.content_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_items_load_state",
+      "godot_symbol": "source_items_load_state_result.content_names",
+      "java_source": "core/src/mindustry/content/Items.java",
+      "java_method": "Items.load()",
+      "java_expr": "        copper = new Item(\"copper\", Color.valueOf(\"d99d73\")){{",
+      "rule": "Source-backed Items.load() output content_names.",
+      "tests": [
+        "test_c08_items_load_registration",
+        "test_all_c08_items_load_input_evidence_is_exact",
+        "test_items_load_state",
+        "test_reference_graph_and_actual_c08_items_load"
+      ],
+      "runtime_proof": "/root/C08ItemsLoadProof"
+    },
+    "source_items_load_state_result.serpulo_items": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_items_load_state",
+      "godot_symbol": "source_items_load_state_result.serpulo_items",
+      "java_source": "core/src/mindustry/content/Items.java",
+      "java_method": "Items.load()",
+      "java_expr": "        serpuloItems.addAll(",
+      "rule": "Source-backed Items.load() output serpulo_items.",
+      "tests": [
+        "test_c08_items_load_registration",
+        "test_all_c08_items_load_input_evidence_is_exact",
+        "test_items_load_state",
+        "test_reference_graph_and_actual_c08_items_load"
+      ],
+      "runtime_proof": "/root/C08ItemsLoadProof"
+    },
+    "source_items_load_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_items_load_state",
+      "godot_symbol": "source_items_load_state_result.throws",
+      "java_source": "core/src/mindustry/content/Items.java",
+      "java_method": "Items.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Items.load() output throws.",
+      "tests": [
+        "test_c08_items_load_registration",
+        "test_all_c08_items_load_input_evidence_is_exact",
+        "test_items_load_state",
+        "test_reference_graph_and_actual_c08_items_load"
+      ],
+      "runtime_proof": "/root/C08ItemsLoadProof"
+    },
+    "source_items_load_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_items_load_state",
+      "godot_symbol": "source_items_load_state_result.completed",
+      "java_source": "core/src/mindustry/content/Items.java",
+      "java_method": "Items.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Items.load() output completed.",
+      "tests": [
+        "test_c08_items_load_registration",
+        "test_all_c08_items_load_input_evidence_is_exact",
+        "test_items_load_state",
+        "test_reference_graph_and_actual_c08_items_load"
+      ],
+      "runtime_proof": "/root/C08ItemsLoadProof"
+    },
+    "source_liquids_load_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquids_load_state",
+      "godot_symbol": "source_liquids_load_state_input.throw_at",
+      "java_source": "core/src/mindustry/content/Liquids.java",
+      "java_method": "Liquids.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Liquids.load() input throw_at.",
+      "tests": [
+        "test_c08_liquids_load_registration",
+        "test_all_c08_liquids_load_input_evidence_is_exact",
+        "test_liquids_load_state",
+        "test_reference_graph_and_actual_c08_liquids_load"
+      ],
+      "runtime_proof": "/root/C08LiquidsLoadProof"
+    },
+    "source_liquids_load_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquids_load_state",
+      "godot_symbol": "source_liquids_load_state_input.error",
+      "java_source": "core/src/mindustry/content/Liquids.java",
+      "java_method": "Liquids.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Liquids.load() input error.",
+      "tests": [
+        "test_c08_liquids_load_registration",
+        "test_all_c08_liquids_load_input_evidence_is_exact",
+        "test_liquids_load_state",
+        "test_reference_graph_and_actual_c08_liquids_load"
+      ],
+      "runtime_proof": "/root/C08LiquidsLoadProof"
+    },
+    "source_liquids_load_state_result.assignments": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquids_load_state",
+      "godot_symbol": "source_liquids_load_state_result.assignments",
+      "java_source": "core/src/mindustry/content/Liquids.java",
+      "java_method": "Liquids.load()",
+      "java_expr": "        water = new Liquid(\"water\", Color.valueOf(\"596ab8\")){{",
+      "rule": "Source-backed Liquids.load() output assignments.",
+      "tests": [
+        "test_c08_liquids_load_registration",
+        "test_all_c08_liquids_load_input_evidence_is_exact",
+        "test_liquids_load_state",
+        "test_reference_graph_and_actual_c08_liquids_load"
+      ],
+      "runtime_proof": "/root/C08LiquidsLoadProof"
+    },
+    "source_liquids_load_state_result.content_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquids_load_state",
+      "godot_symbol": "source_liquids_load_state_result.content_names",
+      "java_source": "core/src/mindustry/content/Liquids.java",
+      "java_method": "Liquids.load()",
+      "java_expr": "        water = new Liquid(\"water\", Color.valueOf(\"596ab8\")){{",
+      "rule": "Source-backed Liquids.load() output content_names.",
+      "tests": [
+        "test_c08_liquids_load_registration",
+        "test_all_c08_liquids_load_input_evidence_is_exact",
+        "test_liquids_load_state",
+        "test_reference_graph_and_actual_c08_liquids_load"
+      ],
+      "runtime_proof": "/root/C08LiquidsLoadProof"
+    },
+    "source_liquids_load_state_result.can_stay_on": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquids_load_state",
+      "godot_symbol": "source_liquids_load_state_result.can_stay_on",
+      "java_source": "core/src/mindustry/content/Liquids.java",
+      "java_method": "Liquids.load()",
+      "java_expr": "            canStayOn.add(water);",
+      "rule": "Source-backed Liquids.load() output can_stay_on.",
+      "tests": [
+        "test_c08_liquids_load_registration",
+        "test_all_c08_liquids_load_input_evidence_is_exact",
+        "test_liquids_load_state",
+        "test_reference_graph_and_actual_c08_liquids_load"
+      ],
+      "runtime_proof": "/root/C08LiquidsLoadProof"
+    },
+    "source_liquids_load_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquids_load_state",
+      "godot_symbol": "source_liquids_load_state_result.throws",
+      "java_source": "core/src/mindustry/content/Liquids.java",
+      "java_method": "Liquids.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Liquids.load() output throws.",
+      "tests": [
+        "test_c08_liquids_load_registration",
+        "test_all_c08_liquids_load_input_evidence_is_exact",
+        "test_liquids_load_state",
+        "test_reference_graph_and_actual_c08_liquids_load"
+      ],
+      "runtime_proof": "/root/C08LiquidsLoadProof"
+    },
+    "source_liquids_load_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_liquids_load_state",
+      "godot_symbol": "source_liquids_load_state_result.completed",
+      "java_source": "core/src/mindustry/content/Liquids.java",
+      "java_method": "Liquids.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Liquids.load() output completed.",
+      "tests": [
+        "test_c08_liquids_load_registration",
+        "test_all_c08_liquids_load_input_evidence_is_exact",
+        "test_liquids_load_state",
+        "test_reference_graph_and_actual_c08_liquids_load"
+      ],
+      "runtime_proof": "/root/C08LiquidsLoadProof"
+    },
+    "source_weathers_load_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weathers_load_state",
+      "godot_symbol": "source_weathers_load_state_input.throw_at",
+      "java_source": "core/src/mindustry/content/Weathers.java",
+      "java_method": "Weathers.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Weathers.load() input throw_at.",
+      "tests": [
+        "test_c08_weathers_load_registration",
+        "test_all_c08_weathers_load_input_evidence_is_exact",
+        "test_weathers_load_state",
+        "test_reference_graph_and_actual_c08_weathers_load"
+      ],
+      "runtime_proof": "/root/C08WeathersLoadProof"
+    },
+    "source_weathers_load_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weathers_load_state",
+      "godot_symbol": "source_weathers_load_state_input.error",
+      "java_source": "core/src/mindustry/content/Weathers.java",
+      "java_method": "Weathers.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Weathers.load() input error.",
+      "tests": [
+        "test_c08_weathers_load_registration",
+        "test_all_c08_weathers_load_input_evidence_is_exact",
+        "test_weathers_load_state",
+        "test_reference_graph_and_actual_c08_weathers_load"
+      ],
+      "runtime_proof": "/root/C08WeathersLoadProof"
+    },
+    "source_weathers_load_state_result.assignments": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weathers_load_state",
+      "godot_symbol": "source_weathers_load_state_result.assignments",
+      "java_source": "core/src/mindustry/content/Weathers.java",
+      "java_method": "Weathers.load()",
+      "java_expr": "        snow = new ParticleWeather(\"snowing\"){{",
+      "rule": "Source-backed Weathers.load() output assignments.",
+      "tests": [
+        "test_c08_weathers_load_registration",
+        "test_all_c08_weathers_load_input_evidence_is_exact",
+        "test_weathers_load_state",
+        "test_reference_graph_and_actual_c08_weathers_load"
+      ],
+      "runtime_proof": "/root/C08WeathersLoadProof"
+    },
+    "source_weathers_load_state_result.content_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weathers_load_state",
+      "godot_symbol": "source_weathers_load_state_result.content_names",
+      "java_source": "core/src/mindustry/content/Weathers.java",
+      "java_method": "Weathers.load()",
+      "java_expr": "        snow = new ParticleWeather(\"snowing\"){{",
+      "rule": "Source-backed Weathers.load() output content_names.",
+      "tests": [
+        "test_c08_weathers_load_registration",
+        "test_all_c08_weathers_load_input_evidence_is_exact",
+        "test_weathers_load_state",
+        "test_reference_graph_and_actual_c08_weathers_load"
+      ],
+      "runtime_proof": "/root/C08WeathersLoadProof"
+    },
+    "source_weathers_load_state_result.overwrites": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weathers_load_state",
+      "godot_symbol": "source_weathers_load_state_result.overwrites",
+      "java_source": "core/src/mindustry/content/Weathers.java",
+      "java_method": "Weathers.load()",
+      "java_expr": "            noiseLayerSclM = 0.6f;",
+      "rule": "Source-backed Weathers.load() output overwrites.",
+      "tests": [
+        "test_c08_weathers_load_registration",
+        "test_all_c08_weathers_load_input_evidence_is_exact",
+        "test_weathers_load_state",
+        "test_reference_graph_and_actual_c08_weathers_load"
+      ],
+      "runtime_proof": "/root/C08WeathersLoadProof"
+    },
+    "source_weathers_load_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weathers_load_state",
+      "godot_symbol": "source_weathers_load_state_result.throws",
+      "java_source": "core/src/mindustry/content/Weathers.java",
+      "java_method": "Weathers.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Weathers.load() output throws.",
+      "tests": [
+        "test_c08_weathers_load_registration",
+        "test_all_c08_weathers_load_input_evidence_is_exact",
+        "test_weathers_load_state",
+        "test_reference_graph_and_actual_c08_weathers_load"
+      ],
+      "runtime_proof": "/root/C08WeathersLoadProof"
+    },
+    "source_weathers_load_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_weathers_load_state",
+      "godot_symbol": "source_weathers_load_state_result.completed",
+      "java_source": "core/src/mindustry/content/Weathers.java",
+      "java_method": "Weathers.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Weathers.load() output completed.",
+      "tests": [
+        "test_c08_weathers_load_registration",
+        "test_all_c08_weathers_load_input_evidence_is_exact",
+        "test_weathers_load_state",
+        "test_reference_graph_and_actual_c08_weathers_load"
+      ],
+      "runtime_proof": "/root/C08WeathersLoadProof"
+    },
+    "source_status_effects_load_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effects_load_state",
+      "godot_symbol": "source_status_effects_load_state_input.throw_at",
+      "java_source": "core/src/mindustry/content/StatusEffects.java",
+      "java_method": "StatusEffects.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed StatusEffects.load() input throw_at.",
+      "tests": [
+        "test_c08_status_effects_load_registration",
+        "test_all_c08_status_effects_load_input_evidence_is_exact",
+        "test_status_effects_load_state",
+        "test_reference_graph_and_actual_c08_status_effects_load"
+      ],
+      "runtime_proof": "/root/C08StatusEffectsLoadProof"
+    },
+    "source_status_effects_load_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effects_load_state",
+      "godot_symbol": "source_status_effects_load_state_input.error",
+      "java_source": "core/src/mindustry/content/StatusEffects.java",
+      "java_method": "StatusEffects.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed StatusEffects.load() input error.",
+      "tests": [
+        "test_c08_status_effects_load_registration",
+        "test_all_c08_status_effects_load_input_evidence_is_exact",
+        "test_status_effects_load_state",
+        "test_reference_graph_and_actual_c08_status_effects_load"
+      ],
+      "runtime_proof": "/root/C08StatusEffectsLoadProof"
+    },
+    "source_status_effects_load_state_result.assignments": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effects_load_state",
+      "godot_symbol": "source_status_effects_load_state_result.assignments",
+      "java_source": "core/src/mindustry/content/StatusEffects.java",
+      "java_method": "StatusEffects.load()",
+      "java_expr": "        none = new StatusEffect(\"none\");",
+      "rule": "Source-backed StatusEffects.load() output assignments.",
+      "tests": [
+        "test_c08_status_effects_load_registration",
+        "test_all_c08_status_effects_load_input_evidence_is_exact",
+        "test_status_effects_load_state",
+        "test_reference_graph_and_actual_c08_status_effects_load"
+      ],
+      "runtime_proof": "/root/C08StatusEffectsLoadProof"
+    },
+    "source_status_effects_load_state_result.content_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effects_load_state",
+      "godot_symbol": "source_status_effects_load_state_result.content_names",
+      "java_source": "core/src/mindustry/content/StatusEffects.java",
+      "java_method": "StatusEffects.load()",
+      "java_expr": "        none = new StatusEffect(\"none\");",
+      "rule": "Source-backed StatusEffects.load() output content_names.",
+      "tests": [
+        "test_c08_status_effects_load_registration",
+        "test_all_c08_status_effects_load_input_evidence_is_exact",
+        "test_status_effects_load_state",
+        "test_reference_graph_and_actual_c08_status_effects_load"
+      ],
+      "runtime_proof": "/root/C08StatusEffectsLoadProof"
+    },
+    "source_status_effects_load_state_result.init_pairs": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effects_load_state",
+      "godot_symbol": "source_status_effects_load_state_result.init_pairs",
+      "java_source": "core/src/mindustry/content/StatusEffects.java",
+      "java_method": "StatusEffects.load()",
+      "java_expr": "                opposite(wet, freezing);",
+      "rule": "Source-backed StatusEffects.load() output init_pairs.",
+      "tests": [
+        "test_c08_status_effects_load_registration",
+        "test_all_c08_status_effects_load_input_evidence_is_exact",
+        "test_status_effects_load_state",
+        "test_reference_graph_and_actual_c08_status_effects_load"
+      ],
+      "runtime_proof": "/root/C08StatusEffectsLoadProof"
+    },
+    "source_status_effects_load_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effects_load_state",
+      "godot_symbol": "source_status_effects_load_state_result.throws",
+      "java_source": "core/src/mindustry/content/StatusEffects.java",
+      "java_method": "StatusEffects.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed StatusEffects.load() output throws.",
+      "tests": [
+        "test_c08_status_effects_load_registration",
+        "test_all_c08_status_effects_load_input_evidence_is_exact",
+        "test_status_effects_load_state",
+        "test_reference_graph_and_actual_c08_status_effects_load"
+      ],
+      "runtime_proof": "/root/C08StatusEffectsLoadProof"
+    },
+    "source_status_effects_load_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effects_load_state",
+      "godot_symbol": "source_status_effects_load_state_result.completed",
+      "java_source": "core/src/mindustry/content/StatusEffects.java",
+      "java_method": "StatusEffects.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed StatusEffects.load() output completed.",
+      "tests": [
+        "test_c08_status_effects_load_registration",
+        "test_all_c08_status_effects_load_input_evidence_is_exact",
+        "test_status_effects_load_state",
+        "test_reference_graph_and_actual_c08_status_effects_load"
+      ],
+      "runtime_proof": "/root/C08StatusEffectsLoadProof"
+    },
+    "source_planets_load_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_load_state",
+      "godot_symbol": "source_planets_load_state_input.throw_at",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Planets.load() input throw_at.",
+      "tests": [
+        "test_c08_planets_load_registration",
+        "test_all_c08_planets_load_input_evidence_is_exact",
+        "test_planets_load_state",
+        "test_reference_graph_and_actual_c08_planets_load"
+      ],
+      "runtime_proof": "/root/C08PlanetsLoadProof"
+    },
+    "source_planets_load_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_load_state",
+      "godot_symbol": "source_planets_load_state_input.error",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Planets.load() input error.",
+      "tests": [
+        "test_c08_planets_load_registration",
+        "test_all_c08_planets_load_input_evidence_is_exact",
+        "test_planets_load_state",
+        "test_reference_graph_and_actual_c08_planets_load"
+      ],
+      "runtime_proof": "/root/C08PlanetsLoadProof"
+    },
+    "source_planets_load_state_result.assignments": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_load_state",
+      "godot_symbol": "source_planets_load_state_result.assignments",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.load()",
+      "java_expr": "        sun = new Planet(\"sun\", null, 4f){{",
+      "rule": "Source-backed Planets.load() output assignments.",
+      "tests": [
+        "test_c08_planets_load_registration",
+        "test_all_c08_planets_load_input_evidence_is_exact",
+        "test_planets_load_state",
+        "test_reference_graph_and_actual_c08_planets_load"
+      ],
+      "runtime_proof": "/root/C08PlanetsLoadProof"
+    },
+    "source_planets_load_state_result.content_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_load_state",
+      "godot_symbol": "source_planets_load_state_result.content_names",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.load()",
+      "java_expr": "        sun = new Planet(\"sun\", null, 4f){{",
+      "rule": "Source-backed Planets.load() output content_names.",
+      "tests": [
+        "test_c08_planets_load_registration",
+        "test_all_c08_planets_load_input_evidence_is_exact",
+        "test_planets_load_state",
+        "test_reference_graph_and_actual_c08_planets_load"
+      ],
+      "runtime_proof": "/root/C08PlanetsLoadProof"
+    },
+    "source_planets_load_state_result.parents": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_load_state",
+      "godot_symbol": "source_planets_load_state_result.parents",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.load()",
+      "java_expr": "        sun = new Planet(\"sun\", null, 4f){{",
+      "rule": "Source-backed Planets.load() output parents.",
+      "tests": [
+        "test_c08_planets_load_registration",
+        "test_all_c08_planets_load_input_evidence_is_exact",
+        "test_planets_load_state",
+        "test_reference_graph_and_actual_c08_planets_load"
+      ],
+      "runtime_proof": "/root/C08PlanetsLoadProof"
+    },
+    "source_planets_load_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_load_state",
+      "godot_symbol": "source_planets_load_state_result.throws",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Planets.load() output throws.",
+      "tests": [
+        "test_c08_planets_load_registration",
+        "test_all_c08_planets_load_input_evidence_is_exact",
+        "test_planets_load_state",
+        "test_reference_graph_and_actual_c08_planets_load"
+      ],
+      "runtime_proof": "/root/C08PlanetsLoadProof"
+    },
+    "source_planets_load_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planets_load_state",
+      "godot_symbol": "source_planets_load_state_result.completed",
+      "java_source": "core/src/mindustry/content/Planets.java",
+      "java_method": "Planets.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed Planets.load() output completed.",
+      "tests": [
+        "test_c08_planets_load_registration",
+        "test_all_c08_planets_load_input_evidence_is_exact",
+        "test_planets_load_state",
+        "test_reference_graph_and_actual_c08_planets_load"
+      ],
+      "runtime_proof": "/root/C08PlanetsLoadProof"
     }
   },
   "version": 1
