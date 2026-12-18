@@ -155088,6 +155088,42 @@
       ],
       "runtime_proof": "/root/C08SerpuloTechTreeLoadProof",
       "rule": "Source-backed SerpuloTechTree.load() state."
+    },
+    "SourceContentRegistryRuntimeState.source_unit_types_load_state": {
+      "status": "active",
+      "source_slice": "N2847",
+      "java_source": "core/src/mindustry/content/UnitTypes.java",
+      "source_method": "UnitTypes.load()",
+      "params": [
+        {
+          "name": "throw_at",
+          "type": "int",
+          "schema": "source_unit_types_load_state_input.throw_at"
+        },
+        {
+          "name": "error",
+          "type": "Object",
+          "schema": "source_unit_types_load_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "assignments",
+        "content_names",
+        "types",
+        "regions",
+        "throws",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_unit_types_load_registration",
+        "test_all_c08_unit_types_load_input_evidence_is_exact",
+        "test_unit_types_load_state",
+        "test_reference_graph_and_actual_c08_unit_types_load"
+      ],
+      "runtime_proof": "/root/C08UnitTypesLoadProof",
+      "rule": "Source-backed UnitTypes.load() state."
     }
   },
   "policy": {

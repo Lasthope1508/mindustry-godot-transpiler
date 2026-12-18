@@ -162022,6 +162022,53 @@
         "Canonical-only: java_source has no /type/, mirror JSONs untouched.",
         "SerpuloTechTree.load() live side effects are descriptor values only; a throw at a node leg skips later legs and the techTree assignment (assigned only after nodeRoot returns)."
       ]
+    },
+    "N2847": {
+      "status": "done",
+      "java_source": "core/src/mindustry/content/UnitTypes.java",
+      "java_class": "mindustry.content.UnitTypes",
+      "java_method": "UnitTypes.load()",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unit_types_load_state",
+      "exact_exprs": [
+        "    public static void load(){",
+        "        dagger = new UnitType(\"dagger\"){{",
+        "        mace = new UnitType(\"mace\"){{",
+        "        corvus = new UnitType(\"corvus\"){{",
+        "        alpha = new UnitType(\"alpha\"){{",
+        "        stell = new TankUnitType(\"stell\"){{",
+        "        merui = new ErekirUnitType(\"merui\"){{",
+        "        renale = new NeoplasmUnitType(\"renale\"){{",
+        "        evoke = new ErekirUnitType(\"evoke\"){{",
+        "        block = new UnitType(\"block\"){{",
+        "        assemblyDrone = new ErekirUnitType(\"assembly-drone\"){{"
+      ],
+      "source_symbols": [
+        "source_unit_types_load_state_input.throw_at",
+        "source_unit_types_load_state_input.error",
+        "source_unit_types_load_state_result.assignments",
+        "source_unit_types_load_state_result.content_names",
+        "source_unit_types_load_state_result.types",
+        "source_unit_types_load_state_result.regions",
+        "source_unit_types_load_state_result.throws",
+        "source_unit_types_load_state_result.error",
+        "source_unit_types_load_state_result.completed"
+      ],
+      "tests": [
+        "test_c08_unit_types_load_registration",
+        "test_all_c08_unit_types_load_input_evidence_is_exact",
+        "test_unit_types_load_state",
+        "test_reference_graph_and_actual_c08_unit_types_load"
+      ],
+      "runtime_proof": "/root/C08UnitTypesLoadProof",
+      "deferred_exprs": [
+        "UnitTypes.load() Windows Godot proof -- debt in GOAL.md section 5: the N2847 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "UnitTypes.load() FREE-check 6 steps at HEAD 181667b7 (2026-12-18): java_method exact + prefix UnitTypes.load( + shorthand/bare 0-hit, distinctive body lines 0-hit in ledger exact_exprs (generic decl shared, decl+body pair decides, not a twin), registry stem source_unit_types_load 0-hit, planned files absent, GD symbol absent, N2847 free, ledger 2310 / registry 22188 before slice. No twin, no shorthand-credit.",
+        "Dependency evidence not re-claimed: call-site UnitTypes.load(); owned by N2812 createBaseContent.",
+        "Frame: assign-list descriptor confirmed by main thread at numbering N2847 per B20 N2843, C10 N2844/N2845 and C11 part 1 N2846 precedent; 61 assignments in exact Java order with field/content-name/type/region descriptor values, anonymous subclass bodies descriptor-result only, no gameplay body ported; no F1-F6, no twin-register.",
+        "SLOT-C11 split by main thread: N2846 SerpuloTechTree.load(); N2847 UnitTypes.load() only, last SLOT-C11 slice.",
+        "Canonical-only: java_source has no /type/, mirror JSONs untouched.",
+        "UnitTypes.load() live side effects are descriptor values only; a throw at an assignment leg appends that leg then skips every later leg, completed counts legs before it."
+      ]
     }
   },
   "version": 1

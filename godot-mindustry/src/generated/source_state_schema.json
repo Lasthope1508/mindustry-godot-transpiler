@@ -390904,6 +390904,114 @@
       },
       "runtime_proof": "/root/C08SerpuloTechTreeLoadProof",
       "rule": "Source-backed SerpuloTechTree.load() state."
+    },
+    "source_unit_types_load_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unit_types_load_state",
+      "source_slice": "N2847",
+      "keys": {
+        "throw_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/UnitTypes.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed UnitTypes.load() input throw_at.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unit_types_load_state"
+          ]
+        },
+        "error": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/UnitTypes.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed UnitTypes.load() input error.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unit_types_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypesLoadProof",
+      "rule": "Source-backed UnitTypes.load() state."
+    },
+    "source_unit_types_load_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unit_types_load_state",
+      "source_slice": "N2847",
+      "keys": {
+        "assignments": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/UnitTypes.java",
+          "java_expr": "        dagger = new UnitType(\"dagger\"){{",
+          "rule": "Source-backed UnitTypes.load() output assignments.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unit_types_load_state"
+          ]
+        },
+        "content_names": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/UnitTypes.java",
+          "java_expr": "        assemblyDrone = new ErekirUnitType(\"assembly-drone\"){{",
+          "rule": "Source-backed UnitTypes.load() output content_names.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unit_types_load_state"
+          ]
+        },
+        "types": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/UnitTypes.java",
+          "java_expr": "        stell = new TankUnitType(\"stell\"){{",
+          "rule": "Source-backed UnitTypes.load() output types.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unit_types_load_state"
+          ]
+        },
+        "regions": {
+          "type": "Seq",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/UnitTypes.java",
+          "java_expr": "        corvus = new UnitType(\"corvus\"){{",
+          "rule": "Source-backed UnitTypes.load() output regions.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unit_types_load_state"
+          ]
+        },
+        "throws": {
+          "type": "boolean",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/UnitTypes.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed UnitTypes.load() output throws.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unit_types_load_state"
+          ]
+        },
+        "error": {
+          "type": "Object",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/UnitTypes.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed UnitTypes.load() output error.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unit_types_load_state"
+          ]
+        },
+        "completed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/content/UnitTypes.java",
+          "java_expr": "    public static void load(){",
+          "rule": "Source-backed UnitTypes.load() output completed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unit_types_load_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypesLoadProof",
+      "rule": "Source-backed UnitTypes.load() state."
     }
   },
   "version": 1

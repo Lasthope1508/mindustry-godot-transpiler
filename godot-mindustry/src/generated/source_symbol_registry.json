@@ -347657,6 +347657,150 @@
         "test_reference_graph_and_actual_c08_serpulo_tech_tree_load"
       ],
       "runtime_proof": "/root/C08SerpuloTechTreeLoadProof"
+    },
+    "source_unit_types_load_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unit_types_load_state",
+      "godot_symbol": "source_unit_types_load_state_input.throw_at",
+      "java_source": "core/src/mindustry/content/UnitTypes.java",
+      "java_method": "UnitTypes.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed UnitTypes.load() input throw_at.",
+      "tests": [
+        "test_c08_unit_types_load_registration",
+        "test_all_c08_unit_types_load_input_evidence_is_exact",
+        "test_unit_types_load_state",
+        "test_reference_graph_and_actual_c08_unit_types_load"
+      ],
+      "runtime_proof": "/root/C08UnitTypesLoadProof"
+    },
+    "source_unit_types_load_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unit_types_load_state",
+      "godot_symbol": "source_unit_types_load_state_input.error",
+      "java_source": "core/src/mindustry/content/UnitTypes.java",
+      "java_method": "UnitTypes.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed UnitTypes.load() input error.",
+      "tests": [
+        "test_c08_unit_types_load_registration",
+        "test_all_c08_unit_types_load_input_evidence_is_exact",
+        "test_unit_types_load_state",
+        "test_reference_graph_and_actual_c08_unit_types_load"
+      ],
+      "runtime_proof": "/root/C08UnitTypesLoadProof"
+    },
+    "source_unit_types_load_state_result.assignments": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unit_types_load_state",
+      "godot_symbol": "source_unit_types_load_state_result.assignments",
+      "java_source": "core/src/mindustry/content/UnitTypes.java",
+      "java_method": "UnitTypes.load()",
+      "java_expr": "        dagger = new UnitType(\"dagger\"){{",
+      "rule": "Source-backed UnitTypes.load() output assignments.",
+      "tests": [
+        "test_c08_unit_types_load_registration",
+        "test_all_c08_unit_types_load_input_evidence_is_exact",
+        "test_unit_types_load_state",
+        "test_reference_graph_and_actual_c08_unit_types_load"
+      ],
+      "runtime_proof": "/root/C08UnitTypesLoadProof"
+    },
+    "source_unit_types_load_state_result.content_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unit_types_load_state",
+      "godot_symbol": "source_unit_types_load_state_result.content_names",
+      "java_source": "core/src/mindustry/content/UnitTypes.java",
+      "java_method": "UnitTypes.load()",
+      "java_expr": "        assemblyDrone = new ErekirUnitType(\"assembly-drone\"){{",
+      "rule": "Source-backed UnitTypes.load() output content_names.",
+      "tests": [
+        "test_c08_unit_types_load_registration",
+        "test_all_c08_unit_types_load_input_evidence_is_exact",
+        "test_unit_types_load_state",
+        "test_reference_graph_and_actual_c08_unit_types_load"
+      ],
+      "runtime_proof": "/root/C08UnitTypesLoadProof"
+    },
+    "source_unit_types_load_state_result.types": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unit_types_load_state",
+      "godot_symbol": "source_unit_types_load_state_result.types",
+      "java_source": "core/src/mindustry/content/UnitTypes.java",
+      "java_method": "UnitTypes.load()",
+      "java_expr": "        stell = new TankUnitType(\"stell\"){{",
+      "rule": "Source-backed UnitTypes.load() output types.",
+      "tests": [
+        "test_c08_unit_types_load_registration",
+        "test_all_c08_unit_types_load_input_evidence_is_exact",
+        "test_unit_types_load_state",
+        "test_reference_graph_and_actual_c08_unit_types_load"
+      ],
+      "runtime_proof": "/root/C08UnitTypesLoadProof"
+    },
+    "source_unit_types_load_state_result.regions": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unit_types_load_state",
+      "godot_symbol": "source_unit_types_load_state_result.regions",
+      "java_source": "core/src/mindustry/content/UnitTypes.java",
+      "java_method": "UnitTypes.load()",
+      "java_expr": "        corvus = new UnitType(\"corvus\"){{",
+      "rule": "Source-backed UnitTypes.load() output regions.",
+      "tests": [
+        "test_c08_unit_types_load_registration",
+        "test_all_c08_unit_types_load_input_evidence_is_exact",
+        "test_unit_types_load_state",
+        "test_reference_graph_and_actual_c08_unit_types_load"
+      ],
+      "runtime_proof": "/root/C08UnitTypesLoadProof"
+    },
+    "source_unit_types_load_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unit_types_load_state",
+      "godot_symbol": "source_unit_types_load_state_result.throws",
+      "java_source": "core/src/mindustry/content/UnitTypes.java",
+      "java_method": "UnitTypes.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed UnitTypes.load() output throws.",
+      "tests": [
+        "test_c08_unit_types_load_registration",
+        "test_all_c08_unit_types_load_input_evidence_is_exact",
+        "test_unit_types_load_state",
+        "test_reference_graph_and_actual_c08_unit_types_load"
+      ],
+      "runtime_proof": "/root/C08UnitTypesLoadProof"
+    },
+    "source_unit_types_load_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unit_types_load_state",
+      "godot_symbol": "source_unit_types_load_state_result.error",
+      "java_source": "core/src/mindustry/content/UnitTypes.java",
+      "java_method": "UnitTypes.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed UnitTypes.load() output error.",
+      "tests": [
+        "test_c08_unit_types_load_registration",
+        "test_all_c08_unit_types_load_input_evidence_is_exact",
+        "test_unit_types_load_state",
+        "test_reference_graph_and_actual_c08_unit_types_load"
+      ],
+      "runtime_proof": "/root/C08UnitTypesLoadProof"
+    },
+    "source_unit_types_load_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unit_types_load_state",
+      "godot_symbol": "source_unit_types_load_state_result.completed",
+      "java_source": "core/src/mindustry/content/UnitTypes.java",
+      "java_method": "UnitTypes.load()",
+      "java_expr": "    public static void load(){",
+      "rule": "Source-backed UnitTypes.load() output completed.",
+      "tests": [
+        "test_c08_unit_types_load_registration",
+        "test_all_c08_unit_types_load_input_evidence_is_exact",
+        "test_unit_types_load_state",
+        "test_reference_graph_and_actual_c08_unit_types_load"
+      ],
+      "runtime_proof": "/root/C08UnitTypesLoadProof"
     }
   },
   "version": 1
