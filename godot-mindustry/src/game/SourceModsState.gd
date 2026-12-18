@@ -163,6 +163,129 @@ static func source_mods_import_mod_state(file_name_without_extension: String, ex
 	return {"ops": ops, "final_name": final_name, "dest_name": dest_name, "loaded": loaded_name, "error": null, "requires_reload": true}
 
 
+# Mods.loadAsync() (Mods.java:144-348, N2854):
+# file-descriptor frame; mods/tasks/atlas/content
+# are descriptors, callee legs are ops in Java
+# order. Anonymous TextureAtlas overrides are
+# evidence only, modeled as shadow probe results.
+# After importMod (140), before waitForMain (416)
+# in Java order.
+static func source_mods_load_async_state(mods: Array, tasks: Array, linear_setting: bool, page_type_textures: Dictionary, atlas_regions: Array, packed_names: Array, packed_regions: Dictionary, shadow_textures: Dictionary, shadow_has: Array, probe_names: Array, probe_regions: Array, content_map: Array, texture_resize: Dictionary, atlas_textures_size: int, time_since_ms: int, flush_pixmap_disposed: bool) -> Dictionary:
+	var ops: Array = []
+	var any_enabled: bool = false
+	for mod in mods:
+		if mod.get("enabled", false):
+			any_enabled = true
+			break
+	if not any_enabled:
+		return {"ops": ops, "returned_early": true, "stage": "no_enabled", "total_sprites": 0, "filter": null, "entries": {}, "shadow_results": [], "total_pages": null, "total_time_ms": null, "flush_get_pixmap": null}
+	ops.append(["time_millis"])
+	ops.append(["new_multi_packer"])
+	var total_sprites: int = 0
+	for mod in mods:
+		if not mod.get("enabled", false):
+			continue
+		var sprites: int = mod.get("sprites", 0)
+		var overrides: int = mod.get("overrides", 0)
+		ops.append(["find_sprites", mod.get("name"), "sprites"])
+		ops.append(["find_sprites", mod.get("name"), "sprites-override"])
+		if sprites == 0 and overrides == 0:
+			continue
+		ops.append(["pack_sprites", mod.get("name"), true, sprites])
+		ops.append(["pack_sprites", mod.get("name"), false, overrides])
+		if mod.get("has_main", false):
+			ops.append(["main_pack_sprites", mod.get("name")])
+		ops.append(["log_debug_packed", sprites + overrides, mod.get("name")])
+		total_sprites += sprites + overrides
+	if tasks.is_empty():
+		return {"ops": ops, "returned_early": true, "stage": "no_tasks", "total_sprites": total_sprites, "filter": null, "entries": {}, "shadow_results": [], "total_pages": null, "total_time_ms": null, "flush_get_pixmap": null}
+	for task in tasks:
+		if task.get("get_throws", false):
+			ops.append(["task_get_error"])
+			continue
+		if task.get("pack_null", false):
+			ops.append(["task_pack_null"])
+			continue
+		if task.get("run_throws", false):
+			ops.append(["log_err", "Failed to fit image into the spritesheet, skipping."])
+			ops.append(["log_err_exception"])
+		else:
+			ops.append(["pack_run"])
+	ops.append(["log_debug_total_sprites", total_sprites])
+	var filter: String = "linear" if linear_setting else "nearest"
+	var page_order: Array = ["main", "environment", "ui", "rubble"]
+	var entries: Dictionary = {}
+	var entry_regions: Dictionary = {}
+	for page in page_order:
+		entries[page] = []
+		entry_regions[page] = []
+	for region in atlas_regions:
+		var page: String = page_type_textures.get(region.get("texture"), "main")
+		if not packed_names.has(region.get("name")):
+			entry_regions[page].append(region)
+	for page in page_order:
+		var rects: Array = entry_regions[page]
+		var sorted_rects: Array = []
+		for rect in rects:
+			var key: int = maxi(rect.get("width", 0), rect.get("height", 0))
+			var inserted: bool = false
+			for i in sorted_rects.size():
+				var other: Dictionary = sorted_rects[i]
+				if key > maxi(other.get("width", 0), other.get("height", 0)):
+					sorted_rects.insert(i, rect)
+					inserted = true
+					break
+			if not inserted:
+				sorted_rects.append(rect)
+		for entry in sorted_rects:
+			entries[page].append(entry.get("name"))
+			ops.append(["packer_add", page, entry.get("name"), entry.get("splits"), entry.get("pads")])
+	ops.append(["wait_for_main"])
+	ops.append(["blank_pixmap"])
+	ops.append(["new_texture_white"])
+	ops.append(["new_atlas_region_white", 0, 0, 1, 1])
+	ops.append(["atlas_dispose"])
+	ops.append(["shadow_atlas_install"])
+	var shadow_results: Array = []
+	shadow_results.append(["white", "white_region"])
+	for probe in probe_names:
+		if packed_regions.has(probe):
+			var base: Array = packed_regions[probe]
+			shadow_results.append(["find", probe, shadow_textures.get(probe), base[0], base[1], base[2], base[3], probe, "pixmap_region"])
+		else:
+			shadow_results.append(["find", probe, "shadow_find"])
+		var has_result: bool = shadow_has.has(probe) or packed_regions.has(probe)
+		shadow_results.append(["has", probe, has_result])
+		shadow_results.append(["find_def", probe, "def" if not has_result else "find"])
+		if packed_regions.has(probe):
+			shadow_results.append(["get_pixmap", probe, packed_regions[probe]])
+		else:
+			shadow_results.append(["get_pixmap", probe, packed_regions.get("error")])
+	for probe_region in probe_regions:
+		shadow_results.append(["is_found", probe_region.get("name"), not probe_region.get("is_error", false)])
+	for arr in content_map:
+		for content in arr:
+			if content.get("unlockable", false) and content.get("has_mod", false):
+				ops.append(["content_load", content.get("name")])
+				ops.append(["content_load_icon", content.get("name")])
+				if content.get("generate_icons", false) and not content.get("pregenerated", false):
+					ops.append(["content_create_icons", content.get("name")])
+	ops.append(["wait_for_main"])
+	ops.append(["white_pixmap_dispose"])
+	ops.append(["white_texture_dispose"])
+	ops.append(["packer_flush", filter])
+	var flush_get_pixmap: Variant = {"throws": "Calling getPixmap outside of createIcons is not supported!"} if flush_pixmap_disposed else {"throws": null}
+	for resize_name in texture_resize:
+		ops.append(["atlas_find_scale", resize_name, texture_resize[resize_name]])
+	ops.append(["set_error_region", "error"])
+	ops.append(["log_debug_total_pages", atlas_textures_size])
+	ops.append(["packer_print_stats"])
+	ops.append(["fire_atlas_pack_event"])
+	ops.append(["packer_dispose"])
+	ops.append(["log_debug_total_time", time_since_ms])
+	return {"ops": ops, "returned_early": false, "stage": "done", "total_sprites": total_sprites, "filter": filter, "entries": entries, "shadow_results": shadow_results, "total_pages": atlas_textures_size, "total_time_ms": time_since_ms, "flush_get_pixmap": flush_get_pixmap}
+
+
 # Mods.waitForMain(Runnable) (N2754,
 # Mods.java:416-427): Frame: run/interrupt outcomes
 # are precomputed flags; GD emits post then

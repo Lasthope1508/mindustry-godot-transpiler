@@ -393394,6 +393394,284 @@
       },
       "runtime_proof": "/root/C08DataPatcherAssignProof",
       "rule": "Source-backed DataPatcher.assign(Object,String,Object,FieldData,Object,String) state from DataPatcher.java."
+    },
+    "source_mods_load_async_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_load_async_state",
+      "source_slice": "N2854",
+      "keys": {
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        eachEnabled(mod -> {",
+          "rule": "LoadedMod descriptors {name, enabled, sprites, overrides, has_main} in mods order.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "tasks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        for(var result : tasks){",
+          "rule": "Pack task descriptors {get_throws, pack_null, run_throws} in submission order.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "linear_setting": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        TextureFilter filter = Core.settings.getBool(\"linear\", true) ? TextureFilter.linear : TextureFilter.nearest;",
+          "rule": "Core.settings.getBool(\"linear\", true) result.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "page_type_textures": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        ObjectMap<Texture, PageType> pageTypes = ObjectMap.of(",
+          "rule": "Texture token to PageType name for white/stone1/whiteui/rubble textures.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "atlas_regions": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        for(AtlasRegion region : Core.atlas.getRegions()){",
+          "rule": "Atlas region descriptors {name, texture, width, height, splits, pads}.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "packed_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(!packer.has(type, region.name)){",
+          "rule": "Region names packer.has already reports (mod sprites).",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "packed_regions": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                    var base = packer.getPacked(name);",
+          "rule": "packer.getPacked results by name: [x, y, width, height].",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "shadow_textures": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                        var reg = new AtlasRegion(shadow.find(name).texture, base.x, base.y, base.width, base.height);",
+          "rule": "shadow.find(name).texture token by region name.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "shadow_has": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                    return shadow.has(s) || packer.getPacked(s) != null;",
+          "rule": "Names shadow.has reports true.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "probe_names": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                public AtlasRegion find(String name){",
+          "rule": "Names probed through the shadow atlas find/has/getPixmap legs.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "probe_regions": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                public boolean isFound(TextureRegion region){",
+          "rule": "Region descriptors {name, is_error} probed through isFound.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        for(Seq<Content> arr : content.getContentMap()){",
+          "rule": "Content descriptors per type array {name, unlockable, has_mod, generate_icons, pregenerated}.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "texture_resize": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            textureResize.each(e -> Core.atlas.find(e.key).scale = e.value);",
+          "rule": "textureResize entries name to scale.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "atlas_textures_size": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            Log.debug(\"Total pages: @\", Core.atlas.getTextures().size);",
+          "rule": "Core.atlas.getTextures().size after flush.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "time_since_ms": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            Log.debug(\"Total time to pack and generate sprites: @ms\", Time.timeSinceMillis(startTime));",
+          "rule": "Time.timeSinceMillis(startTime) result.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "flush_pixmap_disposed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                    if(other.pixmap.isDisposed()){",
+          "rule": "super.getPixmap(region).pixmap.isDisposed() for the flush atlas probe.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsLoadAsyncProof",
+      "rule": "Source-backed Mods.loadAsync() state from Mods.java."
+    },
+    "source_mods_load_async_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_load_async_state",
+      "source_slice": "N2854",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        long startTime = Time.millis();",
+          "rule": "Callee, log and atlas ops in Java evaluation order.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "returned_early": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(!mods.contains(LoadedMod::enabled)) return;",
+          "rule": "True when a Java return leg is taken.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "stage": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        if(tasks.isEmpty()) return;",
+          "rule": "Return stage: no_enabled / no_tasks / done.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "total_sprites": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            totalSprites[0] += sprites.size + overrides.size;",
+          "rule": "totalSprites[0] accumulator.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "filter": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        TextureFilter filter = Core.settings.getBool(\"linear\", true) ? TextureFilter.linear : TextureFilter.nearest;",
+          "rule": "linear/nearest, null on early return.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "entries": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            entries[i] = new Seq<>();",
+          "rule": "Region names per PageType after size sort, in packer.add order.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "shadow_results": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                public AtlasRegion white(){",
+          "rule": "Shadow atlas probe results (white/find/has/isFound/getPixmap).",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "total_pages": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            Log.debug(\"Total pages: @\", Core.atlas.getTextures().size);",
+          "rule": "Total pages logged, null on early return.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "total_time_ms": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            Log.debug(\"Total time to pack and generate sprites: @ms\", Time.timeSinceMillis(startTime));",
+          "rule": "Total time logged, null on early return.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        },
+        "flush_get_pixmap": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                        throw new RuntimeException(\"Calling getPixmap outside of createIcons is not supported!\");",
+          "rule": "Flush atlas getPixmap probe result or throw message.",
+          "used_by": [
+            "SourceModsState.source_mods_load_async_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsLoadAsyncProof",
+      "rule": "Source-backed Mods.loadAsync() state from Mods.java."
     }
   },
   "version": 1

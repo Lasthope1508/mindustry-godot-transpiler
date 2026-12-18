@@ -156223,6 +156223,115 @@
       ],
       "runtime_proof": "/root/C08DataPatcherAssignProof",
       "rule": "Source-backed DataPatcher.assign(Object,String,Object,FieldData,Object,String) state from DataPatcher.java."
+    },
+    "SourceModsState.source_mods_load_async_state": {
+      "status": "active",
+      "source_slice": "N2854",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.loadAsync()",
+      "params": [
+        {
+          "name": "mods",
+          "type": "Array",
+          "schema": "source_mods_load_async_state_input.mods"
+        },
+        {
+          "name": "tasks",
+          "type": "Array",
+          "schema": "source_mods_load_async_state_input.tasks"
+        },
+        {
+          "name": "linear_setting",
+          "type": "bool",
+          "schema": "source_mods_load_async_state_input.linear_setting"
+        },
+        {
+          "name": "page_type_textures",
+          "type": "Dictionary",
+          "schema": "source_mods_load_async_state_input.page_type_textures"
+        },
+        {
+          "name": "atlas_regions",
+          "type": "Array",
+          "schema": "source_mods_load_async_state_input.atlas_regions"
+        },
+        {
+          "name": "packed_names",
+          "type": "Array",
+          "schema": "source_mods_load_async_state_input.packed_names"
+        },
+        {
+          "name": "packed_regions",
+          "type": "Dictionary",
+          "schema": "source_mods_load_async_state_input.packed_regions"
+        },
+        {
+          "name": "shadow_textures",
+          "type": "Dictionary",
+          "schema": "source_mods_load_async_state_input.shadow_textures"
+        },
+        {
+          "name": "shadow_has",
+          "type": "Array",
+          "schema": "source_mods_load_async_state_input.shadow_has"
+        },
+        {
+          "name": "probe_names",
+          "type": "Array",
+          "schema": "source_mods_load_async_state_input.probe_names"
+        },
+        {
+          "name": "probe_regions",
+          "type": "Array",
+          "schema": "source_mods_load_async_state_input.probe_regions"
+        },
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_mods_load_async_state_input.content_map"
+        },
+        {
+          "name": "texture_resize",
+          "type": "Dictionary",
+          "schema": "source_mods_load_async_state_input.texture_resize"
+        },
+        {
+          "name": "atlas_textures_size",
+          "type": "int",
+          "schema": "source_mods_load_async_state_input.atlas_textures_size"
+        },
+        {
+          "name": "time_since_ms",
+          "type": "int",
+          "schema": "source_mods_load_async_state_input.time_since_ms"
+        },
+        {
+          "name": "flush_pixmap_disposed",
+          "type": "bool",
+          "schema": "source_mods_load_async_state_input.flush_pixmap_disposed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "returned_early",
+        "stage",
+        "total_sprites",
+        "filter",
+        "entries",
+        "shadow_results",
+        "total_pages",
+        "total_time_ms",
+        "flush_get_pixmap"
+      ],
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof",
+      "rule": "Source-backed Mods.loadAsync() state from Mods.java."
     }
   },
   "policy": {

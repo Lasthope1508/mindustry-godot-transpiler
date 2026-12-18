@@ -351209,6 +351209,422 @@
         "test_reference_graph_and_actual_c08_data_patcher_assign"
       ],
       "runtime_proof": "/root/C08DataPatcherAssignProof"
+    },
+    "source_mods_load_async_state_input.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_input.mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "        eachEnabled(mod -> {",
+      "rule": "LoadedMod descriptors {name, enabled, sprites, overrides, has_main} in mods order.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_input.tasks": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_input.tasks",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "        for(var result : tasks){",
+      "rule": "Pack task descriptors {get_throws, pack_null, run_throws} in submission order.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_input.linear_setting": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_input.linear_setting",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "        TextureFilter filter = Core.settings.getBool(\"linear\", true) ? TextureFilter.linear : TextureFilter.nearest;",
+      "rule": "Core.settings.getBool(\"linear\", true) result.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_input.page_type_textures": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_input.page_type_textures",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "        ObjectMap<Texture, PageType> pageTypes = ObjectMap.of(",
+      "rule": "Texture token to PageType name for white/stone1/whiteui/rubble textures.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_input.atlas_regions": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_input.atlas_regions",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "        for(AtlasRegion region : Core.atlas.getRegions()){",
+      "rule": "Atlas region descriptors {name, texture, width, height, splits, pads}.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_input.packed_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_input.packed_names",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "            if(!packer.has(type, region.name)){",
+      "rule": "Region names packer.has already reports (mod sprites).",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_input.packed_regions": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_input.packed_regions",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "                    var base = packer.getPacked(name);",
+      "rule": "packer.getPacked results by name: [x, y, width, height].",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_input.shadow_textures": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_input.shadow_textures",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "                        var reg = new AtlasRegion(shadow.find(name).texture, base.x, base.y, base.width, base.height);",
+      "rule": "shadow.find(name).texture token by region name.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_input.shadow_has": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_input.shadow_has",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "                    return shadow.has(s) || packer.getPacked(s) != null;",
+      "rule": "Names shadow.has reports true.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_input.probe_names": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_input.probe_names",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "                public AtlasRegion find(String name){",
+      "rule": "Names probed through the shadow atlas find/has/getPixmap legs.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_input.probe_regions": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_input.probe_regions",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "                public boolean isFound(TextureRegion region){",
+      "rule": "Region descriptors {name, is_error} probed through isFound.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_input.content_map",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "        for(Seq<Content> arr : content.getContentMap()){",
+      "rule": "Content descriptors per type array {name, unlockable, has_mod, generate_icons, pregenerated}.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_input.texture_resize": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_input.texture_resize",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "            textureResize.each(e -> Core.atlas.find(e.key).scale = e.value);",
+      "rule": "textureResize entries name to scale.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_input.atlas_textures_size": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_input.atlas_textures_size",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "            Log.debug(\"Total pages: @\", Core.atlas.getTextures().size);",
+      "rule": "Core.atlas.getTextures().size after flush.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_input.time_since_ms": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_input.time_since_ms",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "            Log.debug(\"Total time to pack and generate sprites: @ms\", Time.timeSinceMillis(startTime));",
+      "rule": "Time.timeSinceMillis(startTime) result.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_input.flush_pixmap_disposed": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_input.flush_pixmap_disposed",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "                    if(other.pixmap.isDisposed()){",
+      "rule": "super.getPixmap(region).pixmap.isDisposed() for the flush atlas probe.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "        long startTime = Time.millis();",
+      "rule": "Callee, log and atlas ops in Java evaluation order.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_result.returned_early": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_result.returned_early",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "        if(!mods.contains(LoadedMod::enabled)) return;",
+      "rule": "True when a Java return leg is taken.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_result.stage": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_result.stage",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "        if(tasks.isEmpty()) return;",
+      "rule": "Return stage: no_enabled / no_tasks / done.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_result.total_sprites": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_result.total_sprites",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "            totalSprites[0] += sprites.size + overrides.size;",
+      "rule": "totalSprites[0] accumulator.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_result.filter": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_result.filter",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "        TextureFilter filter = Core.settings.getBool(\"linear\", true) ? TextureFilter.linear : TextureFilter.nearest;",
+      "rule": "linear/nearest, null on early return.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_result.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_result.entries",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "            entries[i] = new Seq<>();",
+      "rule": "Region names per PageType after size sort, in packer.add order.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_result.shadow_results": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_result.shadow_results",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "                public AtlasRegion white(){",
+      "rule": "Shadow atlas probe results (white/find/has/isFound/getPixmap).",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_result.total_pages": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_result.total_pages",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "            Log.debug(\"Total pages: @\", Core.atlas.getTextures().size);",
+      "rule": "Total pages logged, null on early return.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_result.total_time_ms": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_result.total_time_ms",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "            Log.debug(\"Total time to pack and generate sprites: @ms\", Time.timeSinceMillis(startTime));",
+      "rule": "Total time logged, null on early return.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_async_state_result.flush_get_pixmap": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_async_state",
+      "godot_symbol": "source_mods_load_async_state_result.flush_get_pixmap",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadAsync()",
+      "java_expr": "                        throw new RuntimeException(\"Calling getPixmap outside of createIcons is not supported!\");",
+      "rule": "Flush atlas getPixmap probe result or throw message.",
+      "tests": [
+        "test_c08_mods_load_async_registration",
+        "test_all_c08_mods_load_async_input_evidence_is_exact",
+        "test_mods_load_async_state",
+        "test_reference_graph_and_actual_c08_mods_load_async"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAsyncProof"
     }
   },
   "version": 1
