@@ -156464,6 +156464,50 @@
       ],
       "runtime_proof": "/root/C08ModsLoadModProof",
       "rule": "Source-backed Mods.loadMod(Fi,boolean,boolean) state from Mods.java."
+    },
+    "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state": {
+      "status": "active",
+      "source_slice": "N2858",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "source_method": "DataManager.regenerateContentSprites(boolean)",
+      "params": [
+        {
+          "name": "force_pack",
+          "type": "bool",
+          "schema": "source_data_manager_regenerate_content_sprites_state_input.force_pack"
+        },
+        {
+          "name": "added_content",
+          "type": "Array",
+          "schema": "source_data_manager_regenerate_content_sprites_state_input.added_content"
+        },
+        {
+          "name": "images",
+          "type": "Array",
+          "schema": "source_data_manager_regenerate_content_sprites_state_input.images"
+        },
+        {
+          "name": "headless",
+          "type": "bool",
+          "schema": "source_data_manager_regenerate_content_sprites_state_input.headless"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "packed",
+        "images",
+        "content_to_pack",
+        "early_return"
+      ],
+      "tests": [
+        "test_c08_data_manager_regenerate_content_sprites_registration",
+        "test_all_c08_data_manager_regenerate_content_sprites_input_evidence_is_exact",
+        "test_data_manager_regenerate_content_sprites_state",
+        "test_reference_graph_and_actual_c08_data_manager_regenerate_content_sprites"
+      ],
+      "runtime_proof": "/root/C08DataManagerRegenerateContentSpritesProof",
+      "rule": "Source-backed DataManager.regenerateContentSprites(boolean) state from DataManager.java."
     }
   },
   "policy": {

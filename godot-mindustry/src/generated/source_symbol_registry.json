@@ -352057,6 +352057,150 @@
         "test_reference_graph_and_actual_c08_mods_load_mod"
       ],
       "runtime_proof": "/root/C08ModsLoadModProof"
+    },
+    "source_data_manager_regenerate_content_sprites_state_input.force_pack": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state",
+      "godot_symbol": "source_data_manager_regenerate_content_sprites_state_input.force_pack",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.regenerateContentSprites(boolean)",
+      "java_expr": "            if(forcePack) reloadImages();",
+      "rule": "Force-pack flag; reloads on empty added content and after packing even when packed is 0.",
+      "tests": [
+        "test_c08_data_manager_regenerate_content_sprites_registration",
+        "test_all_c08_data_manager_regenerate_content_sprites_input_evidence_is_exact",
+        "test_data_manager_regenerate_content_sprites_state",
+        "test_reference_graph_and_actual_c08_data_manager_regenerate_content_sprites"
+      ],
+      "runtime_proof": "/root/C08DataManagerRegenerateContentSpritesProof"
+    },
+    "source_data_manager_regenerate_content_sprites_state_input.added_content": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state",
+      "godot_symbol": "source_data_manager_regenerate_content_sprites_state_input.added_content",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.regenerateContentSprites(boolean)",
+      "java_expr": "        var allContent = patcher.getAddedContent();",
+      "rule": "patcher.getAddedContent() descriptors {name, is_unlockable, has_asset, hash, create_icons_ops, load_icon_throws, load_throws}; create_icons_ops are saver calls in order.",
+      "tests": [
+        "test_c08_data_manager_regenerate_content_sprites_registration",
+        "test_all_c08_data_manager_regenerate_content_sprites_input_evidence_is_exact",
+        "test_data_manager_regenerate_content_sprites_state",
+        "test_reference_graph_and_actual_c08_data_manager_regenerate_content_sprites"
+      ],
+      "runtime_proof": "/root/C08DataManagerRegenerateContentSpritesProof"
+    },
+    "source_data_manager_regenerate_content_sprites_state_input.images": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state",
+      "godot_symbol": "source_data_manager_regenerate_content_sprites_state_input.images",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.regenerateContentSprites(boolean)",
+      "java_expr": "        var images = getImages();",
+      "rule": "getImages() descriptors {name, path, pixmap_throws}; isGenerated is path prefix generated/, parent segment is the content hash.",
+      "tests": [
+        "test_c08_data_manager_regenerate_content_sprites_registration",
+        "test_all_c08_data_manager_regenerate_content_sprites_input_evidence_is_exact",
+        "test_data_manager_regenerate_content_sprites_state",
+        "test_reference_graph_and_actual_c08_data_manager_regenerate_content_sprites"
+      ],
+      "runtime_proof": "/root/C08DataManagerRegenerateContentSpritesProof"
+    },
+    "source_data_manager_regenerate_content_sprites_state_input.headless": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state",
+      "godot_symbol": "source_data_manager_regenerate_content_sprites_state_input.headless",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.regenerateContentSprites(boolean)",
+      "java_expr": "            if(!Vars.headless){",
+      "rule": "Vars.headless; loadIcon/load legs only run when false.",
+      "tests": [
+        "test_c08_data_manager_regenerate_content_sprites_registration",
+        "test_all_c08_data_manager_regenerate_content_sprites_input_evidence_is_exact",
+        "test_data_manager_regenerate_content_sprites_state",
+        "test_reference_graph_and_actual_c08_data_manager_regenerate_content_sprites"
+      ],
+      "runtime_proof": "/root/C08DataManagerRegenerateContentSpritesProof"
+    },
+    "source_data_manager_regenerate_content_sprites_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state",
+      "godot_symbol": "source_data_manager_regenerate_content_sprites_state_result.ops",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.regenerateContentSprites(boolean)",
+      "java_expr": "        MultiPacker saver = new MultiPacker(false){",
+      "rule": "Hash filter, image removal, saver add/has/get, dispose, reload and loadIcon ops in Java evaluation order.",
+      "tests": [
+        "test_c08_data_manager_regenerate_content_sprites_registration",
+        "test_all_c08_data_manager_regenerate_content_sprites_input_evidence_is_exact",
+        "test_data_manager_regenerate_content_sprites_state",
+        "test_reference_graph_and_actual_c08_data_manager_regenerate_content_sprites"
+      ],
+      "runtime_proof": "/root/C08DataManagerRegenerateContentSpritesProof"
+    },
+    "source_data_manager_regenerate_content_sprites_state_result.packed": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state",
+      "godot_symbol": "source_data_manager_regenerate_content_sprites_state_result.packed",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.regenerateContentSprites(boolean)",
+      "java_expr": "        int[] packed = {0};",
+      "rule": "Successful saver add count; width>2000 and writePngBytes throws are caught inside add and do not increment.",
+      "tests": [
+        "test_c08_data_manager_regenerate_content_sprites_registration",
+        "test_all_c08_data_manager_regenerate_content_sprites_input_evidence_is_exact",
+        "test_data_manager_regenerate_content_sprites_state",
+        "test_reference_graph_and_actual_c08_data_manager_regenerate_content_sprites"
+      ],
+      "runtime_proof": "/root/C08DataManagerRegenerateContentSpritesProof"
+    },
+    "source_data_manager_regenerate_content_sprites_state_result.images": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state",
+      "godot_symbol": "source_data_manager_regenerate_content_sprites_state_result.images",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.regenerateContentSprites(boolean)",
+      "java_expr": "                    images.add(newImage);",
+      "rule": "Image descriptors after stale generated removal and saver-add appends.",
+      "tests": [
+        "test_c08_data_manager_regenerate_content_sprites_registration",
+        "test_all_c08_data_manager_regenerate_content_sprites_input_evidence_is_exact",
+        "test_data_manager_regenerate_content_sprites_state",
+        "test_reference_graph_and_actual_c08_data_manager_regenerate_content_sprites"
+      ],
+      "runtime_proof": "/root/C08DataManagerRegenerateContentSpritesProof"
+    },
+    "source_data_manager_regenerate_content_sprites_state_result.content_to_pack": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state",
+      "godot_symbol": "source_data_manager_regenerate_content_sprites_state_result.content_to_pack",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.regenerateContentSprites(boolean)",
+      "java_expr": "        contentToPack.removeAll(u -> imagesWithHashes.contains(hashes.get(u)));",
+      "rule": "Content names left to pack after unlockable/asset select and already-generated hash removal.",
+      "tests": [
+        "test_c08_data_manager_regenerate_content_sprites_registration",
+        "test_all_c08_data_manager_regenerate_content_sprites_input_evidence_is_exact",
+        "test_data_manager_regenerate_content_sprites_state",
+        "test_reference_graph_and_actual_c08_data_manager_regenerate_content_sprites"
+      ],
+      "runtime_proof": "/root/C08DataManagerRegenerateContentSpritesProof"
+    },
+    "source_data_manager_regenerate_content_sprites_state_result.early_return": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state",
+      "godot_symbol": "source_data_manager_regenerate_content_sprites_state_result.early_return",
+      "java_source": "core/src/mindustry/mod/DataManager.java",
+      "java_method": "DataManager.regenerateContentSprites(boolean)",
+      "java_expr": "            return;",
+      "rule": "True only on the empty added-content early return.",
+      "tests": [
+        "test_c08_data_manager_regenerate_content_sprites_registration",
+        "test_all_c08_data_manager_regenerate_content_sprites_input_evidence_is_exact",
+        "test_data_manager_regenerate_content_sprites_state",
+        "test_reference_graph_and_actual_c08_data_manager_regenerate_content_sprites"
+      ],
+      "runtime_proof": "/root/C08DataManagerRegenerateContentSpritesProof"
     }
   },
   "version": 1

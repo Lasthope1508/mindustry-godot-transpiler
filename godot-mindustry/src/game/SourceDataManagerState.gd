@@ -24,6 +24,137 @@ static func source_data_manager_reload_content_state(reload_arrays: bool, patche
 	var rebuilt: Dictionary = source_data_manager_rebuild_ordered_assets_state(types)
 	return {"ops": [["patcher_unapply", reload_arrays], ["patcher_apply", patches, content, reload_arrays], ["rebuild_ordered_assets"]], "ordered_assets": rebuilt.get("ordered_assets"), "ordered_external_assets": rebuilt.get("ordered_external_assets")}
 
+# DataManager.regenerateContentSprites(boolean)
+# (N2858, DataManager.java:32-163): pack icons for
+# patcher-added unlockable content whose generated
+# images are missing. Frame: file/Pixmap descriptor
+# (main thread confirmed at numbering, Pixmap-frame
+# precedent N2761). added_content descriptors
+# {name, is_unlockable, has_asset, hash,
+# create_icons_ops, load_icon_throws, load_throws};
+# create_icons_ops are the saver calls createIcons
+# makes in order: ["add", type, name, width,
+# write_png_throws], ["has", name],
+# ["has_type", type, name], ["get", name],
+# ["get_region", name], ["throw", descriptor] --
+# a throw aborts the remaining ops of that content
+# and is caught as Log.err(e). The anon MultiPacker
+# overrides add/has/has/get/get are evidence only,
+# no separate credit. images descriptors {name,
+# path, pixmap_throws}; isGenerated and the parent
+# hash segment are computed in GD. regionPrefix is
+# "dp-" (DataImagePacker.java:22).
+static func source_data_manager_regenerate_content_sprites_state(force_pack: bool, added_content: Array, images: Array, headless: bool) -> Dictionary:
+	var ops: Array = [["get_added_content"]]
+	if added_content.is_empty():
+		if force_pack:
+			ops.append(["reload_images"])
+		return {"ops": ops, "packed": 0, "images": images, "content_to_pack": [], "early_return": true}
+	var content_to_pack: Array = []
+	for content in added_content:
+		if content.get("is_unlockable", false) and content.get("has_asset", false):
+			content_to_pack.append(content)
+	var existing_hashes: Array = []
+	var hashes: Dictionary = {}
+	for content in content_to_pack:
+		var hash_value := str(content.get("hash", ""))
+		hashes[str(content.get("name", ""))] = hash_value
+		if not existing_hashes.has(hash_value):
+			existing_hashes.append(hash_value)
+	ops.append(["get_images"])
+	var images_with_hashes: Array = []
+	var kept_images: Array = []
+	for image in images:
+		var path := str(image.get("path", ""))
+		if path.begins_with("generated/"):
+			var segments := path.split("/")
+			var parent_name := str(segments[segments.size() - 2]) if segments.size() >= 2 else ""
+			if not images_with_hashes.has(parent_name):
+				images_with_hashes.append(parent_name)
+			if existing_hashes.has(parent_name):
+				kept_images.append(image)
+			else:
+				ops.append(["remove_image", path])
+		else:
+			kept_images.append(image)
+	images = kept_images
+	var remaining_content: Array = []
+	for content in content_to_pack:
+		if images_with_hashes.has(hashes.get(str(content.get("name", "")))):
+			ops.append(["skip_content", str(content.get("name", ""))])
+		else:
+			remaining_content.append(content)
+	content_to_pack = remaining_content
+	var image_map: Dictionary = {}
+	for image in images:
+		image_map["dp-" + str(image.get("name", ""))] = image
+	var packed := 0
+	var image_pixmaps: Dictionary = {}
+	var pixmap_order: Array = []
+	for content in content_to_pack:
+		var content_name := str(content.get("name", ""))
+		var current_hash := str(hashes.get(content_name, ""))
+		ops.append(["current_content", content_name, current_hash])
+		for saver_op in content.get("create_icons_ops", []):
+			var kind := str(saver_op[0])
+			if kind == "throw":
+				ops.append(["log_err", saver_op[1]])
+				break
+			elif kind == "add":
+				var add_name := str(saver_op[2])
+				var width := int(saver_op[3])
+				if width > 2000:
+					ops.append(["log_err", "Failed to pack image " + add_name, {"type": "java.lang.IllegalArgumentException", "message": "Max image size exceeded"}])
+				elif saver_op.size() > 4 and saver_op[4] != null:
+					ops.append(["log_err", "Failed to pack image " + add_name, saver_op[4]])
+				else:
+					var stripped := add_name.substr(3) if add_name.begins_with("dp-") else add_name
+					var new_path := "generated/" + current_hash + "/" + stripped + ".png"
+					ops.append(["pack_image", str(saver_op[1]), stripped, new_path])
+					images.append({"name": stripped, "path": new_path})
+					packed += 1
+			elif kind == "has":
+				ops.append(["saver_has", str(saver_op[1]), image_map.has(str(saver_op[1]))])
+			elif kind == "has_type":
+				ops.append(["saver_has", str(saver_op[2]), image_map.has(str(saver_op[2]))])
+			elif kind == "get" or kind == "get_region":
+				var get_name := str(saver_op[1])
+				if image_pixmaps.has(get_name):
+					ops.append(["saver_get", get_name, image_pixmaps[get_name]])
+				elif not image_map.has(get_name):
+					ops.append(["saver_get", get_name, "error"])
+				else:
+					var image: Dictionary = image_map[get_name]
+					if image.get("pixmap_throws", null) != null:
+						ops.append(["log_err", "Failed loading image: " + str(image.get("path", "")), image.get("pixmap_throws")])
+						image_pixmaps[get_name] = "error"
+						pixmap_order.append(get_name)
+						ops.append(["saver_get", get_name, "error"])
+					else:
+						image_pixmaps[get_name] = "pixmap:" + get_name
+						pixmap_order.append(get_name)
+						ops.append(["saver_get", get_name, "pixmap:" + get_name])
+	for key in pixmap_order:
+		ops.append(["dispose_pixmap", key, image_pixmaps[key]])
+	ops.append(["dispose_error"])
+	if packed > 0 or force_pack:
+		ops.append(["reload_images"])
+		if not headless:
+			for cont in content_to_pack:
+				var cont_name := str(cont.get("name", ""))
+				if cont.get("load_icon_throws", null) != null:
+					ops.append(["log_err", "Failed to load icons for " + cont_name, cont.get("load_icon_throws")])
+				else:
+					ops.append(["load_icon", cont_name])
+					if cont.get("load_throws", null) != null:
+						ops.append(["log_err", "Failed to load icons for " + cont_name, cont.get("load_throws")])
+					else:
+						ops.append(["load", cont_name])
+	var content_names: Array = []
+	for content in content_to_pack:
+		content_names.append(str(content.get("name", "")))
+	return {"ops": ops, "packed": packed, "images": images, "content_to_pack": content_names, "early_return": false}
+
 
 # DataManager.reloadPatches(Seq<PatchAsset>)
 # (N2758, DataManager.java:165-172): a patches list

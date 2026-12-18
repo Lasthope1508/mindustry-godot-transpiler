@@ -393996,6 +393996,114 @@
       },
       "runtime_proof": "/root/C08ModsLoadModProof",
       "rule": "Source-backed Mods.loadMod(Fi,boolean,boolean) state from Mods.java."
+    },
+    "source_data_manager_regenerate_content_sprites_state_input": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state",
+      "source_slice": "N2858",
+      "keys": {
+        "force_pack": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "            if(forcePack) reloadImages();",
+          "rule": "Force-pack flag; reloads on empty added content and after packing even when packed is 0.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state"
+          ]
+        },
+        "added_content": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        var allContent = patcher.getAddedContent();",
+          "rule": "patcher.getAddedContent() descriptors {name, is_unlockable, has_asset, hash, create_icons_ops, load_icon_throws, load_throws}; create_icons_ops are saver calls in order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state"
+          ]
+        },
+        "images": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        var images = getImages();",
+          "rule": "getImages() descriptors {name, path, pixmap_throws}; isGenerated is path prefix generated/, parent segment is the content hash.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state"
+          ]
+        },
+        "headless": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "            if(!Vars.headless){",
+          "rule": "Vars.headless; loadIcon/load legs only run when false.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerRegenerateContentSpritesProof",
+      "rule": "Source-backed DataManager.regenerateContentSprites(boolean) state from DataManager.java."
+    },
+    "source_data_manager_regenerate_content_sprites_state_result": {
+      "status": "active",
+      "owner": "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state",
+      "source_slice": "N2858",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        MultiPacker saver = new MultiPacker(false){",
+          "rule": "Hash filter, image removal, saver add/has/get, dispose, reload and loadIcon ops in Java evaluation order.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state"
+          ]
+        },
+        "packed": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        int[] packed = {0};",
+          "rule": "Successful saver add count; width>2000 and writePngBytes throws are caught inside add and do not increment.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state"
+          ]
+        },
+        "images": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "                    images.add(newImage);",
+          "rule": "Image descriptors after stale generated removal and saver-add appends.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state"
+          ]
+        },
+        "content_to_pack": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "        contentToPack.removeAll(u -> imagesWithHashes.contains(hashes.get(u)));",
+          "rule": "Content names left to pack after unlockable/asset select and already-generated hash removal.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state"
+          ]
+        },
+        "early_return": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/DataManager.java",
+          "java_expr": "            return;",
+          "rule": "True only on the empty added-content early return.",
+          "used_by": [
+            "SourceDataManagerState.source_data_manager_regenerate_content_sprites_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08DataManagerRegenerateContentSpritesProof",
+      "rule": "Source-backed DataManager.regenerateContentSprites(boolean) state from DataManager.java."
     }
   },
   "version": 1
