@@ -1500,6 +1500,172 @@ static func source_mods_resolve_root_state(is_mac: bool, is_zip: bool, fi: Varia
 		return {"root": files[0].get("file"), "ops": ops}
 	return {"root": fi, "ops": ops}
 
+# Mods.loadMod(Fi,boolean,boolean) (N2857,
+# Mods.java:1122-1252): descriptor file frame confirmed
+# by main thread at numbering (precedent N2854/N2855).
+# Source/meta/mods/env arrive as descriptors; zip,
+# meta, classloader and settings legs are ops in Java
+# order. Any throw deletes rootZip first when the
+# source was not a directory, then rethrows.
+static func source_mods_load_mod_state(source: Dictionary, overwrite: bool, initialize: bool, mods: Array, env: Dictionary) -> Dictionary:
+	var ops: Array = []
+	var settings: Dictionary = env.get("settings", {}).duplicate()
+	var remaining: Array = mods.duplicate()
+	var root_zip: Variant = null
+	if not source.get("is_directory", false):
+		root_zip = source.get("path")
+		ops.append(["zip_fi", root_zip])
+	var zip_path: String = str(source.get("root_path", source.get("path")))
+	ops.append(["resolve_root", root_zip if root_zip != null else source.get("path"), zip_path])
+	if source.get("resolve_throws") != null:
+		if root_zip != null:
+			ops.append(["root_zip_delete", root_zip])
+		return {"ops": ops, "thrown": source.get("resolve_throws"), "loaded_mod": null, "mods_remaining": _mods_load_mod_names(remaining), "settings": settings}
+	ops.append(["find_meta", zip_path])
+	if source.get("find_meta_throws") != null:
+		if root_zip != null:
+			ops.append(["root_zip_delete", root_zip])
+		return {"ops": ops, "thrown": source.get("find_meta_throws"), "loaded_mod": null, "mods_remaining": _mods_load_mod_names(remaining), "settings": settings}
+	var meta: Variant = source.get("meta")
+	if meta == null:
+		ops.append(["log_warn", "Mod " + zip_path + " doesn't have a '[mod/plugin].[h]json' file, skipping."])
+		if root_zip != null:
+			ops.append(["root_zip_delete", root_zip])
+		return {"ops": ops, "thrown": {"type": "ModLoadException", "message": "Invalid file: No mod.json found."}, "loaded_mod": null, "mods_remaining": _mods_load_mod_names(remaining), "settings": settings}
+	if meta.get("name") == null:
+		if root_zip != null:
+			ops.append(["root_zip_delete", root_zip])
+		return {"ops": ops, "thrown": {"type": "NullPointerException", "message": "meta.name is null"}, "loaded_mod": null, "mods_remaining": _mods_load_mod_names(remaining), "settings": settings}
+	var meta_name: String = str(meta.get("name"))
+	var camelized: String = meta_name.replace(" ", "")
+	var main_class: String = camelized.to_lower() + "." + camelized + "Mod" if meta.get("main") == null else str(meta.get("main"))
+	var base_name: String = meta_name.to_lower().replace(" ", "-")
+	ops.append(["names", camelized, main_class, base_name])
+	var other: Variant = null
+	for m in remaining:
+		if m.get("name") == base_name:
+			other = m
+			break
+	ops.append(["find_other", base_name, other != null])
+	if other != null:
+		var steam_checked: bool = overwrite
+		ops.append(["overwrite_gate", overwrite, steam_checked, other.get("has_steam_id", false) if steam_checked else null])
+		if overwrite and not other.get("has_steam_id", false):
+			if not env.get("android", false):
+				ops.append(["close_loader", other.get("loader")])
+			elif other.get("loader") != null:
+				var cache_dir: String = str(env.get("cache_path", "")) + "/mods"
+				ops.append(["delete_directory", cache_dir + "/" + str(other.get("file_name_without_extension"))])
+			if other.get("root_is_zip", false):
+				ops.append(["root_delete", other.get("root_path")])
+			if other.get("file_is_directory", false):
+				ops.append(["delete_directory", other.get("file_path")])
+			else:
+				ops.append(["delete_file", other.get("file_path")])
+			remaining.erase(other)
+			ops.append(["mods_remove", base_name])
+		else:
+			if root_zip != null:
+				ops.append(["root_zip_delete", root_zip])
+			return {"ops": ops, "thrown": {"type": "ModLoadException", "message": "A mod with the name '" + base_name + "' is already imported."}, "loaded_mod": null, "mods_remaining": _mods_load_mod_names(remaining), "settings": settings}
+	var main_file: String = zip_path
+	if env.get("android", false):
+		main_file = main_file + "/classes.dex"
+	else:
+		for part in (main_class.replace(".", "/") + ".class").split("/", false):
+			main_file = main_file + "/" + part
+	ops.append(["main_file", main_file])
+	var enabled_key: String = "mod-" + base_name + "-enabled"
+	var gate: bool = true
+	var exists_ok: bool = env.get("main_file_exists", false)
+	var java_checked: bool = not exists_ok
+	ops.append(["gate_leg", "exists_or_java", exists_ok or meta.get("java", false), java_checked])
+	gate = exists_ok or meta.get("java", false)
+	if gate:
+		ops.append(["gate_leg", "not_skip_mod_loading", not env.get("skip_mod_loading", false), true])
+		gate = not env.get("skip_mod_loading", false)
+	if gate:
+		var enabled: bool = settings.get(enabled_key, true)
+		ops.append(["gate_leg", "settings_enabled", enabled, true])
+		gate = enabled
+	if gate:
+		ops.append(["gate_leg", "version_at_least", env.get("version_at_least", true), true])
+		gate = env.get("version_at_least", true)
+	if gate:
+		var major_ok: bool = int(meta.get("min_major", 0)) >= int(env.get("min_java_mod_game_version", 0))
+		var headless_checked: bool = not major_ok
+		var legacy_checked: bool = headless_checked and not env.get("headless", false)
+		var leg: bool = major_ok or env.get("headless", false) or meta.get("legacy_compatible", false)
+		ops.append(["gate_leg", "major_or_headless_or_legacy", leg, headless_checked, legacy_checked])
+		gate = leg
+	if gate:
+		ops.append(["gate_leg", "not_blacklisted", not meta.get("blacklisted", false), true])
+		gate = not meta.get("blacklisted", false)
+	if gate:
+		ops.append(["gate_leg", "not_skip_mod_code", not env.get("skip_mod_code", false), true])
+		gate = not env.get("skip_mod_code", false)
+	if gate:
+		ops.append(["gate_leg", "initialize", initialize, true])
+		gate = initialize
+	var loader: Variant = null
+	var main_mod: Variant = null
+	if gate:
+		if env.get("ios", false):
+			if root_zip != null:
+				ops.append(["root_zip_delete", root_zip])
+			return {"ops": ops, "thrown": {"type": "ModLoadException", "message": "Java class mods are not supported on iOS."}, "loaded_mod": null, "mods_remaining": _mods_load_mod_names(remaining), "settings": settings}
+		ops.append(["load_jar", source.get("path")])
+		if env.get("load_jar_throws") != null:
+			if root_zip != null:
+				ops.append(["root_zip_delete", root_zip])
+			return {"ops": ops, "thrown": env.get("load_jar_throws"), "loaded_mod": null, "mods_remaining": _mods_load_mod_names(remaining), "settings": settings}
+		loader = env.get("loader", "loader:" + base_name)
+		ops.append(["add_child_loader", loader])
+		ops.append(["class_for_name", main_class, loader])
+		if env.get("class_for_name_throws") != null:
+			if root_zip != null:
+				ops.append(["root_zip_delete", root_zip])
+			return {"ops": ops, "thrown": env.get("class_for_name_throws"), "loaded_mod": null, "mods_remaining": _mods_load_mod_names(remaining), "settings": settings}
+		var superclass_name: String = str(env.get("superclass_name", "mindustry.mod.Mod"))
+		var superclass_checked: bool = superclass_name == "mindustry.mod.Plugin" or superclass_name == "mindustry.mod.Mod"
+		ops.append(["superclass_check", superclass_name, superclass_checked, env.get("superclass_loader_same", true) if superclass_checked else null])
+		if superclass_checked and not env.get("superclass_loader_same", true):
+			if root_zip != null:
+				ops.append(["root_zip_delete", root_zip])
+			return {"ops": ops, "thrown": {"type": "ModLoadException", "message": "This mod/plugin has loaded Mindustry dependencies from its own class loader. You are incorrectly including Mindustry dependencies in the mod JAR - make sure Mindustry is declared as `compileOnly` in Gradle, and that the JAR is created with `runtimeClasspath`!"}, "loaded_mod": null, "mods_remaining": _mods_load_mod_names(remaining), "settings": settings}
+		ops.append(["metas_put", main_class, meta_name])
+		ops.append(["new_instance", main_class])
+		if env.get("constructor_throws") != null:
+			if root_zip != null:
+				ops.append(["root_zip_delete", root_zip])
+			return {"ops": ops, "thrown": env.get("constructor_throws"), "loaded_mod": null, "mods_remaining": _mods_load_mod_names(remaining), "settings": settings}
+		main_mod = main_class
+	var meta_hidden: bool = meta.get("hidden", false)
+	if main_mod != null and env.get("main_is_plugin", false):
+		meta_hidden = true
+		ops.append(["plugin_hidden", true])
+	var meta_version: Variant = meta.get("version")
+	if meta_version != null:
+		var line: int = str(meta_version).find("\n")
+		if line != -1:
+			meta_version = str(meta_version).substr(0, line)
+		ops.append(["version_truncated", meta_version])
+	if env.get("skip_mod_loading", false):
+		settings[enabled_key] = false
+		ops.append(["settings_put", enabled_key, false])
+	if not env.get("headless", false) and settings.get(enabled_key, true):
+		ops.append(["log_info", "Loading mod: " + meta_name])
+	var loaded: Dictionary = {"file": source.get("path"), "root": zip_path, "main": main_mod, "loader": loader, "meta_name": meta_name, "meta_hidden": meta_hidden, "meta_version": meta_version, "base_name": base_name, "main_class": main_class}
+	ops.append(["loaded_mod", base_name, main_mod, loader])
+	return {"ops": ops, "thrown": null, "loaded_mod": loaded, "mods_remaining": _mods_load_mod_names(remaining), "settings": settings}
+
+
+static func _mods_load_mod_names(mods: Array) -> Array:
+	var names: Array = []
+	for m in mods:
+		names.append(m.get("name"))
+	return names
+
 # Mod.getConfigFolder() (Mod.java:11-12):
 #     public Fi getConfigFolder(){
 #         return Vars.mods.getConfigFolder(this);

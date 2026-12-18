@@ -351897,6 +351897,166 @@
         "test_reference_graph_and_actual_c08_mods_load_content_all"
       ],
       "runtime_proof": "/root/C08ModsLoadContentAllProof"
+    },
+    "source_mods_load_mod_state_input.source": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_mod_state",
+      "godot_symbol": "source_mods_load_mod_state_input.source",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadMod(Fi,boolean,boolean)",
+      "java_expr": "            Fi zip = resolveRoot(sourceFile.isDirectory() ? sourceFile : (rootZip = new ZipFi(sourceFile)));",
+      "rule": "Source descriptor {path, is_directory, root_path, meta, resolve_throws, find_meta_throws}; meta is null or {name, main, hidden, version, java, min_major, legacy_compatible, blacklisted}.",
+      "tests": [
+        "test_c08_mods_load_mod_registration",
+        "test_all_c08_mods_load_mod_input_evidence_is_exact",
+        "test_mods_load_mod_state",
+        "test_reference_graph_and_actual_c08_mods_load_mod"
+      ],
+      "runtime_proof": "/root/C08ModsLoadModProof"
+    },
+    "source_mods_load_mod_state_input.overwrite": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_mod_state",
+      "godot_symbol": "source_mods_load_mod_state_input.overwrite",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadMod(Fi,boolean,boolean)",
+      "java_expr": "                if(overwrite && !other.hasSteamID()){",
+      "rule": "Overwrite flag; steam check only evaluated when true.",
+      "tests": [
+        "test_c08_mods_load_mod_registration",
+        "test_all_c08_mods_load_mod_input_evidence_is_exact",
+        "test_mods_load_mod_state",
+        "test_reference_graph_and_actual_c08_mods_load_mod"
+      ],
+      "runtime_proof": "/root/C08ModsLoadModProof"
+    },
+    "source_mods_load_mod_state_input.initialize": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_mod_state",
+      "godot_symbol": "source_mods_load_mod_state_input.initialize",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadMod(Fi,boolean,boolean)",
+      "java_expr": "                initialize",
+      "rule": "Initialize flag, last classloader gate leg.",
+      "tests": [
+        "test_c08_mods_load_mod_registration",
+        "test_all_c08_mods_load_mod_input_evidence_is_exact",
+        "test_mods_load_mod_state",
+        "test_reference_graph_and_actual_c08_mods_load_mod"
+      ],
+      "runtime_proof": "/root/C08ModsLoadModProof"
+    },
+    "source_mods_load_mod_state_input.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_mod_state",
+      "godot_symbol": "source_mods_load_mod_state_input.mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadMod(Fi,boolean,boolean)",
+      "java_expr": "            var other = mods.find(m -> m.name.equals(baseName));",
+      "rule": "Existing mod descriptors {name, has_steam_id, loader, root_is_zip, root_path, file_path, file_is_directory, file_name_without_extension}.",
+      "tests": [
+        "test_c08_mods_load_mod_registration",
+        "test_all_c08_mods_load_mod_input_evidence_is_exact",
+        "test_mods_load_mod_state",
+        "test_reference_graph_and_actual_c08_mods_load_mod"
+      ],
+      "runtime_proof": "/root/C08ModsLoadModProof"
+    },
+    "source_mods_load_mod_state_input.env": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_mod_state",
+      "godot_symbol": "source_mods_load_mod_state_input.env",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadMod(Fi,boolean,boolean)",
+      "java_expr": "            if(android){",
+      "rule": "Platform/settings descriptor {android, ios, headless, skip_mod_loading, skip_mod_code, settings, main_file_exists, version_at_least, min_java_mod_game_version, cache_path, loader, superclass_name, superclass_loader_same, main_is_plugin, load_jar_throws, class_for_name_throws, constructor_throws}.",
+      "tests": [
+        "test_c08_mods_load_mod_registration",
+        "test_all_c08_mods_load_mod_input_evidence_is_exact",
+        "test_mods_load_mod_state",
+        "test_reference_graph_and_actual_c08_mods_load_mod"
+      ],
+      "runtime_proof": "/root/C08ModsLoadModProof"
+    },
+    "source_mods_load_mod_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_mod_state",
+      "godot_symbol": "source_mods_load_mod_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadMod(Fi,boolean,boolean)",
+      "java_expr": "        ZipFi rootZip = null;",
+      "rule": "Zip, meta, overwrite, gate, classloader, settings and log ops in Java evaluation order.",
+      "tests": [
+        "test_c08_mods_load_mod_registration",
+        "test_all_c08_mods_load_mod_input_evidence_is_exact",
+        "test_mods_load_mod_state",
+        "test_reference_graph_and_actual_c08_mods_load_mod"
+      ],
+      "runtime_proof": "/root/C08ModsLoadModProof"
+    },
+    "source_mods_load_mod_state_result.thrown": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_mod_state",
+      "godot_symbol": "source_mods_load_mod_state_result.thrown",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadMod(Fi,boolean,boolean)",
+      "java_expr": "            throw e;",
+      "rule": "Rethrown exception descriptor after rootZip delete, null on success.",
+      "tests": [
+        "test_c08_mods_load_mod_registration",
+        "test_all_c08_mods_load_mod_input_evidence_is_exact",
+        "test_mods_load_mod_state",
+        "test_reference_graph_and_actual_c08_mods_load_mod"
+      ],
+      "runtime_proof": "/root/C08ModsLoadModProof"
+    },
+    "source_mods_load_mod_state_result.loaded_mod": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_mod_state",
+      "godot_symbol": "source_mods_load_mod_state_result.loaded_mod",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadMod(Fi,boolean,boolean)",
+      "java_expr": "            return new LoadedMod(sourceFile, zip, mainMod, loader, meta);",
+      "rule": "LoadedMod descriptor {file, root, main, loader, meta_name, meta_hidden, meta_version, base_name, main_class}, null on throw.",
+      "tests": [
+        "test_c08_mods_load_mod_registration",
+        "test_all_c08_mods_load_mod_input_evidence_is_exact",
+        "test_mods_load_mod_state",
+        "test_reference_graph_and_actual_c08_mods_load_mod"
+      ],
+      "runtime_proof": "/root/C08ModsLoadModProof"
+    },
+    "source_mods_load_mod_state_result.mods_remaining": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_mod_state",
+      "godot_symbol": "source_mods_load_mod_state_result.mods_remaining",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadMod(Fi,boolean,boolean)",
+      "java_expr": "                    mods.remove(other);",
+      "rule": "Existing mod names after possible overwrite removal.",
+      "tests": [
+        "test_c08_mods_load_mod_registration",
+        "test_all_c08_mods_load_mod_input_evidence_is_exact",
+        "test_mods_load_mod_state",
+        "test_reference_graph_and_actual_c08_mods_load_mod"
+      ],
+      "runtime_proof": "/root/C08ModsLoadModProof"
+    },
+    "source_mods_load_mod_state_result.settings": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_mod_state",
+      "godot_symbol": "source_mods_load_mod_state_result.settings",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.loadMod(Fi,boolean,boolean)",
+      "java_expr": "                Core.settings.put(\"mod-\" + baseName + \"-enabled\", false);",
+      "rule": "Settings after possible skipModLoading put; log leg re-reads it.",
+      "tests": [
+        "test_c08_mods_load_mod_registration",
+        "test_all_c08_mods_load_mod_input_evidence_is_exact",
+        "test_mods_load_mod_state",
+        "test_reference_graph_and_actual_c08_mods_load_mod"
+      ],
+      "runtime_proof": "/root/C08ModsLoadModProof"
     }
   },
   "version": 1

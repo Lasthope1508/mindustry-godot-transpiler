@@ -393878,6 +393878,124 @@
       },
       "runtime_proof": "/root/C08ModsLoadContentAllProof",
       "rule": "Source-backed Mods.loadContent() state from Mods.java."
+    },
+    "source_mods_load_mod_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_load_mod_state",
+      "source_slice": "N2857",
+      "keys": {
+        "source": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            Fi zip = resolveRoot(sourceFile.isDirectory() ? sourceFile : (rootZip = new ZipFi(sourceFile)));",
+          "rule": "Source descriptor {path, is_directory, root_path, meta, resolve_throws, find_meta_throws}; meta is null or {name, main, hidden, version, java, min_major, legacy_compatible, blacklisted}.",
+          "used_by": [
+            "SourceModsState.source_mods_load_mod_state"
+          ]
+        },
+        "overwrite": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                if(overwrite && !other.hasSteamID()){",
+          "rule": "Overwrite flag; steam check only evaluated when true.",
+          "used_by": [
+            "SourceModsState.source_mods_load_mod_state"
+          ]
+        },
+        "initialize": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                initialize",
+          "rule": "Initialize flag, last classloader gate leg.",
+          "used_by": [
+            "SourceModsState.source_mods_load_mod_state"
+          ]
+        },
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            var other = mods.find(m -> m.name.equals(baseName));",
+          "rule": "Existing mod descriptors {name, has_steam_id, loader, root_is_zip, root_path, file_path, file_is_directory, file_name_without_extension}.",
+          "used_by": [
+            "SourceModsState.source_mods_load_mod_state"
+          ]
+        },
+        "env": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            if(android){",
+          "rule": "Platform/settings descriptor {android, ios, headless, skip_mod_loading, skip_mod_code, settings, main_file_exists, version_at_least, min_java_mod_game_version, cache_path, loader, superclass_name, superclass_loader_same, main_is_plugin, load_jar_throws, class_for_name_throws, constructor_throws}.",
+          "used_by": [
+            "SourceModsState.source_mods_load_mod_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsLoadModProof",
+      "rule": "Source-backed Mods.loadMod(Fi,boolean,boolean) state from Mods.java."
+    },
+    "source_mods_load_mod_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_load_mod_state",
+      "source_slice": "N2857",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        ZipFi rootZip = null;",
+          "rule": "Zip, meta, overwrite, gate, classloader, settings and log ops in Java evaluation order.",
+          "used_by": [
+            "SourceModsState.source_mods_load_mod_state"
+          ]
+        },
+        "thrown": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            throw e;",
+          "rule": "Rethrown exception descriptor after rootZip delete, null on success.",
+          "used_by": [
+            "SourceModsState.source_mods_load_mod_state"
+          ]
+        },
+        "loaded_mod": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            return new LoadedMod(sourceFile, zip, mainMod, loader, meta);",
+          "rule": "LoadedMod descriptor {file, root, main, loader, meta_name, meta_hidden, meta_version, base_name, main_class}, null on throw.",
+          "used_by": [
+            "SourceModsState.source_mods_load_mod_state"
+          ]
+        },
+        "mods_remaining": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                    mods.remove(other);",
+          "rule": "Existing mod names after possible overwrite removal.",
+          "used_by": [
+            "SourceModsState.source_mods_load_mod_state"
+          ]
+        },
+        "settings": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                Core.settings.put(\"mod-\" + baseName + \"-enabled\", false);",
+          "rule": "Settings after possible skipModLoading put; log leg re-reads it.",
+          "used_by": [
+            "SourceModsState.source_mods_load_mod_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsLoadModProof",
+      "rule": "Source-backed Mods.loadMod(Fi,boolean,boolean) state from Mods.java."
     }
   },
   "version": 1
