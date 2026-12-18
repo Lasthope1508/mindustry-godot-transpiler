@@ -1088,6 +1088,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2846 `C08SerpuloTechTreeLoadProof` — Linux GREEN 2026-12-18 (8 key). First commit: b8ec4417.
 - [ ] N2847 `C08UnitTypesLoadProof` — Linux GREEN 2026-12-18 (8 key). First commit: 670b6246.
 - [ ] N2848 `C08UnitTypeSetStatsProof`/`C08UnitTypeLoadProof`/`C08UnitTypeGetRegionsToOutlineProof`/`C08ParticleWeatherLoadProof`/`C08ParticleWeatherUpdateProof`/`C08RainWeatherLoadProof` — Linux GREEN 2026-12-18 (8 key each). First commit: ba4f2384.
+- [ ] N2849 `C08TypeIOReadControllerProof` — Linux GREEN 2026-12-18 (8 key). First commit: eed80ae3.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

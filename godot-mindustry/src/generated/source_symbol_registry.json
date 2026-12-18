@@ -348377,6 +348377,662 @@
         "test_reference_graph_and_actual_c08_rain_weather_load"
       ],
       "runtime_proof": "/root/C08RainWeatherLoadProof"
+    },
+    "source_type_io_read_controller_state_input.type_byte": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.type_byte",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "        byte type = read.b();",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input type_byte.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_input.prev_kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.prev_kind",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "    public static UnitController readController(Reads read, UnitController prev){",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input prev_kind.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_input.id_or_pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.id_or_pos",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "            int id = read.i();",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input id_or_pos.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_input.player": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.player",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "            Player player = Groups.player.getByID(id);",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input player.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_input.building": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.building",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                pai.controller = world.build(pos);",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input building.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_input.has_attack": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.has_attack",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "            boolean hasAttack = read.bool(), hasPos = read.bool();",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input has_attack.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_input.has_pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.has_pos",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "            boolean hasAttack = read.bool(), hasPos = read.bool();",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input has_pos.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_input.prev_target_pos_is_null": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.prev_target_pos_is_null",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                if(ai.targetPos == null) ai.targetPos = new Vec2();",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input prev_target_pos_is_null.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_input.target_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.target_x",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                ai.targetPos.set(read.f(), read.f());",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input target_x.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_input.target_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.target_y",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                ai.targetPos.set(read.f(), read.f());",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input target_y.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_input.attack_entity_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.attack_entity_type",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                byte entityType = read.b();",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input attack_entity_type.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_input.attack_id_or_pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.attack_id_or_pos",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                    ai.attackTarget = world.build(read.i());",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input attack_id_or_pos.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_input.attack_building": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.attack_building",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                    ai.attackTarget = world.build(read.i());",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input attack_building.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_input.attack_unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.attack_unit",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                    ai.attackTarget = Groups.unit.getByID(ai.readAttackTarget = read.i());",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input attack_unit.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_input.command_id_byte": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.command_id_byte",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                byte id = read.b();",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input command_id_byte.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_input.command_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.command_name",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                ai.command = id < 0 ? null : content.unitCommand(id);",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input command_name.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_input.queue_length": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.queue_length",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                int length = read.ub();",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input queue_length.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_input.queue_entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.queue_entries",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                for(int i = 0; i < length; i++){",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input queue_entries.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_input.stance_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.stance_count",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                int stances = read.ub();",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input stance_count.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_input.stance_ids": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_input.stance_ids",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                    ai.setStance(readStance(read));",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) input stance_ids.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.ops",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "        byte type = read.b();",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output ops.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.result_kind": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.result_kind",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "    public static UnitController readController(Reads read, UnitController prev){",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output result_kind.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.result_is_prev": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.result_is_prev",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "            if(player == null) return prev;",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output result_is_prev.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.controller": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.controller",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                pai.controller = world.build(pos);",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output controller.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.control_timer": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.control_timer",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                out.controlTimer = LogicAI.logicControlTimeout;",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output control_timer.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.control_timer_set": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.control_timer_set",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                out.controlTimer = LogicAI.logicControlTimeout;",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output control_timer_set.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.target_pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.target_pos",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                ai.targetPos.set(read.f(), read.f());",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output target_pos.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.target_pos_created": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.target_pos_created",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                if(ai.targetPos == null) ai.targetPos = new Vec2();",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output target_pos_created.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.setup_last_pos": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.setup_last_pos",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "            ai.setupLastPos();",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output setup_last_pos.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.read_attack_target": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.read_attack_target",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "            ai.readAttackTarget = -1;",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output read_attack_target.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.attack_target": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.attack_target",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                    ai.attackTarget = Groups.unit.getByID(ai.readAttackTarget = read.i());",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output attack_target.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.command": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.command",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                if(ai.command == null) ai.command = UnitCommand.moveCommand;",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output command.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.command_changed": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.command_changed",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                byte id = read.b();",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output command_changed.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.command_lookup_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.command_lookup_checked",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                ai.command = id < 0 ? null : content.unitCommand(id);",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output command_lookup_checked.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.command_queue": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.command_queue",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                ai.commandQueue.clear();",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output command_queue.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.queue_cleared": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.queue_cleared",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                ai.commandQueue.clear();",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output queue_cleared.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.stances": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.stances",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                ai.setStance(readStance(read));",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output stances.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.stances_changed": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.stances_changed",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                ai.setStance(readStance(read));",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output stances_changed.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.player_lookup_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.player_lookup_checked",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "            Player player = Groups.player.getByID(id);",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output player_lookup_checked.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.building_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.building_checked",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                pai.controller = world.build(pos);",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output building_checked.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
+    },
+    "source_type_io_read_controller_state_result.throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "godot_symbol": "source_type_io_read_controller_state_result.throws",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "java_method": "TypeIO.readController(Reads, UnitController)",
+      "java_expr": "                for(int i = 0; i < length; i++){",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) output throws.",
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof"
     }
   },
   "version": 1

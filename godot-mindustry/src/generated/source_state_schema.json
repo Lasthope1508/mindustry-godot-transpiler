@@ -391480,6 +391480,434 @@
       },
       "runtime_proof": "/root/C08RainWeatherLoadProof",
       "rule": "Source-backed RainWeather.load() state."
+    },
+    "source_type_io_read_controller_state_input": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "source_slice": "N2849",
+      "keys": {
+        "type_byte": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        byte type = read.b();",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input type_byte.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "prev_kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "    public static UnitController readController(Reads read, UnitController prev){",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input prev_kind.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "id_or_pos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            int id = read.i();",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input id_or_pos.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "player": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            Player player = Groups.player.getByID(id);",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input player.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "building": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                pai.controller = world.build(pos);",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input building.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "has_attack": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            boolean hasAttack = read.bool(), hasPos = read.bool();",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input has_attack.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "has_pos": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            boolean hasAttack = read.bool(), hasPos = read.bool();",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input has_pos.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "prev_target_pos_is_null": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                if(ai.targetPos == null) ai.targetPos = new Vec2();",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input prev_target_pos_is_null.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "target_x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                ai.targetPos.set(read.f(), read.f());",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input target_x.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "target_y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                ai.targetPos.set(read.f(), read.f());",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input target_y.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "attack_entity_type": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                byte entityType = read.b();",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input attack_entity_type.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "attack_id_or_pos": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                    ai.attackTarget = world.build(read.i());",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input attack_id_or_pos.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "attack_building": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                    ai.attackTarget = world.build(read.i());",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input attack_building.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "attack_unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                    ai.attackTarget = Groups.unit.getByID(ai.readAttackTarget = read.i());",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input attack_unit.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "command_id_byte": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                byte id = read.b();",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input command_id_byte.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "command_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                ai.command = id < 0 ? null : content.unitCommand(id);",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input command_name.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "queue_length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                int length = read.ub();",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input queue_length.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "queue_entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                for(int i = 0; i < length; i++){",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input queue_entries.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "stance_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                int stances = read.ub();",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input stance_count.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "stance_ids": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                    ai.setStance(readStance(read));",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) input stance_ids.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadControllerProof",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) state."
+    },
+    "source_type_io_read_controller_state_result": {
+      "status": "active",
+      "owner": "SourceTypeIOState.source_type_io_read_controller_state",
+      "source_slice": "N2849",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "        byte type = read.b();",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output ops.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "result_kind": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "    public static UnitController readController(Reads read, UnitController prev){",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output result_kind.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "result_is_prev": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            if(player == null) return prev;",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output result_is_prev.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "controller": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                pai.controller = world.build(pos);",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output controller.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "control_timer": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                out.controlTimer = LogicAI.logicControlTimeout;",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output control_timer.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "control_timer_set": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                out.controlTimer = LogicAI.logicControlTimeout;",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output control_timer_set.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "target_pos": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                ai.targetPos.set(read.f(), read.f());",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output target_pos.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "target_pos_created": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                if(ai.targetPos == null) ai.targetPos = new Vec2();",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output target_pos_created.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "setup_last_pos": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            ai.setupLastPos();",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output setup_last_pos.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "read_attack_target": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            ai.readAttackTarget = -1;",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output read_attack_target.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "attack_target": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                    ai.attackTarget = Groups.unit.getByID(ai.readAttackTarget = read.i());",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output attack_target.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "command": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                if(ai.command == null) ai.command = UnitCommand.moveCommand;",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output command.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "command_changed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                byte id = read.b();",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output command_changed.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "command_lookup_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                ai.command = id < 0 ? null : content.unitCommand(id);",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output command_lookup_checked.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "command_queue": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                ai.commandQueue.clear();",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output command_queue.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "queue_cleared": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                ai.commandQueue.clear();",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output queue_cleared.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "stances": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                ai.setStance(readStance(read));",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output stances.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "stances_changed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                ai.setStance(readStance(read));",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output stances_changed.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "player_lookup_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "            Player player = Groups.player.getByID(id);",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output player_lookup_checked.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "building_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                pai.controller = world.build(pos);",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output building_checked.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        },
+        "throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/TypeIO.java",
+          "java_expr": "                for(int i = 0; i < length; i++){",
+          "rule": "Source-backed TypeIO.readController(Reads, UnitController) output throws.",
+          "used_by": [
+            "SourceTypeIOState.source_type_io_read_controller_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TypeIOReadControllerProof",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) state."
     }
   },
   "version": 1

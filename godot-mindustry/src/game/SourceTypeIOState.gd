@@ -883,6 +883,172 @@ static func source_type_io_write_controller_state(kind: String, player_id: int, 
 		return {"ops": [["b", 5]]}
 	return {"ops": [["b", 2]]}
 
+# TypeIO.readController (N2849, TypeIO.java:724-823):
+# stream/entity-descriptor frame confirmed by
+# main thread at numbering N2849 per TypeIO
+# stream precedents N2818/N2819/N2820: inputs
+# are the already-read stream values plus the
+# callee results (player/building/unit/command
+# tokens); ops pins the exact Java read order.
+# prev_kind tags prev: player/logic/command/
+# assembler/ai/other/null. Type 0 returns the
+# looked-up player, or prev when missing; type
+# 1 discards an int and returns prev; type 3
+# reuses a LogicAI prev (controller replaced,
+# timer untouched) else a new LogicAI with
+# controlTimer = logicControlTimeout (600) --
+# world.build may be null either way. Command
+# types 4/6/7/8/9 reuse a CommandAI prev else
+# new: hasAttack bool read before hasPos bool,
+# targetPos reused when prev had one, created
+# when null, nulled when hasPos false;
+# setupLastPos always runs; readAttackTarget
+# reset to -1 and only the unit attack branch
+# (entityType != 1, any other byte) assigns it;
+# command byte only type 6+, negative id skips
+# the content lookup (short-circuit) and both
+# negative and unknown ids fall back to
+# moveCommand; queue only type 7+ (cleared
+# first, unsigned-byte length, entry kind 0
+# building/1 unit skipped when lookup null, 2
+# vec2, other kinds read NO payload); stances
+# type 8 single, type 9 unsigned-byte count.
+# Type 5 reuses an AssemblerAI prev else new.
+# Any other type: new GroundAI unless prev is
+# an AIController that is not LogicAI (command/
+# assembler/ai prev kept; logic/player/other/
+# null replaced). Missing queue/stance entries
+# model a stream EOF throw: partial state kept.
+static func source_type_io_read_controller_state(type_byte: int, prev_kind: String, id_or_pos: int, player: Variant, building: Variant, has_attack: bool, has_pos: bool, prev_target_pos_is_null: bool, target_x: float, target_y: float, attack_entity_type: int, attack_id_or_pos: int, attack_building: Variant, attack_unit: Variant, command_id_byte: int, command_name: Variant, queue_length: int, queue_entries: Array, stance_count: int, stance_ids: Array) -> Dictionary:
+	var type_value: int = wrapi(type_byte, -128, 128)
+	var id_value: int = wrapi(id_or_pos, -2147483648, 2147483648)
+	var ops: Array = [["read_b", type_value]]
+	var result: Dictionary = {"ops": ops, "result_kind": prev_kind, "result_is_prev": true, "controller": null, "control_timer": 0.0, "control_timer_set": false, "target_pos": null, "target_pos_created": false, "setup_last_pos": false, "read_attack_target": -1, "attack_target": null, "command": null, "command_changed": false, "command_lookup_checked": false, "command_queue": [], "queue_cleared": false, "stances": [], "stances_changed": false, "player_lookup_checked": false, "building_checked": false, "throws": false}
+	if type_value == 0:
+		ops.append(["read_i", id_value])
+		ops.append(["player_get_by_id", id_value])
+		result["player_lookup_checked"] = true
+		if player != null:
+			result["result_kind"] = "player"
+			result["result_is_prev"] = false
+		return result
+	if type_value == 1:
+		ops.append(["read_i", id_value])
+		return result
+	if type_value == 3:
+		ops.append(["read_i", id_value])
+		ops.append(["world_build", id_value])
+		result["building_checked"] = true
+		result["controller"] = building
+		if prev_kind == "logic":
+			return result
+		result["result_kind"] = "logic"
+		result["result_is_prev"] = false
+		result["control_timer"] = 600.0
+		result["control_timer_set"] = true
+		return result
+	if type_value == 4 or type_value == 6 or type_value == 7 or type_value == 8 or type_value == 9:
+		result["result_kind"] = "command"
+		result["result_is_prev"] = prev_kind == "command"
+		ops.append(["read_bool", has_attack])
+		ops.append(["read_bool", has_pos])
+		if has_pos:
+			var fx: float = PackedFloat32Array([target_x])[0]
+			var fy: float = PackedFloat32Array([target_y])[0]
+			ops.append(["read_f", fx])
+			ops.append(["read_f", fy])
+			result["target_pos"] = [fx, fy]
+			result["target_pos_created"] = prev_target_pos_is_null
+		ops.append(["setup_last_pos"])
+		result["setup_last_pos"] = true
+		if has_attack:
+			var entity_type: int = wrapi(attack_entity_type, -128, 128)
+			var attack_id: int = wrapi(attack_id_or_pos, -2147483648, 2147483648)
+			ops.append(["read_b", entity_type])
+			ops.append(["read_i", attack_id])
+			if entity_type == 1:
+				ops.append(["world_build", attack_id])
+				result["building_checked"] = true
+				result["attack_target"] = attack_building
+			else:
+				ops.append(["unit_get_by_id", attack_id])
+				result["read_attack_target"] = attack_id
+				result["attack_target"] = attack_unit
+		if type_value >= 6:
+			var command_id: int = wrapi(command_id_byte, -128, 128)
+			ops.append(["read_b", command_id])
+			result["command_changed"] = true
+			if command_id < 0:
+				result["command"] = "UnitCommand.moveCommand"
+			else:
+				ops.append(["unit_command", command_id])
+				result["command_lookup_checked"] = true
+				result["command"] = command_name if command_name != null else "UnitCommand.moveCommand"
+		if type_value >= 7:
+			ops.append(["command_queue_clear"])
+			result["queue_cleared"] = true
+			var length: int = queue_length & 0xFF
+			ops.append(["read_ub", length])
+			var queue: Array = []
+			for i in range(length):
+				if i >= queue_entries.size():
+					result["command_queue"] = queue
+					result["throws"] = true
+					return result
+				var entry: Dictionary = queue_entries[i]
+				var command_type: int = wrapi(int(entry.get("command_type", 0)), -128, 128)
+				ops.append(["read_b", command_type])
+				if command_type == 0:
+					var pos: int = wrapi(int(entry.get("pos_or_id", 0)), -2147483648, 2147483648)
+					ops.append(["read_i", pos])
+					ops.append(["world_build", pos])
+					if entry.get("building") != null:
+						queue.append(entry.get("building"))
+				elif command_type == 1:
+					var uid: int = wrapi(int(entry.get("pos_or_id", 0)), -2147483648, 2147483648)
+					ops.append(["read_i", uid])
+					ops.append(["unit_get_by_id", uid])
+					if entry.get("unit") != null:
+						queue.append(entry.get("unit"))
+				elif command_type == 2:
+					var qx: float = PackedFloat32Array([float(entry.get("x", 0.0))])[0]
+					var qy: float = PackedFloat32Array([float(entry.get("y", 0.0))])[0]
+					ops.append(["read_f", qx])
+					ops.append(["read_f", qy])
+					queue.append([qx, qy])
+			result["command_queue"] = queue
+		if type_value == 8:
+			result["stances_changed"] = true
+			if stance_ids.is_empty():
+				result["throws"] = true
+				return result
+			ops.append(["read_stance", stance_ids[0]])
+			result["stances"] = [stance_ids[0]]
+		elif type_value == 9:
+			result["stances_changed"] = true
+			var count: int = stance_count & 0xFF
+			ops.append(["read_ub", count])
+			var stances: Array = []
+			for i in range(count):
+				if i >= stance_ids.size():
+					result["stances"] = stances
+					result["throws"] = true
+					return result
+				ops.append(["read_stance", stance_ids[i]])
+				stances.append(stance_ids[i])
+			result["stances"] = stances
+		return result
+	if type_value == 5:
+		if prev_kind == "assembler":
+			return result
+		result["result_kind"] = "assembler"
+		result["result_is_prev"] = false
+		return result
+	if prev_kind == "command" or prev_kind == "assembler" or prev_kind == "ai":
+		return result
+	result["result_kind"] = "ground"
+	result["result_is_prev"] = false
+	return result
 # TypeIO.writeKick (N2711, TypeIO.java:825-827):
 # public static void writeKick(Writes write, KickReason reason){
 # write.b((byte)reason.ordinal());

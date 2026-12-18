@@ -155470,6 +155470,146 @@
       "runtime_proof": "/root/C08UnitTypeSetStatsProof; /root/C08UnitTypeLoadProof; /root/C08UnitTypeGetRegionsToOutlineProof; /root/C08ParticleWeatherLoadProof; /root/C08ParticleWeatherUpdateProof; /root/C08RainWeatherLoadProof",
       "rule": "Source-backed N2848 bundled descriptor state.",
       "return_type": "Dictionary"
+    },
+    "SourceTypeIOState.source_type_io_read_controller_state": {
+      "status": "active",
+      "source_slice": "N2849",
+      "java_source": "core/src/mindustry/io/TypeIO.java",
+      "source_method": "TypeIO.readController(Reads, UnitController)",
+      "params": [
+        {
+          "name": "type_byte",
+          "type": "int",
+          "schema": "source_type_io_read_controller_state_input.type_byte"
+        },
+        {
+          "name": "prev_kind",
+          "type": "String",
+          "schema": "source_type_io_read_controller_state_input.prev_kind"
+        },
+        {
+          "name": "id_or_pos",
+          "type": "int",
+          "schema": "source_type_io_read_controller_state_input.id_or_pos"
+        },
+        {
+          "name": "player",
+          "type": "Variant",
+          "schema": "source_type_io_read_controller_state_input.player"
+        },
+        {
+          "name": "building",
+          "type": "Variant",
+          "schema": "source_type_io_read_controller_state_input.building"
+        },
+        {
+          "name": "has_attack",
+          "type": "bool",
+          "schema": "source_type_io_read_controller_state_input.has_attack"
+        },
+        {
+          "name": "has_pos",
+          "type": "bool",
+          "schema": "source_type_io_read_controller_state_input.has_pos"
+        },
+        {
+          "name": "prev_target_pos_is_null",
+          "type": "bool",
+          "schema": "source_type_io_read_controller_state_input.prev_target_pos_is_null"
+        },
+        {
+          "name": "target_x",
+          "type": "float",
+          "schema": "source_type_io_read_controller_state_input.target_x"
+        },
+        {
+          "name": "target_y",
+          "type": "float",
+          "schema": "source_type_io_read_controller_state_input.target_y"
+        },
+        {
+          "name": "attack_entity_type",
+          "type": "int",
+          "schema": "source_type_io_read_controller_state_input.attack_entity_type"
+        },
+        {
+          "name": "attack_id_or_pos",
+          "type": "int",
+          "schema": "source_type_io_read_controller_state_input.attack_id_or_pos"
+        },
+        {
+          "name": "attack_building",
+          "type": "Variant",
+          "schema": "source_type_io_read_controller_state_input.attack_building"
+        },
+        {
+          "name": "attack_unit",
+          "type": "Variant",
+          "schema": "source_type_io_read_controller_state_input.attack_unit"
+        },
+        {
+          "name": "command_id_byte",
+          "type": "int",
+          "schema": "source_type_io_read_controller_state_input.command_id_byte"
+        },
+        {
+          "name": "command_name",
+          "type": "Variant",
+          "schema": "source_type_io_read_controller_state_input.command_name"
+        },
+        {
+          "name": "queue_length",
+          "type": "int",
+          "schema": "source_type_io_read_controller_state_input.queue_length"
+        },
+        {
+          "name": "queue_entries",
+          "type": "Array",
+          "schema": "source_type_io_read_controller_state_input.queue_entries"
+        },
+        {
+          "name": "stance_count",
+          "type": "int",
+          "schema": "source_type_io_read_controller_state_input.stance_count"
+        },
+        {
+          "name": "stance_ids",
+          "type": "Array",
+          "schema": "source_type_io_read_controller_state_input.stance_ids"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result_kind",
+        "result_is_prev",
+        "controller",
+        "control_timer",
+        "control_timer_set",
+        "target_pos",
+        "target_pos_created",
+        "setup_last_pos",
+        "read_attack_target",
+        "attack_target",
+        "command",
+        "command_changed",
+        "command_lookup_checked",
+        "command_queue",
+        "queue_cleared",
+        "stances",
+        "stances_changed",
+        "player_lookup_checked",
+        "building_checked",
+        "throws"
+      ],
+      "tests": [
+        "test_c08_type_io_read_controller_registration",
+        "test_all_c08_type_io_read_controller_input_evidence_is_exact",
+        "test_type_io_read_controller_state",
+        "test_reference_graph_and_actual_c08_type_io_read_controller"
+      ],
+      "runtime_proof": "/root/C08TypeIOReadControllerProof",
+      "rule": "Source-backed TypeIO.readController(Reads, UnitController) state."
     }
   },
   "policy": {
