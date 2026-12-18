@@ -1019,6 +1019,22 @@ static func source_map_objectives_objective_marker_control_state(marker: Diction
 	return {"marker": result}
 
 
+# MapObjectives.ObjectiveMarker.setText(String, boolean)
+# (MapObjectives.java:768, N2850): base body is empty;
+# the same marker identity returns untouched, text and
+# fetch are ignored (subclass overrides are separate).
+static func source_map_objectives_objective_marker_set_text_state(marker: Dictionary, text: Variant, fetch: bool) -> Dictionary:
+	return {"marker": marker, "calls": [], "changed": false}
+
+
+# MapObjectives.ObjectiveMarker.setTexture(Object)
+# (MapObjectives.java:770, N2850): base body is empty;
+# the same marker identity returns untouched, texture
+# is ignored (subclass overrides are separate).
+static func source_map_objectives_objective_marker_set_texture_state(marker: Dictionary, texture: Variant) -> Dictionary:
+	return {"marker": marker, "calls": [], "changed": false}
+
+
 # MapObjectives.ObjectiveMarker.typeName() (MapObjectives.java:773-776):
 #     public String typeName(){
 #         String className = getClass().getSimpleName().replace("Marker", "");

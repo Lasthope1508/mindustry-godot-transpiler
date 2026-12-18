@@ -391908,6 +391908,378 @@
       },
       "runtime_proof": "/root/C08TypeIOReadControllerProof",
       "rule": "Source-backed TypeIO.readController(Reads, UnitController) state."
+    },
+    "source_map_objectives_objective_marker_set_text_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_set_text_state",
+      "source_slice": "N2850",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void setText(String text, boolean fetch){}",
+          "rule": "Source-backed MapObjectives.ObjectiveMarker.setText(String, boolean) input marker.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_set_text_state"
+          ]
+        },
+        "text": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void setText(String text, boolean fetch){}",
+          "rule": "Source-backed MapObjectives.ObjectiveMarker.setText(String, boolean) input text.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_set_text_state"
+          ]
+        },
+        "fetch": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void setText(String text, boolean fetch){}",
+          "rule": "Source-backed MapObjectives.ObjectiveMarker.setText(String, boolean) input fetch.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_set_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectiveMarkerSetTextProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.setText(String, boolean) state."
+    },
+    "source_map_objectives_objective_marker_set_text_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_set_text_state",
+      "source_slice": "N2850",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void setText(String text, boolean fetch){}",
+          "rule": "Source-backed MapObjectives.ObjectiveMarker.setText(String, boolean) output marker.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_set_text_state"
+          ]
+        },
+        "calls": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void setText(String text, boolean fetch){}",
+          "rule": "Source-backed MapObjectives.ObjectiveMarker.setText(String, boolean) output calls.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_set_text_state"
+          ]
+        },
+        "changed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void setText(String text, boolean fetch){}",
+          "rule": "Source-backed MapObjectives.ObjectiveMarker.setText(String, boolean) output changed.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_set_text_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectiveMarkerSetTextProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.setText(String, boolean) state."
+    },
+    "source_map_objectives_objective_marker_set_texture_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_set_texture_state",
+      "source_slice": "N2850",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void setTexture(Object texture){}",
+          "rule": "Source-backed MapObjectives.ObjectiveMarker.setTexture(Object) input marker.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_set_texture_state"
+          ]
+        },
+        "texture": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void setTexture(Object texture){}",
+          "rule": "Source-backed MapObjectives.ObjectiveMarker.setTexture(Object) input texture.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_set_texture_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectiveMarkerSetTextureProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.setTexture(Object) state."
+    },
+    "source_map_objectives_objective_marker_set_texture_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_objective_marker_set_texture_state",
+      "source_slice": "N2850",
+      "keys": {
+        "marker": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void setTexture(Object texture){}",
+          "rule": "Source-backed MapObjectives.ObjectiveMarker.setTexture(Object) output marker.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_set_texture_state"
+          ]
+        },
+        "calls": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void setTexture(Object texture){}",
+          "rule": "Source-backed MapObjectives.ObjectiveMarker.setTexture(Object) output calls.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_set_texture_state"
+          ]
+        },
+        "changed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        public void setTexture(Object texture){}",
+          "rule": "Source-backed MapObjectives.ObjectiveMarker.setTexture(Object) output changed.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_objective_marker_set_texture_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ObjectiveMarkerSetTextureProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.setTexture(Object) state."
+    },
+    "source_filter_option_block_build_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_filter_option_block_build_state",
+      "source_slice": "N2850",
+      "keys": {
+        "name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "                .setRegion(supplier.get() == Blocks.air ? Icon.none.getRegion() : supplier.get().uiIcon)).size(iconSmall), () -> {",
+          "rule": "Source-backed FilterOption.BlockOption.build(Table) input name.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_block_build_state"
+          ]
+        },
+        "supplier_name": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "                ui.showInfoFade(\"@copied\");",
+          "rule": "Source-backed FilterOption.BlockOption.build(Table) input supplier_name.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_block_build_state"
+          ]
+        },
+        "supplier_is_air": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "            Button button = table.button(b -> b.image(supplier.get().uiIcon).update(i -> ((TextureRegionDrawable)i.getDrawable())",
+          "rule": "Source-backed FilterOption.BlockOption.build(Table) input supplier_is_air.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_block_build_state"
+          ]
+        },
+        "supplier_ui_icon": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "        public void build(Table table){",
+          "rule": "Source-backed FilterOption.BlockOption.build(Table) input supplier_ui_icon.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_block_build_state"
+          ]
+        },
+        "blocks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "                dialog.cont.pane(t -> {",
+          "rule": "Source-backed FilterOption.BlockOption.build(Table) input blocks.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_block_build_state"
+          ]
+        },
+        "clipboard_block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "                    changed.run();",
+          "rule": "Source-backed FilterOption.BlockOption.build(Table) input clipboard_block.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_block_build_state"
+          ]
+        },
+        "clipboard_filter_pass": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "                    changed.run();",
+          "rule": "Source-backed FilterOption.BlockOption.build(Table) input clipboard_filter_pass.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_block_build_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FilterOptionBlockBuildProof",
+      "rule": "Source-backed FilterOption.BlockOption.build(Table) state."
+    },
+    "source_filter_option_block_build_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_filter_option_block_build_state",
+      "source_slice": "N2850",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "        }",
+          "rule": "Source-backed FilterOption.BlockOption.build(Table) output ops.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_block_build_state"
+          ]
+        },
+        "dialog_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "                        if(!filter.get(block)) continue;",
+          "rule": "Source-backed FilterOption.BlockOption.build(Table) output dialog_ops.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_block_build_state"
+          ]
+        },
+        "dialog_grid": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "                        if(!filter.get(block)) continue;",
+          "rule": "Source-backed FilterOption.BlockOption.build(Table) output dialog_grid.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_block_build_state"
+          ]
+        },
+        "filtered_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "                        });",
+          "rule": "Source-backed FilterOption.BlockOption.build(Table) output filtered_count.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_block_build_state"
+          ]
+        },
+        "fill_parent": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "                        if(++i % 10 == 0) t.row();",
+          "rule": "Source-backed FilterOption.BlockOption.build(Table) output fill_parent.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_block_build_state"
+          ]
+        },
+        "supplier_update_evaluations": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "            Button button = table.button(b -> b.image(supplier.get().uiIcon).update(i -> ((TextureRegionDrawable)i.getDrawable())",
+          "rule": "Source-backed FilterOption.BlockOption.build(Table) output supplier_update_evaluations.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_block_build_state"
+          ]
+        },
+        "middle_click_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "                ui.showInfoFade(\"@copied\");",
+          "rule": "Source-backed FilterOption.BlockOption.build(Table) output middle_click_ops.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_block_build_state"
+          ]
+        },
+        "right_click_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "                }",
+          "rule": "Source-backed FilterOption.BlockOption.build(Table) output right_click_ops.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_block_build_state"
+          ]
+        },
+        "clipboard_lookups": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+          "java_expr": "                    changed.run();",
+          "rule": "Source-backed FilterOption.BlockOption.build(Table) output clipboard_lookups.",
+          "used_by": [
+            "SourceGenerateFilterState.source_filter_option_block_build_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08FilterOptionBlockBuildProof",
+      "rule": "Source-backed FilterOption.BlockOption.build(Table) state."
+    },
+    "source_logic_filter_build_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_logic_filter_build_state",
+      "source_slice": "N2850",
+      "keys": {
+        "code": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+          "java_expr": "                        ui.logic.show(code, null, true, code -> LogicFilter.this.code = code);",
+          "rule": "Source-backed LogicFilter.build(Table) input code.",
+          "used_by": [
+            "SourceGenerateFilterState.source_logic_filter_build_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicFilterBuildProof",
+      "rule": "Source-backed LogicFilter.build(Table) state."
+    },
+    "source_logic_filter_build_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_logic_filter_build_state",
+      "source_slice": "N2850",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+          "java_expr": "                    table.add(\"@filter.option.code\");",
+          "rule": "Source-backed LogicFilter.build(Table) output ops.",
+          "used_by": [
+            "SourceGenerateFilterState.source_logic_filter_build_state"
+          ]
+        },
+        "handler_ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+          "java_expr": "                        ui.logic.show(code, null, true, code -> LogicFilter.this.code = code);",
+          "rule": "Source-backed LogicFilter.build(Table) output handler_ops.",
+          "used_by": [
+            "SourceGenerateFilterState.source_logic_filter_build_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicFilterBuildProof",
+      "rule": "Source-backed LogicFilter.build(Table) state."
     }
   },
   "version": 1

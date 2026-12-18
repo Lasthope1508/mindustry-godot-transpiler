@@ -155610,6 +155610,164 @@
       ],
       "runtime_proof": "/root/C08TypeIOReadControllerProof",
       "rule": "Source-backed TypeIO.readController(Reads, UnitController) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_objective_marker_set_text_state": {
+      "status": "active",
+      "source_slice": "N2850",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.ObjectiveMarker.setText(String, boolean)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_objective_marker_set_text_state_input.marker"
+        },
+        {
+          "name": "text",
+          "type": "Variant",
+          "schema": "source_map_objectives_objective_marker_set_text_state_input.text"
+        },
+        {
+          "name": "fetch",
+          "type": "bool",
+          "schema": "source_map_objectives_objective_marker_set_text_state_input.fetch"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker",
+        "calls",
+        "changed"
+      ],
+      "tests": [
+        "test_c08_objective_marker_set_text_registration",
+        "test_all_c08_objective_marker_set_text_input_evidence_is_exact",
+        "test_objective_marker_set_text_state",
+        "test_reference_graph_and_actual_c08_objective_marker_set_text"
+      ],
+      "runtime_proof": "/root/C08ObjectiveMarkerSetTextProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.setText(String, boolean) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_objective_marker_set_texture_state": {
+      "status": "active",
+      "source_slice": "N2850",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.ObjectiveMarker.setTexture(Object)",
+      "params": [
+        {
+          "name": "marker",
+          "type": "Dictionary",
+          "schema": "source_map_objectives_objective_marker_set_texture_state_input.marker"
+        },
+        {
+          "name": "texture",
+          "type": "Variant",
+          "schema": "source_map_objectives_objective_marker_set_texture_state_input.texture"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "marker",
+        "calls",
+        "changed"
+      ],
+      "tests": [
+        "test_c08_objective_marker_set_texture_registration",
+        "test_all_c08_objective_marker_set_texture_input_evidence_is_exact",
+        "test_objective_marker_set_texture_state",
+        "test_reference_graph_and_actual_c08_objective_marker_set_texture"
+      ],
+      "runtime_proof": "/root/C08ObjectiveMarkerSetTextureProof",
+      "rule": "Source-backed MapObjectives.ObjectiveMarker.setTexture(Object) state."
+    },
+    "SourceGenerateFilterState.source_filter_option_block_build_state": {
+      "status": "active",
+      "source_slice": "N2850",
+      "java_source": "core/src/mindustry/maps/filters/FilterOption.java",
+      "source_method": "FilterOption.BlockOption.build(Table)",
+      "params": [
+        {
+          "name": "name",
+          "type": "String",
+          "schema": "source_filter_option_block_build_state_input.name"
+        },
+        {
+          "name": "supplier_name",
+          "type": "String",
+          "schema": "source_filter_option_block_build_state_input.supplier_name"
+        },
+        {
+          "name": "supplier_is_air",
+          "type": "bool",
+          "schema": "source_filter_option_block_build_state_input.supplier_is_air"
+        },
+        {
+          "name": "supplier_ui_icon",
+          "type": "String",
+          "schema": "source_filter_option_block_build_state_input.supplier_ui_icon"
+        },
+        {
+          "name": "blocks",
+          "type": "Array",
+          "schema": "source_filter_option_block_build_state_input.blocks"
+        },
+        {
+          "name": "clipboard_block",
+          "type": "Variant",
+          "schema": "source_filter_option_block_build_state_input.clipboard_block"
+        },
+        {
+          "name": "clipboard_filter_pass",
+          "type": "bool",
+          "schema": "source_filter_option_block_build_state_input.clipboard_filter_pass"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "dialog_ops",
+        "dialog_grid",
+        "filtered_count",
+        "fill_parent",
+        "supplier_update_evaluations",
+        "middle_click_ops",
+        "right_click_ops",
+        "clipboard_lookups"
+      ],
+      "tests": [
+        "test_c08_filter_option_block_build_registration",
+        "test_all_c08_filter_option_block_build_input_evidence_is_exact",
+        "test_filter_option_block_build_state",
+        "test_reference_graph_and_actual_c08_filter_option_block_build"
+      ],
+      "runtime_proof": "/root/C08FilterOptionBlockBuildProof",
+      "rule": "Source-backed FilterOption.BlockOption.build(Table) state."
+    },
+    "SourceGenerateFilterState.source_logic_filter_build_state": {
+      "status": "active",
+      "source_slice": "N2850",
+      "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+      "source_method": "LogicFilter.build(Table)",
+      "params": [
+        {
+          "name": "code",
+          "type": "Variant",
+          "schema": "source_logic_filter_build_state_input.code"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "handler_ops"
+      ],
+      "tests": [
+        "test_c08_logic_filter_build_registration",
+        "test_all_c08_logic_filter_build_input_evidence_is_exact",
+        "test_logic_filter_build_state",
+        "test_reference_graph_and_actual_c08_logic_filter_build"
+      ],
+      "runtime_proof": "/root/C08LogicFilterBuildProof",
+      "rule": "Source-backed LogicFilter.build(Table) state."
     }
   },
   "policy": {

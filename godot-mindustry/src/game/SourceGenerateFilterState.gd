@@ -1408,6 +1408,45 @@ static func source_filter_option_slider_build_state(name: String, display: bool,
 	return {"ops": ops, "base_kind": base_kind, "getter_evaluations": getter_evaluations}
 
 
+# FilterOption.BlockOption.build(Table) (FilterOption.java:105-142,
+# N2850): entity-descriptor op sequence. The button image starts as
+# the supplier uiIcon unconditionally; its update lambda re-reads
+# the supplier (once for air, twice otherwise) and swaps in the
+# none region for air. The click dialog grids only filter-passing
+# blocks in content order, row after every tenth, fill-parent only
+# past 100; air cells use the none region and "@none" tooltip.
+# Middle click copies the supplier name; right click looks the
+# clipboard block up once, again for the filter when present, and
+# a third time for the consumer when it passes (short-circuit).
+static func source_filter_option_block_build_state(name: String, supplier_name: String, supplier_is_air: bool, supplier_ui_icon: String, blocks: Array, clipboard_block: Variant, clipboard_filter_pass: bool) -> Dictionary:
+	var ops: Array = []
+	ops.append(["table_button", supplier_ui_icon, "none" if supplier_is_air else supplier_ui_icon, 24.0, 4, 12.0])
+	ops.append(["button_clicked_middle"])
+	ops.append(["button_clicked_right"])
+	ops.append(["table_add", "@filter.option." + name])
+	var grid: Array = []
+	var count: int = 0
+	for block in blocks:
+		if not block.get("filter_pass"):
+			continue
+		var is_air: bool = block.get("is_air")
+		grid.append([block.get("name"), "none" if is_air else block.get("ui_icon"), 32.0, 3, "@none" if is_air else block.get("localized_name"), ["consumer", "dialog_hide", "changed"]])
+		count += 1
+		if count % 10 == 0:
+			grid.append(["row"])
+	var fill_parent: bool = count > 100
+	var dialog_ops: Array = [["dialog_new", "@filter.option." + name], ["dialog_pane_scroll_x", false], ["dialog_set_fill_parent", fill_parent], ["dialog_add_close_button"], ["dialog_show"]]
+	var middle_click_ops: Array = [["set_clipboard", supplier_name], ["show_info_fade", "@copied"]]
+	var right_click_ops: Array = []
+	var clipboard_lookups: int = 1
+	if clipboard_block != null:
+		clipboard_lookups = 2
+		if clipboard_filter_pass:
+			clipboard_lookups = 3
+			right_click_ops = [["consumer", clipboard_block], ["changed"]]
+	return {"ops": ops, "dialog_ops": dialog_ops, "dialog_grid": grid, "filtered_count": count, "fill_parent": fill_parent, "supplier_update_evaluations": 1 if supplier_is_air else 2, "middle_click_ops": middle_click_ops, "right_click_ops": right_click_ops, "clipboard_lookups": clipboard_lookups}
+
+
 # FilterOption.ToggleOption.build(Table) (FilterOption.java:157-162,
 # N2828): row first, then the checkbox wired to the setter, its checked
 # state read from the getter once, then the changed hook.
@@ -1418,6 +1457,16 @@ static func source_filter_option_toggle_build_state(name: String, getter_value: 
 	ops.append(["check_set_checked", getter_value])
 	ops.append(["check_changed", "changed"])
 	return {"ops": ops, "getter_evaluations": 1}
+
+
+# LogicFilter.build(Table) (LogicFilter.java:22-28, N2850): the
+# anonymous FilterOption inside options(); pencil button (iconSmall
+# 24, pad 4, margin 12) whose click opens the logic dialog with the
+# current code, null executor, true flag and the code setter, then
+# the "@filter.option.code" label.
+static func source_logic_filter_build_state(code: Variant) -> Dictionary:
+	var ops: Array = [["table_button_image", "pencil", 24.0, 4, 12.0], ["table_add", "@filter.option.code"]]
+	return {"ops": ops, "handler_ops": [["logic_show", code, null, true, "set_code"]]}
 
 
 # GenerateFilter.randomize() (GenerateFilter.java:92-94, N2829):
