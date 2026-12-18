@@ -156332,6 +156332,51 @@
       ],
       "runtime_proof": "/root/C08ModsLoadAsyncProof",
       "rule": "Source-backed Mods.loadAsync() state from Mods.java."
+    },
+    "SourceModsState.source_mods_load_all_state": {
+      "status": "active",
+      "source_slice": "N2855",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "source_method": "Mods.load()",
+      "params": [
+        {
+          "name": "local_files",
+          "type": "Array",
+          "schema": "source_mods_load_all_state_input.local_files"
+        },
+        {
+          "name": "workshop_files",
+          "type": "Array",
+          "schema": "source_mods_load_all_state_input.workshop_files"
+        },
+        {
+          "name": "resolved_entries",
+          "type": "Array",
+          "schema": "source_mods_load_all_state_input.resolved_entries"
+        },
+        {
+          "name": "initial_mods",
+          "type": "Array",
+          "schema": "source_mods_load_all_state_input.initial_mods"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "candidates",
+        "metas",
+        "mapping",
+        "mods",
+        "thrown"
+      ],
+      "tests": [
+        "test_c08_mods_load_all_registration",
+        "test_all_c08_mods_load_all_input_evidence_is_exact",
+        "test_mods_load_all_state",
+        "test_reference_graph_and_actual_c08_mods_load_all"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAllProof",
+      "rule": "Source-backed Mods.load() state from Mods.java."
     }
   },
   "policy": {

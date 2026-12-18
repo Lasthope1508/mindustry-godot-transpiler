@@ -501,6 +501,117 @@ static func source_mods_skip_mod_loading_state(failed_to_launch: bool, modcrashd
 	return {"skip_mod_loading": failed_to_launch and modcrashdisable}
 
 
+# Mods.load() (Mods.java:502-571, N2855):
+# file/class-map descriptor frame; local and
+# workshop files, findMeta/resolveDependencies/
+# loadMod results are descriptors, callee legs are
+# ops in Java order. Stem mods_load_all avoids the
+# plain load symbol. After skipModLoading (497),
+# before sortMods (573) in Java order.
+static func source_mods_load_all_state(local_files: Array, workshop_files: Array, resolved_entries: Array, initial_mods: Array) -> Dictionary:
+	var ops: Array = []
+	var meta_files: Array = ["mod.json", "mod.hjson", "plugin.json", "plugin.hjson"]
+	var candidates: Array = []
+	for f in local_files:
+		var meta_checked: bool = false
+		var keep: bool = false
+		if f.get("ext") == "jar" or f.get("ext") == "zip":
+			keep = true
+		elif f.get("is_directory"):
+			meta_checked = true
+			for meta_name in meta_files:
+				if meta_name in f.get("meta_children", []):
+					keep = true
+					break
+		ops.append(["meta_checked", f.get("path"), meta_checked])
+		if keep:
+			candidates.append(f)
+			ops.append(["candidate_add", f.get("path"), "local"])
+	for f in workshop_files:
+		candidates.append(f)
+		ops.append(["candidate_add", f.get("path"), "workshop"])
+	var mapping: Dictionary = {}
+	var metas: Array = []
+	var by_path: Dictionary = {}
+	for f in candidates:
+		by_path[f.get("path")] = f
+		ops.append(["find_meta", f.get("path"), "root" if f.get("is_directory") else "zip"])
+		var meta: Variant = null if f.get("meta_throws") else f.get("meta")
+		if meta == null or meta.get("name") == null:
+			continue
+		metas.append(meta.get("internal_name"))
+		mapping[meta.get("internal_name")] = f.get("path")
+	ops.append(["resolve_dependencies", metas.duplicate()])
+	var mods: Array = []
+	for m in initial_mods:
+		mods.append({"name": m.get("name"), "state": m.get("state"), "supported": m.get("supported"), "should_be_enabled": m.get("should_be_enabled"), "steam_ids": m.get("steam_ids", []).duplicate()})
+	var workshop_paths: Array = []
+	for f in workshop_files:
+		workshop_paths.append(f.get("path"))
+	var thrown: Variant = null
+	for entry in resolved_entries:
+		var file_path: Variant = mapping.get(entry.get("key"))
+		var steam: bool = file_path != null and file_path in workshop_paths
+		ops.append(["workshop_contains", file_path, steam])
+		ops.append(["log_debug_loading", file_path])
+		ops.append(["load_mod", file_path, false, entry.get("state") == "enabled"])
+		var f: Variant = by_path.get(file_path) if file_path != null else null
+		var failure: Variant = entry.get("missing_load_throws") if f == null else f.get("load_throws")
+		if failure == null and f != null and f.get("loaded_null"):
+			thrown = {"type": "NullPointerException", "message": "loadMod returned null"}
+			break
+		if failure == null:
+			var mod_name: String = f.get("meta").get("name")
+			ops.append(["set_state", mod_name, entry.get("state")])
+			var mod: Dictionary = {"name": mod_name, "state": entry.get("state"), "supported": f.get("supported"), "should_be_enabled": f.get("should_be_enabled"), "steam_ids": []}
+			mods.append(mod)
+			ops.append(["mods_add", mod_name])
+			ops.append(["set_last_ordered_mods", null])
+			if steam:
+				mod["steam_ids"].append(f.get("name"))
+				ops.append(["add_steam_id", mod_name, f.get("name")])
+		else:
+			if failure.get("class_name") == "java.lang.ClassNotFoundException":
+				if failure.get("message") == null:
+					thrown = {"type": "NullPointerException", "message": "getMessage() is null"}
+					break
+				if "mindustry.plugin.Plugin" in failure.get("message"):
+					ops.append(["log_warn", "Plugin '" + f.get("name") + "' is outdated and needs to be ported to v7! Update its main class to inherit from 'mindustry.mod.Plugin'."])
+					continue
+			if steam:
+				ops.append(["log_err", "Failed to load mod workshop file " + str(file_path) + ". Skipping."])
+			else:
+				ops.append(["log_err", "Failed to load mod file " + (str(file_path) if file_path != null else "null") + ". Skipping."])
+			ops.append(["log_err_exception", failure.get("class_name"), failure.get("message")])
+	if thrown == null:
+		for mod in mods:
+			ops.append(["update_dependencies", mod.get("name")])
+		for mod in mods:
+			if mod.get("state") != "enabled":
+				ops.append(["is_supported_checked", mod.get("name"), false])
+				ops.append(["should_be_enabled_checked", mod.get("name"), false])
+				continue
+			ops.append(["is_supported_checked", mod.get("name"), true])
+			if not mod.get("supported"):
+				mod["state"] = "unsupported"
+				ops.append(["set_state", mod.get("name"), "unsupported"])
+				ops.append(["should_be_enabled_checked", mod.get("name"), false])
+			else:
+				ops.append(["should_be_enabled_checked", mod.get("name"), true])
+				if not mod.get("should_be_enabled"):
+					mod["state"] = "disabled"
+					ops.append(["set_state", mod.get("name"), "disabled"])
+		ops.append(["sort_mods"])
+		ops.append(["build_files"])
+	var candidate_paths: Array = []
+	for f in candidates:
+		candidate_paths.append(f.get("path"))
+	var out_mods: Array = []
+	for mod in mods:
+		out_mods.append({"name": mod.get("name"), "state": mod.get("state"), "steam_ids": mod.get("steam_ids")})
+	return {"ops": ops, "candidates": candidate_paths, "metas": metas, "mapping": mapping, "mods": out_mods, "thrown": thrown}
+
+
 # Mods.sortMods() (N2723, Mods.java:573-576): sorts the
 # mod list by state ordinal first, then by name, so
 # servers handle mods properly and the dialog order is

@@ -351625,6 +351625,166 @@
         "test_reference_graph_and_actual_c08_mods_load_async"
       ],
       "runtime_proof": "/root/C08ModsLoadAsyncProof"
+    },
+    "source_mods_load_all_state_input.local_files": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_all_state",
+      "godot_symbol": "source_mods_load_all_state_input.local_files",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.load()",
+      "java_expr": "        Seq.with(modDirectory.list())",
+      "rule": "modDirectory.list() file descriptors {path, name, ext, is_directory, meta_children, meta_throws, meta, load_throws, loaded_null, supported, should_be_enabled}.",
+      "tests": [
+        "test_c08_mods_load_all_registration",
+        "test_all_c08_mods_load_all_input_evidence_is_exact",
+        "test_mods_load_all_state",
+        "test_reference_graph_and_actual_c08_mods_load_all"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAllProof"
+    },
+    "source_mods_load_all_state_input.workshop_files": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_all_state",
+      "godot_symbol": "source_mods_load_all_state_input.workshop_files",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.load()",
+      "java_expr": "        platform.getWorkshopContent(LoadedMod.class)",
+      "rule": "Workshop file descriptors in getWorkshopContent order, same shape as local_files.",
+      "tests": [
+        "test_c08_mods_load_all_registration",
+        "test_all_c08_mods_load_all_input_evidence_is_exact",
+        "test_mods_load_all_state",
+        "test_reference_graph_and_actual_c08_mods_load_all"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAllProof"
+    },
+    "source_mods_load_all_state_input.resolved_entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_all_state",
+      "godot_symbol": "source_mods_load_all_state_input.resolved_entries",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.load()",
+      "java_expr": "        var resolved = resolveDependencies(metas);",
+      "rule": "resolveDependencies(metas) ordered entries {key, state, missing_load_throws}.",
+      "tests": [
+        "test_c08_mods_load_all_registration",
+        "test_all_c08_mods_load_all_input_evidence_is_exact",
+        "test_mods_load_all_state",
+        "test_reference_graph_and_actual_c08_mods_load_all"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAllProof"
+    },
+    "source_mods_load_all_state_input.initial_mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_all_state",
+      "godot_symbol": "source_mods_load_all_state_input.initial_mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.load()",
+      "java_expr": "        mods.each(this::updateDependencies);",
+      "rule": "Pre-existing mods descriptors {name, state, supported, should_be_enabled, steam_ids}.",
+      "tests": [
+        "test_c08_mods_load_all_registration",
+        "test_all_c08_mods_load_all_input_evidence_is_exact",
+        "test_mods_load_all_state",
+        "test_reference_graph_and_actual_c08_mods_load_all"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAllProof"
+    },
+    "source_mods_load_all_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_all_state",
+      "godot_symbol": "source_mods_load_all_state_result.ops",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.load()",
+      "java_expr": "        var candidates = new Seq<Fi>();",
+      "rule": "Candidate, meta, load, log and state ops in Java evaluation order.",
+      "tests": [
+        "test_c08_mods_load_all_registration",
+        "test_all_c08_mods_load_all_input_evidence_is_exact",
+        "test_mods_load_all_state",
+        "test_reference_graph_and_actual_c08_mods_load_all"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAllProof"
+    },
+    "source_mods_load_all_state_result.candidates": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_all_state",
+      "godot_symbol": "source_mods_load_all_state_result.candidates",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.load()",
+      "java_expr": "        .each(candidates::add);",
+      "rule": "Candidate file paths after local retainAll plus workshop append.",
+      "tests": [
+        "test_c08_mods_load_all_registration",
+        "test_all_c08_mods_load_all_input_evidence_is_exact",
+        "test_mods_load_all_state",
+        "test_reference_graph_and_actual_c08_mods_load_all"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAllProof"
+    },
+    "source_mods_load_all_state_result.metas": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_all_state",
+      "godot_symbol": "source_mods_load_all_state_result.metas",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.load()",
+      "java_expr": "            metas.add(meta);",
+      "rule": "Accepted meta internalNames in candidate order, duplicates kept.",
+      "tests": [
+        "test_c08_mods_load_all_registration",
+        "test_all_c08_mods_load_all_input_evidence_is_exact",
+        "test_mods_load_all_state",
+        "test_reference_graph_and_actual_c08_mods_load_all"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAllProof"
+    },
+    "source_mods_load_all_state_result.mapping": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_all_state",
+      "godot_symbol": "source_mods_load_all_state_result.mapping",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.load()",
+      "java_expr": "            mapping.put(meta.internalName, file);",
+      "rule": "internalName to file path, later duplicates overwrite.",
+      "tests": [
+        "test_c08_mods_load_all_registration",
+        "test_all_c08_mods_load_all_input_evidence_is_exact",
+        "test_mods_load_all_state",
+        "test_reference_graph_and_actual_c08_mods_load_all"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAllProof"
+    },
+    "source_mods_load_all_state_result.mods": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_all_state",
+      "godot_symbol": "source_mods_load_all_state_result.mods",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.load()",
+      "java_expr": "                mods.add(mod);",
+      "rule": "Final mods {name, state, steam_ids} in list order.",
+      "tests": [
+        "test_c08_mods_load_all_registration",
+        "test_all_c08_mods_load_all_input_evidence_is_exact",
+        "test_mods_load_all_state",
+        "test_reference_graph_and_actual_c08_mods_load_all"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAllProof"
+    },
+    "source_mods_load_all_state_result.thrown": {
+      "status": "source-backed",
+      "godot_owner": "SourceModsState.source_mods_load_all_state",
+      "godot_symbol": "source_mods_load_all_state_result.thrown",
+      "java_source": "core/src/mindustry/mod/Mods.java",
+      "java_method": "Mods.load()",
+      "java_expr": "                if(e instanceof ClassNotFoundException && e.getMessage().contains(\"mindustry.plugin.Plugin\")){",
+      "rule": "Abort throw descriptor (null-message or null-mod NPE), null otherwise.",
+      "tests": [
+        "test_c08_mods_load_all_registration",
+        "test_all_c08_mods_load_all_input_evidence_is_exact",
+        "test_mods_load_all_state",
+        "test_reference_graph_and_actual_c08_mods_load_all"
+      ],
+      "runtime_proof": "/root/C08ModsLoadAllProof"
     }
   },
   "version": 1

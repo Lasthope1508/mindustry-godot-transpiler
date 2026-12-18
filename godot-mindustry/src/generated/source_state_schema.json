@@ -393672,6 +393672,124 @@
       },
       "runtime_proof": "/root/C08ModsLoadAsyncProof",
       "rule": "Source-backed Mods.loadAsync() state from Mods.java."
+    },
+    "source_mods_load_all_state_input": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_load_all_state",
+      "source_slice": "N2855",
+      "keys": {
+        "local_files": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        Seq.with(modDirectory.list())",
+          "rule": "modDirectory.list() file descriptors {path, name, ext, is_directory, meta_children, meta_throws, meta, load_throws, loaded_null, supported, should_be_enabled}.",
+          "used_by": [
+            "SourceModsState.source_mods_load_all_state"
+          ]
+        },
+        "workshop_files": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        platform.getWorkshopContent(LoadedMod.class)",
+          "rule": "Workshop file descriptors in getWorkshopContent order, same shape as local_files.",
+          "used_by": [
+            "SourceModsState.source_mods_load_all_state"
+          ]
+        },
+        "resolved_entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        var resolved = resolveDependencies(metas);",
+          "rule": "resolveDependencies(metas) ordered entries {key, state, missing_load_throws}.",
+          "used_by": [
+            "SourceModsState.source_mods_load_all_state"
+          ]
+        },
+        "initial_mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        mods.each(this::updateDependencies);",
+          "rule": "Pre-existing mods descriptors {name, state, supported, should_be_enabled, steam_ids}.",
+          "used_by": [
+            "SourceModsState.source_mods_load_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsLoadAllProof",
+      "rule": "Source-backed Mods.load() state from Mods.java."
+    },
+    "source_mods_load_all_state_result": {
+      "status": "active",
+      "owner": "SourceModsState.source_mods_load_all_state",
+      "source_slice": "N2855",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        var candidates = new Seq<Fi>();",
+          "rule": "Candidate, meta, load, log and state ops in Java evaluation order.",
+          "used_by": [
+            "SourceModsState.source_mods_load_all_state"
+          ]
+        },
+        "candidates": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "        .each(candidates::add);",
+          "rule": "Candidate file paths after local retainAll plus workshop append.",
+          "used_by": [
+            "SourceModsState.source_mods_load_all_state"
+          ]
+        },
+        "metas": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            metas.add(meta);",
+          "rule": "Accepted meta internalNames in candidate order, duplicates kept.",
+          "used_by": [
+            "SourceModsState.source_mods_load_all_state"
+          ]
+        },
+        "mapping": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "            mapping.put(meta.internalName, file);",
+          "rule": "internalName to file path, later duplicates overwrite.",
+          "used_by": [
+            "SourceModsState.source_mods_load_all_state"
+          ]
+        },
+        "mods": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                mods.add(mod);",
+          "rule": "Final mods {name, state, steam_ids} in list order.",
+          "used_by": [
+            "SourceModsState.source_mods_load_all_state"
+          ]
+        },
+        "thrown": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/Mods.java",
+          "java_expr": "                if(e instanceof ClassNotFoundException && e.getMessage().contains(\"mindustry.plugin.Plugin\")){",
+          "rule": "Abort throw descriptor (null-message or null-mod NPE), null otherwise.",
+          "used_by": [
+            "SourceModsState.source_mods_load_all_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ModsLoadAllProof",
+      "rule": "Source-backed Mods.load() state from Mods.java."
     }
   },
   "version": 1
