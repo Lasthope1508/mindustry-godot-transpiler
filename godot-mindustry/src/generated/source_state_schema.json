@@ -403100,6 +403100,378 @@
       },
       "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetColorProof",
       "rule": "Source-backed SerpuloPlanetGenerator.getColor(Vec3,Color) state."
+    },
+    "source_generate_filter_copy_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_copy_state",
+      "source_slice": "N2873",
+      "keys": {
+        "fields": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "    public GenerateFilter copy(){",
+          "rule": "Filter field descriptor; clone is shallow.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_copy_state"
+          ]
+        },
+        "clone_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        }catch(CloneNotSupportedException disgrace){",
+          "rule": "Whether clone() throws CloneNotSupportedException.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterCopyProof",
+      "rule": "Source-backed GenerateFilter.copy() state."
+    },
+    "source_generate_filter_copy_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_generate_filter_copy_state",
+      "source_slice": "N2873",
+      "keys": {
+        "copy": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            return (GenerateFilter) clone();",
+          "rule": "Shallow copy descriptor, null on throw.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_copy_state"
+          ]
+        },
+        "shallow": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            return (GenerateFilter) clone();",
+          "rule": "Object.clone is shallow: nested values shared.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_copy_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            return (GenerateFilter) clone();",
+          "rule": "False when clone throws.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_copy_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "            throw new RuntimeException(\"java is the best language\", disgrace);",
+          "rule": "RuntimeException message verbatim, else null.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_copy_state"
+          ]
+        },
+        "cause": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+          "java_expr": "        }catch(CloneNotSupportedException disgrace){",
+          "rule": "Cause name on throw, else null.",
+          "used_by": [
+            "SourceGenerateFilterState.source_generate_filter_copy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08GenerateFilterCopyProof",
+      "rule": "Source-backed GenerateFilter.copy() state."
+    },
+    "source_logic_filter_options_state_input": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_logic_filter_options_state",
+      "source_slice": "N2873",
+      "keys": {
+        "code": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+          "java_expr": "                        ui.logic.show(code, null, true, code -> LogicFilter.this.code = code);",
+          "rule": "Current code passed to logic dialog; may be null.",
+          "used_by": [
+            "SourceGenerateFilterState.source_logic_filter_options_state"
+          ]
+        },
+        "loop": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+          "java_expr": "            new ToggleOption(\"loop\", () -> loop, f -> loop = f)",
+          "rule": "ToggleOption getter value.",
+          "used_by": [
+            "SourceGenerateFilterState.source_logic_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicFilterOptionsProof",
+      "rule": "Source-backed LogicFilter.options() state."
+    },
+    "source_logic_filter_options_state_result": {
+      "status": "active",
+      "owner": "SourceGenerateFilterState.source_logic_filter_options_state",
+      "source_slice": "N2873",
+      "keys": {
+        "options": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+          "java_expr": "            new FilterOption(){",
+          "rule": "Two option descriptors in Java order: anonymous code option, then loop toggle.",
+          "used_by": [
+            "SourceGenerateFilterState.source_logic_filter_options_state"
+          ]
+        },
+        "count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+          "java_expr": "            new FilterOption(){",
+          "rule": "Always 2.",
+          "used_by": [
+            "SourceGenerateFilterState.source_logic_filter_options_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LogicFilterOptionsProof",
+      "rule": "Source-backed LogicFilter.options() state."
+    },
+    "source_maps_write_waves_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_write_waves_state",
+      "source_slice": "N2873",
+      "keys": {
+        "groups_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        if(groups == null) return \"[]\";",
+          "rule": "False returns literal [] with no JsonIO ops.",
+          "used_by": [
+            "SourceMapsState.source_maps_write_waves_state"
+          ]
+        },
+        "groups": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        for(int i = 0; i < groups.size; i++){",
+          "rule": "Precomputed SpawnGroup JSON object strings; null element NPEs after object start.",
+          "used_by": [
+            "SourceMapsState.source_maps_write_waves_state"
+          ]
+        },
+        "throw_at": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            groups.get(i).write(JsonIO.json);",
+          "rule": "Index whose group write throws, -1 none.",
+          "used_by": [
+            "SourceMapsState.source_maps_write_waves_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            groups.get(i).write(JsonIO.json);",
+          "rule": "Throw message for throw_at.",
+          "used_by": [
+            "SourceMapsState.source_maps_write_waves_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsWriteWavesProof",
+      "rule": "Source-backed Maps.writeWaves(Seq<SpawnGroup>) state."
+    },
+    "source_maps_write_waves_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_write_waves_state",
+      "source_slice": "N2873",
+      "keys": {
+        "waves": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return buffer.toString();",
+          "rule": "JSON array string, null on throw.",
+          "used_by": [
+            "SourceMapsState.source_maps_write_waves_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        JsonIO.json.writeArrayStart();",
+          "rule": "JsonIO ops in Java order.",
+          "used_by": [
+            "SourceMapsState.source_maps_write_waves_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return buffer.toString();",
+          "rule": "False on group write throw / null group.",
+          "used_by": [
+            "SourceMapsState.source_maps_write_waves_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "            groups.get(i).write(JsonIO.json);",
+          "rule": "Error message or null.",
+          "used_by": [
+            "SourceMapsState.source_maps_write_waves_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsWriteWavesProof",
+      "rule": "Source-backed Maps.writeWaves(Seq<SpawnGroup>) state."
+    },
+    "source_content_asset_compare_to_state_input": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_content_asset_compare_to_state",
+      "source_slice": "N2873",
+      "keys": {
+        "asset_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        if(asset instanceof ContentAsset cont){",
+          "rule": "Null asset: instanceof false, super NPEs on asset.getType().",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_compare_to_state"
+          ]
+        },
+        "type_ordinal": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "            int cmp = type.compareTo(cont.type);",
+          "rule": "This ContentType ordinal.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_compare_to_state"
+          ]
+        },
+        "other_is_content": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        if(asset instanceof ContentAsset cont){",
+          "rule": "instanceof ContentAsset leg.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_compare_to_state"
+          ]
+        },
+        "other_content_type_ordinal": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "            int cmp = type.compareTo(cont.type);",
+          "rule": "Other ContentType ordinal; enum compare is ordinal difference.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_compare_to_state"
+          ]
+        },
+        "other_asset_type_ordinal": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        return super.compareTo(asset);",
+          "rule": "Other DataAssetType ordinal for super leg; this getType is content (1).",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_compare_to_state"
+          ]
+        },
+        "path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        return super.compareTo(asset);",
+          "rule": "This path for super path compare.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_compare_to_state"
+          ]
+        },
+        "other_path": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        return super.compareTo(asset);",
+          "rule": "Other path; Java String.compareTo magnitude.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentAssetCompareToProof",
+      "rule": "Source-backed ContentAsset.compareTo(DataAsset) state."
+    },
+    "source_content_asset_compare_to_state_result": {
+      "status": "active",
+      "owner": "SourceDataAssetState.source_content_asset_compare_to_state",
+      "source_slice": "N2873",
+      "keys": {
+        "compare_to": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "            if(cmp != 0) return cmp;",
+          "rule": "Comparison value (enum ordinal diff or String.compareTo), null on NPE.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_compare_to_state"
+          ]
+        },
+        "content_cmp_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "            int cmp = type.compareTo(cont.type);",
+          "rule": "True only for ContentAsset other.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_compare_to_state"
+          ]
+        },
+        "super_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        return super.compareTo(asset);",
+          "rule": "True when content cmp is 0 or other is not ContentAsset.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_compare_to_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+          "java_expr": "        return super.compareTo(asset);",
+          "rule": "NullPointerException for null asset, else null.",
+          "used_by": [
+            "SourceDataAssetState.source_content_asset_compare_to_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentAssetCompareToProof",
+      "rule": "Source-backed ContentAsset.compareTo(DataAsset) state."
     }
   },
   "version": 1

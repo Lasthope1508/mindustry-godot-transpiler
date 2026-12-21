@@ -161102,6 +161102,172 @@
       ],
       "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetColorProof",
       "rule": "Source-backed SerpuloPlanetGenerator.getColor(Vec3,Color) state."
+    },
+    "SourceGenerateFilterState.source_generate_filter_copy_state": {
+      "status": "active",
+      "source_slice": "N2873",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "source_method": "GenerateFilter.copy()",
+      "params": [
+        {
+          "name": "fields",
+          "type": "Dictionary",
+          "schema": "source_generate_filter_copy_state_input.fields"
+        },
+        {
+          "name": "clone_throws",
+          "type": "bool",
+          "schema": "source_generate_filter_copy_state_input.clone_throws"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "copy",
+        "shallow",
+        "completed",
+        "error",
+        "cause"
+      ],
+      "tests": [
+        "test_c08_generate_filter_copy_registration",
+        "test_all_c08_generate_filter_copy_input_evidence_is_exact",
+        "test_generate_filter_copy_state",
+        "test_reference_graph_and_actual_c08_generate_filter_copy"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterCopyProof",
+      "rule": "Source-backed GenerateFilter.copy() state."
+    },
+    "SourceGenerateFilterState.source_logic_filter_options_state": {
+      "status": "active",
+      "source_slice": "N2873",
+      "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+      "source_method": "LogicFilter.options()",
+      "params": [
+        {
+          "name": "code",
+          "type": "Variant",
+          "schema": "source_logic_filter_options_state_input.code"
+        },
+        {
+          "name": "loop",
+          "type": "bool",
+          "schema": "source_logic_filter_options_state_input.loop"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "options",
+        "count"
+      ],
+      "tests": [
+        "test_c08_logic_filter_options_registration",
+        "test_all_c08_logic_filter_options_input_evidence_is_exact",
+        "test_logic_filter_options_state",
+        "test_reference_graph_and_actual_c08_logic_filter_options"
+      ],
+      "runtime_proof": "/root/C08LogicFilterOptionsProof",
+      "rule": "Source-backed LogicFilter.options() state."
+    },
+    "SourceMapsState.source_maps_write_waves_state": {
+      "status": "active",
+      "source_slice": "N2873",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.writeWaves(Seq<SpawnGroup>)",
+      "params": [
+        {
+          "name": "groups_present",
+          "type": "bool",
+          "schema": "source_maps_write_waves_state_input.groups_present"
+        },
+        {
+          "name": "groups",
+          "type": "Array",
+          "schema": "source_maps_write_waves_state_input.groups"
+        },
+        {
+          "name": "throw_at",
+          "type": "int",
+          "schema": "source_maps_write_waves_state_input.throw_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_maps_write_waves_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "waves",
+        "ops",
+        "completed",
+        "error"
+      ],
+      "tests": [
+        "test_c08_maps_write_waves_registration",
+        "test_all_c08_maps_write_waves_input_evidence_is_exact",
+        "test_maps_write_waves_state",
+        "test_reference_graph_and_actual_c08_maps_write_waves"
+      ],
+      "runtime_proof": "/root/C08MapsWriteWavesProof",
+      "rule": "Source-backed Maps.writeWaves(Seq<SpawnGroup>) state."
+    },
+    "SourceDataAssetState.source_content_asset_compare_to_state": {
+      "status": "active",
+      "source_slice": "N2873",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "source_method": "ContentAsset.compareTo(DataAsset)",
+      "params": [
+        {
+          "name": "asset_present",
+          "type": "bool",
+          "schema": "source_content_asset_compare_to_state_input.asset_present"
+        },
+        {
+          "name": "type_ordinal",
+          "type": "int",
+          "schema": "source_content_asset_compare_to_state_input.type_ordinal"
+        },
+        {
+          "name": "other_is_content",
+          "type": "bool",
+          "schema": "source_content_asset_compare_to_state_input.other_is_content"
+        },
+        {
+          "name": "other_content_type_ordinal",
+          "type": "int",
+          "schema": "source_content_asset_compare_to_state_input.other_content_type_ordinal"
+        },
+        {
+          "name": "other_asset_type_ordinal",
+          "type": "int",
+          "schema": "source_content_asset_compare_to_state_input.other_asset_type_ordinal"
+        },
+        {
+          "name": "path",
+          "type": "String",
+          "schema": "source_content_asset_compare_to_state_input.path"
+        },
+        {
+          "name": "other_path",
+          "type": "String",
+          "schema": "source_content_asset_compare_to_state_input.other_path"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "compare_to",
+        "content_cmp_evaluated",
+        "super_evaluated",
+        "error"
+      ],
+      "tests": [
+        "test_c08_content_asset_compare_to_registration",
+        "test_all_c08_content_asset_compare_to_input_evidence_is_exact",
+        "test_content_asset_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_asset_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentAssetCompareToProof",
+      "rule": "Source-backed ContentAsset.compareTo(DataAsset) state."
     }
   },
   "policy": {

@@ -354,6 +354,17 @@ static func source_enemy_spawn_filter_options_state(amount: int) -> Dictionary:
 		{"kind": "slider", "name": "amount", "min": 1.0, "max": 10.0, "step": (10.0 - 1.0) / 200.0, "value": amount, "int": true, "display": true},
 	]}
 
+# LogicFilter.options() (N2873, LogicFilter.java:18-32):
+# anonymous code FilterOption then ToggleOption loop.
+# Descriptor frame: pencil button (iconSmall, pad 4,
+# margin 12), dialog args code/null/true + code setter,
+# label @filter.option.code; toggle carries loop value.
+static func source_logic_filter_options_state(code: Variant, loop: bool) -> Dictionary:
+	return {"options": [
+		{"kind": "custom", "button_icon": "pencil", "icon_size": "iconSmall", "pad": 4, "margin": 12.0, "dialog_code": code, "dialog_executor": null, "dialog_flag": true, "dialog_setter": "set_code", "label": "@filter.option.code"},
+		{"kind": "toggle", "name": "loop", "value": loop},
+	], "count": 2}
+
 # MedianFilter.options() (N2642, MedianFilter.java:18-23):
 #     public FilterOption[] options(){
 #         return new SliderOption[]{
@@ -1623,3 +1634,11 @@ static func source_generate_filter_rnoise_octaves_state(seed: int, x: float, y: 
 static func source_generate_filter_chance_state(seed: int, x: int, y: int, random_value: float) -> Dictionary:
 	var y_plus_seed: int = wrapi(y + seed, -2147483648, 2147483648)
 	return {"value": _generate_filter_f32(random_value), "packed_seed": (x << 32) | (y_plus_seed & 4294967295), "y_plus_seed": y_plus_seed}
+
+# GenerateFilter.copy() (N2873, GenerateFilter.java:136-142):
+# Object.clone shallow copy; CloneNotSupportedException
+# wraps into RuntimeException verbatim message + cause.
+static func source_generate_filter_copy_state(fields: Dictionary, clone_throws: bool) -> Dictionary:
+	if clone_throws:
+		return {"copy": null, "shallow": true, "completed": false, "error": "java is the best language", "cause": "CloneNotSupportedException"}
+	return {"copy": fields.duplicate(), "shallow": true, "completed": true, "error": null, "cause": null}

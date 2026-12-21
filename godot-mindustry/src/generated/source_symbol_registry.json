@@ -363657,6 +363657,486 @@
         "test_reference_graph_and_actual_c08_serpulo_planet_generator_get_color"
       ],
       "runtime_proof": "/root/C08SerpuloPlanetGeneratorGetColorProof"
+    },
+    "source_generate_filter_copy_state_input.fields": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_copy_state",
+      "godot_symbol": "source_generate_filter_copy_state_input.fields",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.copy()",
+      "java_expr": "    public GenerateFilter copy(){",
+      "rule": "Filter field descriptor; clone is shallow.",
+      "tests": [
+        "test_c08_generate_filter_copy_registration",
+        "test_all_c08_generate_filter_copy_input_evidence_is_exact",
+        "test_generate_filter_copy_state",
+        "test_reference_graph_and_actual_c08_generate_filter_copy"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterCopyProof"
+    },
+    "source_generate_filter_copy_state_input.clone_throws": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_copy_state",
+      "godot_symbol": "source_generate_filter_copy_state_input.clone_throws",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.copy()",
+      "java_expr": "        }catch(CloneNotSupportedException disgrace){",
+      "rule": "Whether clone() throws CloneNotSupportedException.",
+      "tests": [
+        "test_c08_generate_filter_copy_registration",
+        "test_all_c08_generate_filter_copy_input_evidence_is_exact",
+        "test_generate_filter_copy_state",
+        "test_reference_graph_and_actual_c08_generate_filter_copy"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterCopyProof"
+    },
+    "source_generate_filter_copy_state_result.copy": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_copy_state",
+      "godot_symbol": "source_generate_filter_copy_state_result.copy",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.copy()",
+      "java_expr": "            return (GenerateFilter) clone();",
+      "rule": "Shallow copy descriptor, null on throw.",
+      "tests": [
+        "test_c08_generate_filter_copy_registration",
+        "test_all_c08_generate_filter_copy_input_evidence_is_exact",
+        "test_generate_filter_copy_state",
+        "test_reference_graph_and_actual_c08_generate_filter_copy"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterCopyProof"
+    },
+    "source_generate_filter_copy_state_result.shallow": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_copy_state",
+      "godot_symbol": "source_generate_filter_copy_state_result.shallow",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.copy()",
+      "java_expr": "            return (GenerateFilter) clone();",
+      "rule": "Object.clone is shallow: nested values shared.",
+      "tests": [
+        "test_c08_generate_filter_copy_registration",
+        "test_all_c08_generate_filter_copy_input_evidence_is_exact",
+        "test_generate_filter_copy_state",
+        "test_reference_graph_and_actual_c08_generate_filter_copy"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterCopyProof"
+    },
+    "source_generate_filter_copy_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_copy_state",
+      "godot_symbol": "source_generate_filter_copy_state_result.completed",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.copy()",
+      "java_expr": "            return (GenerateFilter) clone();",
+      "rule": "False when clone throws.",
+      "tests": [
+        "test_c08_generate_filter_copy_registration",
+        "test_all_c08_generate_filter_copy_input_evidence_is_exact",
+        "test_generate_filter_copy_state",
+        "test_reference_graph_and_actual_c08_generate_filter_copy"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterCopyProof"
+    },
+    "source_generate_filter_copy_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_copy_state",
+      "godot_symbol": "source_generate_filter_copy_state_result.error",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.copy()",
+      "java_expr": "            throw new RuntimeException(\"java is the best language\", disgrace);",
+      "rule": "RuntimeException message verbatim, else null.",
+      "tests": [
+        "test_c08_generate_filter_copy_registration",
+        "test_all_c08_generate_filter_copy_input_evidence_is_exact",
+        "test_generate_filter_copy_state",
+        "test_reference_graph_and_actual_c08_generate_filter_copy"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterCopyProof"
+    },
+    "source_generate_filter_copy_state_result.cause": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_generate_filter_copy_state",
+      "godot_symbol": "source_generate_filter_copy_state_result.cause",
+      "java_source": "core/src/mindustry/maps/filters/GenerateFilter.java",
+      "java_method": "GenerateFilter.copy()",
+      "java_expr": "        }catch(CloneNotSupportedException disgrace){",
+      "rule": "Cause name on throw, else null.",
+      "tests": [
+        "test_c08_generate_filter_copy_registration",
+        "test_all_c08_generate_filter_copy_input_evidence_is_exact",
+        "test_generate_filter_copy_state",
+        "test_reference_graph_and_actual_c08_generate_filter_copy"
+      ],
+      "runtime_proof": "/root/C08GenerateFilterCopyProof"
+    },
+    "source_logic_filter_options_state_input.code": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_logic_filter_options_state",
+      "godot_symbol": "source_logic_filter_options_state_input.code",
+      "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+      "java_method": "LogicFilter.options()",
+      "java_expr": "                        ui.logic.show(code, null, true, code -> LogicFilter.this.code = code);",
+      "rule": "Current code passed to logic dialog; may be null.",
+      "tests": [
+        "test_c08_logic_filter_options_registration",
+        "test_all_c08_logic_filter_options_input_evidence_is_exact",
+        "test_logic_filter_options_state",
+        "test_reference_graph_and_actual_c08_logic_filter_options"
+      ],
+      "runtime_proof": "/root/C08LogicFilterOptionsProof"
+    },
+    "source_logic_filter_options_state_input.loop": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_logic_filter_options_state",
+      "godot_symbol": "source_logic_filter_options_state_input.loop",
+      "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+      "java_method": "LogicFilter.options()",
+      "java_expr": "            new ToggleOption(\"loop\", () -> loop, f -> loop = f)",
+      "rule": "ToggleOption getter value.",
+      "tests": [
+        "test_c08_logic_filter_options_registration",
+        "test_all_c08_logic_filter_options_input_evidence_is_exact",
+        "test_logic_filter_options_state",
+        "test_reference_graph_and_actual_c08_logic_filter_options"
+      ],
+      "runtime_proof": "/root/C08LogicFilterOptionsProof"
+    },
+    "source_logic_filter_options_state_result.options": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_logic_filter_options_state",
+      "godot_symbol": "source_logic_filter_options_state_result.options",
+      "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+      "java_method": "LogicFilter.options()",
+      "java_expr": "            new FilterOption(){",
+      "rule": "Two option descriptors in Java order: anonymous code option, then loop toggle.",
+      "tests": [
+        "test_c08_logic_filter_options_registration",
+        "test_all_c08_logic_filter_options_input_evidence_is_exact",
+        "test_logic_filter_options_state",
+        "test_reference_graph_and_actual_c08_logic_filter_options"
+      ],
+      "runtime_proof": "/root/C08LogicFilterOptionsProof"
+    },
+    "source_logic_filter_options_state_result.count": {
+      "status": "source-backed",
+      "godot_owner": "SourceGenerateFilterState.source_logic_filter_options_state",
+      "godot_symbol": "source_logic_filter_options_state_result.count",
+      "java_source": "core/src/mindustry/maps/filters/LogicFilter.java",
+      "java_method": "LogicFilter.options()",
+      "java_expr": "            new FilterOption(){",
+      "rule": "Always 2.",
+      "tests": [
+        "test_c08_logic_filter_options_registration",
+        "test_all_c08_logic_filter_options_input_evidence_is_exact",
+        "test_logic_filter_options_state",
+        "test_reference_graph_and_actual_c08_logic_filter_options"
+      ],
+      "runtime_proof": "/root/C08LogicFilterOptionsProof"
+    },
+    "source_maps_write_waves_state_input.groups_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_write_waves_state",
+      "godot_symbol": "source_maps_write_waves_state_input.groups_present",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.writeWaves(Seq<SpawnGroup>)",
+      "java_expr": "        if(groups == null) return \"[]\";",
+      "rule": "False returns literal [] with no JsonIO ops.",
+      "tests": [
+        "test_c08_maps_write_waves_registration",
+        "test_all_c08_maps_write_waves_input_evidence_is_exact",
+        "test_maps_write_waves_state",
+        "test_reference_graph_and_actual_c08_maps_write_waves"
+      ],
+      "runtime_proof": "/root/C08MapsWriteWavesProof"
+    },
+    "source_maps_write_waves_state_input.groups": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_write_waves_state",
+      "godot_symbol": "source_maps_write_waves_state_input.groups",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.writeWaves(Seq<SpawnGroup>)",
+      "java_expr": "        for(int i = 0; i < groups.size; i++){",
+      "rule": "Precomputed SpawnGroup JSON object strings; null element NPEs after object start.",
+      "tests": [
+        "test_c08_maps_write_waves_registration",
+        "test_all_c08_maps_write_waves_input_evidence_is_exact",
+        "test_maps_write_waves_state",
+        "test_reference_graph_and_actual_c08_maps_write_waves"
+      ],
+      "runtime_proof": "/root/C08MapsWriteWavesProof"
+    },
+    "source_maps_write_waves_state_input.throw_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_write_waves_state",
+      "godot_symbol": "source_maps_write_waves_state_input.throw_at",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.writeWaves(Seq<SpawnGroup>)",
+      "java_expr": "            groups.get(i).write(JsonIO.json);",
+      "rule": "Index whose group write throws, -1 none.",
+      "tests": [
+        "test_c08_maps_write_waves_registration",
+        "test_all_c08_maps_write_waves_input_evidence_is_exact",
+        "test_maps_write_waves_state",
+        "test_reference_graph_and_actual_c08_maps_write_waves"
+      ],
+      "runtime_proof": "/root/C08MapsWriteWavesProof"
+    },
+    "source_maps_write_waves_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_write_waves_state",
+      "godot_symbol": "source_maps_write_waves_state_input.error",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.writeWaves(Seq<SpawnGroup>)",
+      "java_expr": "            groups.get(i).write(JsonIO.json);",
+      "rule": "Throw message for throw_at.",
+      "tests": [
+        "test_c08_maps_write_waves_registration",
+        "test_all_c08_maps_write_waves_input_evidence_is_exact",
+        "test_maps_write_waves_state",
+        "test_reference_graph_and_actual_c08_maps_write_waves"
+      ],
+      "runtime_proof": "/root/C08MapsWriteWavesProof"
+    },
+    "source_maps_write_waves_state_result.waves": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_write_waves_state",
+      "godot_symbol": "source_maps_write_waves_state_result.waves",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.writeWaves(Seq<SpawnGroup>)",
+      "java_expr": "        return buffer.toString();",
+      "rule": "JSON array string, null on throw.",
+      "tests": [
+        "test_c08_maps_write_waves_registration",
+        "test_all_c08_maps_write_waves_input_evidence_is_exact",
+        "test_maps_write_waves_state",
+        "test_reference_graph_and_actual_c08_maps_write_waves"
+      ],
+      "runtime_proof": "/root/C08MapsWriteWavesProof"
+    },
+    "source_maps_write_waves_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_write_waves_state",
+      "godot_symbol": "source_maps_write_waves_state_result.ops",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.writeWaves(Seq<SpawnGroup>)",
+      "java_expr": "        JsonIO.json.writeArrayStart();",
+      "rule": "JsonIO ops in Java order.",
+      "tests": [
+        "test_c08_maps_write_waves_registration",
+        "test_all_c08_maps_write_waves_input_evidence_is_exact",
+        "test_maps_write_waves_state",
+        "test_reference_graph_and_actual_c08_maps_write_waves"
+      ],
+      "runtime_proof": "/root/C08MapsWriteWavesProof"
+    },
+    "source_maps_write_waves_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_write_waves_state",
+      "godot_symbol": "source_maps_write_waves_state_result.completed",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.writeWaves(Seq<SpawnGroup>)",
+      "java_expr": "        return buffer.toString();",
+      "rule": "False on group write throw / null group.",
+      "tests": [
+        "test_c08_maps_write_waves_registration",
+        "test_all_c08_maps_write_waves_input_evidence_is_exact",
+        "test_maps_write_waves_state",
+        "test_reference_graph_and_actual_c08_maps_write_waves"
+      ],
+      "runtime_proof": "/root/C08MapsWriteWavesProof"
+    },
+    "source_maps_write_waves_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_write_waves_state",
+      "godot_symbol": "source_maps_write_waves_state_result.error",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.writeWaves(Seq<SpawnGroup>)",
+      "java_expr": "            groups.get(i).write(JsonIO.json);",
+      "rule": "Error message or null.",
+      "tests": [
+        "test_c08_maps_write_waves_registration",
+        "test_all_c08_maps_write_waves_input_evidence_is_exact",
+        "test_maps_write_waves_state",
+        "test_reference_graph_and_actual_c08_maps_write_waves"
+      ],
+      "runtime_proof": "/root/C08MapsWriteWavesProof"
+    },
+    "source_content_asset_compare_to_state_input.asset_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_compare_to_state",
+      "godot_symbol": "source_content_asset_compare_to_state_input.asset_present",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.compareTo(DataAsset)",
+      "java_expr": "        if(asset instanceof ContentAsset cont){",
+      "rule": "Null asset: instanceof false, super NPEs on asset.getType().",
+      "tests": [
+        "test_c08_content_asset_compare_to_registration",
+        "test_all_c08_content_asset_compare_to_input_evidence_is_exact",
+        "test_content_asset_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_asset_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentAssetCompareToProof"
+    },
+    "source_content_asset_compare_to_state_input.type_ordinal": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_compare_to_state",
+      "godot_symbol": "source_content_asset_compare_to_state_input.type_ordinal",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.compareTo(DataAsset)",
+      "java_expr": "            int cmp = type.compareTo(cont.type);",
+      "rule": "This ContentType ordinal.",
+      "tests": [
+        "test_c08_content_asset_compare_to_registration",
+        "test_all_c08_content_asset_compare_to_input_evidence_is_exact",
+        "test_content_asset_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_asset_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentAssetCompareToProof"
+    },
+    "source_content_asset_compare_to_state_input.other_is_content": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_compare_to_state",
+      "godot_symbol": "source_content_asset_compare_to_state_input.other_is_content",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.compareTo(DataAsset)",
+      "java_expr": "        if(asset instanceof ContentAsset cont){",
+      "rule": "instanceof ContentAsset leg.",
+      "tests": [
+        "test_c08_content_asset_compare_to_registration",
+        "test_all_c08_content_asset_compare_to_input_evidence_is_exact",
+        "test_content_asset_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_asset_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentAssetCompareToProof"
+    },
+    "source_content_asset_compare_to_state_input.other_content_type_ordinal": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_compare_to_state",
+      "godot_symbol": "source_content_asset_compare_to_state_input.other_content_type_ordinal",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.compareTo(DataAsset)",
+      "java_expr": "            int cmp = type.compareTo(cont.type);",
+      "rule": "Other ContentType ordinal; enum compare is ordinal difference.",
+      "tests": [
+        "test_c08_content_asset_compare_to_registration",
+        "test_all_c08_content_asset_compare_to_input_evidence_is_exact",
+        "test_content_asset_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_asset_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentAssetCompareToProof"
+    },
+    "source_content_asset_compare_to_state_input.other_asset_type_ordinal": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_compare_to_state",
+      "godot_symbol": "source_content_asset_compare_to_state_input.other_asset_type_ordinal",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.compareTo(DataAsset)",
+      "java_expr": "        return super.compareTo(asset);",
+      "rule": "Other DataAssetType ordinal for super leg; this getType is content (1).",
+      "tests": [
+        "test_c08_content_asset_compare_to_registration",
+        "test_all_c08_content_asset_compare_to_input_evidence_is_exact",
+        "test_content_asset_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_asset_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentAssetCompareToProof"
+    },
+    "source_content_asset_compare_to_state_input.path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_compare_to_state",
+      "godot_symbol": "source_content_asset_compare_to_state_input.path",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.compareTo(DataAsset)",
+      "java_expr": "        return super.compareTo(asset);",
+      "rule": "This path for super path compare.",
+      "tests": [
+        "test_c08_content_asset_compare_to_registration",
+        "test_all_c08_content_asset_compare_to_input_evidence_is_exact",
+        "test_content_asset_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_asset_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentAssetCompareToProof"
+    },
+    "source_content_asset_compare_to_state_input.other_path": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_compare_to_state",
+      "godot_symbol": "source_content_asset_compare_to_state_input.other_path",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.compareTo(DataAsset)",
+      "java_expr": "        return super.compareTo(asset);",
+      "rule": "Other path; Java String.compareTo magnitude.",
+      "tests": [
+        "test_c08_content_asset_compare_to_registration",
+        "test_all_c08_content_asset_compare_to_input_evidence_is_exact",
+        "test_content_asset_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_asset_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentAssetCompareToProof"
+    },
+    "source_content_asset_compare_to_state_result.compare_to": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_compare_to_state",
+      "godot_symbol": "source_content_asset_compare_to_state_result.compare_to",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.compareTo(DataAsset)",
+      "java_expr": "            if(cmp != 0) return cmp;",
+      "rule": "Comparison value (enum ordinal diff or String.compareTo), null on NPE.",
+      "tests": [
+        "test_c08_content_asset_compare_to_registration",
+        "test_all_c08_content_asset_compare_to_input_evidence_is_exact",
+        "test_content_asset_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_asset_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentAssetCompareToProof"
+    },
+    "source_content_asset_compare_to_state_result.content_cmp_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_compare_to_state",
+      "godot_symbol": "source_content_asset_compare_to_state_result.content_cmp_evaluated",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.compareTo(DataAsset)",
+      "java_expr": "            int cmp = type.compareTo(cont.type);",
+      "rule": "True only for ContentAsset other.",
+      "tests": [
+        "test_c08_content_asset_compare_to_registration",
+        "test_all_c08_content_asset_compare_to_input_evidence_is_exact",
+        "test_content_asset_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_asset_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentAssetCompareToProof"
+    },
+    "source_content_asset_compare_to_state_result.super_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_compare_to_state",
+      "godot_symbol": "source_content_asset_compare_to_state_result.super_evaluated",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.compareTo(DataAsset)",
+      "java_expr": "        return super.compareTo(asset);",
+      "rule": "True when content cmp is 0 or other is not ContentAsset.",
+      "tests": [
+        "test_c08_content_asset_compare_to_registration",
+        "test_all_c08_content_asset_compare_to_input_evidence_is_exact",
+        "test_content_asset_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_asset_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentAssetCompareToProof"
+    },
+    "source_content_asset_compare_to_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceDataAssetState.source_content_asset_compare_to_state",
+      "godot_symbol": "source_content_asset_compare_to_state_result.error",
+      "java_source": "core/src/mindustry/mod/data/ContentAsset.java",
+      "java_method": "ContentAsset.compareTo(DataAsset)",
+      "java_expr": "        return super.compareTo(asset);",
+      "rule": "NullPointerException for null asset, else null.",
+      "tests": [
+        "test_c08_content_asset_compare_to_registration",
+        "test_all_c08_content_asset_compare_to_input_evidence_is_exact",
+        "test_content_asset_compare_to_state",
+        "test_reference_graph_and_actual_c08_content_asset_compare_to"
+      ],
+      "runtime_proof": "/root/C08ContentAssetCompareToProof"
     }
   },
   "version": 1

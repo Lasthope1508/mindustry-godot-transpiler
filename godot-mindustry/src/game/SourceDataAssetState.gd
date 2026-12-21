@@ -152,6 +152,31 @@ static func source_content_asset_write_state(type_ordinal: int, data: String) ->
 	return {"ops": [["write_short", type_ordinal], ["write_int", bytes.size()], ["write", bytes]], "byte_length": bytes.size()}
 
 
+# ContentAsset.compareTo(DataAsset) (N2873,
+# ContentAsset.java:78-85): twin-register owner N2621
+# (decl line not re-claimed). ContentAsset other compares
+# ContentType ordinal diff first; zero or non-content
+# falls to super: getType content (1) vs other ordinal,
+# then path Java String.compareTo magnitude. Null asset:
+# instanceof false, super NPEs.
+static func source_content_asset_compare_to_state(asset_present: bool, type_ordinal: int, other_is_content: bool, other_content_type_ordinal: int, other_asset_type_ordinal: int, path: String, other_path: String) -> Dictionary:
+	var content_evaluated: bool = asset_present and other_is_content
+	if content_evaluated:
+		var cmp: int = type_ordinal - other_content_type_ordinal
+		if cmp != 0:
+			return {"compare_to": cmp, "content_cmp_evaluated": true, "super_evaluated": false, "error": null}
+	if not asset_present:
+		return {"compare_to": null, "content_cmp_evaluated": false, "super_evaluated": true, "error": "NullPointerException"}
+	var type_cmp: int = 1 - other_asset_type_ordinal
+	if type_cmp != 0:
+		return {"compare_to": type_cmp, "content_cmp_evaluated": content_evaluated, "super_evaluated": true, "error": null}
+	var limit: int = mini(path.length(), other_path.length())
+	for i in limit:
+		var diff: int = path.unicode_at(i) - other_path.unicode_at(i)
+		if diff != 0:
+			return {"compare_to": diff, "content_cmp_evaluated": content_evaluated, "super_evaluated": true, "error": null}
+	return {"compare_to": path.length() - other_path.length(), "content_cmp_evaluated": content_evaluated, "super_evaluated": true, "error": null}
+
 # ImageAsset.isGenerated() (ImageAsset.java:12-13):
 #     public boolean isGenerated(){
 #         return path.startsWith("generated/");

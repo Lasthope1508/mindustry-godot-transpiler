@@ -398,6 +398,27 @@ static func source_maps_read_filters_state(str_present: bool, str_value: String,
 
 
 
+# Maps.writeWaves(Seq<SpawnGroup>) (N2873, Maps.java:363-377):
+# frame F2. Null groups returns literal [] with no ops;
+# else JsonIO op order pinned, group JSON precomputed,
+# throw/null group leaves partial ops, no array end.
+static func source_maps_write_waves_state(groups_present: bool, groups: Array, throw_at: int, error: String) -> Dictionary:
+	if not groups_present:
+		return {"waves": "[]", "ops": [], "completed": true, "error": null}
+	var ops: Array = [["set_writer"], ["write_array_start"]]
+	var parts: Array = []
+	for i in groups.size():
+		ops.append(["write_object_start", "SpawnGroup", "SpawnGroup"])
+		if groups[i] == null:
+			return {"waves": null, "ops": ops, "completed": false, "error": "NullPointerException"}
+		ops.append(["group_write", i])
+		if i == throw_at:
+			return {"waves": null, "ops": ops, "completed": false, "error": error}
+		parts.append(groups[i])
+		ops.append(["write_object_end"])
+	ops.append(["write_array_end"])
+	return {"waves": "[" + ",".join(parts) + "]", "ops": ops, "completed": true, "error": null}
+
 # Maps.readWaves(String) (N2866, Maps.java:379-381): frame
 # F2. Null returns null without equals; exact "[]" returns
 # a fresh empty seq without JsonIO; anything else (even
