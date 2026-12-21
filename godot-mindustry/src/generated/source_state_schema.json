@@ -401250,6 +401250,368 @@
       },
       "runtime_proof": "/root/C08JsonIOSerializerUnlockableContentReadProof",
       "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_unlockable_content_read] state from JsonIO.java."
+    },
+    "source_json_io_serializer_item_stack_write_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_item_stack_write_state",
+      "source_slice": "N2870",
+      "keys": {
+        "object_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(\"item\", object.item);",
+          "rule": "False derefs object.item after writeObjectStart, NPE.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_stack_write_state"
+          ]
+        },
+        "item": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(\"item\", object.item);",
+          "rule": "object.item descriptor written under item key.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_stack_write_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(\"amount\", object.amount);",
+          "rule": "object.amount written under amount key.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_stack_write_state"
+          ]
+        },
+        "known_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "            public void write(Json json, ItemStack object, Class knownType){",
+          "rule": "knownType unused.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_stack_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerItemStackWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,ItemStack,Class) [json_io_serializer_item_stack_write] state."
+    },
+    "source_json_io_serializer_item_stack_write_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_item_stack_write_state",
+      "source_slice": "N2870",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeObjectEnd();",
+          "rule": "Ordered write_object_start/write_value item/write_value amount/write_object_end ops.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_stack_write_state"
+          ]
+        },
+        "written": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(\"amount\", object.amount);",
+          "rule": "Written item/amount dict, null on NPE.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_stack_write_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(\"item\", object.item);",
+          "rule": "NullPointerException when object null, else empty.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_stack_write_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeObjectEnd();",
+          "rule": "False on null-object NPE after object start.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_stack_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerItemStackWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,ItemStack,Class) [json_io_serializer_item_stack_write] state."
+    },
+    "source_save_file_reader_read_chunk_reads_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_read_chunk_reads_state",
+      "source_slice": "N2870",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        return readChunk(input, (in, length) -> {",
+          "rule": "readChunk read_int length, int32 wrapped.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_chunk_reads_state"
+          ]
+        },
+        "runner_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            runner.accept(chunkReads, length);",
+          "rule": "Runner throw propagates.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_chunk_reads_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            runner.accept(chunkReads, length);",
+          "rule": "Runner error verbatim when thrown.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_chunk_reads_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderReadChunkReadsProof",
+      "rule": "Source-backed SaveFileReader.readChunkReads(DataInput,IORunnerLength<Reads>) [save_file_reader_read_chunk_reads] state."
+    },
+    "source_save_file_reader_read_chunk_reads_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_read_chunk_reads_state",
+      "source_slice": "N2870",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            chunkReads.input = in;",
+          "rule": "Ordered read_int/set_chunk_reads_input/runner_accept ops.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_chunk_reads_state"
+          ]
+        },
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        return readChunk(input, (in, length) -> {",
+          "rule": "Returned wrapped length.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_chunk_reads_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            runner.accept(chunkReads, length);",
+          "rule": "Runner error or empty.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_chunk_reads_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "            runner.accept(chunkReads, length);",
+          "rule": "True when runner throws.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_chunk_reads_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderReadChunkReadsProof",
+      "rule": "Source-backed SaveFileReader.readChunkReads(DataInput,IORunnerLength<Reads>) [save_file_reader_read_chunk_reads] state."
+    },
+    "source_save_file_reader_read_legacy_short_chunk_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_read_legacy_short_chunk_state",
+      "source_slice": "N2870",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        int length = input.readUnsignedShort();",
+          "rule": "readUnsignedShort result, wrapped 0..65535.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_legacy_short_chunk_state"
+          ]
+        },
+        "runner_throws": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        runner.accept(chunkReads, length);",
+          "rule": "Runner throw propagates.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_legacy_short_chunk_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        runner.accept(chunkReads, length);",
+          "rule": "Runner error verbatim when thrown.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_legacy_short_chunk_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderReadLegacyShortChunkProof",
+      "rule": "Source-backed SaveFileReader.readLegacyShortChunk(DataInput,IORunnerLength<Reads>) [save_file_reader_read_legacy_short_chunk] state."
+    },
+    "source_save_file_reader_read_legacy_short_chunk_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_read_legacy_short_chunk_state",
+      "source_slice": "N2870",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        chunkReads.input = input;",
+          "rule": "Ordered read_unsigned_short/set_chunk_reads_input/runner_accept ops.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_legacy_short_chunk_state"
+          ]
+        },
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        int length = input.readUnsignedShort();",
+          "rule": "Returned unsigned-short length.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_legacy_short_chunk_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        runner.accept(chunkReads, length);",
+          "rule": "Runner error or empty.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_legacy_short_chunk_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        runner.accept(chunkReads, length);",
+          "rule": "True when runner throws.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_read_legacy_short_chunk_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderReadLegacyShortChunkProof",
+      "rule": "Source-backed SaveFileReader.readLegacyShortChunk(DataInput,IORunnerLength<Reads>) [save_file_reader_read_legacy_short_chunk] state."
+    },
+    "source_save_file_reader_skip_legacy_short_chunk_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_skip_legacy_short_chunk_state",
+      "source_slice": "N2870",
+      "keys": {
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        int length = readLegacyShortChunk(input, (t, len) -> {});",
+          "rule": "Legacy chunk length from readLegacyShortChunk.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_skip_legacy_short_chunk_state"
+          ]
+        },
+        "skipped": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        int length = readLegacyShortChunk(input, (t, len) -> {});",
+          "rule": "skipBytes result; mismatch throws.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_skip_legacy_short_chunk_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderSkipLegacyShortChunkProof",
+      "rule": "Source-backed SaveFileReader.skipLegacyShortChunk(DataInput) [save_file_reader_skip_legacy_short_chunk] state."
+    },
+    "source_save_file_reader_skip_legacy_short_chunk_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_save_file_reader_skip_legacy_short_chunk_state",
+      "source_slice": "N2870",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        int length = readLegacyShortChunk(input, (t, len) -> {});",
+          "rule": "Ordered read_legacy_short_chunk/skip_bytes ops.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_skip_legacy_short_chunk_state"
+          ]
+        },
+        "length": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        int length = readLegacyShortChunk(input, (t, len) -> {});",
+          "rule": "Chunk length.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_skip_legacy_short_chunk_state"
+          ]
+        },
+        "skipped": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "        int length = readLegacyShortChunk(input, (t, len) -> {});",
+          "rule": "Bytes skipped.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_skip_legacy_short_chunk_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "    public void skipLegacyShortChunk(DataInput input) throws IOException{",
+          "rule": "Verbatim mismatch message or empty.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_skip_legacy_short_chunk_state"
+          ]
+        },
+        "thrown": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/SaveFileReader.java",
+          "java_expr": "    public void skipLegacyShortChunk(DataInput input) throws IOException{",
+          "rule": "True on skip mismatch.",
+          "used_by": [
+            "SourceSaveIOState.source_save_file_reader_skip_legacy_short_chunk_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SaveFileReaderSkipLegacyShortChunkProof",
+      "rule": "Source-backed SaveFileReader.skipLegacyShortChunk(DataInput) [save_file_reader_skip_legacy_short_chunk] state."
     }
   },
   "version": 1

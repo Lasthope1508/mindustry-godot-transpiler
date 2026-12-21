@@ -278,6 +278,12 @@ static func source_json_io_serializer_unit_type_read_state(as_string: Variant, l
 	var result: Variant = dagger_result if lookup_result == null else lookup_result
 	return {"ops": [["as_string"], ["as_string"], ["get_by_name", "unit", as_string]], "result": result, "completed": true, "lookup_evaluated": true, "as_string_calls": 2}
 
+# JsonIO.write(Json,ItemStack,Class) [json_io_serializer_item_stack_write] -- stem json_io_serializer_item_stack_write.
+static func source_json_io_serializer_item_stack_write_state(object_present: bool, item: Variant, amount: int, known_type: Variant) -> Dictionary:
+	if not object_present:
+		return {"ops": [["write_object_start"]], "written": null, "error": "NullPointerException", "completed": false}
+	return {"ops": [["write_object_start"], ["write_value", "item", item], ["write_value", "amount", amount], ["write_object_end"]], "written": {"item": item, "amount": amount}, "error": "", "completed": true}
+
 # JsonIO.read(Json,JsonValue,Class) [json_io_serializer_item_stack_read] -- stem json_io_serializer_item_stack_read.
 static func source_json_io_serializer_item_stack_read_state(item_result: Variant, amount: int, type: Variant) -> Dictionary:
 	return {"ops": [["get_serializer", "Item"], ["serializer_read", "item"], ["get_int", "amount"], ["new_item_stack", item_result, amount]], "result": {"type": "ItemStack", "item": item_result, "amount": amount}, "completed": true}

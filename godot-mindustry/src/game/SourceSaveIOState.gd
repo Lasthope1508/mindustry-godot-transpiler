@@ -453,12 +453,40 @@ static func source_save_file_reader_read_chunk_state(length: int, runner_throws:
 	var ops: Array = [["read_int", wrapped], ["runner_accept", wrapped]]
 	return {"ops": ops, "length": wrapped, "error": error if runner_throws else "", "thrown": runner_throws}
 
+# SaveFileReader.readChunkReads(DataInput,
+# IORunnerLength) (SaveFileReader.java:143-148,
+# N2870): delegate readChunk, lambda sets
+# chunkReads.input then runner(length).
+static func source_save_file_reader_read_chunk_reads_state(length: int, runner_throws: bool, error: String) -> Dictionary:
+	var wrapped: int = wrapi(length, -2147483648, 2147483648)
+	var ops: Array = [["read_int", wrapped], ["set_chunk_reads_input"], ["runner_accept", wrapped]]
+	return {"ops": ops, "length": wrapped, "error": error if runner_throws else "", "thrown": runner_throws}
+
 # SaveFileReader.skipChunk(DataInput)
 # (SaveFileReader.java:151-157, N2780):
 # read_chunk empty runner, skip_bytes(length),
 # mismatch throws verbatim message.
 static func source_save_file_reader_skip_chunk_state(length: int, skipped: int) -> Dictionary:
 	var ops: Array = [["read_chunk", length], ["skip_bytes", length]]
+	if length != skipped:
+		return {"ops": ops, "length": length, "skipped": skipped, "error": "Could not skip bytes. Expected length: " + str(length) + "; Actual length: " + str(skipped), "thrown": true}
+	return {"ops": ops, "length": length, "skipped": skipped, "error": "", "thrown": false}
+
+# SaveFileReader.readLegacyShortChunk(DataInput,
+# IORunnerLength) (SaveFileReader.java:160-165,
+# N2870): read_unsigned_short length, set
+# chunkReads.input, runner(length), return length.
+static func source_save_file_reader_read_legacy_short_chunk_state(length: int, runner_throws: bool, error: String) -> Dictionary:
+	var wrapped: int = wrapi(length, 0, 65536)
+	var ops: Array = [["read_unsigned_short", wrapped], ["set_chunk_reads_input"], ["runner_accept", wrapped]]
+	return {"ops": ops, "length": wrapped, "error": error if runner_throws else "", "thrown": runner_throws}
+
+# SaveFileReader.skipLegacyShortChunk(DataInput)
+# (SaveFileReader.java:168-174, N2870):
+# read_legacy_short_chunk empty runner,
+# skip_bytes(length), mismatch throws verbatim.
+static func source_save_file_reader_skip_legacy_short_chunk_state(length: int, skipped: int) -> Dictionary:
+	var ops: Array = [["read_legacy_short_chunk", length], ["skip_bytes", length]]
 	if length != skipped:
 		return {"ops": ops, "length": length, "skipped": skipped, "error": "Could not skip bytes. Expected length: " + str(length) + "; Actual length: " + str(skipped), "thrown": true}
 	return {"ops": ops, "length": length, "skipped": skipped, "error": "", "thrown": false}

@@ -160099,6 +160099,159 @@
       ],
       "runtime_proof": "/root/C08JsonIOSerializerUnlockableContentReadProof",
       "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) [json_io_serializer_unlockable_content_read] state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_serializer_item_stack_write_state": {
+      "status": "active",
+      "source_slice": "N2870",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.write(Json,ItemStack,Class)",
+      "params": [
+        {
+          "name": "object_present",
+          "type": "bool",
+          "schema": "source_json_io_serializer_item_stack_write_state_input.object_present"
+        },
+        {
+          "name": "item",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_item_stack_write_state_input.item"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_json_io_serializer_item_stack_write_state_input.amount"
+        },
+        {
+          "name": "known_type",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_item_stack_write_state_input.known_type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "written",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_serializer_item_stack_write_registration",
+        "test_all_c08_json_io_serializer_item_stack_write_input_evidence_is_exact",
+        "test_json_io_serializer_item_stack_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_item_stack_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerItemStackWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,ItemStack,Class) [json_io_serializer_item_stack_write] state."
+    },
+    "SourceSaveIOState.source_save_file_reader_read_chunk_reads_state": {
+      "status": "active",
+      "source_slice": "N2870",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "source_method": "SaveFileReader.readChunkReads(DataInput,IORunnerLength<Reads>)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_save_file_reader_read_chunk_reads_state_input.length"
+        },
+        {
+          "name": "runner_throws",
+          "type": "bool",
+          "schema": "source_save_file_reader_read_chunk_reads_state_input.runner_throws"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_save_file_reader_read_chunk_reads_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "length",
+        "error",
+        "thrown"
+      ],
+      "tests": [
+        "test_c08_save_file_reader_read_chunk_reads_registration",
+        "test_all_c08_save_file_reader_read_chunk_reads_input_evidence_is_exact",
+        "test_save_file_reader_read_chunk_reads_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_chunk_reads"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadChunkReadsProof",
+      "rule": "Source-backed SaveFileReader.readChunkReads(DataInput,IORunnerLength<Reads>) [save_file_reader_read_chunk_reads] state."
+    },
+    "SourceSaveIOState.source_save_file_reader_read_legacy_short_chunk_state": {
+      "status": "active",
+      "source_slice": "N2870",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "source_method": "SaveFileReader.readLegacyShortChunk(DataInput,IORunnerLength<Reads>)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_save_file_reader_read_legacy_short_chunk_state_input.length"
+        },
+        {
+          "name": "runner_throws",
+          "type": "bool",
+          "schema": "source_save_file_reader_read_legacy_short_chunk_state_input.runner_throws"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_save_file_reader_read_legacy_short_chunk_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "length",
+        "error",
+        "thrown"
+      ],
+      "tests": [
+        "test_c08_save_file_reader_read_legacy_short_chunk_registration",
+        "test_all_c08_save_file_reader_read_legacy_short_chunk_input_evidence_is_exact",
+        "test_save_file_reader_read_legacy_short_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_read_legacy_short_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderReadLegacyShortChunkProof",
+      "rule": "Source-backed SaveFileReader.readLegacyShortChunk(DataInput,IORunnerLength<Reads>) [save_file_reader_read_legacy_short_chunk] state."
+    },
+    "SourceSaveIOState.source_save_file_reader_skip_legacy_short_chunk_state": {
+      "status": "active",
+      "source_slice": "N2870",
+      "java_source": "core/src/mindustry/io/SaveFileReader.java",
+      "source_method": "SaveFileReader.skipLegacyShortChunk(DataInput)",
+      "params": [
+        {
+          "name": "length",
+          "type": "int",
+          "schema": "source_save_file_reader_skip_legacy_short_chunk_state_input.length"
+        },
+        {
+          "name": "skipped",
+          "type": "int",
+          "schema": "source_save_file_reader_skip_legacy_short_chunk_state_input.skipped"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "length",
+        "skipped",
+        "error",
+        "thrown"
+      ],
+      "tests": [
+        "test_c08_save_file_reader_skip_legacy_short_chunk_registration",
+        "test_all_c08_save_file_reader_skip_legacy_short_chunk_input_evidence_is_exact",
+        "test_save_file_reader_skip_legacy_short_chunk_state",
+        "test_reference_graph_and_actual_c08_save_file_reader_skip_legacy_short_chunk"
+      ],
+      "runtime_proof": "/root/C08SaveFileReaderSkipLegacyShortChunkProof",
+      "rule": "Source-backed SaveFileReader.skipLegacyShortChunk(DataInput) [save_file_reader_skip_legacy_short_chunk] state."
     }
   },
   "policy": {
