@@ -361593,6 +361593,838 @@
         "test_reference_graph_and_actual_c08_save_file_reader_skip_legacy_short_chunk"
       ],
       "runtime_proof": "/root/C08SaveFileReaderSkipLegacyShortChunkProof"
+    },
+    "source_planet_get_rotation_state_input.tidal_lock": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_rotation_state",
+      "godot_symbol": "source_planet_get_rotation_state_input.tidal_lock",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getRotation()",
+      "java_expr": "        if(tidalLock){",
+      "rule": "Tidally locked planets face toward parents.",
+      "tests": [
+        "test_c08_planet_get_rotation_registration",
+        "test_all_c08_planet_get_rotation_input_evidence_is_exact",
+        "test_planet_get_rotation_state",
+        "test_reference_graph_and_actual_c08_planet_get_rotation"
+      ],
+      "runtime_proof": "/root/C08PlanetGetRotationProof"
+    },
+    "source_planet_get_rotation_state_input.orbit_angle": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_rotation_state",
+      "godot_symbol": "source_planet_get_rotation_state_input.orbit_angle",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getRotation()",
+      "java_expr": "            return -getOrbitAngle() + 90;",
+      "rule": "Precomputed getOrbitAngle() value, tidal branch only.",
+      "tests": [
+        "test_c08_planet_get_rotation_registration",
+        "test_all_c08_planet_get_rotation_input_evidence_is_exact",
+        "test_planet_get_rotation_state",
+        "test_reference_graph_and_actual_c08_planet_get_rotation"
+      ],
+      "runtime_proof": "/root/C08PlanetGetRotationProof"
+    },
+    "source_planet_get_rotation_state_input.offset": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_rotation_state",
+      "godot_symbol": "source_planet_get_rotation_state_input.offset",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getRotation()",
+      "java_expr": "        float offset = Mathf.randomSeed(id+1, 360);",
+      "rule": "Precomputed randomSeed(id+1, 360) offset.",
+      "tests": [
+        "test_c08_planet_get_rotation_registration",
+        "test_all_c08_planet_get_rotation_input_evidence_is_exact",
+        "test_planet_get_rotation_state",
+        "test_reference_graph_and_actual_c08_planet_get_rotation"
+      ],
+      "runtime_proof": "/root/C08PlanetGetRotationProof"
+    },
+    "source_planet_get_rotation_state_input.seconds": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_rotation_state",
+      "godot_symbol": "source_planet_get_rotation_state_input.seconds",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getRotation()",
+      "java_expr": "        return (offset + universe.secondsf() / (rotateTime / 360f)) % 360f;",
+      "rule": "Precomputed universe.secondsf() value.",
+      "tests": [
+        "test_c08_planet_get_rotation_registration",
+        "test_all_c08_planet_get_rotation_input_evidence_is_exact",
+        "test_planet_get_rotation_state",
+        "test_reference_graph_and_actual_c08_planet_get_rotation"
+      ],
+      "runtime_proof": "/root/C08PlanetGetRotationProof"
+    },
+    "source_planet_get_rotation_state_input.rotate_time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_rotation_state",
+      "godot_symbol": "source_planet_get_rotation_state_input.rotate_time",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getRotation()",
+      "java_expr": "        return (offset + universe.secondsf() / (rotateTime / 360f)) % 360f;",
+      "rule": "Seconds per full rotation.",
+      "tests": [
+        "test_c08_planet_get_rotation_registration",
+        "test_all_c08_planet_get_rotation_input_evidence_is_exact",
+        "test_planet_get_rotation_state",
+        "test_reference_graph_and_actual_c08_planet_get_rotation"
+      ],
+      "runtime_proof": "/root/C08PlanetGetRotationProof"
+    },
+    "source_planet_get_rotation_state_result.rotation": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_rotation_state",
+      "godot_symbol": "source_planet_get_rotation_state_result.rotation",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getRotation()",
+      "java_expr": "    public float getRotation(){",
+      "rule": "Rotation on own axis in degrees.",
+      "tests": [
+        "test_c08_planet_get_rotation_registration",
+        "test_all_c08_planet_get_rotation_input_evidence_is_exact",
+        "test_planet_get_rotation_state",
+        "test_reference_graph_and_actual_c08_planet_get_rotation"
+      ],
+      "runtime_proof": "/root/C08PlanetGetRotationProof"
+    },
+    "source_planet_get_rotation_state_result.orbit_angle_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_rotation_state",
+      "godot_symbol": "source_planet_get_rotation_state_result.orbit_angle_evaluated",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getRotation()",
+      "java_expr": "            return -getOrbitAngle() + 90;",
+      "rule": "Whether getOrbitAngle() ran (tidal branch).",
+      "tests": [
+        "test_c08_planet_get_rotation_registration",
+        "test_all_c08_planet_get_rotation_input_evidence_is_exact",
+        "test_planet_get_rotation_state",
+        "test_reference_graph_and_actual_c08_planet_get_rotation"
+      ],
+      "runtime_proof": "/root/C08PlanetGetRotationProof"
+    },
+    "source_planet_get_rotation_state_result.offset_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_planet_get_rotation_state",
+      "godot_symbol": "source_planet_get_rotation_state_result.offset_evaluated",
+      "java_source": "core/src/mindustry/type/Planet.java",
+      "java_method": "Planet.getRotation()",
+      "java_expr": "        float offset = Mathf.randomSeed(id+1, 360);",
+      "rule": "Whether the random offset was computed.",
+      "tests": [
+        "test_c08_planet_get_rotation_registration",
+        "test_all_c08_planet_get_rotation_input_evidence_is_exact",
+        "test_planet_get_rotation_state",
+        "test_reference_graph_and_actual_c08_planet_get_rotation"
+      ],
+      "runtime_proof": "/root/C08PlanetGetRotationProof"
+    },
+    "source_status_effect_affinity_state_input.self_effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_affinity_state",
+      "godot_symbol": "source_status_effect_affinity_state_input.self_effect",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.affinity(StatusEffect,TransitionHandler)",
+      "java_expr": "        effect.affinities.add(this);",
+      "rule": "This effect added to the other affinities set.",
+      "tests": [
+        "test_c08_status_effect_affinity_registration",
+        "test_all_c08_status_effect_affinity_input_evidence_is_exact",
+        "test_status_effect_affinity_state",
+        "test_reference_graph_and_actual_c08_status_effect_affinity"
+      ],
+      "runtime_proof": "/root/C08StatusEffectAffinityProof"
+    },
+    "source_status_effect_affinity_state_input.effect": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_affinity_state",
+      "godot_symbol": "source_status_effect_affinity_state_input.effect",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.affinity(StatusEffect,TransitionHandler)",
+      "java_expr": "        affinities.add(effect);",
+      "rule": "Other effect; null throws on the second leg.",
+      "tests": [
+        "test_c08_status_effect_affinity_registration",
+        "test_all_c08_status_effect_affinity_input_evidence_is_exact",
+        "test_status_effect_affinity_state",
+        "test_reference_graph_and_actual_c08_status_effect_affinity"
+      ],
+      "runtime_proof": "/root/C08StatusEffectAffinityProof"
+    },
+    "source_status_effect_affinity_state_input.handler": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_affinity_state",
+      "godot_symbol": "source_status_effect_affinity_state_input.handler",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.affinity(StatusEffect,TransitionHandler)",
+      "java_expr": "        trans(effect, handler);",
+      "rule": "Transition handler stored by trans.",
+      "tests": [
+        "test_c08_status_effect_affinity_registration",
+        "test_all_c08_status_effect_affinity_input_evidence_is_exact",
+        "test_status_effect_affinity_state",
+        "test_reference_graph_and_actual_c08_status_effect_affinity"
+      ],
+      "runtime_proof": "/root/C08StatusEffectAffinityProof"
+    },
+    "source_status_effect_affinity_state_input.affinities": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_affinity_state",
+      "godot_symbol": "source_status_effect_affinity_state_input.affinities",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.affinity(StatusEffect,TransitionHandler)",
+      "java_expr": "        affinities.add(effect);",
+      "rule": "This affinities ObjectSet contents.",
+      "tests": [
+        "test_c08_status_effect_affinity_registration",
+        "test_all_c08_status_effect_affinity_input_evidence_is_exact",
+        "test_status_effect_affinity_state",
+        "test_reference_graph_and_actual_c08_status_effect_affinity"
+      ],
+      "runtime_proof": "/root/C08StatusEffectAffinityProof"
+    },
+    "source_status_effect_affinity_state_input.effect_affinities": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_affinity_state",
+      "godot_symbol": "source_status_effect_affinity_state_input.effect_affinities",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.affinity(StatusEffect,TransitionHandler)",
+      "java_expr": "        effect.affinities.add(this);",
+      "rule": "Other effect affinities ObjectSet contents.",
+      "tests": [
+        "test_c08_status_effect_affinity_registration",
+        "test_all_c08_status_effect_affinity_input_evidence_is_exact",
+        "test_status_effect_affinity_state",
+        "test_reference_graph_and_actual_c08_status_effect_affinity"
+      ],
+      "runtime_proof": "/root/C08StatusEffectAffinityProof"
+    },
+    "source_status_effect_affinity_state_input.transitions": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_affinity_state",
+      "godot_symbol": "source_status_effect_affinity_state_input.transitions",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.affinity(StatusEffect,TransitionHandler)",
+      "java_expr": "        trans(effect, handler);",
+      "rule": "Transitions map trans writes into.",
+      "tests": [
+        "test_c08_status_effect_affinity_registration",
+        "test_all_c08_status_effect_affinity_input_evidence_is_exact",
+        "test_status_effect_affinity_state",
+        "test_reference_graph_and_actual_c08_status_effect_affinity"
+      ],
+      "runtime_proof": "/root/C08StatusEffectAffinityProof"
+    },
+    "source_status_effect_affinity_state_result.affinities": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_affinity_state",
+      "godot_symbol": "source_status_effect_affinity_state_result.affinities",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.affinity(StatusEffect,TransitionHandler)",
+      "java_expr": "        affinities.add(effect);",
+      "rule": "Affinities after the add leg.",
+      "tests": [
+        "test_c08_status_effect_affinity_registration",
+        "test_all_c08_status_effect_affinity_input_evidence_is_exact",
+        "test_status_effect_affinity_state",
+        "test_reference_graph_and_actual_c08_status_effect_affinity"
+      ],
+      "runtime_proof": "/root/C08StatusEffectAffinityProof"
+    },
+    "source_status_effect_affinity_state_result.effect_affinities": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_affinity_state",
+      "godot_symbol": "source_status_effect_affinity_state_result.effect_affinities",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.affinity(StatusEffect,TransitionHandler)",
+      "java_expr": "        effect.affinities.add(this);",
+      "rule": "Other affinities after the reciprocal add.",
+      "tests": [
+        "test_c08_status_effect_affinity_registration",
+        "test_all_c08_status_effect_affinity_input_evidence_is_exact",
+        "test_status_effect_affinity_state",
+        "test_reference_graph_and_actual_c08_status_effect_affinity"
+      ],
+      "runtime_proof": "/root/C08StatusEffectAffinityProof"
+    },
+    "source_status_effect_affinity_state_result.transitions": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_affinity_state",
+      "godot_symbol": "source_status_effect_affinity_state_result.transitions",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.affinity(StatusEffect,TransitionHandler)",
+      "java_expr": "        trans(effect, handler);",
+      "rule": "Transitions after trans overwrites the handler.",
+      "tests": [
+        "test_c08_status_effect_affinity_registration",
+        "test_all_c08_status_effect_affinity_input_evidence_is_exact",
+        "test_status_effect_affinity_state",
+        "test_reference_graph_and_actual_c08_status_effect_affinity"
+      ],
+      "runtime_proof": "/root/C08StatusEffectAffinityProof"
+    },
+    "source_status_effect_affinity_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_affinity_state",
+      "godot_symbol": "source_status_effect_affinity_state_result.ops",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.affinity(StatusEffect,TransitionHandler)",
+      "java_expr": "        trans(effect, handler);",
+      "rule": "Legs in Java order.",
+      "tests": [
+        "test_c08_status_effect_affinity_registration",
+        "test_all_c08_status_effect_affinity_input_evidence_is_exact",
+        "test_status_effect_affinity_state",
+        "test_reference_graph_and_actual_c08_status_effect_affinity"
+      ],
+      "runtime_proof": "/root/C08StatusEffectAffinityProof"
+    },
+    "source_status_effect_affinity_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_affinity_state",
+      "godot_symbol": "source_status_effect_affinity_state_result.error",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.affinity(StatusEffect,TransitionHandler)",
+      "java_expr": "        effect.affinities.add(this);",
+      "rule": "Null-effect error, null on success.",
+      "tests": [
+        "test_c08_status_effect_affinity_registration",
+        "test_all_c08_status_effect_affinity_input_evidence_is_exact",
+        "test_status_effect_affinity_state",
+        "test_reference_graph_and_actual_c08_status_effect_affinity"
+      ],
+      "runtime_proof": "/root/C08StatusEffectAffinityProof"
+    },
+    "source_status_effect_apply_transition_state_input.unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state",
+      "godot_symbol": "source_status_effect_apply_transition_state_input.unit",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.applyTransition(Unit,StatusEffect,StatusEntry,float)",
+      "java_expr": "            trans.handle(unit, entry, time);",
+      "rule": "Unit passed to the handler.",
+      "tests": [
+        "test_c08_status_effect_apply_transition_registration",
+        "test_all_c08_status_effect_apply_transition_input_evidence_is_exact",
+        "test_status_effect_apply_transition_state",
+        "test_reference_graph_and_actual_c08_status_effect_apply_transition"
+      ],
+      "runtime_proof": "/root/C08StatusEffectApplyTransitionProof"
+    },
+    "source_status_effect_apply_transition_state_input.to": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state",
+      "godot_symbol": "source_status_effect_apply_transition_state_input.to",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.applyTransition(Unit,StatusEffect,StatusEntry,float)",
+      "java_expr": "        var trans = transitions.get(to);",
+      "rule": "Target effect key looked up in transitions.",
+      "tests": [
+        "test_c08_status_effect_apply_transition_registration",
+        "test_all_c08_status_effect_apply_transition_input_evidence_is_exact",
+        "test_status_effect_apply_transition_state",
+        "test_reference_graph_and_actual_c08_status_effect_apply_transition"
+      ],
+      "runtime_proof": "/root/C08StatusEffectApplyTransitionProof"
+    },
+    "source_status_effect_apply_transition_state_input.entry": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state",
+      "godot_symbol": "source_status_effect_apply_transition_state_input.entry",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.applyTransition(Unit,StatusEffect,StatusEntry,float)",
+      "java_expr": "            trans.handle(unit, entry, time);",
+      "rule": "Status entry passed to the handler.",
+      "tests": [
+        "test_c08_status_effect_apply_transition_registration",
+        "test_all_c08_status_effect_apply_transition_input_evidence_is_exact",
+        "test_status_effect_apply_transition_state",
+        "test_reference_graph_and_actual_c08_status_effect_apply_transition"
+      ],
+      "runtime_proof": "/root/C08StatusEffectApplyTransitionProof"
+    },
+    "source_status_effect_apply_transition_state_input.time": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state",
+      "godot_symbol": "source_status_effect_apply_transition_state_input.time",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.applyTransition(Unit,StatusEffect,StatusEntry,float)",
+      "java_expr": "            trans.handle(unit, entry, time);",
+      "rule": "Transition time passed to the handler.",
+      "tests": [
+        "test_c08_status_effect_apply_transition_registration",
+        "test_all_c08_status_effect_apply_transition_input_evidence_is_exact",
+        "test_status_effect_apply_transition_state",
+        "test_reference_graph_and_actual_c08_status_effect_apply_transition"
+      ],
+      "runtime_proof": "/root/C08StatusEffectApplyTransitionProof"
+    },
+    "source_status_effect_apply_transition_state_input.transitions": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state",
+      "godot_symbol": "source_status_effect_apply_transition_state_input.transitions",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.applyTransition(Unit,StatusEffect,StatusEntry,float)",
+      "java_expr": "        var trans = transitions.get(to);",
+      "rule": "Transitions map read by get.",
+      "tests": [
+        "test_c08_status_effect_apply_transition_registration",
+        "test_all_c08_status_effect_apply_transition_input_evidence_is_exact",
+        "test_status_effect_apply_transition_state",
+        "test_reference_graph_and_actual_c08_status_effect_apply_transition"
+      ],
+      "runtime_proof": "/root/C08StatusEffectApplyTransitionProof"
+    },
+    "source_status_effect_apply_transition_state_result.applied": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state",
+      "godot_symbol": "source_status_effect_apply_transition_state_result.applied",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.applyTransition(Unit,StatusEffect,StatusEntry,float)",
+      "java_expr": "        if(trans != null){",
+      "rule": "Whether a reaction occurred.",
+      "tests": [
+        "test_c08_status_effect_apply_transition_registration",
+        "test_all_c08_status_effect_apply_transition_input_evidence_is_exact",
+        "test_status_effect_apply_transition_state",
+        "test_reference_graph_and_actual_c08_status_effect_apply_transition"
+      ],
+      "runtime_proof": "/root/C08StatusEffectApplyTransitionProof"
+    },
+    "source_status_effect_apply_transition_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state",
+      "godot_symbol": "source_status_effect_apply_transition_state_result.ops",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.applyTransition(Unit,StatusEffect,StatusEntry,float)",
+      "java_expr": "            trans.handle(unit, entry, time);",
+      "rule": "The handle op when a handler is present.",
+      "tests": [
+        "test_c08_status_effect_apply_transition_registration",
+        "test_all_c08_status_effect_apply_transition_input_evidence_is_exact",
+        "test_status_effect_apply_transition_state",
+        "test_reference_graph_and_actual_c08_status_effect_apply_transition"
+      ],
+      "runtime_proof": "/root/C08StatusEffectApplyTransitionProof"
+    },
+    "source_status_effect_apply_transition_state_result.handler": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state",
+      "godot_symbol": "source_status_effect_apply_transition_state_result.handler",
+      "java_source": "core/src/mindustry/type/StatusEffect.java",
+      "java_method": "StatusEffect.applyTransition(Unit,StatusEffect,StatusEntry,float)",
+      "java_expr": "        var trans = transitions.get(to);",
+      "rule": "Handler found by the lookup, null when absent.",
+      "tests": [
+        "test_c08_status_effect_apply_transition_registration",
+        "test_all_c08_status_effect_apply_transition_input_evidence_is_exact",
+        "test_status_effect_apply_transition_state",
+        "test_reference_graph_and_actual_c08_status_effect_apply_transition"
+      ],
+      "runtime_proof": "/root/C08StatusEffectApplyTransitionProof"
+    },
+    "source_unit_type_get_dependencies_state_input.blocks": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_dependencies_state",
+      "godot_symbol": "source_unit_type_get_dependencies_state_input.blocks",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getDependencies(Cons<UnlockableContent>)",
+      "java_expr": "        //units require reconstructors being researched",
+      "rule": "All blocks in content order with reconstructor flags and recipes.",
+      "tests": [
+        "test_c08_unit_type_get_dependencies_registration",
+        "test_all_c08_unit_type_get_dependencies_input_evidence_is_exact",
+        "test_unit_type_get_dependencies_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_dependencies"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetDependenciesProof"
+    },
+    "source_unit_type_get_dependencies_state_input.research_requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_dependencies_state",
+      "godot_symbol": "source_unit_type_get_dependencies_state_input.research_requirements",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getDependencies(Cons<UnlockableContent>)",
+      "java_expr": "        for(ItemStack stack : researchRequirements()){",
+      "rule": "Research requirement stacks after the block loop.",
+      "tests": [
+        "test_c08_unit_type_get_dependencies_registration",
+        "test_all_c08_unit_type_get_dependencies_input_evidence_is_exact",
+        "test_unit_type_get_dependencies_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_dependencies"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetDependenciesProof"
+    },
+    "source_unit_type_get_dependencies_state_input.self_unit": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_dependencies_state",
+      "godot_symbol": "source_unit_type_get_dependencies_state_input.self_unit",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getDependencies(Cons<UnlockableContent>)",
+      "java_expr": "                    if(recipe[1] == this){",
+      "rule": "This unit type compared against recipe result slot 1.",
+      "tests": [
+        "test_c08_unit_type_get_dependencies_registration",
+        "test_all_c08_unit_type_get_dependencies_input_evidence_is_exact",
+        "test_unit_type_get_dependencies_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_dependencies"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetDependenciesProof"
+    },
+    "source_unit_type_get_dependencies_state_result.dependencies": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_dependencies_state",
+      "godot_symbol": "source_unit_type_get_dependencies_state_result.dependencies",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getDependencies(Cons<UnlockableContent>)",
+      "java_expr": "                        cons.get(block);",
+      "rule": "Dependency contents in cons.get order, duplicates kept.",
+      "tests": [
+        "test_c08_unit_type_get_dependencies_registration",
+        "test_all_c08_unit_type_get_dependencies_input_evidence_is_exact",
+        "test_unit_type_get_dependencies_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_dependencies"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetDependenciesProof"
+    },
+    "source_unit_type_get_dependencies_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_dependencies_state",
+      "godot_symbol": "source_unit_type_get_dependencies_state_result.ops",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getDependencies(Cons<UnlockableContent>)",
+      "java_expr": "                        cons.get(block);",
+      "rule": "The cons.get ops in Java order.",
+      "tests": [
+        "test_c08_unit_type_get_dependencies_registration",
+        "test_all_c08_unit_type_get_dependencies_input_evidence_is_exact",
+        "test_unit_type_get_dependencies_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_dependencies"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetDependenciesProof"
+    },
+    "source_unit_type_get_dependencies_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_get_dependencies_state",
+      "godot_symbol": "source_unit_type_get_dependencies_state_result.error",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.getDependencies(Cons<UnlockableContent>)",
+      "java_expr": "                for(UnitType[] recipe : r.upgrades){",
+      "rule": "Short-recipe or null-stack error, null on success.",
+      "tests": [
+        "test_c08_unit_type_get_dependencies_registration",
+        "test_all_c08_unit_type_get_dependencies_input_evidence_is_exact",
+        "test_unit_type_get_dependencies_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_dependencies"
+      ],
+      "runtime_proof": "/root/C08UnitTypeGetDependenciesProof"
+    },
+    "source_unit_type_init_path_type_state_input.flowfield_path_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_path_type_state",
+      "godot_symbol": "source_unit_type_init_path_type_state_input.flowfield_path_type",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.initPathType()",
+      "java_expr": "        if(flowfieldPathType == -1){",
+      "rule": "Current flowfield type; -1 triggers recompute.",
+      "tests": [
+        "test_c08_unit_type_init_path_type_registration",
+        "test_all_c08_unit_type_init_path_type_input_evidence_is_exact",
+        "test_unit_type_init_path_type_state",
+        "test_reference_graph_and_actual_c08_unit_type_init_path_type"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitPathTypeProof"
+    },
+    "source_unit_type_init_path_type_state_input.path_cost": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_path_type_state",
+      "godot_symbol": "source_unit_type_init_path_type_state_input.path_cost",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.initPathType()",
+      "java_expr": "        if(pathCost == null){",
+      "rule": "Current path cost name; null triggers recompute.",
+      "tests": [
+        "test_c08_unit_type_init_path_type_registration",
+        "test_all_c08_unit_type_init_path_type_input_evidence_is_exact",
+        "test_unit_type_init_path_type_state",
+        "test_reference_graph_and_actual_c08_unit_type_init_path_type"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitPathTypeProof"
+    },
+    "source_unit_type_init_path_type_state_input.naval": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_path_type_state",
+      "godot_symbol": "source_unit_type_init_path_type_state_input.naval",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.initPathType()",
+      "java_expr": "            naval ? Pathfinder.costNaval :",
+      "rule": "Naval flag, first in both ternaries.",
+      "tests": [
+        "test_c08_unit_type_init_path_type_registration",
+        "test_all_c08_unit_type_init_path_type_input_evidence_is_exact",
+        "test_unit_type_init_path_type_state",
+        "test_reference_graph_and_actual_c08_unit_type_init_path_type"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitPathTypeProof"
+    },
+    "source_unit_type_init_path_type_state_input.allow_leg_step": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_path_type_state",
+      "godot_symbol": "source_unit_type_init_path_type_state_input.allow_leg_step",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.initPathType()",
+      "java_expr": "            allowLegStep ? Pathfinder.costLegs :",
+      "rule": "Leg-step flag, second in both ternaries.",
+      "tests": [
+        "test_c08_unit_type_init_path_type_registration",
+        "test_all_c08_unit_type_init_path_type_input_evidence_is_exact",
+        "test_unit_type_init_path_type_state",
+        "test_reference_graph_and_actual_c08_unit_type_init_path_type"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitPathTypeProof"
+    },
+    "source_unit_type_init_path_type_state_input.flying": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_path_type_state",
+      "godot_symbol": "source_unit_type_init_path_type_state_input.flying",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.initPathType()",
+      "java_expr": "            flying ? Pathfinder.costNone :",
+      "rule": "Flying flag, flowfield ternary only.",
+      "tests": [
+        "test_c08_unit_type_init_path_type_registration",
+        "test_all_c08_unit_type_init_path_type_input_evidence_is_exact",
+        "test_unit_type_init_path_type_state",
+        "test_reference_graph_and_actual_c08_unit_type_init_path_type"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitPathTypeProof"
+    },
+    "source_unit_type_init_path_type_state_input.hovering": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_path_type_state",
+      "godot_symbol": "source_unit_type_init_path_type_state_input.hovering",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.initPathType()",
+      "java_expr": "            hovering ? Pathfinder.costHover :",
+      "rule": "Hovering flag.",
+      "tests": [
+        "test_c08_unit_type_init_path_type_registration",
+        "test_all_c08_unit_type_init_path_type_input_evidence_is_exact",
+        "test_unit_type_init_path_type_state",
+        "test_reference_graph_and_actual_c08_unit_type_init_path_type"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitPathTypeProof"
+    },
+    "source_unit_type_init_path_type_state_input.cost_types": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_path_type_state",
+      "godot_symbol": "source_unit_type_init_path_type_state_input.cost_types",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.initPathType()",
+      "java_expr": "        pathCostId = ControlPathfinder.costTypes.indexOf(pathCost);",
+      "rule": "ControlPathfinder costTypes order for indexOf.",
+      "tests": [
+        "test_c08_unit_type_init_path_type_registration",
+        "test_all_c08_unit_type_init_path_type_input_evidence_is_exact",
+        "test_unit_type_init_path_type_state",
+        "test_reference_graph_and_actual_c08_unit_type_init_path_type"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitPathTypeProof"
+    },
+    "source_unit_type_init_path_type_state_result.flowfield_path_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_path_type_state",
+      "godot_symbol": "source_unit_type_init_path_type_state_result.flowfield_path_type",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.initPathType()",
+      "java_expr": "            flowfieldPathType =",
+      "rule": "Flowfield type after the guarded recompute.",
+      "tests": [
+        "test_c08_unit_type_init_path_type_registration",
+        "test_all_c08_unit_type_init_path_type_input_evidence_is_exact",
+        "test_unit_type_init_path_type_state",
+        "test_reference_graph_and_actual_c08_unit_type_init_path_type"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitPathTypeProof"
+    },
+    "source_unit_type_init_path_type_state_result.path_cost": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_path_type_state",
+      "godot_symbol": "source_unit_type_init_path_type_state_result.path_cost",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.initPathType()",
+      "java_expr": "            pathCost =",
+      "rule": "Path cost after the guarded recompute.",
+      "tests": [
+        "test_c08_unit_type_init_path_type_registration",
+        "test_all_c08_unit_type_init_path_type_input_evidence_is_exact",
+        "test_unit_type_init_path_type_state",
+        "test_reference_graph_and_actual_c08_unit_type_init_path_type"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitPathTypeProof"
+    },
+    "source_unit_type_init_path_type_state_result.path_cost_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_path_type_state",
+      "godot_symbol": "source_unit_type_init_path_type_state_result.path_cost_id",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.initPathType()",
+      "java_expr": "        if(pathCostId == -1) pathCostId = 0;",
+      "rule": "Index in costTypes, -1 clamped to 0.",
+      "tests": [
+        "test_c08_unit_type_init_path_type_registration",
+        "test_all_c08_unit_type_init_path_type_input_evidence_is_exact",
+        "test_unit_type_init_path_type_state",
+        "test_reference_graph_and_actual_c08_unit_type_init_path_type"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitPathTypeProof"
+    },
+    "source_unit_type_init_path_type_state_result.flowfield_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_path_type_state",
+      "godot_symbol": "source_unit_type_init_path_type_state_result.flowfield_evaluated",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.initPathType()",
+      "java_expr": "        if(flowfieldPathType == -1){",
+      "rule": "Whether the flowfield ternary ran.",
+      "tests": [
+        "test_c08_unit_type_init_path_type_registration",
+        "test_all_c08_unit_type_init_path_type_input_evidence_is_exact",
+        "test_unit_type_init_path_type_state",
+        "test_reference_graph_and_actual_c08_unit_type_init_path_type"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitPathTypeProof"
+    },
+    "source_unit_type_init_path_type_state_result.path_cost_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceUnitTypeState.source_unit_type_init_path_type_state",
+      "godot_symbol": "source_unit_type_init_path_type_state_result.path_cost_evaluated",
+      "java_source": "core/src/mindustry/type/UnitType.java",
+      "java_method": "UnitType.initPathType()",
+      "java_expr": "        if(pathCost == null){",
+      "rule": "Whether the pathCost ternary ran.",
+      "tests": [
+        "test_c08_unit_type_init_path_type_registration",
+        "test_all_c08_unit_type_init_path_type_input_evidence_is_exact",
+        "test_unit_type_init_path_type_state",
+        "test_reference_graph_and_actual_c08_unit_type_init_path_type"
+      ],
+      "runtime_proof": "/root/C08UnitTypeInitPathTypeProof"
+    },
+    "source_payload_seq_add_amount_state_input.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state",
+      "godot_symbol": "source_payload_seq_add_amount_state_input.entries",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.add(UnlockableContent,int)",
+      "java_expr": "    public void add(UnlockableContent block, int amount){",
+      "rule": "Payload entries in map order.",
+      "tests": [
+        "test_c08_payload_seq_add_amount_registration",
+        "test_all_c08_payload_seq_add_amount_input_evidence_is_exact",
+        "test_payload_seq_add_amount_state",
+        "test_reference_graph_and_actual_c08_payload_seq_add_amount"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAddAmountProof"
+    },
+    "source_payload_seq_add_amount_state_input.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state",
+      "godot_symbol": "source_payload_seq_add_amount_state_input.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.add(UnlockableContent,int)",
+      "java_expr": "        total += amount;",
+      "rule": "Current total.",
+      "tests": [
+        "test_c08_payload_seq_add_amount_registration",
+        "test_all_c08_payload_seq_add_amount_input_evidence_is_exact",
+        "test_payload_seq_add_amount_state",
+        "test_reference_graph_and_actual_c08_payload_seq_add_amount"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAddAmountProof"
+    },
+    "source_payload_seq_add_amount_state_input.block": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state",
+      "godot_symbol": "source_payload_seq_add_amount_state_input.block",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.add(UnlockableContent,int)",
+      "java_expr": "        if(block == null) return;",
+      "rule": "Content to add; null returns immediately.",
+      "tests": [
+        "test_c08_payload_seq_add_amount_registration",
+        "test_all_c08_payload_seq_add_amount_input_evidence_is_exact",
+        "test_payload_seq_add_amount_state",
+        "test_reference_graph_and_actual_c08_payload_seq_add_amount"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAddAmountProof"
+    },
+    "source_payload_seq_add_amount_state_input.amount": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state",
+      "godot_symbol": "source_payload_seq_add_amount_state_input.amount",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.add(UnlockableContent,int)",
+      "java_expr": "        payloads.increment(block, amount);",
+      "rule": "Amount incremented, may be negative or zero.",
+      "tests": [
+        "test_c08_payload_seq_add_amount_registration",
+        "test_all_c08_payload_seq_add_amount_input_evidence_is_exact",
+        "test_payload_seq_add_amount_state",
+        "test_reference_graph_and_actual_c08_payload_seq_add_amount"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAddAmountProof"
+    },
+    "source_payload_seq_add_amount_state_result.entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state",
+      "godot_symbol": "source_payload_seq_add_amount_state_result.entries",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.add(UnlockableContent,int)",
+      "java_expr": "        payloads.increment(block, amount);",
+      "rule": "Entries after the increment leg.",
+      "tests": [
+        "test_c08_payload_seq_add_amount_registration",
+        "test_all_c08_payload_seq_add_amount_input_evidence_is_exact",
+        "test_payload_seq_add_amount_state",
+        "test_reference_graph_and_actual_c08_payload_seq_add_amount"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAddAmountProof"
+    },
+    "source_payload_seq_add_amount_state_result.total": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state",
+      "godot_symbol": "source_payload_seq_add_amount_state_result.total",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.add(UnlockableContent,int)",
+      "java_expr": "        total += amount;",
+      "rule": "Total after amount is added with Java int wraparound.",
+      "tests": [
+        "test_c08_payload_seq_add_amount_registration",
+        "test_all_c08_payload_seq_add_amount_input_evidence_is_exact",
+        "test_payload_seq_add_amount_state",
+        "test_reference_graph_and_actual_c08_payload_seq_add_amount"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAddAmountProof"
+    },
+    "source_payload_seq_add_amount_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state",
+      "godot_symbol": "source_payload_seq_add_amount_state_result.ops",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java",
+      "java_method": "PayloadSeq.add(UnlockableContent,int)",
+      "java_expr": "        payloads.increment(block, amount);",
+      "rule": "The increment op, empty on the null return.",
+      "tests": [
+        "test_c08_payload_seq_add_amount_registration",
+        "test_all_c08_payload_seq_add_amount_input_evidence_is_exact",
+        "test_payload_seq_add_amount_state",
+        "test_reference_graph_and_actual_c08_payload_seq_add_amount"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAddAmountProof"
     }
   },
   "version": 1

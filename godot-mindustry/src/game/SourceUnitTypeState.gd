@@ -787,6 +787,34 @@ static func source_unit_type_get_first_requirements_state(first_requirements: Va
 # have registered the name. TRAP (short-circuit):
 # an unmapped class id throws without consulting
 # the mapped constructor class id
+# UnitType.getDependencies(Cons<UnlockableContent>)
+# (N2871, UnitType.java:764-780): twin-register via
+# original owner N1316 (approved 2026-12-21);
+# descriptor blocks in content order, only
+# Reconstructor recipes whose result slot recipe[1]
+# is this unit cons.get the block (duplicates kept),
+# then every research requirement item. A short
+# recipe or null stack errors with the executed
+# prefix kept.
+static func source_unit_type_get_dependencies_state(blocks: Array, research_requirements: Array, self_unit: Variant) -> Dictionary:
+	var dependencies: Array = []
+	var ops: Array = []
+	for entry in blocks:
+		if not bool(entry.get("is_reconstructor", false)):
+			continue
+		for recipe in entry.get("upgrades", []):
+			if not (recipe is Array) or recipe.size() < 2:
+				return {"dependencies": dependencies, "ops": ops, "error": "ArrayIndexOutOfBoundsException: Index 1 out of bounds"}
+			if recipe[1] == self_unit:
+				dependencies.append(entry.get("block"))
+				ops.append(["cons_get", entry.get("block")])
+	for stack in research_requirements:
+		if stack == null:
+			return {"dependencies": dependencies, "ops": ops, "error": "NullPointerException: Cannot read field item because stack is null"}
+		dependencies.append(stack.get("item"))
+		ops.append(["cons_get", stack.get("item")])
+	return {"dependencies": dependencies, "ops": ops, "error": null}
+
 # (mapped_id_checked stays false).
 static func source_unit_type_check_entity_mapping_state(name: String, constructor_present: bool, name_mapped: bool, class_id: int, class_mapped: bool, mapped_class_id: int, example_class_name: String) -> Dictionary:
 	var ops: Array = []
@@ -849,6 +877,28 @@ static func source_unit_type_check_entity_mapping_state(name: String, constructo
 # chain and the tech-tree consumer are not ported yet) ->
 # live behavior does NOT change. No gameplay change: one
 # pure function + register + test + proof only. NO driver
+# UnitType.initPathType() (N2871, UnitType.java:
+# 889-909): twin-register via original owner N2687
+# (approved 2026-12-21); flowfield recomputes only
+# when -1, pathCost only when null, the pathCost
+# ternary has no flying branch (flying gets ground
+# cost with none flowfield), naval beats
+# allowLegStep in both, pathCostId is indexOf in
+# costTypes with -1 clamped to 0.
+static func source_unit_type_init_path_type_state(flowfield_path_type: int, path_cost: Variant, naval: bool, allow_leg_step: bool, flying: bool, hovering: bool, cost_types: Array) -> Dictionary:
+	var new_flowfield: int = flowfield_path_type
+	var flowfield_evaluated: bool = flowfield_path_type == -1
+	if flowfield_evaluated:
+		new_flowfield = 2 if naval else 1 if allow_leg_step else 4 if flying else 5 if hovering else 0
+	var new_path_cost: Variant = path_cost
+	var path_cost_evaluated: bool = path_cost == null
+	if path_cost_evaluated:
+		new_path_cost = "ControlPathfinder.costNaval" if naval else "ControlPathfinder.costLegs" if allow_leg_step else "ControlPathfinder.costHover" if hovering else "ControlPathfinder.costGround"
+	var path_cost_id: int = cost_types.find(new_path_cost)
+	if path_cost_id == -1:
+		path_cost_id = 0
+	return {"flowfield_path_type": new_flowfield, "path_cost": new_path_cost, "path_cost_id": path_cost_id, "flowfield_evaluated": flowfield_evaluated, "path_cost_evaluated": path_cost_evaluated}
+
 # tick call site.
 static func source_unit_type_research_requirements_state(cached_requirements: Variant, stacks: Variant, research_cost_multiplier: float, super_requirements: Variant) -> Dictionary:
 	if cached_requirements != null:

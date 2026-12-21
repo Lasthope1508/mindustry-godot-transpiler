@@ -412,6 +412,32 @@ static func source_status_effect_trans_state(transitions: Dictionary, effect: Va
 	new_transitions[effect] = handler
 	return {"transitions": new_transitions, "ops": [["put", effect, handler]], "overwritten": overwritten}
 
+
+# StatusEffect.affinity(StatusEffect,TransitionHandler)
+# (N2871, StatusEffect.java:179-183): descriptor;
+# affinities are ObjectSets, so a duplicate add is a
+# no-op and a null add returns false, then
+# effect.affinities throws NullPointerException and
+# trans never runs. On success both directions
+# register before trans overwrites transitions[effect].
+static func source_status_effect_affinity_state(self_effect: Variant, effect: Variant, handler: Variant, affinities: Array, effect_affinities: Variant, transitions: Dictionary) -> Dictionary:
+	var new_affinities: Array = affinities.duplicate()
+	var new_transitions: Dictionary = transitions.duplicate()
+	var ops: Array = [["affinities_add", effect]]
+	if effect != null and not new_affinities.has(effect):
+		new_affinities.append(effect)
+	if effect == null:
+		return {"affinities": new_affinities, "effect_affinities": effect_affinities, "transitions": new_transitions, "ops": ops, "error": "NullPointerException: Cannot read field affinities because effect is null"}
+	var new_effect_affinities: Array = []
+	if effect_affinities is Array:
+		new_effect_affinities = effect_affinities.duplicate()
+	ops.append(["effect_affinities_add", self_effect])
+	if not new_effect_affinities.has(self_effect):
+		new_effect_affinities.append(self_effect)
+	ops.append(["trans", effect, handler])
+	new_transitions[effect] = handler
+	return {"affinities": new_affinities, "effect_affinities": new_effect_affinities, "transitions": new_transitions, "ops": ops, "error": null}
+
 # StatusEffect.opposite(StatusEffect...) (N2816,
 # StatusEffect.java:185-190): registers both directions
 # per vararg in Java order -- handleOpposite(other) then
@@ -1334,6 +1360,19 @@ static func source_liquid_to_string_state(localized_name: String) -> Dictionary:
 static func source_status_effect_reacts_with_state(has_transition: bool) -> Dictionary:
 	return {"reacts_with": has_transition}
 
+
+# StatusEffect.applyTransition(Unit,StatusEffect,
+# StatusEntry,float) (N2871, StatusEffect.java:221-228):
+# descriptor lookup transitions.get(to); a present
+# handler runs handle(unit, entry, time) and returns
+# true, an absent or stored-null handler returns
+# false with no handle leg.
+static func source_status_effect_apply_transition_state(unit: Variant, to: Variant, entry: Variant, time: float, transitions: Dictionary) -> Dictionary:
+	var handler: Variant = transitions.get(to)
+	if handler != null:
+		return {"applied": true, "ops": [["handle", unit, entry, time]], "handler": handler}
+	return {"applied": false, "ops": [], "handler": null}
+
 # StatusEffect.applied(Unit, float, boolean)
 # (N2782, StatusEffect.java:230-232): entity-frame
 # confirmed at numbering 2026-12-15. The time
@@ -2099,6 +2138,27 @@ static func source_payload_seq_add_block_state(entries: Array, total: int, block
 			new_entries.append({"content": block, "amount": 1})
 		new_total = wrapi(total + 1, -2147483648, 2147483648)
 	return {"entries": new_entries, "total": new_total, "ops": [["add", block, 1]]}
+
+
+# PayloadSeq.add(UnlockableContent,int) (N2871,
+# PayloadSeq.java:30-34): twin-register via original
+# owner N2131 (approved 2026-12-21); null block returns
+# before the increment, a repeat content merges into
+# its first entry, zero amount still creates an entry,
+# amount/total wrap as Java int.
+static func source_payload_seq_add_amount_state(entries: Array, total: int, block: Variant, amount: int) -> Dictionary:
+	var new_entries: Array = entries.duplicate(true)
+	if block == null:
+		return {"entries": new_entries, "total": total, "ops": []}
+	var merged: bool = false
+	for entry in new_entries:
+		if entry.get("content") == block:
+			entry["amount"] = wrapi(int(entry.get("amount", 0)) + amount, -2147483648, 2147483648)
+			merged = true
+			break
+	if not merged:
+		new_entries.append({"content": block, "amount": amount})
+	return {"entries": new_entries, "total": wrapi(total + amount, -2147483648, 2147483648), "ops": [["increment", block, amount]]}
 
 # PayloadSeq.remove(UnlockableContent) (N2864,
 # PayloadSeq.java:36-38): delegate add(block, -1); zero and
@@ -2994,6 +3054,18 @@ static func source_planet_get_light_normal_state(solar_system_position: Vector3,
 # fposmod.
 static func source_planet_get_orbit_angle_state(orbit_offset: float, seconds: float, orbit_time: float) -> Dictionary:
 	return {"orbit_angle": fmod(orbit_offset + seconds / (orbit_time / 360.0), 360.0)}
+
+
+# Planet.getRotation() (N2871, Planet.java:355-363):
+# descriptor; tidal lock returns -getOrbitAngle() + 90
+# with no remainder wrap and the random offset never
+# evaluated, otherwise offset is the precomputed
+# Mathf.randomSeed(id+1, 360) value and the Java float
+# remainder (GD fmod) keeps the dividend sign.
+static func source_planet_get_rotation_state(tidal_lock: bool, orbit_angle: float, offset: float, seconds: float, rotate_time: float) -> Dictionary:
+	if tidal_lock:
+		return {"rotation": -orbit_angle + 90.0, "orbit_angle_evaluated": true, "offset_evaluated": false}
+	return {"rotation": fmod(offset + seconds / (rotate_time / 360.0), 360.0), "orbit_angle_evaluated": false, "offset_evaluated": true}
 
 # Planet.addParentOffset(Vec3) (N2657, Planet.java:366-373):
 #     public Vec3 addParentOffset(Vec3 in){

@@ -401612,6 +401612,634 @@
       },
       "runtime_proof": "/root/C08SaveFileReaderSkipLegacyShortChunkProof",
       "rule": "Source-backed SaveFileReader.skipLegacyShortChunk(DataInput) [save_file_reader_skip_legacy_short_chunk] state."
+    },
+    "source_planet_get_rotation_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_get_rotation_state",
+      "source_slice": "N2871",
+      "keys": {
+        "tidal_lock": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        if(tidalLock){",
+          "rule": "Tidally locked planets face toward parents.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_rotation_state"
+          ]
+        },
+        "orbit_angle": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            return -getOrbitAngle() + 90;",
+          "rule": "Precomputed getOrbitAngle() value, tidal branch only.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_rotation_state"
+          ]
+        },
+        "offset": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float offset = Mathf.randomSeed(id+1, 360);",
+          "rule": "Precomputed randomSeed(id+1, 360) offset.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_rotation_state"
+          ]
+        },
+        "seconds": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return (offset + universe.secondsf() / (rotateTime / 360f)) % 360f;",
+          "rule": "Precomputed universe.secondsf() value.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_rotation_state"
+          ]
+        },
+        "rotate_time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        return (offset + universe.secondsf() / (rotateTime / 360f)) % 360f;",
+          "rule": "Seconds per full rotation.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_rotation_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGetRotationProof",
+      "rule": "Source-backed Planet.getRotation() state."
+    },
+    "source_planet_get_rotation_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_planet_get_rotation_state",
+      "source_slice": "N2871",
+      "keys": {
+        "rotation": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "    public float getRotation(){",
+          "rule": "Rotation on own axis in degrees.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_rotation_state"
+          ]
+        },
+        "orbit_angle_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "            return -getOrbitAngle() + 90;",
+          "rule": "Whether getOrbitAngle() ran (tidal branch).",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_rotation_state"
+          ]
+        },
+        "offset_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/Planet.java",
+          "java_expr": "        float offset = Mathf.randomSeed(id+1, 360);",
+          "rule": "Whether the random offset was computed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_planet_get_rotation_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PlanetGetRotationProof",
+      "rule": "Source-backed Planet.getRotation() state."
+    },
+    "source_status_effect_affinity_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_affinity_state",
+      "source_slice": "N2871",
+      "keys": {
+        "self_effect": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        effect.affinities.add(this);",
+          "rule": "This effect added to the other affinities set.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_affinity_state"
+          ]
+        },
+        "effect": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        affinities.add(effect);",
+          "rule": "Other effect; null throws on the second leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_affinity_state"
+          ]
+        },
+        "handler": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        trans(effect, handler);",
+          "rule": "Transition handler stored by trans.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_affinity_state"
+          ]
+        },
+        "affinities": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        affinities.add(effect);",
+          "rule": "This affinities ObjectSet contents.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_affinity_state"
+          ]
+        },
+        "effect_affinities": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        effect.affinities.add(this);",
+          "rule": "Other effect affinities ObjectSet contents.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_affinity_state"
+          ]
+        },
+        "transitions": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        trans(effect, handler);",
+          "rule": "Transitions map trans writes into.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_affinity_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectAffinityProof",
+      "rule": "Source-backed StatusEffect.affinity(StatusEffect,TransitionHandler) state."
+    },
+    "source_status_effect_affinity_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_affinity_state",
+      "source_slice": "N2871",
+      "keys": {
+        "affinities": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        affinities.add(effect);",
+          "rule": "Affinities after the add leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_affinity_state"
+          ]
+        },
+        "effect_affinities": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        effect.affinities.add(this);",
+          "rule": "Other affinities after the reciprocal add.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_affinity_state"
+          ]
+        },
+        "transitions": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        trans(effect, handler);",
+          "rule": "Transitions after trans overwrites the handler.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_affinity_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        trans(effect, handler);",
+          "rule": "Legs in Java order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_affinity_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        effect.affinities.add(this);",
+          "rule": "Null-effect error, null on success.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_affinity_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectAffinityProof",
+      "rule": "Source-backed StatusEffect.affinity(StatusEffect,TransitionHandler) state."
+    },
+    "source_status_effect_apply_transition_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state",
+      "source_slice": "N2871",
+      "keys": {
+        "unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            trans.handle(unit, entry, time);",
+          "rule": "Unit passed to the handler.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state"
+          ]
+        },
+        "to": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        var trans = transitions.get(to);",
+          "rule": "Target effect key looked up in transitions.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state"
+          ]
+        },
+        "entry": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            trans.handle(unit, entry, time);",
+          "rule": "Status entry passed to the handler.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state"
+          ]
+        },
+        "time": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            trans.handle(unit, entry, time);",
+          "rule": "Transition time passed to the handler.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state"
+          ]
+        },
+        "transitions": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        var trans = transitions.get(to);",
+          "rule": "Transitions map read by get.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectApplyTransitionProof",
+      "rule": "Source-backed StatusEffect.applyTransition(Unit,StatusEffect,StatusEntry,float) state."
+    },
+    "source_status_effect_apply_transition_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state",
+      "source_slice": "N2871",
+      "keys": {
+        "applied": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        if(trans != null){",
+          "rule": "Whether a reaction occurred.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "            trans.handle(unit, entry, time);",
+          "rule": "The handle op when a handler is present.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state"
+          ]
+        },
+        "handler": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/StatusEffect.java",
+          "java_expr": "        var trans = transitions.get(to);",
+          "rule": "Handler found by the lookup, null when absent.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08StatusEffectApplyTransitionProof",
+      "rule": "Source-backed StatusEffect.applyTransition(Unit,StatusEffect,StatusEntry,float) state."
+    },
+    "source_unit_type_get_dependencies_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_get_dependencies_state",
+      "source_slice": "N2871",
+      "keys": {
+        "blocks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        //units require reconstructors being researched",
+          "rule": "All blocks in content order with reconstructor flags and recipes.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_dependencies_state"
+          ]
+        },
+        "research_requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        for(ItemStack stack : researchRequirements()){",
+          "rule": "Research requirement stacks after the block loop.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_dependencies_state"
+          ]
+        },
+        "self_unit": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                    if(recipe[1] == this){",
+          "rule": "This unit type compared against recipe result slot 1.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_dependencies_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeGetDependenciesProof",
+      "rule": "Source-backed UnitType.getDependencies(Cons<UnlockableContent>) state."
+    },
+    "source_unit_type_get_dependencies_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_get_dependencies_state",
+      "source_slice": "N2871",
+      "keys": {
+        "dependencies": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                        cons.get(block);",
+          "rule": "Dependency contents in cons.get order, duplicates kept.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_dependencies_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                        cons.get(block);",
+          "rule": "The cons.get ops in Java order.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_dependencies_state"
+          ]
+        },
+        "error": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "                for(UnitType[] recipe : r.upgrades){",
+          "rule": "Short-recipe or null-stack error, null on success.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_get_dependencies_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeGetDependenciesProof",
+      "rule": "Source-backed UnitType.getDependencies(Cons<UnlockableContent>) state."
+    },
+    "source_unit_type_init_path_type_state_input": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_init_path_type_state",
+      "source_slice": "N2871",
+      "keys": {
+        "flowfield_path_type": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(flowfieldPathType == -1){",
+          "rule": "Current flowfield type; -1 triggers recompute.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_path_type_state"
+          ]
+        },
+        "path_cost": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(pathCost == null){",
+          "rule": "Current path cost name; null triggers recompute.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_path_type_state"
+          ]
+        },
+        "naval": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            naval ? Pathfinder.costNaval :",
+          "rule": "Naval flag, first in both ternaries.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_path_type_state"
+          ]
+        },
+        "allow_leg_step": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            allowLegStep ? Pathfinder.costLegs :",
+          "rule": "Leg-step flag, second in both ternaries.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_path_type_state"
+          ]
+        },
+        "flying": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            flying ? Pathfinder.costNone :",
+          "rule": "Flying flag, flowfield ternary only.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_path_type_state"
+          ]
+        },
+        "hovering": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            hovering ? Pathfinder.costHover :",
+          "rule": "Hovering flag.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_path_type_state"
+          ]
+        },
+        "cost_types": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        pathCostId = ControlPathfinder.costTypes.indexOf(pathCost);",
+          "rule": "ControlPathfinder costTypes order for indexOf.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_path_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeInitPathTypeProof",
+      "rule": "Source-backed UnitType.initPathType() state."
+    },
+    "source_unit_type_init_path_type_state_result": {
+      "status": "active",
+      "owner": "SourceUnitTypeState.source_unit_type_init_path_type_state",
+      "source_slice": "N2871",
+      "keys": {
+        "flowfield_path_type": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            flowfieldPathType =",
+          "rule": "Flowfield type after the guarded recompute.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_path_type_state"
+          ]
+        },
+        "path_cost": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "            pathCost =",
+          "rule": "Path cost after the guarded recompute.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_path_type_state"
+          ]
+        },
+        "path_cost_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(pathCostId == -1) pathCostId = 0;",
+          "rule": "Index in costTypes, -1 clamped to 0.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_path_type_state"
+          ]
+        },
+        "flowfield_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(flowfieldPathType == -1){",
+          "rule": "Whether the flowfield ternary ran.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_path_type_state"
+          ]
+        },
+        "path_cost_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/UnitType.java",
+          "java_expr": "        if(pathCost == null){",
+          "rule": "Whether the pathCost ternary ran.",
+          "used_by": [
+            "SourceUnitTypeState.source_unit_type_init_path_type_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnitTypeInitPathTypeProof",
+      "rule": "Source-backed UnitType.initPathType() state."
+    },
+    "source_payload_seq_add_amount_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state",
+      "source_slice": "N2871",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "    public void add(UnlockableContent block, int amount){",
+          "rule": "Payload entries in map order.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        total += amount;",
+          "rule": "Current total.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state"
+          ]
+        },
+        "block": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        if(block == null) return;",
+          "rule": "Content to add; null returns immediately.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state"
+          ]
+        },
+        "amount": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        payloads.increment(block, amount);",
+          "rule": "Amount incremented, may be negative or zero.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqAddAmountProof",
+      "rule": "Source-backed PayloadSeq.add(UnlockableContent,int) state."
+    },
+    "source_payload_seq_add_amount_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state",
+      "source_slice": "N2871",
+      "keys": {
+        "entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        payloads.increment(block, amount);",
+          "rule": "Entries after the increment leg.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state"
+          ]
+        },
+        "total": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        total += amount;",
+          "rule": "Total after amount is added with Java int wraparound.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/type/PayloadSeq.java",
+          "java_expr": "        payloads.increment(block, amount);",
+          "rule": "The increment op, empty on the null return.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PayloadSeqAddAmountProof",
+      "rule": "Source-backed PayloadSeq.add(UnlockableContent,int) state."
     }
   },
   "version": 1

@@ -5369,6 +5369,214 @@
       "rule": "Source-backed MapLocales.copy()/MapLocales.getProperty(String)/MapLocales.getProperty(String, String)/MapLocales.getFormatted(String, Object...)/Map.compareTo(Map)/Sector.displayThreat() state from MapLocales.java, Map.java and Sector.java (N2656 bundled).",
       "return_type": "Dictionary"
     },
+    "SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state; SourceUnitTypeState.source_unit_type_get_dependencies_state; SourceUnitTypeState.source_unit_type_init_path_type_state; SourceContentRegistryRuntimeState.source_planet_get_rotation_state; SourceContentRegistryRuntimeState.source_status_effect_affinity_state; SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state": {
+      "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_payload_seq_add_amount_state; SourceUnitTypeState.source_unit_type_get_dependencies_state; SourceUnitTypeState.source_unit_type_init_path_type_state; SourceContentRegistryRuntimeState.source_planet_get_rotation_state; SourceContentRegistryRuntimeState.source_status_effect_affinity_state; SourceContentRegistryRuntimeState.source_status_effect_apply_transition_state",
+      "status": "active",
+      "source_slice": "N2871",
+      "java_source": "core/src/mindustry/type/PayloadSeq.java; core/src/mindustry/type/UnitType.java; core/src/mindustry/type/Planet.java; core/src/mindustry/type/StatusEffect.java",
+      "source_method": "PayloadSeq.add(UnlockableContent,int); UnitType.getDependencies(Cons<UnlockableContent>); UnitType.initPathType(); Planet.getRotation(); StatusEffect.affinity(StatusEffect,TransitionHandler); StatusEffect.applyTransition(Unit,StatusEffect,StatusEntry,float)",
+      "params": [
+        {
+          "name": "entries",
+          "type": "Array",
+          "schema": "source_payload_seq_add_amount_state_input.entries"
+        },
+        {
+          "name": "total",
+          "type": "int",
+          "schema": "source_payload_seq_add_amount_state_input.total"
+        },
+        {
+          "name": "block",
+          "type": "Variant",
+          "schema": "source_payload_seq_add_amount_state_input.block"
+        },
+        {
+          "name": "amount",
+          "type": "int",
+          "schema": "source_payload_seq_add_amount_state_input.amount"
+        },
+        {
+          "name": "blocks",
+          "type": "Array",
+          "schema": "source_unit_type_get_dependencies_state_input.blocks"
+        },
+        {
+          "name": "research_requirements",
+          "type": "Array",
+          "schema": "source_unit_type_get_dependencies_state_input.research_requirements"
+        },
+        {
+          "name": "self_unit",
+          "type": "Variant",
+          "schema": "source_unit_type_get_dependencies_state_input.self_unit"
+        },
+        {
+          "name": "flowfield_path_type",
+          "type": "int",
+          "schema": "source_unit_type_init_path_type_state_input.flowfield_path_type"
+        },
+        {
+          "name": "path_cost",
+          "type": "Variant",
+          "schema": "source_unit_type_init_path_type_state_input.path_cost"
+        },
+        {
+          "name": "naval",
+          "type": "bool",
+          "schema": "source_unit_type_init_path_type_state_input.naval"
+        },
+        {
+          "name": "allow_leg_step",
+          "type": "bool",
+          "schema": "source_unit_type_init_path_type_state_input.allow_leg_step"
+        },
+        {
+          "name": "flying",
+          "type": "bool",
+          "schema": "source_unit_type_init_path_type_state_input.flying"
+        },
+        {
+          "name": "hovering",
+          "type": "bool",
+          "schema": "source_unit_type_init_path_type_state_input.hovering"
+        },
+        {
+          "name": "cost_types",
+          "type": "Array",
+          "schema": "source_unit_type_init_path_type_state_input.cost_types"
+        },
+        {
+          "name": "tidal_lock",
+          "type": "bool",
+          "schema": "source_planet_get_rotation_state_input.tidal_lock"
+        },
+        {
+          "name": "orbit_angle",
+          "type": "float",
+          "schema": "source_planet_get_rotation_state_input.orbit_angle"
+        },
+        {
+          "name": "offset",
+          "type": "float",
+          "schema": "source_planet_get_rotation_state_input.offset"
+        },
+        {
+          "name": "seconds",
+          "type": "float",
+          "schema": "source_planet_get_rotation_state_input.seconds"
+        },
+        {
+          "name": "rotate_time",
+          "type": "float",
+          "schema": "source_planet_get_rotation_state_input.rotate_time"
+        },
+        {
+          "name": "self_effect",
+          "type": "Variant",
+          "schema": "source_status_effect_affinity_state_input.self_effect"
+        },
+        {
+          "name": "effect",
+          "type": "Variant",
+          "schema": "source_status_effect_affinity_state_input.effect"
+        },
+        {
+          "name": "handler",
+          "type": "Variant",
+          "schema": "source_status_effect_affinity_state_input.handler"
+        },
+        {
+          "name": "affinities",
+          "type": "Array",
+          "schema": "source_status_effect_affinity_state_input.affinities"
+        },
+        {
+          "name": "effect_affinities",
+          "type": "Variant",
+          "schema": "source_status_effect_affinity_state_input.effect_affinities"
+        },
+        {
+          "name": "transitions",
+          "type": "Dictionary",
+          "schema": "source_status_effect_affinity_state_input.transitions"
+        },
+        {
+          "name": "unit",
+          "type": "Variant",
+          "schema": "source_status_effect_apply_transition_state_input.unit"
+        },
+        {
+          "name": "to",
+          "type": "Variant",
+          "schema": "source_status_effect_apply_transition_state_input.to"
+        },
+        {
+          "name": "entry",
+          "type": "Variant",
+          "schema": "source_status_effect_apply_transition_state_input.entry"
+        },
+        {
+          "name": "time",
+          "type": "float",
+          "schema": "source_status_effect_apply_transition_state_input.time"
+        },
+        {
+          "name": "transitions",
+          "type": "Dictionary",
+          "schema": "source_status_effect_apply_transition_state_input.transitions"
+        }
+      ],
+      "return_keys": [
+        "entries",
+        "total",
+        "ops",
+        "dependencies",
+        "error",
+        "flowfield_path_type",
+        "path_cost",
+        "path_cost_id",
+        "flowfield_evaluated",
+        "path_cost_evaluated",
+        "rotation",
+        "orbit_angle_evaluated",
+        "offset_evaluated",
+        "affinities",
+        "effect_affinities",
+        "transitions",
+        "applied",
+        "handler"
+      ],
+      "tests": [
+        "test_c08_payload_seq_add_amount_registration",
+        "test_all_c08_payload_seq_add_amount_input_evidence_is_exact",
+        "test_payload_seq_add_amount_state",
+        "test_reference_graph_and_actual_c08_payload_seq_add_amount",
+        "test_c08_unit_type_get_dependencies_registration",
+        "test_all_c08_unit_type_get_dependencies_input_evidence_is_exact",
+        "test_unit_type_get_dependencies_state",
+        "test_reference_graph_and_actual_c08_unit_type_get_dependencies",
+        "test_c08_unit_type_init_path_type_registration",
+        "test_all_c08_unit_type_init_path_type_input_evidence_is_exact",
+        "test_unit_type_init_path_type_state",
+        "test_reference_graph_and_actual_c08_unit_type_init_path_type",
+        "test_c08_planet_get_rotation_registration",
+        "test_all_c08_planet_get_rotation_input_evidence_is_exact",
+        "test_planet_get_rotation_state",
+        "test_reference_graph_and_actual_c08_planet_get_rotation",
+        "test_c08_status_effect_affinity_registration",
+        "test_all_c08_status_effect_affinity_input_evidence_is_exact",
+        "test_status_effect_affinity_state",
+        "test_reference_graph_and_actual_c08_status_effect_affinity",
+        "test_c08_status_effect_apply_transition_registration",
+        "test_all_c08_status_effect_apply_transition_input_evidence_is_exact",
+        "test_status_effect_apply_transition_state",
+        "test_reference_graph_and_actual_c08_status_effect_apply_transition"
+      ],
+      "runtime_proof": "/root/C08PayloadSeqAddAmountProof; /root/C08UnitTypeGetDependenciesProof; /root/C08UnitTypeInitPathTypeProof; /root/C08PlanetGetRotationProof; /root/C08StatusEffectAffinityProof; /root/C08StatusEffectApplyTransitionProof",
+      "rule": "Source-backed N2871 bundled descriptor state.",
+      "return_type": "Dictionary"
+    },
     "SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state; SourceContentRegistryRuntimeState.source_payload_seq_any_state; SourceContentRegistryRuntimeState.source_payload_seq_get_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state; SourceContentRegistryRuntimeState.source_item_seq_has_state; SourceContentRegistryRuntimeState.source_item_seq_has_amount_state; SourceContentRegistryRuntimeState.source_item_seq_get_state": {
       "canonical_contract": "source_api_contracts.SourceContentRegistryRuntimeState.source_payload_seq_is_empty_state; SourceContentRegistryRuntimeState.source_payload_seq_any_state; SourceContentRegistryRuntimeState.source_payload_seq_get_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_block_state; SourceContentRegistryRuntimeState.source_payload_seq_contains_stack_state; SourceContentRegistryRuntimeState.source_item_seq_has_state; SourceContentRegistryRuntimeState.source_item_seq_has_amount_state; SourceContentRegistryRuntimeState.source_item_seq_get_state",
       "status": "active",
