@@ -1100,6 +1100,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2858 `C08DataManagerRegenerateContentSpritesProof` — Linux GREEN 2026-12-18 (8 key). First commit: 2b286406.
 - [ ] N2859 `C08LegacySaveVersionReadMapProof` — Linux GREEN 2026-12-21 (8 key). First commit: d34db321.
 - [ ] N2860 `C08ShortChunkSaveVersionReadMapProof` — Linux GREEN 2026-12-21 (8 key). First commit: 11f395bb.
+- [ ] N2862 `C08JsonIOSerializerMusicContainerWriteProof`/`C08JsonIOSerializerMusicContainerReadProof`/`C08JsonIOSerializerColorWriteProof`/`C08JsonIOSerializerSectorWriteProof`/`C08JsonIOSerializerSectorPresetWriteProof`/`C08JsonIOSerializerSectorPresetReadProof`/`C08JsonIOSerializerLiquidWriteProof`/`C08JsonIOSerializerAttributeWriteProof`/`C08JsonIOSerializerAttributeReadProof`/`C08JsonIOSerializerItemWriteProof` — Linux GREEN 2026-12-21 (8 key each). First commit: 264c20fe.
 - [ ] N2861 `C08JsonIOWriteBytesProof`/`C08JsonIOReadBytesProof`/`C08JsonIOWriteProof`/`C08JsonIOCopyToDestProof`/`C08JsonIOCopyProof`/`C08JsonIOReadStringProof`/`C08JsonIOReadBaseStringProof`/`C08JsonIOPrintProof`/`C08JsonIOClassTagProof`/`C08JsonIOCustomJsonFromJsonProof`/`C08JsonIOCustomJsonFromBaseJsonProof` — Linux GREEN 2026-12-21 (8 key each). First commit: ff21d33c.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.

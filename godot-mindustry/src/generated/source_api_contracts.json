@@ -157084,6 +157084,394 @@
       ],
       "runtime_proof": "/root/C08JsonIOCustomJsonFromBaseJsonProof",
       "rule": "Source-backed JsonIO.CustomJson.fromBaseJson(Class<T>,T,String) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_serializer_music_container_write_state": {
+      "status": "active",
+      "source_slice": "N2862",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.write(Json,MusicContainer,Class)",
+      "params": [
+        {
+          "name": "object_present",
+          "type": "bool",
+          "schema": "source_json_io_serializer_music_container_write_state_input.object_present"
+        },
+        {
+          "name": "object_name",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_music_container_write_state_input.object_name"
+        },
+        {
+          "name": "known_type",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_music_container_write_state_input.known_type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "written",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_serializer_music_container_write_registration",
+        "test_all_c08_json_io_serializer_music_container_write_input_evidence_is_exact",
+        "test_json_io_serializer_music_container_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_music_container_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,MusicContainer,Class) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_serializer_music_container_read_state": {
+      "status": "active",
+      "source_slice": "N2862",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.read(Json,JsonValue,Class)",
+      "params": [
+        {
+          "name": "is_string",
+          "type": "bool",
+          "schema": "source_json_io_serializer_music_container_read_state_input.is_string"
+        },
+        {
+          "name": "as_string",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_music_container_read_state_input.as_string"
+        },
+        {
+          "name": "type",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_music_container_read_state_input.type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "as_string_evaluated",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_serializer_music_container_read_registration",
+        "test_all_c08_json_io_serializer_music_container_read_input_evidence_is_exact",
+        "test_json_io_serializer_music_container_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_music_container_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_serializer_color_write_state": {
+      "status": "active",
+      "source_slice": "N2862",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.write(Json,Color,Class)",
+      "params": [
+        {
+          "name": "object_present",
+          "type": "bool",
+          "schema": "source_json_io_serializer_color_write_state_input.object_present"
+        },
+        {
+          "name": "object_to_string",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_color_write_state_input.object_to_string"
+        },
+        {
+          "name": "known_type",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_color_write_state_input.known_type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "written",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_serializer_color_write_registration",
+        "test_all_c08_json_io_serializer_color_write_input_evidence_is_exact",
+        "test_json_io_serializer_color_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_color_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerColorWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,Color,Class) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_serializer_sector_write_state": {
+      "status": "active",
+      "source_slice": "N2862",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.write(Json,Sector,Class)",
+      "params": [
+        {
+          "name": "object_present",
+          "type": "bool",
+          "schema": "source_json_io_serializer_sector_write_state_input.object_present"
+        },
+        {
+          "name": "planet_present",
+          "type": "bool",
+          "schema": "source_json_io_serializer_sector_write_state_input.planet_present"
+        },
+        {
+          "name": "planet_name",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_sector_write_state_input.planet_name"
+        },
+        {
+          "name": "sector_id",
+          "type": "int",
+          "schema": "source_json_io_serializer_sector_write_state_input.sector_id"
+        },
+        {
+          "name": "known_type",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_sector_write_state_input.known_type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "written",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_serializer_sector_write_registration",
+        "test_all_c08_json_io_serializer_sector_write_input_evidence_is_exact",
+        "test_json_io_serializer_sector_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,Sector,Class) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_serializer_sector_preset_write_state": {
+      "status": "active",
+      "source_slice": "N2862",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.write(Json,SectorPreset,Class)",
+      "params": [
+        {
+          "name": "object_present",
+          "type": "bool",
+          "schema": "source_json_io_serializer_sector_preset_write_state_input.object_present"
+        },
+        {
+          "name": "object_name",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_sector_preset_write_state_input.object_name"
+        },
+        {
+          "name": "known_type",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_sector_preset_write_state_input.known_type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "written",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_serializer_sector_preset_write_registration",
+        "test_all_c08_json_io_serializer_sector_preset_write_input_evidence_is_exact",
+        "test_json_io_serializer_sector_preset_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_preset_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorPresetWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,SectorPreset,Class) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_serializer_sector_preset_read_state": {
+      "status": "active",
+      "source_slice": "N2862",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.read(Json,JsonValue,Class)",
+      "params": [
+        {
+          "name": "as_string",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_sector_preset_read_state_input.as_string"
+        },
+        {
+          "name": "lookup_result",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_sector_preset_read_state_input.lookup_result"
+        },
+        {
+          "name": "type",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_sector_preset_read_state_input.type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_serializer_sector_preset_read_registration",
+        "test_all_c08_json_io_serializer_sector_preset_read_input_evidence_is_exact",
+        "test_json_io_serializer_sector_preset_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_preset_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorPresetReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_serializer_liquid_write_state": {
+      "status": "active",
+      "source_slice": "N2862",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.write(Json,Liquid,Class)",
+      "params": [
+        {
+          "name": "object_present",
+          "type": "bool",
+          "schema": "source_json_io_serializer_liquid_write_state_input.object_present"
+        },
+        {
+          "name": "object_name",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_liquid_write_state_input.object_name"
+        },
+        {
+          "name": "known_type",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_liquid_write_state_input.known_type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "written",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_serializer_liquid_write_registration",
+        "test_all_c08_json_io_serializer_liquid_write_input_evidence_is_exact",
+        "test_json_io_serializer_liquid_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_liquid_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerLiquidWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,Liquid,Class) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_serializer_attribute_write_state": {
+      "status": "active",
+      "source_slice": "N2862",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.write(Json,Attribute,Class)",
+      "params": [
+        {
+          "name": "object_present",
+          "type": "bool",
+          "schema": "source_json_io_serializer_attribute_write_state_input.object_present"
+        },
+        {
+          "name": "object_name",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_attribute_write_state_input.object_name"
+        },
+        {
+          "name": "known_type",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_attribute_write_state_input.known_type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "written",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_serializer_attribute_write_registration",
+        "test_all_c08_json_io_serializer_attribute_write_input_evidence_is_exact",
+        "test_json_io_serializer_attribute_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_attribute_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerAttributeWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,Attribute,Class) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_serializer_attribute_read_state": {
+      "status": "active",
+      "source_slice": "N2862",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.read(Json,JsonValue,Class)",
+      "params": [
+        {
+          "name": "as_string",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_attribute_read_state_input.as_string"
+        },
+        {
+          "name": "attribute_result",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_attribute_read_state_input.attribute_result"
+        },
+        {
+          "name": "type",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_attribute_read_state_input.type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_serializer_attribute_read_registration",
+        "test_all_c08_json_io_serializer_attribute_read_input_evidence_is_exact",
+        "test_json_io_serializer_attribute_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_attribute_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerAttributeReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_serializer_item_write_state": {
+      "status": "active",
+      "source_slice": "N2862",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.write(Json,Item,Class)",
+      "params": [
+        {
+          "name": "object_present",
+          "type": "bool",
+          "schema": "source_json_io_serializer_item_write_state_input.object_present"
+        },
+        {
+          "name": "object_name",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_item_write_state_input.object_name"
+        },
+        {
+          "name": "known_type",
+          "type": "Variant",
+          "schema": "source_json_io_serializer_item_write_state_input.known_type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "written",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_serializer_item_write_registration",
+        "test_all_c08_json_io_serializer_item_write_input_evidence_is_exact",
+        "test_json_io_serializer_item_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_item_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerItemWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,Item,Class) state from JsonIO.java."
     }
   },
   "policy": {

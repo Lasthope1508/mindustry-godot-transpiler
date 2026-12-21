@@ -354009,6 +354009,1126 @@
         "test_reference_graph_and_actual_c08_json_io_custom_json_from_base_json"
       ],
       "runtime_proof": "/root/C08JsonIOCustomJsonFromBaseJsonProof"
+    },
+    "source_json_io_serializer_music_container_write_state_input.object_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_music_container_write_state",
+      "godot_symbol": "source_json_io_serializer_music_container_write_state_input.object_present",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,MusicContainer,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "MusicContainer object non-null; null object throws NullPointerException on .name.",
+      "tests": [
+        "test_c08_json_io_serializer_music_container_write_registration",
+        "test_all_c08_json_io_serializer_music_container_write_input_evidence_is_exact",
+        "test_json_io_serializer_music_container_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_music_container_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerWriteProof"
+    },
+    "source_json_io_serializer_music_container_write_state_input.object_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_music_container_write_state",
+      "godot_symbol": "source_json_io_serializer_music_container_write_state_input.object_name",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,MusicContainer,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "MusicContainer.name written verbatim; null name writes JSON null.",
+      "tests": [
+        "test_c08_json_io_serializer_music_container_write_registration",
+        "test_all_c08_json_io_serializer_music_container_write_input_evidence_is_exact",
+        "test_json_io_serializer_music_container_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_music_container_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerWriteProof"
+    },
+    "source_json_io_serializer_music_container_write_state_input.known_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_music_container_write_state",
+      "godot_symbol": "source_json_io_serializer_music_container_write_state_input.known_type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,MusicContainer,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "knownType parameter, unused by serializer body.",
+      "tests": [
+        "test_c08_json_io_serializer_music_container_write_registration",
+        "test_all_c08_json_io_serializer_music_container_write_input_evidence_is_exact",
+        "test_json_io_serializer_music_container_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_music_container_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerWriteProof"
+    },
+    "source_json_io_serializer_music_container_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_music_container_write_state",
+      "godot_symbol": "source_json_io_serializer_music_container_write_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,MusicContainer,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "Single writeValue(name) op, or empty on null-object throw.",
+      "tests": [
+        "test_c08_json_io_serializer_music_container_write_registration",
+        "test_all_c08_json_io_serializer_music_container_write_input_evidence_is_exact",
+        "test_json_io_serializer_music_container_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_music_container_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerWriteProof"
+    },
+    "source_json_io_serializer_music_container_write_state_result.written": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_music_container_write_state",
+      "godot_symbol": "source_json_io_serializer_music_container_write_state_result.written",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,MusicContainer,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "Value passed to json.writeValue: MusicContainer.name.",
+      "tests": [
+        "test_c08_json_io_serializer_music_container_write_registration",
+        "test_all_c08_json_io_serializer_music_container_write_input_evidence_is_exact",
+        "test_json_io_serializer_music_container_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_music_container_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerWriteProof"
+    },
+    "source_json_io_serializer_music_container_write_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_music_container_write_state",
+      "godot_symbol": "source_json_io_serializer_music_container_write_state_result.error",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,MusicContainer,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "NullPointerException for null object, else empty.",
+      "tests": [
+        "test_c08_json_io_serializer_music_container_write_registration",
+        "test_all_c08_json_io_serializer_music_container_write_input_evidence_is_exact",
+        "test_json_io_serializer_music_container_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_music_container_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerWriteProof"
+    },
+    "source_json_io_serializer_music_container_write_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_music_container_write_state",
+      "godot_symbol": "source_json_io_serializer_music_container_write_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,MusicContainer,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "True when writeValue runs.",
+      "tests": [
+        "test_c08_json_io_serializer_music_container_write_registration",
+        "test_all_c08_json_io_serializer_music_container_write_input_evidence_is_exact",
+        "test_json_io_serializer_music_container_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_music_container_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerWriteProof"
+    },
+    "source_json_io_serializer_music_container_read_state_input.is_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_music_container_read_state",
+      "godot_symbol": "source_json_io_serializer_music_container_read_state_input.is_string",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return new MusicContainer(jsonData.isString() ? jsonData.asString() : \"\");",
+      "rule": "jsonData.isString() gate.",
+      "tests": [
+        "test_c08_json_io_serializer_music_container_read_registration",
+        "test_all_c08_json_io_serializer_music_container_read_input_evidence_is_exact",
+        "test_json_io_serializer_music_container_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_music_container_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerReadProof"
+    },
+    "source_json_io_serializer_music_container_read_state_input.as_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_music_container_read_state",
+      "godot_symbol": "source_json_io_serializer_music_container_read_state_input.as_string",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return new MusicContainer(jsonData.isString() ? jsonData.asString() : \"\");",
+      "rule": "jsonData.asString(), evaluated only when isString.",
+      "tests": [
+        "test_c08_json_io_serializer_music_container_read_registration",
+        "test_all_c08_json_io_serializer_music_container_read_input_evidence_is_exact",
+        "test_json_io_serializer_music_container_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_music_container_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerReadProof"
+    },
+    "source_json_io_serializer_music_container_read_state_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_music_container_read_state",
+      "godot_symbol": "source_json_io_serializer_music_container_read_state_input.type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return new MusicContainer(jsonData.isString() ? jsonData.asString() : \"\");",
+      "rule": "type parameter, unused.",
+      "tests": [
+        "test_c08_json_io_serializer_music_container_read_registration",
+        "test_all_c08_json_io_serializer_music_container_read_input_evidence_is_exact",
+        "test_json_io_serializer_music_container_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_music_container_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerReadProof"
+    },
+    "source_json_io_serializer_music_container_read_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_music_container_read_state",
+      "godot_symbol": "source_json_io_serializer_music_container_read_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return new MusicContainer(jsonData.isString() ? jsonData.asString() : \"\");",
+      "rule": "Single new MusicContainer(name) op.",
+      "tests": [
+        "test_c08_json_io_serializer_music_container_read_registration",
+        "test_all_c08_json_io_serializer_music_container_read_input_evidence_is_exact",
+        "test_json_io_serializer_music_container_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_music_container_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerReadProof"
+    },
+    "source_json_io_serializer_music_container_read_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_music_container_read_state",
+      "godot_symbol": "source_json_io_serializer_music_container_read_state_result.result",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return new MusicContainer(jsonData.isString() ? jsonData.asString() : \"\");",
+      "rule": "MusicContainer descriptor with resolved name.",
+      "tests": [
+        "test_c08_json_io_serializer_music_container_read_registration",
+        "test_all_c08_json_io_serializer_music_container_read_input_evidence_is_exact",
+        "test_json_io_serializer_music_container_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_music_container_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerReadProof"
+    },
+    "source_json_io_serializer_music_container_read_state_result.as_string_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_music_container_read_state",
+      "godot_symbol": "source_json_io_serializer_music_container_read_state_result.as_string_evaluated",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return new MusicContainer(jsonData.isString() ? jsonData.asString() : \"\");",
+      "rule": "Short-circuit: asString evaluated iff isString.",
+      "tests": [
+        "test_c08_json_io_serializer_music_container_read_registration",
+        "test_all_c08_json_io_serializer_music_container_read_input_evidence_is_exact",
+        "test_json_io_serializer_music_container_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_music_container_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerReadProof"
+    },
+    "source_json_io_serializer_music_container_read_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_music_container_read_state",
+      "godot_symbol": "source_json_io_serializer_music_container_read_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return new MusicContainer(jsonData.isString() ? jsonData.asString() : \"\");",
+      "rule": "Always completes.",
+      "tests": [
+        "test_c08_json_io_serializer_music_container_read_registration",
+        "test_all_c08_json_io_serializer_music_container_read_input_evidence_is_exact",
+        "test_json_io_serializer_music_container_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_music_container_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerReadProof"
+    },
+    "source_json_io_serializer_color_write_state_input.object_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_color_write_state",
+      "godot_symbol": "source_json_io_serializer_color_write_state_input.object_present",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Color,Class)",
+      "java_expr": "                json.writeValue(object.toString());",
+      "rule": "Color object non-null; null throws on toString.",
+      "tests": [
+        "test_c08_json_io_serializer_color_write_registration",
+        "test_all_c08_json_io_serializer_color_write_input_evidence_is_exact",
+        "test_json_io_serializer_color_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_color_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerColorWriteProof"
+    },
+    "source_json_io_serializer_color_write_state_input.object_to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_color_write_state",
+      "godot_symbol": "source_json_io_serializer_color_write_state_input.object_to_string",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Color,Class)",
+      "java_expr": "                json.writeValue(object.toString());",
+      "rule": "object.toString() descriptor (8-hex).",
+      "tests": [
+        "test_c08_json_io_serializer_color_write_registration",
+        "test_all_c08_json_io_serializer_color_write_input_evidence_is_exact",
+        "test_json_io_serializer_color_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_color_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerColorWriteProof"
+    },
+    "source_json_io_serializer_color_write_state_input.known_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_color_write_state",
+      "godot_symbol": "source_json_io_serializer_color_write_state_input.known_type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Color,Class)",
+      "java_expr": "                json.writeValue(object.toString());",
+      "rule": "knownType unused.",
+      "tests": [
+        "test_c08_json_io_serializer_color_write_registration",
+        "test_all_c08_json_io_serializer_color_write_input_evidence_is_exact",
+        "test_json_io_serializer_color_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_color_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerColorWriteProof"
+    },
+    "source_json_io_serializer_color_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_color_write_state",
+      "godot_symbol": "source_json_io_serializer_color_write_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Color,Class)",
+      "java_expr": "                json.writeValue(object.toString());",
+      "rule": "Single writeValue(toString) op or empty on throw.",
+      "tests": [
+        "test_c08_json_io_serializer_color_write_registration",
+        "test_all_c08_json_io_serializer_color_write_input_evidence_is_exact",
+        "test_json_io_serializer_color_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_color_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerColorWriteProof"
+    },
+    "source_json_io_serializer_color_write_state_result.written": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_color_write_state",
+      "godot_symbol": "source_json_io_serializer_color_write_state_result.written",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Color,Class)",
+      "java_expr": "                json.writeValue(object.toString());",
+      "rule": "String passed to writeValue.",
+      "tests": [
+        "test_c08_json_io_serializer_color_write_registration",
+        "test_all_c08_json_io_serializer_color_write_input_evidence_is_exact",
+        "test_json_io_serializer_color_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_color_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerColorWriteProof"
+    },
+    "source_json_io_serializer_color_write_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_color_write_state",
+      "godot_symbol": "source_json_io_serializer_color_write_state_result.error",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Color,Class)",
+      "java_expr": "                json.writeValue(object.toString());",
+      "rule": "NullPointerException for null object.",
+      "tests": [
+        "test_c08_json_io_serializer_color_write_registration",
+        "test_all_c08_json_io_serializer_color_write_input_evidence_is_exact",
+        "test_json_io_serializer_color_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_color_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerColorWriteProof"
+    },
+    "source_json_io_serializer_color_write_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_color_write_state",
+      "godot_symbol": "source_json_io_serializer_color_write_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Color,Class)",
+      "java_expr": "                json.writeValue(object.toString());",
+      "rule": "True when writeValue runs.",
+      "tests": [
+        "test_c08_json_io_serializer_color_write_registration",
+        "test_all_c08_json_io_serializer_color_write_input_evidence_is_exact",
+        "test_json_io_serializer_color_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_color_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerColorWriteProof"
+    },
+    "source_json_io_serializer_sector_write_state_input.object_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_write_state",
+      "godot_symbol": "source_json_io_serializer_sector_write_state_input.object_present",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Sector,Class)",
+      "java_expr": "                json.writeValue(object.planet.name + \"-\" + object.id);",
+      "rule": "Sector non-null; null throws on .planet.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_write_registration",
+        "test_all_c08_json_io_serializer_sector_write_input_evidence_is_exact",
+        "test_json_io_serializer_sector_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorWriteProof"
+    },
+    "source_json_io_serializer_sector_write_state_input.planet_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_write_state",
+      "godot_symbol": "source_json_io_serializer_sector_write_state_input.planet_present",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Sector,Class)",
+      "java_expr": "                json.writeValue(object.planet.name + \"-\" + object.id);",
+      "rule": "object.planet non-null; null throws on .name.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_write_registration",
+        "test_all_c08_json_io_serializer_sector_write_input_evidence_is_exact",
+        "test_json_io_serializer_sector_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorWriteProof"
+    },
+    "source_json_io_serializer_sector_write_state_input.planet_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_write_state",
+      "godot_symbol": "source_json_io_serializer_sector_write_state_input.planet_name",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Sector,Class)",
+      "java_expr": "                json.writeValue(object.planet.name + \"-\" + object.id);",
+      "rule": "object.planet.name.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_write_registration",
+        "test_all_c08_json_io_serializer_sector_write_input_evidence_is_exact",
+        "test_json_io_serializer_sector_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorWriteProof"
+    },
+    "source_json_io_serializer_sector_write_state_input.sector_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_write_state",
+      "godot_symbol": "source_json_io_serializer_sector_write_state_input.sector_id",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Sector,Class)",
+      "java_expr": "                json.writeValue(object.planet.name + \"-\" + object.id);",
+      "rule": "object.id appended after hyphen.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_write_registration",
+        "test_all_c08_json_io_serializer_sector_write_input_evidence_is_exact",
+        "test_json_io_serializer_sector_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorWriteProof"
+    },
+    "source_json_io_serializer_sector_write_state_input.known_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_write_state",
+      "godot_symbol": "source_json_io_serializer_sector_write_state_input.known_type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Sector,Class)",
+      "java_expr": "                json.writeValue(object.planet.name + \"-\" + object.id);",
+      "rule": "knownType unused.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_write_registration",
+        "test_all_c08_json_io_serializer_sector_write_input_evidence_is_exact",
+        "test_json_io_serializer_sector_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorWriteProof"
+    },
+    "source_json_io_serializer_sector_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_write_state",
+      "godot_symbol": "source_json_io_serializer_sector_write_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Sector,Class)",
+      "java_expr": "                json.writeValue(object.planet.name + \"-\" + object.id);",
+      "rule": "Single writeValue(planet-id) op or empty on throw.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_write_registration",
+        "test_all_c08_json_io_serializer_sector_write_input_evidence_is_exact",
+        "test_json_io_serializer_sector_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorWriteProof"
+    },
+    "source_json_io_serializer_sector_write_state_result.written": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_write_state",
+      "godot_symbol": "source_json_io_serializer_sector_write_state_result.written",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Sector,Class)",
+      "java_expr": "                json.writeValue(object.planet.name + \"-\" + object.id);",
+      "rule": "planet.name + \"-\" + id string.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_write_registration",
+        "test_all_c08_json_io_serializer_sector_write_input_evidence_is_exact",
+        "test_json_io_serializer_sector_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorWriteProof"
+    },
+    "source_json_io_serializer_sector_write_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_write_state",
+      "godot_symbol": "source_json_io_serializer_sector_write_state_result.error",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Sector,Class)",
+      "java_expr": "                json.writeValue(object.planet.name + \"-\" + object.id);",
+      "rule": "NullPointerException for null object or planet.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_write_registration",
+        "test_all_c08_json_io_serializer_sector_write_input_evidence_is_exact",
+        "test_json_io_serializer_sector_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorWriteProof"
+    },
+    "source_json_io_serializer_sector_write_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_write_state",
+      "godot_symbol": "source_json_io_serializer_sector_write_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Sector,Class)",
+      "java_expr": "                json.writeValue(object.planet.name + \"-\" + object.id);",
+      "rule": "True when writeValue runs.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_write_registration",
+        "test_all_c08_json_io_serializer_sector_write_input_evidence_is_exact",
+        "test_json_io_serializer_sector_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorWriteProof"
+    },
+    "source_json_io_serializer_sector_preset_write_state_input.object_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_preset_write_state",
+      "godot_symbol": "source_json_io_serializer_sector_preset_write_state_input.object_present",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,SectorPreset,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "SectorPreset object non-null; null object throws NullPointerException on .name.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_preset_write_registration",
+        "test_all_c08_json_io_serializer_sector_preset_write_input_evidence_is_exact",
+        "test_json_io_serializer_sector_preset_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_preset_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorPresetWriteProof"
+    },
+    "source_json_io_serializer_sector_preset_write_state_input.object_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_preset_write_state",
+      "godot_symbol": "source_json_io_serializer_sector_preset_write_state_input.object_name",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,SectorPreset,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "SectorPreset.name written verbatim; null name writes JSON null.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_preset_write_registration",
+        "test_all_c08_json_io_serializer_sector_preset_write_input_evidence_is_exact",
+        "test_json_io_serializer_sector_preset_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_preset_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorPresetWriteProof"
+    },
+    "source_json_io_serializer_sector_preset_write_state_input.known_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_preset_write_state",
+      "godot_symbol": "source_json_io_serializer_sector_preset_write_state_input.known_type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,SectorPreset,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "knownType parameter, unused by serializer body.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_preset_write_registration",
+        "test_all_c08_json_io_serializer_sector_preset_write_input_evidence_is_exact",
+        "test_json_io_serializer_sector_preset_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_preset_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorPresetWriteProof"
+    },
+    "source_json_io_serializer_sector_preset_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_preset_write_state",
+      "godot_symbol": "source_json_io_serializer_sector_preset_write_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,SectorPreset,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "Single writeValue(name) op, or empty on null-object throw.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_preset_write_registration",
+        "test_all_c08_json_io_serializer_sector_preset_write_input_evidence_is_exact",
+        "test_json_io_serializer_sector_preset_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_preset_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorPresetWriteProof"
+    },
+    "source_json_io_serializer_sector_preset_write_state_result.written": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_preset_write_state",
+      "godot_symbol": "source_json_io_serializer_sector_preset_write_state_result.written",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,SectorPreset,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "Value passed to json.writeValue: SectorPreset.name.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_preset_write_registration",
+        "test_all_c08_json_io_serializer_sector_preset_write_input_evidence_is_exact",
+        "test_json_io_serializer_sector_preset_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_preset_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorPresetWriteProof"
+    },
+    "source_json_io_serializer_sector_preset_write_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_preset_write_state",
+      "godot_symbol": "source_json_io_serializer_sector_preset_write_state_result.error",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,SectorPreset,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "NullPointerException for null object, else empty.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_preset_write_registration",
+        "test_all_c08_json_io_serializer_sector_preset_write_input_evidence_is_exact",
+        "test_json_io_serializer_sector_preset_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_preset_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorPresetWriteProof"
+    },
+    "source_json_io_serializer_sector_preset_write_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_preset_write_state",
+      "godot_symbol": "source_json_io_serializer_sector_preset_write_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,SectorPreset,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "True when writeValue runs.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_preset_write_registration",
+        "test_all_c08_json_io_serializer_sector_preset_write_input_evidence_is_exact",
+        "test_json_io_serializer_sector_preset_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_preset_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorPresetWriteProof"
+    },
+    "source_json_io_serializer_sector_preset_read_state_input.as_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_preset_read_state",
+      "godot_symbol": "source_json_io_serializer_sector_preset_read_state_input.as_string",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return Vars.content.getByName(ContentType.sector, jsonData.asString());",
+      "rule": "jsonData.asString() lookup name; null passes through.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_preset_read_registration",
+        "test_all_c08_json_io_serializer_sector_preset_read_input_evidence_is_exact",
+        "test_json_io_serializer_sector_preset_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_preset_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorPresetReadProof"
+    },
+    "source_json_io_serializer_sector_preset_read_state_input.lookup_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_preset_read_state",
+      "godot_symbol": "source_json_io_serializer_sector_preset_read_state_input.lookup_result",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return Vars.content.getByName(ContentType.sector, jsonData.asString());",
+      "rule": "getByName(ContentType.sector, name) callee result; may be null.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_preset_read_registration",
+        "test_all_c08_json_io_serializer_sector_preset_read_input_evidence_is_exact",
+        "test_json_io_serializer_sector_preset_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_preset_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorPresetReadProof"
+    },
+    "source_json_io_serializer_sector_preset_read_state_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_preset_read_state",
+      "godot_symbol": "source_json_io_serializer_sector_preset_read_state_input.type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return Vars.content.getByName(ContentType.sector, jsonData.asString());",
+      "rule": "type parameter, unused.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_preset_read_registration",
+        "test_all_c08_json_io_serializer_sector_preset_read_input_evidence_is_exact",
+        "test_json_io_serializer_sector_preset_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_preset_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorPresetReadProof"
+    },
+    "source_json_io_serializer_sector_preset_read_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_preset_read_state",
+      "godot_symbol": "source_json_io_serializer_sector_preset_read_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return Vars.content.getByName(ContentType.sector, jsonData.asString());",
+      "rule": "Single get_by_name sector op.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_preset_read_registration",
+        "test_all_c08_json_io_serializer_sector_preset_read_input_evidence_is_exact",
+        "test_json_io_serializer_sector_preset_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_preset_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorPresetReadProof"
+    },
+    "source_json_io_serializer_sector_preset_read_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_preset_read_state",
+      "godot_symbol": "source_json_io_serializer_sector_preset_read_state_result.result",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return Vars.content.getByName(ContentType.sector, jsonData.asString());",
+      "rule": "Lookup result verbatim, no fallback.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_preset_read_registration",
+        "test_all_c08_json_io_serializer_sector_preset_read_input_evidence_is_exact",
+        "test_json_io_serializer_sector_preset_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_preset_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorPresetReadProof"
+    },
+    "source_json_io_serializer_sector_preset_read_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_sector_preset_read_state",
+      "godot_symbol": "source_json_io_serializer_sector_preset_read_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return Vars.content.getByName(ContentType.sector, jsonData.asString());",
+      "rule": "Always completes.",
+      "tests": [
+        "test_c08_json_io_serializer_sector_preset_read_registration",
+        "test_all_c08_json_io_serializer_sector_preset_read_input_evidence_is_exact",
+        "test_json_io_serializer_sector_preset_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_sector_preset_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerSectorPresetReadProof"
+    },
+    "source_json_io_serializer_liquid_write_state_input.object_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_liquid_write_state",
+      "godot_symbol": "source_json_io_serializer_liquid_write_state_input.object_present",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Liquid,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "Liquid object non-null; null object throws NullPointerException on .name.",
+      "tests": [
+        "test_c08_json_io_serializer_liquid_write_registration",
+        "test_all_c08_json_io_serializer_liquid_write_input_evidence_is_exact",
+        "test_json_io_serializer_liquid_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_liquid_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerLiquidWriteProof"
+    },
+    "source_json_io_serializer_liquid_write_state_input.object_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_liquid_write_state",
+      "godot_symbol": "source_json_io_serializer_liquid_write_state_input.object_name",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Liquid,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "Liquid.name written verbatim; null name writes JSON null.",
+      "tests": [
+        "test_c08_json_io_serializer_liquid_write_registration",
+        "test_all_c08_json_io_serializer_liquid_write_input_evidence_is_exact",
+        "test_json_io_serializer_liquid_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_liquid_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerLiquidWriteProof"
+    },
+    "source_json_io_serializer_liquid_write_state_input.known_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_liquid_write_state",
+      "godot_symbol": "source_json_io_serializer_liquid_write_state_input.known_type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Liquid,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "knownType parameter, unused by serializer body.",
+      "tests": [
+        "test_c08_json_io_serializer_liquid_write_registration",
+        "test_all_c08_json_io_serializer_liquid_write_input_evidence_is_exact",
+        "test_json_io_serializer_liquid_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_liquid_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerLiquidWriteProof"
+    },
+    "source_json_io_serializer_liquid_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_liquid_write_state",
+      "godot_symbol": "source_json_io_serializer_liquid_write_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Liquid,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "Single writeValue(name) op, or empty on null-object throw.",
+      "tests": [
+        "test_c08_json_io_serializer_liquid_write_registration",
+        "test_all_c08_json_io_serializer_liquid_write_input_evidence_is_exact",
+        "test_json_io_serializer_liquid_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_liquid_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerLiquidWriteProof"
+    },
+    "source_json_io_serializer_liquid_write_state_result.written": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_liquid_write_state",
+      "godot_symbol": "source_json_io_serializer_liquid_write_state_result.written",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Liquid,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "Value passed to json.writeValue: Liquid.name.",
+      "tests": [
+        "test_c08_json_io_serializer_liquid_write_registration",
+        "test_all_c08_json_io_serializer_liquid_write_input_evidence_is_exact",
+        "test_json_io_serializer_liquid_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_liquid_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerLiquidWriteProof"
+    },
+    "source_json_io_serializer_liquid_write_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_liquid_write_state",
+      "godot_symbol": "source_json_io_serializer_liquid_write_state_result.error",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Liquid,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "NullPointerException for null object, else empty.",
+      "tests": [
+        "test_c08_json_io_serializer_liquid_write_registration",
+        "test_all_c08_json_io_serializer_liquid_write_input_evidence_is_exact",
+        "test_json_io_serializer_liquid_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_liquid_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerLiquidWriteProof"
+    },
+    "source_json_io_serializer_liquid_write_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_liquid_write_state",
+      "godot_symbol": "source_json_io_serializer_liquid_write_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Liquid,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "True when writeValue runs.",
+      "tests": [
+        "test_c08_json_io_serializer_liquid_write_registration",
+        "test_all_c08_json_io_serializer_liquid_write_input_evidence_is_exact",
+        "test_json_io_serializer_liquid_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_liquid_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerLiquidWriteProof"
+    },
+    "source_json_io_serializer_attribute_write_state_input.object_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_attribute_write_state",
+      "godot_symbol": "source_json_io_serializer_attribute_write_state_input.object_present",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Attribute,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "Attribute object non-null; null object throws NullPointerException on .name.",
+      "tests": [
+        "test_c08_json_io_serializer_attribute_write_registration",
+        "test_all_c08_json_io_serializer_attribute_write_input_evidence_is_exact",
+        "test_json_io_serializer_attribute_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_attribute_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerAttributeWriteProof"
+    },
+    "source_json_io_serializer_attribute_write_state_input.object_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_attribute_write_state",
+      "godot_symbol": "source_json_io_serializer_attribute_write_state_input.object_name",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Attribute,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "Attribute.name written verbatim; null name writes JSON null.",
+      "tests": [
+        "test_c08_json_io_serializer_attribute_write_registration",
+        "test_all_c08_json_io_serializer_attribute_write_input_evidence_is_exact",
+        "test_json_io_serializer_attribute_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_attribute_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerAttributeWriteProof"
+    },
+    "source_json_io_serializer_attribute_write_state_input.known_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_attribute_write_state",
+      "godot_symbol": "source_json_io_serializer_attribute_write_state_input.known_type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Attribute,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "knownType parameter, unused by serializer body.",
+      "tests": [
+        "test_c08_json_io_serializer_attribute_write_registration",
+        "test_all_c08_json_io_serializer_attribute_write_input_evidence_is_exact",
+        "test_json_io_serializer_attribute_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_attribute_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerAttributeWriteProof"
+    },
+    "source_json_io_serializer_attribute_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_attribute_write_state",
+      "godot_symbol": "source_json_io_serializer_attribute_write_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Attribute,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "Single writeValue(name) op, or empty on null-object throw.",
+      "tests": [
+        "test_c08_json_io_serializer_attribute_write_registration",
+        "test_all_c08_json_io_serializer_attribute_write_input_evidence_is_exact",
+        "test_json_io_serializer_attribute_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_attribute_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerAttributeWriteProof"
+    },
+    "source_json_io_serializer_attribute_write_state_result.written": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_attribute_write_state",
+      "godot_symbol": "source_json_io_serializer_attribute_write_state_result.written",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Attribute,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "Value passed to json.writeValue: Attribute.name.",
+      "tests": [
+        "test_c08_json_io_serializer_attribute_write_registration",
+        "test_all_c08_json_io_serializer_attribute_write_input_evidence_is_exact",
+        "test_json_io_serializer_attribute_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_attribute_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerAttributeWriteProof"
+    },
+    "source_json_io_serializer_attribute_write_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_attribute_write_state",
+      "godot_symbol": "source_json_io_serializer_attribute_write_state_result.error",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Attribute,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "NullPointerException for null object, else empty.",
+      "tests": [
+        "test_c08_json_io_serializer_attribute_write_registration",
+        "test_all_c08_json_io_serializer_attribute_write_input_evidence_is_exact",
+        "test_json_io_serializer_attribute_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_attribute_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerAttributeWriteProof"
+    },
+    "source_json_io_serializer_attribute_write_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_attribute_write_state",
+      "godot_symbol": "source_json_io_serializer_attribute_write_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Attribute,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "True when writeValue runs.",
+      "tests": [
+        "test_c08_json_io_serializer_attribute_write_registration",
+        "test_all_c08_json_io_serializer_attribute_write_input_evidence_is_exact",
+        "test_json_io_serializer_attribute_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_attribute_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerAttributeWriteProof"
+    },
+    "source_json_io_serializer_attribute_read_state_input.as_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_attribute_read_state",
+      "godot_symbol": "source_json_io_serializer_attribute_read_state_input.as_string",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return Attribute.get(jsonData.asString());",
+      "rule": "jsonData.asString() attribute name.",
+      "tests": [
+        "test_c08_json_io_serializer_attribute_read_registration",
+        "test_all_c08_json_io_serializer_attribute_read_input_evidence_is_exact",
+        "test_json_io_serializer_attribute_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_attribute_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerAttributeReadProof"
+    },
+    "source_json_io_serializer_attribute_read_state_input.attribute_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_attribute_read_state",
+      "godot_symbol": "source_json_io_serializer_attribute_read_state_input.attribute_result",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return Attribute.get(jsonData.asString());",
+      "rule": "Attribute.get(name) callee result descriptor.",
+      "tests": [
+        "test_c08_json_io_serializer_attribute_read_registration",
+        "test_all_c08_json_io_serializer_attribute_read_input_evidence_is_exact",
+        "test_json_io_serializer_attribute_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_attribute_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerAttributeReadProof"
+    },
+    "source_json_io_serializer_attribute_read_state_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_attribute_read_state",
+      "godot_symbol": "source_json_io_serializer_attribute_read_state_input.type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return Attribute.get(jsonData.asString());",
+      "rule": "type parameter, unused.",
+      "tests": [
+        "test_c08_json_io_serializer_attribute_read_registration",
+        "test_all_c08_json_io_serializer_attribute_read_input_evidence_is_exact",
+        "test_json_io_serializer_attribute_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_attribute_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerAttributeReadProof"
+    },
+    "source_json_io_serializer_attribute_read_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_attribute_read_state",
+      "godot_symbol": "source_json_io_serializer_attribute_read_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return Attribute.get(jsonData.asString());",
+      "rule": "Single attribute_get op.",
+      "tests": [
+        "test_c08_json_io_serializer_attribute_read_registration",
+        "test_all_c08_json_io_serializer_attribute_read_input_evidence_is_exact",
+        "test_json_io_serializer_attribute_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_attribute_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerAttributeReadProof"
+    },
+    "source_json_io_serializer_attribute_read_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_attribute_read_state",
+      "godot_symbol": "source_json_io_serializer_attribute_read_state_result.result",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return Attribute.get(jsonData.asString());",
+      "rule": "Attribute.get result verbatim.",
+      "tests": [
+        "test_c08_json_io_serializer_attribute_read_registration",
+        "test_all_c08_json_io_serializer_attribute_read_input_evidence_is_exact",
+        "test_json_io_serializer_attribute_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_attribute_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerAttributeReadProof"
+    },
+    "source_json_io_serializer_attribute_read_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_attribute_read_state",
+      "godot_symbol": "source_json_io_serializer_attribute_read_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Json,JsonValue,Class)",
+      "java_expr": "                return Attribute.get(jsonData.asString());",
+      "rule": "Always completes.",
+      "tests": [
+        "test_c08_json_io_serializer_attribute_read_registration",
+        "test_all_c08_json_io_serializer_attribute_read_input_evidence_is_exact",
+        "test_json_io_serializer_attribute_read_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_attribute_read"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerAttributeReadProof"
+    },
+    "source_json_io_serializer_item_write_state_input.object_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_item_write_state",
+      "godot_symbol": "source_json_io_serializer_item_write_state_input.object_present",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Item,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "Item object non-null; null object throws NullPointerException on .name.",
+      "tests": [
+        "test_c08_json_io_serializer_item_write_registration",
+        "test_all_c08_json_io_serializer_item_write_input_evidence_is_exact",
+        "test_json_io_serializer_item_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_item_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerItemWriteProof"
+    },
+    "source_json_io_serializer_item_write_state_input.object_name": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_item_write_state",
+      "godot_symbol": "source_json_io_serializer_item_write_state_input.object_name",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Item,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "Item.name written verbatim; null name writes JSON null.",
+      "tests": [
+        "test_c08_json_io_serializer_item_write_registration",
+        "test_all_c08_json_io_serializer_item_write_input_evidence_is_exact",
+        "test_json_io_serializer_item_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_item_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerItemWriteProof"
+    },
+    "source_json_io_serializer_item_write_state_input.known_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_item_write_state",
+      "godot_symbol": "source_json_io_serializer_item_write_state_input.known_type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Item,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "knownType parameter, unused by serializer body.",
+      "tests": [
+        "test_c08_json_io_serializer_item_write_registration",
+        "test_all_c08_json_io_serializer_item_write_input_evidence_is_exact",
+        "test_json_io_serializer_item_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_item_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerItemWriteProof"
+    },
+    "source_json_io_serializer_item_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_item_write_state",
+      "godot_symbol": "source_json_io_serializer_item_write_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Item,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "Single writeValue(name) op, or empty on null-object throw.",
+      "tests": [
+        "test_c08_json_io_serializer_item_write_registration",
+        "test_all_c08_json_io_serializer_item_write_input_evidence_is_exact",
+        "test_json_io_serializer_item_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_item_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerItemWriteProof"
+    },
+    "source_json_io_serializer_item_write_state_result.written": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_item_write_state",
+      "godot_symbol": "source_json_io_serializer_item_write_state_result.written",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Item,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "Value passed to json.writeValue: Item.name.",
+      "tests": [
+        "test_c08_json_io_serializer_item_write_registration",
+        "test_all_c08_json_io_serializer_item_write_input_evidence_is_exact",
+        "test_json_io_serializer_item_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_item_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerItemWriteProof"
+    },
+    "source_json_io_serializer_item_write_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_item_write_state",
+      "godot_symbol": "source_json_io_serializer_item_write_state_result.error",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Item,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "NullPointerException for null object, else empty.",
+      "tests": [
+        "test_c08_json_io_serializer_item_write_registration",
+        "test_all_c08_json_io_serializer_item_write_input_evidence_is_exact",
+        "test_json_io_serializer_item_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_item_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerItemWriteProof"
+    },
+    "source_json_io_serializer_item_write_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_serializer_item_write_state",
+      "godot_symbol": "source_json_io_serializer_item_write_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Json,Item,Class)",
+      "java_expr": "                json.writeValue(object.name);",
+      "rule": "True when writeValue runs.",
+      "tests": [
+        "test_c08_json_io_serializer_item_write_registration",
+        "test_all_c08_json_io_serializer_item_write_input_evidence_is_exact",
+        "test_json_io_serializer_item_write_state",
+        "test_reference_graph_and_actual_c08_json_io_serializer_item_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOSerializerItemWriteProof"
     }
   },
   "version": 1

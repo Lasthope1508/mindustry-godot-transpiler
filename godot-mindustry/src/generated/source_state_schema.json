@@ -395468,6 +395468,886 @@
       },
       "runtime_proof": "/root/C08JsonIOCustomJsonFromBaseJsonProof",
       "rule": "Source-backed JsonIO.CustomJson.fromBaseJson(Class<T>,T,String) state from JsonIO.java."
+    },
+    "source_json_io_serializer_music_container_write_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_music_container_write_state",
+      "source_slice": "N2862",
+      "keys": {
+        "object_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "MusicContainer object non-null; null object throws NullPointerException on .name.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_music_container_write_state"
+          ]
+        },
+        "object_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "MusicContainer.name written verbatim; null name writes JSON null.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_music_container_write_state"
+          ]
+        },
+        "known_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "knownType parameter, unused by serializer body.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_music_container_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,MusicContainer,Class) state from JsonIO.java."
+    },
+    "source_json_io_serializer_music_container_write_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_music_container_write_state",
+      "source_slice": "N2862",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "Single writeValue(name) op, or empty on null-object throw.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_music_container_write_state"
+          ]
+        },
+        "written": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "Value passed to json.writeValue: MusicContainer.name.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_music_container_write_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "NullPointerException for null object, else empty.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_music_container_write_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "True when writeValue runs.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_music_container_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,MusicContainer,Class) state from JsonIO.java."
+    },
+    "source_json_io_serializer_music_container_read_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_music_container_read_state",
+      "source_slice": "N2862",
+      "keys": {
+        "is_string": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return new MusicContainer(jsonData.isString() ? jsonData.asString() : \"\");",
+          "rule": "jsonData.isString() gate.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_music_container_read_state"
+          ]
+        },
+        "as_string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return new MusicContainer(jsonData.isString() ? jsonData.asString() : \"\");",
+          "rule": "jsonData.asString(), evaluated only when isString.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_music_container_read_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return new MusicContainer(jsonData.isString() ? jsonData.asString() : \"\");",
+          "rule": "type parameter, unused.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_music_container_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) state from JsonIO.java."
+    },
+    "source_json_io_serializer_music_container_read_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_music_container_read_state",
+      "source_slice": "N2862",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return new MusicContainer(jsonData.isString() ? jsonData.asString() : \"\");",
+          "rule": "Single new MusicContainer(name) op.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_music_container_read_state"
+          ]
+        },
+        "result": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return new MusicContainer(jsonData.isString() ? jsonData.asString() : \"\");",
+          "rule": "MusicContainer descriptor with resolved name.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_music_container_read_state"
+          ]
+        },
+        "as_string_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return new MusicContainer(jsonData.isString() ? jsonData.asString() : \"\");",
+          "rule": "Short-circuit: asString evaluated iff isString.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_music_container_read_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return new MusicContainer(jsonData.isString() ? jsonData.asString() : \"\");",
+          "rule": "Always completes.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_music_container_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerMusicContainerReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) state from JsonIO.java."
+    },
+    "source_json_io_serializer_color_write_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_color_write_state",
+      "source_slice": "N2862",
+      "keys": {
+        "object_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.toString());",
+          "rule": "Color object non-null; null throws on toString.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_color_write_state"
+          ]
+        },
+        "object_to_string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.toString());",
+          "rule": "object.toString() descriptor (8-hex).",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_color_write_state"
+          ]
+        },
+        "known_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.toString());",
+          "rule": "knownType unused.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_color_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerColorWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,Color,Class) state from JsonIO.java."
+    },
+    "source_json_io_serializer_color_write_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_color_write_state",
+      "source_slice": "N2862",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.toString());",
+          "rule": "Single writeValue(toString) op or empty on throw.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_color_write_state"
+          ]
+        },
+        "written": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.toString());",
+          "rule": "String passed to writeValue.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_color_write_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.toString());",
+          "rule": "NullPointerException for null object.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_color_write_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.toString());",
+          "rule": "True when writeValue runs.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_color_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerColorWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,Color,Class) state from JsonIO.java."
+    },
+    "source_json_io_serializer_sector_write_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_sector_write_state",
+      "source_slice": "N2862",
+      "keys": {
+        "object_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.planet.name + \"-\" + object.id);",
+          "rule": "Sector non-null; null throws on .planet.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_write_state"
+          ]
+        },
+        "planet_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.planet.name + \"-\" + object.id);",
+          "rule": "object.planet non-null; null throws on .name.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_write_state"
+          ]
+        },
+        "planet_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.planet.name + \"-\" + object.id);",
+          "rule": "object.planet.name.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_write_state"
+          ]
+        },
+        "sector_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.planet.name + \"-\" + object.id);",
+          "rule": "object.id appended after hyphen.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_write_state"
+          ]
+        },
+        "known_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.planet.name + \"-\" + object.id);",
+          "rule": "knownType unused.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerSectorWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,Sector,Class) state from JsonIO.java."
+    },
+    "source_json_io_serializer_sector_write_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_sector_write_state",
+      "source_slice": "N2862",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.planet.name + \"-\" + object.id);",
+          "rule": "Single writeValue(planet-id) op or empty on throw.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_write_state"
+          ]
+        },
+        "written": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.planet.name + \"-\" + object.id);",
+          "rule": "planet.name + \"-\" + id string.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_write_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.planet.name + \"-\" + object.id);",
+          "rule": "NullPointerException for null object or planet.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_write_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.planet.name + \"-\" + object.id);",
+          "rule": "True when writeValue runs.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerSectorWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,Sector,Class) state from JsonIO.java."
+    },
+    "source_json_io_serializer_sector_preset_write_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_sector_preset_write_state",
+      "source_slice": "N2862",
+      "keys": {
+        "object_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "SectorPreset object non-null; null object throws NullPointerException on .name.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_preset_write_state"
+          ]
+        },
+        "object_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "SectorPreset.name written verbatim; null name writes JSON null.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_preset_write_state"
+          ]
+        },
+        "known_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "knownType parameter, unused by serializer body.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_preset_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerSectorPresetWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,SectorPreset,Class) state from JsonIO.java."
+    },
+    "source_json_io_serializer_sector_preset_write_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_sector_preset_write_state",
+      "source_slice": "N2862",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "Single writeValue(name) op, or empty on null-object throw.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_preset_write_state"
+          ]
+        },
+        "written": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "Value passed to json.writeValue: SectorPreset.name.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_preset_write_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "NullPointerException for null object, else empty.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_preset_write_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "True when writeValue runs.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_preset_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerSectorPresetWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,SectorPreset,Class) state from JsonIO.java."
+    },
+    "source_json_io_serializer_sector_preset_read_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_sector_preset_read_state",
+      "source_slice": "N2862",
+      "keys": {
+        "as_string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return Vars.content.getByName(ContentType.sector, jsonData.asString());",
+          "rule": "jsonData.asString() lookup name; null passes through.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_preset_read_state"
+          ]
+        },
+        "lookup_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return Vars.content.getByName(ContentType.sector, jsonData.asString());",
+          "rule": "getByName(ContentType.sector, name) callee result; may be null.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_preset_read_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return Vars.content.getByName(ContentType.sector, jsonData.asString());",
+          "rule": "type parameter, unused.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_preset_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerSectorPresetReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) state from JsonIO.java."
+    },
+    "source_json_io_serializer_sector_preset_read_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_sector_preset_read_state",
+      "source_slice": "N2862",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return Vars.content.getByName(ContentType.sector, jsonData.asString());",
+          "rule": "Single get_by_name sector op.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_preset_read_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return Vars.content.getByName(ContentType.sector, jsonData.asString());",
+          "rule": "Lookup result verbatim, no fallback.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_preset_read_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return Vars.content.getByName(ContentType.sector, jsonData.asString());",
+          "rule": "Always completes.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_sector_preset_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerSectorPresetReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) state from JsonIO.java."
+    },
+    "source_json_io_serializer_liquid_write_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_liquid_write_state",
+      "source_slice": "N2862",
+      "keys": {
+        "object_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "Liquid object non-null; null object throws NullPointerException on .name.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_liquid_write_state"
+          ]
+        },
+        "object_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "Liquid.name written verbatim; null name writes JSON null.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_liquid_write_state"
+          ]
+        },
+        "known_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "knownType parameter, unused by serializer body.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_liquid_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerLiquidWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,Liquid,Class) state from JsonIO.java."
+    },
+    "source_json_io_serializer_liquid_write_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_liquid_write_state",
+      "source_slice": "N2862",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "Single writeValue(name) op, or empty on null-object throw.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_liquid_write_state"
+          ]
+        },
+        "written": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "Value passed to json.writeValue: Liquid.name.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_liquid_write_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "NullPointerException for null object, else empty.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_liquid_write_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "True when writeValue runs.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_liquid_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerLiquidWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,Liquid,Class) state from JsonIO.java."
+    },
+    "source_json_io_serializer_attribute_write_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_attribute_write_state",
+      "source_slice": "N2862",
+      "keys": {
+        "object_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "Attribute object non-null; null object throws NullPointerException on .name.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_attribute_write_state"
+          ]
+        },
+        "object_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "Attribute.name written verbatim; null name writes JSON null.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_attribute_write_state"
+          ]
+        },
+        "known_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "knownType parameter, unused by serializer body.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_attribute_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerAttributeWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,Attribute,Class) state from JsonIO.java."
+    },
+    "source_json_io_serializer_attribute_write_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_attribute_write_state",
+      "source_slice": "N2862",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "Single writeValue(name) op, or empty on null-object throw.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_attribute_write_state"
+          ]
+        },
+        "written": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "Value passed to json.writeValue: Attribute.name.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_attribute_write_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "NullPointerException for null object, else empty.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_attribute_write_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "True when writeValue runs.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_attribute_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerAttributeWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,Attribute,Class) state from JsonIO.java."
+    },
+    "source_json_io_serializer_attribute_read_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_attribute_read_state",
+      "source_slice": "N2862",
+      "keys": {
+        "as_string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return Attribute.get(jsonData.asString());",
+          "rule": "jsonData.asString() attribute name.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_attribute_read_state"
+          ]
+        },
+        "attribute_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return Attribute.get(jsonData.asString());",
+          "rule": "Attribute.get(name) callee result descriptor.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_attribute_read_state"
+          ]
+        },
+        "type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return Attribute.get(jsonData.asString());",
+          "rule": "type parameter, unused.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_attribute_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerAttributeReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) state from JsonIO.java."
+    },
+    "source_json_io_serializer_attribute_read_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_attribute_read_state",
+      "source_slice": "N2862",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return Attribute.get(jsonData.asString());",
+          "rule": "Single attribute_get op.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_attribute_read_state"
+          ]
+        },
+        "result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return Attribute.get(jsonData.asString());",
+          "rule": "Attribute.get result verbatim.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_attribute_read_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                return Attribute.get(jsonData.asString());",
+          "rule": "Always completes.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_attribute_read_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerAttributeReadProof",
+      "rule": "Source-backed JsonIO.read(Json,JsonValue,Class) state from JsonIO.java."
+    },
+    "source_json_io_serializer_item_write_state_input": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_item_write_state",
+      "source_slice": "N2862",
+      "keys": {
+        "object_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "Item object non-null; null object throws NullPointerException on .name.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_write_state"
+          ]
+        },
+        "object_name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "Item.name written verbatim; null name writes JSON null.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_write_state"
+          ]
+        },
+        "known_type": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "knownType parameter, unused by serializer body.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerItemWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,Item,Class) state from JsonIO.java."
+    },
+    "source_json_io_serializer_item_write_state_result": {
+      "status": "active",
+      "owner": "SourceJsonIOState.source_json_io_serializer_item_write_state",
+      "source_slice": "N2862",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "Single writeValue(name) op, or empty on null-object throw.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_write_state"
+          ]
+        },
+        "written": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "Value passed to json.writeValue: Item.name.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_write_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "NullPointerException for null object, else empty.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_write_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/JsonIO.java",
+          "java_expr": "                json.writeValue(object.name);",
+          "rule": "True when writeValue runs.",
+          "used_by": [
+            "SourceJsonIOState.source_json_io_serializer_item_write_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08JsonIOSerializerItemWriteProof",
+      "rule": "Source-backed JsonIO.write(Json,Item,Class) state from JsonIO.java."
     }
   },
   "version": 1
