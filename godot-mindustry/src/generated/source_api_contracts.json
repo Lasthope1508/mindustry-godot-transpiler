@@ -158642,6 +158642,321 @@
       "runtime_proof": "/root/C08ItemSenseObjectProof; /root/C08LiquidSenseObjectProof; /root/C08UnitTypeSenseObjectProof; /root/C08PayloadSeqAddBlockProof; /root/C08PayloadSeqClearProof; /root/C08PayloadSeqRemoveSeqProof; /root/C08PayloadSeqRemoveBlockProof; /root/C08PayloadSeqRemoveAmountProof; /root/C08ItemSeqToStringProof; /root/C08PlanetStatsProof; /root/C08StatusEffectTransProof",
       "rule": "Source-backed N2864 bundled descriptor state.",
       "return_type": "Dictionary"
+    },
+    "SourceTeamsRuntimeState.source_team_sense_state": {
+      "status": "active",
+      "source_slice": "N2865",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "source_method": "Team.sense(LAccess)",
+      "params": [
+        {
+          "name": "sensor",
+          "type": "String",
+          "schema": "source_team_sense_state_input.sensor"
+        },
+        {
+          "name": "team_id",
+          "type": "int",
+          "schema": "source_team_sense_state_input.team_id"
+        },
+        {
+          "name": "color_double_bits",
+          "type": "float",
+          "schema": "source_team_sense_state_input.color_double_bits"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "sense"
+      ],
+      "tests": [
+        "test_c08_team_sense_registration",
+        "test_all_c08_team_sense_input_evidence_is_exact",
+        "test_team_sense_state",
+        "test_reference_graph_and_actual_c08_team_sense"
+      ],
+      "runtime_proof": "/root/C08TeamSenseProof",
+      "rule": "Source-backed Team.sense(LAccess) state."
+    },
+    "SourceSchematicState.source_schematic_power_production_state": {
+      "status": "active",
+      "source_slice": "N2865",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.powerProduction()",
+      "params": [
+        {
+          "name": "productions",
+          "type": "Array",
+          "schema": "source_schematic_power_production_state_input.productions"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "power_production"
+      ],
+      "tests": [
+        "test_c08_schematic_power_production_registration",
+        "test_all_c08_schematic_power_production_input_evidence_is_exact",
+        "test_schematic_power_production_state",
+        "test_reference_graph_and_actual_c08_schematic_power_production"
+      ],
+      "runtime_proof": "/root/C08SchematicPowerProductionProof",
+      "rule": "Source-backed Schematic.powerProduction() state."
+    },
+    "SourceSchematicState.source_schematic_get_steam_id_state": {
+      "status": "active",
+      "source_slice": "N2865",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.getSteamID()",
+      "params": [
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_schematic_get_steam_id_state_input.tags"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "steam_id"
+      ],
+      "tests": [
+        "test_c08_schematic_get_steam_id_registration",
+        "test_all_c08_schematic_get_steam_id_input_evidence_is_exact",
+        "test_schematic_get_steam_id_state",
+        "test_reference_graph_and_actual_c08_schematic_get_steam_id"
+      ],
+      "runtime_proof": "/root/C08SchematicGetSteamIdProof",
+      "rule": "Source-backed Schematic.getSteamID() state."
+    },
+    "SourceSchematicState.source_schematic_add_steam_id_state": {
+      "status": "active",
+      "source_slice": "N2865",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.addSteamID(String)",
+      "params": [
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_schematic_add_steam_id_state_input.tags"
+        },
+        {
+          "name": "steam_id",
+          "type": "Variant",
+          "schema": "source_schematic_add_steam_id_state_input.steam_id"
+        },
+        {
+          "name": "schematic",
+          "type": "Variant",
+          "schema": "source_schematic_add_steam_id_state_input.schematic"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tags",
+        "overwritten",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_schematic_add_steam_id_registration",
+        "test_all_c08_schematic_add_steam_id_input_evidence_is_exact",
+        "test_schematic_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_schematic_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08SchematicAddSteamIdProof",
+      "rule": "Source-backed Schematic.addSteamID(String) state."
+    },
+    "SourceSchematicState.source_schematic_remove_steam_id_state": {
+      "status": "active",
+      "source_slice": "N2865",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.removeSteamID()",
+      "params": [
+        {
+          "name": "tags",
+          "type": "Dictionary",
+          "schema": "source_schematic_remove_steam_id_state_input.tags"
+        },
+        {
+          "name": "schematic",
+          "type": "Variant",
+          "schema": "source_schematic_remove_steam_id_state_input.schematic"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tags",
+        "removed",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_schematic_remove_steam_id_registration",
+        "test_all_c08_schematic_remove_steam_id_input_evidence_is_exact",
+        "test_schematic_remove_steam_id_state",
+        "test_reference_graph_and_actual_c08_schematic_remove_steam_id"
+      ],
+      "runtime_proof": "/root/C08SchematicRemoveSteamIdProof",
+      "rule": "Source-backed Schematic.removeSteamID() state."
+    },
+    "SourceSchematicState.source_schematic_steam_title_state": {
+      "status": "active",
+      "source_slice": "N2865",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.steamTitle()",
+      "params": [
+        {
+          "name": "name_value",
+          "type": "Variant",
+          "schema": "source_schematic_steam_title_state_input.name_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "steam_title",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_schematic_steam_title_registration",
+        "test_all_c08_schematic_steam_title_input_evidence_is_exact",
+        "test_schematic_steam_title_state",
+        "test_reference_graph_and_actual_c08_schematic_steam_title"
+      ],
+      "runtime_proof": "/root/C08SchematicSteamTitleProof",
+      "rule": "Source-backed Schematic.steamTitle() state."
+    },
+    "SourceSchematicState.source_schematic_steam_description_state": {
+      "status": "active",
+      "source_slice": "N2865",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "source_method": "Schematic.steamDescription()",
+      "params": [
+        {
+          "name": "description_value",
+          "type": "Variant",
+          "schema": "source_schematic_steam_description_state_input.description_value"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "steam_description",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_schematic_steam_description_registration",
+        "test_all_c08_schematic_steam_description_input_evidence_is_exact",
+        "test_schematic_steam_description_state",
+        "test_reference_graph_and_actual_c08_schematic_steam_description"
+      ],
+      "runtime_proof": "/root/C08SchematicSteamDescriptionProof",
+      "rule": "Source-backed Schematic.steamDescription() state."
+    },
+    "SourceTeamsRuntimeState.source_team_to_string_state": {
+      "status": "active",
+      "source_slice": "N2865",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "source_method": "Team.toString()",
+      "params": [
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_team_to_string_state_input.name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_team_to_string_registration",
+        "test_all_c08_team_to_string_input_evidence_is_exact",
+        "test_team_to_string_state",
+        "test_reference_graph_and_actual_c08_team_to_string"
+      ],
+      "runtime_proof": "/root/C08TeamToStringProof",
+      "rule": "Source-backed Team.toString() state."
+    },
+    "SourceTeamsRuntimeState.source_team_is_ai_state": {
+      "status": "active",
+      "source_slice": "N2865",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "source_method": "Team.isAI()",
+      "params": [
+        {
+          "name": "waves",
+          "type": "bool",
+          "schema": "source_team_is_ai_state_input.waves"
+        },
+        {
+          "name": "attack_mode",
+          "type": "bool",
+          "schema": "source_team_is_ai_state_input.attack_mode"
+        },
+        {
+          "name": "is_campaign",
+          "type": "bool",
+          "schema": "source_team_is_ai_state_input.is_campaign"
+        },
+        {
+          "name": "is_default_team",
+          "type": "bool",
+          "schema": "source_team_is_ai_state_input.is_default_team"
+        },
+        {
+          "name": "pvp",
+          "type": "bool",
+          "schema": "source_team_is_ai_state_input.pvp"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "is_ai",
+        "attack_mode_evaluated",
+        "is_campaign_evaluated",
+        "default_team_checked",
+        "pvp_checked"
+      ],
+      "tests": [
+        "test_c08_team_is_ai_registration",
+        "test_all_c08_team_is_ai_input_evidence_is_exact",
+        "test_team_is_ai_state",
+        "test_reference_graph_and_actual_c08_team_is_ai"
+      ],
+      "runtime_proof": "/root/C08TeamIsAiProof",
+      "rule": "Source-backed Team.isAI() state."
+    },
+    "SourceTeamsRuntimeState.source_team_sense_object_state": {
+      "status": "active",
+      "source_slice": "N2865",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "source_method": "Team.senseObject(LAccess)",
+      "params": [
+        {
+          "name": "sensor",
+          "type": "String",
+          "schema": "source_team_sense_object_state_input.sensor"
+        },
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_team_sense_object_state_input.name"
+        },
+        {
+          "name": "no_sensed",
+          "type": "Variant",
+          "schema": "source_team_sense_object_state_input.no_sensed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "sense_object"
+      ],
+      "tests": [
+        "test_c08_team_sense_object_registration",
+        "test_all_c08_team_sense_object_input_evidence_is_exact",
+        "test_team_sense_object_state",
+        "test_reference_graph_and_actual_c08_team_sense_object"
+      ],
+      "runtime_proof": "/root/C08TeamSenseObjectProof",
+      "rule": "Source-backed Team.senseObject(LAccess) state."
     }
   },
   "policy": {

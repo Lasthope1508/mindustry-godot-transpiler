@@ -357513,6 +357513,662 @@
         "test_reference_graph_and_actual_c08_status_effect_trans"
       ],
       "runtime_proof": "/root/C08StatusEffectTransProof"
+    },
+    "source_team_sense_state_input.sensor": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_sense_state",
+      "godot_symbol": "source_team_sense_state_input.sensor",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.sense(LAccess)",
+      "java_expr": "    public double sense(LAccess sensor){",
+      "rule": "Sensor enum name.",
+      "tests": [
+        "test_c08_team_sense_registration",
+        "test_all_c08_team_sense_input_evidence_is_exact",
+        "test_team_sense_state",
+        "test_reference_graph_and_actual_c08_team_sense"
+      ],
+      "runtime_proof": "/root/C08TeamSenseProof"
+    },
+    "source_team_sense_state_input.team_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_sense_state",
+      "godot_symbol": "source_team_sense_state_input.team_id",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.sense(LAccess)",
+      "java_expr": "            case id -> id;",
+      "rule": "The team id field.",
+      "tests": [
+        "test_c08_team_sense_registration",
+        "test_all_c08_team_sense_input_evidence_is_exact",
+        "test_team_sense_state",
+        "test_reference_graph_and_actual_c08_team_sense"
+      ],
+      "runtime_proof": "/root/C08TeamSenseProof"
+    },
+    "source_team_sense_state_input.color_double_bits": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_sense_state",
+      "godot_symbol": "source_team_sense_state_input.color_double_bits",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.sense(LAccess)",
+      "java_expr": "            case color -> color.toDoubleBits();",
+      "rule": "The precomputed color.toDoubleBits() callee result.",
+      "tests": [
+        "test_c08_team_sense_registration",
+        "test_all_c08_team_sense_input_evidence_is_exact",
+        "test_team_sense_state",
+        "test_reference_graph_and_actual_c08_team_sense"
+      ],
+      "runtime_proof": "/root/C08TeamSenseProof"
+    },
+    "source_team_sense_state_result.sense": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_sense_state",
+      "godot_symbol": "source_team_sense_state_result.sense",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.sense(LAccess)",
+      "java_expr": "        return switch(sensor){",
+      "rule": "id for the id sensor, color bits for color, NaN otherwise.",
+      "tests": [
+        "test_c08_team_sense_registration",
+        "test_all_c08_team_sense_input_evidence_is_exact",
+        "test_team_sense_state",
+        "test_reference_graph_and_actual_c08_team_sense"
+      ],
+      "runtime_proof": "/root/C08TeamSenseProof"
+    },
+    "source_schematic_power_production_state_input.productions": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_power_production_state",
+      "godot_symbol": "source_schematic_power_production_state_input.productions",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.powerProduction()",
+      "java_expr": "        return tiles.sumf(s -> s.block instanceof PowerGenerator p ? p.getDisplayedPowerProduction() : 0f);",
+      "rule": "Per-tile displayed power production, 0.0 where the block is not a PowerGenerator.",
+      "tests": [
+        "test_c08_schematic_power_production_registration",
+        "test_all_c08_schematic_power_production_input_evidence_is_exact",
+        "test_schematic_power_production_state",
+        "test_reference_graph_and_actual_c08_schematic_power_production"
+      ],
+      "runtime_proof": "/root/C08SchematicPowerProductionProof"
+    },
+    "source_schematic_power_production_state_result.power_production": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_power_production_state",
+      "godot_symbol": "source_schematic_power_production_state_result.power_production",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.powerProduction()",
+      "java_expr": "        return tiles.sumf(s -> s.block instanceof PowerGenerator p ? p.getDisplayedPowerProduction() : 0f);",
+      "rule": "Sum of the per-tile displayed productions.",
+      "tests": [
+        "test_c08_schematic_power_production_registration",
+        "test_all_c08_schematic_power_production_input_evidence_is_exact",
+        "test_schematic_power_production_state",
+        "test_reference_graph_and_actual_c08_schematic_power_production"
+      ],
+      "runtime_proof": "/root/C08SchematicPowerProductionProof"
+    },
+    "source_schematic_get_steam_id_state_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_get_steam_id_state",
+      "godot_symbol": "source_schematic_get_steam_id_state_input.tags",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.getSteamID()",
+      "java_expr": "        return tags.get(\"steamid\");",
+      "rule": "The schematic tags StringMap as a Dictionary.",
+      "tests": [
+        "test_c08_schematic_get_steam_id_registration",
+        "test_all_c08_schematic_get_steam_id_input_evidence_is_exact",
+        "test_schematic_get_steam_id_state",
+        "test_reference_graph_and_actual_c08_schematic_get_steam_id"
+      ],
+      "runtime_proof": "/root/C08SchematicGetSteamIdProof"
+    },
+    "source_schematic_get_steam_id_state_result.steam_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_get_steam_id_state",
+      "godot_symbol": "source_schematic_get_steam_id_state_result.steam_id",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.getSteamID()",
+      "java_expr": "        return tags.get(\"steamid\");",
+      "rule": "The steamid tag value, null when absent.",
+      "tests": [
+        "test_c08_schematic_get_steam_id_registration",
+        "test_all_c08_schematic_get_steam_id_input_evidence_is_exact",
+        "test_schematic_get_steam_id_state",
+        "test_reference_graph_and_actual_c08_schematic_get_steam_id"
+      ],
+      "runtime_proof": "/root/C08SchematicGetSteamIdProof"
+    },
+    "source_schematic_add_steam_id_state_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_add_steam_id_state",
+      "godot_symbol": "source_schematic_add_steam_id_state_input.tags",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.addSteamID(String)",
+      "java_expr": "        tags.put(\"steamid\", id);",
+      "rule": "The schematic tags StringMap as a Dictionary.",
+      "tests": [
+        "test_c08_schematic_add_steam_id_registration",
+        "test_all_c08_schematic_add_steam_id_input_evidence_is_exact",
+        "test_schematic_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_schematic_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08SchematicAddSteamIdProof"
+    },
+    "source_schematic_add_steam_id_state_input.steam_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_add_steam_id_state",
+      "godot_symbol": "source_schematic_add_steam_id_state_input.steam_id",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.addSteamID(String)",
+      "java_expr": "        tags.put(\"steamid\", id);",
+      "rule": "The id argument stored under steamid.",
+      "tests": [
+        "test_c08_schematic_add_steam_id_registration",
+        "test_all_c08_schematic_add_steam_id_input_evidence_is_exact",
+        "test_schematic_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_schematic_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08SchematicAddSteamIdProof"
+    },
+    "source_schematic_add_steam_id_state_input.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_add_steam_id_state",
+      "godot_symbol": "source_schematic_add_steam_id_state_input.schematic",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.addSteamID(String)",
+      "java_expr": "        save();",
+      "rule": "The schematic descriptor passed by identity to saveChanges.",
+      "tests": [
+        "test_c08_schematic_add_steam_id_registration",
+        "test_all_c08_schematic_add_steam_id_input_evidence_is_exact",
+        "test_schematic_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_schematic_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08SchematicAddSteamIdProof"
+    },
+    "source_schematic_add_steam_id_state_result.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_add_steam_id_state",
+      "godot_symbol": "source_schematic_add_steam_id_state_result.tags",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.addSteamID(String)",
+      "java_expr": "        tags.put(\"steamid\", id);",
+      "rule": "Tags after the put.",
+      "tests": [
+        "test_c08_schematic_add_steam_id_registration",
+        "test_all_c08_schematic_add_steam_id_input_evidence_is_exact",
+        "test_schematic_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_schematic_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08SchematicAddSteamIdProof"
+    },
+    "source_schematic_add_steam_id_state_result.overwritten": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_add_steam_id_state",
+      "godot_symbol": "source_schematic_add_steam_id_state_result.overwritten",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.addSteamID(String)",
+      "java_expr": "        tags.put(\"steamid\", id);",
+      "rule": "Whether a steamid entry already existed.",
+      "tests": [
+        "test_c08_schematic_add_steam_id_registration",
+        "test_all_c08_schematic_add_steam_id_input_evidence_is_exact",
+        "test_schematic_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_schematic_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08SchematicAddSteamIdProof"
+    },
+    "source_schematic_add_steam_id_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_add_steam_id_state",
+      "godot_symbol": "source_schematic_add_steam_id_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.addSteamID(String)",
+      "java_expr": "        save();",
+      "rule": "Put then saveChanges descriptor ops in Java order.",
+      "tests": [
+        "test_c08_schematic_add_steam_id_registration",
+        "test_all_c08_schematic_add_steam_id_input_evidence_is_exact",
+        "test_schematic_add_steam_id_state",
+        "test_reference_graph_and_actual_c08_schematic_add_steam_id"
+      ],
+      "runtime_proof": "/root/C08SchematicAddSteamIdProof"
+    },
+    "source_schematic_remove_steam_id_state_input.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_remove_steam_id_state",
+      "godot_symbol": "source_schematic_remove_steam_id_state_input.tags",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.removeSteamID()",
+      "java_expr": "        tags.remove(\"steamid\");",
+      "rule": "The schematic tags StringMap as a Dictionary.",
+      "tests": [
+        "test_c08_schematic_remove_steam_id_registration",
+        "test_all_c08_schematic_remove_steam_id_input_evidence_is_exact",
+        "test_schematic_remove_steam_id_state",
+        "test_reference_graph_and_actual_c08_schematic_remove_steam_id"
+      ],
+      "runtime_proof": "/root/C08SchematicRemoveSteamIdProof"
+    },
+    "source_schematic_remove_steam_id_state_input.schematic": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_remove_steam_id_state",
+      "godot_symbol": "source_schematic_remove_steam_id_state_input.schematic",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.removeSteamID()",
+      "java_expr": "        save();",
+      "rule": "The schematic descriptor passed by identity to saveChanges.",
+      "tests": [
+        "test_c08_schematic_remove_steam_id_registration",
+        "test_all_c08_schematic_remove_steam_id_input_evidence_is_exact",
+        "test_schematic_remove_steam_id_state",
+        "test_reference_graph_and_actual_c08_schematic_remove_steam_id"
+      ],
+      "runtime_proof": "/root/C08SchematicRemoveSteamIdProof"
+    },
+    "source_schematic_remove_steam_id_state_result.tags": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_remove_steam_id_state",
+      "godot_symbol": "source_schematic_remove_steam_id_state_result.tags",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.removeSteamID()",
+      "java_expr": "        tags.remove(\"steamid\");",
+      "rule": "Tags after the remove.",
+      "tests": [
+        "test_c08_schematic_remove_steam_id_registration",
+        "test_all_c08_schematic_remove_steam_id_input_evidence_is_exact",
+        "test_schematic_remove_steam_id_state",
+        "test_reference_graph_and_actual_c08_schematic_remove_steam_id"
+      ],
+      "runtime_proof": "/root/C08SchematicRemoveSteamIdProof"
+    },
+    "source_schematic_remove_steam_id_state_result.removed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_remove_steam_id_state",
+      "godot_symbol": "source_schematic_remove_steam_id_state_result.removed",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.removeSteamID()",
+      "java_expr": "        tags.remove(\"steamid\");",
+      "rule": "Whether a steamid entry existed.",
+      "tests": [
+        "test_c08_schematic_remove_steam_id_registration",
+        "test_all_c08_schematic_remove_steam_id_input_evidence_is_exact",
+        "test_schematic_remove_steam_id_state",
+        "test_reference_graph_and_actual_c08_schematic_remove_steam_id"
+      ],
+      "runtime_proof": "/root/C08SchematicRemoveSteamIdProof"
+    },
+    "source_schematic_remove_steam_id_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_remove_steam_id_state",
+      "godot_symbol": "source_schematic_remove_steam_id_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.removeSteamID()",
+      "java_expr": "        save();",
+      "rule": "Remove then saveChanges descriptor ops in Java order.",
+      "tests": [
+        "test_c08_schematic_remove_steam_id_registration",
+        "test_all_c08_schematic_remove_steam_id_input_evidence_is_exact",
+        "test_schematic_remove_steam_id_state",
+        "test_reference_graph_and_actual_c08_schematic_remove_steam_id"
+      ],
+      "runtime_proof": "/root/C08SchematicRemoveSteamIdProof"
+    },
+    "source_schematic_steam_title_state_input.name_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_steam_title_state",
+      "godot_symbol": "source_schematic_steam_title_state_input.name_value",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.steamTitle()",
+      "java_expr": "        return name();",
+      "rule": "The precomputed name() callee result.",
+      "tests": [
+        "test_c08_schematic_steam_title_registration",
+        "test_all_c08_schematic_steam_title_input_evidence_is_exact",
+        "test_schematic_steam_title_state",
+        "test_reference_graph_and_actual_c08_schematic_steam_title"
+      ],
+      "runtime_proof": "/root/C08SchematicSteamTitleProof"
+    },
+    "source_schematic_steam_title_state_result.steam_title": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_steam_title_state",
+      "godot_symbol": "source_schematic_steam_title_state_result.steam_title",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.steamTitle()",
+      "java_expr": "        return name();",
+      "rule": "The name() result verbatim.",
+      "tests": [
+        "test_c08_schematic_steam_title_registration",
+        "test_all_c08_schematic_steam_title_input_evidence_is_exact",
+        "test_schematic_steam_title_state",
+        "test_reference_graph_and_actual_c08_schematic_steam_title"
+      ],
+      "runtime_proof": "/root/C08SchematicSteamTitleProof"
+    },
+    "source_schematic_steam_title_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_steam_title_state",
+      "godot_symbol": "source_schematic_steam_title_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.steamTitle()",
+      "java_expr": "        return name();",
+      "rule": "The name delegate descriptor op.",
+      "tests": [
+        "test_c08_schematic_steam_title_registration",
+        "test_all_c08_schematic_steam_title_input_evidence_is_exact",
+        "test_schematic_steam_title_state",
+        "test_reference_graph_and_actual_c08_schematic_steam_title"
+      ],
+      "runtime_proof": "/root/C08SchematicSteamTitleProof"
+    },
+    "source_schematic_steam_description_state_input.description_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_steam_description_state",
+      "godot_symbol": "source_schematic_steam_description_state_input.description_value",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.steamDescription()",
+      "java_expr": "        return description();",
+      "rule": "The precomputed description() callee result.",
+      "tests": [
+        "test_c08_schematic_steam_description_registration",
+        "test_all_c08_schematic_steam_description_input_evidence_is_exact",
+        "test_schematic_steam_description_state",
+        "test_reference_graph_and_actual_c08_schematic_steam_description"
+      ],
+      "runtime_proof": "/root/C08SchematicSteamDescriptionProof"
+    },
+    "source_schematic_steam_description_state_result.steam_description": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_steam_description_state",
+      "godot_symbol": "source_schematic_steam_description_state_result.steam_description",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.steamDescription()",
+      "java_expr": "        return description();",
+      "rule": "The description() result verbatim.",
+      "tests": [
+        "test_c08_schematic_steam_description_registration",
+        "test_all_c08_schematic_steam_description_input_evidence_is_exact",
+        "test_schematic_steam_description_state",
+        "test_reference_graph_and_actual_c08_schematic_steam_description"
+      ],
+      "runtime_proof": "/root/C08SchematicSteamDescriptionProof"
+    },
+    "source_schematic_steam_description_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSchematicState.source_schematic_steam_description_state",
+      "godot_symbol": "source_schematic_steam_description_state_result.ops",
+      "java_source": "core/src/mindustry/game/Schematic.java",
+      "java_method": "Schematic.steamDescription()",
+      "java_expr": "        return description();",
+      "rule": "The description delegate descriptor op.",
+      "tests": [
+        "test_c08_schematic_steam_description_registration",
+        "test_all_c08_schematic_steam_description_input_evidence_is_exact",
+        "test_schematic_steam_description_state",
+        "test_reference_graph_and_actual_c08_schematic_steam_description"
+      ],
+      "runtime_proof": "/root/C08SchematicSteamDescriptionProof"
+    },
+    "source_team_to_string_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_to_string_state",
+      "godot_symbol": "source_team_to_string_state_input.name",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.toString()",
+      "java_expr": "        return name;",
+      "rule": "The team name field.",
+      "tests": [
+        "test_c08_team_to_string_registration",
+        "test_all_c08_team_to_string_input_evidence_is_exact",
+        "test_team_to_string_state",
+        "test_reference_graph_and_actual_c08_team_to_string"
+      ],
+      "runtime_proof": "/root/C08TeamToStringProof"
+    },
+    "source_team_to_string_state_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_to_string_state",
+      "godot_symbol": "source_team_to_string_state_result.to_string",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.toString()",
+      "java_expr": "        return name;",
+      "rule": "The name field verbatim.",
+      "tests": [
+        "test_c08_team_to_string_registration",
+        "test_all_c08_team_to_string_input_evidence_is_exact",
+        "test_team_to_string_state",
+        "test_reference_graph_and_actual_c08_team_to_string"
+      ],
+      "runtime_proof": "/root/C08TeamToStringProof"
+    },
+    "source_team_is_ai_state_input.waves": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_is_ai_state",
+      "godot_symbol": "source_team_is_ai_state_input.waves",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.isAI()",
+      "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+      "rule": "state.rules.waves.",
+      "tests": [
+        "test_c08_team_is_ai_registration",
+        "test_all_c08_team_is_ai_input_evidence_is_exact",
+        "test_team_is_ai_state",
+        "test_reference_graph_and_actual_c08_team_is_ai"
+      ],
+      "runtime_proof": "/root/C08TeamIsAiProof"
+    },
+    "source_team_is_ai_state_input.attack_mode": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_is_ai_state",
+      "godot_symbol": "source_team_is_ai_state_input.attack_mode",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.isAI()",
+      "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+      "rule": "state.rules.attackMode.",
+      "tests": [
+        "test_c08_team_is_ai_registration",
+        "test_all_c08_team_is_ai_input_evidence_is_exact",
+        "test_team_is_ai_state",
+        "test_reference_graph_and_actual_c08_team_is_ai"
+      ],
+      "runtime_proof": "/root/C08TeamIsAiProof"
+    },
+    "source_team_is_ai_state_input.is_campaign": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_is_ai_state",
+      "godot_symbol": "source_team_is_ai_state_input.is_campaign",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.isAI()",
+      "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+      "rule": "state.isCampaign() callee result.",
+      "tests": [
+        "test_c08_team_is_ai_registration",
+        "test_all_c08_team_is_ai_input_evidence_is_exact",
+        "test_team_is_ai_state",
+        "test_reference_graph_and_actual_c08_team_is_ai"
+      ],
+      "runtime_proof": "/root/C08TeamIsAiProof"
+    },
+    "source_team_is_ai_state_input.is_default_team": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_is_ai_state",
+      "godot_symbol": "source_team_is_ai_state_input.is_default_team",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.isAI()",
+      "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+      "rule": "Whether this is state.rules.defaultTeam.",
+      "tests": [
+        "test_c08_team_is_ai_registration",
+        "test_all_c08_team_is_ai_input_evidence_is_exact",
+        "test_team_is_ai_state",
+        "test_reference_graph_and_actual_c08_team_is_ai"
+      ],
+      "runtime_proof": "/root/C08TeamIsAiProof"
+    },
+    "source_team_is_ai_state_input.pvp": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_is_ai_state",
+      "godot_symbol": "source_team_is_ai_state_input.pvp",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.isAI()",
+      "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+      "rule": "state.rules.pvp.",
+      "tests": [
+        "test_c08_team_is_ai_registration",
+        "test_all_c08_team_is_ai_input_evidence_is_exact",
+        "test_team_is_ai_state",
+        "test_reference_graph_and_actual_c08_team_is_ai"
+      ],
+      "runtime_proof": "/root/C08TeamIsAiProof"
+    },
+    "source_team_is_ai_state_result.is_ai": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_is_ai_state",
+      "godot_symbol": "source_team_is_ai_state_result.is_ai",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.isAI()",
+      "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+      "rule": "The full Java predicate.",
+      "tests": [
+        "test_c08_team_is_ai_registration",
+        "test_all_c08_team_is_ai_input_evidence_is_exact",
+        "test_team_is_ai_state",
+        "test_reference_graph_and_actual_c08_team_is_ai"
+      ],
+      "runtime_proof": "/root/C08TeamIsAiProof"
+    },
+    "source_team_is_ai_state_result.attack_mode_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_is_ai_state",
+      "godot_symbol": "source_team_is_ai_state_result.attack_mode_evaluated",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.isAI()",
+      "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+      "rule": "Short-circuit: attackMode read only when waves is false.",
+      "tests": [
+        "test_c08_team_is_ai_registration",
+        "test_all_c08_team_is_ai_input_evidence_is_exact",
+        "test_team_is_ai_state",
+        "test_reference_graph_and_actual_c08_team_is_ai"
+      ],
+      "runtime_proof": "/root/C08TeamIsAiProof"
+    },
+    "source_team_is_ai_state_result.is_campaign_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_is_ai_state",
+      "godot_symbol": "source_team_is_ai_state_result.is_campaign_evaluated",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.isAI()",
+      "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+      "rule": "Short-circuit: isCampaign read only when waves and attackMode are false.",
+      "tests": [
+        "test_c08_team_is_ai_registration",
+        "test_all_c08_team_is_ai_input_evidence_is_exact",
+        "test_team_is_ai_state",
+        "test_reference_graph_and_actual_c08_team_is_ai"
+      ],
+      "runtime_proof": "/root/C08TeamIsAiProof"
+    },
+    "source_team_is_ai_state_result.default_team_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_is_ai_state",
+      "godot_symbol": "source_team_is_ai_state_result.default_team_checked",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.isAI()",
+      "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+      "rule": "Default-team leg reached only when a mode leg is true.",
+      "tests": [
+        "test_c08_team_is_ai_registration",
+        "test_all_c08_team_is_ai_input_evidence_is_exact",
+        "test_team_is_ai_state",
+        "test_reference_graph_and_actual_c08_team_is_ai"
+      ],
+      "runtime_proof": "/root/C08TeamIsAiProof"
+    },
+    "source_team_is_ai_state_result.pvp_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_is_ai_state",
+      "godot_symbol": "source_team_is_ai_state_result.pvp_checked",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.isAI()",
+      "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+      "rule": "PvP leg reached only for a non-default team in a mode.",
+      "tests": [
+        "test_c08_team_is_ai_registration",
+        "test_all_c08_team_is_ai_input_evidence_is_exact",
+        "test_team_is_ai_state",
+        "test_reference_graph_and_actual_c08_team_is_ai"
+      ],
+      "runtime_proof": "/root/C08TeamIsAiProof"
+    },
+    "source_team_sense_object_state_input.sensor": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_sense_object_state",
+      "godot_symbol": "source_team_sense_object_state_input.sensor",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.senseObject(LAccess)",
+      "java_expr": "    public Object senseObject(LAccess sensor){",
+      "rule": "Sensor enum name; only name is handled.",
+      "tests": [
+        "test_c08_team_sense_object_registration",
+        "test_all_c08_team_sense_object_input_evidence_is_exact",
+        "test_team_sense_object_state",
+        "test_reference_graph_and_actual_c08_team_sense_object"
+      ],
+      "runtime_proof": "/root/C08TeamSenseObjectProof"
+    },
+    "source_team_sense_object_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_sense_object_state",
+      "godot_symbol": "source_team_sense_object_state_input.name",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.senseObject(LAccess)",
+      "java_expr": "        if(sensor == LAccess.name) return name;",
+      "rule": "The team name field.",
+      "tests": [
+        "test_c08_team_sense_object_registration",
+        "test_all_c08_team_sense_object_input_evidence_is_exact",
+        "test_team_sense_object_state",
+        "test_reference_graph_and_actual_c08_team_sense_object"
+      ],
+      "runtime_proof": "/root/C08TeamSenseObjectProof"
+    },
+    "source_team_sense_object_state_input.no_sensed": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_sense_object_state",
+      "godot_symbol": "source_team_sense_object_state_input.no_sensed",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.senseObject(LAccess)",
+      "java_expr": "        return Senseable.noSensed;",
+      "rule": "The Senseable.noSensed sentinel.",
+      "tests": [
+        "test_c08_team_sense_object_registration",
+        "test_all_c08_team_sense_object_input_evidence_is_exact",
+        "test_team_sense_object_state",
+        "test_reference_graph_and_actual_c08_team_sense_object"
+      ],
+      "runtime_proof": "/root/C08TeamSenseObjectProof"
+    },
+    "source_team_sense_object_state_result.sense_object": {
+      "status": "source-backed",
+      "godot_owner": "SourceTeamsRuntimeState.source_team_sense_object_state",
+      "godot_symbol": "source_team_sense_object_state_result.sense_object",
+      "java_source": "core/src/mindustry/game/Team.java",
+      "java_method": "Team.senseObject(LAccess)",
+      "java_expr": "        if(sensor == LAccess.name) return name;",
+      "rule": "name for the name sensor, the no_sensed sentinel otherwise.",
+      "tests": [
+        "test_c08_team_sense_object_registration",
+        "test_all_c08_team_sense_object_input_evidence_is_exact",
+        "test_team_sense_object_state",
+        "test_reference_graph_and_actual_c08_team_sense_object"
+      ],
+      "runtime_proof": "/root/C08TeamSenseObjectProof"
     }
   },
   "version": 1

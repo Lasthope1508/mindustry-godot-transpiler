@@ -27,6 +27,17 @@ class_name SourceSchematicState
 # order.)
 
 
+# Schematic.powerProduction() (Schematic.java:33-35, N2865):
+# Frame: precomputed per-tile displayed power production
+# (0.0 where the block is not a PowerGenerator); GD sums.
+# Twin-register owner N922 (decl/body evidence), not re-claimed.
+static func source_schematic_power_production_state(productions: Array) -> Dictionary:
+	var total := 0.0
+	for production in productions:
+		total += float(production)
+	return {"power_production": total}
+
+
 # Schematic.powerConsumption() (Schematic.java:37-39):
 #     public float powerConsumption(){
 #         return tiles.sumf(s -> s.block.consPower != null ? s.block.consPower.usage : 0f);
@@ -109,6 +120,44 @@ static func source_schematic_description_state(tags: Dictionary) -> Dictionary:
 # After description (67), before steamTag (103).
 static func source_schematic_save_state(schematic: Variant) -> Dictionary:
 	return {"delegate": "save_changes", "schematic": schematic}
+
+
+# Schematic.getSteamID() (Schematic.java:76-78, N2865):
+# tags.get("steamid"), null when absent. Twin owner N2590.
+static func source_schematic_get_steam_id_state(tags: Dictionary) -> Dictionary:
+	return {"steam_id": tags.get("steamid")}
+
+
+# Schematic.addSteamID(String) (Schematic.java:81-84, N2865):
+# tags.put("steamid", id) then save() (saveChanges delegate).
+# Twin owner N2730. Tags duplicated, original unchanged.
+static func source_schematic_add_steam_id_state(tags: Dictionary, steam_id: Variant, schematic: Variant) -> Dictionary:
+	var new_tags: Dictionary = tags.duplicate()
+	var overwritten: bool = tags.has("steamid")
+	new_tags["steamid"] = steam_id
+	return {"tags": new_tags, "overwritten": overwritten, "ops": [["put", "steamid", steam_id], ["save_changes", schematic]]}
+
+
+# Schematic.removeSteamID() (Schematic.java:87-90, N2865):
+# tags.remove("steamid") then save() even when absent.
+# Twin owner N2730.
+static func source_schematic_remove_steam_id_state(tags: Dictionary, schematic: Variant) -> Dictionary:
+	var new_tags: Dictionary = tags.duplicate()
+	var removed: bool = tags.has("steamid")
+	new_tags.erase("steamid")
+	return {"tags": new_tags, "removed": removed, "ops": [["remove", "steamid"], ["save_changes", schematic]]}
+
+
+# Schematic.steamTitle() (Schematic.java:93-95, N2865):
+# delegate name() callee result verbatim. Twin owner N2590.
+static func source_schematic_steam_title_state(name_value: Variant) -> Dictionary:
+	return {"steam_title": name_value, "ops": [["name"]]}
+
+
+# Schematic.steamDescription() (Schematic.java:98-100, N2865):
+# delegate description() callee result verbatim. Twin owner N2590.
+static func source_schematic_steam_description_state(description_value: Variant) -> Dictionary:
+	return {"steam_description": description_value, "ops": [["description"]]}
 
 
 # Schematic.steamTag() (Schematic.java:103-105):

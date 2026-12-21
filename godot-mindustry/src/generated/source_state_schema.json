@@ -398288,6 +398288,596 @@
       },
       "runtime_proof": "/root/C08StatusEffectTransProof",
       "rule": "Source-backed StatusEffect.trans(StatusEffect,TransitionHandler) state."
+    },
+    "source_team_sense_state_input": {
+      "status": "active",
+      "owner": "SourceTeamsRuntimeState.source_team_sense_state",
+      "source_slice": "N2865",
+      "keys": {
+        "sensor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "    public double sense(LAccess sensor){",
+          "rule": "Sensor enum name.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_sense_state"
+          ]
+        },
+        "team_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "            case id -> id;",
+          "rule": "The team id field.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_sense_state"
+          ]
+        },
+        "color_double_bits": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "            case color -> color.toDoubleBits();",
+          "rule": "The precomputed color.toDoubleBits() callee result.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_sense_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TeamSenseProof",
+      "rule": "Source-backed Team.sense(LAccess) state."
+    },
+    "source_team_sense_state_result": {
+      "status": "active",
+      "owner": "SourceTeamsRuntimeState.source_team_sense_state",
+      "source_slice": "N2865",
+      "keys": {
+        "sense": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        return switch(sensor){",
+          "rule": "id for the id sensor, color bits for color, NaN otherwise.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_sense_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TeamSenseProof",
+      "rule": "Source-backed Team.sense(LAccess) state."
+    },
+    "source_schematic_power_production_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_power_production_state",
+      "source_slice": "N2865",
+      "keys": {
+        "productions": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return tiles.sumf(s -> s.block instanceof PowerGenerator p ? p.getDisplayedPowerProduction() : 0f);",
+          "rule": "Per-tile displayed power production, 0.0 where the block is not a PowerGenerator.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_power_production_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicPowerProductionProof",
+      "rule": "Source-backed Schematic.powerProduction() state."
+    },
+    "source_schematic_power_production_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_power_production_state",
+      "source_slice": "N2865",
+      "keys": {
+        "power_production": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return tiles.sumf(s -> s.block instanceof PowerGenerator p ? p.getDisplayedPowerProduction() : 0f);",
+          "rule": "Sum of the per-tile displayed productions.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_power_production_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicPowerProductionProof",
+      "rule": "Source-backed Schematic.powerProduction() state."
+    },
+    "source_schematic_get_steam_id_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_get_steam_id_state",
+      "source_slice": "N2865",
+      "keys": {
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return tags.get(\"steamid\");",
+          "rule": "The schematic tags StringMap as a Dictionary.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_get_steam_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicGetSteamIdProof",
+      "rule": "Source-backed Schematic.getSteamID() state."
+    },
+    "source_schematic_get_steam_id_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_get_steam_id_state",
+      "source_slice": "N2865",
+      "keys": {
+        "steam_id": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return tags.get(\"steamid\");",
+          "rule": "The steamid tag value, null when absent.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_get_steam_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicGetSteamIdProof",
+      "rule": "Source-backed Schematic.getSteamID() state."
+    },
+    "source_schematic_add_steam_id_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_add_steam_id_state",
+      "source_slice": "N2865",
+      "keys": {
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        tags.put(\"steamid\", id);",
+          "rule": "The schematic tags StringMap as a Dictionary.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_add_steam_id_state"
+          ]
+        },
+        "steam_id": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        tags.put(\"steamid\", id);",
+          "rule": "The id argument stored under steamid.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_add_steam_id_state"
+          ]
+        },
+        "schematic": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        save();",
+          "rule": "The schematic descriptor passed by identity to saveChanges.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_add_steam_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicAddSteamIdProof",
+      "rule": "Source-backed Schematic.addSteamID(String) state."
+    },
+    "source_schematic_add_steam_id_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_add_steam_id_state",
+      "source_slice": "N2865",
+      "keys": {
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        tags.put(\"steamid\", id);",
+          "rule": "Tags after the put.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_add_steam_id_state"
+          ]
+        },
+        "overwritten": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        tags.put(\"steamid\", id);",
+          "rule": "Whether a steamid entry already existed.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_add_steam_id_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        save();",
+          "rule": "Put then saveChanges descriptor ops in Java order.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_add_steam_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicAddSteamIdProof",
+      "rule": "Source-backed Schematic.addSteamID(String) state."
+    },
+    "source_schematic_remove_steam_id_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_remove_steam_id_state",
+      "source_slice": "N2865",
+      "keys": {
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        tags.remove(\"steamid\");",
+          "rule": "The schematic tags StringMap as a Dictionary.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_remove_steam_id_state"
+          ]
+        },
+        "schematic": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        save();",
+          "rule": "The schematic descriptor passed by identity to saveChanges.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_remove_steam_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicRemoveSteamIdProof",
+      "rule": "Source-backed Schematic.removeSteamID() state."
+    },
+    "source_schematic_remove_steam_id_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_remove_steam_id_state",
+      "source_slice": "N2865",
+      "keys": {
+        "tags": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        tags.remove(\"steamid\");",
+          "rule": "Tags after the remove.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_remove_steam_id_state"
+          ]
+        },
+        "removed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        tags.remove(\"steamid\");",
+          "rule": "Whether a steamid entry existed.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_remove_steam_id_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        save();",
+          "rule": "Remove then saveChanges descriptor ops in Java order.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_remove_steam_id_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicRemoveSteamIdProof",
+      "rule": "Source-backed Schematic.removeSteamID() state."
+    },
+    "source_schematic_steam_title_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_steam_title_state",
+      "source_slice": "N2865",
+      "keys": {
+        "name_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return name();",
+          "rule": "The precomputed name() callee result.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_steam_title_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicSteamTitleProof",
+      "rule": "Source-backed Schematic.steamTitle() state."
+    },
+    "source_schematic_steam_title_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_steam_title_state",
+      "source_slice": "N2865",
+      "keys": {
+        "steam_title": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return name();",
+          "rule": "The name() result verbatim.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_steam_title_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return name();",
+          "rule": "The name delegate descriptor op.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_steam_title_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicSteamTitleProof",
+      "rule": "Source-backed Schematic.steamTitle() state."
+    },
+    "source_schematic_steam_description_state_input": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_steam_description_state",
+      "source_slice": "N2865",
+      "keys": {
+        "description_value": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return description();",
+          "rule": "The precomputed description() callee result.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_steam_description_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicSteamDescriptionProof",
+      "rule": "Source-backed Schematic.steamDescription() state."
+    },
+    "source_schematic_steam_description_state_result": {
+      "status": "active",
+      "owner": "SourceSchematicState.source_schematic_steam_description_state",
+      "source_slice": "N2865",
+      "keys": {
+        "steam_description": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return description();",
+          "rule": "The description() result verbatim.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_steam_description_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Schematic.java",
+          "java_expr": "        return description();",
+          "rule": "The description delegate descriptor op.",
+          "used_by": [
+            "SourceSchematicState.source_schematic_steam_description_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08SchematicSteamDescriptionProof",
+      "rule": "Source-backed Schematic.steamDescription() state."
+    },
+    "source_team_to_string_state_input": {
+      "status": "active",
+      "owner": "SourceTeamsRuntimeState.source_team_to_string_state",
+      "source_slice": "N2865",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        return name;",
+          "rule": "The team name field.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TeamToStringProof",
+      "rule": "Source-backed Team.toString() state."
+    },
+    "source_team_to_string_state_result": {
+      "status": "active",
+      "owner": "SourceTeamsRuntimeState.source_team_to_string_state",
+      "source_slice": "N2865",
+      "keys": {
+        "to_string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        return name;",
+          "rule": "The name field verbatim.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TeamToStringProof",
+      "rule": "Source-backed Team.toString() state."
+    },
+    "source_team_is_ai_state_input": {
+      "status": "active",
+      "owner": "SourceTeamsRuntimeState.source_team_is_ai_state",
+      "source_slice": "N2865",
+      "keys": {
+        "waves": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+          "rule": "state.rules.waves.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_is_ai_state"
+          ]
+        },
+        "attack_mode": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+          "rule": "state.rules.attackMode.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_is_ai_state"
+          ]
+        },
+        "is_campaign": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+          "rule": "state.isCampaign() callee result.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_is_ai_state"
+          ]
+        },
+        "is_default_team": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+          "rule": "Whether this is state.rules.defaultTeam.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_is_ai_state"
+          ]
+        },
+        "pvp": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+          "rule": "state.rules.pvp.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_is_ai_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TeamIsAiProof",
+      "rule": "Source-backed Team.isAI() state."
+    },
+    "source_team_is_ai_state_result": {
+      "status": "active",
+      "owner": "SourceTeamsRuntimeState.source_team_is_ai_state",
+      "source_slice": "N2865",
+      "keys": {
+        "is_ai": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+          "rule": "The full Java predicate.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_is_ai_state"
+          ]
+        },
+        "attack_mode_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+          "rule": "Short-circuit: attackMode read only when waves is false.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_is_ai_state"
+          ]
+        },
+        "is_campaign_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+          "rule": "Short-circuit: isCampaign read only when waves and attackMode are false.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_is_ai_state"
+          ]
+        },
+        "default_team_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+          "rule": "Default-team leg reached only when a mode leg is true.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_is_ai_state"
+          ]
+        },
+        "pvp_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        return (state.rules.waves || state.rules.attackMode || state.isCampaign()) && this != state.rules.defaultTeam && !state.rules.pvp;",
+          "rule": "PvP leg reached only for a non-default team in a mode.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_is_ai_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TeamIsAiProof",
+      "rule": "Source-backed Team.isAI() state."
+    },
+    "source_team_sense_object_state_input": {
+      "status": "active",
+      "owner": "SourceTeamsRuntimeState.source_team_sense_object_state",
+      "source_slice": "N2865",
+      "keys": {
+        "sensor": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "    public Object senseObject(LAccess sensor){",
+          "rule": "Sensor enum name; only name is handled.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_sense_object_state"
+          ]
+        },
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        if(sensor == LAccess.name) return name;",
+          "rule": "The team name field.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_sense_object_state"
+          ]
+        },
+        "no_sensed": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        return Senseable.noSensed;",
+          "rule": "The Senseable.noSensed sentinel.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_sense_object_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TeamSenseObjectProof",
+      "rule": "Source-backed Team.senseObject(LAccess) state."
+    },
+    "source_team_sense_object_state_result": {
+      "status": "active",
+      "owner": "SourceTeamsRuntimeState.source_team_sense_object_state",
+      "source_slice": "N2865",
+      "keys": {
+        "sense_object": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Team.java",
+          "java_expr": "        if(sensor == LAccess.name) return name;",
+          "rule": "name for the name sensor, the no_sensed sentinel otherwise.",
+          "used_by": [
+            "SourceTeamsRuntimeState.source_team_sense_object_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08TeamSenseObjectProof",
+      "rule": "Source-backed Team.senseObject(LAccess) state."
     }
   },
   "version": 1

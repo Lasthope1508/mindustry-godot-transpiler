@@ -681,6 +681,15 @@ static func source_team_rules_lookup_state(team_id: int, values: Array, team: Va
 	return {"team_rule": created_rule, "created": true, "values": values, "error": null}
 
 
+static func source_team_is_ai_state(waves: bool, attack_mode: bool, is_campaign: bool, is_default_team: bool, pvp: bool) -> Dictionary:
+	# Team.isAI (Team.java:112-114, N2865, twin-register
+	# owner N2124): (waves || attackMode || isCampaign())
+	# && this != defaultTeam && !pvp, short-circuit order
+	# pinned by the evaluated flags.
+	var mode: bool = waves or attack_mode or is_campaign
+	return {"is_ai": mode and not is_default_team and not pvp, "attack_mode_evaluated": not waves, "is_campaign_evaluated": not waves and not attack_mode, "default_team_checked": mode, "pvp_checked": mode and not is_default_team}
+
+
 static func source_team_localized_state(name: String, bundle_value: Variant) -> Dictionary:
 	# Team.localized (Team.java:135-137):
 	# `public String localized(){`
@@ -864,6 +873,32 @@ static func source_team_compare_to_state(team_id: int, other_team_id: int) -> Di
 	# no all_teams array.
 	var comparison: int = -1 if team_id < other_team_id else (1 if team_id > other_team_id else 0)
 	return {"comparison": comparison}
+
+
+static func source_team_to_string_state(name: Variant) -> Dictionary:
+	# Team.toString (Team.java:165-167, N2865, twin-register
+	# owner N1784): return name verbatim.
+	return {"to_string": name}
+
+
+static func source_team_sense_state(sensor: String, team_id: int, color_double_bits: float) -> Dictionary:
+	# Team.sense (Team.java:170-176, N2865, twin-register
+	# owner N1363): switch id -> id, color ->
+	# color.toDoubleBits() (precomputed), default NaN.
+	if sensor == "id":
+		return {"sense": float(team_id)}
+	if sensor == "color":
+		return {"sense": color_double_bits}
+	return {"sense": NAN}
+
+
+static func source_team_sense_object_state(sensor: String, name: Variant, no_sensed: Variant) -> Dictionary:
+	# Team.senseObject (Team.java:179-182, N2865,
+	# twin-register owner N1365): name sensor returns
+	# name, every other sensor the noSensed sentinel.
+	if sensor == "name":
+		return {"sense_object": name}
+	return {"sense_object": no_sensed}
 
 
 static func source_team_state(teams_state: Dictionary, team_id: int, is_ai: bool, rts_ai: bool) -> Dictionary:
