@@ -156508,6 +156508,77 @@
       ],
       "runtime_proof": "/root/C08DataManagerRegenerateContentSpritesProof",
       "rule": "Source-backed DataManager.regenerateContentSprites(boolean) state from DataManager.java."
+    },
+    "SourceSaveIOState.source_legacy_save_version_read_map_state": {
+      "status": "active",
+      "source_slice": "N2859",
+      "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+      "source_method": "LegacySaveVersion.readMap(DataInput,WorldContext)",
+      "params": [
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_legacy_save_version_read_map_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_legacy_save_version_read_map_state_input.height"
+        },
+        {
+          "name": "generating",
+          "type": "bool",
+          "schema": "source_legacy_save_version_read_map_state_input.generating"
+        },
+        {
+          "name": "air_id",
+          "type": "int",
+          "schema": "source_legacy_save_version_read_map_state_input.air_id"
+        },
+        {
+          "name": "stone_id",
+          "type": "int",
+          "schema": "source_legacy_save_version_read_map_state_input.stone_id"
+        },
+        {
+          "name": "floor_runs",
+          "type": "Array",
+          "schema": "source_legacy_save_version_read_map_state_input.floor_runs"
+        },
+        {
+          "name": "block_entries",
+          "type": "Array",
+          "schema": "source_legacy_save_version_read_map_state_input.block_entries"
+        },
+        {
+          "name": "throws_at",
+          "type": "String",
+          "schema": "source_legacy_save_version_read_map_state_input.throws_at"
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "schema": "source_legacy_save_version_read_map_state_input.error"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "creates",
+        "set_blocks",
+        "begun",
+        "ended",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_legacy_save_version_read_map_registration",
+        "test_all_c08_legacy_save_version_read_map_input_evidence_is_exact",
+        "test_legacy_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_legacy_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08LegacySaveVersionReadMapProof",
+      "rule": "Source-backed LegacySaveVersion.readMap(DataInput,WorldContext) state from LegacySaveVersion.java."
     }
   },
   "policy": {

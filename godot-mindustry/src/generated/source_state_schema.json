@@ -394104,6 +394104,184 @@
       },
       "runtime_proof": "/root/C08DataManagerRegenerateContentSpritesProof",
       "rule": "Source-backed DataManager.regenerateContentSprites(boolean) state from DataManager.java."
+    },
+    "source_legacy_save_version_read_map_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_legacy_save_version_read_map_state",
+      "source_slice": "N2859",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+          "java_expr": "            context.resize(width, height);",
+          "rule": "stream.readUnsignedShort() width, narrowed to unsigned short; resize and tile index math use it.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_save_version_read_map_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+          "java_expr": "            context.resize(width, height);",
+          "rule": "stream.readUnsignedShort() height, narrowed to unsigned short.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_save_version_read_map_state"
+          ]
+        },
+        "generating": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+          "java_expr": "            context.resize(width, height);",
+          "rule": "context.isGenerating(); begin/end only run when false, begin throw skips the finally end.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_save_version_read_map_state"
+          ]
+        },
+        "air_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+          "java_expr": "                if(content.block(floorid) == Blocks.air) floorid = Blocks.stone.id;",
+          "rule": "Blocks.air id; air floor becomes stone, null block becomes air, air consecutives do not setBlock.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_save_version_read_map_state"
+          ]
+        },
+        "stone_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+          "java_expr": "                if(content.block(floorid) == Blocks.air) floorid = Blocks.stone.id;",
+          "rule": "Blocks.stone.id substituted for an air floor id.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_save_version_read_map_state"
+          ]
+        },
+        "floor_runs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+          "java_expr": "                context.create(x, y, floorid, oreid, (short)0);",
+          "rule": "Per floor-loop iteration {floor_id, ore_id, consecutives}: short floor/ore reads plus unsigned byte consecutives, create run in index order.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_save_version_read_map_state"
+          ]
+        },
+        "block_entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+          "java_expr": "                boolean occupied = tile.build != null && !tile.isCenter() && (tile.build.block == block || block == Blocks.air);",
+          "rule": "Per block-loop iteration {block_id, block_is_null, block_name, build_present, is_center, build_block_id, build_present_after_set, has_building, version, health, packed_rot, team_byte, items_present, power_present, liquids_present, consecutives}.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_save_version_read_map_state"
+          ]
+        },
+        "throws_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+          "java_expr": "                        throw new IOException(\"Failed to read tile entity of block: \" + block, e);",
+          "rule": "Descriptor throw point: begin, resize, or build_read_<i> (chunk throw wrapped in IOException).",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_save_version_read_map_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+          "java_expr": "                        throw new IOException(\"Failed to read tile entity of block: \" + block, e);",
+          "rule": "Error text for begin/resize throws; chunk throws build the Failed to read tile entity message.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_save_version_read_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LegacySaveVersionReadMapProof",
+      "rule": "Source-backed LegacySaveVersion.readMap(DataInput,WorldContext) state from LegacySaveVersion.java."
+    },
+    "source_legacy_save_version_read_map_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_legacy_save_version_read_map_state",
+      "source_slice": "N2859",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+          "java_expr": "                    context.onReadBuilding();",
+          "rule": "Stream reads, context, tile and build legs in Java evaluation order, occupied short-circuit flags included.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_save_version_read_map_state"
+          ]
+        },
+        "creates": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+          "java_expr": "                    context.create(newx, newy, floorid, oreid, (short)0);",
+          "rule": "Created tiles [x, y, floor_id, ore_id, 0] including consecutive run tiles.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_save_version_read_map_state"
+          ]
+        },
+        "set_blocks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+          "java_expr": "                            context.tile(j).setBlock(block);",
+          "rule": "setBlock legs [index, block_id] for unoccupied tiles and non-air consecutive runs.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_save_version_read_map_state"
+          ]
+        },
+        "begun": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+          "java_expr": "            context.resize(width, height);",
+          "rule": "True when context.begin() ran without throwing (not generating).",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_save_version_read_map_state"
+          ]
+        },
+        "ended": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+          "java_expr": "            context.resize(width, height);",
+          "rule": "True when the finally context.end() ran (not generating and begin did not throw).",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_save_version_read_map_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+          "java_expr": "                        throw new IOException(\"Failed to read tile entity of block: \" + block, e);",
+          "rule": "Empty on completion; wrapped chunk message or descriptor error otherwise.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_save_version_read_map_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+          "java_expr": "                    context.onReadBuilding();",
+          "rule": "True only when both loops and the finally end complete.",
+          "used_by": [
+            "SourceSaveIOState.source_legacy_save_version_read_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08LegacySaveVersionReadMapProof",
+      "rule": "Source-backed LegacySaveVersion.readMap(DataInput,WorldContext) state from LegacySaveVersion.java."
     }
   },
   "version": 1

@@ -352201,6 +352201,262 @@
         "test_reference_graph_and_actual_c08_data_manager_regenerate_content_sprites"
       ],
       "runtime_proof": "/root/C08DataManagerRegenerateContentSpritesProof"
+    },
+    "source_legacy_save_version_read_map_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_save_version_read_map_state",
+      "godot_symbol": "source_legacy_save_version_read_map_state_input.width",
+      "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+      "java_method": "LegacySaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "            context.resize(width, height);",
+      "rule": "stream.readUnsignedShort() width, narrowed to unsigned short; resize and tile index math use it.",
+      "tests": [
+        "test_c08_legacy_save_version_read_map_registration",
+        "test_all_c08_legacy_save_version_read_map_input_evidence_is_exact",
+        "test_legacy_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_legacy_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08LegacySaveVersionReadMapProof"
+    },
+    "source_legacy_save_version_read_map_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_save_version_read_map_state",
+      "godot_symbol": "source_legacy_save_version_read_map_state_input.height",
+      "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+      "java_method": "LegacySaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "            context.resize(width, height);",
+      "rule": "stream.readUnsignedShort() height, narrowed to unsigned short.",
+      "tests": [
+        "test_c08_legacy_save_version_read_map_registration",
+        "test_all_c08_legacy_save_version_read_map_input_evidence_is_exact",
+        "test_legacy_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_legacy_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08LegacySaveVersionReadMapProof"
+    },
+    "source_legacy_save_version_read_map_state_input.generating": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_save_version_read_map_state",
+      "godot_symbol": "source_legacy_save_version_read_map_state_input.generating",
+      "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+      "java_method": "LegacySaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "            context.resize(width, height);",
+      "rule": "context.isGenerating(); begin/end only run when false, begin throw skips the finally end.",
+      "tests": [
+        "test_c08_legacy_save_version_read_map_registration",
+        "test_all_c08_legacy_save_version_read_map_input_evidence_is_exact",
+        "test_legacy_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_legacy_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08LegacySaveVersionReadMapProof"
+    },
+    "source_legacy_save_version_read_map_state_input.air_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_save_version_read_map_state",
+      "godot_symbol": "source_legacy_save_version_read_map_state_input.air_id",
+      "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+      "java_method": "LegacySaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                if(content.block(floorid) == Blocks.air) floorid = Blocks.stone.id;",
+      "rule": "Blocks.air id; air floor becomes stone, null block becomes air, air consecutives do not setBlock.",
+      "tests": [
+        "test_c08_legacy_save_version_read_map_registration",
+        "test_all_c08_legacy_save_version_read_map_input_evidence_is_exact",
+        "test_legacy_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_legacy_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08LegacySaveVersionReadMapProof"
+    },
+    "source_legacy_save_version_read_map_state_input.stone_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_save_version_read_map_state",
+      "godot_symbol": "source_legacy_save_version_read_map_state_input.stone_id",
+      "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+      "java_method": "LegacySaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                if(content.block(floorid) == Blocks.air) floorid = Blocks.stone.id;",
+      "rule": "Blocks.stone.id substituted for an air floor id.",
+      "tests": [
+        "test_c08_legacy_save_version_read_map_registration",
+        "test_all_c08_legacy_save_version_read_map_input_evidence_is_exact",
+        "test_legacy_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_legacy_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08LegacySaveVersionReadMapProof"
+    },
+    "source_legacy_save_version_read_map_state_input.floor_runs": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_save_version_read_map_state",
+      "godot_symbol": "source_legacy_save_version_read_map_state_input.floor_runs",
+      "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+      "java_method": "LegacySaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                context.create(x, y, floorid, oreid, (short)0);",
+      "rule": "Per floor-loop iteration {floor_id, ore_id, consecutives}: short floor/ore reads plus unsigned byte consecutives, create run in index order.",
+      "tests": [
+        "test_c08_legacy_save_version_read_map_registration",
+        "test_all_c08_legacy_save_version_read_map_input_evidence_is_exact",
+        "test_legacy_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_legacy_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08LegacySaveVersionReadMapProof"
+    },
+    "source_legacy_save_version_read_map_state_input.block_entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_save_version_read_map_state",
+      "godot_symbol": "source_legacy_save_version_read_map_state_input.block_entries",
+      "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+      "java_method": "LegacySaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                boolean occupied = tile.build != null && !tile.isCenter() && (tile.build.block == block || block == Blocks.air);",
+      "rule": "Per block-loop iteration {block_id, block_is_null, block_name, build_present, is_center, build_block_id, build_present_after_set, has_building, version, health, packed_rot, team_byte, items_present, power_present, liquids_present, consecutives}.",
+      "tests": [
+        "test_c08_legacy_save_version_read_map_registration",
+        "test_all_c08_legacy_save_version_read_map_input_evidence_is_exact",
+        "test_legacy_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_legacy_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08LegacySaveVersionReadMapProof"
+    },
+    "source_legacy_save_version_read_map_state_input.throws_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_save_version_read_map_state",
+      "godot_symbol": "source_legacy_save_version_read_map_state_input.throws_at",
+      "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+      "java_method": "LegacySaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                        throw new IOException(\"Failed to read tile entity of block: \" + block, e);",
+      "rule": "Descriptor throw point: begin, resize, or build_read_<i> (chunk throw wrapped in IOException).",
+      "tests": [
+        "test_c08_legacy_save_version_read_map_registration",
+        "test_all_c08_legacy_save_version_read_map_input_evidence_is_exact",
+        "test_legacy_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_legacy_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08LegacySaveVersionReadMapProof"
+    },
+    "source_legacy_save_version_read_map_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_save_version_read_map_state",
+      "godot_symbol": "source_legacy_save_version_read_map_state_input.error",
+      "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+      "java_method": "LegacySaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                        throw new IOException(\"Failed to read tile entity of block: \" + block, e);",
+      "rule": "Error text for begin/resize throws; chunk throws build the Failed to read tile entity message.",
+      "tests": [
+        "test_c08_legacy_save_version_read_map_registration",
+        "test_all_c08_legacy_save_version_read_map_input_evidence_is_exact",
+        "test_legacy_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_legacy_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08LegacySaveVersionReadMapProof"
+    },
+    "source_legacy_save_version_read_map_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_save_version_read_map_state",
+      "godot_symbol": "source_legacy_save_version_read_map_state_result.ops",
+      "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+      "java_method": "LegacySaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                    context.onReadBuilding();",
+      "rule": "Stream reads, context, tile and build legs in Java evaluation order, occupied short-circuit flags included.",
+      "tests": [
+        "test_c08_legacy_save_version_read_map_registration",
+        "test_all_c08_legacy_save_version_read_map_input_evidence_is_exact",
+        "test_legacy_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_legacy_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08LegacySaveVersionReadMapProof"
+    },
+    "source_legacy_save_version_read_map_state_result.creates": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_save_version_read_map_state",
+      "godot_symbol": "source_legacy_save_version_read_map_state_result.creates",
+      "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+      "java_method": "LegacySaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                    context.create(newx, newy, floorid, oreid, (short)0);",
+      "rule": "Created tiles [x, y, floor_id, ore_id, 0] including consecutive run tiles.",
+      "tests": [
+        "test_c08_legacy_save_version_read_map_registration",
+        "test_all_c08_legacy_save_version_read_map_input_evidence_is_exact",
+        "test_legacy_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_legacy_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08LegacySaveVersionReadMapProof"
+    },
+    "source_legacy_save_version_read_map_state_result.set_blocks": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_save_version_read_map_state",
+      "godot_symbol": "source_legacy_save_version_read_map_state_result.set_blocks",
+      "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+      "java_method": "LegacySaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                            context.tile(j).setBlock(block);",
+      "rule": "setBlock legs [index, block_id] for unoccupied tiles and non-air consecutive runs.",
+      "tests": [
+        "test_c08_legacy_save_version_read_map_registration",
+        "test_all_c08_legacy_save_version_read_map_input_evidence_is_exact",
+        "test_legacy_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_legacy_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08LegacySaveVersionReadMapProof"
+    },
+    "source_legacy_save_version_read_map_state_result.begun": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_save_version_read_map_state",
+      "godot_symbol": "source_legacy_save_version_read_map_state_result.begun",
+      "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+      "java_method": "LegacySaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "            context.resize(width, height);",
+      "rule": "True when context.begin() ran without throwing (not generating).",
+      "tests": [
+        "test_c08_legacy_save_version_read_map_registration",
+        "test_all_c08_legacy_save_version_read_map_input_evidence_is_exact",
+        "test_legacy_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_legacy_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08LegacySaveVersionReadMapProof"
+    },
+    "source_legacy_save_version_read_map_state_result.ended": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_save_version_read_map_state",
+      "godot_symbol": "source_legacy_save_version_read_map_state_result.ended",
+      "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+      "java_method": "LegacySaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "            context.resize(width, height);",
+      "rule": "True when the finally context.end() ran (not generating and begin did not throw).",
+      "tests": [
+        "test_c08_legacy_save_version_read_map_registration",
+        "test_all_c08_legacy_save_version_read_map_input_evidence_is_exact",
+        "test_legacy_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_legacy_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08LegacySaveVersionReadMapProof"
+    },
+    "source_legacy_save_version_read_map_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_save_version_read_map_state",
+      "godot_symbol": "source_legacy_save_version_read_map_state_result.error",
+      "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+      "java_method": "LegacySaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                        throw new IOException(\"Failed to read tile entity of block: \" + block, e);",
+      "rule": "Empty on completion; wrapped chunk message or descriptor error otherwise.",
+      "tests": [
+        "test_c08_legacy_save_version_read_map_registration",
+        "test_all_c08_legacy_save_version_read_map_input_evidence_is_exact",
+        "test_legacy_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_legacy_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08LegacySaveVersionReadMapProof"
+    },
+    "source_legacy_save_version_read_map_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_legacy_save_version_read_map_state",
+      "godot_symbol": "source_legacy_save_version_read_map_state_result.completed",
+      "java_source": "core/src/mindustry/io/versions/LegacySaveVersion.java",
+      "java_method": "LegacySaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                    context.onReadBuilding();",
+      "rule": "True only when both loops and the finally end complete.",
+      "tests": [
+        "test_c08_legacy_save_version_read_map_registration",
+        "test_all_c08_legacy_save_version_read_map_input_evidence_is_exact",
+        "test_legacy_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_legacy_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08LegacySaveVersionReadMapProof"
     }
   },
   "version": 1
