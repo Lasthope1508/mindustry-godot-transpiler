@@ -352713,6 +352713,1302 @@
         "test_reference_graph_and_actual_c08_short_chunk_save_version_read_map"
       ],
       "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof"
+    },
+    "source_json_io_write_bytes_state_input.value": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_write_bytes_state",
+      "godot_symbol": "source_json_io_write_bytes_state_input.value",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.writeBytes(Object,Class<?>,DataOutputStream)",
+      "java_expr": "        json.writeValue(value, value == null ? null : value.getClass(), elementType);",
+      "rule": "Object value descriptor; null selects a null knownType without evaluating getClass.",
+      "tests": [
+        "test_c08_json_io_write_bytes_registration",
+        "test_all_c08_json_io_write_bytes_input_evidence_is_exact",
+        "test_json_io_write_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_write_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOWriteBytesProof"
+    },
+    "source_json_io_write_bytes_state_input.value_class": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_write_bytes_state",
+      "godot_symbol": "source_json_io_write_bytes_state_input.value_class",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.writeBytes(Object,Class<?>,DataOutputStream)",
+      "java_expr": "        json.writeValue(value, value == null ? null : value.getClass(), elementType);",
+      "rule": "value.getClass() name, used only when value is non-null.",
+      "tests": [
+        "test_c08_json_io_write_bytes_registration",
+        "test_all_c08_json_io_write_bytes_input_evidence_is_exact",
+        "test_json_io_write_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_write_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOWriteBytesProof"
+    },
+    "source_json_io_write_bytes_state_input.element_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_write_bytes_state",
+      "godot_symbol": "source_json_io_write_bytes_state_input.element_type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.writeBytes(Object,Class<?>,DataOutputStream)",
+      "java_expr": "    public static void writeBytes(Object value, Class<?> elementType, DataOutputStream output){",
+      "rule": "Class<?> elementType descriptor, passed through unchanged (may be null).",
+      "tests": [
+        "test_c08_json_io_write_bytes_registration",
+        "test_all_c08_json_io_write_bytes_input_evidence_is_exact",
+        "test_json_io_write_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_write_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOWriteBytesProof"
+    },
+    "source_json_io_write_bytes_state_input.output": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_write_bytes_state",
+      "godot_symbol": "source_json_io_write_bytes_state_input.output",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.writeBytes(Object,Class<?>,DataOutputStream)",
+      "java_expr": "        json.setWriter(new UBJsonWriter(output));",
+      "rule": "DataOutputStream descriptor handed to the new UBJsonWriter.",
+      "tests": [
+        "test_c08_json_io_write_bytes_registration",
+        "test_all_c08_json_io_write_bytes_input_evidence_is_exact",
+        "test_json_io_write_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_write_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOWriteBytesProof"
+    },
+    "source_json_io_write_bytes_state_input.written": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_write_bytes_state",
+      "godot_symbol": "source_json_io_write_bytes_state_input.written",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.writeBytes(Object,Class<?>,DataOutputStream)",
+      "java_expr": "        json.writeValue(value, value == null ? null : value.getClass(), elementType);",
+      "rule": "Precomputed UBJson bytes descriptor produced by writeValue (F2 callee result).",
+      "tests": [
+        "test_c08_json_io_write_bytes_registration",
+        "test_all_c08_json_io_write_bytes_input_evidence_is_exact",
+        "test_json_io_write_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_write_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOWriteBytesProof"
+    },
+    "source_json_io_write_bytes_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_write_bytes_state",
+      "godot_symbol": "source_json_io_write_bytes_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.writeBytes(Object,Class<?>,DataOutputStream)",
+      "java_expr": "        json.setWriter(new UBJsonWriter(output));",
+      "rule": "setWriter leg before writeValue leg, Java order.",
+      "tests": [
+        "test_c08_json_io_write_bytes_registration",
+        "test_all_c08_json_io_write_bytes_input_evidence_is_exact",
+        "test_json_io_write_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_write_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOWriteBytesProof"
+    },
+    "source_json_io_write_bytes_state_result.known_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_write_bytes_state",
+      "godot_symbol": "source_json_io_write_bytes_state_result.known_type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.writeBytes(Object,Class<?>,DataOutputStream)",
+      "java_expr": "        json.writeValue(value, value == null ? null : value.getClass(), elementType);",
+      "rule": "null when value is null, otherwise value_class.",
+      "tests": [
+        "test_c08_json_io_write_bytes_registration",
+        "test_all_c08_json_io_write_bytes_input_evidence_is_exact",
+        "test_json_io_write_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_write_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOWriteBytesProof"
+    },
+    "source_json_io_write_bytes_state_result.writer": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_write_bytes_state",
+      "godot_symbol": "source_json_io_write_bytes_state_result.writer",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.writeBytes(Object,Class<?>,DataOutputStream)",
+      "java_expr": "        json.setWriter(new UBJsonWriter(output));",
+      "rule": "Always UBJsonWriter; the shared json writer is replaced, not restored.",
+      "tests": [
+        "test_c08_json_io_write_bytes_registration",
+        "test_all_c08_json_io_write_bytes_input_evidence_is_exact",
+        "test_json_io_write_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_write_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOWriteBytesProof"
+    },
+    "source_json_io_write_bytes_state_result.written": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_write_bytes_state",
+      "godot_symbol": "source_json_io_write_bytes_state_result.written",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.writeBytes(Object,Class<?>,DataOutputStream)",
+      "java_expr": "        json.writeValue(value, value == null ? null : value.getClass(), elementType);",
+      "rule": "UBJson bytes descriptor written to output.",
+      "tests": [
+        "test_c08_json_io_write_bytes_registration",
+        "test_all_c08_json_io_write_bytes_input_evidence_is_exact",
+        "test_json_io_write_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_write_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOWriteBytesProof"
+    },
+    "source_json_io_write_bytes_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_write_bytes_state",
+      "godot_symbol": "source_json_io_write_bytes_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.writeBytes(Object,Class<?>,DataOutputStream)",
+      "java_expr": "        json.writeValue(value, value == null ? null : value.getClass(), elementType);",
+      "rule": "True when both legs complete.",
+      "tests": [
+        "test_c08_json_io_write_bytes_registration",
+        "test_all_c08_json_io_write_bytes_input_evidence_is_exact",
+        "test_json_io_write_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_write_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOWriteBytesProof"
+    },
+    "source_json_io_read_bytes_state_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_bytes_state",
+      "godot_symbol": "source_json_io_read_bytes_state_input.type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.readBytes(Class<T>,Class<?>,DataInputStream)",
+      "java_expr": "        return json.readValue(type, elementType, new UBJsonReader().parseWihoutClosing(input));",
+      "rule": "Class<T> type descriptor.",
+      "tests": [
+        "test_c08_json_io_read_bytes_registration",
+        "test_all_c08_json_io_read_bytes_input_evidence_is_exact",
+        "test_json_io_read_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_read_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadBytesProof"
+    },
+    "source_json_io_read_bytes_state_input.element_type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_bytes_state",
+      "godot_symbol": "source_json_io_read_bytes_state_input.element_type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.readBytes(Class<T>,Class<?>,DataInputStream)",
+      "java_expr": "    public static <T> T readBytes(Class<T> type, Class<?> elementType, DataInputStream input) throws IOException{",
+      "rule": "Class<?> elementType descriptor, passed through (may be null).",
+      "tests": [
+        "test_c08_json_io_read_bytes_registration",
+        "test_all_c08_json_io_read_bytes_input_evidence_is_exact",
+        "test_json_io_read_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_read_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadBytesProof"
+    },
+    "source_json_io_read_bytes_state_input.input": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_bytes_state",
+      "godot_symbol": "source_json_io_read_bytes_state_input.input",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.readBytes(Class<T>,Class<?>,DataInputStream)",
+      "java_expr": "        return json.readValue(type, elementType, new UBJsonReader().parseWihoutClosing(input));",
+      "rule": "DataInputStream descriptor parsed without closing.",
+      "tests": [
+        "test_c08_json_io_read_bytes_registration",
+        "test_all_c08_json_io_read_bytes_input_evidence_is_exact",
+        "test_json_io_read_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_read_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadBytesProof"
+    },
+    "source_json_io_read_bytes_state_input.parsed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_bytes_state",
+      "godot_symbol": "source_json_io_read_bytes_state_input.parsed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.readBytes(Class<T>,Class<?>,DataInputStream)",
+      "java_expr": "        return json.readValue(type, elementType, new UBJsonReader().parseWihoutClosing(input));",
+      "rule": "Precomputed readValue result descriptor (F2 callee result).",
+      "tests": [
+        "test_c08_json_io_read_bytes_registration",
+        "test_all_c08_json_io_read_bytes_input_evidence_is_exact",
+        "test_json_io_read_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_read_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadBytesProof"
+    },
+    "source_json_io_read_bytes_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_bytes_state",
+      "godot_symbol": "source_json_io_read_bytes_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.readBytes(Class<T>,Class<?>,DataInputStream)",
+      "java_expr": "        return json.readValue(type, elementType, new UBJsonReader().parseWihoutClosing(input));",
+      "rule": "parseWihoutClosing leg (arc typo preserved) before readValue leg.",
+      "tests": [
+        "test_c08_json_io_read_bytes_registration",
+        "test_all_c08_json_io_read_bytes_input_evidence_is_exact",
+        "test_json_io_read_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_read_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadBytesProof"
+    },
+    "source_json_io_read_bytes_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_bytes_state",
+      "godot_symbol": "source_json_io_read_bytes_state_result.result",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.readBytes(Class<T>,Class<?>,DataInputStream)",
+      "java_expr": "        return json.readValue(type, elementType, new UBJsonReader().parseWihoutClosing(input));",
+      "rule": "readValue result returned unchanged.",
+      "tests": [
+        "test_c08_json_io_read_bytes_registration",
+        "test_all_c08_json_io_read_bytes_input_evidence_is_exact",
+        "test_json_io_read_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_read_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadBytesProof"
+    },
+    "source_json_io_read_bytes_state_result.reader": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_bytes_state",
+      "godot_symbol": "source_json_io_read_bytes_state_result.reader",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.readBytes(Class<T>,Class<?>,DataInputStream)",
+      "java_expr": "        return json.readValue(type, elementType, new UBJsonReader().parseWihoutClosing(input));",
+      "rule": "Always a fresh UBJsonReader.",
+      "tests": [
+        "test_c08_json_io_read_bytes_registration",
+        "test_all_c08_json_io_read_bytes_input_evidence_is_exact",
+        "test_json_io_read_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_read_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadBytesProof"
+    },
+    "source_json_io_read_bytes_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_bytes_state",
+      "godot_symbol": "source_json_io_read_bytes_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.readBytes(Class<T>,Class<?>,DataInputStream)",
+      "java_expr": "        return json.readValue(type, elementType, new UBJsonReader().parseWihoutClosing(input));",
+      "rule": "True when parse and readValue complete.",
+      "tests": [
+        "test_c08_json_io_read_bytes_registration",
+        "test_all_c08_json_io_read_bytes_input_evidence_is_exact",
+        "test_json_io_read_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_read_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadBytesProof"
+    },
+    "source_json_io_write_state_input.object": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_write_state",
+      "godot_symbol": "source_json_io_write_state_input.object",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Object)",
+      "java_expr": "        return json.toJson(object, object.getClass());",
+      "rule": "Object descriptor; null throws NullPointerException at object.getClass() before toJson runs.",
+      "tests": [
+        "test_c08_json_io_write_registration",
+        "test_all_c08_json_io_write_input_evidence_is_exact",
+        "test_json_io_write_state",
+        "test_reference_graph_and_actual_c08_json_io_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOWriteProof"
+    },
+    "source_json_io_write_state_input.object_class": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_write_state",
+      "godot_symbol": "source_json_io_write_state_input.object_class",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Object)",
+      "java_expr": "        return json.toJson(object, object.getClass());",
+      "rule": "object.getClass() name passed as knownType.",
+      "tests": [
+        "test_c08_json_io_write_registration",
+        "test_all_c08_json_io_write_input_evidence_is_exact",
+        "test_json_io_write_state",
+        "test_reference_graph_and_actual_c08_json_io_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOWriteProof"
+    },
+    "source_json_io_write_state_input.json_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_write_state",
+      "godot_symbol": "source_json_io_write_state_input.json_text",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Object)",
+      "java_expr": "        return json.toJson(object, object.getClass());",
+      "rule": "Precomputed toJson string (F2 callee result).",
+      "tests": [
+        "test_c08_json_io_write_registration",
+        "test_all_c08_json_io_write_input_evidence_is_exact",
+        "test_json_io_write_state",
+        "test_reference_graph_and_actual_c08_json_io_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOWriteProof"
+    },
+    "source_json_io_write_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_write_state",
+      "godot_symbol": "source_json_io_write_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Object)",
+      "java_expr": "        return json.toJson(object, object.getClass());",
+      "rule": "Single toJson leg; empty when object is null.",
+      "tests": [
+        "test_c08_json_io_write_registration",
+        "test_all_c08_json_io_write_input_evidence_is_exact",
+        "test_json_io_write_state",
+        "test_reference_graph_and_actual_c08_json_io_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOWriteProof"
+    },
+    "source_json_io_write_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_write_state",
+      "godot_symbol": "source_json_io_write_state_result.result",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Object)",
+      "java_expr": "        return json.toJson(object, object.getClass());",
+      "rule": "JSON string, or null on the null-object throw.",
+      "tests": [
+        "test_c08_json_io_write_registration",
+        "test_all_c08_json_io_write_input_evidence_is_exact",
+        "test_json_io_write_state",
+        "test_reference_graph_and_actual_c08_json_io_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOWriteProof"
+    },
+    "source_json_io_write_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_write_state",
+      "godot_symbol": "source_json_io_write_state_result.error",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Object)",
+      "java_expr": "        return json.toJson(object, object.getClass());",
+      "rule": "Empty, or NullPointerException for a null object.",
+      "tests": [
+        "test_c08_json_io_write_registration",
+        "test_all_c08_json_io_write_input_evidence_is_exact",
+        "test_json_io_write_state",
+        "test_reference_graph_and_actual_c08_json_io_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOWriteProof"
+    },
+    "source_json_io_write_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_write_state",
+      "godot_symbol": "source_json_io_write_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.write(Object)",
+      "java_expr": "        return json.toJson(object, object.getClass());",
+      "rule": "False only on the null-object throw.",
+      "tests": [
+        "test_c08_json_io_write_registration",
+        "test_all_c08_json_io_write_input_evidence_is_exact",
+        "test_json_io_write_state",
+        "test_reference_graph_and_actual_c08_json_io_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOWriteProof"
+    },
+    "source_json_io_copy_to_dest_state_input.object": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_copy_to_dest_state",
+      "godot_symbol": "source_json_io_copy_to_dest_state_input.object",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.copy(T,T)",
+      "java_expr": "        json.copyFields(object, dest);",
+      "rule": "Source object descriptor; Dictionary fields are copied onto dest.",
+      "tests": [
+        "test_c08_json_io_copy_to_dest_registration",
+        "test_all_c08_json_io_copy_to_dest_input_evidence_is_exact",
+        "test_json_io_copy_to_dest_state",
+        "test_reference_graph_and_actual_c08_json_io_copy_to_dest"
+      ],
+      "runtime_proof": "/root/C08JsonIOCopyToDestProof"
+    },
+    "source_json_io_copy_to_dest_state_input.dest": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_copy_to_dest_state",
+      "godot_symbol": "source_json_io_copy_to_dest_state_input.dest",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.copy(T,T)",
+      "java_expr": "        return dest;",
+      "rule": "Destination descriptor, returned as-is (same identity in Java).",
+      "tests": [
+        "test_c08_json_io_copy_to_dest_registration",
+        "test_all_c08_json_io_copy_to_dest_input_evidence_is_exact",
+        "test_json_io_copy_to_dest_state",
+        "test_reference_graph_and_actual_c08_json_io_copy_to_dest"
+      ],
+      "runtime_proof": "/root/C08JsonIOCopyToDestProof"
+    },
+    "source_json_io_copy_to_dest_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_copy_to_dest_state",
+      "godot_symbol": "source_json_io_copy_to_dest_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.copy(T,T)",
+      "java_expr": "        json.copyFields(object, dest);",
+      "rule": "Single copyFields leg.",
+      "tests": [
+        "test_c08_json_io_copy_to_dest_registration",
+        "test_all_c08_json_io_copy_to_dest_input_evidence_is_exact",
+        "test_json_io_copy_to_dest_state",
+        "test_reference_graph_and_actual_c08_json_io_copy_to_dest"
+      ],
+      "runtime_proof": "/root/C08JsonIOCopyToDestProof"
+    },
+    "source_json_io_copy_to_dest_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_copy_to_dest_state",
+      "godot_symbol": "source_json_io_copy_to_dest_state_result.result",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.copy(T,T)",
+      "java_expr": "        return dest;",
+      "rule": "dest with object fields overlaid (Dictionary frame); dest unchanged for non-Dictionary frames.",
+      "tests": [
+        "test_c08_json_io_copy_to_dest_registration",
+        "test_all_c08_json_io_copy_to_dest_input_evidence_is_exact",
+        "test_json_io_copy_to_dest_state",
+        "test_reference_graph_and_actual_c08_json_io_copy_to_dest"
+      ],
+      "runtime_proof": "/root/C08JsonIOCopyToDestProof"
+    },
+    "source_json_io_copy_to_dest_state_result.copied_fields": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_copy_to_dest_state",
+      "godot_symbol": "source_json_io_copy_to_dest_state_result.copied_fields",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.copy(T,T)",
+      "java_expr": "        json.copyFields(object, dest);",
+      "rule": "Field names copied from object, in object key order.",
+      "tests": [
+        "test_c08_json_io_copy_to_dest_registration",
+        "test_all_c08_json_io_copy_to_dest_input_evidence_is_exact",
+        "test_json_io_copy_to_dest_state",
+        "test_reference_graph_and_actual_c08_json_io_copy_to_dest"
+      ],
+      "runtime_proof": "/root/C08JsonIOCopyToDestProof"
+    },
+    "source_json_io_copy_to_dest_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_copy_to_dest_state",
+      "godot_symbol": "source_json_io_copy_to_dest_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.copy(T,T)",
+      "java_expr": "        return dest;",
+      "rule": "True when copyFields completes.",
+      "tests": [
+        "test_c08_json_io_copy_to_dest_registration",
+        "test_all_c08_json_io_copy_to_dest_input_evidence_is_exact",
+        "test_json_io_copy_to_dest_state",
+        "test_reference_graph_and_actual_c08_json_io_copy_to_dest"
+      ],
+      "runtime_proof": "/root/C08JsonIOCopyToDestProof"
+    },
+    "source_json_io_copy_state_input.object": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_copy_state",
+      "godot_symbol": "source_json_io_copy_state_input.object",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.copy(T)",
+      "java_expr": "        return read((Class<T>)object.getClass(), write(object));",
+      "rule": "Object descriptor; null throws at object.getClass(), evaluated before write(object).",
+      "tests": [
+        "test_c08_json_io_copy_registration",
+        "test_all_c08_json_io_copy_input_evidence_is_exact",
+        "test_json_io_copy_state",
+        "test_reference_graph_and_actual_c08_json_io_copy"
+      ],
+      "runtime_proof": "/root/C08JsonIOCopyProof"
+    },
+    "source_json_io_copy_state_input.object_class": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_copy_state",
+      "godot_symbol": "source_json_io_copy_state_input.object_class",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.copy(T)",
+      "java_expr": "        return read((Class<T>)object.getClass(), write(object));",
+      "rule": "object.getClass() name passed to read.",
+      "tests": [
+        "test_c08_json_io_copy_registration",
+        "test_all_c08_json_io_copy_input_evidence_is_exact",
+        "test_json_io_copy_state",
+        "test_reference_graph_and_actual_c08_json_io_copy"
+      ],
+      "runtime_proof": "/root/C08JsonIOCopyProof"
+    },
+    "source_json_io_copy_state_input.json_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_copy_state",
+      "godot_symbol": "source_json_io_copy_state_input.json_text",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.copy(T)",
+      "java_expr": "        return read((Class<T>)object.getClass(), write(object));",
+      "rule": "Precomputed write(object) JSON string fed into read (F2 callee result).",
+      "tests": [
+        "test_c08_json_io_copy_registration",
+        "test_all_c08_json_io_copy_input_evidence_is_exact",
+        "test_json_io_copy_state",
+        "test_reference_graph_and_actual_c08_json_io_copy"
+      ],
+      "runtime_proof": "/root/C08JsonIOCopyProof"
+    },
+    "source_json_io_copy_state_input.parsed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_copy_state",
+      "godot_symbol": "source_json_io_copy_state_input.parsed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.copy(T)",
+      "java_expr": "        return read((Class<T>)object.getClass(), write(object));",
+      "rule": "Precomputed read result: the deep copy descriptor.",
+      "tests": [
+        "test_c08_json_io_copy_registration",
+        "test_all_c08_json_io_copy_input_evidence_is_exact",
+        "test_json_io_copy_state",
+        "test_reference_graph_and_actual_c08_json_io_copy"
+      ],
+      "runtime_proof": "/root/C08JsonIOCopyProof"
+    },
+    "source_json_io_copy_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_copy_state",
+      "godot_symbol": "source_json_io_copy_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.copy(T)",
+      "java_expr": "        return read((Class<T>)object.getClass(), write(object));",
+      "rule": "write leg before read leg; read strips io.anuke. from the text.",
+      "tests": [
+        "test_c08_json_io_copy_registration",
+        "test_all_c08_json_io_copy_input_evidence_is_exact",
+        "test_json_io_copy_state",
+        "test_reference_graph_and_actual_c08_json_io_copy"
+      ],
+      "runtime_proof": "/root/C08JsonIOCopyProof"
+    },
+    "source_json_io_copy_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_copy_state",
+      "godot_symbol": "source_json_io_copy_state_result.result",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.copy(T)",
+      "java_expr": "        return read((Class<T>)object.getClass(), write(object));",
+      "rule": "Deep copy descriptor, or null on the null-object throw.",
+      "tests": [
+        "test_c08_json_io_copy_registration",
+        "test_all_c08_json_io_copy_input_evidence_is_exact",
+        "test_json_io_copy_state",
+        "test_reference_graph_and_actual_c08_json_io_copy"
+      ],
+      "runtime_proof": "/root/C08JsonIOCopyProof"
+    },
+    "source_json_io_copy_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_copy_state",
+      "godot_symbol": "source_json_io_copy_state_result.error",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.copy(T)",
+      "java_expr": "        return read((Class<T>)object.getClass(), write(object));",
+      "rule": "Empty, or NullPointerException for a null object.",
+      "tests": [
+        "test_c08_json_io_copy_registration",
+        "test_all_c08_json_io_copy_input_evidence_is_exact",
+        "test_json_io_copy_state",
+        "test_reference_graph_and_actual_c08_json_io_copy"
+      ],
+      "runtime_proof": "/root/C08JsonIOCopyProof"
+    },
+    "source_json_io_copy_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_copy_state",
+      "godot_symbol": "source_json_io_copy_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.copy(T)",
+      "java_expr": "        return read((Class<T>)object.getClass(), write(object));",
+      "rule": "False only on the null-object throw.",
+      "tests": [
+        "test_c08_json_io_copy_registration",
+        "test_all_c08_json_io_copy_input_evidence_is_exact",
+        "test_json_io_copy_state",
+        "test_reference_graph_and_actual_c08_json_io_copy"
+      ],
+      "runtime_proof": "/root/C08JsonIOCopyProof"
+    },
+    "source_json_io_read_string_state_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_string_state",
+      "godot_symbol": "source_json_io_read_string_state_input.type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Class<T>,String)",
+      "java_expr": "        return json.fromJson(type, string.replace(\"io.anuke.\", \"\"));",
+      "rule": "Class<T> type descriptor.",
+      "tests": [
+        "test_c08_json_io_read_string_registration",
+        "test_all_c08_json_io_read_string_input_evidence_is_exact",
+        "test_json_io_read_string_state",
+        "test_reference_graph_and_actual_c08_json_io_read_string"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadStringProof"
+    },
+    "source_json_io_read_string_state_input.string": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_string_state",
+      "godot_symbol": "source_json_io_read_string_state_input.string",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Class<T>,String)",
+      "java_expr": "        return json.fromJson(type, string.replace(\"io.anuke.\", \"\"));",
+      "rule": "JSON text; null throws NullPointerException at string.replace before fromJson.",
+      "tests": [
+        "test_c08_json_io_read_string_registration",
+        "test_all_c08_json_io_read_string_input_evidence_is_exact",
+        "test_json_io_read_string_state",
+        "test_reference_graph_and_actual_c08_json_io_read_string"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadStringProof"
+    },
+    "source_json_io_read_string_state_input.parsed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_string_state",
+      "godot_symbol": "source_json_io_read_string_state_input.parsed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Class<T>,String)",
+      "java_expr": "        return json.fromJson(type, string.replace(\"io.anuke.\", \"\"));",
+      "rule": "Precomputed fromJson result descriptor (F2 callee result).",
+      "tests": [
+        "test_c08_json_io_read_string_registration",
+        "test_all_c08_json_io_read_string_input_evidence_is_exact",
+        "test_json_io_read_string_state",
+        "test_reference_graph_and_actual_c08_json_io_read_string"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadStringProof"
+    },
+    "source_json_io_read_string_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_string_state",
+      "godot_symbol": "source_json_io_read_string_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Class<T>,String)",
+      "java_expr": "        return json.fromJson(type, string.replace(\"io.anuke.\", \"\"));",
+      "rule": "Single fromJson leg carrying the stripped text; empty on null text.",
+      "tests": [
+        "test_c08_json_io_read_string_registration",
+        "test_all_c08_json_io_read_string_input_evidence_is_exact",
+        "test_json_io_read_string_state",
+        "test_reference_graph_and_actual_c08_json_io_read_string"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadStringProof"
+    },
+    "source_json_io_read_string_state_result.stripped": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_string_state",
+      "godot_symbol": "source_json_io_read_string_state_result.stripped",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Class<T>,String)",
+      "java_expr": "        return json.fromJson(type, string.replace(\"io.anuke.\", \"\"));",
+      "rule": "Text with every io.anuke. occurrence removed; null on the throw.",
+      "tests": [
+        "test_c08_json_io_read_string_registration",
+        "test_all_c08_json_io_read_string_input_evidence_is_exact",
+        "test_json_io_read_string_state",
+        "test_reference_graph_and_actual_c08_json_io_read_string"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadStringProof"
+    },
+    "source_json_io_read_string_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_string_state",
+      "godot_symbol": "source_json_io_read_string_state_result.result",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Class<T>,String)",
+      "java_expr": "        return json.fromJson(type, string.replace(\"io.anuke.\", \"\"));",
+      "rule": "fromJson result, or null on the throw.",
+      "tests": [
+        "test_c08_json_io_read_string_registration",
+        "test_all_c08_json_io_read_string_input_evidence_is_exact",
+        "test_json_io_read_string_state",
+        "test_reference_graph_and_actual_c08_json_io_read_string"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadStringProof"
+    },
+    "source_json_io_read_string_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_string_state",
+      "godot_symbol": "source_json_io_read_string_state_result.error",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Class<T>,String)",
+      "java_expr": "        return json.fromJson(type, string.replace(\"io.anuke.\", \"\"));",
+      "rule": "Empty, or NullPointerException for null text.",
+      "tests": [
+        "test_c08_json_io_read_string_registration",
+        "test_all_c08_json_io_read_string_input_evidence_is_exact",
+        "test_json_io_read_string_state",
+        "test_reference_graph_and_actual_c08_json_io_read_string"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadStringProof"
+    },
+    "source_json_io_read_string_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_string_state",
+      "godot_symbol": "source_json_io_read_string_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Class<T>,String)",
+      "java_expr": "        return json.fromJson(type, string.replace(\"io.anuke.\", \"\"));",
+      "rule": "False only on the null-text throw.",
+      "tests": [
+        "test_c08_json_io_read_string_registration",
+        "test_all_c08_json_io_read_string_input_evidence_is_exact",
+        "test_json_io_read_string_state",
+        "test_reference_graph_and_actual_c08_json_io_read_string"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadStringProof"
+    },
+    "source_json_io_read_base_string_state_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_base_string_state",
+      "godot_symbol": "source_json_io_read_base_string_state_input.type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Class<T>,T,String)",
+      "java_expr": "        return jsonBase.fromBaseJson(type, base, string.replace(\"io.anuke.\", \"\"));",
+      "rule": "Class<T> type descriptor.",
+      "tests": [
+        "test_c08_json_io_read_base_string_registration",
+        "test_all_c08_json_io_read_base_string_input_evidence_is_exact",
+        "test_json_io_read_base_string_state",
+        "test_reference_graph_and_actual_c08_json_io_read_base_string"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadBaseStringProof"
+    },
+    "source_json_io_read_base_string_state_input.base": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_base_string_state",
+      "godot_symbol": "source_json_io_read_base_string_state_input.base",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Class<T>,T,String)",
+      "java_expr": "        return jsonBase.fromBaseJson(type, base, string.replace(\"io.anuke.\", \"\"));",
+      "rule": "Base object descriptor reused by CustomJson.newInstance when its class matches.",
+      "tests": [
+        "test_c08_json_io_read_base_string_registration",
+        "test_all_c08_json_io_read_base_string_input_evidence_is_exact",
+        "test_json_io_read_base_string_state",
+        "test_reference_graph_and_actual_c08_json_io_read_base_string"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadBaseStringProof"
+    },
+    "source_json_io_read_base_string_state_input.string": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_base_string_state",
+      "godot_symbol": "source_json_io_read_base_string_state_input.string",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Class<T>,T,String)",
+      "java_expr": "        return jsonBase.fromBaseJson(type, base, string.replace(\"io.anuke.\", \"\"));",
+      "rule": "JSON text; null throws at string.replace before fromBaseJson.",
+      "tests": [
+        "test_c08_json_io_read_base_string_registration",
+        "test_all_c08_json_io_read_base_string_input_evidence_is_exact",
+        "test_json_io_read_base_string_state",
+        "test_reference_graph_and_actual_c08_json_io_read_base_string"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadBaseStringProof"
+    },
+    "source_json_io_read_base_string_state_input.parsed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_base_string_state",
+      "godot_symbol": "source_json_io_read_base_string_state_input.parsed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Class<T>,T,String)",
+      "java_expr": "        return jsonBase.fromBaseJson(type, base, string.replace(\"io.anuke.\", \"\"));",
+      "rule": "Precomputed fromBaseJson result descriptor (F2 callee result).",
+      "tests": [
+        "test_c08_json_io_read_base_string_registration",
+        "test_all_c08_json_io_read_base_string_input_evidence_is_exact",
+        "test_json_io_read_base_string_state",
+        "test_reference_graph_and_actual_c08_json_io_read_base_string"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadBaseStringProof"
+    },
+    "source_json_io_read_base_string_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_base_string_state",
+      "godot_symbol": "source_json_io_read_base_string_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Class<T>,T,String)",
+      "java_expr": "        return jsonBase.fromBaseJson(type, base, string.replace(\"io.anuke.\", \"\"));",
+      "rule": "Single jsonBase.fromBaseJson leg with stripped text; empty on null text.",
+      "tests": [
+        "test_c08_json_io_read_base_string_registration",
+        "test_all_c08_json_io_read_base_string_input_evidence_is_exact",
+        "test_json_io_read_base_string_state",
+        "test_reference_graph_and_actual_c08_json_io_read_base_string"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadBaseStringProof"
+    },
+    "source_json_io_read_base_string_state_result.stripped": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_base_string_state",
+      "godot_symbol": "source_json_io_read_base_string_state_result.stripped",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Class<T>,T,String)",
+      "java_expr": "        return jsonBase.fromBaseJson(type, base, string.replace(\"io.anuke.\", \"\"));",
+      "rule": "Text with every io.anuke. occurrence removed.",
+      "tests": [
+        "test_c08_json_io_read_base_string_registration",
+        "test_all_c08_json_io_read_base_string_input_evidence_is_exact",
+        "test_json_io_read_base_string_state",
+        "test_reference_graph_and_actual_c08_json_io_read_base_string"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadBaseStringProof"
+    },
+    "source_json_io_read_base_string_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_base_string_state",
+      "godot_symbol": "source_json_io_read_base_string_state_result.result",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Class<T>,T,String)",
+      "java_expr": "        return jsonBase.fromBaseJson(type, base, string.replace(\"io.anuke.\", \"\"));",
+      "rule": "fromBaseJson result (base identity when class matches).",
+      "tests": [
+        "test_c08_json_io_read_base_string_registration",
+        "test_all_c08_json_io_read_base_string_input_evidence_is_exact",
+        "test_json_io_read_base_string_state",
+        "test_reference_graph_and_actual_c08_json_io_read_base_string"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadBaseStringProof"
+    },
+    "source_json_io_read_base_string_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_base_string_state",
+      "godot_symbol": "source_json_io_read_base_string_state_result.error",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Class<T>,T,String)",
+      "java_expr": "        return jsonBase.fromBaseJson(type, base, string.replace(\"io.anuke.\", \"\"));",
+      "rule": "Empty, or NullPointerException for null text.",
+      "tests": [
+        "test_c08_json_io_read_base_string_registration",
+        "test_all_c08_json_io_read_base_string_input_evidence_is_exact",
+        "test_json_io_read_base_string_state",
+        "test_reference_graph_and_actual_c08_json_io_read_base_string"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadBaseStringProof"
+    },
+    "source_json_io_read_base_string_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_read_base_string_state",
+      "godot_symbol": "source_json_io_read_base_string_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.read(Class<T>,T,String)",
+      "java_expr": "        return jsonBase.fromBaseJson(type, base, string.replace(\"io.anuke.\", \"\"));",
+      "rule": "False only on the null-text throw.",
+      "tests": [
+        "test_c08_json_io_read_base_string_registration",
+        "test_all_c08_json_io_read_base_string_input_evidence_is_exact",
+        "test_json_io_read_base_string_state",
+        "test_reference_graph_and_actual_c08_json_io_read_base_string"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadBaseStringProof"
+    },
+    "source_json_io_print_state_input.in_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_print_state",
+      "godot_symbol": "source_json_io_print_state_input.in_text",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.print(String)",
+      "java_expr": "        return json.prettyPrint(in);",
+      "rule": "Input JSON text descriptor (Java parameter named in).",
+      "tests": [
+        "test_c08_json_io_print_registration",
+        "test_all_c08_json_io_print_input_evidence_is_exact",
+        "test_json_io_print_state",
+        "test_reference_graph_and_actual_c08_json_io_print"
+      ],
+      "runtime_proof": "/root/C08JsonIOPrintProof"
+    },
+    "source_json_io_print_state_input.pretty": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_print_state",
+      "godot_symbol": "source_json_io_print_state_input.pretty",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.print(String)",
+      "java_expr": "        return json.prettyPrint(in);",
+      "rule": "Precomputed prettyPrint result descriptor (F2 callee result).",
+      "tests": [
+        "test_c08_json_io_print_registration",
+        "test_all_c08_json_io_print_input_evidence_is_exact",
+        "test_json_io_print_state",
+        "test_reference_graph_and_actual_c08_json_io_print"
+      ],
+      "runtime_proof": "/root/C08JsonIOPrintProof"
+    },
+    "source_json_io_print_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_print_state",
+      "godot_symbol": "source_json_io_print_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.print(String)",
+      "java_expr": "        return json.prettyPrint(in);",
+      "rule": "Single prettyPrint leg on the shared json.",
+      "tests": [
+        "test_c08_json_io_print_registration",
+        "test_all_c08_json_io_print_input_evidence_is_exact",
+        "test_json_io_print_state",
+        "test_reference_graph_and_actual_c08_json_io_print"
+      ],
+      "runtime_proof": "/root/C08JsonIOPrintProof"
+    },
+    "source_json_io_print_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_print_state",
+      "godot_symbol": "source_json_io_print_state_result.result",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.print(String)",
+      "java_expr": "        return json.prettyPrint(in);",
+      "rule": "Pretty-printed text returned unchanged.",
+      "tests": [
+        "test_c08_json_io_print_registration",
+        "test_all_c08_json_io_print_input_evidence_is_exact",
+        "test_json_io_print_state",
+        "test_reference_graph_and_actual_c08_json_io_print"
+      ],
+      "runtime_proof": "/root/C08JsonIOPrintProof"
+    },
+    "source_json_io_print_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_print_state",
+      "godot_symbol": "source_json_io_print_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.print(String)",
+      "java_expr": "        return json.prettyPrint(in);",
+      "rule": "True when prettyPrint completes.",
+      "tests": [
+        "test_c08_json_io_print_registration",
+        "test_all_c08_json_io_print_input_evidence_is_exact",
+        "test_json_io_print_state",
+        "test_reference_graph_and_actual_c08_json_io_print"
+      ],
+      "runtime_proof": "/root/C08JsonIOPrintProof"
+    },
+    "source_json_io_class_tag_state_input.tag": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_class_tag_state",
+      "godot_symbol": "source_json_io_class_tag_state_input.tag",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.classTag(String,Class<?>)",
+      "java_expr": "        json.addClassTag(tag, type);",
+      "rule": "Class tag name registered on both Json instances.",
+      "tests": [
+        "test_c08_json_io_class_tag_registration",
+        "test_all_c08_json_io_class_tag_input_evidence_is_exact",
+        "test_json_io_class_tag_state",
+        "test_reference_graph_and_actual_c08_json_io_class_tag"
+      ],
+      "runtime_proof": "/root/C08JsonIOClassTagProof"
+    },
+    "source_json_io_class_tag_state_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_class_tag_state",
+      "godot_symbol": "source_json_io_class_tag_state_input.type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.classTag(String,Class<?>)",
+      "java_expr": "        json.addClassTag(tag, type);",
+      "rule": "Class<?> descriptor the tag resolves to.",
+      "tests": [
+        "test_c08_json_io_class_tag_registration",
+        "test_all_c08_json_io_class_tag_input_evidence_is_exact",
+        "test_json_io_class_tag_state",
+        "test_reference_graph_and_actual_c08_json_io_class_tag"
+      ],
+      "runtime_proof": "/root/C08JsonIOClassTagProof"
+    },
+    "source_json_io_class_tag_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_class_tag_state",
+      "godot_symbol": "source_json_io_class_tag_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.classTag(String,Class<?>)",
+      "java_expr": "        jsonBase.addClassTag(tag, type);",
+      "rule": "json leg before jsonBase leg, Java order; both always run.",
+      "tests": [
+        "test_c08_json_io_class_tag_registration",
+        "test_all_c08_json_io_class_tag_input_evidence_is_exact",
+        "test_json_io_class_tag_state",
+        "test_reference_graph_and_actual_c08_json_io_class_tag"
+      ],
+      "runtime_proof": "/root/C08JsonIOClassTagProof"
+    },
+    "source_json_io_class_tag_state_result.registered_on": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_class_tag_state",
+      "godot_symbol": "source_json_io_class_tag_state_result.registered_on",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.classTag(String,Class<?>)",
+      "java_expr": "        jsonBase.addClassTag(tag, type);",
+      "rule": "Both shared instances: json and jsonBase.",
+      "tests": [
+        "test_c08_json_io_class_tag_registration",
+        "test_all_c08_json_io_class_tag_input_evidence_is_exact",
+        "test_json_io_class_tag_state",
+        "test_reference_graph_and_actual_c08_json_io_class_tag"
+      ],
+      "runtime_proof": "/root/C08JsonIOClassTagProof"
+    },
+    "source_json_io_class_tag_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_class_tag_state",
+      "godot_symbol": "source_json_io_class_tag_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.classTag(String,Class<?>)",
+      "java_expr": "        jsonBase.addClassTag(tag, type);",
+      "rule": "True when both registrations complete.",
+      "tests": [
+        "test_c08_json_io_class_tag_registration",
+        "test_all_c08_json_io_class_tag_input_evidence_is_exact",
+        "test_json_io_class_tag_state",
+        "test_reference_graph_and_actual_c08_json_io_class_tag"
+      ],
+      "runtime_proof": "/root/C08JsonIOClassTagProof"
+    },
+    "source_json_io_custom_json_from_json_state_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_custom_json_from_json_state",
+      "godot_symbol": "source_json_io_custom_json_from_json_state_input.type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.CustomJson.fromJson(Class<T>,String)",
+      "java_expr": "            return fromBaseJson(type, null, json);",
+      "rule": "Class<T> type descriptor.",
+      "tests": [
+        "test_c08_json_io_custom_json_from_json_registration",
+        "test_all_c08_json_io_custom_json_from_json_input_evidence_is_exact",
+        "test_json_io_custom_json_from_json_state",
+        "test_reference_graph_and_actual_c08_json_io_custom_json_from_json"
+      ],
+      "runtime_proof": "/root/C08JsonIOCustomJsonFromJsonProof"
+    },
+    "source_json_io_custom_json_from_json_state_input.json_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_custom_json_from_json_state",
+      "godot_symbol": "source_json_io_custom_json_from_json_state_input.json_text",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.CustomJson.fromJson(Class<T>,String)",
+      "java_expr": "            return fromBaseJson(type, null, json);",
+      "rule": "JSON text passed through unstripped (no io.anuke. replace at this level).",
+      "tests": [
+        "test_c08_json_io_custom_json_from_json_registration",
+        "test_all_c08_json_io_custom_json_from_json_input_evidence_is_exact",
+        "test_json_io_custom_json_from_json_state",
+        "test_reference_graph_and_actual_c08_json_io_custom_json_from_json"
+      ],
+      "runtime_proof": "/root/C08JsonIOCustomJsonFromJsonProof"
+    },
+    "source_json_io_custom_json_from_json_state_input.parsed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_custom_json_from_json_state",
+      "godot_symbol": "source_json_io_custom_json_from_json_state_input.parsed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.CustomJson.fromJson(Class<T>,String)",
+      "java_expr": "            return fromBaseJson(type, null, json);",
+      "rule": "Precomputed fromBaseJson result descriptor (F2 callee result).",
+      "tests": [
+        "test_c08_json_io_custom_json_from_json_registration",
+        "test_all_c08_json_io_custom_json_from_json_input_evidence_is_exact",
+        "test_json_io_custom_json_from_json_state",
+        "test_reference_graph_and_actual_c08_json_io_custom_json_from_json"
+      ],
+      "runtime_proof": "/root/C08JsonIOCustomJsonFromJsonProof"
+    },
+    "source_json_io_custom_json_from_json_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_custom_json_from_json_state",
+      "godot_symbol": "source_json_io_custom_json_from_json_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.CustomJson.fromJson(Class<T>,String)",
+      "java_expr": "            return fromBaseJson(type, null, json);",
+      "rule": "Single fromBaseJson leg with a null base.",
+      "tests": [
+        "test_c08_json_io_custom_json_from_json_registration",
+        "test_all_c08_json_io_custom_json_from_json_input_evidence_is_exact",
+        "test_json_io_custom_json_from_json_state",
+        "test_reference_graph_and_actual_c08_json_io_custom_json_from_json"
+      ],
+      "runtime_proof": "/root/C08JsonIOCustomJsonFromJsonProof"
+    },
+    "source_json_io_custom_json_from_json_state_result.base": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_custom_json_from_json_state",
+      "godot_symbol": "source_json_io_custom_json_from_json_state_result.base",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.CustomJson.fromJson(Class<T>,String)",
+      "java_expr": "            return fromBaseJson(type, null, json);",
+      "rule": "Always null: fromJson delegates with no base object.",
+      "tests": [
+        "test_c08_json_io_custom_json_from_json_registration",
+        "test_all_c08_json_io_custom_json_from_json_input_evidence_is_exact",
+        "test_json_io_custom_json_from_json_state",
+        "test_reference_graph_and_actual_c08_json_io_custom_json_from_json"
+      ],
+      "runtime_proof": "/root/C08JsonIOCustomJsonFromJsonProof"
+    },
+    "source_json_io_custom_json_from_json_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_custom_json_from_json_state",
+      "godot_symbol": "source_json_io_custom_json_from_json_state_result.result",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.CustomJson.fromJson(Class<T>,String)",
+      "java_expr": "            return fromBaseJson(type, null, json);",
+      "rule": "fromBaseJson result returned unchanged.",
+      "tests": [
+        "test_c08_json_io_custom_json_from_json_registration",
+        "test_all_c08_json_io_custom_json_from_json_input_evidence_is_exact",
+        "test_json_io_custom_json_from_json_state",
+        "test_reference_graph_and_actual_c08_json_io_custom_json_from_json"
+      ],
+      "runtime_proof": "/root/C08JsonIOCustomJsonFromJsonProof"
+    },
+    "source_json_io_custom_json_from_json_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_custom_json_from_json_state",
+      "godot_symbol": "source_json_io_custom_json_from_json_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.CustomJson.fromJson(Class<T>,String)",
+      "java_expr": "            return fromBaseJson(type, null, json);",
+      "rule": "True when the delegate completes.",
+      "tests": [
+        "test_c08_json_io_custom_json_from_json_registration",
+        "test_all_c08_json_io_custom_json_from_json_input_evidence_is_exact",
+        "test_json_io_custom_json_from_json_state",
+        "test_reference_graph_and_actual_c08_json_io_custom_json_from_json"
+      ],
+      "runtime_proof": "/root/C08JsonIOCustomJsonFromJsonProof"
+    },
+    "source_json_io_custom_json_from_base_json_state_input.type": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_custom_json_from_base_json_state",
+      "godot_symbol": "source_json_io_custom_json_from_base_json_state_input.type",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.CustomJson.fromBaseJson(Class<T>,T,String)",
+      "java_expr": "            return readValue(type, null, new JsonReader().parse(json));",
+      "rule": "Class<T> type descriptor.",
+      "tests": [
+        "test_c08_json_io_custom_json_from_base_json_registration",
+        "test_all_c08_json_io_custom_json_from_base_json_input_evidence_is_exact",
+        "test_json_io_custom_json_from_base_json_state",
+        "test_reference_graph_and_actual_c08_json_io_custom_json_from_base_json"
+      ],
+      "runtime_proof": "/root/C08JsonIOCustomJsonFromBaseJsonProof"
+    },
+    "source_json_io_custom_json_from_base_json_state_input.base": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_custom_json_from_base_json_state",
+      "godot_symbol": "source_json_io_custom_json_from_base_json_state_input.base",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.CustomJson.fromBaseJson(Class<T>,T,String)",
+      "java_expr": "            this.baseObject = base;",
+      "rule": "Base object stored in baseObject before parsing; newInstance reuses it on class match.",
+      "tests": [
+        "test_c08_json_io_custom_json_from_base_json_registration",
+        "test_all_c08_json_io_custom_json_from_base_json_input_evidence_is_exact",
+        "test_json_io_custom_json_from_base_json_state",
+        "test_reference_graph_and_actual_c08_json_io_custom_json_from_base_json"
+      ],
+      "runtime_proof": "/root/C08JsonIOCustomJsonFromBaseJsonProof"
+    },
+    "source_json_io_custom_json_from_base_json_state_input.json_text": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_custom_json_from_base_json_state",
+      "godot_symbol": "source_json_io_custom_json_from_base_json_state_input.json_text",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.CustomJson.fromBaseJson(Class<T>,T,String)",
+      "java_expr": "            return readValue(type, null, new JsonReader().parse(json));",
+      "rule": "JSON text parsed by a fresh JsonReader, unstripped at this level.",
+      "tests": [
+        "test_c08_json_io_custom_json_from_base_json_registration",
+        "test_all_c08_json_io_custom_json_from_base_json_input_evidence_is_exact",
+        "test_json_io_custom_json_from_base_json_state",
+        "test_reference_graph_and_actual_c08_json_io_custom_json_from_base_json"
+      ],
+      "runtime_proof": "/root/C08JsonIOCustomJsonFromBaseJsonProof"
+    },
+    "source_json_io_custom_json_from_base_json_state_input.parsed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_custom_json_from_base_json_state",
+      "godot_symbol": "source_json_io_custom_json_from_base_json_state_input.parsed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.CustomJson.fromBaseJson(Class<T>,T,String)",
+      "java_expr": "            return readValue(type, null, new JsonReader().parse(json));",
+      "rule": "Precomputed readValue result descriptor (F2 callee result).",
+      "tests": [
+        "test_c08_json_io_custom_json_from_base_json_registration",
+        "test_all_c08_json_io_custom_json_from_base_json_input_evidence_is_exact",
+        "test_json_io_custom_json_from_base_json_state",
+        "test_reference_graph_and_actual_c08_json_io_custom_json_from_base_json"
+      ],
+      "runtime_proof": "/root/C08JsonIOCustomJsonFromBaseJsonProof"
+    },
+    "source_json_io_custom_json_from_base_json_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_custom_json_from_base_json_state",
+      "godot_symbol": "source_json_io_custom_json_from_base_json_state_result.ops",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.CustomJson.fromBaseJson(Class<T>,T,String)",
+      "java_expr": "            this.baseObject = base;",
+      "rule": "set baseObject, then parse, then readValue with null elementType, Java order.",
+      "tests": [
+        "test_c08_json_io_custom_json_from_base_json_registration",
+        "test_all_c08_json_io_custom_json_from_base_json_input_evidence_is_exact",
+        "test_json_io_custom_json_from_base_json_state",
+        "test_reference_graph_and_actual_c08_json_io_custom_json_from_base_json"
+      ],
+      "runtime_proof": "/root/C08JsonIOCustomJsonFromBaseJsonProof"
+    },
+    "source_json_io_custom_json_from_base_json_state_result.base_object": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_custom_json_from_base_json_state",
+      "godot_symbol": "source_json_io_custom_json_from_base_json_state_result.base_object",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.CustomJson.fromBaseJson(Class<T>,T,String)",
+      "java_expr": "            this.baseObject = base;",
+      "rule": "baseObject after the call: the base argument, left set (not cleared).",
+      "tests": [
+        "test_c08_json_io_custom_json_from_base_json_registration",
+        "test_all_c08_json_io_custom_json_from_base_json_input_evidence_is_exact",
+        "test_json_io_custom_json_from_base_json_state",
+        "test_reference_graph_and_actual_c08_json_io_custom_json_from_base_json"
+      ],
+      "runtime_proof": "/root/C08JsonIOCustomJsonFromBaseJsonProof"
+    },
+    "source_json_io_custom_json_from_base_json_state_result.result": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_custom_json_from_base_json_state",
+      "godot_symbol": "source_json_io_custom_json_from_base_json_state_result.result",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.CustomJson.fromBaseJson(Class<T>,T,String)",
+      "java_expr": "            return readValue(type, null, new JsonReader().parse(json));",
+      "rule": "readValue result returned unchanged.",
+      "tests": [
+        "test_c08_json_io_custom_json_from_base_json_registration",
+        "test_all_c08_json_io_custom_json_from_base_json_input_evidence_is_exact",
+        "test_json_io_custom_json_from_base_json_state",
+        "test_reference_graph_and_actual_c08_json_io_custom_json_from_base_json"
+      ],
+      "runtime_proof": "/root/C08JsonIOCustomJsonFromBaseJsonProof"
+    },
+    "source_json_io_custom_json_from_base_json_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceJsonIOState.source_json_io_custom_json_from_base_json_state",
+      "godot_symbol": "source_json_io_custom_json_from_base_json_state_result.completed",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "java_method": "JsonIO.CustomJson.fromBaseJson(Class<T>,T,String)",
+      "java_expr": "            return readValue(type, null, new JsonReader().parse(json));",
+      "rule": "True when parse and readValue complete.",
+      "tests": [
+        "test_c08_json_io_custom_json_from_base_json_registration",
+        "test_all_c08_json_io_custom_json_from_base_json_input_evidence_is_exact",
+        "test_json_io_custom_json_from_base_json_state",
+        "test_reference_graph_and_actual_c08_json_io_custom_json_from_base_json"
+      ],
+      "runtime_proof": "/root/C08JsonIOCustomJsonFromBaseJsonProof"
     }
   },
   "version": 1

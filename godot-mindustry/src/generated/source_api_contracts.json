@@ -156650,6 +156650,440 @@
       ],
       "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof",
       "rule": "Source-backed ShortChunkSaveVersion.readMap(DataInput,WorldContext) state from ShortChunkSaveVersion.java."
+    },
+    "SourceJsonIOState.source_json_io_write_bytes_state": {
+      "status": "active",
+      "source_slice": "N2861",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.writeBytes(Object,Class<?>,DataOutputStream)",
+      "params": [
+        {
+          "name": "value",
+          "type": "Variant",
+          "schema": "source_json_io_write_bytes_state_input.value"
+        },
+        {
+          "name": "value_class",
+          "type": "String",
+          "schema": "source_json_io_write_bytes_state_input.value_class"
+        },
+        {
+          "name": "element_type",
+          "type": "Variant",
+          "schema": "source_json_io_write_bytes_state_input.element_type"
+        },
+        {
+          "name": "output",
+          "type": "String",
+          "schema": "source_json_io_write_bytes_state_input.output"
+        },
+        {
+          "name": "written",
+          "type": "String",
+          "schema": "source_json_io_write_bytes_state_input.written"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "known_type",
+        "writer",
+        "written",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_write_bytes_registration",
+        "test_all_c08_json_io_write_bytes_input_evidence_is_exact",
+        "test_json_io_write_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_write_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOWriteBytesProof",
+      "rule": "Source-backed JsonIO.writeBytes(Object,Class<?>,DataOutputStream) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_read_bytes_state": {
+      "status": "active",
+      "source_slice": "N2861",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.readBytes(Class<T>,Class<?>,DataInputStream)",
+      "params": [
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_json_io_read_bytes_state_input.type"
+        },
+        {
+          "name": "element_type",
+          "type": "Variant",
+          "schema": "source_json_io_read_bytes_state_input.element_type"
+        },
+        {
+          "name": "input",
+          "type": "String",
+          "schema": "source_json_io_read_bytes_state_input.input"
+        },
+        {
+          "name": "parsed",
+          "type": "Variant",
+          "schema": "source_json_io_read_bytes_state_input.parsed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "reader",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_read_bytes_registration",
+        "test_all_c08_json_io_read_bytes_input_evidence_is_exact",
+        "test_json_io_read_bytes_state",
+        "test_reference_graph_and_actual_c08_json_io_read_bytes"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadBytesProof",
+      "rule": "Source-backed JsonIO.readBytes(Class<T>,Class<?>,DataInputStream) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_write_state": {
+      "status": "active",
+      "source_slice": "N2861",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.write(Object)",
+      "params": [
+        {
+          "name": "object",
+          "type": "Variant",
+          "schema": "source_json_io_write_state_input.object"
+        },
+        {
+          "name": "object_class",
+          "type": "String",
+          "schema": "source_json_io_write_state_input.object_class"
+        },
+        {
+          "name": "json_text",
+          "type": "String",
+          "schema": "source_json_io_write_state_input.json_text"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_write_registration",
+        "test_all_c08_json_io_write_input_evidence_is_exact",
+        "test_json_io_write_state",
+        "test_reference_graph_and_actual_c08_json_io_write"
+      ],
+      "runtime_proof": "/root/C08JsonIOWriteProof",
+      "rule": "Source-backed JsonIO.write(Object) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_copy_to_dest_state": {
+      "status": "active",
+      "source_slice": "N2861",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.copy(T,T)",
+      "params": [
+        {
+          "name": "object",
+          "type": "Variant",
+          "schema": "source_json_io_copy_to_dest_state_input.object"
+        },
+        {
+          "name": "dest",
+          "type": "Variant",
+          "schema": "source_json_io_copy_to_dest_state_input.dest"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "copied_fields",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_copy_to_dest_registration",
+        "test_all_c08_json_io_copy_to_dest_input_evidence_is_exact",
+        "test_json_io_copy_to_dest_state",
+        "test_reference_graph_and_actual_c08_json_io_copy_to_dest"
+      ],
+      "runtime_proof": "/root/C08JsonIOCopyToDestProof",
+      "rule": "Source-backed JsonIO.copy(T,T) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_copy_state": {
+      "status": "active",
+      "source_slice": "N2861",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.copy(T)",
+      "params": [
+        {
+          "name": "object",
+          "type": "Variant",
+          "schema": "source_json_io_copy_state_input.object"
+        },
+        {
+          "name": "object_class",
+          "type": "String",
+          "schema": "source_json_io_copy_state_input.object_class"
+        },
+        {
+          "name": "json_text",
+          "type": "String",
+          "schema": "source_json_io_copy_state_input.json_text"
+        },
+        {
+          "name": "parsed",
+          "type": "Variant",
+          "schema": "source_json_io_copy_state_input.parsed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_copy_registration",
+        "test_all_c08_json_io_copy_input_evidence_is_exact",
+        "test_json_io_copy_state",
+        "test_reference_graph_and_actual_c08_json_io_copy"
+      ],
+      "runtime_proof": "/root/C08JsonIOCopyProof",
+      "rule": "Source-backed JsonIO.copy(T) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_read_string_state": {
+      "status": "active",
+      "source_slice": "N2861",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.read(Class<T>,String)",
+      "params": [
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_json_io_read_string_state_input.type"
+        },
+        {
+          "name": "string",
+          "type": "Variant",
+          "schema": "source_json_io_read_string_state_input.string"
+        },
+        {
+          "name": "parsed",
+          "type": "Variant",
+          "schema": "source_json_io_read_string_state_input.parsed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "stripped",
+        "result",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_read_string_registration",
+        "test_all_c08_json_io_read_string_input_evidence_is_exact",
+        "test_json_io_read_string_state",
+        "test_reference_graph_and_actual_c08_json_io_read_string"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadStringProof",
+      "rule": "Source-backed JsonIO.read(Class<T>,String) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_read_base_string_state": {
+      "status": "active",
+      "source_slice": "N2861",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.read(Class<T>,T,String)",
+      "params": [
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_json_io_read_base_string_state_input.type"
+        },
+        {
+          "name": "base",
+          "type": "Variant",
+          "schema": "source_json_io_read_base_string_state_input.base"
+        },
+        {
+          "name": "string",
+          "type": "Variant",
+          "schema": "source_json_io_read_base_string_state_input.string"
+        },
+        {
+          "name": "parsed",
+          "type": "Variant",
+          "schema": "source_json_io_read_base_string_state_input.parsed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "stripped",
+        "result",
+        "error",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_read_base_string_registration",
+        "test_all_c08_json_io_read_base_string_input_evidence_is_exact",
+        "test_json_io_read_base_string_state",
+        "test_reference_graph_and_actual_c08_json_io_read_base_string"
+      ],
+      "runtime_proof": "/root/C08JsonIOReadBaseStringProof",
+      "rule": "Source-backed JsonIO.read(Class<T>,T,String) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_print_state": {
+      "status": "active",
+      "source_slice": "N2861",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.print(String)",
+      "params": [
+        {
+          "name": "in_text",
+          "type": "Variant",
+          "schema": "source_json_io_print_state_input.in_text"
+        },
+        {
+          "name": "pretty",
+          "type": "Variant",
+          "schema": "source_json_io_print_state_input.pretty"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "result",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_print_registration",
+        "test_all_c08_json_io_print_input_evidence_is_exact",
+        "test_json_io_print_state",
+        "test_reference_graph_and_actual_c08_json_io_print"
+      ],
+      "runtime_proof": "/root/C08JsonIOPrintProof",
+      "rule": "Source-backed JsonIO.print(String) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_class_tag_state": {
+      "status": "active",
+      "source_slice": "N2861",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.classTag(String,Class<?>)",
+      "params": [
+        {
+          "name": "tag",
+          "type": "String",
+          "schema": "source_json_io_class_tag_state_input.tag"
+        },
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_json_io_class_tag_state_input.type"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "registered_on",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_class_tag_registration",
+        "test_all_c08_json_io_class_tag_input_evidence_is_exact",
+        "test_json_io_class_tag_state",
+        "test_reference_graph_and_actual_c08_json_io_class_tag"
+      ],
+      "runtime_proof": "/root/C08JsonIOClassTagProof",
+      "rule": "Source-backed JsonIO.classTag(String,Class<?>) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_custom_json_from_json_state": {
+      "status": "active",
+      "source_slice": "N2861",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.CustomJson.fromJson(Class<T>,String)",
+      "params": [
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_json_io_custom_json_from_json_state_input.type"
+        },
+        {
+          "name": "json_text",
+          "type": "Variant",
+          "schema": "source_json_io_custom_json_from_json_state_input.json_text"
+        },
+        {
+          "name": "parsed",
+          "type": "Variant",
+          "schema": "source_json_io_custom_json_from_json_state_input.parsed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "base",
+        "result",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_custom_json_from_json_registration",
+        "test_all_c08_json_io_custom_json_from_json_input_evidence_is_exact",
+        "test_json_io_custom_json_from_json_state",
+        "test_reference_graph_and_actual_c08_json_io_custom_json_from_json"
+      ],
+      "runtime_proof": "/root/C08JsonIOCustomJsonFromJsonProof",
+      "rule": "Source-backed JsonIO.CustomJson.fromJson(Class<T>,String) state from JsonIO.java."
+    },
+    "SourceJsonIOState.source_json_io_custom_json_from_base_json_state": {
+      "status": "active",
+      "source_slice": "N2861",
+      "java_source": "core/src/mindustry/io/JsonIO.java",
+      "source_method": "JsonIO.CustomJson.fromBaseJson(Class<T>,T,String)",
+      "params": [
+        {
+          "name": "type",
+          "type": "String",
+          "schema": "source_json_io_custom_json_from_base_json_state_input.type"
+        },
+        {
+          "name": "base",
+          "type": "Variant",
+          "schema": "source_json_io_custom_json_from_base_json_state_input.base"
+        },
+        {
+          "name": "json_text",
+          "type": "Variant",
+          "schema": "source_json_io_custom_json_from_base_json_state_input.json_text"
+        },
+        {
+          "name": "parsed",
+          "type": "Variant",
+          "schema": "source_json_io_custom_json_from_base_json_state_input.parsed"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "base_object",
+        "result",
+        "completed"
+      ],
+      "tests": [
+        "test_c08_json_io_custom_json_from_base_json_registration",
+        "test_all_c08_json_io_custom_json_from_base_json_input_evidence_is_exact",
+        "test_json_io_custom_json_from_base_json_state",
+        "test_reference_graph_and_actual_c08_json_io_custom_json_from_base_json"
+      ],
+      "runtime_proof": "/root/C08JsonIOCustomJsonFromBaseJsonProof",
+      "rule": "Source-backed JsonIO.CustomJson.fromBaseJson(Class<T>,T,String) state from JsonIO.java."
     }
   },
   "policy": {
