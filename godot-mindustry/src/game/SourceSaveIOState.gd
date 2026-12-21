@@ -1600,6 +1600,152 @@ static func source_legacy_save_version_read_map_state(width: int, height: int, g
 		ended = true
 	return {"ops": ops, "creates": creates, "set_blocks": set_blocks, "begun": begun, "ended": ended, "error": "", "completed": true}
 
+# ShortChunkSaveVersion.readMap
+# (ShortChunkSaveVersion.java:46-153, N2860,
+# twin-register qua owner goc N2821): unsigned
+# short dims, begin only when not generating
+# (begin throw never reaches finally end),
+# resize, floor runs short floor/ore + unsigned
+# byte consecutives, air floor swapped to
+# stone, create run; per tile short block (null
+# becomes air), packedCheck bit0 entity, bit1
+# old data, bit2 new data; new data reads
+# data/floorData/overlayData bytes + extraData
+# int before center boolean (read only with
+# entity, isCenter defaults true); setBlock +
+# build enabled only at center; new data
+# assigned after setBlock + onReadTileData;
+# entity at center reads legacy short chunk
+# revision + build.readAll (throw wrapped in
+# IOException) or skips legacy short chunk when
+# no building, then onReadBuilding; entity off
+# center reads nothing more; no entity with
+# old-or-new data never reads consecutives, and
+# old data setBlocks AGAIN then reads one data
+# byte (both formats can run); otherwise
+# unsigned byte consecutives setBlock run.
+# Finally end when not generating.
+# Frame: stream/entity-descriptor.
+static func source_short_chunk_save_version_read_map_state(width: int, height: int, generating: bool, air_id: int, stone_id: int, floor_runs: Array, block_entries: Array, throws_at: String, error: String) -> Dictionary:
+	var w: int = wrapi(width, 0, 65536)
+	var h: int = wrapi(height, 0, 65536)
+	var ops: Array = [["read_unsigned_short", "width", w], ["read_unsigned_short", "height", h], ["is_generating", generating]]
+	var creates: Array = []
+	var set_blocks: Array = []
+	var begun: bool = false
+	var ended: bool = false
+	if not generating:
+		ops.append(["begin"])
+		if throws_at == "begin":
+			return {"ops": ops, "creates": creates, "set_blocks": set_blocks, "begun": false, "ended": false, "error": error, "completed": false}
+		begun = true
+	ops.append(["resize", w, h])
+	if throws_at == "resize":
+		if not generating:
+			ops.append(["end"])
+			ended = true
+		return {"ops": ops, "creates": creates, "set_blocks": set_blocks, "begun": begun, "ended": ended, "error": error, "completed": false}
+	var total: int = w * h
+	var i: int = 0
+	var run_index: int = 0
+	while i < total:
+		var run: Dictionary = floor_runs[run_index] if run_index < floor_runs.size() else {}
+		run_index += 1
+		var floor_id: int = wrapi(int(run.get("floor_id", 0)), -32768, 32768)
+		var ore_id: int = wrapi(int(run.get("ore_id", 0)), -32768, 32768)
+		var consecutives: int = wrapi(int(run.get("consecutives", 0)), 0, 256)
+		ops.append(["read_short", "floor_id", floor_id])
+		ops.append(["read_short", "ore_id", ore_id])
+		ops.append(["read_unsigned_byte", "consecutives", consecutives])
+		if floor_id == air_id:
+			floor_id = stone_id
+		creates.append([i % w, i / w, floor_id, ore_id, 0])
+		ops.append(["create", i % w, i / w, floor_id, ore_id, 0])
+		for j in range(i + 1, i + 1 + consecutives):
+			creates.append([j % w, j / w, floor_id, ore_id, 0])
+			ops.append(["create", j % w, j / w, floor_id, ore_id, 0])
+		i += consecutives + 1
+	i = 0
+	var entry_index: int = 0
+	while i < total:
+		var entry: Dictionary = block_entries[entry_index] if entry_index < block_entries.size() else {}
+		entry_index += 1
+		var block_id: int = wrapi(int(entry.get("block_id", 0)), -32768, 32768)
+		ops.append(["read_short", "block_id", block_id])
+		ops.append(["tile", i])
+		var block: int = air_id if bool(entry.get("block_is_null", false)) else block_id
+		var is_center: bool = true
+		var packed: int = wrapi(int(entry.get("packed_check", 0)), -128, 128)
+		ops.append(["read_byte", "packed_check", packed])
+		var had_entity: bool = (packed & 1) != 0
+		var had_data_old: bool = (packed & 2) != 0
+		var had_data_new: bool = (packed & 4) != 0
+		ops.append(["packed_check", i, had_entity, had_data_old, had_data_new])
+		var data: int = 0
+		var floor_data: int = 0
+		var overlay_data: int = 0
+		var extra_data: int = 0
+		if had_data_new:
+			data = wrapi(int(entry.get("data", 0)), -128, 128)
+			floor_data = wrapi(int(entry.get("floor_data", 0)), -128, 128)
+			overlay_data = wrapi(int(entry.get("overlay_data", 0)), -128, 128)
+			extra_data = wrapi(int(entry.get("extra_data", 0)), -2147483648, 2147483648)
+			ops.append(["read_byte", "data", data])
+			ops.append(["read_byte", "floor_data", floor_data])
+			ops.append(["read_byte", "overlay_data", overlay_data])
+			ops.append(["read_int", "extra_data", extra_data])
+		if had_entity:
+			is_center = bool(entry.get("is_center", true))
+			ops.append(["read_boolean", "is_center", is_center])
+		if is_center:
+			ops.append(["set_block", i, block])
+			set_blocks.append([i, block])
+			if bool(entry.get("build_present", false)):
+				ops.append(["build_enabled", i, true])
+		if had_data_new:
+			ops.append(["tile_data", i, data, floor_data, overlay_data, extra_data])
+			ops.append(["on_read_tile_data"])
+		if had_entity:
+			if is_center:
+				if bool(entry.get("has_building", false)):
+					ops.append(["read_legacy_short_chunk", i])
+					var revision: int = wrapi(int(entry.get("revision", 0)), -128, 128)
+					ops.append(["read_byte", "revision", revision, "in"])
+					if throws_at == "read_all_" + str(i):
+						if not generating:
+							ops.append(["end"])
+							ended = true
+						return {"ops": ops, "creates": creates, "set_blocks": set_blocks, "begun": begun, "ended": ended, "error": "Failed to read tile entity of block: " + str(entry.get("block_name", "")), "completed": false}
+					ops.append(["read_all", i, revision])
+				else:
+					ops.append(["skip_legacy_short_chunk", i])
+					if throws_at == "skip_chunk_" + str(i):
+						if not generating:
+							ops.append(["end"])
+							ended = true
+						return {"ops": ops, "creates": creates, "set_blocks": set_blocks, "begun": begun, "ended": ended, "error": error, "completed": false}
+				ops.append(["on_read_building"])
+		elif had_data_old or had_data_new:
+			if had_data_old:
+				ops.append(["set_block", i, block])
+				set_blocks.append([i, block])
+				var old_data: int = wrapi(int(entry.get("old_data", 0)), -128, 128)
+				ops.append(["read_byte", "old_data", old_data])
+				ops.append(["old_tile_data", i, old_data])
+		else:
+			var block_consecutives: int = wrapi(int(entry.get("consecutives", 0)), 0, 256)
+			ops.append(["read_unsigned_byte", "consecutives", block_consecutives])
+			for j in range(i + 1, i + 1 + block_consecutives):
+				ops.append(["tile", j])
+				ops.append(["set_block", j, block])
+				set_blocks.append([j, block])
+			i += block_consecutives
+		i += 1
+	if not generating:
+		ops.append(["end"])
+		ended = true
+	return {"ops": ops, "creates": creates, "set_blocks": set_blocks, "begun": begun, "ended": ended, "error": "", "completed": true}
+
 # LegacySaveVersion.readLegacyEntities
 # (LegacySaveVersion.java:107-117, N2821):
 # signed byte groups, per group readInt amount

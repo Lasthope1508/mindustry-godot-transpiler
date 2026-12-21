@@ -1099,6 +1099,7 @@ nhãn slot — số thật cấp lúc spawn từ allocations.json.
 - [ ] N2857 `C08ModsLoadModProof` — Linux GREEN 2026-12-18 (8 key). First commit: 0d1aec2e.
 - [ ] N2858 `C08DataManagerRegenerateContentSpritesProof` — Linux GREEN 2026-12-18 (8 key). First commit: 2b286406.
 - [ ] N2859 `C08LegacySaveVersionReadMapProof` — Linux GREEN 2026-12-21 (8 key). First commit: d34db321.
+- [ ] N2860 `C08ShortChunkSaveVersionReadMapProof` — Linux GREEN 2026-12-21 (8 key). First commit: 11f395bb.
   - [ ] N2463 `C07TeamCompareToProof` — Linux GREEN 2026-11-25 ~03:51 (8 key).
     Scene tới Windows theo slice commit `d508da77`. Chưa chạy trên Windows Godot.
   - [ ] N2462 `C07RulesUnitDamageProof` — Linux GREEN 2026-11-25 ~01:20 (8 key).

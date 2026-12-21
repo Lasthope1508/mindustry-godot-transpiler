@@ -394282,6 +394282,184 @@
       },
       "runtime_proof": "/root/C08LegacySaveVersionReadMapProof",
       "rule": "Source-backed LegacySaveVersion.readMap(DataInput,WorldContext) state from LegacySaveVersion.java."
+    },
+    "source_short_chunk_save_version_read_map_state_input": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_short_chunk_save_version_read_map_state",
+      "source_slice": "N2860",
+      "keys": {
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "            context.resize(width, height);",
+          "rule": "stream.readUnsignedShort() width, narrowed to unsigned short; resize and tile index math use it.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_map_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "            context.resize(width, height);",
+          "rule": "stream.readUnsignedShort() height, narrowed to unsigned short.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_map_state"
+          ]
+        },
+        "generating": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "            context.resize(width, height);",
+          "rule": "context.isGenerating(); begin/end only run when false, begin throw skips the finally end.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_map_state"
+          ]
+        },
+        "air_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "                boolean isCenter = true;",
+          "rule": "Blocks.air id; air floor becomes stone and null block becomes air.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_map_state"
+          ]
+        },
+        "stone_id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "                boolean isCenter = true;",
+          "rule": "Blocks.stone.id substituted for an air floor id.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_map_state"
+          ]
+        },
+        "floor_runs": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "                boolean isCenter = true;",
+          "rule": "Per floor-loop iteration {floor_id, ore_id, consecutives}: short floor/ore reads plus unsigned byte consecutives, create run in index order.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_map_state"
+          ]
+        },
+        "block_entries": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "                boolean hadDataOld = (packedCheck & 2) != 0, hadDataNew = (packedCheck & 4) != 0;",
+          "rule": "Per block-loop iteration {block_id, block_is_null, block_name, packed_check, data, floor_data, overlay_data, extra_data, is_center, build_present, has_building, revision, old_data, consecutives}.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_map_state"
+          ]
+        },
+        "throws_at": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "                                throw new IOException(\"Failed to read tile entity of block: \" + block, e);",
+          "rule": "Descriptor throw point: begin, resize, read_all_<i> (chunk throw wrapped in IOException), or skip_chunk_<i>.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_map_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "                                throw new IOException(\"Failed to read tile entity of block: \" + block, e);",
+          "rule": "Error text for begin/resize/skip throws; chunk throws build the Failed to read tile entity message.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof",
+      "rule": "Source-backed ShortChunkSaveVersion.readMap(DataInput,WorldContext) state from ShortChunkSaveVersion.java."
+    },
+    "source_short_chunk_save_version_read_map_state_result": {
+      "status": "active",
+      "owner": "SourceSaveIOState.source_short_chunk_save_version_read_map_state",
+      "source_slice": "N2860",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "                }else if(hadDataOld || hadDataNew){ //never read consecutive blocks if there's any kind of data",
+          "rule": "Stream reads, context, tile and build legs in Java evaluation order, packedCheck flags included.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_map_state"
+          ]
+        },
+        "creates": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "                boolean isCenter = true;",
+          "rule": "Created tiles [x, y, floor_id, ore_id, 0] including consecutive run tiles.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_map_state"
+          ]
+        },
+        "set_blocks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "                        tile.setBlock(block);",
+          "rule": "setBlock legs [index, block_id]: center tiles, old-data second setBlock, and consecutive runs.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_map_state"
+          ]
+        },
+        "begun": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "            context.resize(width, height);",
+          "rule": "True when context.begin() ran without throwing (not generating).",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_map_state"
+          ]
+        },
+        "ended": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "            context.resize(width, height);",
+          "rule": "True when the finally context.end() ran (not generating and begin did not throw).",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_map_state"
+          ]
+        },
+        "error": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "                                throw new IOException(\"Failed to read tile entity of block: \" + block, e);",
+          "rule": "Empty on completion; wrapped chunk message or descriptor error otherwise.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_map_state"
+          ]
+        },
+        "completed": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+          "java_expr": "                }else if(hadDataOld || hadDataNew){ //never read consecutive blocks if there's any kind of data",
+          "rule": "True only when both loops and the finally end complete.",
+          "used_by": [
+            "SourceSaveIOState.source_short_chunk_save_version_read_map_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof",
+      "rule": "Source-backed ShortChunkSaveVersion.readMap(DataInput,WorldContext) state from ShortChunkSaveVersion.java."
     }
   },
   "version": 1

@@ -352457,6 +352457,262 @@
         "test_reference_graph_and_actual_c08_legacy_save_version_read_map"
       ],
       "runtime_proof": "/root/C08LegacySaveVersionReadMapProof"
+    },
+    "source_short_chunk_save_version_read_map_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_map_state",
+      "godot_symbol": "source_short_chunk_save_version_read_map_state_input.width",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "            context.resize(width, height);",
+      "rule": "stream.readUnsignedShort() width, narrowed to unsigned short; resize and tile index math use it.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_map_registration",
+        "test_all_c08_short_chunk_save_version_read_map_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof"
+    },
+    "source_short_chunk_save_version_read_map_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_map_state",
+      "godot_symbol": "source_short_chunk_save_version_read_map_state_input.height",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "            context.resize(width, height);",
+      "rule": "stream.readUnsignedShort() height, narrowed to unsigned short.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_map_registration",
+        "test_all_c08_short_chunk_save_version_read_map_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof"
+    },
+    "source_short_chunk_save_version_read_map_state_input.generating": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_map_state",
+      "godot_symbol": "source_short_chunk_save_version_read_map_state_input.generating",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "            context.resize(width, height);",
+      "rule": "context.isGenerating(); begin/end only run when false, begin throw skips the finally end.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_map_registration",
+        "test_all_c08_short_chunk_save_version_read_map_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof"
+    },
+    "source_short_chunk_save_version_read_map_state_input.air_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_map_state",
+      "godot_symbol": "source_short_chunk_save_version_read_map_state_input.air_id",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                boolean isCenter = true;",
+      "rule": "Blocks.air id; air floor becomes stone and null block becomes air.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_map_registration",
+        "test_all_c08_short_chunk_save_version_read_map_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof"
+    },
+    "source_short_chunk_save_version_read_map_state_input.stone_id": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_map_state",
+      "godot_symbol": "source_short_chunk_save_version_read_map_state_input.stone_id",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                boolean isCenter = true;",
+      "rule": "Blocks.stone.id substituted for an air floor id.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_map_registration",
+        "test_all_c08_short_chunk_save_version_read_map_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof"
+    },
+    "source_short_chunk_save_version_read_map_state_input.floor_runs": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_map_state",
+      "godot_symbol": "source_short_chunk_save_version_read_map_state_input.floor_runs",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                boolean isCenter = true;",
+      "rule": "Per floor-loop iteration {floor_id, ore_id, consecutives}: short floor/ore reads plus unsigned byte consecutives, create run in index order.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_map_registration",
+        "test_all_c08_short_chunk_save_version_read_map_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof"
+    },
+    "source_short_chunk_save_version_read_map_state_input.block_entries": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_map_state",
+      "godot_symbol": "source_short_chunk_save_version_read_map_state_input.block_entries",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                boolean hadDataOld = (packedCheck & 2) != 0, hadDataNew = (packedCheck & 4) != 0;",
+      "rule": "Per block-loop iteration {block_id, block_is_null, block_name, packed_check, data, floor_data, overlay_data, extra_data, is_center, build_present, has_building, revision, old_data, consecutives}.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_map_registration",
+        "test_all_c08_short_chunk_save_version_read_map_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof"
+    },
+    "source_short_chunk_save_version_read_map_state_input.throws_at": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_map_state",
+      "godot_symbol": "source_short_chunk_save_version_read_map_state_input.throws_at",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                                throw new IOException(\"Failed to read tile entity of block: \" + block, e);",
+      "rule": "Descriptor throw point: begin, resize, read_all_<i> (chunk throw wrapped in IOException), or skip_chunk_<i>.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_map_registration",
+        "test_all_c08_short_chunk_save_version_read_map_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof"
+    },
+    "source_short_chunk_save_version_read_map_state_input.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_map_state",
+      "godot_symbol": "source_short_chunk_save_version_read_map_state_input.error",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                                throw new IOException(\"Failed to read tile entity of block: \" + block, e);",
+      "rule": "Error text for begin/resize/skip throws; chunk throws build the Failed to read tile entity message.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_map_registration",
+        "test_all_c08_short_chunk_save_version_read_map_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof"
+    },
+    "source_short_chunk_save_version_read_map_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_map_state",
+      "godot_symbol": "source_short_chunk_save_version_read_map_state_result.ops",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                }else if(hadDataOld || hadDataNew){ //never read consecutive blocks if there's any kind of data",
+      "rule": "Stream reads, context, tile and build legs in Java evaluation order, packedCheck flags included.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_map_registration",
+        "test_all_c08_short_chunk_save_version_read_map_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof"
+    },
+    "source_short_chunk_save_version_read_map_state_result.creates": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_map_state",
+      "godot_symbol": "source_short_chunk_save_version_read_map_state_result.creates",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                boolean isCenter = true;",
+      "rule": "Created tiles [x, y, floor_id, ore_id, 0] including consecutive run tiles.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_map_registration",
+        "test_all_c08_short_chunk_save_version_read_map_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof"
+    },
+    "source_short_chunk_save_version_read_map_state_result.set_blocks": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_map_state",
+      "godot_symbol": "source_short_chunk_save_version_read_map_state_result.set_blocks",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                        tile.setBlock(block);",
+      "rule": "setBlock legs [index, block_id]: center tiles, old-data second setBlock, and consecutive runs.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_map_registration",
+        "test_all_c08_short_chunk_save_version_read_map_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof"
+    },
+    "source_short_chunk_save_version_read_map_state_result.begun": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_map_state",
+      "godot_symbol": "source_short_chunk_save_version_read_map_state_result.begun",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "            context.resize(width, height);",
+      "rule": "True when context.begin() ran without throwing (not generating).",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_map_registration",
+        "test_all_c08_short_chunk_save_version_read_map_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof"
+    },
+    "source_short_chunk_save_version_read_map_state_result.ended": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_map_state",
+      "godot_symbol": "source_short_chunk_save_version_read_map_state_result.ended",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "            context.resize(width, height);",
+      "rule": "True when the finally context.end() ran (not generating and begin did not throw).",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_map_registration",
+        "test_all_c08_short_chunk_save_version_read_map_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof"
+    },
+    "source_short_chunk_save_version_read_map_state_result.error": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_map_state",
+      "godot_symbol": "source_short_chunk_save_version_read_map_state_result.error",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                                throw new IOException(\"Failed to read tile entity of block: \" + block, e);",
+      "rule": "Empty on completion; wrapped chunk message or descriptor error otherwise.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_map_registration",
+        "test_all_c08_short_chunk_save_version_read_map_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof"
+    },
+    "source_short_chunk_save_version_read_map_state_result.completed": {
+      "status": "source-backed",
+      "godot_owner": "SourceSaveIOState.source_short_chunk_save_version_read_map_state",
+      "godot_symbol": "source_short_chunk_save_version_read_map_state_result.completed",
+      "java_source": "core/src/mindustry/io/versions/ShortChunkSaveVersion.java",
+      "java_method": "ShortChunkSaveVersion.readMap(DataInput,WorldContext)",
+      "java_expr": "                }else if(hadDataOld || hadDataNew){ //never read consecutive blocks if there's any kind of data",
+      "rule": "True only when both loops and the finally end complete.",
+      "tests": [
+        "test_c08_short_chunk_save_version_read_map_registration",
+        "test_all_c08_short_chunk_save_version_read_map_input_evidence_is_exact",
+        "test_short_chunk_save_version_read_map_state",
+        "test_reference_graph_and_actual_c08_short_chunk_save_version_read_map"
+      ],
+      "runtime_proof": "/root/C08ShortChunkSaveVersionReadMapProof"
     }
   },
   "version": 1
