@@ -399722,6 +399722,158 @@
       },
       "runtime_proof": "/root/C08UnlockableContentLockedProof",
       "rule": "Source-backed UnlockableContent.locked() state."
+    },
+    "source_packets_connect_get_priority_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_packets_connect_get_priority_state",
+      "source_slice": "N2867",
+      "keys": {
+        "priority": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Packets.java",
+          "java_expr": "            return priorityHigh;",
+          "rule": "Result of Packets.Connect.getPriority().",
+          "used_by": [
+            "SourceNetState.source_packets_connect_get_priority_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PacketsConnectGetPriorityProof",
+      "rule": "Source-backed Packets.Connect.getPriority() state."
+    },
+    "source_packets_disconnect_get_priority_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_packets_disconnect_get_priority_state",
+      "source_slice": "N2867",
+      "keys": {
+        "priority": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Packets.java",
+          "java_expr": "            return priorityHigh;",
+          "rule": "Result of Packets.Disconnect.getPriority().",
+          "used_by": [
+            "SourceNetState.source_packets_disconnect_get_priority_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PacketsDisconnectGetPriorityProof",
+      "rule": "Source-backed Packets.Disconnect.getPriority() state."
+    },
+    "source_packets_asset_stream_incremental_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_packets_asset_stream_incremental_state",
+      "source_slice": "N2867",
+      "keys": {
+        "incremental": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Packets.java",
+          "java_expr": "            return true;",
+          "rule": "Result of Packets.AssetStream.incremental().",
+          "used_by": [
+            "SourceNetState.source_packets_asset_stream_incremental_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PacketsAssetStreamIncrementalProof",
+      "rule": "Source-backed Packets.AssetStream.incremental() state."
+    },
+    "source_packets_stream_begin_allow_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_packets_stream_begin_allow_state",
+      "source_slice": "N2867",
+      "keys": {
+        "server": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Packets.java",
+          "java_expr": "        public boolean allow(boolean server){",
+          "rule": "Whether this is the server side.",
+          "used_by": [
+            "SourceNetState.source_packets_stream_begin_allow_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PacketsStreamBeginAllowProof",
+      "rule": "Source-backed Packets.StreamBegin.allow(boolean) state."
+    },
+    "source_packets_stream_begin_allow_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_packets_stream_begin_allow_state",
+      "source_slice": "N2867",
+      "keys": {
+        "allow": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Packets.java",
+          "java_expr": "            return !server;",
+          "rule": "Result of Packets.StreamBegin.allow(boolean).",
+          "used_by": [
+            "SourceNetState.source_packets_stream_begin_allow_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PacketsStreamBeginAllowProof",
+      "rule": "Source-backed Packets.StreamBegin.allow(boolean) state."
+    },
+    "source_packets_stream_chunk_allow_state_input": {
+      "status": "active",
+      "owner": "SourceNetState.source_packets_stream_chunk_allow_state",
+      "source_slice": "N2867",
+      "keys": {
+        "server": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Packets.java",
+          "java_expr": "        public boolean allow(boolean server){",
+          "rule": "Whether this is the server side.",
+          "used_by": [
+            "SourceNetState.source_packets_stream_chunk_allow_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PacketsStreamChunkAllowProof",
+      "rule": "Source-backed Packets.StreamChunk.allow(boolean) state."
+    },
+    "source_packets_stream_chunk_allow_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_packets_stream_chunk_allow_state",
+      "source_slice": "N2867",
+      "keys": {
+        "allow": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Packets.java",
+          "java_expr": "            return !server;",
+          "rule": "Result of Packets.StreamChunk.allow(boolean).",
+          "used_by": [
+            "SourceNetState.source_packets_stream_chunk_allow_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PacketsStreamChunkAllowProof",
+      "rule": "Source-backed Packets.StreamChunk.allow(boolean) state."
+    },
+    "source_packets_connect_packet_get_priority_state_result": {
+      "status": "active",
+      "owner": "SourceNetState.source_packets_connect_packet_get_priority_state",
+      "source_slice": "N2867",
+      "keys": {
+        "priority": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/net/Packets.java",
+          "java_expr": "            return priorityHigh;",
+          "rule": "Result of Packets.ConnectPacket.getPriority().",
+          "used_by": [
+            "SourceNetState.source_packets_connect_packet_get_priority_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08PacketsConnectPacketGetPriorityProof",
+      "rule": "Source-backed Packets.ConnectPacket.getPriority() state."
     }
   },
   "version": 1

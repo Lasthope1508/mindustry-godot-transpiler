@@ -164576,6 +164576,74 @@
         "UnlockableContent.locked() Windows Godot proof -- debt in GOAL.md section 5: the N2866 proof runs headless on Linux here and waits for a Windows Godot run.",
         "Frame F4 approved by Lasthope 2026-12-21: unlocked() precomputed bool."
       ]
+    },
+    "N2867": {
+      "status": "done",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_class": "mindustry.net.Packets",
+      "java_method": "Packets.Connect.getPriority(); Packets.Disconnect.getPriority(); Packets.AssetStream.incremental(); Packets.StreamBegin.allow(boolean); Packets.StreamChunk.allow(boolean); Packets.ConnectPacket.getPriority()",
+      "godot_owner": "SourceNetState.source_packets_connect_get_priority_state; SourceNetState.source_packets_disconnect_get_priority_state; SourceNetState.source_packets_asset_stream_incremental_state; SourceNetState.source_packets_stream_begin_allow_state; SourceNetState.source_packets_stream_chunk_allow_state; SourceNetState.source_packets_connect_packet_get_priority_state",
+      "exact_exprs": [
+        "    public static class Connect extends Packet{",
+        "    public static class Disconnect extends Packet{",
+        "    public static class AssetStream extends Streamable{",
+        "    public static class StreamBegin extends Packet{",
+        "    public static class StreamChunk extends Packet{",
+        "    public static class ConnectPacket extends Packet{"
+      ],
+      "source_symbols": [
+        "source_packets_connect_get_priority_state_result.priority",
+        "source_packets_disconnect_get_priority_state_result.priority",
+        "source_packets_asset_stream_incremental_state_result.incremental",
+        "source_packets_stream_begin_allow_state_input.server",
+        "source_packets_stream_begin_allow_state_result.allow",
+        "source_packets_stream_chunk_allow_state_input.server",
+        "source_packets_stream_chunk_allow_state_result.allow",
+        "source_packets_connect_packet_get_priority_state_result.priority"
+      ],
+      "tests": [
+        "test_c08_packets_connect_get_priority_registration",
+        "test_all_c08_packets_connect_get_priority_input_evidence_is_exact",
+        "test_packets_connect_get_priority_state",
+        "test_reference_graph_and_actual_c08_packets_connect_get_priority",
+        "test_c08_packets_disconnect_get_priority_registration",
+        "test_all_c08_packets_disconnect_get_priority_input_evidence_is_exact",
+        "test_packets_disconnect_get_priority_state",
+        "test_reference_graph_and_actual_c08_packets_disconnect_get_priority",
+        "test_c08_packets_asset_stream_incremental_registration",
+        "test_all_c08_packets_asset_stream_incremental_input_evidence_is_exact",
+        "test_packets_asset_stream_incremental_state",
+        "test_reference_graph_and_actual_c08_packets_asset_stream_incremental",
+        "test_c08_packets_stream_begin_allow_registration",
+        "test_all_c08_packets_stream_begin_allow_input_evidence_is_exact",
+        "test_packets_stream_begin_allow_state",
+        "test_reference_graph_and_actual_c08_packets_stream_begin_allow",
+        "test_c08_packets_stream_chunk_allow_registration",
+        "test_all_c08_packets_stream_chunk_allow_input_evidence_is_exact",
+        "test_packets_stream_chunk_allow_state",
+        "test_reference_graph_and_actual_c08_packets_stream_chunk_allow",
+        "test_c08_packets_connect_packet_get_priority_registration",
+        "test_all_c08_packets_connect_packet_get_priority_input_evidence_is_exact",
+        "test_packets_connect_packet_get_priority_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_get_priority"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectGetPriorityProof; /root/C08PacketsDisconnectGetPriorityProof; /root/C08PacketsAssetStreamIncrementalProof; /root/C08PacketsStreamBeginAllowProof; /root/C08PacketsStreamChunkAllowProof; /root/C08PacketsConnectPacketGetPriorityProof",
+      "deferred_exprs": [
+        "Packets.Connect.getPriority() Windows Godot proof -- debt in GOAL.md section 5: the N2867 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "twin-register approved by Lasthope 2026-12-21 (research C8-42 SLOT-A7): decl+body of Packets.Connect.getPriority() already owned as exact_exprs of original owner N2602; not re-claimed. Only the unowned inner-class declaration line is claimed as exact_expr.",
+        "Twin/frame approved by Lasthope 2026-12-21 (research C8-42 SLOT-A7, Tier A, canonical-only bundle; net whole-family exception, no further net taken).",
+        "Bundled-slice note: the six N2867 methods (Packets.Connect.getPriority(); Packets.Disconnect.getPriority(); Packets.AssetStream.incremental(); Packets.StreamBegin.allow(boolean); Packets.StreamChunk.allow(boolean); Packets.ConnectPacket.getPriority()) have their own register scripts merging into the SAME N2867 ledger entry; merge idempotent and order preserving.",
+        "Packets.Disconnect.getPriority() Windows Godot proof -- debt in GOAL.md section 5: the N2867 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "twin-register approved by Lasthope 2026-12-21 (research C8-42 SLOT-A7): decl+body of Packets.Disconnect.getPriority() already owned as exact_exprs of original owner N2602; not re-claimed. Only the unowned inner-class declaration line is claimed as exact_expr.",
+        "Packets.AssetStream.incremental() Windows Godot proof -- debt in GOAL.md section 5: the N2867 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "twin-register approved by Lasthope 2026-12-21 (research C8-42 SLOT-A7): decl+body of Packets.AssetStream.incremental() already owned as exact_exprs of original owner N2602; not re-claimed. Only the unowned inner-class declaration line is claimed as exact_expr.",
+        "Packets.StreamBegin.allow(boolean) Windows Godot proof -- debt in GOAL.md section 5: the N2867 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "twin-register approved by Lasthope 2026-12-21 (research C8-42 SLOT-A7): decl+body of Packets.StreamBegin.allow(boolean) already owned as exact_exprs of original owner N2602; not re-claimed. Only the unowned inner-class declaration line is claimed as exact_expr.",
+        "Packets.StreamChunk.allow(boolean) Windows Godot proof -- debt in GOAL.md section 5: the N2867 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "twin-register approved by Lasthope 2026-12-21 (research C8-42 SLOT-A7): decl+body of Packets.StreamChunk.allow(boolean) already owned as exact_exprs of original owner N2602; not re-claimed. Only the unowned inner-class declaration line is claimed as exact_expr.",
+        "Packets.ConnectPacket.getPriority() Windows Godot proof -- debt in GOAL.md section 5: the N2867 proof runs headless on Linux here and waits for a Windows Godot run.",
+        "twin-register approved by Lasthope 2026-12-21 (research C8-42 SLOT-A7): decl+body of Packets.ConnectPacket.getPriority() already owned as exact_exprs of original owner N2602; not re-claimed. Only the unowned inner-class declaration line is claimed as exact_expr."
+      ]
     }
   },
   "version": 1

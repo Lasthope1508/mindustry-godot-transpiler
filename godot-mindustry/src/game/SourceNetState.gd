@@ -93,9 +93,10 @@ static func source_stream_builder_is_done_state(received: int, total: int) -> Di
 # supplies the already-resolved bundle string
 # (or null for extraText when the ".text" key
 # is absent); GD only wraps it in the envelope.
-# The six twin-pending Packets methods
-# (getPriority/allow/incremental, N2602) are
-# NOT in this slice.
+# The six Packets twin methods
+# (getPriority/allow/incremental) were
+# ported later as N2867 (twin-register,
+# original owner N2602).
 
 # Packets.KickReason.toString() (Packets.java:35-36):
 #     public String toString(){
@@ -115,6 +116,36 @@ static func source_kick_reason_to_string_state(reason_name: String, localized: S
 # absent, so the frame value is Variant.
 static func source_kick_reason_extra_text_state(reason_name: String, localized_or_null: Variant) -> Dictionary:
 	return {"extra_text": localized_or_null}
+
+# Packets.Connect.getPriority() (Packets.java:55-57, N2867
+# twin-register, owner N2602): return priorityHigh (= 2).
+static func source_packets_connect_get_priority_state() -> Dictionary:
+	return {"priority": 2}
+
+# Packets.Disconnect.getPriority() (Packets.java:65-67,
+# N2867 twin-register, owner N2602): return priorityHigh.
+static func source_packets_disconnect_get_priority_state() -> Dictionary:
+	return {"priority": 2}
+
+# Packets.AssetStream.incremental() (Packets.java:81-83,
+# N2867 twin-register, owner N2602): return true.
+static func source_packets_asset_stream_incremental_state() -> Dictionary:
+	return {"incremental": true}
+
+# Packets.StreamBegin.allow(boolean) (Packets.java:98-100,
+# N2867 twin-register, owner N2602): return !server.
+static func source_packets_stream_begin_allow_state(server: bool) -> Dictionary:
+	return {"allow": not server}
+
+# Packets.StreamChunk.allow(boolean) (Packets.java:122-124,
+# N2867 twin-register, owner N2602): return !server.
+static func source_packets_stream_chunk_allow_state(server: bool) -> Dictionary:
+	return {"allow": not server}
+
+# Packets.ConnectPacket.getPriority() (Packets.java:189-191,
+# N2867 twin-register, owner N2602): return priorityHigh.
+static func source_packets_connect_packet_get_priority_state() -> Dictionary:
+	return {"priority": 2}
 
 
 # NetClient + NetServer field reads (N2612,

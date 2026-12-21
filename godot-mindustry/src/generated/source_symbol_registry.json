@@ -359145,6 +359145,134 @@
         "test_reference_graph_and_actual_c08_unlockable_content_locked"
       ],
       "runtime_proof": "/root/C08UnlockableContentLockedProof"
+    },
+    "source_packets_connect_get_priority_state_result.priority": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_get_priority_state",
+      "godot_symbol": "source_packets_connect_get_priority_state_result.priority",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.Connect.getPriority()",
+      "java_expr": "            return priorityHigh;",
+      "rule": "Result of Packets.Connect.getPriority().",
+      "tests": [
+        "test_c08_packets_connect_get_priority_registration",
+        "test_all_c08_packets_connect_get_priority_input_evidence_is_exact",
+        "test_packets_connect_get_priority_state",
+        "test_reference_graph_and_actual_c08_packets_connect_get_priority"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectGetPriorityProof"
+    },
+    "source_packets_disconnect_get_priority_state_result.priority": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_disconnect_get_priority_state",
+      "godot_symbol": "source_packets_disconnect_get_priority_state_result.priority",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.Disconnect.getPriority()",
+      "java_expr": "            return priorityHigh;",
+      "rule": "Result of Packets.Disconnect.getPriority().",
+      "tests": [
+        "test_c08_packets_disconnect_get_priority_registration",
+        "test_all_c08_packets_disconnect_get_priority_input_evidence_is_exact",
+        "test_packets_disconnect_get_priority_state",
+        "test_reference_graph_and_actual_c08_packets_disconnect_get_priority"
+      ],
+      "runtime_proof": "/root/C08PacketsDisconnectGetPriorityProof"
+    },
+    "source_packets_asset_stream_incremental_state_result.incremental": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_asset_stream_incremental_state",
+      "godot_symbol": "source_packets_asset_stream_incremental_state_result.incremental",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.AssetStream.incremental()",
+      "java_expr": "            return true;",
+      "rule": "Result of Packets.AssetStream.incremental().",
+      "tests": [
+        "test_c08_packets_asset_stream_incremental_registration",
+        "test_all_c08_packets_asset_stream_incremental_input_evidence_is_exact",
+        "test_packets_asset_stream_incremental_state",
+        "test_reference_graph_and_actual_c08_packets_asset_stream_incremental"
+      ],
+      "runtime_proof": "/root/C08PacketsAssetStreamIncrementalProof"
+    },
+    "source_packets_stream_begin_allow_state_input.server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_begin_allow_state",
+      "godot_symbol": "source_packets_stream_begin_allow_state_input.server",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamBegin.allow(boolean)",
+      "java_expr": "        public boolean allow(boolean server){",
+      "rule": "Whether this is the server side.",
+      "tests": [
+        "test_c08_packets_stream_begin_allow_registration",
+        "test_all_c08_packets_stream_begin_allow_input_evidence_is_exact",
+        "test_packets_stream_begin_allow_state",
+        "test_reference_graph_and_actual_c08_packets_stream_begin_allow"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamBeginAllowProof"
+    },
+    "source_packets_stream_begin_allow_state_result.allow": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_begin_allow_state",
+      "godot_symbol": "source_packets_stream_begin_allow_state_result.allow",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamBegin.allow(boolean)",
+      "java_expr": "            return !server;",
+      "rule": "Result of Packets.StreamBegin.allow(boolean).",
+      "tests": [
+        "test_c08_packets_stream_begin_allow_registration",
+        "test_all_c08_packets_stream_begin_allow_input_evidence_is_exact",
+        "test_packets_stream_begin_allow_state",
+        "test_reference_graph_and_actual_c08_packets_stream_begin_allow"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamBeginAllowProof"
+    },
+    "source_packets_stream_chunk_allow_state_input.server": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_chunk_allow_state",
+      "godot_symbol": "source_packets_stream_chunk_allow_state_input.server",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamChunk.allow(boolean)",
+      "java_expr": "        public boolean allow(boolean server){",
+      "rule": "Whether this is the server side.",
+      "tests": [
+        "test_c08_packets_stream_chunk_allow_registration",
+        "test_all_c08_packets_stream_chunk_allow_input_evidence_is_exact",
+        "test_packets_stream_chunk_allow_state",
+        "test_reference_graph_and_actual_c08_packets_stream_chunk_allow"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamChunkAllowProof"
+    },
+    "source_packets_stream_chunk_allow_state_result.allow": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_stream_chunk_allow_state",
+      "godot_symbol": "source_packets_stream_chunk_allow_state_result.allow",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.StreamChunk.allow(boolean)",
+      "java_expr": "            return !server;",
+      "rule": "Result of Packets.StreamChunk.allow(boolean).",
+      "tests": [
+        "test_c08_packets_stream_chunk_allow_registration",
+        "test_all_c08_packets_stream_chunk_allow_input_evidence_is_exact",
+        "test_packets_stream_chunk_allow_state",
+        "test_reference_graph_and_actual_c08_packets_stream_chunk_allow"
+      ],
+      "runtime_proof": "/root/C08PacketsStreamChunkAllowProof"
+    },
+    "source_packets_connect_packet_get_priority_state_result.priority": {
+      "status": "source-backed",
+      "godot_owner": "SourceNetState.source_packets_connect_packet_get_priority_state",
+      "godot_symbol": "source_packets_connect_packet_get_priority_state_result.priority",
+      "java_source": "core/src/mindustry/net/Packets.java",
+      "java_method": "Packets.ConnectPacket.getPriority()",
+      "java_expr": "            return priorityHigh;",
+      "rule": "Result of Packets.ConnectPacket.getPriority().",
+      "tests": [
+        "test_c08_packets_connect_packet_get_priority_registration",
+        "test_all_c08_packets_connect_packet_get_priority_input_evidence_is_exact",
+        "test_packets_connect_packet_get_priority_state",
+        "test_reference_graph_and_actual_c08_packets_connect_packet_get_priority"
+      ],
+      "runtime_proof": "/root/C08PacketsConnectPacketGetPriorityProof"
     }
   },
   "version": 1
