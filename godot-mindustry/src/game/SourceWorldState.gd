@@ -267,6 +267,13 @@ static func source_world_tile_pos_state(tiles: Dictionary, width: int, height: i
 		y -= 65536
 	return {"tile": _world_tile_lookup(tiles, width, height, x, y)}
 
+
+# World.tile(int,int) (N2866, World.java:122-124):
+# twin-register via N918. Tiles.get bounds/null semantics
+# via the shared lookup; between tile(pos) and tileBuilding.
+static func source_world_tile_xy_state(tiles: Dictionary, width: int, height: int, x: int, y: int) -> Dictionary:
+	return {"tile": _world_tile_lookup(tiles, width, height, x, y)}
+
 # World.tileBuilding(int, int) (N2690,
 # World.java:127-134): with a build, returns
 # the build center tile (tile.build.tile),
@@ -310,6 +317,15 @@ static func source_world_raw_tile_state(tiles: Dictionary, width: int, height: i
 	if x < 0 or x >= width or y < 0 or y >= height:
 		return {"tile": null, "error": str(x) + ", " + str(y) + " out of bounds: width=" + str(width) + ", height=" + str(height)}
 	return {"tile": tiles.get(str(x) + "," + str(y), null), "error": null}
+
+
+# World.tileWorld(float,float) (N2866, World.java:152-154):
+# twin-register via N918. Math.round is floor(v + 0.5),
+# so exact halves round up (toward +inf for negatives).
+static func source_world_tile_world_state(tiles: Dictionary, width: int, height: int, x: float, y: float, tilesize: int) -> Dictionary:
+	var tile_x: int = int(floor(x / float(tilesize) + 0.5))
+	var tile_y: int = int(floor(y / float(tilesize) + 0.5))
+	return {"tile": _world_tile_lookup(tiles, width, height, tile_x, tile_y), "tile_x": tile_x, "tile_y": tile_y}
 
 # World.buildWorld(float, float) (N2690,
 # World.java:156-158): rounds world coords to

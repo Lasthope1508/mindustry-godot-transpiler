@@ -397,6 +397,18 @@ static func source_maps_read_filters_state(str_present: bool, str_value: String,
 	return {"filters": json_result, "ops": [["jsonio_read"]], "source": "json", "floor_checked": 0, "editor_checked": 0, "decoration_checked": 0}
 
 
+
+# Maps.readWaves(String) (N2866, Maps.java:379-381): frame
+# F2. Null returns null without equals; exact "[]" returns
+# a fresh empty seq without JsonIO; anything else (even
+# " []") goes to the JsonIO callee result.
+static func source_maps_read_waves_state(str_present: bool, str_value: String, json_result: Variant) -> Dictionary:
+	if not str_present:
+		return {"waves": null, "equals_checked": false, "json_checked": false}
+	if str_value == "[]":
+		return {"waves": [], "equals_checked": true, "json_checked": false}
+	return {"waves": json_result, "equals_checked": true, "json_checked": true}
+
 # Maps.addDefaultOres(Seq<GenerateFilter>) (N2719,
 # Maps.java:352-359): appends one OreFilter per
 # block that is an overlay AND oreDefault, in

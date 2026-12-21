@@ -398878,6 +398878,850 @@
       },
       "runtime_proof": "/root/C08TeamSenseObjectProof",
       "rule": "Source-backed Team.senseObject(LAccess) state."
+    },
+    "source_maps_read_waves_state_input": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_read_waves_state",
+      "source_slice": "N2866",
+      "keys": {
+        "str_present": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public Seq<SpawnGroup> readWaves(String str){",
+          "rule": "str != null.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_waves_state"
+          ]
+        },
+        "str_value": {
+          "type": "String",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "    public Seq<SpawnGroup> readWaves(String str){",
+          "rule": "The waves string.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_waves_state"
+          ]
+        },
+        "json_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return str == null ? null : str.equals(\"[]\") ? new Seq<>() : Seq.with(JsonIO.json.fromJson(SpawnGroup[].class, str));",
+          "rule": "Seq.with(JsonIO fromJson) callee result.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_waves_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsReadWavesProof",
+      "rule": "Source-backed Maps.readWaves(String) state."
+    },
+    "source_maps_read_waves_state_result": {
+      "status": "active",
+      "owner": "SourceMapsState.source_maps_read_waves_state",
+      "source_slice": "N2866",
+      "keys": {
+        "waves": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return str == null ? null : str.equals(\"[]\") ? new Seq<>() : Seq.with(JsonIO.json.fromJson(SpawnGroup[].class, str));",
+          "rule": "Null, empty seq, or callee result.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_waves_state"
+          ]
+        },
+        "equals_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return str == null ? null : str.equals(\"[]\") ? new Seq<>() : Seq.with(JsonIO.json.fromJson(SpawnGroup[].class, str));",
+          "rule": "Whether str.equals ran.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_waves_state"
+          ]
+        },
+        "json_checked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/maps/Maps.java",
+          "java_expr": "        return str == null ? null : str.equals(\"[]\") ? new Seq<>() : Seq.with(JsonIO.json.fromJson(SpawnGroup[].class, str));",
+          "rule": "Whether JsonIO ran.",
+          "used_by": [
+            "SourceMapsState.source_maps_read_waves_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapsReadWavesProof",
+      "rule": "Source-backed Maps.readWaves(String) state."
+    },
+    "source_content_loader_item_int_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_item_int_state",
+      "source_slice": "N2866",
+      "keys": {
+        "id": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "    public Item item(int id){",
+          "rule": "The item id.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_item_int_state"
+          ]
+        },
+        "content_map": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getByID(ContentType.item, id);",
+          "rule": "Per-type content seqs; item ordinal 0.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_item_int_state"
+          ]
+        },
+        "temporary_mapper": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getByID(ContentType.item, id);",
+          "rule": "Temporary mapper frame or null.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_item_int_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderItemIntProof",
+      "rule": "Source-backed ContentLoader.item(int) state."
+    },
+    "source_content_loader_item_int_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_content_loader_item_int_state",
+      "source_slice": "N2866",
+      "keys": {
+        "content": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/ContentLoader.java",
+          "java_expr": "        return getByID(ContentType.item, id);",
+          "rule": "getByID callee result for type item.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_content_loader_item_int_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08ContentLoaderItemIntProof",
+      "rule": "Source-backed ContentLoader.item(int) state."
+    },
+    "source_world_tile_xy_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_tile_xy_state",
+      "source_slice": "N2866",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public Tile tile(int x, int y){",
+          "rule": "Tile map keyed x,y.",
+          "used_by": [
+            "SourceWorldState.source_world_tile_xy_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public Tile tile(int x, int y){",
+          "rule": "Tiles width.",
+          "used_by": [
+            "SourceWorldState.source_world_tile_xy_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public Tile tile(int x, int y){",
+          "rule": "Tiles height.",
+          "used_by": [
+            "SourceWorldState.source_world_tile_xy_state"
+          ]
+        },
+        "x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public Tile tile(int x, int y){",
+          "rule": "Tile x.",
+          "used_by": [
+            "SourceWorldState.source_world_tile_xy_state"
+          ]
+        },
+        "y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public Tile tile(int x, int y){",
+          "rule": "Tile y.",
+          "used_by": [
+            "SourceWorldState.source_world_tile_xy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldTileXyProof",
+      "rule": "Source-backed World.tile(int,int) state."
+    },
+    "source_world_tile_xy_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_tile_xy_state",
+      "source_slice": "N2866",
+      "keys": {
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tiles.get(x, y);",
+          "rule": "Tile or null out of bounds/missing.",
+          "used_by": [
+            "SourceWorldState.source_world_tile_xy_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldTileXyProof",
+      "rule": "Source-backed World.tile(int,int) state."
+    },
+    "source_world_tile_world_state_input": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_tile_world_state",
+      "source_slice": "N2866",
+      "keys": {
+        "tiles": {
+          "type": "Dictionary",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public @Nullable Tile tileWorld(float x, float y){",
+          "rule": "Tile map keyed x,y.",
+          "used_by": [
+            "SourceWorldState.source_world_tile_world_state"
+          ]
+        },
+        "width": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public @Nullable Tile tileWorld(float x, float y){",
+          "rule": "Tiles width.",
+          "used_by": [
+            "SourceWorldState.source_world_tile_world_state"
+          ]
+        },
+        "height": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public @Nullable Tile tileWorld(float x, float y){",
+          "rule": "Tiles height.",
+          "used_by": [
+            "SourceWorldState.source_world_tile_world_state"
+          ]
+        },
+        "x": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public @Nullable Tile tileWorld(float x, float y){",
+          "rule": "World x.",
+          "used_by": [
+            "SourceWorldState.source_world_tile_world_state"
+          ]
+        },
+        "y": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "    public @Nullable Tile tileWorld(float x, float y){",
+          "rule": "World y.",
+          "used_by": [
+            "SourceWorldState.source_world_tile_world_state"
+          ]
+        },
+        "tilesize": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile(Math.round(x / tilesize), Math.round(y / tilesize));",
+          "rule": "Tilesize divisor.",
+          "used_by": [
+            "SourceWorldState.source_world_tile_world_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldTileWorldProof",
+      "rule": "Source-backed World.tileWorld(float,float) state."
+    },
+    "source_world_tile_world_state_result": {
+      "status": "active",
+      "owner": "SourceWorldState.source_world_tile_world_state",
+      "source_slice": "N2866",
+      "keys": {
+        "tile": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile(Math.round(x / tilesize), Math.round(y / tilesize));",
+          "rule": "Rounded tile or null.",
+          "used_by": [
+            "SourceWorldState.source_world_tile_world_state"
+          ]
+        },
+        "tile_x": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile(Math.round(x / tilesize), Math.round(y / tilesize));",
+          "rule": "Math.round(x/tilesize).",
+          "used_by": [
+            "SourceWorldState.source_world_tile_world_state"
+          ]
+        },
+        "tile_y": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/core/World.java",
+          "java_expr": "        return tile(Math.round(x / tilesize), Math.round(y / tilesize));",
+          "rule": "Math.round(y/tilesize).",
+          "used_by": [
+            "SourceWorldState.source_world_tile_world_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WorldTileWorldProof",
+      "rule": "Source-backed World.tileWorld(float,float) state."
+    },
+    "source_map_objectives_clear_state_input": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_clear_state",
+      "source_slice": "N2866",
+      "keys": {
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "    public void clear(){",
+          "rule": "All objectives seq.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_clear_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesClearProof",
+      "rule": "Source-backed MapObjectives.clear() state."
+    },
+    "source_map_objectives_clear_state_result": {
+      "status": "active",
+      "owner": "SourceMapObjectivesState.source_map_objectives_clear_state",
+      "source_slice": "N2866",
+      "keys": {
+        "all": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        all.clear();",
+          "rule": "Cleared seq.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_clear_state"
+          ]
+        },
+        "cleared_count": {
+          "type": "int",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        all.clear();",
+          "rule": "Count before clear.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_clear_state"
+          ]
+        },
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/MapObjectives.java",
+          "java_expr": "        all.clear();",
+          "rule": "Clear op.",
+          "used_by": [
+            "SourceMapObjectivesState.source_map_objectives_clear_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MapObjectivesClearProof",
+      "rule": "Source-backed MapObjectives.clear() state."
+    },
+    "source_waves_generate_state_input": {
+      "status": "active",
+      "owner": "SourceWavesState.source_waves_generate_state",
+      "source_slice": "N2866",
+      "keys": {
+        "difficulty": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "    public static Seq<SpawnGroup> generate(float difficulty){",
+          "rule": "Difficulty.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_state"
+          ]
+        },
+        "callee_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        return generate(Mathf.pow(difficulty, 1.12f), new Rand(), false);",
+          "rule": "Delegate callee result.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WavesGenerateProof",
+      "rule": "Source-backed Waves.generate(float) state."
+    },
+    "source_waves_generate_state_result": {
+      "status": "active",
+      "owner": "SourceWavesState.source_waves_generate_state",
+      "source_slice": "N2866",
+      "keys": {
+        "spawns": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        return generate(Mathf.pow(difficulty, 1.12f), new Rand(), false);",
+          "rule": "Callee result verbatim.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_state"
+          ]
+        },
+        "scaled_difficulty": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        return generate(Mathf.pow(difficulty, 1.12f), new Rand(), false);",
+          "rule": "Mathf.pow(difficulty, 1.12f).",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_state"
+          ]
+        },
+        "rand_new": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        return generate(Mathf.pow(difficulty, 1.12f), new Rand(), false);",
+          "rule": "Fresh Rand created.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_state"
+          ]
+        },
+        "attack": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        return generate(Mathf.pow(difficulty, 1.12f), new Rand(), false);",
+          "rule": "Attack flag false.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WavesGenerateProof",
+      "rule": "Source-backed Waves.generate(float) state."
+    },
+    "source_waves_generate_rand_attack_state_input": {
+      "status": "active",
+      "owner": "SourceWavesState.source_waves_generate_rand_attack_state",
+      "source_slice": "N2866",
+      "keys": {
+        "difficulty": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "    public static Seq<SpawnGroup> generate(float difficulty, Rand rand, boolean attack){",
+          "rule": "Difficulty.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_rand_attack_state"
+          ]
+        },
+        "rand": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "    public static Seq<SpawnGroup> generate(float difficulty, Rand rand, boolean attack){",
+          "rule": "Rand token by identity.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_rand_attack_state"
+          ]
+        },
+        "attack": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "    public static Seq<SpawnGroup> generate(float difficulty, Rand rand, boolean attack){",
+          "rule": "Attack flag.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_rand_attack_state"
+          ]
+        },
+        "callee_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        return generate(difficulty, rand, attack, false);",
+          "rule": "Delegate callee result.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_rand_attack_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WavesGenerateRandAttackProof",
+      "rule": "Source-backed Waves.generate(float,Rand,boolean) state."
+    },
+    "source_waves_generate_rand_attack_state_result": {
+      "status": "active",
+      "owner": "SourceWavesState.source_waves_generate_rand_attack_state",
+      "source_slice": "N2866",
+      "keys": {
+        "spawns": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        return generate(difficulty, rand, attack, false);",
+          "rule": "Callee result verbatim.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_rand_attack_state"
+          ]
+        },
+        "air_only": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        return generate(difficulty, rand, attack, false);",
+          "rule": "Air-only false.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_rand_attack_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WavesGenerateRandAttackProof",
+      "rule": "Source-backed Waves.generate(float,Rand,boolean) state."
+    },
+    "source_waves_generate_rand_attack_air_state_input": {
+      "status": "active",
+      "owner": "SourceWavesState.source_waves_generate_rand_attack_air_state",
+      "source_slice": "N2866",
+      "keys": {
+        "difficulty": {
+          "type": "float",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "    public static Seq<SpawnGroup> generate(float difficulty, Rand rand, boolean attack, boolean airOnly){",
+          "rule": "Difficulty.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_rand_attack_air_state"
+          ]
+        },
+        "rand": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "    public static Seq<SpawnGroup> generate(float difficulty, Rand rand, boolean attack, boolean airOnly){",
+          "rule": "Rand token.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_rand_attack_air_state"
+          ]
+        },
+        "attack": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "    public static Seq<SpawnGroup> generate(float difficulty, Rand rand, boolean attack, boolean airOnly){",
+          "rule": "Attack flag.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_rand_attack_air_state"
+          ]
+        },
+        "air_only": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "    public static Seq<SpawnGroup> generate(float difficulty, Rand rand, boolean attack, boolean airOnly){",
+          "rule": "Air-only flag.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_rand_attack_air_state"
+          ]
+        },
+        "callee_result": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        return generate(difficulty, rand, attack, airOnly, false);",
+          "rule": "Delegate callee result.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_rand_attack_air_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WavesGenerateRandAttackAirProof",
+      "rule": "Source-backed Waves.generate(float,Rand,boolean,boolean) state."
+    },
+    "source_waves_generate_rand_attack_air_state_result": {
+      "status": "active",
+      "owner": "SourceWavesState.source_waves_generate_rand_attack_air_state",
+      "source_slice": "N2866",
+      "keys": {
+        "spawns": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        return generate(difficulty, rand, attack, airOnly, false);",
+          "rule": "Callee result verbatim.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_rand_attack_air_state"
+          ]
+        },
+        "naval": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/game/Waves.java",
+          "java_expr": "        return generate(difficulty, rand, attack, airOnly, false);",
+          "rule": "Naval false.",
+          "used_by": [
+            "SourceWavesState.source_waves_generate_rand_attack_air_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08WavesGenerateRandAttackAirProof",
+      "rule": "Source-backed Waves.generate(float,Rand,boolean,boolean) state."
+    },
+    "source_mappable_content_to_string_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_mappable_content_to_string_state",
+      "source_slice": "N2866",
+      "keys": {
+        "name": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/MappableContent.java",
+          "java_expr": "    public String toString(){",
+          "rule": "Content name.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_mappable_content_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MappableContentToStringProof",
+      "rule": "Source-backed MappableContent.toString() state."
+    },
+    "source_mappable_content_to_string_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_mappable_content_to_string_state",
+      "source_slice": "N2866",
+      "keys": {
+        "to_string": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/MappableContent.java",
+          "java_expr": "        return name;",
+          "rule": "Name verbatim.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_mappable_content_to_string_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08MappableContentToStringProof",
+      "rule": "Source-backed MappableContent.toString() state."
+    },
+    "source_unlockable_content_research_requirements_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_research_requirements_state",
+      "source_slice": "N2866",
+      "keys": {
+        "empty_stacks": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    public ItemStack[] researchRequirements(){",
+          "rule": "ItemStack.empty shared array.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_research_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentResearchRequirementsProof",
+      "rule": "Source-backed UnlockableContent.researchRequirements() state."
+    },
+    "source_unlockable_content_research_requirements_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_research_requirements_state",
+      "source_slice": "N2866",
+      "keys": {
+        "requirements": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return ItemStack.empty;",
+          "rule": "Shared empty array by identity.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_research_requirements_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentResearchRequirementsProof",
+      "rule": "Source-backed UnlockableContent.researchRequirements() state."
+    },
+    "source_unlockable_content_get_dependencies_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_get_dependencies_state",
+      "source_slice": "N2866",
+      "keys": {
+        "cons": {
+          "type": "Variant",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    public void getDependencies(Cons<UnlockableContent> cons){",
+          "rule": "Consumer token.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_get_dependencies_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentGetDependenciesProof",
+      "rule": "Source-backed UnlockableContent.getDependencies(Cons<UnlockableContent>) state."
+    },
+    "source_unlockable_content_get_dependencies_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_get_dependencies_state",
+      "source_slice": "N2866",
+      "keys": {
+        "ops": {
+          "type": "Array",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    public void getDependencies(Cons<UnlockableContent> cons){",
+          "rule": "No ops, empty body.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_get_dependencies_state"
+          ]
+        },
+        "cons_called": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "    public void getDependencies(Cons<UnlockableContent> cons){",
+          "rule": "Consumer never invoked.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_get_dependencies_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentGetDependenciesProof",
+      "rule": "Source-backed UnlockableContent.getDependencies(Cons<UnlockableContent>) state."
+    },
+    "source_unlockable_content_unlocked_now_host_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_host_state",
+      "source_slice": "N2866",
+      "keys": {
+        "is_campaign": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return !state.isCampaign() || unlockedHost();",
+          "rule": "state.isCampaign() precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_host_state"
+          ]
+        },
+        "unlocked_host": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return !state.isCampaign() || unlockedHost();",
+          "rule": "unlockedHost() precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_host_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentUnlockedNowHostProof",
+      "rule": "Source-backed UnlockableContent.unlockedNowHost() state."
+    },
+    "source_unlockable_content_unlocked_now_host_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_host_state",
+      "source_slice": "N2866",
+      "keys": {
+        "unlocked_now_host": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return !state.isCampaign() || unlockedHost();",
+          "rule": "Not campaign or host unlocked.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_host_state"
+          ]
+        },
+        "host_evaluated": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return !state.isCampaign() || unlockedHost();",
+          "rule": "Whether unlockedHost ran.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_host_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentUnlockedNowHostProof",
+      "rule": "Source-backed UnlockableContent.unlockedNowHost() state."
+    },
+    "source_unlockable_content_locked_state_input": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_locked_state",
+      "source_slice": "N2866",
+      "keys": {
+        "unlocked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return !unlocked();",
+          "rule": "unlocked() precomputed.",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_locked_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentLockedProof",
+      "rule": "Source-backed UnlockableContent.locked() state."
+    },
+    "source_unlockable_content_locked_state_result": {
+      "status": "active",
+      "owner": "SourceContentRegistryRuntimeState.source_unlockable_content_locked_state",
+      "source_slice": "N2866",
+      "keys": {
+        "locked": {
+          "type": "bool",
+          "status": "source-backed",
+          "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+          "java_expr": "        return !unlocked();",
+          "rule": "Negation of unlocked().",
+          "used_by": [
+            "SourceContentRegistryRuntimeState.source_unlockable_content_locked_state"
+          ]
+        }
+      },
+      "runtime_proof": "/root/C08UnlockableContentLockedProof",
+      "rule": "Source-backed UnlockableContent.locked() state."
     }
   },
   "version": 1

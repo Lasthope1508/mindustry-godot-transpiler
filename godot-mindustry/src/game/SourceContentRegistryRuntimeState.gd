@@ -979,6 +979,13 @@ static func source_unlockable_content_get_logic_id_state(logic_id: int) -> Dicti
 static func source_unlockable_content_display_description_state(description: String, mod_present: bool, mod_suffix: String) -> Dictionary:
 	return {"display_description": description if not mod_present else description + mod_suffix}
 
+
+# UnlockableContent.researchRequirements() (N2866,
+# UnlockableContent.java:201-203): twin-register via
+# N1311. Base default returns shared ItemStack.empty.
+static func source_unlockable_content_research_requirements_state(empty_stacks: Array) -> Dictionary:
+	return {"requirements": empty_stacks}
+
 # UnlockableContent.emoji() (N2668, UnlockableContent.java:205-206):
 #     public String emoji(){
 #         return Fonts.getUnicodeStr(name);
@@ -1022,6 +1029,13 @@ static func source_unlockable_content_emoji_char_state(name: String, unicode_ico
 # displayDescription (140) and isHidden (229).
 static func source_unlockable_content_has_emoji_state(name: String, string_icons: Dictionary) -> Dictionary:
 	return {"has_emoji": string_icons.has(name)}
+
+
+# UnlockableContent.getDependencies(Cons) (N2866,
+# UnlockableContent.java:220-222): twin-register via
+# N1316. Empty base body; cons is never invoked.
+static func source_unlockable_content_get_dependencies_state(cons: Variant) -> Dictionary:
+	return {"ops": [], "cons_called": false, "cons": cons}
 
 # UnlockableContent.isHidden() (N2605, UnlockableContent.java:229-231):
 #     public boolean isHidden(){
@@ -1078,6 +1092,16 @@ static func source_unlockable_content_quiet_unlock_state(name: String, unlocked:
 	if not unlocked_now:
 		return {"unlocked": true, "settings_ops": [{"op": "put", "key": name + "-unlocked", "value": true}]}
 	return {"unlocked": unlocked, "settings_ops": []}
+
+
+# UnlockableContent.unlockedNowHost() (N2866,
+# UnlockableContent.java:261-263): twin-register via
+# N2124. Short-circuit: non-campaign is true without
+# evaluating unlockedHost.
+static func source_unlockable_content_unlocked_now_host_state(is_campaign: bool, unlocked_host: bool) -> Dictionary:
+	if not is_campaign:
+		return {"unlocked_now_host": true, "host_evaluated": false}
+	return {"unlocked_now_host": unlocked_host, "host_evaluated": true}
 
 # UnlockableContent.unlockedHost() (N2678,
 # UnlockableContent.java:266-270):
@@ -1156,6 +1180,19 @@ static func source_unlockable_content_clear_unlock_state(name: String, unlocked:
 	if unlocked:
 		return {"unlocked": false, "settings_ops": [{"op": "put", "key": name + "-unlocked", "value": false}]}
 	return {"unlocked": false, "settings_ops": []}
+
+
+
+# UnlockableContent.locked() (N2866, UnlockableContent.java:
+# 291-293): frame F4, unlocked() precomputed bool.
+static func source_unlockable_content_locked_state(unlocked: bool) -> Dictionary:
+	return {"locked": not unlocked}
+
+# MappableContent.toString() (N2866, MappableContent.java:
+# 16-18): twin-register via N1784. Name verbatim, no
+# localizedName, no type/id suffix.
+static func source_mappable_content_to_string_state(name: Variant) -> Dictionary:
+	return {"to_string": name}
 
 # Content.toString() (N2607, Content.java:74-76):
 #     public String toString(){
@@ -5628,6 +5665,13 @@ static func source_content_loader_block_string_state(name, name_map, fallback_ma
 # one Item; item(int) stays twin-pending via N1468.
 static func source_content_loader_items_state(content_map: Array) -> Dictionary:
 	return source_content_loader_get_by_state(0, content_map)
+
+
+# ContentLoader.item(int) (N2866, ContentLoader.java:300-302):
+# twin-register via N1468 (decl owned there). Pure delegate
+# into get_by_id with ordinal 0 (item), like liquid(int).
+static func source_content_loader_item_int_state(id: int, content_map: Array, temporary_mapper) -> Dictionary:
+	return source_content_loader_get_by_id_state(0, id, content_map, temporary_mapper)
 
 # ContentLoader.item(String) (N2564, ContentLoader.java:304-306):
 #     public Item item(String name){

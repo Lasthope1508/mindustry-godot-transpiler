@@ -79,3 +79,21 @@ static func source_waves_get_state(cached_spawns: Variant, dagger_present: bool)
 		_group("toxopid", 210, 2147483647, 35, 40, 1.0, 1000.0, 35.0, 1, null, null),
 		]
 	return {"spawns": spawns if spawns != null else [], "cached_spawns": spawns}
+
+# Waves.generate(float) (N2866, Waves.java:258-261): frame
+# F5 delegate only; full body is C7. Power curve 1.12,
+# fresh Rand, attack=false; callee result verbatim.
+static func source_waves_generate_state(difficulty: float, callee_result: Variant) -> Dictionary:
+	var scaled: float = PackedFloat32Array([pow(difficulty, 1.12)])[0]
+	return {"spawns": callee_result, "scaled_difficulty": scaled, "rand_new": true, "attack": false, "ops": [["generate", scaled, "new_rand", false]]}
+
+# Waves.generate(float,Rand,boolean) (N2866, Waves.java:
+# 263-265): frame F5 delegate, airOnly=false.
+static func source_waves_generate_rand_attack_state(difficulty: float, rand: Variant, attack: bool, callee_result: Variant) -> Dictionary:
+	return {"spawns": callee_result, "difficulty": difficulty, "rand": rand, "attack": attack, "air_only": false, "ops": [["generate", difficulty, rand, attack, false]]}
+
+# Waves.generate(float,Rand,boolean,boolean) (N2866,
+# Waves.java:267-269): frame F5 delegate, naval=false;
+# the 5-arg full body is C7, not ported here.
+static func source_waves_generate_rand_attack_air_state(difficulty: float, rand: Variant, attack: bool, air_only: bool, callee_result: Variant) -> Dictionary:
+	return {"spawns": callee_result, "difficulty": difficulty, "rand": rand, "attack": attack, "air_only": air_only, "naval": false, "ops": [["generate", difficulty, rand, attack, air_only, false]]}

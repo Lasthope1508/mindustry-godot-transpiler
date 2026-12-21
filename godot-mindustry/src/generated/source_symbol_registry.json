@@ -358169,6 +358169,982 @@
         "test_reference_graph_and_actual_c08_team_sense_object"
       ],
       "runtime_proof": "/root/C08TeamSenseObjectProof"
+    },
+    "source_maps_read_waves_state_input.str_present": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_read_waves_state",
+      "godot_symbol": "source_maps_read_waves_state_input.str_present",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.readWaves(String)",
+      "java_expr": "    public Seq<SpawnGroup> readWaves(String str){",
+      "rule": "str != null.",
+      "tests": [
+        "test_c08_maps_read_waves_registration",
+        "test_all_c08_maps_read_waves_input_evidence_is_exact",
+        "test_maps_read_waves_state",
+        "test_reference_graph_and_actual_c08_maps_read_waves"
+      ],
+      "runtime_proof": "/root/C08MapsReadWavesProof"
+    },
+    "source_maps_read_waves_state_input.str_value": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_read_waves_state",
+      "godot_symbol": "source_maps_read_waves_state_input.str_value",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.readWaves(String)",
+      "java_expr": "    public Seq<SpawnGroup> readWaves(String str){",
+      "rule": "The waves string.",
+      "tests": [
+        "test_c08_maps_read_waves_registration",
+        "test_all_c08_maps_read_waves_input_evidence_is_exact",
+        "test_maps_read_waves_state",
+        "test_reference_graph_and_actual_c08_maps_read_waves"
+      ],
+      "runtime_proof": "/root/C08MapsReadWavesProof"
+    },
+    "source_maps_read_waves_state_input.json_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_read_waves_state",
+      "godot_symbol": "source_maps_read_waves_state_input.json_result",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.readWaves(String)",
+      "java_expr": "        return str == null ? null : str.equals(\"[]\") ? new Seq<>() : Seq.with(JsonIO.json.fromJson(SpawnGroup[].class, str));",
+      "rule": "Seq.with(JsonIO fromJson) callee result.",
+      "tests": [
+        "test_c08_maps_read_waves_registration",
+        "test_all_c08_maps_read_waves_input_evidence_is_exact",
+        "test_maps_read_waves_state",
+        "test_reference_graph_and_actual_c08_maps_read_waves"
+      ],
+      "runtime_proof": "/root/C08MapsReadWavesProof"
+    },
+    "source_maps_read_waves_state_result.waves": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_read_waves_state",
+      "godot_symbol": "source_maps_read_waves_state_result.waves",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.readWaves(String)",
+      "java_expr": "        return str == null ? null : str.equals(\"[]\") ? new Seq<>() : Seq.with(JsonIO.json.fromJson(SpawnGroup[].class, str));",
+      "rule": "Null, empty seq, or callee result.",
+      "tests": [
+        "test_c08_maps_read_waves_registration",
+        "test_all_c08_maps_read_waves_input_evidence_is_exact",
+        "test_maps_read_waves_state",
+        "test_reference_graph_and_actual_c08_maps_read_waves"
+      ],
+      "runtime_proof": "/root/C08MapsReadWavesProof"
+    },
+    "source_maps_read_waves_state_result.equals_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_read_waves_state",
+      "godot_symbol": "source_maps_read_waves_state_result.equals_checked",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.readWaves(String)",
+      "java_expr": "        return str == null ? null : str.equals(\"[]\") ? new Seq<>() : Seq.with(JsonIO.json.fromJson(SpawnGroup[].class, str));",
+      "rule": "Whether str.equals ran.",
+      "tests": [
+        "test_c08_maps_read_waves_registration",
+        "test_all_c08_maps_read_waves_input_evidence_is_exact",
+        "test_maps_read_waves_state",
+        "test_reference_graph_and_actual_c08_maps_read_waves"
+      ],
+      "runtime_proof": "/root/C08MapsReadWavesProof"
+    },
+    "source_maps_read_waves_state_result.json_checked": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapsState.source_maps_read_waves_state",
+      "godot_symbol": "source_maps_read_waves_state_result.json_checked",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "java_method": "Maps.readWaves(String)",
+      "java_expr": "        return str == null ? null : str.equals(\"[]\") ? new Seq<>() : Seq.with(JsonIO.json.fromJson(SpawnGroup[].class, str));",
+      "rule": "Whether JsonIO ran.",
+      "tests": [
+        "test_c08_maps_read_waves_registration",
+        "test_all_c08_maps_read_waves_input_evidence_is_exact",
+        "test_maps_read_waves_state",
+        "test_reference_graph_and_actual_c08_maps_read_waves"
+      ],
+      "runtime_proof": "/root/C08MapsReadWavesProof"
+    },
+    "source_content_loader_item_int_state_input.id": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_item_int_state",
+      "godot_symbol": "source_content_loader_item_int_state_input.id",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.item(int)",
+      "java_expr": "    public Item item(int id){",
+      "rule": "The item id.",
+      "tests": [
+        "test_c08_content_loader_item_int_registration",
+        "test_all_c08_content_loader_item_int_input_evidence_is_exact",
+        "test_content_loader_item_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_item_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderItemIntProof"
+    },
+    "source_content_loader_item_int_state_input.content_map": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_item_int_state",
+      "godot_symbol": "source_content_loader_item_int_state_input.content_map",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.item(int)",
+      "java_expr": "        return getByID(ContentType.item, id);",
+      "rule": "Per-type content seqs; item ordinal 0.",
+      "tests": [
+        "test_c08_content_loader_item_int_registration",
+        "test_all_c08_content_loader_item_int_input_evidence_is_exact",
+        "test_content_loader_item_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_item_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderItemIntProof"
+    },
+    "source_content_loader_item_int_state_input.temporary_mapper": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_item_int_state",
+      "godot_symbol": "source_content_loader_item_int_state_input.temporary_mapper",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.item(int)",
+      "java_expr": "        return getByID(ContentType.item, id);",
+      "rule": "Temporary mapper frame or null.",
+      "tests": [
+        "test_c08_content_loader_item_int_registration",
+        "test_all_c08_content_loader_item_int_input_evidence_is_exact",
+        "test_content_loader_item_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_item_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderItemIntProof"
+    },
+    "source_content_loader_item_int_state_result.content": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_content_loader_item_int_state",
+      "godot_symbol": "source_content_loader_item_int_state_result.content",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "java_method": "ContentLoader.item(int)",
+      "java_expr": "        return getByID(ContentType.item, id);",
+      "rule": "getByID callee result for type item.",
+      "tests": [
+        "test_c08_content_loader_item_int_registration",
+        "test_all_c08_content_loader_item_int_input_evidence_is_exact",
+        "test_content_loader_item_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_item_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderItemIntProof"
+    },
+    "source_world_tile_xy_state_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_xy_state",
+      "godot_symbol": "source_world_tile_xy_state_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tile(int,int)",
+      "java_expr": "    public Tile tile(int x, int y){",
+      "rule": "Tile map keyed x,y.",
+      "tests": [
+        "test_c08_world_tile_xy_registration",
+        "test_all_c08_world_tile_xy_input_evidence_is_exact",
+        "test_world_tile_xy_state",
+        "test_reference_graph_and_actual_c08_world_tile_xy"
+      ],
+      "runtime_proof": "/root/C08WorldTileXyProof"
+    },
+    "source_world_tile_xy_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_xy_state",
+      "godot_symbol": "source_world_tile_xy_state_input.width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tile(int,int)",
+      "java_expr": "    public Tile tile(int x, int y){",
+      "rule": "Tiles width.",
+      "tests": [
+        "test_c08_world_tile_xy_registration",
+        "test_all_c08_world_tile_xy_input_evidence_is_exact",
+        "test_world_tile_xy_state",
+        "test_reference_graph_and_actual_c08_world_tile_xy"
+      ],
+      "runtime_proof": "/root/C08WorldTileXyProof"
+    },
+    "source_world_tile_xy_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_xy_state",
+      "godot_symbol": "source_world_tile_xy_state_input.height",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tile(int,int)",
+      "java_expr": "    public Tile tile(int x, int y){",
+      "rule": "Tiles height.",
+      "tests": [
+        "test_c08_world_tile_xy_registration",
+        "test_all_c08_world_tile_xy_input_evidence_is_exact",
+        "test_world_tile_xy_state",
+        "test_reference_graph_and_actual_c08_world_tile_xy"
+      ],
+      "runtime_proof": "/root/C08WorldTileXyProof"
+    },
+    "source_world_tile_xy_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_xy_state",
+      "godot_symbol": "source_world_tile_xy_state_input.x",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tile(int,int)",
+      "java_expr": "    public Tile tile(int x, int y){",
+      "rule": "Tile x.",
+      "tests": [
+        "test_c08_world_tile_xy_registration",
+        "test_all_c08_world_tile_xy_input_evidence_is_exact",
+        "test_world_tile_xy_state",
+        "test_reference_graph_and_actual_c08_world_tile_xy"
+      ],
+      "runtime_proof": "/root/C08WorldTileXyProof"
+    },
+    "source_world_tile_xy_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_xy_state",
+      "godot_symbol": "source_world_tile_xy_state_input.y",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tile(int,int)",
+      "java_expr": "    public Tile tile(int x, int y){",
+      "rule": "Tile y.",
+      "tests": [
+        "test_c08_world_tile_xy_registration",
+        "test_all_c08_world_tile_xy_input_evidence_is_exact",
+        "test_world_tile_xy_state",
+        "test_reference_graph_and_actual_c08_world_tile_xy"
+      ],
+      "runtime_proof": "/root/C08WorldTileXyProof"
+    },
+    "source_world_tile_xy_state_result.tile": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_xy_state",
+      "godot_symbol": "source_world_tile_xy_state_result.tile",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tile(int,int)",
+      "java_expr": "        return tiles.get(x, y);",
+      "rule": "Tile or null out of bounds/missing.",
+      "tests": [
+        "test_c08_world_tile_xy_registration",
+        "test_all_c08_world_tile_xy_input_evidence_is_exact",
+        "test_world_tile_xy_state",
+        "test_reference_graph_and_actual_c08_world_tile_xy"
+      ],
+      "runtime_proof": "/root/C08WorldTileXyProof"
+    },
+    "source_world_tile_world_state_input.tiles": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_world_state",
+      "godot_symbol": "source_world_tile_world_state_input.tiles",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tileWorld(float,float)",
+      "java_expr": "    public @Nullable Tile tileWorld(float x, float y){",
+      "rule": "Tile map keyed x,y.",
+      "tests": [
+        "test_c08_world_tile_world_registration",
+        "test_all_c08_world_tile_world_input_evidence_is_exact",
+        "test_world_tile_world_state",
+        "test_reference_graph_and_actual_c08_world_tile_world"
+      ],
+      "runtime_proof": "/root/C08WorldTileWorldProof"
+    },
+    "source_world_tile_world_state_input.width": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_world_state",
+      "godot_symbol": "source_world_tile_world_state_input.width",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tileWorld(float,float)",
+      "java_expr": "    public @Nullable Tile tileWorld(float x, float y){",
+      "rule": "Tiles width.",
+      "tests": [
+        "test_c08_world_tile_world_registration",
+        "test_all_c08_world_tile_world_input_evidence_is_exact",
+        "test_world_tile_world_state",
+        "test_reference_graph_and_actual_c08_world_tile_world"
+      ],
+      "runtime_proof": "/root/C08WorldTileWorldProof"
+    },
+    "source_world_tile_world_state_input.height": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_world_state",
+      "godot_symbol": "source_world_tile_world_state_input.height",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tileWorld(float,float)",
+      "java_expr": "    public @Nullable Tile tileWorld(float x, float y){",
+      "rule": "Tiles height.",
+      "tests": [
+        "test_c08_world_tile_world_registration",
+        "test_all_c08_world_tile_world_input_evidence_is_exact",
+        "test_world_tile_world_state",
+        "test_reference_graph_and_actual_c08_world_tile_world"
+      ],
+      "runtime_proof": "/root/C08WorldTileWorldProof"
+    },
+    "source_world_tile_world_state_input.x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_world_state",
+      "godot_symbol": "source_world_tile_world_state_input.x",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tileWorld(float,float)",
+      "java_expr": "    public @Nullable Tile tileWorld(float x, float y){",
+      "rule": "World x.",
+      "tests": [
+        "test_c08_world_tile_world_registration",
+        "test_all_c08_world_tile_world_input_evidence_is_exact",
+        "test_world_tile_world_state",
+        "test_reference_graph_and_actual_c08_world_tile_world"
+      ],
+      "runtime_proof": "/root/C08WorldTileWorldProof"
+    },
+    "source_world_tile_world_state_input.y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_world_state",
+      "godot_symbol": "source_world_tile_world_state_input.y",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tileWorld(float,float)",
+      "java_expr": "    public @Nullable Tile tileWorld(float x, float y){",
+      "rule": "World y.",
+      "tests": [
+        "test_c08_world_tile_world_registration",
+        "test_all_c08_world_tile_world_input_evidence_is_exact",
+        "test_world_tile_world_state",
+        "test_reference_graph_and_actual_c08_world_tile_world"
+      ],
+      "runtime_proof": "/root/C08WorldTileWorldProof"
+    },
+    "source_world_tile_world_state_input.tilesize": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_world_state",
+      "godot_symbol": "source_world_tile_world_state_input.tilesize",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tileWorld(float,float)",
+      "java_expr": "        return tile(Math.round(x / tilesize), Math.round(y / tilesize));",
+      "rule": "Tilesize divisor.",
+      "tests": [
+        "test_c08_world_tile_world_registration",
+        "test_all_c08_world_tile_world_input_evidence_is_exact",
+        "test_world_tile_world_state",
+        "test_reference_graph_and_actual_c08_world_tile_world"
+      ],
+      "runtime_proof": "/root/C08WorldTileWorldProof"
+    },
+    "source_world_tile_world_state_result.tile": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_world_state",
+      "godot_symbol": "source_world_tile_world_state_result.tile",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tileWorld(float,float)",
+      "java_expr": "        return tile(Math.round(x / tilesize), Math.round(y / tilesize));",
+      "rule": "Rounded tile or null.",
+      "tests": [
+        "test_c08_world_tile_world_registration",
+        "test_all_c08_world_tile_world_input_evidence_is_exact",
+        "test_world_tile_world_state",
+        "test_reference_graph_and_actual_c08_world_tile_world"
+      ],
+      "runtime_proof": "/root/C08WorldTileWorldProof"
+    },
+    "source_world_tile_world_state_result.tile_x": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_world_state",
+      "godot_symbol": "source_world_tile_world_state_result.tile_x",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tileWorld(float,float)",
+      "java_expr": "        return tile(Math.round(x / tilesize), Math.round(y / tilesize));",
+      "rule": "Math.round(x/tilesize).",
+      "tests": [
+        "test_c08_world_tile_world_registration",
+        "test_all_c08_world_tile_world_input_evidence_is_exact",
+        "test_world_tile_world_state",
+        "test_reference_graph_and_actual_c08_world_tile_world"
+      ],
+      "runtime_proof": "/root/C08WorldTileWorldProof"
+    },
+    "source_world_tile_world_state_result.tile_y": {
+      "status": "source-backed",
+      "godot_owner": "SourceWorldState.source_world_tile_world_state",
+      "godot_symbol": "source_world_tile_world_state_result.tile_y",
+      "java_source": "core/src/mindustry/core/World.java",
+      "java_method": "World.tileWorld(float,float)",
+      "java_expr": "        return tile(Math.round(x / tilesize), Math.round(y / tilesize));",
+      "rule": "Math.round(y/tilesize).",
+      "tests": [
+        "test_c08_world_tile_world_registration",
+        "test_all_c08_world_tile_world_input_evidence_is_exact",
+        "test_world_tile_world_state",
+        "test_reference_graph_and_actual_c08_world_tile_world"
+      ],
+      "runtime_proof": "/root/C08WorldTileWorldProof"
+    },
+    "source_map_objectives_clear_state_input.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_clear_state",
+      "godot_symbol": "source_map_objectives_clear_state_input.all",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.clear()",
+      "java_expr": "    public void clear(){",
+      "rule": "All objectives seq.",
+      "tests": [
+        "test_c08_map_objectives_clear_registration",
+        "test_all_c08_map_objectives_clear_input_evidence_is_exact",
+        "test_map_objectives_clear_state",
+        "test_reference_graph_and_actual_c08_map_objectives_clear"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesClearProof"
+    },
+    "source_map_objectives_clear_state_result.all": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_clear_state",
+      "godot_symbol": "source_map_objectives_clear_state_result.all",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.clear()",
+      "java_expr": "        all.clear();",
+      "rule": "Cleared seq.",
+      "tests": [
+        "test_c08_map_objectives_clear_registration",
+        "test_all_c08_map_objectives_clear_input_evidence_is_exact",
+        "test_map_objectives_clear_state",
+        "test_reference_graph_and_actual_c08_map_objectives_clear"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesClearProof"
+    },
+    "source_map_objectives_clear_state_result.cleared_count": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_clear_state",
+      "godot_symbol": "source_map_objectives_clear_state_result.cleared_count",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.clear()",
+      "java_expr": "        all.clear();",
+      "rule": "Count before clear.",
+      "tests": [
+        "test_c08_map_objectives_clear_registration",
+        "test_all_c08_map_objectives_clear_input_evidence_is_exact",
+        "test_map_objectives_clear_state",
+        "test_reference_graph_and_actual_c08_map_objectives_clear"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesClearProof"
+    },
+    "source_map_objectives_clear_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceMapObjectivesState.source_map_objectives_clear_state",
+      "godot_symbol": "source_map_objectives_clear_state_result.ops",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "java_method": "MapObjectives.clear()",
+      "java_expr": "        all.clear();",
+      "rule": "Clear op.",
+      "tests": [
+        "test_c08_map_objectives_clear_registration",
+        "test_all_c08_map_objectives_clear_input_evidence_is_exact",
+        "test_map_objectives_clear_state",
+        "test_reference_graph_and_actual_c08_map_objectives_clear"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesClearProof"
+    },
+    "source_waves_generate_state_input.difficulty": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_state",
+      "godot_symbol": "source_waves_generate_state_input.difficulty",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float)",
+      "java_expr": "    public static Seq<SpawnGroup> generate(float difficulty){",
+      "rule": "Difficulty.",
+      "tests": [
+        "test_c08_waves_generate_registration",
+        "test_all_c08_waves_generate_input_evidence_is_exact",
+        "test_waves_generate_state",
+        "test_reference_graph_and_actual_c08_waves_generate"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateProof"
+    },
+    "source_waves_generate_state_input.callee_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_state",
+      "godot_symbol": "source_waves_generate_state_input.callee_result",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float)",
+      "java_expr": "        return generate(Mathf.pow(difficulty, 1.12f), new Rand(), false);",
+      "rule": "Delegate callee result.",
+      "tests": [
+        "test_c08_waves_generate_registration",
+        "test_all_c08_waves_generate_input_evidence_is_exact",
+        "test_waves_generate_state",
+        "test_reference_graph_and_actual_c08_waves_generate"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateProof"
+    },
+    "source_waves_generate_state_result.spawns": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_state",
+      "godot_symbol": "source_waves_generate_state_result.spawns",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float)",
+      "java_expr": "        return generate(Mathf.pow(difficulty, 1.12f), new Rand(), false);",
+      "rule": "Callee result verbatim.",
+      "tests": [
+        "test_c08_waves_generate_registration",
+        "test_all_c08_waves_generate_input_evidence_is_exact",
+        "test_waves_generate_state",
+        "test_reference_graph_and_actual_c08_waves_generate"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateProof"
+    },
+    "source_waves_generate_state_result.scaled_difficulty": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_state",
+      "godot_symbol": "source_waves_generate_state_result.scaled_difficulty",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float)",
+      "java_expr": "        return generate(Mathf.pow(difficulty, 1.12f), new Rand(), false);",
+      "rule": "Mathf.pow(difficulty, 1.12f).",
+      "tests": [
+        "test_c08_waves_generate_registration",
+        "test_all_c08_waves_generate_input_evidence_is_exact",
+        "test_waves_generate_state",
+        "test_reference_graph_and_actual_c08_waves_generate"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateProof"
+    },
+    "source_waves_generate_state_result.rand_new": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_state",
+      "godot_symbol": "source_waves_generate_state_result.rand_new",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float)",
+      "java_expr": "        return generate(Mathf.pow(difficulty, 1.12f), new Rand(), false);",
+      "rule": "Fresh Rand created.",
+      "tests": [
+        "test_c08_waves_generate_registration",
+        "test_all_c08_waves_generate_input_evidence_is_exact",
+        "test_waves_generate_state",
+        "test_reference_graph_and_actual_c08_waves_generate"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateProof"
+    },
+    "source_waves_generate_state_result.attack": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_state",
+      "godot_symbol": "source_waves_generate_state_result.attack",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float)",
+      "java_expr": "        return generate(Mathf.pow(difficulty, 1.12f), new Rand(), false);",
+      "rule": "Attack flag false.",
+      "tests": [
+        "test_c08_waves_generate_registration",
+        "test_all_c08_waves_generate_input_evidence_is_exact",
+        "test_waves_generate_state",
+        "test_reference_graph_and_actual_c08_waves_generate"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateProof"
+    },
+    "source_waves_generate_rand_attack_state_input.difficulty": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_rand_attack_state",
+      "godot_symbol": "source_waves_generate_rand_attack_state_input.difficulty",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean)",
+      "java_expr": "    public static Seq<SpawnGroup> generate(float difficulty, Rand rand, boolean attack){",
+      "rule": "Difficulty.",
+      "tests": [
+        "test_c08_waves_generate_rand_attack_registration",
+        "test_all_c08_waves_generate_rand_attack_input_evidence_is_exact",
+        "test_waves_generate_rand_attack_state",
+        "test_reference_graph_and_actual_c08_waves_generate_rand_attack"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateRandAttackProof"
+    },
+    "source_waves_generate_rand_attack_state_input.rand": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_rand_attack_state",
+      "godot_symbol": "source_waves_generate_rand_attack_state_input.rand",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean)",
+      "java_expr": "    public static Seq<SpawnGroup> generate(float difficulty, Rand rand, boolean attack){",
+      "rule": "Rand token by identity.",
+      "tests": [
+        "test_c08_waves_generate_rand_attack_registration",
+        "test_all_c08_waves_generate_rand_attack_input_evidence_is_exact",
+        "test_waves_generate_rand_attack_state",
+        "test_reference_graph_and_actual_c08_waves_generate_rand_attack"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateRandAttackProof"
+    },
+    "source_waves_generate_rand_attack_state_input.attack": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_rand_attack_state",
+      "godot_symbol": "source_waves_generate_rand_attack_state_input.attack",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean)",
+      "java_expr": "    public static Seq<SpawnGroup> generate(float difficulty, Rand rand, boolean attack){",
+      "rule": "Attack flag.",
+      "tests": [
+        "test_c08_waves_generate_rand_attack_registration",
+        "test_all_c08_waves_generate_rand_attack_input_evidence_is_exact",
+        "test_waves_generate_rand_attack_state",
+        "test_reference_graph_and_actual_c08_waves_generate_rand_attack"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateRandAttackProof"
+    },
+    "source_waves_generate_rand_attack_state_input.callee_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_rand_attack_state",
+      "godot_symbol": "source_waves_generate_rand_attack_state_input.callee_result",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean)",
+      "java_expr": "        return generate(difficulty, rand, attack, false);",
+      "rule": "Delegate callee result.",
+      "tests": [
+        "test_c08_waves_generate_rand_attack_registration",
+        "test_all_c08_waves_generate_rand_attack_input_evidence_is_exact",
+        "test_waves_generate_rand_attack_state",
+        "test_reference_graph_and_actual_c08_waves_generate_rand_attack"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateRandAttackProof"
+    },
+    "source_waves_generate_rand_attack_state_result.spawns": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_rand_attack_state",
+      "godot_symbol": "source_waves_generate_rand_attack_state_result.spawns",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean)",
+      "java_expr": "        return generate(difficulty, rand, attack, false);",
+      "rule": "Callee result verbatim.",
+      "tests": [
+        "test_c08_waves_generate_rand_attack_registration",
+        "test_all_c08_waves_generate_rand_attack_input_evidence_is_exact",
+        "test_waves_generate_rand_attack_state",
+        "test_reference_graph_and_actual_c08_waves_generate_rand_attack"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateRandAttackProof"
+    },
+    "source_waves_generate_rand_attack_state_result.air_only": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_rand_attack_state",
+      "godot_symbol": "source_waves_generate_rand_attack_state_result.air_only",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean)",
+      "java_expr": "        return generate(difficulty, rand, attack, false);",
+      "rule": "Air-only false.",
+      "tests": [
+        "test_c08_waves_generate_rand_attack_registration",
+        "test_all_c08_waves_generate_rand_attack_input_evidence_is_exact",
+        "test_waves_generate_rand_attack_state",
+        "test_reference_graph_and_actual_c08_waves_generate_rand_attack"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateRandAttackProof"
+    },
+    "source_waves_generate_rand_attack_air_state_input.difficulty": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_rand_attack_air_state",
+      "godot_symbol": "source_waves_generate_rand_attack_air_state_input.difficulty",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean)",
+      "java_expr": "    public static Seq<SpawnGroup> generate(float difficulty, Rand rand, boolean attack, boolean airOnly){",
+      "rule": "Difficulty.",
+      "tests": [
+        "test_c08_waves_generate_rand_attack_air_registration",
+        "test_all_c08_waves_generate_rand_attack_air_input_evidence_is_exact",
+        "test_waves_generate_rand_attack_air_state",
+        "test_reference_graph_and_actual_c08_waves_generate_rand_attack_air"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateRandAttackAirProof"
+    },
+    "source_waves_generate_rand_attack_air_state_input.rand": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_rand_attack_air_state",
+      "godot_symbol": "source_waves_generate_rand_attack_air_state_input.rand",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean)",
+      "java_expr": "    public static Seq<SpawnGroup> generate(float difficulty, Rand rand, boolean attack, boolean airOnly){",
+      "rule": "Rand token.",
+      "tests": [
+        "test_c08_waves_generate_rand_attack_air_registration",
+        "test_all_c08_waves_generate_rand_attack_air_input_evidence_is_exact",
+        "test_waves_generate_rand_attack_air_state",
+        "test_reference_graph_and_actual_c08_waves_generate_rand_attack_air"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateRandAttackAirProof"
+    },
+    "source_waves_generate_rand_attack_air_state_input.attack": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_rand_attack_air_state",
+      "godot_symbol": "source_waves_generate_rand_attack_air_state_input.attack",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean)",
+      "java_expr": "    public static Seq<SpawnGroup> generate(float difficulty, Rand rand, boolean attack, boolean airOnly){",
+      "rule": "Attack flag.",
+      "tests": [
+        "test_c08_waves_generate_rand_attack_air_registration",
+        "test_all_c08_waves_generate_rand_attack_air_input_evidence_is_exact",
+        "test_waves_generate_rand_attack_air_state",
+        "test_reference_graph_and_actual_c08_waves_generate_rand_attack_air"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateRandAttackAirProof"
+    },
+    "source_waves_generate_rand_attack_air_state_input.air_only": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_rand_attack_air_state",
+      "godot_symbol": "source_waves_generate_rand_attack_air_state_input.air_only",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean)",
+      "java_expr": "    public static Seq<SpawnGroup> generate(float difficulty, Rand rand, boolean attack, boolean airOnly){",
+      "rule": "Air-only flag.",
+      "tests": [
+        "test_c08_waves_generate_rand_attack_air_registration",
+        "test_all_c08_waves_generate_rand_attack_air_input_evidence_is_exact",
+        "test_waves_generate_rand_attack_air_state",
+        "test_reference_graph_and_actual_c08_waves_generate_rand_attack_air"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateRandAttackAirProof"
+    },
+    "source_waves_generate_rand_attack_air_state_input.callee_result": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_rand_attack_air_state",
+      "godot_symbol": "source_waves_generate_rand_attack_air_state_input.callee_result",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean)",
+      "java_expr": "        return generate(difficulty, rand, attack, airOnly, false);",
+      "rule": "Delegate callee result.",
+      "tests": [
+        "test_c08_waves_generate_rand_attack_air_registration",
+        "test_all_c08_waves_generate_rand_attack_air_input_evidence_is_exact",
+        "test_waves_generate_rand_attack_air_state",
+        "test_reference_graph_and_actual_c08_waves_generate_rand_attack_air"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateRandAttackAirProof"
+    },
+    "source_waves_generate_rand_attack_air_state_result.spawns": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_rand_attack_air_state",
+      "godot_symbol": "source_waves_generate_rand_attack_air_state_result.spawns",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean)",
+      "java_expr": "        return generate(difficulty, rand, attack, airOnly, false);",
+      "rule": "Callee result verbatim.",
+      "tests": [
+        "test_c08_waves_generate_rand_attack_air_registration",
+        "test_all_c08_waves_generate_rand_attack_air_input_evidence_is_exact",
+        "test_waves_generate_rand_attack_air_state",
+        "test_reference_graph_and_actual_c08_waves_generate_rand_attack_air"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateRandAttackAirProof"
+    },
+    "source_waves_generate_rand_attack_air_state_result.naval": {
+      "status": "source-backed",
+      "godot_owner": "SourceWavesState.source_waves_generate_rand_attack_air_state",
+      "godot_symbol": "source_waves_generate_rand_attack_air_state_result.naval",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "java_method": "Waves.generate(float,Rand,boolean,boolean)",
+      "java_expr": "        return generate(difficulty, rand, attack, airOnly, false);",
+      "rule": "Naval false.",
+      "tests": [
+        "test_c08_waves_generate_rand_attack_air_registration",
+        "test_all_c08_waves_generate_rand_attack_air_input_evidence_is_exact",
+        "test_waves_generate_rand_attack_air_state",
+        "test_reference_graph_and_actual_c08_waves_generate_rand_attack_air"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateRandAttackAirProof"
+    },
+    "source_mappable_content_to_string_state_input.name": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_mappable_content_to_string_state",
+      "godot_symbol": "source_mappable_content_to_string_state_input.name",
+      "java_source": "core/src/mindustry/ctype/MappableContent.java",
+      "java_method": "MappableContent.toString()",
+      "java_expr": "    public String toString(){",
+      "rule": "Content name.",
+      "tests": [
+        "test_c08_mappable_content_to_string_registration",
+        "test_all_c08_mappable_content_to_string_input_evidence_is_exact",
+        "test_mappable_content_to_string_state",
+        "test_reference_graph_and_actual_c08_mappable_content_to_string"
+      ],
+      "runtime_proof": "/root/C08MappableContentToStringProof"
+    },
+    "source_mappable_content_to_string_state_result.to_string": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_mappable_content_to_string_state",
+      "godot_symbol": "source_mappable_content_to_string_state_result.to_string",
+      "java_source": "core/src/mindustry/ctype/MappableContent.java",
+      "java_method": "MappableContent.toString()",
+      "java_expr": "        return name;",
+      "rule": "Name verbatim.",
+      "tests": [
+        "test_c08_mappable_content_to_string_registration",
+        "test_all_c08_mappable_content_to_string_input_evidence_is_exact",
+        "test_mappable_content_to_string_state",
+        "test_reference_graph_and_actual_c08_mappable_content_to_string"
+      ],
+      "runtime_proof": "/root/C08MappableContentToStringProof"
+    },
+    "source_unlockable_content_research_requirements_state_input.empty_stacks": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_research_requirements_state",
+      "godot_symbol": "source_unlockable_content_research_requirements_state_input.empty_stacks",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.researchRequirements()",
+      "java_expr": "    public ItemStack[] researchRequirements(){",
+      "rule": "ItemStack.empty shared array.",
+      "tests": [
+        "test_c08_unlockable_content_research_requirements_registration",
+        "test_all_c08_unlockable_content_research_requirements_input_evidence_is_exact",
+        "test_unlockable_content_research_requirements_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_research_requirements"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentResearchRequirementsProof"
+    },
+    "source_unlockable_content_research_requirements_state_result.requirements": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_research_requirements_state",
+      "godot_symbol": "source_unlockable_content_research_requirements_state_result.requirements",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.researchRequirements()",
+      "java_expr": "        return ItemStack.empty;",
+      "rule": "Shared empty array by identity.",
+      "tests": [
+        "test_c08_unlockable_content_research_requirements_registration",
+        "test_all_c08_unlockable_content_research_requirements_input_evidence_is_exact",
+        "test_unlockable_content_research_requirements_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_research_requirements"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentResearchRequirementsProof"
+    },
+    "source_unlockable_content_get_dependencies_state_input.cons": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_get_dependencies_state",
+      "godot_symbol": "source_unlockable_content_get_dependencies_state_input.cons",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.getDependencies(Cons<UnlockableContent>)",
+      "java_expr": "    public void getDependencies(Cons<UnlockableContent> cons){",
+      "rule": "Consumer token.",
+      "tests": [
+        "test_c08_unlockable_content_get_dependencies_registration",
+        "test_all_c08_unlockable_content_get_dependencies_input_evidence_is_exact",
+        "test_unlockable_content_get_dependencies_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_get_dependencies"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentGetDependenciesProof"
+    },
+    "source_unlockable_content_get_dependencies_state_result.ops": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_get_dependencies_state",
+      "godot_symbol": "source_unlockable_content_get_dependencies_state_result.ops",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.getDependencies(Cons<UnlockableContent>)",
+      "java_expr": "    public void getDependencies(Cons<UnlockableContent> cons){",
+      "rule": "No ops, empty body.",
+      "tests": [
+        "test_c08_unlockable_content_get_dependencies_registration",
+        "test_all_c08_unlockable_content_get_dependencies_input_evidence_is_exact",
+        "test_unlockable_content_get_dependencies_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_get_dependencies"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentGetDependenciesProof"
+    },
+    "source_unlockable_content_get_dependencies_state_result.cons_called": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_get_dependencies_state",
+      "godot_symbol": "source_unlockable_content_get_dependencies_state_result.cons_called",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.getDependencies(Cons<UnlockableContent>)",
+      "java_expr": "    public void getDependencies(Cons<UnlockableContent> cons){",
+      "rule": "Consumer never invoked.",
+      "tests": [
+        "test_c08_unlockable_content_get_dependencies_registration",
+        "test_all_c08_unlockable_content_get_dependencies_input_evidence_is_exact",
+        "test_unlockable_content_get_dependencies_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_get_dependencies"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentGetDependenciesProof"
+    },
+    "source_unlockable_content_unlocked_now_host_state_input.is_campaign": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_host_state",
+      "godot_symbol": "source_unlockable_content_unlocked_now_host_state_input.is_campaign",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlockedNowHost()",
+      "java_expr": "        return !state.isCampaign() || unlockedHost();",
+      "rule": "state.isCampaign() precomputed.",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_now_host_registration",
+        "test_all_c08_unlockable_content_unlocked_now_host_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_now_host_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_now_host"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedNowHostProof"
+    },
+    "source_unlockable_content_unlocked_now_host_state_input.unlocked_host": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_host_state",
+      "godot_symbol": "source_unlockable_content_unlocked_now_host_state_input.unlocked_host",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlockedNowHost()",
+      "java_expr": "        return !state.isCampaign() || unlockedHost();",
+      "rule": "unlockedHost() precomputed.",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_now_host_registration",
+        "test_all_c08_unlockable_content_unlocked_now_host_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_now_host_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_now_host"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedNowHostProof"
+    },
+    "source_unlockable_content_unlocked_now_host_state_result.unlocked_now_host": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_host_state",
+      "godot_symbol": "source_unlockable_content_unlocked_now_host_state_result.unlocked_now_host",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlockedNowHost()",
+      "java_expr": "        return !state.isCampaign() || unlockedHost();",
+      "rule": "Not campaign or host unlocked.",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_now_host_registration",
+        "test_all_c08_unlockable_content_unlocked_now_host_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_now_host_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_now_host"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedNowHostProof"
+    },
+    "source_unlockable_content_unlocked_now_host_state_result.host_evaluated": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_host_state",
+      "godot_symbol": "source_unlockable_content_unlocked_now_host_state_result.host_evaluated",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.unlockedNowHost()",
+      "java_expr": "        return !state.isCampaign() || unlockedHost();",
+      "rule": "Whether unlockedHost ran.",
+      "tests": [
+        "test_c08_unlockable_content_unlocked_now_host_registration",
+        "test_all_c08_unlockable_content_unlocked_now_host_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_now_host_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_now_host"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedNowHostProof"
+    },
+    "source_unlockable_content_locked_state_input.unlocked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_locked_state",
+      "godot_symbol": "source_unlockable_content_locked_state_input.unlocked",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.locked()",
+      "java_expr": "        return !unlocked();",
+      "rule": "unlocked() precomputed.",
+      "tests": [
+        "test_c08_unlockable_content_locked_registration",
+        "test_all_c08_unlockable_content_locked_input_evidence_is_exact",
+        "test_unlockable_content_locked_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_locked"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentLockedProof"
+    },
+    "source_unlockable_content_locked_state_result.locked": {
+      "status": "source-backed",
+      "godot_owner": "SourceContentRegistryRuntimeState.source_unlockable_content_locked_state",
+      "godot_symbol": "source_unlockable_content_locked_state_result.locked",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "java_method": "UnlockableContent.locked()",
+      "java_expr": "        return !unlocked();",
+      "rule": "Negation of unlocked().",
+      "tests": [
+        "test_c08_unlockable_content_locked_registration",
+        "test_all_c08_unlockable_content_locked_input_evidence_is_exact",
+        "test_unlockable_content_locked_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_locked"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentLockedProof"
     }
   },
   "version": 1

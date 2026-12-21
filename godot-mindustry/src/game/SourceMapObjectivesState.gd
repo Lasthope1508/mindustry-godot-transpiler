@@ -264,6 +264,13 @@ static func source_map_objectives_any_state(qualified_count: int) -> Dictionary:
 	return {"any": qualified_count > 0}
 
 
+
+# MapObjectives.clear() (N2866, MapObjectives.java:155-157):
+# twin-register via N900. Clears only the all seq; the
+# frame returns the cleared copy plus the prior count.
+static func source_map_objectives_clear_state(all: Array) -> Dictionary:
+	return {"all": [], "cleared_count": all.size(), "ops": [["all_clear"]]}
+
 # MapObjectives.eachRunning (MapObjectives.java:160-162):
 # qualified objectives only, in all order; the consumer
 # is not invoked, the visited names are returned.

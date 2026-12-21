@@ -158957,6 +158957,454 @@
       ],
       "runtime_proof": "/root/C08TeamSenseObjectProof",
       "rule": "Source-backed Team.senseObject(LAccess) state."
+    },
+    "SourceMapsState.source_maps_read_waves_state": {
+      "status": "active",
+      "source_slice": "N2866",
+      "java_source": "core/src/mindustry/maps/Maps.java",
+      "source_method": "Maps.readWaves(String)",
+      "params": [
+        {
+          "name": "str_present",
+          "type": "bool",
+          "schema": "source_maps_read_waves_state_input.str_present"
+        },
+        {
+          "name": "str_value",
+          "type": "String",
+          "schema": "source_maps_read_waves_state_input.str_value"
+        },
+        {
+          "name": "json_result",
+          "type": "Variant",
+          "schema": "source_maps_read_waves_state_input.json_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "waves",
+        "equals_checked",
+        "json_checked"
+      ],
+      "tests": [
+        "test_c08_maps_read_waves_registration",
+        "test_all_c08_maps_read_waves_input_evidence_is_exact",
+        "test_maps_read_waves_state",
+        "test_reference_graph_and_actual_c08_maps_read_waves"
+      ],
+      "runtime_proof": "/root/C08MapsReadWavesProof",
+      "rule": "Source-backed Maps.readWaves(String) state."
+    },
+    "SourceContentRegistryRuntimeState.source_content_loader_item_int_state": {
+      "status": "active",
+      "source_slice": "N2866",
+      "java_source": "core/src/mindustry/core/ContentLoader.java",
+      "source_method": "ContentLoader.item(int)",
+      "params": [
+        {
+          "name": "id",
+          "type": "int",
+          "schema": "source_content_loader_item_int_state_input.id"
+        },
+        {
+          "name": "content_map",
+          "type": "Array",
+          "schema": "source_content_loader_item_int_state_input.content_map"
+        },
+        {
+          "name": "temporary_mapper",
+          "type": "Variant",
+          "schema": "source_content_loader_item_int_state_input.temporary_mapper"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "content"
+      ],
+      "tests": [
+        "test_c08_content_loader_item_int_registration",
+        "test_all_c08_content_loader_item_int_input_evidence_is_exact",
+        "test_content_loader_item_int_state",
+        "test_reference_graph_and_actual_c08_content_loader_item_int"
+      ],
+      "runtime_proof": "/root/C08ContentLoaderItemIntProof",
+      "rule": "Source-backed ContentLoader.item(int) state."
+    },
+    "SourceWorldState.source_world_tile_xy_state": {
+      "status": "active",
+      "source_slice": "N2866",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.tile(int,int)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_world_tile_xy_state_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_world_tile_xy_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_world_tile_xy_state_input.height"
+        },
+        {
+          "name": "x",
+          "type": "int",
+          "schema": "source_world_tile_xy_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "int",
+          "schema": "source_world_tile_xy_state_input.y"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tile"
+      ],
+      "tests": [
+        "test_c08_world_tile_xy_registration",
+        "test_all_c08_world_tile_xy_input_evidence_is_exact",
+        "test_world_tile_xy_state",
+        "test_reference_graph_and_actual_c08_world_tile_xy"
+      ],
+      "runtime_proof": "/root/C08WorldTileXyProof",
+      "rule": "Source-backed World.tile(int,int) state."
+    },
+    "SourceWorldState.source_world_tile_world_state": {
+      "status": "active",
+      "source_slice": "N2866",
+      "java_source": "core/src/mindustry/core/World.java",
+      "source_method": "World.tileWorld(float,float)",
+      "params": [
+        {
+          "name": "tiles",
+          "type": "Dictionary",
+          "schema": "source_world_tile_world_state_input.tiles"
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "schema": "source_world_tile_world_state_input.width"
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "schema": "source_world_tile_world_state_input.height"
+        },
+        {
+          "name": "x",
+          "type": "float",
+          "schema": "source_world_tile_world_state_input.x"
+        },
+        {
+          "name": "y",
+          "type": "float",
+          "schema": "source_world_tile_world_state_input.y"
+        },
+        {
+          "name": "tilesize",
+          "type": "int",
+          "schema": "source_world_tile_world_state_input.tilesize"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "tile",
+        "tile_x",
+        "tile_y"
+      ],
+      "tests": [
+        "test_c08_world_tile_world_registration",
+        "test_all_c08_world_tile_world_input_evidence_is_exact",
+        "test_world_tile_world_state",
+        "test_reference_graph_and_actual_c08_world_tile_world"
+      ],
+      "runtime_proof": "/root/C08WorldTileWorldProof",
+      "rule": "Source-backed World.tileWorld(float,float) state."
+    },
+    "SourceMapObjectivesState.source_map_objectives_clear_state": {
+      "status": "active",
+      "source_slice": "N2866",
+      "java_source": "core/src/mindustry/game/MapObjectives.java",
+      "source_method": "MapObjectives.clear()",
+      "params": [
+        {
+          "name": "all",
+          "type": "Array",
+          "schema": "source_map_objectives_clear_state_input.all"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "all",
+        "cleared_count",
+        "ops"
+      ],
+      "tests": [
+        "test_c08_map_objectives_clear_registration",
+        "test_all_c08_map_objectives_clear_input_evidence_is_exact",
+        "test_map_objectives_clear_state",
+        "test_reference_graph_and_actual_c08_map_objectives_clear"
+      ],
+      "runtime_proof": "/root/C08MapObjectivesClearProof",
+      "rule": "Source-backed MapObjectives.clear() state."
+    },
+    "SourceWavesState.source_waves_generate_state": {
+      "status": "active",
+      "source_slice": "N2866",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "source_method": "Waves.generate(float)",
+      "params": [
+        {
+          "name": "difficulty",
+          "type": "float",
+          "schema": "source_waves_generate_state_input.difficulty"
+        },
+        {
+          "name": "callee_result",
+          "type": "Variant",
+          "schema": "source_waves_generate_state_input.callee_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "spawns",
+        "scaled_difficulty",
+        "rand_new",
+        "attack"
+      ],
+      "tests": [
+        "test_c08_waves_generate_registration",
+        "test_all_c08_waves_generate_input_evidence_is_exact",
+        "test_waves_generate_state",
+        "test_reference_graph_and_actual_c08_waves_generate"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateProof",
+      "rule": "Source-backed Waves.generate(float) state."
+    },
+    "SourceWavesState.source_waves_generate_rand_attack_state": {
+      "status": "active",
+      "source_slice": "N2866",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "source_method": "Waves.generate(float,Rand,boolean)",
+      "params": [
+        {
+          "name": "difficulty",
+          "type": "float",
+          "schema": "source_waves_generate_rand_attack_state_input.difficulty"
+        },
+        {
+          "name": "rand",
+          "type": "Variant",
+          "schema": "source_waves_generate_rand_attack_state_input.rand"
+        },
+        {
+          "name": "attack",
+          "type": "bool",
+          "schema": "source_waves_generate_rand_attack_state_input.attack"
+        },
+        {
+          "name": "callee_result",
+          "type": "Variant",
+          "schema": "source_waves_generate_rand_attack_state_input.callee_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "spawns",
+        "air_only"
+      ],
+      "tests": [
+        "test_c08_waves_generate_rand_attack_registration",
+        "test_all_c08_waves_generate_rand_attack_input_evidence_is_exact",
+        "test_waves_generate_rand_attack_state",
+        "test_reference_graph_and_actual_c08_waves_generate_rand_attack"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateRandAttackProof",
+      "rule": "Source-backed Waves.generate(float,Rand,boolean) state."
+    },
+    "SourceWavesState.source_waves_generate_rand_attack_air_state": {
+      "status": "active",
+      "source_slice": "N2866",
+      "java_source": "core/src/mindustry/game/Waves.java",
+      "source_method": "Waves.generate(float,Rand,boolean,boolean)",
+      "params": [
+        {
+          "name": "difficulty",
+          "type": "float",
+          "schema": "source_waves_generate_rand_attack_air_state_input.difficulty"
+        },
+        {
+          "name": "rand",
+          "type": "Variant",
+          "schema": "source_waves_generate_rand_attack_air_state_input.rand"
+        },
+        {
+          "name": "attack",
+          "type": "bool",
+          "schema": "source_waves_generate_rand_attack_air_state_input.attack"
+        },
+        {
+          "name": "air_only",
+          "type": "bool",
+          "schema": "source_waves_generate_rand_attack_air_state_input.air_only"
+        },
+        {
+          "name": "callee_result",
+          "type": "Variant",
+          "schema": "source_waves_generate_rand_attack_air_state_input.callee_result"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "spawns",
+        "naval"
+      ],
+      "tests": [
+        "test_c08_waves_generate_rand_attack_air_registration",
+        "test_all_c08_waves_generate_rand_attack_air_input_evidence_is_exact",
+        "test_waves_generate_rand_attack_air_state",
+        "test_reference_graph_and_actual_c08_waves_generate_rand_attack_air"
+      ],
+      "runtime_proof": "/root/C08WavesGenerateRandAttackAirProof",
+      "rule": "Source-backed Waves.generate(float,Rand,boolean,boolean) state."
+    },
+    "SourceContentRegistryRuntimeState.source_mappable_content_to_string_state": {
+      "status": "active",
+      "source_slice": "N2866",
+      "java_source": "core/src/mindustry/ctype/MappableContent.java",
+      "source_method": "MappableContent.toString()",
+      "params": [
+        {
+          "name": "name",
+          "type": "Variant",
+          "schema": "source_mappable_content_to_string_state_input.name"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "to_string"
+      ],
+      "tests": [
+        "test_c08_mappable_content_to_string_registration",
+        "test_all_c08_mappable_content_to_string_input_evidence_is_exact",
+        "test_mappable_content_to_string_state",
+        "test_reference_graph_and_actual_c08_mappable_content_to_string"
+      ],
+      "runtime_proof": "/root/C08MappableContentToStringProof",
+      "rule": "Source-backed MappableContent.toString() state."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_research_requirements_state": {
+      "status": "active",
+      "source_slice": "N2866",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.researchRequirements()",
+      "params": [
+        {
+          "name": "empty_stacks",
+          "type": "Array",
+          "schema": "source_unlockable_content_research_requirements_state_input.empty_stacks"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "requirements"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_research_requirements_registration",
+        "test_all_c08_unlockable_content_research_requirements_input_evidence_is_exact",
+        "test_unlockable_content_research_requirements_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_research_requirements"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentResearchRequirementsProof",
+      "rule": "Source-backed UnlockableContent.researchRequirements() state."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_get_dependencies_state": {
+      "status": "active",
+      "source_slice": "N2866",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.getDependencies(Cons<UnlockableContent>)",
+      "params": [
+        {
+          "name": "cons",
+          "type": "Variant",
+          "schema": "source_unlockable_content_get_dependencies_state_input.cons"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "ops",
+        "cons_called"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_get_dependencies_registration",
+        "test_all_c08_unlockable_content_get_dependencies_input_evidence_is_exact",
+        "test_unlockable_content_get_dependencies_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_get_dependencies"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentGetDependenciesProof",
+      "rule": "Source-backed UnlockableContent.getDependencies(Cons<UnlockableContent>) state."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_unlocked_now_host_state": {
+      "status": "active",
+      "source_slice": "N2866",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.unlockedNowHost()",
+      "params": [
+        {
+          "name": "is_campaign",
+          "type": "bool",
+          "schema": "source_unlockable_content_unlocked_now_host_state_input.is_campaign"
+        },
+        {
+          "name": "unlocked_host",
+          "type": "bool",
+          "schema": "source_unlockable_content_unlocked_now_host_state_input.unlocked_host"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "unlocked_now_host",
+        "host_evaluated"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_unlocked_now_host_registration",
+        "test_all_c08_unlockable_content_unlocked_now_host_input_evidence_is_exact",
+        "test_unlockable_content_unlocked_now_host_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_unlocked_now_host"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentUnlockedNowHostProof",
+      "rule": "Source-backed UnlockableContent.unlockedNowHost() state."
+    },
+    "SourceContentRegistryRuntimeState.source_unlockable_content_locked_state": {
+      "status": "active",
+      "source_slice": "N2866",
+      "java_source": "core/src/mindustry/ctype/UnlockableContent.java",
+      "source_method": "UnlockableContent.locked()",
+      "params": [
+        {
+          "name": "unlocked",
+          "type": "bool",
+          "schema": "source_unlockable_content_locked_state_input.unlocked"
+        }
+      ],
+      "return_type": "Dictionary",
+      "return_keys": [
+        "locked"
+      ],
+      "tests": [
+        "test_c08_unlockable_content_locked_registration",
+        "test_all_c08_unlockable_content_locked_input_evidence_is_exact",
+        "test_unlockable_content_locked_state",
+        "test_reference_graph_and_actual_c08_unlockable_content_locked"
+      ],
+      "runtime_proof": "/root/C08UnlockableContentLockedProof",
+      "rule": "Source-backed UnlockableContent.locked() state."
     }
   },
   "policy": {
